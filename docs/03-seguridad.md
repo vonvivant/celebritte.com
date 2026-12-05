@@ -41,3 +41,6 @@ Evidencia 0.3.0: 1.920 aserciones puras locales. No hay pruebas de penetración,
 
 ## Actualización 0.4.0
 Primitivas implementadas y probadas: Argon2id, tokens CSPRNG con digest, slug estricto. Argon2id: 64 MiB, 3 pasadas, 1 hilo; evaluar memoria concurrente y abuso antes de fijar parámetros de producción. Longitud de password 12–1024 bytes sin NUL es límite técnico, no política completa por caracteres; falta blocklist y UX. No guardar tokens crudos. FK compuesta no garantiza membresía activa ni permisos. Tokens de sesión/identidad aún sin canje, rotación, bloqueo ni rate limit.
+
+## Actualización 0.5.0
+Nuevas barreras: realpath fuera de raíces, archivo regular privado (sin permisos de grupo/otros), tamaño acotado, campos exactos y DSN local con allowlist, rechazo de secretos vacíos/NUL, errores sin detalle del proveedor. Padres confiables y ACL/propiedad a comprobar; la ruta webroot debe ser la real. No loguear objetos/config/args; __debugInfo y bloqueo de serialize reducen exposiciones accidentales, no protegen reflection/var_export. PDO sin consultas emuladas/múltiples ni persistencia; conexión real no verificada. Drift/ledger FAILED o APPLYING detiene plan, no reintento ciego. Roles DB separados (app DML y migrador DDL), credenciales externas distintas, secretos no compartidos. Ver 17.

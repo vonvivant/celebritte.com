@@ -37,3 +37,6 @@ Estado: src/Publication/Policy.php contiene enums/snapshots inmutables y políti
 
 ## Actualización 0.4.0
 DDL inicial en database/migrations/001_identity_tenancy.sql: users, identities, workspaces, memberships, profiles, events, event_members, sessions, identity_tokens. Identificadores binarios, digest binario y FK compuestas en membresías/eventos. No hay repositorios PDO, transacciones de alta, enforcement de estados, migrador ni conexión ejecutada. El modelo conceptual permanece como objetivo; tablas faltantes se incorporan con migraciones separadas.
+
+## Actualización 0.5.0
+src/Infrastructure/DatabaseConfig.php valida JSON externo y construye PDO MySQL local (utf8mb4, UTC, modo estricto, prepared nativos, no multi-statements ni persistencia). MigrationPlan inventaría SQL consecutivos y compara prefijo de ledger APPLIED y SHA-256. No hay ledger persistente ni ejecutor. Probe CLI SELECT 1 no valida schema. No PDO MySQL disponible en laboratorio; integración pendiente.

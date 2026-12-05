@@ -37,3 +37,6 @@ Estado 0.3.0: F0 parcial, repo inicializado, núcleo de F3 anticipado y probado 
 
 ## Actualización 0.4.0
 F0 y F1 parciales: preflight CLI, primitivas y DDL inicial; 2.063 aserciones locales. Próximo bloque: validación DDL en MariaDB aislada, configuración externa segura, repositorios PDO con consultas acotadas por workspace, alta transaccional y pruebas A/B. No cerrar F0/F1 ni gates F3/F6.
+
+## Actualización 0.5.0
+F0/F1 parciales: configuración segura local, adaptador PDO, probe CLI, inventario y comparación pura de migraciones; 41 aserciones nuevas. Se conservan gates de F0/F1 y F6. Siguiente: laboratorio MariaDB autorizado, validar DDL 001/FK/SQL mode/charset, diseñar ledger persistente con lock y procedimiento de recuperación DDL, separar cuentas DDL/DML y probar runner. Después alta transaccional y pruebas A/B. No aplicar migraciones en producción ni declarar conexión validada.

@@ -59,3 +59,6 @@ Entregas internas acumulativas 12/40/100/210/310. NO lanzamiento comercial hasta
 
 ## Actualización 0.4.0
 Se conserva el gate de 310 diseños distintos, totalmente editables, ES/EN/PT. Este avance es de identidad/tenancy; catálogo sigue en cero diseños implementados y sin editor. No confundir perfiles o registros de evento con plantillas.
+
+## Actualización 0.5.0
+Incremento de infraestructura sin cambios en Studio o catálogo: 310 diseños totalmente editables desde primer lanzamiento comercial, ES/EN/PT, sin IA. Catálogo funcional sigue en cero; no se agregaron plantillas.

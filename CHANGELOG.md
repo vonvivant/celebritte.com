@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-05
+- Configuración JSON privada, PDO MySQL local y probe CLI.
+- Inventario SHA-256 y planificación de migraciones; sin ejecutor ni ledger persistente.
+- 41 nuevas aserciones y lint de cinco PHP aprobados; suites anteriores no reejecutadas.
+- 19 documentos revisados, nuevo contrato de infraestructura, 28 tareas de deuda registradas.
+- Sin conexión MariaDB real ni despliegue.
+
 ## 0.4.0 — 2026-12-05
 - Primitivas de identidad: Argon2id, tokens CSPRNG/digest y validación de perfiles.
 - Migración 001 inicial para nueve tablas; no ejecutada.

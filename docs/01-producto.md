@@ -32,3 +32,6 @@ Estado 0.3.0: sólo política pura de publicación; no existen rutas HTTP, demos
 
 ## Actualización 0.4.0
 Primer paso técnico de perfiles: slug ASCII canónico de 3–30 caracteres, sin dobles guiones, con reserva de rutas comerciales/idiomas/sistema. No existe todavía registro, perfil HTTP ni editor; el requisito de múltiples eventos se refleja en el DDL propuesto.
+
+## Actualización 0.5.0
+Sin modificación del modelo comercial, privacidad, editor gratuito, multievento ni requisitos de salida. Se incorporó infraestructura privada de base de datos; no hay alta de cuentas, rutas HTTP ni persistencia funcional todavía.

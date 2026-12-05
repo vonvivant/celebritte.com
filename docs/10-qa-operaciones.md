@@ -17,3 +17,6 @@ PHP 8.4.24 local: bash scripts/test.sh, lint dos archivos y 1.920 aserciones apr
 
 ## Actualización 0.4.0
 Evidencia 0.4.0: PHP 8.4.24 CLI; lint de cuatro PHP nuevos, 143 aserciones identidad y 1.920 publicación (2.063). Hashes Git de archivos probados cotejados con árbol remoto. Preflight local falló como previsto por versión y cuatro extensiones (pdo_mysql, mbstring, intl, curl); Argon2id, openssl, fileinfo y sodium presentes. No MariaDB ni ejecución DDL; sin evidencia de HTTP, CI, hosting, SMTP, OAuth, pagos, concurrencia o restauración. Ejecutar preflight por separado del runner unitario.
+
+## Actualización 0.5.0
+Evidencia 0.5.0: PHP CLI 8.4.24, lint de los cinco nuevos archivos PHP, 41 aserciones infraestructura (configuración válida/negativa, permisos, redacción, enlaces, plan de migraciones y driver ausente). Blobs de esos cinco archivos cotejados con hashes Git locales. 2.063 aserciones anteriores no reejecutadas en este incremento; total acumulado 2.104. No se probó conexión real, SQL mode del servidor, PDO options con driver, DDL, lock/ledger, CI ni Hostinger. `scripts/test.sh` incluye suites previas y nueva suite/plan; exigir corrida integral antes de gate. Ver 17 para prueba DB aislada.

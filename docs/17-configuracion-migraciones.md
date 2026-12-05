@@ -1,0 +1,37 @@
+# 17 — Configuración privada, conexión y planificación de migraciones
+
+Estado 0.5.0: componentes de infraestructura, no aplicación desplegable. No hay driver PDO MySQL en el laboratorio; no se ha verificado MariaDB real. No ejecutar DDL de producción.
+
+## Archivo privado
+Crear manualmente en ubicación autorizada fuera del directorio web y del repositorio, con permisos 0600 y propietario del proceso autorizado. Ejemplo ilustrativo (no es credencial real ni archivo para commitear):
+
+~~~json
+{"host":"localhost","port":3306,"database":"NOMBRE_DB","user":"USUARIO_DB","password":"REEMPLAZAR_EN_ARCHIVO_PRIVADO"}
+~~~
+
+Campos exactos, tamaño máximo 16 KiB, archivo regular, sin symlink final, no permisos de grupo/otros. El loader verifica realpath fuera de raíces suministradas; estas deben ser correctas y confiables. Evitar enlaces en padres, verificar propiedad, ACL, hardlinks y permisos de directorios; no compartir cuenta del proceso con otros sitios no confiables. No permitir path controlado por HTTP, ni archivos alternativos en webroot. Mantener secretos fuera de backups públicos y rotarlos. No imprimir el JSON, objetos ni variables; var_dump redacta algunos campos y serialize se rechaza, pero reflection, var_export y trazas pueden exponer información. Configurar display_errors=Off y zend.exception_ignore_args=On en producción. No se implementó secret vault.
+
+## PDO
+Sólo localhost/127.0.0.1 en esta versión, port entero y nombres permitidos ASCII alfanumérico/underscore. No permitir host remoto sin ADR y TLS validado (CA, hostname, verificación). localhost puede usar socket del driver; comprobar ubicación y propietario. UTF8MB4, native prepares, exceptions, no persistent connection, no multi-statements, session UTC, modo estricto requerido. No interpretar éxito como validación del schema. Separar usuarios DML de runtime y DDL del migrador, no root ni grants globales. No se ha probado opción de driver con PHP 8.5. No exponer errores PDO ni reintentar escrituras automáticamente.
+
+CLI (sólo entorno autorizado):
+- php scripts/preflight.php
+- php scripts/db-probe.php /ruta/privada/config.json /ruta/webroot-real
+- php scripts/migration-plan.php
+
+El probe usa SELECT 1 y comprueba modo estricto mediante el conector; no modifica schema ni comprueba tablas. Si falla, mensaje genérico; diagnóstico privado por operador. No ejecutar desde web. El plan sólo lee fuentes.
+
+## Migraciones
+Inventory acepta SQL numerados 001..999, prefijo consecutivo, nombre ASCII, sin enlaces o archivos extra; hashes SHA-256 de bytes exactos. Mantener migraciones aplicadas inmutables (incluyendo line endings). pending compara inventario confiable con ledger ordenado de filas name, sha256, state. Sólo prefijo APPLIED exacto permite devolver pendientes. Drift, huecos, desconocidos, FAILED/APPLYING detienen operación. No supone que un ledger de memoria refleje una DB. No hay SQL parser ni aplicación automática.
+
+Contrato futuro de ejecutor: ledger persistente, lock por DB durante todo el proceso, preflight con permisos, verificar hash al aplicar, marcar APPLYING durably antes de DDL, comprobar poscondiciones y marcar APPLIED, registrar fallo seguro y bloquear continuación. DDL MariaDB puede hacer commits implícitos; no prometer rollback transaccional. Ante crash/partial DDL, inspección y restauración o reparación explícita, no DROP/retry automático. Verificar backup/restore en laboratorio. No ejecutar SQL de usuarios ni archivos fuera del release validado.
+
+## Pruebas siguientes
+1. MariaDB aislada, datos sintéticos, PHP 8.5 con PDO MySQL; verificar opciones y errores reales.
+2. Probar 001 desde cero, charset/collation, fechas, FK cross-workspace y duplicados.
+3. Implementar ledger/lock y simulación de error/crash a mitad de DDL, drift, concurrencia, cuentas separadas, recuperación y restore.
+4. Revisar ubicación y permisos en Hostinger real, incluyendo credenciales fuera de webroot y respuesta HTTP 404/403.
+5. Sólo tras gates implementar alta transaccional y autorización multiusuario.
+
+## Evidencia
+PHP 8.4.24 local: cinco nuevos archivos PHP pasaron lint y 41 aserciones infraestructura, incluyendo falta de PDO MySQL, permisos, redacción, serialización, paths, esquema JSON, checksum drift y ledger incompleto. Los 2.063 checks de 0.4.0 son evidencia previa, no se reejecutaron. No prueba MariaDB, driver real, DDL, restore, ACL del hosting ni conexión de red. DT-027/028 abiertos.

@@ -18,3 +18,6 @@ WhatsApp mediante acción explícita de compartir enlace; automatización oficia
 
 ## Actualización 0.4.0
 Tokens de identidad preparados únicamente como primitiva/DDL; no existen verificación por email ni recuperación enviadas. No activar correos o OAuth hasta completar rate limit, consumo atómico, configuración privada y pruebas. Remember, música, LookBook, mapas y calendarios sin cambios.
+
+## Actualización 0.5.0
+Sin integraciones externas activas. Las credenciales de DB no se reutilizan para SMTP/OAuth/Mercado Pago; cada integración tendrá secreto privado específico y rotación. El probe sólo verifica conexión SQL, no cron, correo ni Maps.

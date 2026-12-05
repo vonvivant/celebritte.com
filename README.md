@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.4.0 — 2026-12-05. Fundaciones parciales. No desplegable.**
+**Versión 0.5.0 — 2026-12-05. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -23,6 +23,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Preflight Hostinger](docs/14-hostinger.md)
 - [Internacionalización](docs/15-i18n.md)
 - [Identidad y tenancy](docs/16-identidad-tenancy.md)
+- [Configuración y migraciones](docs/17-configuracion-migraciones.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -42,3 +43,6 @@ Importación revisada del proyecto local v0.2.0 (anteriormente Celebrélie, comm
 
 ## Actualización 0.4.0
 F0/F1: primitivas Credentials y ProfileSlug, preflight CLI y migración inicial de nueve tablas. Ejecutar `bash scripts/test.sh`; 2.063 aserciones locales (1.920 publicación + 143 identidad). `php scripts/preflight.php` debe aprobar en hosting; entorno local no cumple cinco requisitos. Migración sin ejecutar: no instalar en producción. Ver docs/16-identidad-tenancy.md.
+
+## Actualización 0.5.0
+F0/F1: nueva configuración JSON externa validada, conexión PDO local, probe CLI y planificador de migraciones SHA-256 de sólo lectura. `bash scripts/test.sh` incluye la nueva suite y el inventario. `php scripts/migration-plan.php` lista archivos y hashes, no consulta la DB ni ejecuta SQL. `php scripts/db-probe.php /ruta/privada/config.json /ruta/webroot` exige rutas reales autorizadas; ver docs/17-configuracion-migraciones.md. 41 aserciones nuevas aprobadas en PHP 8.4.24; 2.063 anteriores conservan evidencia histórica (2.104 acumuladas, no una corrida integral). Sin PDO MySQL/MariaDB local; no desplegar.

@@ -40,3 +40,13 @@ DT-001: push anterior verificado; rama main sin protección, sigue abierto. DT-0
 | DT-026 | P0 | Consumo de identidad y sesiones | Atomicidad, TTL, revocación, purpose, reautenticación, rotación y expiración inactiva/absoluta |
 
 Total: 26 tareas registradas; ninguna de estas altas equivale a vulnerabilidad explotable verificada.
+
+## Actualización 0.5.0
+DT-001: rama main sigue sin protección. DT-002: configuración privada, PDO y probe CLI implementados, integración/hosting pendiente. DT-023: inventario y comparación de checksums implementados, DDL 001 y migrador persistente siguen abiertos. DT-003/004/019/026 siguen abiertos; sin alta ni sesión funcional. No cerrar por pruebas puras.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-027 | P0 | Conexión DB real y aislamiento secretos | PHP 8.5 + PDO MySQL en Hostinger/lab, strict SQL mode, utf8mb4, UTC, permisos/ACL/padres, usuario mínimo, prueba no-exposición y error redactado; si host remoto, TLS verificado |
+| DT-028 | P0 | Ledger y ejecutor seguro | Lock exclusivo, registro APPLYING/APPLIED/FAILED persistente, checksum, DDL parcial, restore, no reintento ciego, cuentas DDL/DML separadas, concurrencia y drift |
+
+Total 28 tareas registradas; 41 aserciones nuevas aprobadas, sin evidencia DB real. Mantener los bloqueantes anteriores.

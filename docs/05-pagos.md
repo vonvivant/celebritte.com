@@ -17,3 +17,6 @@ El núcleo sólo consume derecho activo confiable; no verifica pagos ni concede 
 
 ## Actualización 0.4.0
 Sin cambios en contrato de Mercado Pago. DDL events incluye lifecycle, visibility y policy_version, pero no ledger, revisión ni entitlement: no habilitar publicación mediante actualización directa de lifecycle. Billing sigue P0.
+
+## Actualización 0.5.0
+Sin cambio en reglas de facturación y entitlement. La futura persistencia usará PDO parametrizado y transacciones; falta validar MariaDB y locks reales, no hay tablas billing/ledger ni API Mercado Pago. No habilitar publicación por el éxito de un probe de DB.

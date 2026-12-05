@@ -15,3 +15,6 @@ Matriz: 5 lifecycle × 3 visibility × 2 derecho × 2 revisión × 2 opt-in × 2
 
 ## Actualización 0.4.0
 DDL events permite modelar estados y policy_version; no contiene derechos de publicación ni revisión publicada. No construir EventState a partir de un campo lifecycle aislado, ni exponer rutas antes de implementar persistencia completa, autorización y contrato de revocación. Política pura no modificada.
+
+## Actualización 0.5.0
+El núcleo de publicación no cambia. PDO y planificador no resuelven derecho, revisión, grants o policy_version; la futura lectura debe obtener snapshots coherentes con autorización y revocación. No habilitar rutas por conexión SQL ni inventario aprobado.

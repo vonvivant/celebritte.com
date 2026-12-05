@@ -22,3 +22,6 @@ Eventos: crear sólo como DRAFT/PRIVATE, FK + autorización por request, permiso
 
 ## Evidencia
 PHP 8.4.24 local: 143 aserciones identidad (password, formato, tokens, slugs) + 1.920 de publicación. No son pruebas criptográficas de aleatoriedad, integración DB, autorización HTTP, ni auditoría ASVS. Preflight CLI local no cumple PHP 8.5, pdo_mysql, mbstring, intl y curl. No se ejecutó SQL. DT-023 a DT-026 abiertos.
+
+## Actualización 0.5.0
+Nueva infraestructura permite preparar conexión PDO para repositorios futuros, pero no existe alta transaccional, consumo de tokens, queries de membresía ni pruebas A/B reales. Mantener contrato de identidad y DDL 001 sin modificaciones; validar en laboratorio aislado y no ejecutar sobre datos reales. Ver 17.

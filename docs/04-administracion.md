@@ -27,3 +27,6 @@ Estado: panel aún no implementado. Debe pasar tests de acceso, precios versiona
 
 ## Actualización 0.4.0
 La migración incluye estado de usuario y locale, base para futuras consultas de administración. Todavía no hay roles de administrador, MFA, listado ni CRUD de precios; no conectar panel a tablas sin política de autorización y auditoría.
+
+## Actualización 0.5.0
+Sin panel ni precios operativos aún. Configuración de conexión DB es exclusivamente de operaciones/bootstrap, no editable por un administrador comercial ni por campos HTTP. No presentar credenciales, rutas privadas o mensajes PDO en panel. Permisos administrativos y auditoría siguen P0.

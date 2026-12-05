@@ -32,3 +32,6 @@ Roles editor/revisor/publicador; borrador/revisión/programado/publicado/retirad
 
 ## Actualización 0.4.0
 ProfileSlug reserva es/en/pt, rutas SEO y de sistema. Ampliar reservas al implementar router y CMS; slugs dinámicos no pueden colisionar con nuevas rutas. Sin HTML/OG/sitemap implementados; mantener indexación deshabilitada por defecto.
+
+## Actualización 0.5.0
+Sin nuevas páginas ni meta tags implementados. La configuración privada debe estar fuera del directorio público y de cualquier artefacto SEO. Probe y planificador son CLI y jamás endpoints indexables. Gate de privacidad y contenido diferenciado intacto.

@@ -21,3 +21,6 @@ Inventario firmado/registrado, versiones y cuotas reales, estrategia de aislamie
 
 ## Actualización 0.4.0
 Ejecutar `php scripts/preflight.php` por CLI en un entorno autorizado. Reporta sólo OK/MISSING, no secretos. Exige PHP >=8.5, Argon2id, pdo_mysql, mbstring, intl, openssl, curl, fileinfo, sodium. Resultado local: cinco requisitos ausentes; NO representa Hostinger. Aún verificar PHP web, DB, cron, TLS, cuotas, SSH, aislamiento webroot, permisos y restore. No ejecutar 001 en producción.
+
+## Actualización 0.5.0
+Nuevo probe CLI: `php scripts/db-probe.php /ruta/privada/config.json /ruta/webroot`; suministrar rutas reales confiables, nunca contraseña en argumentos. `php scripts/migration-plan.php` lista fuentes y SHA-256 sin DB. Config JSON fuera de webroot/repo, chmod 600, directorios padres/ACL seguros y owner correcto. Sólo localhost o 127.0.0.1; si plan usa host remoto, detener y diseñar TLS con CA y validación de identidad, no desactivar verificación. Probar PHP web/CLI, pdo_mysql, modo estricto, charset y UTC; probe aún no ejecutado con DB. Separar cuentas DML y DDL; no correr 001 en producción.
