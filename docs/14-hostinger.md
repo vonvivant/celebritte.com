@@ -1,0 +1,20 @@
+# 14 — Preflight Hostinger compartido
+
+Decisión confirmada: Hostinger compartido; no asumir plan, versión, memoria, cuotas, SSH o disponibilidad de extensiones. No aprovisionado ni probado desde aquí. No contratar VPS adicional sin decisión.
+
+## Verificar antes de implementar/desplegar
+- PHP web y CLI, objetivo 8.5; PDO mysql, mbstring, intl, openssl, curl, fileinfo, sodium, Argon2id disponible; GD/Imagick según media. MariaDB versión, InnoDB, utf8mb4, constraints y transacciones.
+- Acceso SSH y Composer, capacidad de usar PHP CLI y cron, rutas exactas, memoria, ejecución, procesos, CPU, disco/inodos, upload, SMTP y límites de correo; tráfico HTTPS saliente a proveedores.
+- Document root exclusivo public_html o directorio público; aplicación, vendor/config, storage privado, logs, backups y .git fuera. Si no se garantiza aislamiento, no desplegar.
+- TLS válido, redirect HTTPS, headers y bloqueo de directorios. Pruebas 403/404 de archivos privados; no php ejecutable en uploads. Sin permisos 777.
+- Build React fuera de producción si Node no disponible; artefacto verificado con dependencias fijadas y sin secretos.
+- Cron jobs breves con flock o lease DB, límites, heartbeats, retry y alertas; no daemon permanente requerido. Evitar solapamiento.
+- Separar credenciales dev/test/prod; no imprimir env o tokens en preflight. Backup cifrado fuera del hosting y restore comprobado.
+- Entorno local/aislado con datos sintéticos; prohibido usar usuarios reales para pruebas. Pruebas sandbox MP y OAuth con redirect exacto; callback en dominio validado.
+
+## Comandos de lectura orientativos
+Ejecutar sólo cuando exista acceso autorizado; ajustar rutas del plan. php -v; php -m; php --ini; command -v php composer git; df -h; df -i; crontab -l (redactar posibles secretos antes de compartir). Verificar versión web por endpoint administrativo temporal restringido, eliminar después; no dejar phpinfo público.
+No asumir resultados ni realizar cambios en servidor desde este documento.
+
+## Gate
+Inventario firmado/registrado, versiones y cuotas reales, estrategia de aislamiento, cron probado, TLS/DNS, DB integración y restore. Si no cumple, adaptar arquitectura al plan antes de publicar.

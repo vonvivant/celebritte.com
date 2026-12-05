@@ -1,0 +1,17 @@
+# 08 — Remember, música, mapas y calendario
+
+## Remember
+Reglas por evento, fecha absoluta o relativa, tz IANA, recurrencias mensual/semanal/diaria/personalizada, calendario y segmentos (confirmó, pendiente, declinó, habilitados). Borrador sólo simulación. Presets 365,180,120,100,90,60,45,30,21,15,14,7,3,1 días, 6h, día del evento, +1,+7,+30 y aniversario. No todos automáticos: anfitrión selecciona frecuencia/plantilla/destinatarios; anti-fatiga, quiet hours y máximos. Cambio fecha recalcula, cancelación revoca pendientes, auditoría. LookBook, música, RSVP, lugar, parking, horarios, agradecimiento y álbum. Emails y plantillas editables ES/EN/PT.
+SMTP central configurable, SPF/DKIM/DMARC, Reply-To validado, HTML seguro y texto plano, baja de opcionales, supresión bounce/queja, límites por plan/dominio, privacidad y no adjuntos masivos. Cola durable, lease, retry exponencial+jitter, dead-letter, dedupe única evento/regla/ocurrencia/destinatario/versión. Revalidar derecho, consentimiento, cancelación, permiso y versión al enviar. SMTP no garantiza entrega exactamente una vez ante timeout ambiguo; estado incierto, idempotencia si proveedor permite, no retry ciego. Accepted SMTP no es delivered; métricas honestas; tracking opcional informado, individual deshabilitado por defecto. Cron lock/watchdog y alertas.
+
+## Soundtrack
+Catálogo licenciado, géneros/filtros/preview, apertura y ambiente por sección, efectos/volumen/pausa/fade en pistas autorizadas. Carga propia con derechos, cuotas y cuarentena. Spotify embed/enlace oficial sujeto a términos, sin extracción/redistribución. Audio tras gesto y respetar mute/reduced-motion. Sugerencias/votos por invitado, antiabuso, CSV seguro para DJ. No vender música ajena.
+
+## Maps y calendario
+Google Maps Embed / Maps URLs, Waze opcional, múltiples sedes, parking, hoteles/transporte. Claves restringidas origen/API, cuotas/presupuesto/alertas. No transmitir tokens ni datos privados al proveedor; mapas privados sólo tras autorización y consentimiento cuando corresponda. No exigir geolocalización. Fallback dirección textual. ICS con UID estable, DTSTAMP, DTSTART/DTEND, tz, escaping, actualización/cancelación; Google Calendar y Outlook enlaces, Apple Calendar ICS. OAuth bidireccional futuro con scopes mínimos, calendario interno independiente sin cuenta Google del invitado.
+
+## LookBook
+Curación humana por anfitrión/admin, dress code, paletas sugeridas/reservadas, galería licenciada, recomendaciones por estación/horario/lugar, filtros/enlaces a proveedores. Invitado guarda referencias sin datos corporales necesarios. Recordatorios a sección autorizada. Nada de IA.
+
+## Otros
+WhatsApp mediante acción explícita de compartir enlace; automatización oficial futura sólo si proveedor/costos/opt-in/plantillas aprobados. Sin scraping ni SMS inicial. QR, álbum, mesas, marketplace por fases y permisos. Regalos por enlace anfitrión, no custodia terceros. Estado: integraciones pendientes; demo no despacha trabajos reales. Tokens fuera de referrer/logs/analítica.

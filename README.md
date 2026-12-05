@@ -1,9 +1,40 @@
-# Celebritte
+# Celebritte — invitaciones y experiencias
 
-Plataforma de invitaciones digitales y experiencias para eventos.
+**Versión 0.3.0 — 2026-12-05. Fundaciones parciales. No desplegable.**
 
-Dominio elegido: `celebritte.com`. Estado: fundaciones; no desplegar en producción.
+Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
-Requisitos confirmados: Hostinger compartido, Latinoamérica, pago por evento + adicionales, vigencia y publicaciones gratuitas configurables por administración, registro email/Google/Microsoft, español/inglés/portugués, 310 plantillas editables desde el lanzamiento comercial, sin IA. SEO/GEO, Mercado Pago, Google Maps, seguridad y privacidad por diseño.
+Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por activar un evento y sus adicionales. Hosting compartido Hostinger, mercado Latinoamérica, español/inglés/portugués, registro email/Google/Microsoft. El lanzamiento comercial exige 310 diseños base totalmente editables; 250+ familias tipográficas y 150+ paletas son objetivos de catálogo. Meta editorial de 1.000 páginas SEO/GEO útiles, sin multiplicación artificial de contenido. Precios, planes, duración y publicaciones gratuitas configurables desde administración.
 
-La migración documental y técnica continúa en el siguiente commit. No hay aplicación desplegable en este commit.
+## Documentación
+- [Producto](docs/01-producto.md)
+- [Arquitectura y datos](docs/02-arquitectura.md)
+- [Seguridad y privacidad](docs/03-seguridad.md)
+- [Administración y precios](docs/04-administracion.md)
+- [Pagos y publicación](docs/05-pagos.md)
+- [Studio y catálogo](docs/06-editor-catalogo.md)
+- [SEO/GEO y CMS](docs/07-seo-geo.md)
+- [Integraciones](docs/08-integraciones.md)
+- [Ruta de vuelo](docs/09-ruta-de-vuelo.md)
+- [QA y operaciones](docs/10-qa-operaciones.md)
+- [Decisiones y referencias](docs/11-decisiones-referencias.md)
+- [Deuda técnica](docs/12-deuda-tecnica.md)
+- [Contrato de publicación](docs/13-contrato-publicacion.md)
+- [Preflight Hostinger](docs/14-hostinger.md)
+- [Internacionalización](docs/15-i18n.md)
+- [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
+
+## Invariantes
+- Autorización server-side en cada operación, archivo, job, exportación y API.
+- Borradores privados por defecto; pago, publicación, privacidad e indexación independientes.
+- Nunca activar una publicación por retorno de navegador ni datos de pago enviados por cliente.
+- Un motor de plantillas versionado; ninguna IA ni código arbitrario de clientes.
+- SEO comercial sin exposición de información privada; noindex no es autorización.
+- No-go ante fallas críticas/altas, bypass, aislamiento roto o restore no probado.
+
+## Pruebas
+Ejecutar bash scripts/test.sh con PHP CLI 8.4+. Objetivo de producción PHP 8.5, aún no validado en Hostinger.
+El núcleo puro de publicación no acredita autenticación, DB, HTTP, integración de pago o despliegue. 1.920 aserciones unitarias locales aprobadas al renombrar el namespace. No hay 310 plantillas implementadas ni panel funcional.
+
+## Procedencia
+Importación revisada del proyecto local v0.2.0 (anteriormente Celebrélie, commit local 6b7394e0ccbbcb8e843c277bd76c5b6795e254f3). El historial remoto se inicializó por separado; no se afirma que el SHA local sea ancestro remoto. Las decisiones más recientes prevalecen. Confirmar registro de dominio y antecedentes marcarios antes del lanzamiento.

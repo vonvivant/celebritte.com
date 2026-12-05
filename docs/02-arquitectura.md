@@ -1,0 +1,36 @@
+# 02 — Arquitectura y datos
+
+Hostinger compartido confirmado como destino; verificar plan y capacidades reales. Propuesta monolito modular PHP 8.5/MariaDB, Composer, web comercial SSR, Studio TypeScript/React compilado, renderer común, CSS tokens, SVG/Web Animations con reduced-motion. Jobs persistentes MariaDB + cron acotado (no procesos residentes obligatorios). Media abstracta local privada fuera de webroot o S3 compatible; CDN sólo recursos públicos. Entornos y credenciales separados; no VPS adicional supuesto.
+
+Módulos Identity, Tenancy, Profiles, Events, Studio, Catalog, Media, Billing, Publication, Guests, RSVP, Remember, Calendar, LookBook, Soundtrack, SeatMap, Pass, Memories, GiftBox, LiveParty, CMS/SEO, Admin, Audit, Support. Contratos tipados, eventos internos, outbox transaccional, flags y config versionadas; checkout desacoplado del renderer.
+
+## Modelo conceptual, no DDL
+| Entidades | Campos y restricciones |
+|---|---|
+| users, identities, sessions, recovery_codes | ID opaco, email normalizado único según política, estado, verificación, Argon2id, MFA, revocación; OAuth issuer+subject único |
+| workspaces, memberships | workspace/user únicos, rol/estado, workspace personal inicial |
+| profiles, reserved_slugs, slug_history | owner, slug único, visibilidad, opt-in |
+| events, event_members, event_slugs | workspace, owner, slug único por perfil, lifecycle, visibility, tz IANA, fecha UTC, policy_version |
+| event_drafts, event_revisions, publications | JSON validado, schema_version, revisión inmutable, hash, CAS y puntero publicado |
+| templates, template_versions, asset_licenses, fonts | catálogo, licencia, temática, demo versionada, migración no destructiva |
+| media_objects, media_grants | workspace/event, clave opaca, MIME, hash, bytes, scan_status, retención |
+| guests, guest_groups, invitations, access_grants, rsvps | event, cupos, token hash, expiry, revoke, consentimiento, RSVP atómico |
+| plans, plan_versions, price_versions, add_ons, coupons | moneda, unidades menores enteras, vigencia, límites, snapshot, consumo atómico |
+| orders, order_items, provider_payments, refunds, entitlements | evento, referencia única, quote inmutable, idempotencia, provider ID único, ledger, expiración |
+| webhook_inbox, outbox, jobs | proveedor/dedupe, payload mínimo, leases, attempts, next_run, terminal |
+| reminder_rules, reminder_occurrences, mail_deliveries, suppressions | evento, destinatario, consentimiento, tz, versión, dedupe, bounce/baja |
+| venues, calendar_items, tracks, song_votes, looks | event scope, licencia/origen, visibilidad y límites |
+| seats, checkins, galleries, uploads, gift_links | event scope, unicidad, moderación, tokens y cuotas |
+| cms_pages, seo_metadata, redirects, sitemaps | locale, slug, revisión, canonical, indexabilidad, publicación, autoría |
+| admin_roles, audit_events, security_events, support_cases | actor, acción, objetivo, correlación, diff redactado, fecha y control acceso |
+
+FK/unique e índices tenant/event; FK compuesta en relaciones sensibles; consultas parametrizadas. IDs opacos no son autorización. No almacenar tarjeta/CVV. Moneda y límites del servidor; tablas de i18n y disponibilidad por país según ADR futuro.
+
+## Estados
+Lifecycle DRAFT/PUBLISHED/UNPUBLISHED/ARCHIVED/SUSPENDED. Visibility PUBLIC/PRIVATE/INVITE_ONLY. Indexación opt-out; exige live+PUBLIC+opt-in+política. Billing DRAFT_ORDER/PENDING/APPROVED/REJECTED/EXPIRED/REFUNDED/CHARGEBACK/REVIEW. Entitlement ACTIVE/EXPIRED/REVOKED/REVIEW.
+Publicación y privacidad independientes; revisión publicada + derecho activo + permiso para invitados. Transacciones, locks o CAS. Jobs revalidan derecho/estado/consentimiento.
+
+## API orientativa
+/api/v1/events, /events/{id}/draft, /preview, /publish, /unpublish, /visibility, /guests, /invites, /rsvp, /media, /orders, /billing/webhooks/mercadopago, /admin/plans, /admin/prices, /admin/users, /admin/audit. POST/PATCH/DELETE para mutaciones, CSRF en cookie, JSON validado, errores sin trazas, paginación y límites. Webhook autenticación propia. OpenAPI y ADR al implementar.
+
+Estado: src/Publication/Policy.php contiene enums/snapshots inmutables y política pura, no middleware. Snapshots sólo de datos verificados y actuales. PHP 8.4.24 probado; 8.5 objetivo.

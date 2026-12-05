@@ -1,0 +1,31 @@
+# 07 — SEO/GEO, CMS y meta tags
+
+GEO es visibilidad en resultados generativos de buscadores, no incorporación de IA a Celebritte. Contenido original, revisión humana, fuentes verificables, estructura semántica y enlaces naturales; sin prometer rankings. Meta 1.000 páginas útiles; no páginas delgadas. Mercado LATAM, ES/EN/PT obligatorios al lanzamiento; la cifra de 1.000 es objetivo editorial, no 3.000 páginas por simple traducción.
+
+| Grupo | Objetivo |
+|---|---:|
+| Fichas de plantillas | 310 |
+| Tipos de eventos | 60 |
+| Estilos y temáticas | 80 |
+| Funcionalidades | 50 |
+| Ciudades y regiones | 100 |
+| Guías de organización | 150 |
+| Protocolo y vestimenta | 60 |
+| Música para eventos | 50 |
+| Ideas para invitaciones | 60 |
+| Preguntas frecuentes desarrolladas | 50 |
+| Comparativas y alternativas | 30 |
+| **Total** | **1000** |
+
+Ejemplos /plantillas/botanicas, /plantillas/{slug}, /eventos/casamientos, /eventos/15-anos, /guias/como-confirmar-asistencia, /estilos/old-money, /funciones/recordatorios, /argentina/buenos-aires/invitaciones-digitales sólo con valor local. Sin oficinas inventadas, investigar intención y solapamientos, fusionar equivalentes. ES/EN/PT con rutas propuestas por locale y hreflang recíproco sólo traducciones reales. Ver 15.
+
+## Técnico
+SSR HTML indexable, URLs normalizadas, enlaces internos rastreables, HTTP correcto, 301 sin cadenas, 404/410, canonical absoluto, robots meta por estado, robots.txt, sitemap index por grupo/idioma, lastmod real, sitemap imagen/video si útil. Meta title/description editables y únicos, viewport, OG title/description/image/url/type/locale, twitter:card/title/description/image, alt, lang, hreflang, favicon. Meta keywords no estrategia de ranking. JSON-LD fiel al visible: Organization, WebSite, BreadcrumbList, Product/Offer cuando corresponda con precio real, Article para guías, Event sólo evento público real elegible, nunca demo/privado. Sin reviews inventadas. Validar rich results sin garantía de presentación.
+CWV p75 LCP <=2.5s, INP <=200ms, CLS <=0.1; laboratorio antes de tráfico y campo después. Subset fuentes, lazyload bajo fold, AVIF/WebP responsive, limitar JS/animaciones; texto esencial sin JS. Search Console, Bing Webmaster Tools, IndexNow para cambios públicos (no garantía), monitor de sitemaps/errores. llms.txt opcional informativo, no estándar obligatorio ni garantía GEO.
+
+## Privacidad
+Sitemap/IndexNow/JSON-LD/OG/perfil excluyen borradores, invitados, tokens y privados. Evento público sólo indexable si publicado, derecho vigente, opt-in y política. Noindex en públicos excluidos y preview; autorización real, no-store y X-Robots-Tag para privados, OG genérico sin PII. Cambio privacidad revoca, purga caché y gestiona retirada; no garantiza desindexación inmediata. Noindex/robots no son acceso.
+Integrar Policy::mayIndex en sitemap/robots y reglas OG. Validar URLs de entrada y host canónico desde config, no header Host arbitrario.
+
+## CMS
+Roles editor/revisor/publicador; borrador/revisión/programado/publicado/retirado; historial, preview, checklist, alertas duplicados, meta tags faltantes, enlaces rotos, canonical y traducciones. CTA demo/editor, métricas agregadas. Publicación por lotes revisados, no generar ciudades/keywords masivamente sin valor. Priorizar catálogo y landings transaccionales y guías útiles; investigar demanda y regionalismos (casamiento/boda/matrimonio, tarjeta/invitación/participación, evento/fiesta). Estado: CMS, páginas y meta tags no implementados.

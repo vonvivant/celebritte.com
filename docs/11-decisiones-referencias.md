@@ -1,0 +1,29 @@
+# 11 — Decisiones y referencias
+
+## Confirmadas — 2026-12-05
+Marca Celebritte, celebritte.com; repositorio https://github.com/vonvivant/celebritte.com.git; reemplaza nombres anteriores. Hosting Hostinger compartido. Mercado LATAM. Cobro por evento + adicionales. Duración configurable desde admin. Publicaciones reales gratuitas configurables desde admin. Registro email, Google y Microsoft. Idiomas español, inglés, portugués. 310 plantillas totalmente editables desde el primer lanzamiento comercial. Alto SEO/GEO y meta tags, sin IA, Mercado Pago, Google Maps, calendarios, Remember mensual/semanal/personalizado, canciones, LookBook, admin precios/usuarios, /miusuario, múltiples eventos y privacidad pública/privada/por invitación, demo y edición gratuitas, seguridad máxima.
+
+## Propuestas y pendientes
+- PHP 8.5/MariaDB, Composer, React/TypeScript y SSR; comprobar hosting plan, SSH, extensiones, cron, TLS, cuotas, almacenamiento y backup.
+- Essential/Premium/Exclusive propuestos; precios, monedas/países, cupos, impuestos y reembolso pendientes. No cobrar por compartir enlace. Publicación gratuita se habilita mediante configuración; default fail-closed hasta fijar política.
+- Demo fixtures, preview privado; preview compartible ficticio opcional. No efectos externos.
+- Público no indexable por defecto, perfil opt-in; privado ACL y contraseña opcional; invitación token individual/familiar con OTP opcional.
+- MFA admin obligatorio, cliente opcional; soporte minimizado. OAuth con issuer/subject y link explícito.
+- SMTP central, WhatsApp manual inicial; oficial automático sólo con costos/consentimiento aprobados. Retención/almacenamiento por definir.
+- Eslogan y marca visual propuestos, verificar registro efectivo del dominio y antecedentes marcarios (similitud fonética con Cellebrite) antes de operar.
+- Cumplimiento por país, privacidad, menores, contratos, moneda e impuestos con asesoría local. No certificación legal ni auditoría de aplicación.
+
+## Referencias del diseño anterior (2026-12-05; revalidar al implementar)
+- OWASP ASVS: https://owasp.org/projects/ASVS
+- OWASP Cheat Sheets: https://cheatsheetseries.owasp.org/IndexASVS
+- Mercado Pago Checkout Pro Orders: https://www.mercadopago.com.ar/developers/es/reference/online-payments/checkout-pro-orders/overview
+- Orders: https://www.mercadopago.com.ar/developers/es/docs/checkout-pro-orders/create-order?scope=prod
+- Notificaciones: https://www.mercadopago.com.ar/developers/es/docs/checkout-pro-orders/notifications
+- Producción: https://www.mercadopago.com.ar/developers/es/docs/checkout-pro-orders/go-to-production?scope=prod
+- Google contenido compartido: https://developers.google.com/search/docs/crawling-indexing/control-what-you-share
+- SEO para desarrolladores: https://developers.google.com/search/docs/fundamentals/get-started-developers
+- Canonical: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- Argentina AAIP: https://www.argentina.gob.ar/aaip/datospersonales/derechos
+- Ley 25.326: https://www.argentina.gob.ar/normativa/nacional/64790/actualizacion
+
+Las decisiones aquí prevalecen sobre propuestas previas. No se verificaron capacidades del hosting, mercado de pagos ni registro del dominio en esta migración.

@@ -1,0 +1,14 @@
+# 13 — Contrato de publicación y autorización
+
+Policy::isLive exige PUBLISHED, entitlement activo y revisión publicada. guestMayRead admite anónimo sólo si live + PUBLIC. PRIVATE/INVITE_ONLY exigen grant server-side con eventId, scope compatible, no revocado y expiración estrictamente posterior al reloj. mayIndex añade opt-in y política.
+Grant es una decisión verificada, no parser de token. La política no autoriza edición, administración ni mutaciones. Dueños acceden a borradores por flujo autenticado aparte.
+
+## Integración obligatoria
+1. Resolver evento/tenant, derecho y revisión vigente con coherencia transaccional.
+2. Verificar identidad, credencial, scope, policy_version, sesión, expiración y revocación; reloj UTC. No hidratar EventState/GuestGrant desde JSON cliente.
+3. Snapshot fresco; deny default. Cambiar privacidad incrementa policy_version, revoca antiguos incluso al volver al mismo modo.
+4. Evaluar antes de render, media, metadata, RSVP y operaciones; mutaciones además requieren permisos propios, CSRF, cuota e idempotencia.
+5. Media privada autorizada por petición y no-store; sin URLs originales o tokens; 404 genérico si revelar existencia es sensible.
+6. Transiciones transaccionales/CAS; revalidación de jobs, invalidar cachés. robots.txt no es control de acceso.
+
+Matriz: 5 lifecycle × 3 visibility × 2 derecho × 2 revisión × 2 opt-in × 2 política = 240 combinaciones; 8 aserciones = 1.920. Reloj fijo, expiración exacta, otro evento, scope incorrecto, revocación. Prueba pura, no criptografía/DB/concurrencia/HTTP.

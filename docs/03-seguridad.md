@@ -1,0 +1,40 @@
+# 03 — Seguridad, privacidad y amenazas
+
+Objetivo OWASP ASVS 5.0.0 nivel 2 más controles seleccionados de nivel 3 para llaves, pagos y administración. STRIDE por flujo y matriz de permisos; no afirmar cumplimiento sin auditoría.
+
+## Identidad
+Argon2id calibrado en hosting; verificar email antes de operaciones sensibles; rotar sesión al login/elevación, cookies Secure/HttpOnly/SameSite, CSRF, expiración inactiva/absoluta, revocación por dispositivo, rate limit cuenta/IP/contexto, errores genéricos contra enumeración. Recuperación con CSPRNG, hash, uso único, TTL y revocación. MFA TOTP o WebAuthn obligatorio para admin, opcional cliente, códigos de recuperación hasheados; step-up para correo, roles, precios, credenciales, reembolsos y exports. No usuario/contraseña por defecto ni credenciales compartidas.
+Email, Google y Microsoft al lanzamiento. OIDC mediante librería auditada, state/nonce/PKCE, issuer/audience/exp/firma y redirect URI exacta; registrar issuer+subject estable, no vincular por email coincidente; reautenticación y confirmación explícita para vincular/desvincular. Microsoft: validar tenant/issuer según política aceptada, sin confiar en claims no verificados. No guardar tokens de proveedores innecesarios. RBAC + tenancy/event, deny by default.
+
+## Tenancy
+Derivar workspace y permiso desde sesión/concesión y persistencia; no confiar en tenant_id enviado. Autorizar cada consulta, mutation, media, export, búsqueda, job y caché; protección IDOR/BOLA y mass assignment. Invitado no edita ni accede a otros eventos o guest list. Soporte ve metadata mínima; acceso excepcional autorizado, motivado, MFA, limitado y auditado; sin impersonación silenciosa. Tests A/B incluyendo slugs, QR, archivos, exports y jobs. Cache-Control private,no-store para sensible; caché scoped por revisión y permisos; invalidación ante cambio. CDN sólo público; privados por gateway autorizado o firmas breves con revocación efectiva.
+
+## Editor y uploads
+No HTML/JS/CSS arbitrario; bloques tipados, escape contextual, allowlist de propiedades/URLs, sanitización rich text/SVG, CSP estricta, frame-ancestors, HSTS tras TLS, nosniff, Referrer-Policy, Permissions-Policy. Evitar eval, iframes y scripts arbitrarios. Media fuera del webroot, nombres aleatorios, MIME inspeccionado, tamaño/píxeles/duración/cuotas, cuarentena, re-encode de imágenes, quitar EXIF, SVG auditado o rasterizado, no zip bombs ni formatos activos. Sin fetch remoto arbitrario; si se agrega, prevención SSRF (privadas, metadata, DNS rebinding, redirects). Fuentes/audio/video con licencia y límites. Subidas de invitados autorizadas y moderadas.
+
+## Invitaciones/RSVP/QR
+Tokens >=128 bits CSPRNG, hash en reposo, no logs/referrer/analytics/OG; canje por cookie scoped y redirección. No consumir por GET de previsualizador de correo; confirmación explícita/OTP si corresponde. Expiración y revocación por petición; policy_version al cambio de privacidad, incluido ida/vuelta. QR independiente de enlace, opaco, un evento/entrada, uso atómico, sin PII, escáner autorizado y auditado, antireplay. RSVP valida cupos/deadline transaccional; evitar enumeración. CSV injection protegida; export con expiración.
+
+## Secretos/operación
+Fuera de document root y Git; acceso mínimo, rotación, config dev/test/prod separada, backups cifrados con llaves separadas. Mercado Pago/SMTP nunca frontend. Auditoría actor/acción/objetivo/resultado/fecha/correlación y diff redactado, logs sin PII ni tokens, retención. Alertas acceso, abuso, cambios, pagos, backups y cuotas. Dependencias fijadas, SBOM, SAST, secrets y auditoría de dependencias, parches. TLS, DB mínimo privilegio, fail closed ante fallas. Backup restaurado y rollback.
+Repositorio público confirmado: prohibido subir datos reales, secretos, claves, credenciales o dumps.
+
+## Privacidad
+Minimización/finalidad, avisos anfitrión/invitado, consentimiento cuando aplique, baja de recordatorios, acceso/rectificación/supresión/exportación y retención. No marketing con invitados sin autorización separada. Alergias opcionales y sensibles con control mínimo y eliminación. Fotos de menores: consentimiento cuando corresponda, moderación y privacidad por defecto. Métricas agregadas, tracking individual deshabilitado por defecto. Revisar normativa de cada mercado LATAM (incluida Ley 25.326 Argentina), transferencias, términos, facturación y menores con asesoría. Nada privado en OG, sitemaps, agenda pública ni logs. Revocación y purga no pueden recuperar capturas ni garantizar desindexación inmediata.
+
+## Matriz
+| Riesgo | Evidencia obligatoria |
+|---|---|
+| IDOR entre clientes | Negativos por API/media/export/job |
+| Bypass de pago | Entitlement server-side, requests falsas denegadas |
+| Webhook falso/replay/monto | Firma, API, dedupe, locks, conciliación |
+| XSS editor/SVG | Escape, CSP, allowlist, fuzzing |
+| CSRF/sesión | Cookies, token, rotación, MFA, origen |
+| SSRF/ejecución upload | No fetch arbitrario, cuarentena, MIME, fuera webroot |
+| Robo de token | Hash, TTL, revoke, OTP, logs limpios |
+| Fuga SEO/cache | crawler, OG, media, cambios privacidad |
+| Abuso recursos/email | cuotas, rate limits, supresión y presupuestos |
+| Fraude admin | separación de roles, MFA, step-up y auditoría |
+| Pérdida | restore cifrado probado y simulacro |
+
+Evidencia 0.3.0: 1.920 aserciones puras locales. No hay pruebas de penetración, autenticación, DB, middleware o archivos. Resolver policy_version en persistencia; no reutilizar snapshots antiguos.

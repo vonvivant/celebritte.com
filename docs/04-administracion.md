@@ -1,0 +1,26 @@
+# 04 — Administración y precios
+
+Panel /admin separado de /app, MFA obligatorio, RBAC granular, CSRF, expiración, auditoría y step-up; la ruta no es una protección. Cliente: eventos, editor, invitados, privacidad, facturación, exportación.
+
+| Módulo | Capacidades |
+|---|---|
+| Dashboard | Usuarios activos/verificados, eventos por estado/plan, cohortes/conversión, ingresos brutos/netos y devoluciones, alertas |
+| Usuarios | Buscar/paginar/filtrar, estado y fechas, planes/conteos, verificación legítima, suspender/reactivar, revocar sesiones, roles y solicitudes de datos; no secretos |
+| Eventos | Propietario/estado/plan/vigencia, moderación/despublicación; acceso privado excepcional auditado |
+| Precios | CRUD versionado de planes, adicionales, moneda, vigencia, límites, activar/desactivar sin código |
+| Publicaciones gratuitas | Flag global y reglas/planes/cupones/cupos; derecho interno auditado; por defecto deshabilitar hasta configuración explícita |
+| Cupones | Fijo/porcentaje, ámbito, vigencia, usos, cupos, 100%, auditoría |
+| Pagos | Órdenes, estados, reembolsos, contracargos, conciliación y CSV seguro |
+| Catálogo | Diseños, revisiones, categorías, fuentes, licencias, preview, retirar |
+| CMS/SEO | Páginas/artículos, traducciones, meta tags, canonical, redirects, sitemaps, IndexNow |
+| Remember | SMTP enmascarado, plantillas, colas, reintentos, supresiones, alertas, cuotas |
+| Seguridad | MFA, roles, sesiones, auditoría, eventos, incidentes |
+| Soporte | Tickets, privacidad, motivo/trazabilidad |
+| Operaciones | Mantenimiento, health, cron, backups, flags, límites |
+
+## Modelo de precios
+Pago por evento + adicionales confirmado. Essential/Premium/Exclusive son nombres propuestos, no definitivos. Duración, renovaciones, cupos, medios, correo, módulos, moneda y publicación gratuita configurables. LATAM requiere precios por moneda/mercado y capacidades verificadas del proveedor. Usar entero en unidades menores de la moneda, no float. No inventar importes. Fecha de vigencia UTC; quote inmutable con moneda, impuestos, prestaciones, descuento, versión y vencimiento; al vencer recalcular con consentimiento. Órdenes vigentes y compras aprobadas no cambian por cambio admin. Cupones reservados/consumidos atómicamente; 100% crea orden interna, no pago externo falso. No descuentos negativos ni combinaciones no autorizadas. Mostrar total y condiciones antes de pagar.
+
+Roles propuestos SUPERADMIN, FINANCE, CATALOG_EDITOR, SEO_EDITOR, SUPPORT, SECURITY_AUDITOR, OPS; separar lectura/escritura y PII. Motivo, confirmación, diff redactado y auditoría para cambios críticos; segunda aprobación cuando viable, no requisito imposible para operador único; step-up obligatorio. No impersonación silenciosa.
+
+Estado: panel aún no implementado. Debe pasar tests de acceso, precios versionados y revocaciones.

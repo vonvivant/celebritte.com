@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+find src tests -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
+php tests/publication_policy.php

@@ -1,0 +1,16 @@
+# 05 — Mercado Pago y publicación
+
+Checkout Pro hospedado propuesto; comprobar contrato y disponibilidad por país/cuenta (Orders o Preferences, no mezclarlos), monedas, impuestos, comisiones y métodos. Separar sandbox/prod. No almacenar tarjetas ni CVV. LATAM no implica una única cuenta que cobre legalmente en todos los mercados; habilitar país/moneda sólo tras verificación.
+
+1. Cliente autenticado elige evento propio, plan y extras; permiso, quote server-side, price_version, cupón, moneda y cupos. Orden snapshot única; lock para evitar doble compra accidental.
+2. Crear orden remota con referencia local única, metadata mínima y clave idempotente estable por intento; reutilizarla en retry. Validar redirect HTTPS de proveedor autorizado; persistir respuesta sin secretos.
+3. Retorno muestra estado consultado al servidor, nunca habilita por query; polling acotado.
+4. Webhook: firma conforme producto, headers y canonical exactos, timestamp/replay, comparación constante, método/cuerpo/rate limit. Inbox durable deduplicado; éxito sólo tras aceptación durable. Payload no acredita pago; invalidaciones auditadas sin secretos.
+5. Worker consulta API oficial; validar recurso, referencia, merchant/cuenta, entorno, monto, moneda, estado final y orden. Desconocido/mismatch -> REVIEW. Pendiente no concede.
+6. Transacción/lock: registrar pago único, estado, entitlement único y outbox, cupón; retry no duplica derecho, correo o cobro. Si intención explícita de publicar, validar revisión y permiso; si no conservar borrador con derecho. Flujo gratuito interno separado con autorización, límites y auditoría.
+7. Conciliación periódica, backoff, dead-letter, alertas, estado autoritativo y transiciones válidas; webhook viejo no revierte devolución.
+8. Reembolso/contracargo auditado, suspensión/revocación según política contractual, preservar exportación/retención. Duplicados reales a revisión finanzas. Reembolso con permiso, MFA, límite saldo; consultar resultado.
+
+## QA
+Aprobado, pendiente, rechazado, expirado, cancelado, devolución parcial/total, contracargo, timeout ambiguo, doble clic y concurrencia, firma falsa o monto incorrecto, cuenta/moneda/entorno equivocado, replay, out-of-order, retorno falso, crash/retry, cambio precio, cupón concurrente, vencimiento y revocación. Cero publicación sin derecho y cero concesión duplicada; sandbox y pruebas controladas antes de producción; aprobación financiera y rollback.
+El núcleo sólo consume derecho activo confiable; no verifica pagos ni concede derechos. Integración, ledger y sandbox pendientes.

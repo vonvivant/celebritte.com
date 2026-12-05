@@ -1,0 +1,16 @@
+# 10 — QA y operaciones
+
+Unit dominio/validadores; integración MariaDB real con migraciones/transacciones/concurrencia; contratos HTTP, webhook, SMTP fixtures; E2E demo/editor/registro OAuth/checkout sandbox/publicación/RSVP/admin; visual/a11y por plantilla e idioma; aislamiento/privacidad, carga con sintéticos, SAST/DAST autorizado, secrets y dependencias. No ataques a terceros ni datos reales en QA. Safari iOS, Chrome Android, Firefox y Edge, móvil/escritorio. Evidencia por commit/entorno/versión/salida; no declarar aprobado sin ejecutar.
+
+## Release
+Entornos aislados, laboratorio local si no hay recursos adicionales. Hostinger compartido: preflight en plan real, procedimiento 14. Instalación, config sin secretos, permisos, cron, TLS, PHP/DB, build, migraciones, health y rollback. Build reproducible, lockfiles, SBOM, checksums. No .env/dumps/.git/claves en webroot. CI según presupuesto; runner local reproducible no depende de Actions pago. Expand/contract, backup previo, mantenimiento, smoke HTTP/pago/email y monitoreo. No migración irreversible sin prueba.
+
+Backups cifrados DB/media/config no secreta, retención/acceso mínimo, copia separada, restore y consistencia. RPO 24h/RTO 4h son propuestas pendientes, billing/outbox reconciliar para reducir pérdida lógica. Alertas colas, SMTP, webhooks, divergencia pago, cuota, errores, latencia, backup. Incidentes: contener, revocar, evidencia mínima, corregir, restaurar, evaluar notificación legal, postmortem. Mantenimiento con webhook durable o error para retry y conciliación. Llaves separadas, logs sin PII.
+
+## NO-GO
+Críticos/altos abiertos, aislamiento roto, bypass pago, secretos expuestos, privados indexados, restore no probado, TLS/MFA admin ausente, pagos inconciliados, correo sin cuotas, assets sin licencia, menos de 310 diseños aprobados, idiomas o métodos de login faltantes. Excepciones menores con propietario, mitigación, fecha y aceptación explícita.
+
+Registro autoritativo: 12; IDs históricos previos a 0.2.0 no reutilizados como nuevos bugs. Mantener CHANGELOG, SECURITY, CONTRIBUTING, ADR, OPENAPI, INSTALL, RUNBOOK y QA junto al código; últimos cinco pendientes cuando corresponda.
+
+## Evidencia 0.3.0
+PHP 8.4.24 local: bash scripts/test.sh, lint dos archivos y 1.920 aserciones aprobadas tras renombrar namespace. Pruebas puras, no MariaDB, HTTP, E2E, OAuth, pagos, cron, correo, restauración ni hosting real. GitHub se usa como repositorio de código; no despliegue ni CI remoto verificado.

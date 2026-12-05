@@ -1,0 +1,31 @@
+# 01 — Producto y reglas comerciales
+
+## Actores
+Visitante: catálogo, SEO, demos y editor de prueba con fixtures y cuotas. Cliente: cuenta verificada, perfil, múltiples eventos/borradores, compras, configuración y publicación. Colaborador: permiso explícito por evento y capacidad (diseño, invitados, agenda, check-in), sin billing/publicación salvo concesión. Invitado: acceso público o concesión; RSVP, agenda, sugerencias musicales y álbum según módulos, sin cuenta global obligatoria. Admin: roles separados de soporte, catálogo, SEO, finanzas, seguridad y superadmin.
+
+## Conversión
+1. Catálogo indexable, demo real editable con datos ficticios sin registro; sin correo ni QR real.
+2. Editor completo gratis en borrador; cuenta para guardar, cuotas de borradores/tamaño/tiempo/tráfico configurables y aviso previo.
+3. Preview privada con todos los módulos simulables; nunca efectos externos ni exposición de datos. Preview compartible ficticia con marca de agua es propuesta, no publicación real.
+4. Publicar muestra plan, vigencia, prestaciones, precio final, moneda, impuestos aplicables, adicionales, visibilidad y condiciones. Confirmación explícita.
+5. Orden calculada por servidor; derecho de publicación tras pago verificado o flujo interno de publicación gratuita/cupón 100% habilitado por admin. No falsificar pago externo.
+6. Publicación de revisión inmutable; editar borrador y actualizar publicación durante vigencia sin cobrar por compartir ni por cada enlace. Pago no hace público automáticamente el evento.
+7. Despublicar, reanudar si derecho vigente, cambiar privacidad, archivar, exportar y borrar según retención. Vencimiento comunicado, renovación configurable; no borrar automáticamente recuerdos por deuda.
+
+Modelo confirmado: pago por evento + adicionales; vigencia, cuotas y publicaciones gratuitas configurables en admin. LATAM, ES/EN/PT. Planes, moneda inicial y precios concretos pendientes; marca blanca y profesionales futuros, sin suscripción obligatoria no acordada. No custodiar fondos de regalos: enlaces/datos propios del anfitrión con advertencias.
+
+## URL y privacidad
+- /miusuario: perfil público opt-in o vista autenticada del dueño. /miusuario/mi-evento: invitación canónica. /app/eventos/{id}: privado. /i/{token}: canje con sesión limitada, redirección a URL limpia; no indexar ni referrer. /admin: administración. /plantillas/{slug}, /guias/{slug}, /eventos/{tipo}, /precios, /demo/{slug}: comercial.
+- Slug ASCII normalizado, minúsculas, límites, unicidad transaccional; reservar rutas de sistema/idiomas y marcas, evitar suplantación. No email como slug; alias/redirect sólo si no revela contenidos, no reciclar inmediatamente.
+- Público: acceso anónimo tras publicar; perfil e indexación opt-in independientes, lista de invitados jamás pública.
+- Privado: dueño, colaboradores y personas autorizadas; contraseña opcional no demuestra identidad individual.
+- Sólo invitación: credencial individual/familiar, revocable y expirable, OTP opcional para evitar reenvíos; token reenviable no garantiza identidad. Hash en reposo, no logs; sesión scoped; validar vigencia y revocación en cada petición.
+- Borrador/suspendido/vencido no disponible para terceros; invalidar acceso, colas, archivos y caché. 404 genérico si revelar existencia es sensible.
+
+## Experiencia
+Antes: Save the Date, RSVP individual/familiar, acompañantes, preferencias alimentarias opcionales, mapas/transporte, calendario, LookBook manual, Soundtrack y votos, regalos, encuestas, trivia, tareas y proveedores.
+Durante: QR, SeatMap, menú digital, DJ, juegos, sorteos, pantalla de mensajes, álbum moderado.
+Después: agradecimientos, Memories, exportación, cápsula del tiempo, sitio conmemorativo y aniversario opcional.
+Profesionales: múltiples clientes, duplicación, permisos, marca blanca, dominios y marketplace por fases. Sin IA en ningún módulo.
+
+Estado 0.3.0: sólo política pura de publicación; no existen rutas HTTP, demos, editor ni pagos implementados.

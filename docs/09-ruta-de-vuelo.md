@@ -1,0 +1,36 @@
+# 09 — Ruta de vuelo
+
+Fases por dependencias y gates, no promesas de calendario. Cada fase: documentación, comentarios útiles, migraciones, pruebas, amenazas, deuda, commit y push verificado. Rama principal sin force push; PR si requiere protección.
+
+| Fase | Entregables | Gate |
+|---|---|---|
+| F0 Fundaciones | Repo, marca, licencias, ADR, Hostinger, entornos, config segura, runner local/CI, amenazas y legal | Preflight reproducible, sin secretos, plan backup |
+| F1 Identidad/tenancy | Registro email + Google + Microsoft, MFA admin, verificación, recuperación, /usuario, roles, rutas reservadas, multievento | A/B aislamiento, sesión, OAuth negativo, recuperación/admin |
+| F2 Studio y demo | Esquema/renderer, editor guiado/avanzado, bloques, media, preview aislada, 12 diseños piloto | Responsive, XSS/uploads, borradores inaccesibles, sin efectos |
+| F3 Publicación/privacidad | Revisiones, permisos, tokens, perfiles, tres visibilidades, RSVP/cupos | Matriz, revocación, cambio privacidad/cache/noindex, concurrencia |
+| F4 Admin/billing | Usuarios, precios, planes/adicionales/vigencias, publicaciones gratuitas, cupones, sandbox MP, inbox/outbox, conciliación, derechos/reembolsos | Cero bypass o doble derecho; replay/monto y precio histórico |
+| F5 Integraciones y catálogo | Remember, Maps, ICS, música, LookBook, CMS/SEO, traducciones ES/EN/PT; lotes internos 40/100/210/310 | 310 diseños aprobados y editables, idiomas completos, licencias, pruebas integraciones |
+| F6 Lanzamiento comercial | QA integral, preflight real, restauración, pagos por país habilitado, operación/rollback, SEO comercial | TODOS los gates, cero críticos/altos y cero bloqueo de lanzamiento |
+| F7 Gestión y recuerdos | SeatMap, QR, álbum, juegos, encuestas, agenda, presupuesto, exportación, TimeCapsule | Concurrencia QR, privacidad fotos/menores, carga, moderación, retención |
+| F8 Profesionales y expansión | Colaboradores, marca blanca, dominios, directorios, referidos, marketplace; crecer hacia 1000 páginas útiles | Aislamiento y contratos, pagos, QA SEO, límites/gasto |
+
+La decisión explícita de 310 plantillas desde el primer día comercial reemplaza la propuesta anterior de lanzamiento con 40. Se admiten pilotos privados sin comercialización antes de 310. ES/EN/PT y los tres métodos de registro también son gate, no extras futuros. Pagos e integración legal por mercados verificados; LATAM no significa habilitar cobros en países no autorizados.
+
+## Aceptación global
+AC01 demo anónima sintética sin correo/QR real.
+AC02 A crea múltiples eventos, B no accede a ninguno privado ni archivos.
+AC03 edición gratuita; no publicar/compartir real sin derecho vigente adquirido o gratuito autorizado; derecho sólo evento comprado.
+AC04 pago separado de privacidad; cambios invalidan acceso/cache; indexación opt-in pública.
+AC05 revocación impide acceso posterior incluyendo media.
+AC06 admin versiona precio; nueva quote usa nueva versión, orden/compra vigente no cambia; rol sin permiso recibe 403.
+AC07 admin lista usuarios con paginación; sin contraseñas/tokens.
+AC08 pago sandbox válido concede una vez; falso/pendiente/inconsistente no concede.
+AC09 Remember respeta zona horaria, cancelación, consentimiento, bajas, cuotas y dedupe.
+AC10 310 diseños aprobados, responsive, totalmente editables, sin código arbitrario ni IA; demos aisladas.
+AC11 SEO/OG/sitemap sólo contenido autorizado; canonical y landings diferenciadas.
+AC12 backup cifrado restaurado, rollback ensayado, logs redactados y alertas.
+AC13 ES/EN/PT en web, editor, emails y catálogo; errores/consentimientos localizados; locale/hreflang coherente.
+AC14 OAuth Google/Microsoft e email verificados; sin toma de cuenta por coincidencia de email.
+AC15 administración configura duración y publicación gratuita con autorización, cupos y auditoría.
+
+Estado 0.3.0: F0 parcial, repo inicializado, núcleo de F3 anticipado y probado localmente. Pendiente preflight Hostinger, entorno, backup, rama protegida, ADRs, identidad, DB y todas las capas web. No despliegue. Próximo bloque: entorno reproducible, migraciones e identidad/tenancy.

@@ -1,0 +1,30 @@
+# 12 — Deuda técnica y bloqueantes
+
+2026-12-05. P0 bloquea lanzamiento; P1 bloquea módulo indicado. No son vulnerabilidades observadas en aplicación inexistente. No cerrar sin evidencia.
+
+| ID | Prioridad | Tarea / riesgo | Evidencia |
+|---|---|---|---|
+| DT-001 | P0 | Remoto y protección de rama | Repo y escritura confirmados; verificar push y protección, sin force push |
+| DT-002 | P0 | Hostinger PHP 8.5/MariaDB y entornos | Preflight TLS, permisos, secretos fuera root, cron, límites |
+| DT-003 | P0 | Identidad, MFA y sesiones | Login, verificación, recuperación, fijación, revocación, rate limit |
+| DT-004 | P0 | Tenancy persistente | Migraciones/FK, A/B API/media/export/jobs |
+| DT-005 | P0 | Concesión invitado | CSPRNG/hash/canje/expiry/revoke/policy_version; replay e ida/vuelta |
+| DT-006 | P0 | HTTP y media | Bypass, IDOR, caché, OG, 404 y revisión |
+| DT-007 | P0 | Billing/publicación atómica | Sandbox, firma, monto/moneda, replay, concurrencia, contracargos |
+| DT-008 | P0 | Backups | Restore real, RPO/RTO, rollback |
+| DT-009 | P0 | Admin/precios | RBAC/MFA/versionado/auditoría/tests |
+| DT-010 | P0 | Editor/media | Schema, XSS, SVG, cuota, cuarentena, EXIF |
+| DT-011 | P0 | Remember lanzamiento | Outbox, retry, consentimiento/baja, tz, dedupe |
+| DT-012 | P0 | SEO base y CMS | Meta tags, canonical, sitemap, privados excluidos, auditoría; 1000 páginas crecimiento |
+| DT-013 | P0 | Demo gratuita | Fixtures, sin correo/invitado real, cuota |
+| DT-014 | P0 | 310 plantillas lanzamiento | 310 aprobadas, edición completa, licencias, responsive |
+| DT-015 | P0 | Integraciones lanzamiento | Maps/calendario/audio/LookBook, licencias y límites |
+| DT-016 | P0 | Legal/retención/incidentes | Políticas por mercado, canal privado, borrado comprobado |
+| DT-017 | P1 | CI/versiones | Runner reproducible PHP 8.5 y futura DB; CI no obligatorio si evidencia local |
+| DT-018 | P0 | ES/EN/PT | Cobertura de traducciones, locale, hreflang, correo y QA |
+| DT-019 | P0 | Google/Microsoft OIDC | Firma/issuer/aud/nonce/PKCE y pruebas de takeover/linking |
+| DT-020 | P0 | LATAM billing/localización | Matriz país/moneda/cuenta, precios/impuestos y contratos habilitados |
+| DT-021 | P0 | Marca/dominio | Registro, DNS/TLS y antecedentes marcarios comprobados |
+| DT-022 | P0 | Publicación gratuita y duración admin | Derechos internos auditados, cupos/expiración/revocación, no pago falso |
+
+Parcial: núcleo puro (1.920 aserciones), repo accesible con permiso push. DT-005/006 siguen abiertos; faltan persistencia y HTTP. Catálogo cero implementado. DT-001 no cerrar hasta validar rama y política de protección. Ninguna aprobación de producción.

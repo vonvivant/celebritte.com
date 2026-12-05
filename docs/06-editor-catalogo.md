@@ -1,0 +1,58 @@
+# 06 — Studio, catálogo y experiencia
+
+## Motor de plantillas
+JSON declarativo versionado validado cliente/servidor: template_id, schema_version, theme y typography tokens, assets licenciados, sections[], layouts por breakpoint, bindings, animations, accessibility, visibility y defaults. Bloques con ID estable, tipo registrado, propiedades tipadas, constraints, children y acciones permitidas. Nada de ejecución arbitraria. Migraciones reproducibles, conservar revisiones y preview; no actualizar publicado sin consentimiento. Separar datos de evento de diseño. Exportar/importar sólo esquema validado y recursos autorizados; nunca secretos o guest list.
+
+Modo guiado y avanzado: drag/drop accesible, agregar/eliminar/duplicar/reordenar, propiedades, undo/redo, autosave CAS, historial/restauración, duplicar y desde cero, móvil/tablet/escritorio, preview fiel al renderer. Editar texto, fuentes/peso/espaciado/tamaño, posición/márgenes, color, fondos/degradados/texturas, foto/video/crop, marcos/iconos/capas, botones, animación, sobre/sello, música y secciones. Ajustes por breakpoint con límites; contraste, teclado, reduced-motion y audio tras gesto con pausa/volumen. Sin HTML/JS/CSS arbitrario ni IA.
+
+Bloques: portada, sobre, monograma, texto, foto, galería, video, fecha, countdown, mapa, agenda, dress code, LookBook, música, playlist, RSVP, regalos, FAQs, compartir, mensajes, QR, mesa, menú, encuesta, trivia, álbum, agradecimiento, cápsula del tiempo. Preview simulado separado de operaciones reales. Colaboración con permisos/revisiones/conflictos; inicialmente CAS y aviso de conflicto o editor activo.
+
+## Catálogo obligatorio al lanzamiento: 310 diseños base
+| Familia | Cantidad |
+|---|---:|
+| Botánicas y naturales | 20 |
+| Florales y románticas | 20 |
+| Lujo y elegancia | 20 |
+| Minimalistas y modernas | 15 |
+| Vintage y retro | 15 |
+| Cinematográficas | 10 |
+| Viajes y aventuras | 10 |
+| Fantasía y cuentos | 10 |
+| Infantiles | 25 |
+| Gaming y tecnología | 10 |
+| Deportes | 10 |
+| Musicales | 10 |
+| Religiosas | 10 |
+| Corporativas | 10 |
+| Estacionales y festivas | 15 |
+| Old Money | 5 |
+| Rococó y barroco | 5 |
+| Renacimiento | 5 |
+| Mitología griega | 5 |
+| Japonesa y oriental | 5 |
+| Mediterránea | 5 |
+| Provenza francesa | 5 |
+| Tropical y caribeña | 5 |
+| Medieval y reinos | 5 |
+| Astrología y zodíaco | 5 |
+| Steampunk | 5 |
+| Cyberpunk y futurismo | 5 |
+| Comics y pop art | 5 |
+| Disco y años 80 | 5 |
+| Rock, jazz y blues | 5 |
+| Circo y carnaval | 5 |
+| Argentina y tradiciones regionales | 5 |
+| Acuarelas artísticas | 5 |
+| Arquitectura y geometría | 5 |
+| Editorial de alta costura | 5 |
+| **Total** | **310** |
+
+Entregas internas acumulativas 12/40/100/210/310. NO lanzamiento comercial hasta 310 aprobadas, incluso si editor y pagos ya funcionan. No contar variantes de color ni traducciones como diseños base. Cada uno con nombre original, layout/animación/estética propia, demo sintética, ficha SEO, preview móvil/escritorio, accesibilidad, render tests, inventario/licencias. No copiar marcas, ilustraciones o contenidos de referencias. Objetivos adicionales 250+ familias tipográficas licenciadas, 150+ paletas, 60+ entradas, 100+ transiciones, 500+ fondos/texturas, 1.000+ iconos/adornos, 100+ sobres; cargar sólo fuentes/recursos necesarios.
+
+## Definition of done
+- Esquema válido, IDs y assets únicos/referenciados, responsive 320–1440px, teclado, contraste, reducción de movimiento.
+- Todos los elementos editables mediante controles soportados, sin codificar nombres/fechas de clientes.
+- Comparación visual, rendimiento, XSS, enlaces, derechos de fuentes/audio/media.
+- Demo sin efectos reales; preview auténtico separado de publicación.
+- Ficha original con title, description, canonical, OG, contenido diferencial y CTA; traducciones ES/EN/PT revisadas; no duplicados por color.
+- Contador de catálogo cuenta sólo diseños aprobados con evidencia. Estado 0.3.0: cero plantillas funcionales.
