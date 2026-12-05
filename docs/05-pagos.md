@@ -14,3 +14,6 @@ Checkout Pro hospedado propuesto; comprobar contrato y disponibilidad por país/
 ## QA
 Aprobado, pendiente, rechazado, expirado, cancelado, devolución parcial/total, contracargo, timeout ambiguo, doble clic y concurrencia, firma falsa o monto incorrecto, cuenta/moneda/entorno equivocado, replay, out-of-order, retorno falso, crash/retry, cambio precio, cupón concurrente, vencimiento y revocación. Cero publicación sin derecho y cero concesión duplicada; sandbox y pruebas controladas antes de producción; aprobación financiera y rollback.
 El núcleo sólo consume derecho activo confiable; no verifica pagos ni concede derechos. Integración, ledger y sandbox pendientes.
+
+## Actualización 0.4.0
+Sin cambios en contrato de Mercado Pago. DDL events incluye lifecycle, visibility y policy_version, pero no ledger, revisión ni entitlement: no habilitar publicación mediante actualización directa de lifecycle. Billing sigue P0.

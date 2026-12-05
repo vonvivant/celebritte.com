@@ -27,3 +27,6 @@ Marca Celebritte, celebritte.com; repositorio https://github.com/vonvivant/celeb
 - Ley 25.326: https://www.argentina.gob.ar/normativa/nacional/64790/actualizacion
 
 Las decisiones aquí prevalecen sobre propuestas previas. No se verificaron capacidades del hosting, mercado de pagos ni registro del dominio en esta migración.
+
+## Actualización 0.4.0
+Decisiones técnicas provisionales: slug ASCII 3–30, tokens hex minúscula de 64 caracteres (32 bytes aleatorios), digest SHA-256 binario, Argon2id inicial 64 MiB/3/1, IDs BINARY(16) aleatorios y fechas UTC. Calibrar, revisar política email normalizado y rutas, probar MariaDB antes de aceptar. Sin cambios a las nueve decisiones de negocio.

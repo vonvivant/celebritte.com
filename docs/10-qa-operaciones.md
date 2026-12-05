@@ -14,3 +14,6 @@ Registro autoritativo: 12; IDs históricos previos a 0.2.0 no reutilizados como 
 
 ## Evidencia 0.3.0
 PHP 8.4.24 local: bash scripts/test.sh, lint dos archivos y 1.920 aserciones aprobadas tras renombrar namespace. Pruebas puras, no MariaDB, HTTP, E2E, OAuth, pagos, cron, correo, restauración ni hosting real. GitHub se usa como repositorio de código; no despliegue ni CI remoto verificado.
+
+## Actualización 0.4.0
+Evidencia 0.4.0: PHP 8.4.24 CLI; lint de cuatro PHP nuevos, 143 aserciones identidad y 1.920 publicación (2.063). Hashes Git de archivos probados cotejados con árbol remoto. Preflight local falló como previsto por versión y cuatro extensiones (pdo_mysql, mbstring, intl, curl); Argon2id, openssl, fileinfo y sodium presentes. No MariaDB ni ejecución DDL; sin evidencia de HTTP, CI, hosting, SMTP, OAuth, pagos, concurrencia o restauración. Ejecutar preflight por separado del runner unitario.

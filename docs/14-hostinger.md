@@ -18,3 +18,6 @@ No asumir resultados ni realizar cambios en servidor desde este documento.
 
 ## Gate
 Inventario firmado/registrado, versiones y cuotas reales, estrategia de aislamiento, cron probado, TLS/DNS, DB integración y restore. Si no cumple, adaptar arquitectura al plan antes de publicar.
+
+## Actualización 0.4.0
+Ejecutar `php scripts/preflight.php` por CLI en un entorno autorizado. Reporta sólo OK/MISSING, no secretos. Exige PHP >=8.5, Argon2id, pdo_mysql, mbstring, intl, openssl, curl, fileinfo, sodium. Resultado local: cinco requisitos ausentes; NO representa Hostinger. Aún verificar PHP web, DB, cron, TLS, cuotas, SSH, aislamiento webroot, permisos y restore. No ejecutar 001 en producción.

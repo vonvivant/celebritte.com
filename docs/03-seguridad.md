@@ -38,3 +38,6 @@ Minimización/finalidad, avisos anfitrión/invitado, consentimiento cuando apliq
 | Pérdida | restore cifrado probado y simulacro |
 
 Evidencia 0.3.0: 1.920 aserciones puras locales. No hay pruebas de penetración, autenticación, DB, middleware o archivos. Resolver policy_version en persistencia; no reutilizar snapshots antiguos.
+
+## Actualización 0.4.0
+Primitivas implementadas y probadas: Argon2id, tokens CSPRNG con digest, slug estricto. Argon2id: 64 MiB, 3 pasadas, 1 hilo; evaluar memoria concurrente y abuso antes de fijar parámetros de producción. Longitud de password 12–1024 bytes sin NUL es límite técnico, no política completa por caracteres; falta blocklist y UX. No guardar tokens crudos. FK compuesta no garantiza membresía activa ni permisos. Tokens de sesión/identidad aún sin canje, rotación, bloqueo ni rate limit.

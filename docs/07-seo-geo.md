@@ -29,3 +29,6 @@ Integrar Policy::mayIndex en sitemap/robots y reglas OG. Validar URLs de entrada
 
 ## CMS
 Roles editor/revisor/publicador; borrador/revisión/programado/publicado/retirado; historial, preview, checklist, alertas duplicados, meta tags faltantes, enlaces rotos, canonical y traducciones. CTA demo/editor, métricas agregadas. Publicación por lotes revisados, no generar ciudades/keywords masivamente sin valor. Priorizar catálogo y landings transaccionales y guías útiles; investigar demanda y regionalismos (casamiento/boda/matrimonio, tarjeta/invitación/participación, evento/fiesta). Estado: CMS, páginas y meta tags no implementados.
+
+## Actualización 0.4.0
+ProfileSlug reserva es/en/pt, rutas SEO y de sistema. Ampliar reservas al implementar router y CMS; slugs dinámicos no pueden colisionar con nuevas rutas. Sin HTML/OG/sitemap implementados; mantener indexación deshabilitada por defecto.

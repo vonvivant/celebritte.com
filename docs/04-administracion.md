@@ -24,3 +24,6 @@ Pago por evento + adicionales confirmado. Essential/Premium/Exclusive son nombre
 Roles propuestos SUPERADMIN, FINANCE, CATALOG_EDITOR, SEO_EDITOR, SUPPORT, SECURITY_AUDITOR, OPS; separar lectura/escritura y PII. Motivo, confirmación, diff redactado y auditoría para cambios críticos; segunda aprobación cuando viable, no requisito imposible para operador único; step-up obligatorio. No impersonación silenciosa.
 
 Estado: panel aún no implementado. Debe pasar tests de acceso, precios versionados y revocaciones.
+
+## Actualización 0.4.0
+La migración incluye estado de usuario y locale, base para futuras consultas de administración. Todavía no hay roles de administrador, MFA, listado ni CRUD de precios; no conectar panel a tablas sin política de autorización y auditoría.

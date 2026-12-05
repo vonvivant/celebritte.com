@@ -15,3 +15,6 @@ Curación humana por anfitrión/admin, dress code, paletas sugeridas/reservadas,
 
 ## Otros
 WhatsApp mediante acción explícita de compartir enlace; automatización oficial futura sólo si proveedor/costos/opt-in/plantillas aprobados. Sin scraping ni SMS inicial. QR, álbum, mesas, marketplace por fases y permisos. Regalos por enlace anfitrión, no custodia terceros. Estado: integraciones pendientes; demo no despacha trabajos reales. Tokens fuera de referrer/logs/analítica.
+
+## Actualización 0.4.0
+Tokens de identidad preparados únicamente como primitiva/DDL; no existen verificación por email ni recuperación enviadas. No activar correos o OAuth hasta completar rate limit, consumo atómico, configuración privada y pruebas. Remember, música, LookBook, mapas y calendarios sin cambios.

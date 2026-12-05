@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-05
+- Primitivas de identidad: Argon2id, tokens CSPRNG/digest y validación de perfiles.
+- Migración 001 inicial para nueve tablas; no ejecutada.
+- Preflight CLI, runner actualizado, 143 aserciones nuevas y 1.920 existentes aprobadas localmente.
+- Documentación completa sincronizada; 26 tareas de deuda registradas. No desplegable.
+
 ## 0.3.0 — 2026-12-05
 - Marca definitiva Celebritte y repositorio vonvivant/celebritte.com; importación de snapshot, no del historial Git local original.
 - Namespace del núcleo y tests actualizado a Celebritte; 1.920 aserciones locales con PHP 8.4.24.

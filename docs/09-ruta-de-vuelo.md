@@ -34,3 +34,6 @@ AC14 OAuth Google/Microsoft e email verificados; sin toma de cuenta por coincide
 AC15 administración configura duración y publicación gratuita con autorización, cupos y auditoría.
 
 Estado 0.3.0: F0 parcial, repo inicializado, núcleo de F3 anticipado y probado localmente. Pendiente preflight Hostinger, entorno, backup, rama protegida, ADRs, identidad, DB y todas las capas web. No despliegue. Próximo bloque: entorno reproducible, migraciones e identidad/tenancy.
+
+## Actualización 0.4.0
+F0 y F1 parciales: preflight CLI, primitivas y DDL inicial; 2.063 aserciones locales. Próximo bloque: validación DDL en MariaDB aislada, configuración externa segura, repositorios PDO con consultas acotadas por workspace, alta transaccional y pruebas A/B. No cerrar F0/F1 ni gates F3/F6.

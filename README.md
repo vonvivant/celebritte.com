@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.3.0 — 2026-12-05. Fundaciones parciales. No desplegable.**
+**Versión 0.4.0 — 2026-12-05. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -22,6 +22,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Contrato de publicación](docs/13-contrato-publicacion.md)
 - [Preflight Hostinger](docs/14-hostinger.md)
 - [Internacionalización](docs/15-i18n.md)
+- [Identidad y tenancy](docs/16-identidad-tenancy.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -38,3 +39,6 @@ El núcleo puro de publicación no acredita autenticación, DB, HTTP, integraci�
 
 ## Procedencia
 Importación revisada del proyecto local v0.2.0 (anteriormente Celebrélie, commit local 6b7394e0ccbbcb8e843c277bd76c5b6795e254f3). El historial remoto se inicializó por separado; no se afirma que el SHA local sea ancestro remoto. Las decisiones más recientes prevalecen. Confirmar registro de dominio y antecedentes marcarios antes del lanzamiento.
+
+## Actualización 0.4.0
+F0/F1: primitivas Credentials y ProfileSlug, preflight CLI y migración inicial de nueve tablas. Ejecutar `bash scripts/test.sh`; 2.063 aserciones locales (1.920 publicación + 143 identidad). `php scripts/preflight.php` debe aprobar en hosting; entorno local no cumple cinco requisitos. Migración sin ejecutar: no instalar en producción. Ver docs/16-identidad-tenancy.md.

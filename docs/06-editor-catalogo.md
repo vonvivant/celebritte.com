@@ -56,3 +56,6 @@ Entregas internas acumulativas 12/40/100/210/310. NO lanzamiento comercial hasta
 - Demo sin efectos reales; preview auténtico separado de publicación.
 - Ficha original con title, description, canonical, OG, contenido diferencial y CTA; traducciones ES/EN/PT revisadas; no duplicados por color.
 - Contador de catálogo cuenta sólo diseños aprobados con evidencia. Estado 0.3.0: cero plantillas funcionales.
+
+## Actualización 0.4.0
+Se conserva el gate de 310 diseños distintos, totalmente editables, ES/EN/PT. Este avance es de identidad/tenancy; catálogo sigue en cero diseños implementados y sin editor. No confundir perfiles o registros de evento con plantillas.

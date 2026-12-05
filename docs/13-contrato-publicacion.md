@@ -12,3 +12,6 @@ Grant es una decisión verificada, no parser de token. La política no autoriza 
 6. Transiciones transaccionales/CAS; revalidación de jobs, invalidar cachés. robots.txt no es control de acceso.
 
 Matriz: 5 lifecycle × 3 visibility × 2 derecho × 2 revisión × 2 opt-in × 2 política = 240 combinaciones; 8 aserciones = 1.920. Reloj fijo, expiración exacta, otro evento, scope incorrecto, revocación. Prueba pura, no criptografía/DB/concurrencia/HTTP.
+
+## Actualización 0.4.0
+DDL events permite modelar estados y policy_version; no contiene derechos de publicación ni revisión publicada. No construir EventState a partir de un campo lifecycle aislado, ni exponer rutas antes de implementar persistencia completa, autorización y contrato de revocación. Política pura no modificada.

@@ -29,3 +29,6 @@ Después: agradecimientos, Memories, exportación, cápsula del tiempo, sitio co
 Profesionales: múltiples clientes, duplicación, permisos, marca blanca, dominios y marketplace por fases. Sin IA en ningún módulo.
 
 Estado 0.3.0: sólo política pura de publicación; no existen rutas HTTP, demos, editor ni pagos implementados.
+
+## Actualización 0.4.0
+Primer paso técnico de perfiles: slug ASCII canónico de 3–30 caracteres, sin dobles guiones, con reserva de rutas comerciales/idiomas/sistema. No existe todavía registro, perfil HTTP ni editor; el requisito de múltiples eventos se refleja en el DDL propuesto.

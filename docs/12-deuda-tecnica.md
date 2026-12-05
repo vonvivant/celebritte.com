@@ -28,3 +28,15 @@
 | DT-022 | P0 | Publicación gratuita y duración admin | Derechos internos auditados, cupos/expiración/revocación, no pago falso |
 
 Parcial: núcleo puro (1.920 aserciones), repo accesible con permiso push. DT-005/006 siguen abiertos; faltan persistencia y HTTP. Catálogo cero implementado. DT-001 no cerrar hasta validar rama y política de protección. Ninguna aprobación de producción.
+
+## Actualización 0.4.0
+DT-001: push anterior verificado; rama main sin protección, sigue abierto. DT-002: preflight CLI parcial implementado; pendiente configuración segura y entorno real. DT-003: primitivas de password y tokens, sin flujo auth. DT-004: DDL con FK compuestas, pendiente ejecución y pruebas A/B. DT-019: identities issuer+subject en DDL, sin OIDC. No cerrar ninguna de estas tareas.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-023 | P0 | Validar 001 y migrador | MariaDB aislada, versión real, instalación limpia, recuperación de DDL parcial, FK negativas y rollback/restauración |
+| DT-024 | P0 | Calibrar Argon2id y protección de login | Prueba memoria/concurrencia en plan Hostinger, rate limit, dummy hash y no enumeración, política password por caracteres y blocklist |
+| DT-025 | P0 | Reservas de perfiles y email | Unicidad transaccional, inventario de rutas, alias/reciclado y política de normalización email revisada |
+| DT-026 | P0 | Consumo de identidad y sesiones | Atomicidad, TTL, revocación, purpose, reautenticación, rotación y expiración inactiva/absoluta |
+
+Total: 26 tareas registradas; ninguna de estas altas equivale a vulnerabilidad explotable verificada.

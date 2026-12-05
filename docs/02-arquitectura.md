@@ -34,3 +34,6 @@ Publicación y privacidad independientes; revisión publicada + derecho activo +
 /api/v1/events, /events/{id}/draft, /preview, /publish, /unpublish, /visibility, /guests, /invites, /rsvp, /media, /orders, /billing/webhooks/mercadopago, /admin/plans, /admin/prices, /admin/users, /admin/audit. POST/PATCH/DELETE para mutaciones, CSRF en cookie, JSON validado, errores sin trazas, paginación y límites. Webhook autenticación propia. OpenAPI y ADR al implementar.
 
 Estado: src/Publication/Policy.php contiene enums/snapshots inmutables y política pura, no middleware. Snapshots sólo de datos verificados y actuales. PHP 8.4.24 probado; 8.5 objetivo.
+
+## Actualización 0.4.0
+DDL inicial en database/migrations/001_identity_tenancy.sql: users, identities, workspaces, memberships, profiles, events, event_members, sessions, identity_tokens. Identificadores binarios, digest binario y FK compuestas en membresías/eventos. No hay repositorios PDO, transacciones de alta, enforcement de estados, migrador ni conexión ejecutada. El modelo conceptual permanece como objetivo; tablas faltantes se incorporan con migraciones separadas.

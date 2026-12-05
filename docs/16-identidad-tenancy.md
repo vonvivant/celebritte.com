@@ -1,0 +1,24 @@
+# 16 — Identidad y tenancy: primer incremento
+
+Estado 0.4.0, código puro y DDL borrador, no desplegable.
+
+## Primitivas
+Credentials::hashPassword usa Argon2id con 65536 KiB, 3 pasadas, 1 hilo, sal aleatoria PHP. El límite de 12–1024 bytes sin NUL no reemplaza una política humana por caracteres y contraseñas comprometidas. Verify acepta Argon2id y rechaza entradas inválidas; requiere hash confiable de BD. El endpoint futuro debe limitar intentos antes de calcular hashes y usar estrategia contra enumeración con dummy hash; calibrar consumo bajo carga. No loguear secretos; SensitiveParameter no sustituye redacción de logs.
+
+issueToken produce 64 caracteres hex minúsculos a partir de 32 bytes aleatorios; tokenDigest valida sintaxis y devuelve 32 bytes SHA-256. Persistir sólo digest BINARY(32). No reutilizar tokens para otros propósitos; comparar/consultar sin exponer bearer. Consumo único y atómico, expiry, revocación y scope deben implementarse por separado.
+
+ProfileSlug exige ASCII minúscula 3–30, alfanumérico en extremos, guiones simples, rutas reservadas. No normaliza ni decodifica inputs; router debe rechazar ambiguos y DB imponer unicidad. Antes de añadir rutas reservar nombres, no reutilizar perfiles borrados sin política.
+
+## Migración 001
+Nueve tablas InnoDB, IDs BINARY(16), UTC DATETIME(6), collation de slugs ASCII binaria, email_key binaria (normalización pendiente), OIDC issuer/subject compuesto, perfiles vinculados a membresía, eventos a propietario del workspace y colaboradores a evento y membresía del mismo workspace. Estado inicial DRAFT/PRIVATE/noindex. FK impiden referencias cruzadas inconsistentes pero no verifican rol activo, propiedad real, MFA o estado de usuario. No conceden derechos de publicación. No contiene tabla admin, entitlements o revisiones.
+
+No ejecutar en producción. DDL puede hacer commits implícitos. Usar base desechable y sin datos reales; registrar versión del motor, SQL mode, permisos y salida, probar instalación desde cero, duplicados, FK cruzada, expiración y fallo parcial. Plan de restauración antes de migración sobre datos. No repetir automáticamente un DDL parcial. Migrador versionado, checksums y lock pendientes.
+
+## Próximo contrato de aplicación
+Alta email: validar y normalizar según política explícita, hash fuera de transacción breve, insertar usuario/workspace/membresía OWNER/perfil en una sola transacción, emitir token y outbox, verificar antes de publicar. Si falla unicidad, revertir sin revelar email. PDO con prepared statements nativos y excepciones; resolver workspace desde sesión y membresía activa, nunca desde petición sin autorización.
+OAuth: verificar issuer/audience/nonce/PKCE/firma; no vincular por coincidencia email, reauth y consentimiento; guardar issuer+subject. MFA admin obligatorio antes de panel.
+Sesión: rotar token al login/elevación, cookies seguras, CSRF, expiración inactiva y absoluta, revocación. Reset: consumir atómicamente sólo token vigente de propósito correcto y revocar sesiones. No registrar valores bearer.
+Eventos: crear sólo como DRAFT/PRIVATE, FK + autorización por request, permiso específico por evento, no confiar en workspace enviado; pruebas A/B API/media/export/jobs y locks.
+
+## Evidencia
+PHP 8.4.24 local: 143 aserciones identidad (password, formato, tokens, slugs) + 1.920 de publicación. No son pruebas criptográficas de aleatoriedad, integración DB, autorización HTTP, ni auditoría ASVS. Preflight CLI local no cumple PHP 8.5, pdo_mysql, mbstring, intl y curl. No se ejecutó SQL. DT-023 a DT-026 abiertos.
