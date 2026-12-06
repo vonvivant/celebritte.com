@@ -39,3 +39,6 @@ Recuperación interna lista para integrar entrega segura, no existe SMTP/outbox 
 
 ## Actualización 0.11.0
 CalendarInvitation genera enlaces de alta voluntaria Google Calendar, Outlook.com y Microsoft 365, y contenido RFC 5545 .ics para Apple Calendar y clientes compatibles; UTC, UID estable por evento, DTSTAMP, SEQUENCE, escape y folding. El fragmento email ES/EN/PT ofrece cuatro botones; requiere integración SMTP/outbox y endpoint ICS real con autorización/revalidación, Content-Type text/calendar y descarga. No afirmar aceptación por proveedores hasta pruebas reales de sus interfaces. Sin OAuth para agregar evento: el invitado decide. Exportación de privados queda bloqueada hasta diseñar entrega autorizada; no incluir token bearer en URLs externas ni revelar PII. QR local para tarjeta física, sin API externa. Ver 23.
+
+## Actualización 0.12.0
+Rate limiter cubre emisión/consumo de verificación y recuperación, no SMTP/outbox, invitaciones ni calendario. Deben existir cuotas de envío, dedupe, enfriamiento por destino y control de abuso independiente; no almacenar bearer o dirección de email cruda en contadores. El gate no envía correo ni protege integraciones aún.

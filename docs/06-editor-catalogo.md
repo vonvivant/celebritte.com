@@ -80,3 +80,6 @@ Reset protege la identidad futura del dueño de borradores; no crea editor, plan
 
 ## Actualización 0.11.0
 Agregar a Studio: panel Vista previa al compartir (metadatos independientes por perfil y evento) y Crear tarjeta (tipografía, colores, fondos, fotos, distribución, nombre y fecha; reutilizar diseño del evento). HTML inicial con estilo fijo y dos ratios digitales, tres formatos físicos nominales y QR embebido; falta sistema de bloques editable, PDF clicable/impresión, exportación PNG acompañada de link, márgenes, sangrado y QA. Los 310 diseños de invitación web siguen obligatorios; tarjetas no cuentan como diseños adicionales del catálogo. Ver 23.
+
+## Actualización 0.12.0
+Sin cambios al Studio o las tarjetas. El gate de identidad no sustituye cuotas de uploads, exportación QR/PDF, render, demo o catálogo, que deberán diseñarse por separado. Se mantienen 310 plantillas editables y prestaciones base de compartir.

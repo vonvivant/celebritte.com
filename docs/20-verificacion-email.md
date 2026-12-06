@@ -46,3 +46,6 @@ RESET_PASSWORD es propósito independiente y TTL inicial 30 min; VERIFY_EMAIL ma
 
 ## Actualización 0.11.0
 El bloque de email de invitación y calendarios es distinto de VERIFY_EMAIL. No incluir calendario ni tarjetas en mensajes de seguridad, ni reutilizar tokens. La entrega segura de verificación sigue pendiente; este incremento no ejecutó SMTP ni outbox.
+
+## Actualización 0.12.0
+AuthThrottle define verify_issue (global/IP/cuenta normalizada) y verify_consume (global/IP, sin usar bearer como identificador). Aplicar antes de emisión/consulta y cualquier coste de entrega. Aún no integrado; falta lookup de destino confiable, cuotas SMTP, reenvío y pruebas HTTP/DB. No exponer si existe cuenta ni el motivo de cuota.

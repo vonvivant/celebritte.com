@@ -58,3 +58,6 @@ F1 parcial: recuperación interna con revocación global asociada al reset, adap
 
 ## Actualización 0.11.0
 Anticipado F2/F3/F5 por requisito de usuario: núcleo de sharing, tarjetas HTML y calendario. Agregar gate comercial de metadata individual, tarjetas editables y exportables digital/física, QR escaneable, email con calendarios y entrega privada autorizada. F1 sigue abierta (rate limit, sesiones HTTP, outbox y demás). No confundir anticipación de módulos con fases completadas. Próximos: integración real de renderer/media/ICS/QR, diseño editable/PDF y grants privados; continuar seguridad F1 y MariaDB.
+
+## Actualización 0.12.0
+F1 parcial: gate centralizado AuthThrottle y store local de servidor único con evidencia de concurrencia. Pendientes integración obligatoria antes de Argon2id en todos los endpoints, IP/proxy confiable, métricas, calibración, carga y almacenamiento real Hostinger. Siguiente: transporte de sesión seguro, revocación de cuenta, outbox y autorización persistente; continuar gates de DB. Sharing permanece anticipado y parcial; no cerrar F1 ni F2/F3/F5.

@@ -58,3 +58,6 @@ PasswordResetStore/PasswordReset y PdoPasswordResetStore experimental usan users
 
 ## Actualización 0.11.0
 Nuevo módulo Sharing: ShareMetadata consume snapshots confiables y genera head; InvitationCard renderiza fragmentos HTML y usa QrPngEncoder; LocalQrEncoder adaptador opcional Endroid 6.x/GD no instalado; CalendarInvitation genera ICS y enlaces/fragmento email. Sin DDL nuevo. Futura persistencia versionada de metadatos por perfil/revisión de evento, imagen aprobada y dimensiones, preferencia de indexación, card design y evento/UID/sequence/fecha UTC/zona IANA. Routes /media/share/{perfil}[/{evento}]/{asset}.jpg y /{perfil}/{evento}/calendar.ics son contratos, no rutas activas. Exigir autorización y revalidación en HTTP, exportación, jobs y media; no usar snapshot del cliente.
+
+## Actualización 0.12.0
+Módulo Security: AuthThrottle genera reglas ordenadas global/IP/cuenta mediante HMAC; FixedWindow transición pura; FileRateLimitStore usa archivo JSON local preaprovisionado, flock sobre lock estable, escritura temporal/fsync/rename. No nueva migración ni servicio externo; un único host/sistema de archivos local compartido por workers, no arquitectura multi-host. Bootstrap debe configurar clave privada, ruta segura y reloj; router deberá invocar gate antes de operaciones de identidad. Ver 24.

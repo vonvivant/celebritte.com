@@ -29,3 +29,6 @@ PasswordReset consume el token y revoca todas las sesiones del usuario en la mis
 
 ## Actualización 0.11.0
 Tarjetas públicas no usan bearer de sesión en URL, QR, metadata ni enlaces externos. Exportación privada futura exige autorización y grants separados, sin reutilizar sesión de cliente. No cambió el servicio de sesiones; rate limiter y transporte HTTP pendientes.
+
+## Actualización 0.12.0
+AuthThrottle incorpora política login global/IP/cuenta. Caller futuro debe invocarla antes de candidate/Argon2id y denegar ante false o fallo. Dummy hash permanece complementario; no garantiza timing uniforme. No se cambió PasswordSession ni se incorporaron cookies, inactividad, MFA, revocación de cuenta o HTTP. Ver 24.

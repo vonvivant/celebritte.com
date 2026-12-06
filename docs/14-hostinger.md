@@ -42,3 +42,6 @@ Recuperación experimental usa PDO MySQL dedicado de runtime, autocommit, prepar
 
 ## Actualización 0.11.0
 Nuevo módulo Sharing puro y adaptador QR experimental. Composer y GD no disponibles localmente; verificar extensiones y PHP 8.5 en hosting, fijar Endroid 6.x y transitivas mediante lockfile, auditar dependencias y licencias, probar memoria y escaneo antes de habilitar. Media social propia fuera de webroot con gateway autorizado, HTTPS canónico, sin API QR de terceros. Endpoint ICS pendiente. No se instalaron paquetes ni desplegó.
+
+## Actualización 0.12.0
+Store de cuotas de un solo host requiere directorio local preaprovisionado fuera de webroot/repositorio, 0700, quota.lock estable y quota.json 0600; clave HMAC externa 32 bytes aleatorios. No crear estado automáticamente ni resetear en tráfico. Validar paths reales, padres, propietario, ACL, flock/rename/fsync y capacidad bajo PHP 8.5/FPM; no usar en NFS o múltiples nodos sin evidencia. No activar endpoints ante falla. Ver 24 para procedimiento y recuperación. No se probó hosting real.

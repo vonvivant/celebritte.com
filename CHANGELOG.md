@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0 — 2026-12-06
+- Gate AuthThrottle, transición FixedWindow y almacén FileRateLimitStore de servidor único, HMAC, límites y fallo seguro.
+- 91 aserciones nuevas aprobadas, incluidas 16 operaciones concurrentes locales con 8 permitidas y 8 denegadas; lint y hashes cotejados.
+- Documentación completa revisada, contrato de cuotas y deuda técnica. Sin endpoints, pruebas Hostinger/carga ni despliegue.
+
 ## 0.11.0 — 2026-12-06
 - Núcleo ShareMetadata para perfiles y eventos, meta tags sociales individuales y separación compartir/indexar.
 - Tarjetas HTML clicables y de impresión con QR mediante encoder local; adaptador Endroid experimental sin dependencia instalada.

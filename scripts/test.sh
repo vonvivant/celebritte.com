@@ -11,4 +11,5 @@ php tests/email_verification.php
 php tests/password_session.php
 php tests/password_reset.php
 php tests/sharing.php
+php tests/rate_limit.php
 php scripts/migration-plan.php

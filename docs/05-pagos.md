@@ -38,3 +38,6 @@ La recuperación invalida sesiones anteriores, pero no modifica pagos, derechos 
 
 ## Actualización 0.11.0
 Compartir, tarjetas y calendario no crean un entitlement. Para un evento real público, el núcleo exige Policy::isLive (PUBLISHED, derecho activo, revisión publicada) más PUBLIC; no cobrar por cada tarjeta, QR o enlace. Demo sintética separada prevista. Enlace de tarjeta no sustituye validación de derecho/privacidad en destino. No cambia integración Mercado Pago.
+
+## Actualización 0.12.0
+El rate limiter actual sólo cubre acciones de identidad enumeradas, no checkout, pagos, callbacks o webhooks. No compartir estos presupuestos con Mercado Pago ni bloquear notificaciones legítimas indiscriminadamente. Billing requiere límites y dedupe propios. Sin cambios de entitlement o precios.

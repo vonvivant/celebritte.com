@@ -43,3 +43,6 @@ PasswordReset añade recuperación interna separada de verificación y sesión, 
 
 ## Actualización 0.11.0
 Meta tags de perfil exigen cuenta activa/verificada y opt-in público según snapshot del servidor; indexOptIn y política separados aún sin columnas/flujo. Tarjetas y calendario no autentican ni sustituyen autorización del dueño. Rutas y asociación de imagen, pertenencia y revisión deben verificarse en persistencia; no confiar en flags cliente. Sin modificaciones a identidad.
+
+## Actualización 0.12.0
+AuthThrottle prepara control previo para login, registro, verificación y reset, independiente de los permisos de workspace. El gate no modifica los servicios ni sus adapters, y aún no está conectado a un caller HTTP; no afirmar protección efectiva de login. IP confiable, EmailKey, HMAC y cuotas. Ver 24.

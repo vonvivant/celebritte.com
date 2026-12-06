@@ -51,3 +51,6 @@ Decisiones provisionales 0.10.0: recuperación por contraseña sólo para usuari
 
 ## Actualización 0.11.0
 Decisiones del usuario: Open Graph y descripción/imagen individual por perfil y evento; tarjetas físicas QR y digitales con vínculo integrado; email con agregar a calendarios Google/Outlook/Apple y otros. No extra premium. Propuestas iniciales: digital 9:16/1:1 (raster objetivo 1080×1920/1080×1080), físico 90×50, 50×90, 100×150 mm nominales; imagen OG 1200×630; QR local con Endroid 6.x/GD (dependencia aún no instalada ni fijada, https://github.com/endroid/qr-code); público live inicial y privado pendiente de mecanismo autorizado. Referencia ICS RFC 5545 https://www.rfc-editor.org/rfc/rfc5545 . No cambia modelo comercial, 310 plantillas ni idiomas.
+
+## Actualización 0.12.0
+Decisiones provisionales 0.12.0: global 120/min; por IP/cuenta 15 min: login 20/8, register 8/4, reset_request y verify_issue 8/3, reset_consume y verify_consume 15/sin cuenta previa. IPv6 /64, IPv4-mapped unificado. Ventana fija, HMAC con clave independiente 32 bytes, 4096 buckets, máximo archivo 1 MiB, espera lock acotada a 100 ms nominales. Store local de un host; no Redis ni DB nuevos. Revisar carga, disponibilidad, política de abuso y calibración antes de aceptar. Sin cambios comerciales.

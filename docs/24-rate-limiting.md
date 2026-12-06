@@ -1,0 +1,37 @@
+# 24 — Rate limiting de identidad
+
+Estado 0.12.0: componente interno y almacén de servidor único probado en filesystem local. Sin endpoints ni integración efectiva con servicios de identidad. No desplegar.
+
+## Contrato y valores provisionales
+
+AuthThrottle recibe RateLimitStore, clave HMAC privada de 32 bytes y acción enumerada, IP confiable y email cuando corresponda. No aceptar IP ni acción arbitrarias desde formulario o header. Usar dirección de conexión o resolver proxy mediante lista de proxies confiables y pruebas de spoofing. EmailKey normaliza igual que registro/login; malformed o ausente comparte bucket inválido. IPv4-mapped se normaliza a IPv4, IPv6 se agrupa por /64. HMAC-SHA-256 separa scope global/acción/IP/cuenta, sin persistir IP o email crudos. Es seudonimización, no anonimización; proteger clave y datos.
+
+| Acción | IP/15 min | Cuenta/15 min |
+|---|---:|---:|
+| login | 20 | 8 |
+| register | 8 | 4 |
+| reset_request | 8 | 3 |
+| verify_issue | 8 | 3 |
+| reset_consume | 15 | — |
+| verify_consume | 15 | — |
+
+Global compartido: 120 por minuto. No bucket por bearer o token arbitrario. Aplicar antes de lookup/Argon2id/operaciones de entrega; especialmente reset consume aunque token sea válido sintácticamente. Un false o cualquier fallo debe impedir la operación. Respuestas uniformes, sin revelar dimensión ni existencia de cuenta, mensajes ES/EN/PT. No catch-and-continue. No es autenticación, no concede permiso ni reemplaza dummy hash, CSRF, MFA, límites de request o protección de infraestructura.
+
+FixedWindow usa segundos Unix y ventanas fijas alineadas, 60/900 segundos. Se cargan reglas en orden global, IP y cuenta; si una posterior deniega, los cargos previos se conservan; no asignar buckets posteriores tras denegación. Al alcanzar límite no aumentar contador. Caducados se eliminan al consumir; máximo 4096 buckets. Reloj hacia atrás, datos/reglas incoherentes y fallos de almacenamiento deniegan o lanzan error (caller fail-closed). Las ventanas fijas permiten ráfagas cerca del límite; no garantizan ventana deslizante ni control de concurrencia de Argon2id en ejecución. Un atacante puede provocar bloqueo global, de cuenta o de IP compartida; calibrar, aplicar controles de infraestructura, métricas y políticas de recuperación antes de lanzamiento. No afirmar defensa frente a DoS volumétrico o enumeración por timing.
+
+## Almacenamiento local
+
+FileRateLimitStore exige directorio privado preaprovisionado, 0700, fuera de webroot y repo; files quota.lock y quota.json 0600, inicializados exclusivamente en instalación limpia y autorizada, sin usuarios activos. Estado inicial JSON: {"last":0,"buckets":[]}. El lock vacío permanece estable (no reemplazarlo, truncarlo o borrarlo durante servicio). No recrear archivos ausentes automáticamente. Revisar realpath, todos los padres, ownership, ACL, enlaces, cuenta FPM y filesystem local; el adapter verifica permisos y enlaces finales pero no conoce las raíces HTTP ni protege frente a actor con mismo UID o padre no confiable. No usar rutas de cliente. Clave HMAC aleatoria generada fuera de request, privada, separada de secretos DB y SMTP; no registrar ni versionar.
+
+Al consumir: abrir lock privado, intentar LOCK_EX hasta 20 veces con 5 ms de espera; si no adquiere, error. Leer hasta 1 MiB de estado, validar JSON, transición pura con time() dentro de lock; escribir temporal exclusivo en mismo directorio, chmod 0600, fflush y fsync, rename atómico sobre estado. No truncar estado previo; liberar lock/limpiar temporal en finally. La atomicidad depende del filesystem real; fsync de archivo no acredita durabilidad del directorio ante power loss. Un crash puede dejar temporales; revisar fuera de tráfico bajo procedimiento controlado. No usar en NFS/cluster o varios hosts sin adapter compartido validado. Reemplazar clave, estado o lock durante tráfico puede eludir presupuestos y causar inconsistencias. Si falla el estado, reloj, disco o permisos, detener endpoints afectados, inspeccionar con acceso restringido, recuperar estado coherente bajo ventana operativa, sin reset ciego. Definir alertas, purga y retención de buckets/temporales; no exportar archivos a logs, backups públicos o analytics.
+
+## Evidencia reproducible
+
+Ejecutar php tests/rate_limit.php o bash scripts/test.sh. PHP CLI 8.4.24: lint de 3 PHP nuevos, suite y dependencia Registration; 91 aserciones aprobadas. Prueba de pcntl_fork con 16 procesos simultáneos sobre mismo archivo y presupuesto 8: 8 autorizados, 8 denegados, 0 errores. El test informa SKIP si pcntl no está disponible o se aproxima fin de ventana; no confundir skip con aprobación concurrente. Incluye normalización IPv4/IPv6/email, scopes, HMAC, límites, caducidad/capacidad, reloj, corrupción, archivo ausente, permisos, symlink, lock ocupado y reemplazo. Hashes Git de archivos locales y árbol remoto cotejados. 4.102 aserciones históricas no reejecutadas (4.193 acumuladas).
+
+## Gates pendientes
+
+1. Integrar gate de forma obligatoria en todos los endpoints de identidad, antes de lookup/hash/envío; tests HTTP negativos y ausencia de bypass. Configuración de proxy real, cuerpos y concurrencia.
+2. Probar Hostinger PHP 8.5/FPM, ownership/ACL, FS, lock/rename, cuotas, disco lleno, proceso muerto, reloj y recuperación; si varios hosts, store compartido atómico. No usar estado local no compartido.
+3. Calibrar con tráfico legítimo, NAT, IPv6, abuso distribuido, ráfagas y account-lockout malicioso; limitar carga de Argon2id/SMTP y DoS en infraestructura. Métricas/alertas sin PII y proceso de respuesta. No revelar existencia de cuenta ni dimensión bloqueada.
+4. Cuotas propias para SMTP, invitaciones, grants, media, QR/PDF, calendarios, pagos y otras operaciones. No extrapolar estos valores. Mantener DT-024/031/035/038/043/044 abiertas, y todas las decisiones comerciales previas.

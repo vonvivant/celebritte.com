@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.11.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
+**Versión 0.12.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -30,6 +30,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Autenticación y sesiones](docs/21-autenticacion-sesiones.md)
 - [Recuperación de contraseñas](docs/22-recuperacion-password.md)
 - [Tarjetas, compartir y calendario](docs/23-tarjetas-compartir-calendario.md)
+- [Rate limiting](docs/24-rate-limiting.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -73,3 +74,6 @@ F1: PasswordReset y PdoPasswordResetStore experimental, recuperación interna pa
 
 ## Actualización 0.11.0
 F2/F3/F5 (anticipado): ShareMetadata genera head HTML individual para perfil público y evento público activo; separa compartir de indexar. InvitationCard renderiza tarjetas HTML clicables 9:16 y 1:1 y formatos físicos nominales 90×50, 50×90, 100×150 mm con QR local mediante puerto. CalendarInvitation genera Google/Outlook.com/Microsoft 365/ICS y bloque de email ES/EN/PT. 1.538 aserciones nuevas en PHP 8.4.24 y QR sintético escaneado; 2.564 históricas no reejecutadas (4.102 acumuladas). LocalQrEncoder experimental requiere GD y Endroid 6.x fijado/auditado; no instalado. No HTTP, editor, exportación PDF, ruta de imagen/ICS ni SMTP. Tarjetas/calendario privados requieren entrega autorizada pendiente. Ver docs/23-tarjetas-compartir-calendario.md. No desplegar.
+
+## Actualización 0.12.0
+F1: AuthThrottle, FixedWindow y FileRateLimitStore incorporan presupuestos por acción/IP/cuenta y global, HMAC-SHA-256 y persistencia local con lock estable y reemplazo atómico de archivo. 91 aserciones nuevas aprobadas en PHP 8.4.24, incluida concurrencia real de 16 procesos (8 permitidos, 8 denegados). 4.102 históricas no reejecutadas (4.193 acumuladas). Componente interno sin integración HTTP ni protección del login público acreditada; almacenamiento single-host pendiente de validación Hostinger y carga. Ver docs/24-rate-limiting.md. No desplegar.

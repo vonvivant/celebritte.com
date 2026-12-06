@@ -53,3 +53,6 @@ Reset usa conexión runtime DML con autocommit y transacción propia, descartar 
 
 ## Actualización 0.11.0
 Sharing no agrega DDL ni toca conexión o ledger. Persistir metadata/card design/asset approval/fecha/UID/sequence mediante futuras migraciones revisadas. La dependencia opcional Endroid/GD requiere instalación reproducible y auditoría antes de producción.
+
+## Actualización 0.12.0
+Store local de cuotas no agrega DDL ni usa cuenta DB; clave HMAC separada de credenciales y ruta privada preaprovisionada. No guardar clave/estado en repo o webroot, no compartir con otros sitios, no inicializar sobre estado existente. Rotación/migración de estado requiere procedimiento controlado. Si Hostinger no cumple semántica single-host/local, diseñar adapter atómico compartido.

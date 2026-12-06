@@ -53,3 +53,6 @@ Recuperación interna de contraseña para cuentas activas verificadas con contra
 
 ## Actualización 0.11.0
 Requisito obligatorio, incluido sin extra premium para eventos habilitados: pestaña Vista previa al compartir por perfil/evento (título, descripción, imagen, preview y control de indexación independiente); herramienta Crear tarjeta con digital clicable (web/PDF interactivo, no JPG enlazable) y física QR. Presets nominales 90×50, 50×90, 100×150 mm; digital 9:16 y 1:1, exportación raster objetivo 1080×1920/1080×1080. Email de invitación con Agregar al calendario (Google, Outlook.com, Microsoft 365, Apple/ICS y compatibles). Núcleo HTML/ICS implementado para eventos públicos live; editor, PDF, entrega privada y SMTP pendientes. No confundir QR de enlace con Pass de check-in.
+
+## Actualización 0.12.0
+Nuevo componente interno de límites de solicitudes para registro, login, recuperación y verificación, con valores provisionales. No hay formularios públicos habilitados. Debe evitar abuso sin excluir usuarios legítimos (IP compartidas, NAT, bloqueos provocados), con respuestas uniformes localizadas. Las tarjetas, calendarios, 310 plantillas y modelo comercial permanecen vigentes.

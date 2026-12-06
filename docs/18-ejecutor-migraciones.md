@@ -58,3 +58,6 @@ Sin modificación de 001, runner ni ledger. El adaptador de sesiones depende de 
 
 ## Actualización 0.11.0
 Sharing no altera 001, runner ni ledger. No se ejecutó SQL o migración real en este incremento. Metadatos, configuración de tarjetas y calendario necesitarán migraciones separadas revisadas antes de integración persistente.
+
+## Actualización 0.12.0
+Sin cambios en 001, runner o ledger; limitación de intentos usa archivo local, no migración SQL. No se reejecutaron pruebas de migración ni DB real. Gates de estructura y recuperación siguen abiertos.

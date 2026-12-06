@@ -40,3 +40,6 @@ Recuperación no cambia el alta ni crea sesión. Cuenta elegible requiere contra
 
 ## Actualización 0.11.0
 Perfil público e indexación son decisiones independientes del alta. El generador ShareMetadata exige cuenta activa/verificada y opt-in público para perfil, y snapshot de evento live PUBLIC para invitaciones públicas. Resolver pertenencia y permiso de exportación por separado, sin usar datos del cliente como autoridad. No modifica alta ni OwnerDraftAccess.
+
+## Actualización 0.12.0
+El futuro registro HTTP debe invocar AuthThrottle::allow('register', peer confiable, email) antes de lookup y Argon2id, y bloquear ante false/error. Presupuestos provisionales global/IP/cuenta; no confiar en IP proporcionada por cliente ni exponer motivo de denegación. El servicio Registration aún no tiene caller integrado; antienumeración, cuotas de recursos y DB real pendientes.

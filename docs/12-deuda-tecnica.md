@@ -115,3 +115,13 @@ DT-012/015 avanzan con generadores puros de metadata y calendario; DT-006/010 si
 | DT-042 | P0 | Invitaciones email y calendario | SMTP/outbox, enlaces Google/Outlook reales, ICS Apple/otros, endpoint seguro, fecha/zona/UID/SEQUENCE y cancelaciones, consentimiento y entrega privada autorizada sin token en URLs externas |
 
 Total: 42 tareas registradas. 1.538 aserciones nuevas y escaneo sintético, sin cierre de bloqueantes. No se avanzó en rate limiter en este incremento; sigue priorizado en F1.
+
+## Actualización 0.12.0
+DT-024/031/035/038 avanzan con gate y store local de cuotas, no integrados a HTTP. No cerrar antienumeración, fuerza bruta o protección de recursos por pruebas de componente. DT-001 y bloqueantes DB/hosting permanecen.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-043 | P0 | Integración obligatoria del gate y abuso | Todos los endpoints antes de lookup/hash/entrega, proxy confiable, límites por cuerpo y concurrencia, errores genéricos fail-closed, métricas sin PII, pruebas A/B y carga; evitar lockout provocado |
+| DT-044 | P0 | Almacenamiento y operación de cuotas | Verificar FS local/ACL/ownership, permisos/locks/rename en Hostinger y FPM, capacidad, rotación HMAC y reloj, crash/disk-full, recuperación controlada y alertas; si multi-host, store compartido atómico y tests |
+
+Total: 44 tareas registradas. 91 aserciones nuevas aprobadas con concurrencia local; ningún bloqueante cerrado. Ver 24.

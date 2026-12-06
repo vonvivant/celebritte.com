@@ -48,3 +48,6 @@ Reset de contraseña no concede rol admin ni sustituye recuperación MFA. Soport
 
 ## Actualización 0.11.0
 Prever configuración editorial de fallback de marca, presets de tarjetas, límites de texto/imagen/exportación y auditoría de cambios de visibilidad; no permitir acceso admin silencioso a contenido privado. Personalización de meta tags y tarjetas es prestación base, no extra premium. El panel de usuario tendrá controles de vista previa y Crear tarjeta; UI, precios y panel admin siguen pendientes.
+
+## Actualización 0.12.0
+Los límites iniciales son constantes técnicas, no configurables aún por panel. Futuro control de parámetros con validación/rangos, auditoría y cambio versionado; no exponer identificadores HMAC, secretos ni datos de intentos individuales a operadores sin necesidad. No resetear cuotas en caliente, ni usar el gate como rol o MFA. Métricas agregadas y alertas pendientes.

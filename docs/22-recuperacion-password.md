@@ -30,3 +30,6 @@ Antes de abrir: probar 001 real y permisos; expiración exacta, token usado/revo
 
 ## Actualización 0.11.0
 Las invitaciones por correo y el calendario no comparten flujo ni token RESET_PASSWORD. No exponer tokens de recuperación en tarjeta, QR, URL pública ni meta tags. La cola de recuperación, rate limit y SMTP siguen pendientes. No se modificó ni reejecutó la suite de reset.
+
+## Actualización 0.12.0
+AuthThrottle define reset_request (global/IP/cuenta) y reset_consume (global/IP). Invocar antes de lookup y hashing de nueva contraseña incluso si token de formato válido no existe; no usar token como bucket. Aún sin caller HTTP, entrega, cuotas SMTP, notificación ni DB real. No declarar fuerza bruta resuelta. Ver 24.
