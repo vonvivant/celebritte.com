@@ -44,3 +44,6 @@ Primitivas implementadas y probadas: Argon2id, tokens CSPRNG con digest, slug es
 
 ## Actualización 0.5.0
 Nuevas barreras: realpath fuera de raíces, archivo regular privado (sin permisos de grupo/otros), tamaño acotado, campos exactos y DSN local con allowlist, rechazo de secretos vacíos/NUL, errores sin detalle del proveedor. Padres confiables y ACL/propiedad a comprobar; la ruta webroot debe ser la real. No loguear objetos/config/args; __debugInfo y bloqueo de serialize reducen exposiciones accidentales, no protegen reflection/var_export. PDO sin consultas emuladas/múltiples ni persistencia; conexión real no verificada. Drift/ledger FAILED o APPLYING detiene plan, no reintento ciego. Roles DB separados (app DML y migrador DDL), credenciales externas distintas, secretos no compartidos. Ver 17.
+
+## Actualización 0.6.0
+SHA-256 fijo antes de lock; APPLYING antes del DDL; fallos quedan FAILED o APPLYING si no se confirma transición. No retry automático. Lock cooperativo; cambios externos, ledger adulterado y permisos excesivos siguen fuera de su garantía. Comparar nombres no valida columnas, FK ni restricciones. Adaptador sin prueba real; no usar en producción ni exponer por HTTP. Ver 18.

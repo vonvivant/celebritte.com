@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.5.0 — 2026-12-05. Fundaciones parciales. No desplegable.**
+**Versión 0.6.0 — 2026-12-05. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -24,6 +24,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Internacionalización](docs/15-i18n.md)
 - [Identidad y tenancy](docs/16-identidad-tenancy.md)
 - [Configuración y migraciones](docs/17-configuracion-migraciones.md)
+- [Ejecutor de migraciones](docs/18-ejecutor-migraciones.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -46,3 +47,6 @@ F0/F1: primitivas Credentials y ProfileSlug, preflight CLI y migración inicial 
 
 ## Actualización 0.5.0
 F0/F1: nueva configuración JSON externa validada, conexión PDO local, probe CLI y planificador de migraciones SHA-256 de sólo lectura. `bash scripts/test.sh` incluye la nueva suite y el inventario. `php scripts/migration-plan.php` lista archivos y hashes, no consulta la DB ni ejecuta SQL. `php scripts/db-probe.php /ruta/privada/config.json /ruta/webroot` exige rutas reales autorizadas; ver docs/17-configuracion-migraciones.md. 41 aserciones nuevas aprobadas en PHP 8.4.24; 2.063 anteriores conservan evidencia histórica (2.104 acumuladas, no una corrida integral). Sin PDO MySQL/MariaDB local; no desplegar.
+
+## Actualización 0.6.0
+Ejecutor experimental de 001 con SHA-256 fijo, puerto MigrationBackend, adaptador PDO, lock y ledger persistente. `bash scripts/test.sh` incluye 98 aserciones nuevas con backend simulado; 2.104 históricas no reejecutadas (2.202 acumuladas). Sin CLI de aplicación ni SQL ejecutado contra MariaDB. Ver docs/18-ejecutor-migraciones.md. No desplegar.

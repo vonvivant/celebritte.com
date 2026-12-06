@@ -5,4 +5,5 @@ find src tests scripts -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
 php tests/publication_policy.php
 php tests/identity.php
 php tests/infrastructure.php
+php tests/migration_runner.php
 php scripts/migration-plan.php

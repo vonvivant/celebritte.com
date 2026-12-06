@@ -20,3 +20,6 @@ Evidencia 0.4.0: PHP 8.4.24 CLI; lint de cuatro PHP nuevos, 143 aserciones ident
 
 ## Actualización 0.5.0
 Evidencia 0.5.0: PHP CLI 8.4.24, lint de los cinco nuevos archivos PHP, 41 aserciones infraestructura (configuración válida/negativa, permisos, redacción, enlaces, plan de migraciones y driver ausente). Blobs de esos cinco archivos cotejados con hashes Git locales. 2.063 aserciones anteriores no reejecutadas en este incremento; total acumulado 2.104. No se probó conexión real, SQL mode del servidor, PDO options con driver, DDL, lock/ledger, CI ni Hostinger. `scripts/test.sh` incluye suites previas y nueva suite/plan; exigir corrida integral antes de gate. Ver 17 para prueba DB aislada.
+
+## Actualización 0.6.0
+Evidencia 0.6.0: PHP CLI 8.4.24, lint de MigrationRunner, PdoMigrationBackend, MigrationPlan y test; 98 aserciones fake aprobadas. Blobs locales/remotos de los tres nuevos PHP, MigrationPlan y 001 cotejados. Casos: aplicación, no-op, inventario incorrecto, fuente alterada, lock denegado, fallo antes de DDL, fallo en cada una de nueve sentencias, fallo de verificación/transición, drift y reintento bloqueado. 2.104 checks anteriores no reejecutados (2.202 acumulados). No se probó SQL real, GET_LOCK, autocommit, permisos, caída real ni restore. Sin PDO MySQL/MariaDB local ni CLI de aplicación.

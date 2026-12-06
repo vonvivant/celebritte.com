@@ -1,0 +1,2 @@
+# Migration hashes cover exact LF bytes.
+/database/migrations/*.sql text eol=lf

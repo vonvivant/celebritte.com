@@ -35,3 +35,6 @@ Contrato futuro de ejecutor: ledger persistente, lock por DB durante todo el pro
 
 ## Evidencia
 PHP 8.4.24 local: cinco nuevos archivos PHP pasaron lint y 41 aserciones infraestructura, incluyendo falta de PDO MySQL, permisos, redacción, serialización, paths, esquema JSON, checksum drift y ledger incompleto. Los 2.063 checks de 0.4.0 son evidencia previa, no se reejecutaron. No prueba MariaDB, driver real, DDL, restore, ACL del hosting ni conexión de red. DT-027/028 abiertos.
+
+## Actualización 0.6.0
+El contrato de ejecución tiene ahora MigrationRunner y PdoMigrationBackend experimentales: fuente SHA-256 fija, lock cooperativo, ledger persistente y rechazo de estados no APPLIED. Sin CLI de aplicación ni DB real probada. Ver 18. Probes existentes no aplican DDL.

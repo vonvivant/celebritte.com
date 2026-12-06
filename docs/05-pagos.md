@@ -20,3 +20,6 @@ Sin cambios en contrato de Mercado Pago. DDL events incluye lifecycle, visibilit
 
 ## Actualización 0.5.0
 Sin cambio en reglas de facturación y entitlement. La futura persistencia usará PDO parametrizado y transacciones; falta validar MariaDB y locks reales, no hay tablas billing/ledger ni API Mercado Pago. No habilitar publicación por el éxito de un probe de DB.
+
+## Actualización 0.6.0
+Ledger de schema no es ledger financiero ni acredita pago. Sin tablas de facturación, órdenes ni derechos. Futuras migraciones requieren revisión y pruebas reales.

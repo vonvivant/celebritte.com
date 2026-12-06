@@ -40,3 +40,6 @@ F0 y F1 parciales: preflight CLI, primitivas y DDL inicial; 2.063 aserciones loc
 
 ## Actualización 0.5.0
 F0/F1 parciales: configuración segura local, adaptador PDO, probe CLI, inventario y comparación pura de migraciones; 41 aserciones nuevas. Se conservan gates de F0/F1 y F6. Siguiente: laboratorio MariaDB autorizado, validar DDL 001/FK/SQL mode/charset, diseñar ledger persistente con lock y procedimiento de recuperación DDL, separar cuentas DDL/DML y probar runner. Después alta transaccional y pruebas A/B. No aplicar migraciones en producción ni declarar conexión validada.
+
+## Actualización 0.6.0
+F0/F1 parciales: ejecutor de 001, adaptador PDO experimental y pruebas simuladas. DT-028 avanza sin cerrarse. Próximo gate: MariaDB aislada autorizada, lock/ledger/DDL, estructura y recuperación; no habilitar CLI antes de evidencia. En paralelo, diseñar contratos de repositorios y alta sin afirmar integración.

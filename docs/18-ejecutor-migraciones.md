@@ -1,0 +1,45 @@
+# 18 — Ejecutor inicial y recuperación de migraciones
+
+Estado 0.6.0: experimental, sin CLI de aplicación, no desplegable. No ejecutar contra producción.
+
+## Contrato
+MigrationRunner::run recibe exclusivamente bytes de 001_identity_tenancy.sql del release autorizado. SHA-256 fijo: 4468a4e35610721c22e2fa866ba0bbc98c9f58f9fdb4f19dccbe7cd3bfdd0a04. No aceptar paths ni SQL de HTTP. La separación por punto y coma sólo es válida para esta fuente fijada y sus nueve CREATE TABLE sin semicolons internos. No es un parser SQL general. .gitattributes conserva LF. Nuevas migraciones requieren extensión explícita, revisión y pruebas; no editar la 001 aplicada.
+
+MigrationBackend es el puerto de orquestación. PdoMigrationBackend es el adaptador experimental para PDO MySQL/MariaDB, conexión dedicada con excepciones, prepared nativos, sin persistencia/reconexión y autocommit; no usar conexión del runtime. El caller debe cerrarla al terminar, incluso cuando se pierde lock. Requiere cuenta DDL separada y alcance mínimo.
+
+## Secuencia
+1. Validar SHA-256 y orden/número de sentencias antes de adquirir lock.
+2. Adquirir GET_LOCK por esquema (timeout 0). Verificar posesión mediante CONNECTION_ID; lock cooperativo en una instancia, no barrera contra otros clientes ni cluster. No ejecutar otras operaciones en la misma conexión.
+3. Si no existe celebritte_schema_ledger, sólo crear en esquema vacío visible. Si hay tablas preexistentes sin ledger, detener. No adoptar ni eliminar tablas automáticamente.
+4. Leer ledger ordenado; MigrationPlan exige prefijo APPLIED y hash idéntico. Si ya aplicada, verificar nombres de tablas y retornar false (sin DDL).
+5. Si pendiente, exigir sólo ledger en esquema; insertar APPLYING duradero antes de las nueve sentencias. Ejecutar secuencialmente y verificar nombres de tablas esperados (9 de dominio y ledger).
+6. Transición condicional APPLYING a APPLIED; ante excepción intentar FAILED si es posible; si el estado es ambiguo, conservar registro y detener. No forzar APPLIED ni reintentar DDL ciegamente.
+7. RELEASE_LOCK en finally. Si no se confirma liberación, cerrar conexión y revisar ledger. Errores del adaptador no deben llegar a usuarios ni logs sin redacción.
+
+## Límites conocidos / NO-GO
+- No probado contra MariaDB ni PDO MySQL; PHP 8.4.24 local sin driver.
+- La verificación de tablas NO verifica tipo, columnas, claves, constraints, CHECK, collation, motor o permisos. Incluso con nombres correctos podría existir schema incompatible o ledger adulterado. Validar definiciones antes de aceptar esquema.
+- GET_LOCK cooperativo, no excluye actores que ignoran lock. Asegurar ventana exclusiva y visibilidad del inventario completo, incluidas vistas y objetos adicionales según alcance. Confirmar instancia y permisos. No permitir reconexión.
+- DDL puede producir commits implícitos. No prometer rollback transaccional. Ledger APPLYING/FAILED significa intervención manual; error de liberación o resultado ambiguo exige inspección.
+- Sin CLI de aplicación. No ejecutar snippets ad hoc contra producción. Comandos existentes de inventario y conexión no aplican DDL.
+- Cuentas, autorización, migraciones posteriores, backups reales y despliegue pendientes.
+
+## Runbook de recuperación (laboratorio autorizado)
+Detener despliegue y nuevas escrituras; preservar evidencia redactada, hash del release, versión de motor, estado de ledger y schema real. Confirmar que la sesión anterior terminó y el lock está libre. No editar hash/estado para eludir bloqueo ni usar DROP automático. Comparar schema con definición revisada; restaurar copia consistente y verificar restore en entorno separado, o diseñar reparación explícita revisada por operador. Reanudar sólo tras aprobación y pruebas. En producción futura, preparar backup/restore y ventana antes de DDL; no asumir que restore de DB sola preserva archivos o ledger de pagos.
+
+## Matriz de aceptación pendiente
+| Caso | Resultado requerido |
+|---|---|
+| PHP 8.5 + PDO MySQL/MariaDB real | Config privada, native prepares, UTC, strict SQL mode |
+| Schema vacío aislado | Ledger y 9 tablas correctas, constraints y permisos verificados |
+| Dos conexiones | Una posee lock, otra no ejecuta DDL |
+| Segunda corrida | Sin DDL, estructura real validada |
+| DDL parcial, proceso muerto, desconexión | Bloqueo durable, no retry automático |
+| Fallo de transición o liberación | Estado inspeccionado, conexión cerrada, recuperación controlada |
+| Drift de hash/ledger y schema adulterado | Rechazo antes de publicar |
+| Roles runtime/migrador | DML no ejecuta DDL ni modifica ledger, DDL no es root |
+| Restore | Copia aislada restaurada, integridad demostrada |
+| CLI futura | Destino confirmado, backup/gates, sin HTTP ni secretos en args/logs |
+
+## Evidencia
+98 aserciones aprobadas con backend simulado en PHP 8.4.24: recorrido normal, no-op, inventario incorrecto, fuente alterada, lock denegado, fallo al iniciar, fallo en cada CREATE TABLE, fallos de verificación/finalización, drift y bloqueo de reintentos. Lint de 3 PHP nuevos y MigrationPlan. Los blobs probados, incluidos 001 y MigrationPlan, coinciden con los del árbol preparado en GitHub. No prueba sintaxis SQL del motor, lock real, DDL real, persistencia ni restore. DT-023/027/028/029/030 abiertas. Las 2.104 aserciones anteriores son evidencia histórica, no una nueva ejecución.

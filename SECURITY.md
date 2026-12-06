@@ -12,3 +12,6 @@ Nuevas primitivas: Argon2id con memoria inicial 64 MiB, 3 pasadas, 1 hilo (calib
 
 ## Actualización 0.5.0
 Configuración de DB sólo desde rutas confiables de bootstrap/CLI, fuera de webroot y repo, archivo regular sin enlace final, sin permisos group/other y máximo 16 KiB. El control depende de rutas reales correctas y padres/ACL confiables; no pretende resistir un actor local capaz de modificar esos padres. No volcar objetos ni argumentos de excepciones (var_export/reflection no son protegidos por __debugInfo); configurar zend.exception_ignore_args=On, display_errors=Off en producción. PDO MySQL local solamente, sin conexión persistente ni multi-statements, excepciones y prepared nativos. Probar driver y permisos antes de producción; TLS remoto no soportado. Migraciones sólo inventario/plan puro, no ejecutor.
+
+## Actualización 0.6.0
+El runner sólo acepta los bytes exactos de 001. El adaptador requiere conexión dedicada sin reconexión, autocommit y permisos DDL segregados. Lock cooperativo, no impide cambios externos. Verificación final sólo de nombres de tablas; estructura y permisos pendientes. No exponer por HTTP ni utilizar en producción. Cerrar conexión aun si RELEASE_LOCK falla; redactar errores PDO.

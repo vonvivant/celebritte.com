@@ -35,3 +35,6 @@ Primer paso técnico de perfiles: slug ASCII canónico de 3–30 caracteres, sin
 
 ## Actualización 0.5.0
 Sin modificación del modelo comercial, privacidad, editor gratuito, multievento ni requisitos de salida. Se incorporó infraestructura privada de base de datos; no hay alta de cuentas, rutas HTTP ni persistencia funcional todavía.
+
+## Actualización 0.6.0
+Sin cambios comerciales. Avance de infraestructura; no hay registro ni eventos operativos. 310 plantillas, ES/EN/PT, sin IA, demo gratuita, pago por publicación y privacidad por evento permanecen vigentes.

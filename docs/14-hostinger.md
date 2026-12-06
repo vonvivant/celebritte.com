@@ -24,3 +24,6 @@ Ejecutar `php scripts/preflight.php` por CLI en un entorno autorizado. Reporta s
 
 ## Actualización 0.5.0
 Nuevo probe CLI: `php scripts/db-probe.php /ruta/privada/config.json /ruta/webroot`; suministrar rutas reales confiables, nunca contraseña en argumentos. `php scripts/migration-plan.php` lista fuentes y SHA-256 sin DB. Config JSON fuera de webroot/repo, chmod 600, directorios padres/ACL seguros y owner correcto. Sólo localhost o 127.0.0.1; si plan usa host remoto, detener y diseñar TLS con CA y validación de identidad, no desactivar verificación. Probar PHP web/CLI, pdo_mysql, modo estricto, charset y UTC; probe aún no ejecutado con DB. Separar cuentas DML y DDL; no correr 001 en producción.
+
+## Actualización 0.6.0
+Sin comando de aplicación. Mantener `php scripts/migration-plan.php` como inventario sólo lectura y `db-probe.php` como probe. No ejecutar SQL sobre datos reales. Verificar GET_LOCK, conexión dedicada/autocommit, cuentas DDL/DML, visibilidad de schema, límites del hosting y restore aislado antes de CLI.

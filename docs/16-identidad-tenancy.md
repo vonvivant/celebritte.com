@@ -25,3 +25,6 @@ PHP 8.4.24 local: 143 aserciones identidad (password, formato, tokens, slugs) + 
 
 ## Actualización 0.5.0
 Nueva infraestructura permite preparar conexión PDO para repositorios futuros, pero no existe alta transaccional, consumo de tokens, queries de membresía ni pruebas A/B reales. Mantener contrato de identidad y DDL 001 sin modificaciones; validar en laboratorio aislado y no ejecutar sobre datos reales. Ver 17.
+
+## Actualización 0.6.0
+001 permanece byte a byte. El runner orquesta nueve CREATE TABLE, no implementa registro. Antes de repositorios/alta, validar estructura, FK cruzadas, unicidad, estados y restore en MariaDB aislada. Fake backend no acredita persistencia ni aislamiento.

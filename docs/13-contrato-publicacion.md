@@ -18,3 +18,6 @@ DDL events permite modelar estados y policy_version; no contiene derechos de pub
 
 ## Actualización 0.5.0
 El núcleo de publicación no cambia. PDO y planificador no resuelven derecho, revisión, grants o policy_version; la futura lectura debe obtener snapshots coherentes con autorización y revocación. No habilitar rutas por conexión SQL ni inventario aprobado.
+
+## Actualización 0.6.0
+001 no contiene derechos de publicación, revisiones ni grants. Runner y ledger no autorizan usuarios ni cambian política. No habilitar rutas por éxito de migración.

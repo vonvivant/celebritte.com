@@ -30,3 +30,6 @@ La migración incluye estado de usuario y locale, base para futuras consultas de
 
 ## Actualización 0.5.0
 Sin panel ni precios operativos aún. Configuración de conexión DB es exclusivamente de operaciones/bootstrap, no editable por un administrador comercial ni por campos HTTP. No presentar credenciales, rutas privadas o mensajes PDO en panel. Permisos administrativos y auditoría siguen P0.
+
+## Actualización 0.6.0
+Migraciones y ledger pertenecen a operaciones, no al administrador comercial. No ofrecer ejecución SQL o reparación en panel. Precios, usuarios, MFA y auditoría aún pendientes.

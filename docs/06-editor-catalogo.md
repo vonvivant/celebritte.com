@@ -62,3 +62,6 @@ Se conserva el gate de 310 diseños distintos, totalmente editables, ES/EN/PT. E
 
 ## Actualización 0.5.0
 Incremento de infraestructura sin cambios en Studio o catálogo: 310 diseños totalmente editables desde primer lanzamiento comercial, ES/EN/PT, sin IA. Catálogo funcional sigue en cero; no se agregaron plantillas.
+
+## Actualización 0.6.0
+Sin cambio en catálogo/editor. Cero diseños funcionales; 310 plantillas editables, licencias y traducciones ES/EN/PT permanecen como gate de lanzamiento.

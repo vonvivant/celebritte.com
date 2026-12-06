@@ -50,3 +50,13 @@ DT-001: rama main sigue sin protección. DT-002: configuración privada, PDO y p
 | DT-028 | P0 | Ledger y ejecutor seguro | Lock exclusivo, registro APPLYING/APPLIED/FAILED persistente, checksum, DDL parcial, restore, no reintento ciego, cuentas DDL/DML separadas, concurrencia y drift |
 
 Total 28 tareas registradas; 41 aserciones nuevas aprobadas, sin evidencia DB real. Mantener los bloqueantes anteriores.
+
+## Actualización 0.6.0
+DT-001 sigue abierto (main sin protección). DT-023/028 avanzan con ejecutor restringido y adaptador PDO escritos, 98 pruebas simuladas aprobadas. DT-027 sigue abierto: sin PDO MySQL/MariaDB. No cerrar P0 por simulación.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-029 | P0 | Validar estructura de schema y ledger | Tablas base InnoDB, columnas, índices, FK, CHECK, defaults, collations, permisos y definición ledger; rechazar schema adulterado aunque coincidan nombres |
+| DT-030 | P0 | Aceptación real y CLI restringida | MariaDB aislada, lock en dos conexiones, interrupción real, autocommit, transición ambigua, roles separados, visibilidad de schema, restore y CLI fail-closed con destino confirmado, sin HTTP |
+
+Total 30 tareas registradas. Ningún nuevo cierre P0.

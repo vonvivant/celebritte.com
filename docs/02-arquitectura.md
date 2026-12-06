@@ -40,3 +40,6 @@ DDL inicial en database/migrations/001_identity_tenancy.sql: users, identities, 
 
 ## Actualización 0.5.0
 src/Infrastructure/DatabaseConfig.php valida JSON externo y construye PDO MySQL local (utf8mb4, UTC, modo estricto, prepared nativos, no multi-statements ni persistencia). MigrationPlan inventaría SQL consecutivos y compara prefijo de ledger APPLIED y SHA-256. No hay ledger persistente ni ejecutor. Probe CLI SELECT 1 no valida schema. No PDO MySQL disponible en laboratorio; integración pendiente.
+
+## Actualización 0.6.0
+MigrationRunner y MigrationBackend separan orquestación de persistencia. PdoMigrationBackend experimental usa GET_LOCK por esquema, autocommit y ledger celebritte_schema_ledger con nombre, sha256, estado y timestamps UTC. Sólo 001 soportada; .gitattributes fija LF. Nueve tablas de dominio y una de ledger previstas, ninguna creada en DB real. Validación estructural pendiente.

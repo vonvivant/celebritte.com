@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — 2026-12-05
+- Ejecutor restringido a 001 con SHA-256 fijo, adaptador PDO experimental, lock y ledger persistente.
+- Bloqueo ante DDL parcial, LF para migraciones y runner de pruebas ampliado.
+- 98 aserciones nuevas con backend simulado; lint y hashes cotejados. Suites previas no reejecutadas.
+- Documentación revisada, runbook y 30 tareas de deuda. Sin CLI de aplicación ni MariaDB real; no desplegable.
+
 ## 0.5.0 — 2026-12-05
 - Configuración JSON privada, PDO MySQL local y probe CLI.
 - Inventario SHA-256 y planificación de migraciones; sin ejecutor ni ledger persistente.

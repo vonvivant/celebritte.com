@@ -21,3 +21,6 @@ Tokens de identidad preparados únicamente como primitiva/DDL; no existen verifi
 
 ## Actualización 0.5.0
 Sin integraciones externas activas. Las credenciales de DB no se reutilizan para SMTP/OAuth/Mercado Pago; cada integración tendrá secreto privado específico y rotación. El probe sólo verifica conexión SQL, no cron, correo ni Maps.
+
+## Actualización 0.6.0
+Sin activación de servicios externos. El ledger técnico no es cola Remember ni inbox de webhooks; la persistencia de correo/pagos requiere migraciones revisadas y transacciones independientes.

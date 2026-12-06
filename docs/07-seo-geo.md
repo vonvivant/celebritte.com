@@ -35,3 +35,6 @@ ProfileSlug reserva es/en/pt, rutas SEO y de sistema. Ampliar reservas al implem
 
 ## Actualización 0.5.0
 Sin nuevas páginas ni meta tags implementados. La configuración privada debe estar fuera del directorio público y de cualquier artefacto SEO. Probe y planificador son CLI y jamás endpoints indexables. Gate de privacidad y contenido diferenciado intacto.
+
+## Actualización 0.6.0
+Sin nuevas páginas o meta tags implementados. Scripts, ledger y errores SQL jamás se exponen públicamente. Se mantienen SEO/GEO y privacidad.

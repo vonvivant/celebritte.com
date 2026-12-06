@@ -33,3 +33,6 @@ Decisiones técnicas provisionales: slug ASCII 3–30, tokens hex minúscula de 
 
 ## Actualización 0.5.0
 Decisiones provisionales 0.5.0: formato JSON externo de cinco campos, archivo sin permisos grupo/otros (0600 recomendado) fuera de webroot y repo, host localhost/127.0.0.1 únicamente; verificar si Hostinger exige host remoto y diseñar TLS validado antes de ampliar. Inventario SQL 001..999 consecutivo, SHA-256 de bytes exactos y ledger APPLIED prefijo; DDL no se ejecuta aún. Sin cambio a decisiones confirmadas.
+
+## Actualización 0.6.0
+Decisiones provisionales: SHA-256 fijado a 001 y LF, sin parser SQL general; conexión dedicada, lock cooperativo por esquema, ledger compare-and-set desde APPLYING. Sin reparación automática ni aplicación productiva. Nuevas migraciones requieren revisión explícita. Decisiones comerciales intactas.
