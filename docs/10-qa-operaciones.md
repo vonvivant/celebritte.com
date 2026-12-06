@@ -35,3 +35,6 @@ Se conserva la vigencia provisional de 24 h del código publicado. Se verificaro
 
 ## Actualización 0.9.0
 Evidencia 0.9.0: PHP CLI 8.4.24, lint aprobado de PasswordSession.php, PdoPasswordSessionStore.php y tests/password_session.php. 25 aserciones nuevas aprobadas con fake store: dummy hash inválido, candidato ausente, contraseña incorrecta, input inválido, hash inválido, normalización, tokens nuevos y digests, emisión denegada/commit incierto, resolución y revocación repetida. El adapter PDO sólo pasó lint; no se probaron sus consultas, lock, expiración SQL ni transacciones reales. Hashes Git de los tres archivos y dos dependencias cotejados. 2.466 aserciones anteriores históricas, no reejecutadas (2.491 acumuladas). Sin PDO MySQL/MariaDB local; sin HTTP, CI ni producción.
+
+## Actualización 0.10.0
+Evidencia 0.10.0: PHP CLI 8.4.24; lint de PasswordReset.php, PdoPasswordResetStore.php y tests/password_reset.php, además de Credentials.php. 73 aserciones nuevas con fake store y spy PDO: emisión, formato/digest, password hash, elegibilidad y predicados SQL, fallo en cada consulta, fila inesperada, begin/autocommit/commit, rollback solicitado y transacción ajena. Hashes locales y remotos cotejados. 2.491 anteriores históricas no reejecutadas, 2.564 acumuladas. No se probó motor, locks, transacciones reales, SMTP, HTTP ni hosting.

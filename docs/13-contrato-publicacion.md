@@ -30,3 +30,6 @@ Verificar email cambia sólo email_verified_at y consume la concesión de identi
 
 ## Actualización 0.9.0
 Resolver una sesión sólo aporta identidad del actor. No reemplaza OwnerDraftAccess, Policy ni autorización SQL actual; no otorga entitlement, grant de invitación o administración. Mutaciones requieren revalidación de sesión y permisos bajo transacción coherente para evitar carreras de revocación. Sin cambios de política pública.
+
+## Actualización 0.10.0
+Reset invalida sesiones anteriores por diseño, no grants de invitación ni derechos de publicación. Operaciones privadas deben verificar identidad y permisos actuales bajo transacción coherente; no suponer que una resolución previa sigue vigente después del reset. Sin cambios a Policy.

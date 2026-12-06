@@ -40,3 +40,6 @@ Se conserva la vigencia provisional de 24 h del código publicado. Se verificaro
 
 ## Actualización 0.9.0
 Verificación permanece separada del login. PasswordSession sólo admite cuentas activas con email verificado y contraseña válida; el token VERIFY_EMAIL no se usa como sesión ni inicia sesión automáticamente. TTL de verificación permanece 24 h. SMTP/outbox, reenvío público y pruebas reales siguen pendientes; no se reejecutó la suite de verificación.
+
+## Actualización 0.10.0
+RESET_PASSWORD es propósito independiente y TTL inicial 30 min; VERIFY_EMAIL mantiene 24 h. El nuevo flujo sólo revoca tokens de su propósito. El cambio de email y su vinculación/versionado continúan pendientes, así como entrega y reenvío limitados.

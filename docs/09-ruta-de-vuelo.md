@@ -52,3 +52,6 @@ F1 parcial: emisión y consumo de token de verificación con adaptador experimen
 
 ## Actualización 0.9.0
 F1 parcial: login interno y sesión individual experimental. Próximo bloque: revocación global, recuperación de contraseña, limitación de intentos, inactividad y transporte HTTP seguro; en paralelo, outbox/email y QA de MariaDB. No abrir login público ni cerrar F1. OAuth Google/Microsoft y MFA administrativo siguen obligatorios.
+
+## Actualización 0.10.0
+F1 parcial: recuperación interna con revocación global asociada al reset, adaptador experimental y suite simulada. Próximo bloque: rate limiting y cuotas antes de Argon2id, outbox/SMTP, transporte HTTP seguro, inactividad y revocación de cuenta; pruebas de MariaDB siguen gate. No abrir login/registro/reset público. MFA y OAuth pendientes.

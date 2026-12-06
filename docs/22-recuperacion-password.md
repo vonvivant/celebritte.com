@@ -1,0 +1,29 @@
+# 22 — Recuperación de contraseñas y revocación global
+
+Estado 0.10.0: servicio interno y adaptador PDO experimental. Sin entrega, HTTP ni prueba real de MariaDB. No desplegar.
+
+## Contrato
+PasswordReset::issue recibe identificador de cuenta confiable, hex minúscula de 32 caracteres. No es autorización por conocer ID. Genera bearer de 256 bits, guarda digest SHA-256 binario a través del puerto PasswordResetStore y sólo devuelve bearer para entrega interna confiable si la emisión se confirma. Nunca retornar al solicitante público, registrar ni persistir en claro. Cuenta elegible: ACTIVE, email verificado y contraseña local no nula. Las cuentas sólo OAuth no adquieren contraseña por este mecanismo.
+
+PasswordReset::consume rechaza formato inválido antes de Argon2id. Hashea la nueva contraseña con Credentials fuera de transacción, incluso si el token de formato válido no existe; por ello el rate limiter y presupuestos de costo deben preceder la llamada. No auto-login, no cambio de roles, no publicación. No reutilizar token de verificación ni sesión.
+
+## Adaptador PDO
+Conexión MySQL dedicada de runtime, exceptions, native prepares, no persistente, autocommit, sin transacción ajena. Requiere 001 aceptada.
+Emisión: bloquear cuenta elegible con SELECT FOR UPDATE; revocar tokens RESET_PASSWORD pendientes; insertar digest y TTL de 30 min según UTC de DB; confirmar una fila y commit.
+Consumo:
+1. Resolver user_id por digest y propósito; lookup no autoriza.
+2. Bloquear usuario elegible con el mismo orden usado en emisión de sesiones.
+3. Reclamar exactamente un token del usuario/propósito, no consumido ni revocado, expires_at estrictamente posterior a UTC_TIMESTAMP(6).
+4. Cambiar hash de contraseña, exigir una fila afectada.
+5. Revocar todas las sesiones no revocadas del mismo usuario, incluidas expiradas; revocar restantes tokens RESET_PASSWORD pendientes.
+6. Confirmar commit antes de informar éxito. Si no elegible o claim sin fila, false. Excepción: intentar rollback propio y emitir error genérico sin detalle SQL; descartar conexión y reconciliar commit incierto sin retry ciego.
+
+No toca VERIFY_EMAIL ni grants de invitados. No introduce DDL ni cambia TTL de verificación (24 h) o sesión absoluta (12 h). El login anterior revalida hash bajo bloqueo de usuario; el reset emplea el mismo bloqueo. Debe probarse con motor real que una emisión anterior al reset queda revocada y una emisión con hash anterior posterior al reset se deniega. Una sesión ya resuelta no garantiza autorización posterior: verificar identidad y permisos en la operación protegida. Suspensión/reactivación, cambio de email, modificación autenticada de contraseña, recuperación de MFA y revocación global administrativa aún no implementadas.
+
+## Entrega y exposición futura
+El endpoint público deberá responder de forma uniforme ante cuenta ausente/no elegible, aplicar cuotas por destino/cuenta/IP/contexto antes de hashing o emisión, limitar reenvío y proteger contra bloqueo malicioso de tokens. El lookup debe resolver cuenta de forma confiable. Entrega HTTPS al buzón verificado con outbox revisado, cifrado autenticado de payload temporal si hace falta persistir bearer, revalidación de expiración, purga, dedupe y notificación del cambio al usuario. Nunca enviar contraseña ni reutilizar tokens. No consumir por GET o preview de correo; POST explícito, CSRF según transporte, host canónico, no-store/no-referrer, sin terceros ni bearer en logs/analytics. ES/EN/PT y respuestas genéricas. No conceder sesión automática. Sin bypass de MFA.
+
+## QA y bloqueantes
+PHP CLI 8.4.24: lint de 3 PHP nuevos y Credentials; 73 aserciones aprobadas con store y PDO simulado. Incluye generación/digest, validación, hash, predicados y orden SQL, fallos en las 3 consultas de emisión y 6 de consumo, begin/autocommit, transacción ajena, fallo de commit, cambio no confirmado y rollback solicitado. Blobs cotejados con archivos locales probados. Las 2.491 aserciones previas son históricas, total 2.564 acumuladas; no corrida integral. No se ejecutó SQL en MariaDB.
+
+Antes de abrir: probar 001 real y permisos; expiración exacta, token usado/revocado/incorrecto, aislamiento de propósito y usuario, reenvío y consumo simultáneos con dos conexiones, login versus reset, todos los tokens/sesiones revocados y ningún cambio parcial al fallar cualquier escritura, suspensión y reactivación, cambio de correo y commit ambiguo. Probar que revocación de sesiones no se elude mediante autorización cacheada. Pruebas de entrega y HTTP, abuse/rate limits, antienumeración, recuperación de MFA y alertas. DT-026/033/035/036/037/038/039 siguen abiertas.

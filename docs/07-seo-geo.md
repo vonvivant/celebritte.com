@@ -47,3 +47,6 @@ Futuras rutas de verificación: no indexar, Cache-Control no-store, Referrer-Pol
 
 ## Actualización 0.9.0
 Sesiones y futuros endpoints de login/logout no se indexarán; no incluir bearer en URL, analítica, OG ni sitemap. Sin nuevas páginas ni meta tags implementados.
+
+## Actualización 0.10.0
+Futuro flujo de recuperación no indexable, sin bearer en metadata, analítica, sitemap, logs o referrer. No consumir por GET/preview. No se añadieron rutas SEO ni páginas.

@@ -74,3 +74,6 @@ Verificación interna acerca el flujo de dueño verificado para borradores, pero
 
 ## Actualización 0.9.0
 Sesiones internas preparan acceso al futuro editor autenticado, pero no implementan borradores persistidos ni catálogo. Demo anónima separada; 310 diseños y tres idiomas permanecen gate.
+
+## Actualización 0.10.0
+Reset protege la identidad futura del dueño de borradores; no crea editor, plantillas ni publicación. Sin cambios al gate de 310 diseños totalmente editables y ES/EN/PT.

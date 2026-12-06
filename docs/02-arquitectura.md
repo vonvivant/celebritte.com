@@ -52,3 +52,6 @@ EmailVerificationStore/EmailVerification y PdoEmailVerificationStore experimenta
 
 ## Actualización 0.9.0
 PasswordSession usa puerto PasswordSessionStore y adaptador PDO experimental sobre users/sessions de 001. Candidato activo/verificado, verificación fuera de transacción, revalidación bajo lock y nueva sesión digest BINARY(32), TTL 12 h. Lectura join estado/expiración/revocación; logout UPDATE condicional. Autocommit requerido y conexión independiente. Sin DDL nuevo; no idle timeout ni revocación global; ver 21.
+
+## Actualización 0.10.0
+PasswordResetStore/PasswordReset y PdoPasswordResetStore experimental usan users, identity_tokens y sessions de 001 sin DDL nuevo. Token RESET_PASSWORD de 30 min UTC; lock de usuario, consumo condicional, cambio de hash y revocación de sesiones y tokens restantes en transacción propia. No outbox ni transporte; ver 22.

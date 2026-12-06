@@ -37,3 +37,6 @@ EmailVerification y adaptador experimental usan identity_tokens de 001; no alter
 
 ## Actualización 0.9.0
 Se añadió PasswordSession y PdoPasswordSessionStore experimental. Login con contraseña para cuenta activa/verificada, token nuevo y digest, revalidación de hash bajo lock; resolución de identidad y logout individual. No roles de evento ni sesión admin, ni autorización SQL real. Ver 21. Mantener separados verificación, recuperación, sesión, OAuth y grants de invitados.
+
+## Actualización 0.10.0
+PasswordReset añade recuperación interna separada de verificación y sesión, con token de propósito RESET_PASSWORD y revocación global al consumir. No concede sesión ni rol, no recupera OAuth/MFA. Falta entrega, endpoints, control de abuso y pruebas DB real; ver 22.

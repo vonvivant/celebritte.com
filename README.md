@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.9.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
+**Versión 0.10.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -28,6 +28,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Registro y autorización](docs/19-registro-autorizacion.md)
 - [Verificación de correo](docs/20-verificacion-email.md)
 - [Autenticación y sesiones](docs/21-autenticacion-sesiones.md)
+- [Recuperación de contraseñas](docs/22-recuperacion-password.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -65,3 +66,6 @@ Se conserva la vigencia provisional de 24 h del código publicado. Se verificaro
 
 ## Actualización 0.9.0
 F1: servicio interno PasswordSession y PdoPasswordSessionStore experimental; login por contraseña para cuenta activa/verificada, comparación dummy para ausencia de candidato, token nuevo de 256 bits con digest, revalidación de hash bajo lock, resolución de sesión y logout. TTL absoluto provisional 12 h. Sin cookie, HTTP, inactividad, limitación de intentos, recuperación, MFA ni OAuth. 25 aserciones nuevas aprobadas con fake store y PHP 8.4.24; 2.466 históricas no reejecutadas (2.491 acumuladas). Ver docs/21-autenticacion-sesiones.md. No desplegar.
+
+## Actualización 0.10.0
+F1: PasswordReset y PdoPasswordResetStore experimental, recuperación interna para cuentas activas verificadas con contraseña local. Token de 256 bits, digest y TTL provisional 30 min; consume, cambia hash y revoca todas las sesiones y tokens RESET_PASSWORD restantes en una transacción. Sin entrega, HTTP, rate limit ni login automático. `bash scripts/test.sh` incluye nueva suite: 73 aserciones aprobadas con PDO simulado, 2.491 históricas no reejecutadas (2.564 acumuladas). Ver docs/22-recuperacion-password.md. No desplegar.

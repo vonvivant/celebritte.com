@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 — 2026-12-06
+- Recuperación interna PasswordReset y adaptador PDO experimental; tokens de propósito separado y TTL inicial 30 min.
+- Consumo, cambio de hash y revocación global de sesiones/tokens pendientes en una transacción.
+- 73 aserciones nuevas con PDO simulado y lint; suites anteriores no reejecutadas.
+- Documentación sincronizada, contrato de recuperación y 39 tareas de deuda. Sin HTTP, entrega, rate limit ni MariaDB real; no desplegable.
+
 ## 0.9.0 — 2026-12-06
 - Servicio interno de autenticación por contraseña y sesiones, puerto y adaptador PDO experimental.
 - Comparación dummy, revalidación de hash bajo lock, token nuevo, expiración absoluta y logout individual.

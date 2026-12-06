@@ -9,4 +9,5 @@ php tests/migration_runner.php
 php tests/registration.php
 php tests/email_verification.php
 php tests/password_session.php
+php tests/password_reset.php
 php scripts/migration-plan.php

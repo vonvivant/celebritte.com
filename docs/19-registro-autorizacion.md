@@ -34,3 +34,6 @@ Verificación interna disponible por separado: emisión y consumo de token para 
 
 ## Actualización 0.9.0
 Alta no inicia sesión automáticamente. El nuevo servicio interno sólo considera cuentas activas y verificadas con password_hash; aplica dummy hash para candidato ausente e inválido. OwnerDraftAccess sigue política pura; resolver sesión no concede acceso a borradores sin verificar workspace/rol/estado actuales. Ver 21.
+
+## Actualización 0.10.0
+Recuperación no cambia el alta ni crea sesión. Cuenta elegible requiere contraseña local y verificación previa. OwnerDraftAccess necesita actor y permisos actuales; tras reset, no aceptar sesiones revocadas. Sin HTTP ni SQL de autorización de eventos.

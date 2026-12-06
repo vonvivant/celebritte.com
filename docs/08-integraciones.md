@@ -33,3 +33,6 @@ Se implementó emisión y consumo internos de token; no SMTP ni cola. El token c
 
 ## Actualización 0.9.0
 Autenticación por contraseña interna; no entrega de correos, recuperación, OAuth ni MFA. No compartir token de sesión con SMTP, Maps, Mercado Pago u otros proveedores. Las integraciones de identidad conservarán contrato separado.
+
+## Actualización 0.10.0
+Recuperación interna lista para integrar entrega segura, no existe SMTP/outbox ni notificación de cambio. Separar RESET_PASSWORD, VERIFY_EMAIL y Remember, cifrar payload temporal si persistir bearer es indispensable, revalidar TTL y eliminar obsoletos. OAuth/MFA y servicios externos pendientes.

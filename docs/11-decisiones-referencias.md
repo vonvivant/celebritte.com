@@ -45,3 +45,6 @@ Decisiones provisionales: TTL 24 h por reloj UTC de DB, token de 256 bits, diges
 
 ## Actualización 0.9.0
 Decisiones provisionales 0.9.0: login por contraseña sólo para cuenta activa y email verificado; sesión absoluta inicial 12 horas UTC, no se renueva por lectura. Dummy hash precomputado con parámetros actuales y comparación fuera de transacción; revalidación de hash bajo lock antes de emitir. No se habilita login público ni sesiones admin. Vigencia de verificación de email se mantiene en 24 h. Sin cambios comerciales.
+
+## Actualización 0.10.0
+Decisiones provisionales 0.10.0: recuperación por contraseña sólo para usuario ACTIVE/verificado con hash local; RESET_PASSWORD tiene TTL 30 min UTC, reenvío revoca anteriores; reset consume token, cambia hash y revoca todas las sesiones, sin login automático. No modifica verificación de 24 h ni sesión de 12 h. OAuth-only y MFA requieren flujos separados. Sin cambios comerciales.

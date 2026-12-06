@@ -47,3 +47,6 @@ Verificación interna de correo implementada; el envío, reenvío web y confirma
 
 ## Actualización 0.9.0
 Se incorporó autenticación interna por email y contraseña de cuentas verificadas y sesión de cliente; no login web, cookie ni OAuth. Demo anónima sigue independiente. La sesión sólo identifica usuario, no autoriza evento, pago o administración.
+
+## Actualización 0.10.0
+Recuperación interna de contraseña para cuentas activas verificadas con contraseña local; no hay formulario web ni entrega. Restablecimiento no autentica automáticamente y revoca sesiones anteriores. Modelo comercial y demo sin cambios.

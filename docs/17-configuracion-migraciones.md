@@ -47,3 +47,6 @@ Sin migración nueva; 001 permanece inmutable. Adaptador de verificación usa co
 
 ## Actualización 0.9.0
 Sesiones usan conexión runtime DML, no migrador; requieren autocommit y ausencia de transacción ajena. No compartir conexión con una unidad de trabajo abierta. Ante error descartar conexión y reconciliar commit incierto sin retry automático. No se alteró 001; idle expiry y demás extensiones requerirán migración explícita.
+
+## Actualización 0.10.0
+Reset usa conexión runtime DML con autocommit y transacción propia, descartar ante error. Sin nueva migración ni cambios a 001. No retry ciego ante commit incierto; pruebas reales pendientes.

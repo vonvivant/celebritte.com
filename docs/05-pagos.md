@@ -32,3 +32,6 @@ Verificar correo no activa un evento ni crea derecho financiero. Sin cambios en 
 
 ## Actualización 0.9.0
 Autenticación identifica cuenta; no acredita derecho de publicación ni pago. Checkout exigirá autorización actual del evento, sesión y CSRF; sin cambios en billing.
+
+## Actualización 0.10.0
+La recuperación invalida sesiones anteriores, pero no modifica pagos, derechos ni precios. Checkout futuro debe resolver sesión vigente y autorización actual antes de mutaciones; carreras con reset requieren pruebas reales.

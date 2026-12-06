@@ -52,3 +52,6 @@ Runner y 001 no modificados en 0.8.0; sus pruebas no se reejecutaron en este inc
 
 ## Actualización 0.9.0
 Sin modificación de 001, runner ni ledger. El adaptador de sesiones depende de la tabla sessions prevista, no la crea. No se reejecutaron tests de migraciones ni se probó MariaDB. Gates de integridad y recuperación permanecen.
+
+## Actualización 0.10.0
+001 y runner permanecen intactos. Reset usa tablas previstas por 001; no acredita estructura ni ejecución real. No se reejecutó suite de migraciones; gates de DB y restore abiertos.

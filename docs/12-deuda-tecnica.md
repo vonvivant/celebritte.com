@@ -94,3 +94,13 @@ DT-026 avanza con sesión interna de cliente, resolución y logout individual; n
 | DT-037 | P0 | Revocación global y carreras de identidad | Reset/cambio de password/email, suspensión y reactivación revocan todas las sesiones en transacción bajo lock del usuario; MariaDB real con dos conexiones, emisión vs reset, revocación vs mutación, commit incierto; MFA admin separado |
 
 Total: 37 tareas registradas. 25 nuevas aserciones unitarias; ninguna integración real ni cierre de bloqueante. Ver 21.
+
+## Actualización 0.10.0
+DT-026/037 avanzan con reset interno y revocación global asociada; no cerrar hasta pruebas reales, cambio de email/estado, revocación de mutación y ciclo de sesiones. DT-024/033/035/036 y bloqueantes DB/hosting permanecen. Main no protegido al inicio.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-038 | P0 | Recuperación pública y entrega | Lookup autorizado y respuesta uniforme, rate limit previo a Argon2id, outbox protegido, expiración, POST, no auto-login, notificación de cambio y pruebas de abuso/reenvío |
+| DT-039 | P0 | Reset y revocación en motor real | Dos conexiones login vs reset y consumo/reenvío, TTL exacto, propósito separado, rollback de todas las escrituras, commit ambiguo, sesiones previas inválidas, cuenta suspendida, revocación concurrente y cambio de email |
+
+Total: 39 tareas registradas. 73 aserciones nuevas aprobadas con simulado, sin cierre de bloqueantes. Ver 22.

@@ -36,3 +36,6 @@ El adaptador de verificación usa runtime DML, prepared nativos, InnoDB, reloj D
 
 ## Actualización 0.9.0
 Adaptador de sesiones usa PDO MySQL runtime independiente, autocommit y consultas preparadas nativas. Probar SELECT FOR UPDATE, reloj UTC y TTL, permisos DML, consumo Argon2id y límites de hosting con dos conexiones. No exponer scripts ni habilitar login; sin driver local ni aceptación de hosting.
+
+## Actualización 0.10.0
+Recuperación experimental usa PDO MySQL dedicado de runtime, autocommit, prepared nativos y lock de usuario. Validar UTC, TTL, concurrencia, rollback, memoria y rate limit antes de habilitar; no desplegar ni enviar correo real todavía.
