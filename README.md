@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.13.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
+**Versión 0.14.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -32,6 +32,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Tarjetas, compartir y calendario](docs/23-tarjetas-compartir-calendario.md)
 - [Rate limiting](docs/24-rate-limiting.md)
 - [Transporte de sesiones y CSRF](docs/25-transporte-sesiones-csrf.md)
+- [Gateway de identidad](docs/26-gateway-identidad.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -81,3 +82,6 @@ F1: AuthThrottle, FixedWindow y FileRateLimitStore incorporan presupuestos por a
 
 ## Actualización 0.13.0
 F1: SessionTransport genera valores Set-Cookie host-only Secure/HttpOnly y SameSite, valida Cookie crudo, y emite/verifica CSRF HMAC por acción y binding con TTL 10 min. Exige POST y Origin canónico exacto; Fetch Metadata si presente debe ser same-origin. 295 aserciones nuevas aprobadas en PHP 8.4.24, hashes cotejados; 4.193 históricas no reejecutadas (4.488 acumuladas). No hay emisión HTTP, router, autenticación ni rate limit conectado a este componente, idle timeout o MFA. Ver docs/25-transporte-sesiones-csrf.md. No desplegar.
+
+## Actualización 0.14.0
+F1: IdentityGateway compone SessionTransport, AuthThrottle y PasswordSession para login/logout internos. Verifica contexto HTTPS, POST, origen, cookie y CSRF antes de cuota y credenciales; logout revoca antes de limpiar. Contrato de respuesta sin emisión HTTP. 32 aserciones nuevas y 295 de transporte reejecutadas (327 en este incremento); 4.520 acumuladas. Sin router, formularios, navegador ni MariaDB/hosting real. Ver docs/26-gateway-identidad.md. No desplegar.

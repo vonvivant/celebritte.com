@@ -64,3 +64,6 @@ F1 parcial: gate centralizado AuthThrottle y store local de servidor único con 
 
 ## Actualización 0.13.0
 F1 parcial: SessionTransport y pruebas de cookies/CSRF; falta middleware obligatorio, integración con AuthThrottle y servicios de identidad, TLS/proxy, rotación y revocación de sesiones, expiración por inactividad, pruebas de navegador. Siguiente: ciclo de cuenta/revocación y outbox, integración con endpoints y aceptación MariaDB. Mantener gates de Sharing y catálogo; no cerrar F1.
+
+## Actualización 0.14.0
+F1 parcial: gateway interno de login/logout compone controles existentes; próximo gate es adaptador HTTP real con parser estricto, bootstrap privado, formularios no-store, rate limit de todas las acciones y pruebas de navegador/DB/hosting. Revocación por estado, idle timeout, outbox, OAuth y MFA pendientes. No cerrar F1 ni gates comerciales.

@@ -49,3 +49,6 @@ AuthThrottle prepara control previo para login, registro, verificación y reset,
 
 ## Actualización 0.13.0
 SessionTransport prepara cookies de preauth y sesión separadas, y CSRF por acción. No autentica ni resuelve usuario o workspace. La capa HTTP debe integrar gate, servicios y autorización persistente; no confiar en binding como identidad.
+
+## Actualización 0.14.0
+Login/logout internos coordinados por IdentityGateway; sesión nueva sólo después de quota y PasswordSession, logout revoca antes de limpiar. No implementa resolución de actor para otros endpoints ni RBAC, registro, verificación o reset HTTP. Ver 26.

@@ -45,3 +45,6 @@ Rate limiter cubre emisión/consumo de verificación y recuperación, no SMTP/ou
 
 ## Actualización 0.13.0
 El helper de CSRF cubre acciones de identidad y logout, no callbacks OAuth, webhooks ni calendario. OAuth deberá implementar state, nonce, PKCE y binding de flujo separado; correo de verificación y reset deben abrir GET sin mutación y confirmar POST con preauth y token válido. Sin SMTP ni HTTP real.
+
+## Actualización 0.14.0
+El gateway sólo integra login/logout de contraseña; no SMTP, verificación, reset, OIDC ni webhooks. Los flujos de retorno OAuth y proveedores mantienen contratos de seguridad propios.

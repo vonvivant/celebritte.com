@@ -59,3 +59,6 @@ Store local de cuotas no agrega DDL ni usa cuenta DB; clave HMAC separada de cre
 
 ## Actualización 0.13.0
 No DDL nuevo. Clave CSRF aleatoria de 32 bytes independiente de HMAC de cuotas y de secretos DB/SMTP, configuración privada de bootstrap pendiente; rotación invalida tokens activos, no hacerla silenciosamente en tráfico sin procedimiento. No almacenar clave en repositorio o archivos web.
+
+## Actualización 0.14.0
+Sin nuevas migraciones. Bootstrap futuro proveerá clave CSRF, HMAC cuota, dummy hash, conexión runtime y store local mediante configuración privada. No imprimir objetos ni cabeceras. 001 intacta.

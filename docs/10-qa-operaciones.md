@@ -47,3 +47,6 @@ Evidencia 0.12.0: PHP CLI 8.4.24; lint de AuthThrottle.php, FixedWindow.php, Fil
 
 ## Actualización 0.13.0
 Evidencia 0.13.0: PHP CLI 8.4.24, lint de SessionTransport.php y tests/session_transport.php, 295 aserciones aprobadas. Casos: cookie host-only y atributos, clearing, duplicados, inyección, tamaño, formato; CSRF por las siete acciones, cross-origin, cross-site, método inválido, binding/acción/clave distintos, expiración exacta, reloj, formato y separación preauth/sesión. Blobs cotejados. 4.193 anteriores históricas no reejecutadas (4.488 acumuladas). No navegador, HTTP, TLS, FPM, DB ni hosting probados.
+
+## Actualización 0.14.0
+Evidencia 0.14.0: PHP CLI 8.4.24, lint de IdentityGateway.php y tests/identity_gateway.php. 32 aserciones nuevas con PasswordSession/AuthThrottle/SessionTransport reales y stores simulados: contexto/CSRF/cookies inválidos, orden cuota/lookup/issue, denegación, error de store, credencial inválida, cookie fresca y revocación antes de limpiar. Reejecutadas 295 de transporte (327 aprobadas en esta intervención). Blobs del gateway, test y dependencias cotejados; las otras 4.193 aserciones son históricas (4.520 acumuladas). Sin solicitudes HTTP reales, navegador, MariaDB ni Hostinger. Ver 26.

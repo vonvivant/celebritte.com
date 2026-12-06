@@ -135,3 +135,13 @@ DT-036 avanza con helpers de cookie y CSRF; DT-043 y demás bloqueantes siguen a
 | DT-046 | P0 | Operación de secretos y ciclo de sesión | Clave CSRF externa separada, permisos/rotación y alertas, expiry real de cookie, inactividad, revocación global, no PII/token en logs/cache, reautenticación y MFA separados, compatibilidad ES/EN/PT |
 
 Total: 46 tareas registradas. 295 aserciones nuevas de helper, sin cierre de bloqueantes. Ver 25.
+
+## Actualización 0.14.0
+DT-036/043/045 avanzan con integración interna de login/logout, no rutas. DT-046 y bloqueantes de DB/hosting siguen abiertos. No cerrar por tests de composición.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-047 | P0 | Adaptador HTTP y formularios reales | TLS/Host y peer confiables, límites y parser estricto, emisión separada de cookies, no-store, formulario CSRF, rutas sin bypass, cuota en todas las acciones, pruebas HTTP/navegador y errores sin PII |
+| DT-048 | P0 | Ciclo de sesión y errores de transporte | TTL restante exacto, recuperación de cookie caducada/malformada sin fijación, revocación global/idle, protección de abuso logout, resultados ambiguos de DB/red, timing y métricas, pruebas de concurrencia real |
+
+Total: 48 tareas registradas. 32 nuevas aserciones y 295 reejecutadas, ninguna integración externa ni cierre de P0. Ver 26.

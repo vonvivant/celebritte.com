@@ -46,3 +46,6 @@ El futuro registro HTTP debe invocar AuthThrottle::allow('register', peer confia
 
 ## Actualización 0.13.0
 El registro web futuro exigirá cookie preauth, CSRF vinculado a register, POST/origen canónico, validación de request y AuthThrottle antes de lookup/hash. SessionTransport no autentica ni ejecuta alta; el caller debe emitir cookie y formulario sin cachear y no incluir token en URL/log. No hay endpoints.
+
+## Actualización 0.14.0
+IdentityGateway integra exclusivamente login/logout. El registro público aún requiere adaptador HTTP con preauth CSRF y AuthThrottle antes de Argon2id; no se modificaron alta, roles, perfiles ni OwnerDraftAccess.

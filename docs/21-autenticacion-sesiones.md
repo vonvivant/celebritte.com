@@ -35,3 +35,6 @@ AuthThrottle incorpora política login global/IP/cuenta. Caller futuro debe invo
 
 ## Actualización 0.13.0
 SessionTransport prepara cookies __Host-celebritte_session (Lax) y preauth (Strict) y CSRF por acción. El login requiere preauth, POST/origen exacto y AuthThrottle, y una sesión nueva confirmada antes de emitir cookie con TTL restante; borrar preauth. Logout requiere cookie de sesión, CSRF logout y revocación de servidor antes de confirmar. El helper no consulta DB ni emite headers. No hay idle timeout, rotación integrada, browser/HTTP real ni revocación por suspensión. Ver 25.
+
+## Actualización 0.14.0
+IdentityGateway coordina login y logout internos: preauth válido y ausencia de cookie de sesión previa, cuota antes de credenciales, cookie fresca sólo tras emisión confirmada y limpieza de preauth; logout requiere CSRF y revocación antes de limpiar cookies. Max-Age provisional 43140 s; vigencia DB autoritativa y TTL restante exacto pendiente. Sin emisión de cabeceras, rutas o navegador. Ver 26.

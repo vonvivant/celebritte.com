@@ -86,3 +86,6 @@ Sin cambios al Studio o las tarjetas. El gate de identidad no sustituye cuotas d
 
 ## Actualización 0.13.0
 Editor aún no conectado. Para guardar borradores, exportar tarjetas o editar meta tags deberán añadirse acciones CSRF explícitas y verificar permisos persistentes en cada mutación. No usar token de logout o preauth para estas operaciones. Sin cambios al catálogo.
+
+## Actualización 0.14.0
+El gateway prepara el futuro acceso autenticado al editor; no abre Studio ni cambia plantillas, tarjetas o exportación. Autorización y permisos por evento siguen pendientes.

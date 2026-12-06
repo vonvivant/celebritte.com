@@ -36,3 +36,6 @@ AuthThrottle define reset_request (global/IP/cuenta) y reset_consume (global/IP)
 
 ## Actualización 0.13.0
 reset_request y reset_consume tienen scopes CSRF preauth separados; GET de enlace nunca muta. POST exige cookie, CSRF, origen y cuota antes de coste de hash; no reutilizar bearer RESET_PASSWORD como CSRF o sesión. No hay entrega ni endpoints reales.
+
+## Actualización 0.14.0
+Sin modificación de recuperación ni revocación por reset. Gateway no integra reset_request/reset_consume; deben usar CSRF preauth, cuota antes de lookup/Argon2id, entrega autorizada y no auto-login.

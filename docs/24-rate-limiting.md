@@ -38,3 +38,6 @@ Ejecutar php tests/rate_limit.php o bash scripts/test.sh. PHP CLI 8.4.24: lint d
 
 ## Actualización 0.13.0
 SessionTransport complementa AuthThrottle, no lo sustituye. Caller HTTP: verificar transporte y request, POST/origen/CSRF y después cuotas antes de lookup/Argon2id/entrega; manejar fallos sin bypass ni enumeración. Aún no se conectaron componentes. No usar cookies preauth como cuenta autenticada ni incluir tokens en identificadores de cuota.
+
+## Actualización 0.14.0
+AuthThrottle queda integrado al login interno antes del lookup/hash por IdentityGateway; denegación 429 o fallo 503 sin cookies. No se integró aún a registro, verificación, recuperación ni logout. IP debe ser confiable; falta parser, pruebas de carga, antienumeración y validación del store real. Ver 26.

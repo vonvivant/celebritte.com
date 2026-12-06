@@ -57,3 +57,6 @@ Decisiones provisionales 0.12.0: global 120/min; por IP/cuenta 15 min: login 20/
 
 ## Actualización 0.13.0
 Decisiones provisionales: origen https://celebritte.com exacto, cookies __Host- Secure/HttpOnly/Path=/, sesión SameSite=Lax (hasta 12 h, nunca más que TTL restante), preauth Strict (10 min); CSRF HMAC ligado a tipo/binding/acción/expiry (10 min), POST y Origin obligatorio, Fetch Metadata same-origin si presente. Rechazar origen ausente; compatibilidad de navegador y flujos OAuth deben probarse. No cambia decisiones comerciales.
+
+## Actualización 0.14.0
+Decisión técnica provisional: login sólo sin cookie de sesión previa (logout primero), preauth CSRF y cuota; 204 al emitir/revocar correctamente, 403 contexto inválido, 401 credencial/eligibilidad, 429 cuota, 503 fallo. Cookie con Max-Age 43140 s y DB autoritativa; no se obtiene TTL restante exacto. Revisar UX de sesión expirada/cookie inválida, antienumeración, tiempos y logout abusivo. Sin cambios comerciales.

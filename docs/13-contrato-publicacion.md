@@ -42,3 +42,6 @@ El gate de identidad no concede acceso a evento ni altera Policy/ShareMetadata. 
 
 ## Actualización 0.13.0
 CSRF no concede acceso a evento ni reemplaza Policy o autorización SQL. Mutaciones futuras de borrador/publicación y grants deben añadir acciones específicas y verificar sesión/permisos actuales. No reutilizar tokens de preauth/logout; compartir público sigue independiente.
+
+## Actualización 0.14.0
+Gateway sólo autentica login/logout; no concede permisos ni crea grants, publicación, entitlement o acceso a media. Las rutas protegidas deben revalidar sesión y autorización actuales dentro de la operación correspondiente.

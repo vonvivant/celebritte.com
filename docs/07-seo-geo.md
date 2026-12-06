@@ -59,3 +59,6 @@ El gate cubre identidad, no páginas públicas, crawlers ni endpoints de meta ta
 
 ## Actualización 0.13.0
 Formularios de identidad y páginas con tokens CSRF deben ser no-store y noindex según contrato, sin credenciales en URL, OG, sitemap, analytics ni logs. El helper no modifica ShareMetadata, no emite cabeceras HTTP ni afecta crawlers públicos.
+
+## Actualización 0.14.0
+Login/logout futuros requieren no-store y noindex según contexto; no publicar cookies ni CSRF en URLs, metadatos, caches, analytics o sitemap. Sin cambios a ShareMetadata, tarjetas o SEO.

@@ -28,3 +28,6 @@ Sin cambios al módulo Sharing. Los presupuestos de identidad no cubren exportac
 
 ## Actualización 0.13.0
 Sin cambios al núcleo Sharing. La futura edición/exportación que implique mutación o datos privados requerirá sesión autorizada y scopes CSRF explícitos, distintos de identidad. No incluir cookie/CSRF en QR, enlaces, OG, ICS o PDF. Las tarjetas públicas y los calendarios permanecen previstos sin extras.
+
+## Actualización 0.14.0
+Sin cambios a tarjetas, QR, calendarios o meta tags. Gateway no autoriza exportaciones ni eventos privados; cada ruta requiere identidad/permisos vigentes y controles propios. Prestaciones base y gates comerciales conservados.

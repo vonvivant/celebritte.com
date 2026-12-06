@@ -1,0 +1,34 @@
+# 26 — Gateway interno de identidad
+
+Estado 0.14.0: composición de componentes existentes, sin adaptador HTTP ni despliegue. No es un parser de solicitudes ni un endpoint.
+
+## Contrato
+
+IdentityGateway recibe SessionTransport, AuthThrottle y PasswordSession. El caller debe proporcionar contexto HTTPS canónico comprobado por servidor/proxy confiable, método, Origin, Sec-Fetch-Site, Cookie crudo no ambiguo, CSRF, peer confiable y reloj del servidor. No confiar en booleanos, IP, Host o reloj suministrados por cliente. Los parámetros de identidad deben provenir de un formulario parseado con límites y rechazo de duplicados.
+
+Login:
+1. Rechazar contexto no HTTPS canónico o cualquier ocurrencia del nombre de cookie de sesión preexistente, incluso malformada. Esta decisión conservadora requiere logout primero; falta UX para cookies caducadas y recuperación segura sin fijación.
+2. Leer cookie preauth, validar POST, origen, fetch-site y CSRF de login.
+3. Aplicar AuthThrottle antes de consultar candidato y ejecutar Argon2id. Denegar si cuota agotada o store falla.
+4. PasswordSession valida credenciales y confirma emisión de bearer nuevo en persistencia; no adoptar preauth ni credenciales de sesión anteriores.
+5. Retornar 204 con cookie de sesión host-only Secure/HttpOnly/SameSite=Lax y limpieza de preauth. Max-Age provisional de 43140 s (11 h 59 min), margen respecto del TTL DB de 12 h; no garantiza TTL restante exacto si hay retrasos. DB es autoridad de expiración; extender contrato de store para emitir vencimiento real. No renovar en lecturas.
+
+Logout: exigir contexto HTTPS, cookie de sesión y CSRF ligado a logout; invocar revocación del servicio antes de retornar 204 con limpieza de session/preauth. Idempotente si token ya revocado o no existe; no afirma identidad activa ni ejecuta otro permiso. Ante fallo de revocación retornar 503 sin afirmar cierre confirmado. Falta protección de abuso de logout y recuperación de cookies inválidas.
+
+## Resultados internos
+
+| Status | Significado |
+|---|---|
+| 204 | Emisión o revocación confirmada por servicio |
+| 403 | Contexto o CSRF inválido |
+| 401 | Login no confirmado por credenciales/elegibilidad |
+| 429 | Cuota denegada |
+| 503 | Fallo interno o de persistencia |
+
+Los errores no incluyen cookies ni excepciones originales. No implica que un commit ambiguo haya sido revertido; backend debe garantizar recuperación coherente. No exponer detalles SQL ni registrar bearer, password, CSRF, Cookie o cabeceras. IdentityResult redacta cookies en var_dump y bloquea serialize, no protege frente a reflexión u otro proceso con permisos. cookies() es exclusivamente para transporte confiable, emitir cada Set-Cookie por separado. HTTP real debe emitir no-store, manejar cuerpos y errores, localización ES/EN/PT, TLS y headers no ambiguos. No convertir automáticamente status interno en respuesta pública sin revisar antienumeración, diferencias temporales y comportamiento de browsers.
+
+## Evidencia y deuda
+
+PHP CLI 8.4.24: lint de gateway y suite; 32 aserciones nuevas aprobadas con servicios reales y stores simulados. Prueba orden de validación, cuota previa a lookup, rechazo de contexto/cookies/CSRF, fallo de store, credencial inválida, emisión denegada/ambigua, cookie nueva y revocación previa a limpieza. Se reejecutaron 295 aserciones de SessionTransport: 327 en esta intervención; 4193 previas de otras suites conservan evidencia histórica, 4520 acumuladas sin duplicar regresión. Hashes Git cotejados. Sin prueba de PDO real, navegador, HTTP, FPM, TLS o Hostinger.
+
+Pendiente: adaptador HTTP y bootstrap seguro; formularios no-store y parsing estricto; cuotas en todas las acciones, recuperación segura de cookie caducada, TTL restante exacto, logout abusivo, revalidación de sesiones y autorización de recursos, suspensión/reactivación, idle timeout, revocación global, MFA, OIDC, SMTP/outbox, pruebas concurrentes de MariaDB y hosting. DT-036/043/045/046/047/048 abiertas. No abrir endpoints ni producción.

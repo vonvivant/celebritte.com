@@ -64,3 +64,6 @@ Módulo Security: AuthThrottle genera reglas ordenadas global/IP/cuenta mediante
 
 ## Actualización 0.13.0
 Nuevo helper Security/SessionTransport.php, sin dependencias DB: generación/parsing estricto de cookies, binding anónimo y firma/verificación CSRF por acción, reloj y origen fijo. El router deberá aplicar HTTPS, método, cabeceras no ambiguas, no-store, validación de formulario, gate, autenticación y autorización; generar headers separados y no usar el helper como sesión o middleware autónomo. Sin DDL. Ver 25.
+
+## Actualización 0.14.0
+IdentityGateway une SessionTransport, AuthThrottle y PasswordSession; devuelve IdentityResult (status y cookies privadas para transporte), no llama header()/HTTP. Caller debe verificar HTTPS/peer/headers y reloj; backend de sesión y cuota son puertos ya existentes. Sin DDL nuevo. Ver 26.

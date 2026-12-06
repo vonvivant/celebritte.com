@@ -54,3 +54,6 @@ Los límites iniciales son constantes técnicas, no configurables aún por panel
 
 ## Actualización 0.13.0
 La sesión de cliente y CSRF helper no habilitan administración. Admin requiere aislamiento, MFA, reautenticación/rotación, acciones explícitas y autorización propia; no reutilizar preauth o logout como credencial administrativa. Sin cambios al panel.
+
+## Actualización 0.14.0
+Gateway exclusivo de cliente, no habilita login de administrador ni MFA. Status internos no son auditoría. Operaciones de soporte, métricas sin PII, suspensión y revocación global pendientes.

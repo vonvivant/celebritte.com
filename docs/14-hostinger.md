@@ -48,3 +48,6 @@ Store de cuotas de un solo host requiere directorio local preaprovisionado fuera
 
 ## Actualización 0.13.0
 Validar TLS y origen canónico de producción, redirección de host sin credenciales, proxy confiable y preservación/rechazo de cabeceras duplicadas. Clave CSRF independiente de 32 bytes fuera de webroot/repo; emitir Set-Cookie por separado, nunca concatenar; no cachear formularios o respuestas de sesión. PHP 8.5/FPM y navegadores reales pendientes. Helper no emite headers. Ver 25.
+
+## Actualización 0.14.0
+Gateway no es endpoint PHP ni emite headers. Falta configurar TLS/Host/proxy, PHP-FPM parser y límites, claves privadas, cuota local validada, emisión de Set-Cookie separado y headers no-store. No desplegar el gateway ad hoc. MariaDB y entorno real siguen sin validar.

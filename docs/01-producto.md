@@ -59,3 +59,6 @@ Nuevo componente interno de límites de solicitudes para registro, login, recupe
 
 ## Actualización 0.13.0
 Preparado transporte de cookies y CSRF para los futuros formularios de cuenta. No hay login web ni sesión de navegador activa; no cambia la experiencia comercial, tarjetas, calendarios o catálogo. Usuarios con formularios caducados deberán renovar el formulario sin perder datos no sensibles.
+
+## Actualización 0.14.0
+Login y logout internos coordinados con controles de seguridad, sin UI ni endpoints públicos. Cambio de cuenta requiere cerrar sesión primero; recuperación, OAuth y MFA siguen pendientes de integración. Se mantienen todas las decisiones comerciales y funciones de compartir.

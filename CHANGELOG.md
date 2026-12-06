@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0 — 2026-12-06
+- Gateway interno de login/logout que coordina HTTPS/CSRF, cuota, credenciales, cookies y revocación.
+- 32 aserciones nuevas y 295 de transporte reejecutadas: 327 aprobadas; hashes cotejados.
+- Documentación completa y deuda técnica actualizadas; sin rutas HTTP, navegador, DB real ni producción.
+
 ## 0.13.0 — 2026-12-06
 - Helper SessionTransport con cookies host-only, parser estricto y CSRF HMAC por acción y binding.
 - POST, Origin exacto y Fetch Metadata condicional; 295 aserciones nuevas y lint aprobados, hashes cotejados.

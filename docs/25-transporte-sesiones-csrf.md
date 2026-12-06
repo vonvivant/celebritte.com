@@ -25,3 +25,6 @@ permits() exige POST exacto, Origin https://celebritte.com exacto, y Sec-Fetch-S
 
 ## Evidencia
 PHP CLI 8.4.24: lint de SessionTransport.php y tests/session_transport.php; 295 aserciones aprobadas sobre atributos y clearing, entradas malformadas/duplicadas, método/origen/fetch-site, expiry exacta, reloj, acción, tipo de cookie, binding y clave distintos. Hashes de ambos archivos cotejados con árbol remoto. 4.193 comprobaciones anteriores son evidencia histórica, no reejecutadas (4.488 acumuladas). No se ejecutaron solicitudes HTTP ni pruebas de navegador, proxy, FPM, TLS, MariaDB o Hostinger. No declarar mitigación CSRF operativa hasta integrar y probar todos los endpoints. DT-036/043/045/046 permanecen abiertas.
+
+## Actualización 0.14.0
+IdentityGateway compone helpers con login/logout y retorna IdentityResult para futuro transporte. Contexto TLS verificado, método/origen/fetch-site, cookie cruda y CSRF preceden mutación. Login aplica cuota antes de credenciales y limpia preauth tras éxito; logout revoca antes de limpiar. Rechaza cookie de sesión preexistente en login. No emite HTTP ni reemplaza parser/validación de infraestructura. Reejecutadas 295 aserciones de helper; ver 26.

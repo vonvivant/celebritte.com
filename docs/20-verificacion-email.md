@@ -52,3 +52,6 @@ AuthThrottle define verify_issue (global/IP/cuenta normalizada) y verify_consume
 
 ## Actualización 0.13.0
 Las acciones verify_issue y verify_consume disponen de scope CSRF preauth; el GET del enlace de correo no consume. El POST debe validar cookie, token CSRF, origen y cuota antes de llamar al servicio; el token VERIFY_EMAIL sigue separado, no sustituye CSRF. Falta integración y entrega.
+
+## Actualización 0.14.0
+Sin cambios al ciclo de verificación. El gateway no integra verify_issue ni verify_consume: siguen pendientes caller protegido por preauth/CSRF/cuotas, entrega y pruebas de MariaDB.

@@ -44,3 +44,6 @@ El rate limiter actual sólo cubre acciones de identidad enumeradas, no checkout
 
 ## Actualización 0.13.0
 CSRF de cliente no aplica a webhook Mercado Pago. Futuros checkout/mutaciones de usuario requerirán acción explícita, CSRF y autorización; webhook requiere firma y reglas propias. El helper sólo permite acciones enumeradas de identidad y logout. Sin cambios de billing.
+
+## Actualización 0.14.0
+No se reutilizan los scopes login/logout para checkout o Mercado Pago. Gateway no concede entitlement ni autorización sobre órdenes. Sin cambios de cobro.
