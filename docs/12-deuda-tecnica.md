@@ -125,3 +125,13 @@ DT-024/031/035/038 avanzan con gate y store local de cuotas, no integrados a HTT
 | DT-044 | P0 | Almacenamiento y operación de cuotas | Verificar FS local/ACL/ownership, permisos/locks/rename en Hostinger y FPM, capacidad, rotación HMAC y reloj, crash/disk-full, recuperación controlada y alertas; si multi-host, store compartido atómico y tests |
 
 Total: 44 tareas registradas. 91 aserciones nuevas aprobadas con concurrencia local; ningún bloqueante cerrado. Ver 24.
+
+## Actualización 0.13.0
+DT-036 avanza con helpers de cookie y CSRF; DT-043 y demás bloqueantes siguen abiertos por falta de rutas reales. No cerrar por tests puros.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-045 | P0 | Middleware HTTP de identidad | HTTPS/Host y proxy confiables, cabeceras y parámetros no ambiguos, cookies reales, CSRF preauth/sesión, rate limit, no-store, login con rotación y logout con revocación, pruebas de navegador y HTTP sin bypass |
+| DT-046 | P0 | Operación de secretos y ciclo de sesión | Clave CSRF externa separada, permisos/rotación y alertas, expiry real de cookie, inactividad, revocación global, no PII/token en logs/cache, reautenticación y MFA separados, compatibilidad ES/EN/PT |
+
+Total: 46 tareas registradas. 295 aserciones nuevas de helper, sin cierre de bloqueantes. Ver 25.

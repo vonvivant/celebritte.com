@@ -33,3 +33,6 @@ Las invitaciones por correo y el calendario no comparten flujo ni token RESET_PA
 
 ## Actualización 0.12.0
 AuthThrottle define reset_request (global/IP/cuenta) y reset_consume (global/IP). Invocar antes de lookup y hashing de nueva contraseña incluso si token de formato válido no existe; no usar token como bucket. Aún sin caller HTTP, entrega, cuotas SMTP, notificación ni DB real. No declarar fuerza bruta resuelta. Ver 24.
+
+## Actualización 0.13.0
+reset_request y reset_consume tienen scopes CSRF preauth separados; GET de enlace nunca muta. POST exige cookie, CSRF, origen y cuota antes de coste de hash; no reutilizar bearer RESET_PASSWORD como CSRF o sesión. No hay entrega ni endpoints reales.

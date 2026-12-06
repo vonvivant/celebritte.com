@@ -61,3 +61,6 @@ Anticipado F2/F3/F5 por requisito de usuario: núcleo de sharing, tarjetas HTML 
 
 ## Actualización 0.12.0
 F1 parcial: gate centralizado AuthThrottle y store local de servidor único con evidencia de concurrencia. Pendientes integración obligatoria antes de Argon2id en todos los endpoints, IP/proxy confiable, métricas, calibración, carga y almacenamiento real Hostinger. Siguiente: transporte de sesión seguro, revocación de cuenta, outbox y autorización persistente; continuar gates de DB. Sharing permanece anticipado y parcial; no cerrar F1 ni F2/F3/F5.
+
+## Actualización 0.13.0
+F1 parcial: SessionTransport y pruebas de cookies/CSRF; falta middleware obligatorio, integración con AuthThrottle y servicios de identidad, TLS/proxy, rotación y revocación de sesiones, expiración por inactividad, pruebas de navegador. Siguiente: ciclo de cuenta/revocación y outbox, integración con endpoints y aceptación MariaDB. Mantener gates de Sharing y catálogo; no cerrar F1.

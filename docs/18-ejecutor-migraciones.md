@@ -61,3 +61,6 @@ Sharing no altera 001, runner ni ledger. No se ejecutó SQL o migración real en
 
 ## Actualización 0.12.0
 Sin cambios en 001, runner o ledger; limitación de intentos usa archivo local, no migración SQL. No se reejecutaron pruebas de migración ni DB real. Gates de estructura y recuperación siguen abiertos.
+
+## Actualización 0.13.0
+Sin cambios a 001, runner o ledger; helper de transporte puro, no usa DB. No se reejecutaron pruebas de migración. Aceptación de MariaDB y estructura permanecen pendientes.

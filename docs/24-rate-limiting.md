@@ -35,3 +35,6 @@ Ejecutar php tests/rate_limit.php o bash scripts/test.sh. PHP CLI 8.4.24: lint d
 2. Probar Hostinger PHP 8.5/FPM, ownership/ACL, FS, lock/rename, cuotas, disco lleno, proceso muerto, reloj y recuperación; si varios hosts, store compartido atómico. No usar estado local no compartido.
 3. Calibrar con tráfico legítimo, NAT, IPv6, abuso distribuido, ráfagas y account-lockout malicioso; limitar carga de Argon2id/SMTP y DoS en infraestructura. Métricas/alertas sin PII y proceso de respuesta. No revelar existencia de cuenta ni dimensión bloqueada.
 4. Cuotas propias para SMTP, invitaciones, grants, media, QR/PDF, calendarios, pagos y otras operaciones. No extrapolar estos valores. Mantener DT-024/031/035/038/043/044 abiertas, y todas las decisiones comerciales previas.
+
+## Actualización 0.13.0
+SessionTransport complementa AuthThrottle, no lo sustituye. Caller HTTP: verificar transporte y request, POST/origen/CSRF y después cuotas antes de lookup/Argon2id/entrega; manejar fallos sin bypass ni enumeración. Aún no se conectaron componentes. No usar cookies preauth como cuenta autenticada ni incluir tokens en identificadores de cuota.

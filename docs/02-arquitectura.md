@@ -61,3 +61,6 @@ Nuevo módulo Sharing: ShareMetadata consume snapshots confiables y genera head;
 
 ## Actualización 0.12.0
 Módulo Security: AuthThrottle genera reglas ordenadas global/IP/cuenta mediante HMAC; FixedWindow transición pura; FileRateLimitStore usa archivo JSON local preaprovisionado, flock sobre lock estable, escritura temporal/fsync/rename. No nueva migración ni servicio externo; un único host/sistema de archivos local compartido por workers, no arquitectura multi-host. Bootstrap debe configurar clave privada, ruta segura y reloj; router deberá invocar gate antes de operaciones de identidad. Ver 24.
+
+## Actualización 0.13.0
+Nuevo helper Security/SessionTransport.php, sin dependencias DB: generación/parsing estricto de cookies, binding anónimo y firma/verificación CSRF por acción, reloj y origen fijo. El router deberá aplicar HTTPS, método, cabeceras no ambiguas, no-store, validación de formulario, gate, autenticación y autorización; generar headers separados y no usar el helper como sesión o middleware autónomo. Sin DDL. Ver 25.

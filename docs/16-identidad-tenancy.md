@@ -46,3 +46,6 @@ Meta tags de perfil exigen cuenta activa/verificada y opt-in público según sna
 
 ## Actualización 0.12.0
 AuthThrottle prepara control previo para login, registro, verificación y reset, independiente de los permisos de workspace. El gate no modifica los servicios ni sus adapters, y aún no está conectado a un caller HTTP; no afirmar protección efectiva de login. IP confiable, EmailKey, HMAC y cuotas. Ver 24.
+
+## Actualización 0.13.0
+SessionTransport prepara cookies de preauth y sesión separadas, y CSRF por acción. No autentica ni resuelve usuario o workspace. La capa HTTP debe integrar gate, servicios y autorización persistente; no confiar en binding como identidad.

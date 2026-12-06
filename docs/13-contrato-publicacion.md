@@ -39,3 +39,6 @@ ShareMetadata usa Policy::isLive más PUBLIC para metadata personalizada, indepe
 
 ## Actualización 0.12.0
 El gate de identidad no concede acceso a evento ni altera Policy/ShareMetadata. La publicación y los grants requieren permisos y cuotas propias (incluidos intentos de invitado y exportaciones); no reutilizar el presupuesto de login como autorización.
+
+## Actualización 0.13.0
+CSRF no concede acceso a evento ni reemplaza Policy o autorización SQL. Mutaciones futuras de borrador/publicación y grants deben añadir acciones específicas y verificar sesión/permisos actuales. No reutilizar tokens de preauth/logout; compartir público sigue independiente.

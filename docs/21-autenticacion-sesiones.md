@@ -32,3 +32,6 @@ Tarjetas públicas no usan bearer de sesión en URL, QR, metadata ni enlaces ext
 
 ## Actualización 0.12.0
 AuthThrottle incorpora política login global/IP/cuenta. Caller futuro debe invocarla antes de candidate/Argon2id y denegar ante false o fallo. Dummy hash permanece complementario; no garantiza timing uniforme. No se cambió PasswordSession ni se incorporaron cookies, inactividad, MFA, revocación de cuenta o HTTP. Ver 24.
+
+## Actualización 0.13.0
+SessionTransport prepara cookies __Host-celebritte_session (Lax) y preauth (Strict) y CSRF por acción. El login requiere preauth, POST/origen exacto y AuthThrottle, y una sesión nueva confirmada antes de emitir cookie con TTL restante; borrar preauth. Logout requiere cookie de sesión, CSRF logout y revocación de servidor antes de confirmar. El helper no consulta DB ni emite headers. No hay idle timeout, rotación integrada, browser/HTTP real ni revocación por suspensión. Ver 25.

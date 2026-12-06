@@ -25,3 +25,6 @@ PHP 8.4.24 local: lint y 1.538 aserciones tests/sharing.php. Matriz 240 combinac
 
 ## Actualización 0.12.0
 Sin cambios al módulo Sharing. Los presupuestos de identidad no cubren exportación de tarjetas, QR, media, ICS, envío de invitaciones o vistas previas; diseñar cuotas específicas y autorización para cada ruta/job. Conserva prestaciones base sin extras y gates de privacidad. No se reejecutó suite sharing.
+
+## Actualización 0.13.0
+Sin cambios al núcleo Sharing. La futura edición/exportación que implique mutación o datos privados requerirá sesión autorizada y scopes CSRF explícitos, distintos de identidad. No incluir cookie/CSRF en QR, enlaces, OG, ICS o PDF. Las tarjetas públicas y los calendarios permanecen previstos sin extras.

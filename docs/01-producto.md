@@ -56,3 +56,6 @@ Requisito obligatorio, incluido sin extra premium para eventos habilitados: pest
 
 ## Actualización 0.12.0
 Nuevo componente interno de límites de solicitudes para registro, login, recuperación y verificación, con valores provisionales. No hay formularios públicos habilitados. Debe evitar abuso sin excluir usuarios legítimos (IP compartidas, NAT, bloqueos provocados), con respuestas uniformes localizadas. Las tarjetas, calendarios, 310 plantillas y modelo comercial permanecen vigentes.
+
+## Actualización 0.13.0
+Preparado transporte de cookies y CSRF para los futuros formularios de cuenta. No hay login web ni sesión de navegador activa; no cambia la experiencia comercial, tarjetas, calendarios o catálogo. Usuarios con formularios caducados deberán renovar el formulario sin perder datos no sensibles.

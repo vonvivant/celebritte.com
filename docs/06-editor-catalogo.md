@@ -83,3 +83,6 @@ Agregar a Studio: panel Vista previa al compartir (metadatos independientes por 
 
 ## Actualización 0.12.0
 Sin cambios al Studio o las tarjetas. El gate de identidad no sustituye cuotas de uploads, exportación QR/PDF, render, demo o catálogo, que deberán diseñarse por separado. Se mantienen 310 plantillas editables y prestaciones base de compartir.
+
+## Actualización 0.13.0
+Editor aún no conectado. Para guardar borradores, exportar tarjetas o editar meta tags deberán añadirse acciones CSRF explícitas y verificar permisos persistentes en cada mutación. No usar token de logout o preauth para estas operaciones. Sin cambios al catálogo.

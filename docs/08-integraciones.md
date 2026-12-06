@@ -42,3 +42,6 @@ CalendarInvitation genera enlaces de alta voluntaria Google Calendar, Outlook.co
 
 ## Actualización 0.12.0
 Rate limiter cubre emisión/consumo de verificación y recuperación, no SMTP/outbox, invitaciones ni calendario. Deben existir cuotas de envío, dedupe, enfriamiento por destino y control de abuso independiente; no almacenar bearer o dirección de email cruda en contadores. El gate no envía correo ni protege integraciones aún.
+
+## Actualización 0.13.0
+El helper de CSRF cubre acciones de identidad y logout, no callbacks OAuth, webhooks ni calendario. OAuth deberá implementar state, nonce, PKCE y binding de flujo separado; correo de verificación y reset deben abrir GET sin mutación y confirmar POST con preauth y token válido. Sin SMTP ni HTTP real.

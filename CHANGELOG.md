@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0 — 2026-12-06
+- Helper SessionTransport con cookies host-only, parser estricto y CSRF HMAC por acción y binding.
+- POST, Origin exacto y Fetch Metadata condicional; 295 aserciones nuevas y lint aprobados, hashes cotejados.
+- Documentación completa revisada, contrato de transporte y deuda técnica. Sin endpoints, navegador, idle timeout ni despliegue.
+
 ## 0.12.0 — 2026-12-06
 - Gate AuthThrottle, transición FixedWindow y almacén FileRateLimitStore de servidor único, HMAC, límites y fallo seguro.
 - 91 aserciones nuevas aprobadas, incluidas 16 operaciones concurrentes locales con 8 permitidas y 8 denegadas; lint y hashes cotejados.

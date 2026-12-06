@@ -41,3 +41,6 @@ Compartir, tarjetas y calendario no crean un entitlement. Para un evento real p�
 
 ## Actualización 0.12.0
 El rate limiter actual sólo cubre acciones de identidad enumeradas, no checkout, pagos, callbacks o webhooks. No compartir estos presupuestos con Mercado Pago ni bloquear notificaciones legítimas indiscriminadamente. Billing requiere límites y dedupe propios. Sin cambios de entitlement o precios.
+
+## Actualización 0.13.0
+CSRF de cliente no aplica a webhook Mercado Pago. Futuros checkout/mutaciones de usuario requerirán acción explícita, CSRF y autorización; webhook requiere firma y reglas propias. El helper sólo permite acciones enumeradas de identidad y logout. Sin cambios de billing.

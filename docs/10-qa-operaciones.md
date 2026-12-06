@@ -44,3 +44,6 @@ Evidencia 0.11.0: PHP 8.4.24, lint de cuatro archivos PHP nuevos, dependencias P
 
 ## Actualización 0.12.0
 Evidencia 0.12.0: PHP CLI 8.4.24; lint de AuthThrottle.php, FixedWindow.php, FileRateLimitStore.php, tests/rate_limit.php y dependencia Registration.php. Suite aprobó 91 aserciones, incluidas 16 operaciones simultáneas mediante pcntl_fork sobre filesystem local: 8 autorizadas, 8 rechazadas. Casos: políticas por acción, normalización, HMAC sin email/IP crudos, ventanas y capacidad, estado inválido/reloj atrás, archivos ausentes/corruptos, permisos, enlace simbólico, lock ocupado y reemplazo. Blobs nuevos/dependencia cotejados con árbol candidato. 4.102 anteriores no reejecutadas, 4.193 acumuladas. No prueba Hostinger, NFS, múltiples hosts, FPM, carga sostenida, caída de servidor o HTTP. Ver 24.
+
+## Actualización 0.13.0
+Evidencia 0.13.0: PHP CLI 8.4.24, lint de SessionTransport.php y tests/session_transport.php, 295 aserciones aprobadas. Casos: cookie host-only y atributos, clearing, duplicados, inyección, tamaño, formato; CSRF por las siete acciones, cross-origin, cross-site, método inválido, binding/acción/clave distintos, expiración exacta, reloj, formato y separación preauth/sesión. Blobs cotejados. 4.193 anteriores históricas no reejecutadas (4.488 acumuladas). No navegador, HTTP, TLS, FPM, DB ni hosting probados.

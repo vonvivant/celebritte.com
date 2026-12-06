@@ -49,3 +49,6 @@ El bloque de email de invitación y calendarios es distinto de VERIFY_EMAIL. No 
 
 ## Actualización 0.12.0
 AuthThrottle define verify_issue (global/IP/cuenta normalizada) y verify_consume (global/IP, sin usar bearer como identificador). Aplicar antes de emisión/consulta y cualquier coste de entrega. Aún no integrado; falta lookup de destino confiable, cuotas SMTP, reenvío y pruebas HTTP/DB. No exponer si existe cuenta ni el motivo de cuota.
+
+## Actualización 0.13.0
+Las acciones verify_issue y verify_consume disponen de scope CSRF preauth; el GET del enlace de correo no consume. El POST debe validar cookie, token CSRF, origen y cuota antes de llamar al servicio; el token VERIFY_EMAIL sigue separado, no sustituye CSRF. Falta integración y entrega.

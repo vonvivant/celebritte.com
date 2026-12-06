@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.12.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
+**Versión 0.13.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -31,6 +31,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Recuperación de contraseñas](docs/22-recuperacion-password.md)
 - [Tarjetas, compartir y calendario](docs/23-tarjetas-compartir-calendario.md)
 - [Rate limiting](docs/24-rate-limiting.md)
+- [Transporte de sesiones y CSRF](docs/25-transporte-sesiones-csrf.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -77,3 +78,6 @@ F2/F3/F5 (anticipado): ShareMetadata genera head HTML individual para perfil pú
 
 ## Actualización 0.12.0
 F1: AuthThrottle, FixedWindow y FileRateLimitStore incorporan presupuestos por acción/IP/cuenta y global, HMAC-SHA-256 y persistencia local con lock estable y reemplazo atómico de archivo. 91 aserciones nuevas aprobadas en PHP 8.4.24, incluida concurrencia real de 16 procesos (8 permitidos, 8 denegados). 4.102 históricas no reejecutadas (4.193 acumuladas). Componente interno sin integración HTTP ni protección del login público acreditada; almacenamiento single-host pendiente de validación Hostinger y carga. Ver docs/24-rate-limiting.md. No desplegar.
+
+## Actualización 0.13.0
+F1: SessionTransport genera valores Set-Cookie host-only Secure/HttpOnly y SameSite, valida Cookie crudo, y emite/verifica CSRF HMAC por acción y binding con TTL 10 min. Exige POST y Origin canónico exacto; Fetch Metadata si presente debe ser same-origin. 295 aserciones nuevas aprobadas en PHP 8.4.24, hashes cotejados; 4.193 históricas no reejecutadas (4.488 acumuladas). No hay emisión HTTP, router, autenticación ni rate limit conectado a este componente, idle timeout o MFA. Ver docs/25-transporte-sesiones-csrf.md. No desplegar.

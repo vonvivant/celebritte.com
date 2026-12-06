@@ -43,3 +43,6 @@ Perfil público e indexación son decisiones independientes del alta. El generad
 
 ## Actualización 0.12.0
 El futuro registro HTTP debe invocar AuthThrottle::allow('register', peer confiable, email) antes de lookup y Argon2id, y bloquear ante false/error. Presupuestos provisionales global/IP/cuenta; no confiar en IP proporcionada por cliente ni exponer motivo de denegación. El servicio Registration aún no tiene caller integrado; antienumeración, cuotas de recursos y DB real pendientes.
+
+## Actualización 0.13.0
+El registro web futuro exigirá cookie preauth, CSRF vinculado a register, POST/origen canónico, validación de request y AuthThrottle antes de lookup/hash. SessionTransport no autentica ni ejecuta alta; el caller debe emitir cookie y formulario sin cachear y no incluir token en URL/log. No hay endpoints.

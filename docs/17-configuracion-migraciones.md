@@ -56,3 +56,6 @@ Sharing no agrega DDL ni toca conexión o ledger. Persistir metadata/card design
 
 ## Actualización 0.12.0
 Store local de cuotas no agrega DDL ni usa cuenta DB; clave HMAC separada de credenciales y ruta privada preaprovisionada. No guardar clave/estado en repo o webroot, no compartir con otros sitios, no inicializar sobre estado existente. Rotación/migración de estado requiere procedimiento controlado. Si Hostinger no cumple semántica single-host/local, diseñar adapter atómico compartido.
+
+## Actualización 0.13.0
+No DDL nuevo. Clave CSRF aleatoria de 32 bytes independiente de HMAC de cuotas y de secretos DB/SMTP, configuración privada de bootstrap pendiente; rotación invalida tokens activos, no hacerla silenciosamente en tráfico sin procedimiento. No almacenar clave en repositorio o archivos web.

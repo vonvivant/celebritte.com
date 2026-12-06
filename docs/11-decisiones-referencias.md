@@ -54,3 +54,6 @@ Decisiones del usuario: Open Graph y descripción/imagen individual por perfil y
 
 ## Actualización 0.12.0
 Decisiones provisionales 0.12.0: global 120/min; por IP/cuenta 15 min: login 20/8, register 8/4, reset_request y verify_issue 8/3, reset_consume y verify_consume 15/sin cuenta previa. IPv6 /64, IPv4-mapped unificado. Ventana fija, HMAC con clave independiente 32 bytes, 4096 buckets, máximo archivo 1 MiB, espera lock acotada a 100 ms nominales. Store local de un host; no Redis ni DB nuevos. Revisar carga, disponibilidad, política de abuso y calibración antes de aceptar. Sin cambios comerciales.
+
+## Actualización 0.13.0
+Decisiones provisionales: origen https://celebritte.com exacto, cookies __Host- Secure/HttpOnly/Path=/, sesión SameSite=Lax (hasta 12 h, nunca más que TTL restante), preauth Strict (10 min); CSRF HMAC ligado a tipo/binding/acción/expiry (10 min), POST y Origin obligatorio, Fetch Metadata same-origin si presente. Rechazar origen ausente; compatibilidad de navegador y flujos OAuth deben probarse. No cambia decisiones comerciales.

@@ -45,3 +45,6 @@ Nuevo módulo Sharing puro y adaptador QR experimental. Composer y GD no disponi
 
 ## Actualización 0.12.0
 Store de cuotas de un solo host requiere directorio local preaprovisionado fuera de webroot/repositorio, 0700, quota.lock estable y quota.json 0600; clave HMAC externa 32 bytes aleatorios. No crear estado automáticamente ni resetear en tráfico. Validar paths reales, padres, propietario, ACL, flock/rename/fsync y capacidad bajo PHP 8.5/FPM; no usar en NFS o múltiples nodos sin evidencia. No activar endpoints ante falla. Ver 24 para procedimiento y recuperación. No se probó hosting real.
+
+## Actualización 0.13.0
+Validar TLS y origen canónico de producción, redirección de host sin credenciales, proxy confiable y preservación/rechazo de cabeceras duplicadas. Clave CSRF independiente de 32 bytes fuera de webroot/repo; emitir Set-Cookie por separado, nunca concatenar; no cachear formularios o respuestas de sesión. PHP 8.5/FPM y navegadores reales pendientes. Helper no emite headers. Ver 25.

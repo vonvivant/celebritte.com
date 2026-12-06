@@ -56,3 +56,6 @@ ShareMetadata implementa HTML de título, description, canonical, robots, OG tit
 
 ## Actualización 0.12.0
 El gate cubre identidad, no páginas públicas, crawlers ni endpoints de meta tags/ICS. No aplicar un límite de login indiscriminadamente a Google o previews sociales. Proteger futuros medios/render/exportaciones con cuotas específicas y autorización; no incluir datos HMAC o estado en metadata, sitemap, analytics o HTML. Sin cambios a ShareMetadata.
+
+## Actualización 0.13.0
+Formularios de identidad y páginas con tokens CSRF deben ser no-store y noindex según contrato, sin credenciales en URL, OG, sitemap, analytics ni logs. El helper no modifica ShareMetadata, no emite cabeceras HTTP ni afecta crawlers públicos.

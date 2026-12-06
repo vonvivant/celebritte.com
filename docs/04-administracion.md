@@ -51,3 +51,6 @@ Prever configuración editorial de fallback de marca, presets de tarjetas, lími
 
 ## Actualización 0.12.0
 Los límites iniciales son constantes técnicas, no configurables aún por panel. Futuro control de parámetros con validación/rangos, auditoría y cambio versionado; no exponer identificadores HMAC, secretos ni datos de intentos individuales a operadores sin necesidad. No resetear cuotas en caliente, ni usar el gate como rol o MFA. Métricas agregadas y alertas pendientes.
+
+## Actualización 0.13.0
+La sesión de cliente y CSRF helper no habilitan administración. Admin requiere aislamiento, MFA, reautenticación/rotación, acciones explícitas y autorización propia; no reutilizar preauth o logout como credencial administrativa. Sin cambios al panel.

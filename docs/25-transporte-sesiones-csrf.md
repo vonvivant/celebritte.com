@@ -1,0 +1,27 @@
+# 25 — Transporte de sesiones y CSRF
+
+Estado 0.13.0: helper puro y tests unitarios. No emite respuestas ni autentica; sin endpoints HTTP, navegador real ni despliegue.
+
+## Cookies
+SessionTransport genera valores para cabeceras Set-Cookie independientes. Ambas cookies son host-only (__Host-, sin Domain, Path=/, Secure, HttpOnly) y únicamente deben emitirse sobre HTTPS canónico verificado:
+- __Host-celebritte_session: bearer de sesión confirmada por PasswordSession, SameSite=Lax, Max-Age positivo hasta 43200 s (12 h), nunca mayor que vigencia restante real. No emitir ni renovar arbitrariamente en lecturas.
+- __Host-celebritte_preauth: binding anónimo CSPRNG de 32 bytes en hex minúscula, SameSite=Strict, hasta 600 s. No es identidad ni sesión; generar en contexto de formulario autorizado y no reflejar valor de cliente como credencial autenticada.
+- clear() genera Max-Age=0 y Expires pasado conservando atributos. Logout requiere revocación real antes de afirmar cierre exitoso. Limpiar preauth al login y no adoptar bearer previo.
+- readCookie() examina cabecera Cookie cruda acotada a 8192 bytes, rechaza controles, nombre duplicado, valor ausente o distinto de 64 hex minúsculas. No depender de un mapa PHP que colapse duplicados. El servidor/proxy debe rechazar cabeceras ambiguas y preservar las necesarias; el helper no controla parser de red.
+
+## CSRF
+Clave HMAC-SHA-256 independiente de 32 bytes aleatorios, externa al repo/webroot y a secretos de DB, SMTP y cuotas. Generar en bootstrap seguro; no exponer configuración, ni registrar tokens/headers. __debugInfo redacta clave y serialize está bloqueado, pero esto no impide accesos por reflexión o por otro proceso con permisos.
+Token con expiración decimal canónica y MAC hexadecimal de 64 caracteres; dominio de firma celebritte-csrf-v1, tipo de cookie, acción, expiry y binding. TTL 600 s, frontera exclusiva, reloj servidor. Comparación hash_equals y rechazo de formato inválido, overflow, expiración pasada o demasiado futura. No one-time: puede repetirse mientras cookie y acción sigan válidos; las mutaciones deben aplicar idempotencia, autorización y uso único de tokens de identidad por separado.
+Scopes preauth: login, register, verify_issue, verify_consume, reset_request, reset_consume. Scope sesión: logout. Añadir futuras acciones expresamente y revisar permisos; no reutilizar estos scopes para eventos, pagos o admin.
+permits() exige POST exacto, Origin https://celebritte.com exacto, y Sec-Fetch-Site si presente igual a same-origin. Origin ausente o null denegado, Fetch Metadata ausente admitido sólo con los otros checks. Esto es una política provisional estricta de formularios same-origin; comprobar navegadores y clientes previstos, canonicalización y flujos de retorno OAuth antes de publicar. No relajar silenciosamente ante incompatibilidad. OAuth y webhooks necesitan validación propia. No aceptar Host, Origin o proxy headers inventados por cliente como configuración confiable.
+
+## Integración pendiente
+1. TLS/origen canónico y proxy confiable, límites de request y parsing no ambiguo de cabeceras y formulario. Sin mutación por GET.
+2. Renderizar formulario no-store/noindex cuando corresponda, generar binding preauth o resolver sesión vigente, token CSRF oculto en formulario y nunca URL. No cachear HTML con tokens; CSP y no-referrer donde corresponda. Cookies sólo por Set-Cookie separado.
+3. POST valida método/origen, Cookie crudo y CSRF. AuthThrottle antes de lookup/hash/envío; false/error impide continuar. Errores genéricos localizados ES/EN/PT. No admitir fallback permisivo.
+4. Login: validar cuenta/contraseña con PasswordSession y persistir nuevo bearer; emitir cookie sólo tras éxito, TTL restante y revocación/rotación coherente. No reutilizar preauth o sesión anterior; no auto-login tras reset. Logout: validar sesión y token, revocar en servidor, limpiar cookie.
+5. Otras operaciones: comprobar actor/permiso y sesión vigentes en transacción cuando corresponda; CSRF no sustituye autorización, ni XSS se resuelve con CSRF. Pendientes idle timeout, suspensión/reactivación, MFA, revocación y rotación real.
+6. Configuración segura y rotación de clave con ventana controlada: la rotación invalida formularios actuales, prever renovación y alertas. No logs, analytics o cache con bearer, CSRF, cabeceras o datos privados.
+
+## Evidencia
+PHP CLI 8.4.24: lint de SessionTransport.php y tests/session_transport.php; 295 aserciones aprobadas sobre atributos y clearing, entradas malformadas/duplicadas, método/origen/fetch-site, expiry exacta, reloj, acción, tipo de cookie, binding y clave distintos. Hashes de ambos archivos cotejados con árbol remoto. 4.193 comprobaciones anteriores son evidencia histórica, no reejecutadas (4.488 acumuladas). No se ejecutaron solicitudes HTTP ni pruebas de navegador, proxy, FPM, TLS, MariaDB o Hostinger. No declarar mitigación CSRF operativa hasta integrar y probar todos los endpoints. DT-036/043/045/046 permanecen abiertas.
