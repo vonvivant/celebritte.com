@@ -26,3 +26,6 @@ Pendiente: MariaDB aislada, consultas/locks, TTL exacto, revocación, estado sus
 
 ## Actualización 0.10.0
 PasswordReset consume el token y revoca todas las sesiones del usuario en la misma transacción que cambia el hash. Comparte el bloqueo de usuario con la emisión de sesión; el login revalida el hash antes de emitir. Esto implementa el contrato de revocación asociado a reset, no una prueba real de concurrencia. Revocación por suspensión/reactivación, cambio de email, idle timeout y operaciones protegidas en curso siguen pendientes. Ver 22. No reejecutada la suite de sesiones.
+
+## Actualización 0.11.0
+Tarjetas públicas no usan bearer de sesión en URL, QR, metadata ni enlaces externos. Exportación privada futura exige autorización y grants separados, sin reutilizar sesión de cliente. No cambió el servicio de sesiones; rate limiter y transporte HTTP pendientes.

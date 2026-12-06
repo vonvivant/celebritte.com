@@ -77,3 +77,6 @@ Sesiones internas preparan acceso al futuro editor autenticado, pero no implemen
 
 ## Actualización 0.10.0
 Reset protege la identidad futura del dueño de borradores; no crea editor, plantillas ni publicación. Sin cambios al gate de 310 diseños totalmente editables y ES/EN/PT.
+
+## Actualización 0.11.0
+Agregar a Studio: panel Vista previa al compartir (metadatos independientes por perfil y evento) y Crear tarjeta (tipografía, colores, fondos, fotos, distribución, nombre y fecha; reutilizar diseño del evento). HTML inicial con estilo fijo y dos ratios digitales, tres formatos físicos nominales y QR embebido; falta sistema de bloques editable, PDF clicable/impresión, exportación PNG acompañada de link, márgenes, sangrado y QA. Los 310 diseños de invitación web siguen obligatorios; tarjetas no cuentan como diseños adicionales del catálogo. Ver 23.

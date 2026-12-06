@@ -55,3 +55,6 @@ PasswordSession usa puerto PasswordSessionStore y adaptador PDO experimental sob
 
 ## Actualización 0.10.0
 PasswordResetStore/PasswordReset y PdoPasswordResetStore experimental usan users, identity_tokens y sessions de 001 sin DDL nuevo. Token RESET_PASSWORD de 30 min UTC; lock de usuario, consumo condicional, cambio de hash y revocación de sesiones y tokens restantes en transacción propia. No outbox ni transporte; ver 22.
+
+## Actualización 0.11.0
+Nuevo módulo Sharing: ShareMetadata consume snapshots confiables y genera head; InvitationCard renderiza fragmentos HTML y usa QrPngEncoder; LocalQrEncoder adaptador opcional Endroid 6.x/GD no instalado; CalendarInvitation genera ICS y enlaces/fragmento email. Sin DDL nuevo. Futura persistencia versionada de metadatos por perfil/revisión de evento, imagen aprobada y dimensiones, preferencia de indexación, card design y evento/UID/sequence/fecha UTC/zona IANA. Routes /media/share/{perfil}[/{evento}]/{asset}.jpg y /{perfil}/{evento}/calendar.ics son contratos, no rutas activas. Exigir autorización y revalidación en HTTP, exportación, jobs y media; no usar snapshot del cliente.

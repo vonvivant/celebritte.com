@@ -36,3 +36,6 @@ Autenticación por contraseña interna; no entrega de correos, recuperación, OA
 
 ## Actualización 0.10.0
 Recuperación interna lista para integrar entrega segura, no existe SMTP/outbox ni notificación de cambio. Separar RESET_PASSWORD, VERIFY_EMAIL y Remember, cifrar payload temporal si persistir bearer es indispensable, revalidar TTL y eliminar obsoletos. OAuth/MFA y servicios externos pendientes.
+
+## Actualización 0.11.0
+CalendarInvitation genera enlaces de alta voluntaria Google Calendar, Outlook.com y Microsoft 365, y contenido RFC 5545 .ics para Apple Calendar y clientes compatibles; UTC, UID estable por evento, DTSTAMP, SEQUENCE, escape y folding. El fragmento email ES/EN/PT ofrece cuatro botones; requiere integración SMTP/outbox y endpoint ICS real con autorización/revalidación, Content-Type text/calendar y descarga. No afirmar aceptación por proveedores hasta pruebas reales de sus interfaces. Sin OAuth para agregar evento: el invitado decide. Exportación de privados queda bloqueada hasta diseñar entrega autorizada; no incluir token bearer en URLs externas ni revelar PII. QR local para tarjeta física, sin API externa. Ver 23.

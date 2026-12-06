@@ -55,3 +55,6 @@ F1 parcial: login interno y sesión individual experimental. Próximo bloque: re
 
 ## Actualización 0.10.0
 F1 parcial: recuperación interna con revocación global asociada al reset, adaptador experimental y suite simulada. Próximo bloque: rate limiting y cuotas antes de Argon2id, outbox/SMTP, transporte HTTP seguro, inactividad y revocación de cuenta; pruebas de MariaDB siguen gate. No abrir login/registro/reset público. MFA y OAuth pendientes.
+
+## Actualización 0.11.0
+Anticipado F2/F3/F5 por requisito de usuario: núcleo de sharing, tarjetas HTML y calendario. Agregar gate comercial de metadata individual, tarjetas editables y exportables digital/física, QR escaneable, email con calendarios y entrega privada autorizada. F1 sigue abierta (rate limit, sesiones HTTP, outbox y demás). No confundir anticipación de módulos con fases completadas. Próximos: integración real de renderer/media/ICS/QR, diseño editable/PDF y grants privados; continuar seguridad F1 y MariaDB.

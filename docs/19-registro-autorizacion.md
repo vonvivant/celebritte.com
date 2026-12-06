@@ -37,3 +37,6 @@ Alta no inicia sesión automáticamente. El nuevo servicio interno sólo conside
 
 ## Actualización 0.10.0
 Recuperación no cambia el alta ni crea sesión. Cuenta elegible requiere contraseña local y verificación previa. OwnerDraftAccess necesita actor y permisos actuales; tras reset, no aceptar sesiones revocadas. Sin HTTP ni SQL de autorización de eventos.
+
+## Actualización 0.11.0
+Perfil público e indexación son decisiones independientes del alta. El generador ShareMetadata exige cuenta activa/verificada y opt-in público para perfil, y snapshot de evento live PUBLIC para invitaciones públicas. Resolver pertenencia y permiso de exportación por separado, sin usar datos del cliente como autoridad. No modifica alta ni OwnerDraftAccess.

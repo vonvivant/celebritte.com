@@ -55,3 +55,6 @@ Sin modificación de 001, runner ni ledger. El adaptador de sesiones depende de 
 
 ## Actualización 0.10.0
 001 y runner permanecen intactos. Reset usa tablas previstas por 001; no acredita estructura ni ejecución real. No se reejecutó suite de migraciones; gates de DB y restore abiertos.
+
+## Actualización 0.11.0
+Sharing no altera 001, runner ni ledger. No se ejecutó SQL o migración real en este incremento. Metadatos, configuración de tarjetas y calendario necesitarán migraciones separadas revisadas antes de integración persistente.

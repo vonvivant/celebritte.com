@@ -48,3 +48,6 @@ Decisiones provisionales 0.9.0: login por contraseña sólo para cuenta activa y
 
 ## Actualización 0.10.0
 Decisiones provisionales 0.10.0: recuperación por contraseña sólo para usuario ACTIVE/verificado con hash local; RESET_PASSWORD tiene TTL 30 min UTC, reenvío revoca anteriores; reset consume token, cambia hash y revoca todas las sesiones, sin login automático. No modifica verificación de 24 h ni sesión de 12 h. OAuth-only y MFA requieren flujos separados. Sin cambios comerciales.
+
+## Actualización 0.11.0
+Decisiones del usuario: Open Graph y descripción/imagen individual por perfil y evento; tarjetas físicas QR y digitales con vínculo integrado; email con agregar a calendarios Google/Outlook/Apple y otros. No extra premium. Propuestas iniciales: digital 9:16/1:1 (raster objetivo 1080×1920/1080×1080), físico 90×50, 50×90, 100×150 mm nominales; imagen OG 1200×630; QR local con Endroid 6.x/GD (dependencia aún no instalada ni fijada, https://github.com/endroid/qr-code); público live inicial y privado pendiente de mecanismo autorizado. Referencia ICS RFC 5545 https://www.rfc-editor.org/rfc/rfc5545 . No cambia modelo comercial, 310 plantillas ni idiomas.

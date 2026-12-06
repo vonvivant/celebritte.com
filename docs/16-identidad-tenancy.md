@@ -40,3 +40,6 @@ Se añadió PasswordSession y PdoPasswordSessionStore experimental. Login con co
 
 ## Actualización 0.10.0
 PasswordReset añade recuperación interna separada de verificación y sesión, con token de propósito RESET_PASSWORD y revocación global al consumir. No concede sesión ni rol, no recupera OAuth/MFA. Falta entrega, endpoints, control de abuso y pruebas DB real; ver 22.
+
+## Actualización 0.11.0
+Meta tags de perfil exigen cuenta activa/verificada y opt-in público según snapshot del servidor; indexOptIn y política separados aún sin columnas/flujo. Tarjetas y calendario no autentican ni sustituyen autorización del dueño. Rutas y asociación de imagen, pertenencia y revisión deben verificarse en persistencia; no confiar en flags cliente. Sin modificaciones a identidad.

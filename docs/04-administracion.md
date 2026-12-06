@@ -45,3 +45,6 @@ Sesión de cliente no es sesión administrativa. No concede rol global ni MFA. S
 
 ## Actualización 0.10.0
 Reset de contraseña no concede rol admin ni sustituye recuperación MFA. Soporte nunca ve bearer/hash ni cambia contraseña silenciosamente. Suspensión, reactivación y revocación administrativa siguen pendientes; auditoría y alerta de cambio requeridas.
+
+## Actualización 0.11.0
+Prever configuración editorial de fallback de marca, presets de tarjetas, límites de texto/imagen/exportación y auditoría de cambios de visibilidad; no permitir acceso admin silencioso a contenido privado. Personalización de meta tags y tarjetas es prestación base, no extra premium. El panel de usuario tendrá controles de vista previa y Crear tarjeta; UI, precios y panel admin siguen pendientes.

@@ -50,3 +50,6 @@ Sesiones y futuros endpoints de login/logout no se indexarán; no incluir bearer
 
 ## Actualización 0.10.0
 Futuro flujo de recuperación no indexable, sin bearer en metadata, analítica, sitemap, logs o referrer. No consumir por GET/preview. No se añadieron rutas SEO ni páginas.
+
+## Actualización 0.11.0
+ShareMetadata implementa HTML de título, description, canonical, robots, OG title/description/url/type/site_name/locale/image/alt/width/height, Twitter Card y title/description/image/alt. Profile exige activo/verificado+public_opt_in; evento exige live PUBLIC. Indexación independiente: Policy::mayIndex sólo para robots de evento; no confundir compartir con indexar. Si privado/no elegible, head genérico, canonical de origen, no imagen personalizada, no slug/token/dato privado. Image ID aprobado de recurso/revisión produce ruta canónica propia con dimensiones declaradas 1200×630; falta media gateway, validación real de tamaño y fallback de imagen de marca. SSR HTML head antes de JS; ruta y CMS/controles editoriales/preview real en plataformas pendientes. Cache externa puede conservar previews; documentar invalidación. No hay páginas SEO nuevas. Ver 23.

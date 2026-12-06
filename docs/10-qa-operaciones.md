@@ -38,3 +38,6 @@ Evidencia 0.9.0: PHP CLI 8.4.24, lint aprobado de PasswordSession.php, PdoPasswo
 
 ## Actualización 0.10.0
 Evidencia 0.10.0: PHP CLI 8.4.24; lint de PasswordReset.php, PdoPasswordResetStore.php y tests/password_reset.php, además de Credentials.php. 73 aserciones nuevas con fake store y spy PDO: emisión, formato/digest, password hash, elegibilidad y predicados SQL, fallo en cada consulta, fila inesperada, begin/autocommit/commit, rollback solicitado y transacción ajena. Hashes locales y remotos cotejados. 2.491 anteriores históricas no reejecutadas, 2.564 acumuladas. No se probó motor, locks, transacciones reales, SMTP, HTTP ni hosting.
+
+## Actualización 0.11.0
+Evidencia 0.11.0: PHP 8.4.24, lint de cuatro archivos PHP nuevos, dependencias Policy/ProfileSlug y test; tests/sharing.php aprobó 1.538 aserciones. Matriz 240 estados y 16 combinaciones de perfiles; meta tags, escape, URLs, no fuga, formatos, encoder fake, rechazo de PNG inválido/encoder ausente, ICS UTC/escape/folding y enlaces. QR fixture sintético generado con Python qrcode y decodificado con OpenCV; no acredita LocalQrEncoder Endroid ni impresión física. Blobs de los cuatro PHP, test, fixture y dependencias cotejados. 2.564 anteriores no reejecutadas (4.102 acumuladas). Sin Composer/GD, lockfile, SMTP/HTTP, hosting, plataformas calendario ni previews reales. No desplegable. Ver 23.

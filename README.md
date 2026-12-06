@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.10.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
+**Versión 0.11.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -29,6 +29,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Verificación de correo](docs/20-verificacion-email.md)
 - [Autenticación y sesiones](docs/21-autenticacion-sesiones.md)
 - [Recuperación de contraseñas](docs/22-recuperacion-password.md)
+- [Tarjetas, compartir y calendario](docs/23-tarjetas-compartir-calendario.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -69,3 +70,6 @@ F1: servicio interno PasswordSession y PdoPasswordSessionStore experimental; log
 
 ## Actualización 0.10.0
 F1: PasswordReset y PdoPasswordResetStore experimental, recuperación interna para cuentas activas verificadas con contraseña local. Token de 256 bits, digest y TTL provisional 30 min; consume, cambia hash y revoca todas las sesiones y tokens RESET_PASSWORD restantes en una transacción. Sin entrega, HTTP, rate limit ni login automático. `bash scripts/test.sh` incluye nueva suite: 73 aserciones aprobadas con PDO simulado, 2.491 históricas no reejecutadas (2.564 acumuladas). Ver docs/22-recuperacion-password.md. No desplegar.
+
+## Actualización 0.11.0
+F2/F3/F5 (anticipado): ShareMetadata genera head HTML individual para perfil público y evento público activo; separa compartir de indexar. InvitationCard renderiza tarjetas HTML clicables 9:16 y 1:1 y formatos físicos nominales 90×50, 50×90, 100×150 mm con QR local mediante puerto. CalendarInvitation genera Google/Outlook.com/Microsoft 365/ICS y bloque de email ES/EN/PT. 1.538 aserciones nuevas en PHP 8.4.24 y QR sintético escaneado; 2.564 históricas no reejecutadas (4.102 acumuladas). LocalQrEncoder experimental requiere GD y Endroid 6.x fijado/auditado; no instalado. No HTTP, editor, exportación PDF, ruta de imagen/ICS ni SMTP. Tarjetas/calendario privados requieren entrega autorizada pendiente. Ver docs/23-tarjetas-compartir-calendario.md. No desplegar.

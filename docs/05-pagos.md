@@ -35,3 +35,6 @@ Autenticación identifica cuenta; no acredita derecho de publicación ni pago. C
 
 ## Actualización 0.10.0
 La recuperación invalida sesiones anteriores, pero no modifica pagos, derechos ni precios. Checkout futuro debe resolver sesión vigente y autorización actual antes de mutaciones; carreras con reset requieren pruebas reales.
+
+## Actualización 0.11.0
+Compartir, tarjetas y calendario no crean un entitlement. Para un evento real público, el núcleo exige Policy::isLive (PUBLISHED, derecho activo, revisión publicada) más PUBLIC; no cobrar por cada tarjeta, QR o enlace. Demo sintética separada prevista. Enlace de tarjeta no sustituye validación de derecho/privacidad en destino. No cambia integración Mercado Pago.

@@ -50,3 +50,6 @@ Se incorporó autenticación interna por email y contraseña de cuentas verifica
 
 ## Actualización 0.10.0
 Recuperación interna de contraseña para cuentas activas verificadas con contraseña local; no hay formulario web ni entrega. Restablecimiento no autentica automáticamente y revoca sesiones anteriores. Modelo comercial y demo sin cambios.
+
+## Actualización 0.11.0
+Requisito obligatorio, incluido sin extra premium para eventos habilitados: pestaña Vista previa al compartir por perfil/evento (título, descripción, imagen, preview y control de indexación independiente); herramienta Crear tarjeta con digital clicable (web/PDF interactivo, no JPG enlazable) y física QR. Presets nominales 90×50, 50×90, 100×150 mm; digital 9:16 y 1:1, exportación raster objetivo 1080×1920/1080×1080. Email de invitación con Agregar al calendario (Google, Outlook.com, Microsoft 365, Apple/ICS y compatibles). Núcleo HTML/ICS implementado para eventos públicos live; editor, PDF, entrega privada y SMTP pendientes. No confundir QR de enlace con Pass de check-in.

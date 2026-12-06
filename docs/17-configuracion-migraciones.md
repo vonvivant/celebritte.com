@@ -50,3 +50,6 @@ Sesiones usan conexión runtime DML, no migrador; requieren autocommit y ausenci
 
 ## Actualización 0.10.0
 Reset usa conexión runtime DML con autocommit y transacción propia, descartar ante error. Sin nueva migración ni cambios a 001. No retry ciego ante commit incierto; pruebas reales pendientes.
+
+## Actualización 0.11.0
+Sharing no agrega DDL ni toca conexión o ledger. Persistir metadata/card design/asset approval/fecha/UID/sequence mediante futuras migraciones revisadas. La dependencia opcional Endroid/GD requiere instalación reproducible y auditoría antes de producción.

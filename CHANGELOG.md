@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 — 2026-12-06
+- Núcleo ShareMetadata para perfiles y eventos, meta tags sociales individuales y separación compartir/indexar.
+- Tarjetas HTML clicables y de impresión con QR mediante encoder local; adaptador Endroid experimental sin dependencia instalada.
+- CalendarInvitation genera ICS, Google Calendar, Outlook.com, Microsoft 365 y bloque de email.
+- 1.538 aserciones nuevas aprobadas y QR sintético decodificado localmente; suites anteriores históricas.
+- Documentación completa revisada, contrato de compartir/tarjetas/calendario y deuda técnica. Sin HTTP, SMTP, editor, PDF ni producción.
+
 ## 0.10.0 — 2026-12-06
 - Recuperación interna PasswordReset y adaptador PDO experimental; tokens de propósito separado y TTL inicial 30 min.
 - Consumo, cambio de hash y revocación global de sesiones/tokens pendientes en una transacción.

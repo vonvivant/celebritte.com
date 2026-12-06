@@ -104,3 +104,14 @@ DT-026/037 avanzan con reset interno y revocación global asociada; no cerrar ha
 | DT-039 | P0 | Reset y revocación en motor real | Dos conexiones login vs reset y consumo/reenvío, TTL exacto, propósito separado, rollback de todas las escrituras, commit ambiguo, sesiones previas inválidas, cuenta suspendida, revocación concurrente y cambio de email |
 
 Total: 39 tareas registradas. 73 aserciones nuevas aprobadas con simulado, sin cierre de bloqueantes. Ver 22.
+
+## Actualización 0.11.0
+DT-012/015 avanzan con generadores puros de metadata y calendario; DT-006/010 siguen abiertos por media/HTTP/editor, DT-005 por grants privados, DT-035 y demás de F1 pendientes. No cerrar por tests puros.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-040 | P0 | Metadata social por perfil/evento y media | Persistencia editable y revisiones, SSR, imagen JPEG 1200×630 aprobada y fallback de marca, autorización media real, visibilidad/indexación separadas, purga de caché, prueba de previews de redes |
+| DT-041 | P0 | Tarjetas editables, QR y exportación | Editor, QR local con lockfile/licencias/auditoría, decodificación real, contraste/quiet zone, PDF clicable e impresión a tamaño/bleed/overflow, raster + enlace, acceso/expiración/privacidad y pruebas de dispositivos |
+| DT-042 | P0 | Invitaciones email y calendario | SMTP/outbox, enlaces Google/Outlook reales, ICS Apple/otros, endpoint seguro, fecha/zona/UID/SEQUENCE y cancelaciones, consentimiento y entrega privada autorizada sin token en URLs externas |
+
+Total: 42 tareas registradas. 1.538 aserciones nuevas y escaneo sintético, sin cierre de bloqueantes. No se avanzó en rate limiter en este incremento; sigue priorizado en F1.

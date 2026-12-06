@@ -33,3 +33,6 @@ Resolver una sesión sólo aporta identidad del actor. No reemplaza OwnerDraftAc
 
 ## Actualización 0.10.0
 Reset invalida sesiones anteriores por diseño, no grants de invitación ni derechos de publicación. Operaciones privadas deben verificar identidad y permisos actuales bajo transacción coherente; no suponer que una resolución previa sigue vigente después del reset. Sin cambios a Policy.
+
+## Actualización 0.11.0
+ShareMetadata usa Policy::isLive más PUBLIC para metadata personalizada, independientemente de Policy::mayIndex. Privado/no live genera head genérico sin ruta propia, texto ni asset. InvitationCard y CalendarInvitation exigen publicEvent (proveniente de snapshot confiable) y no conceden acceso, derecho ni grant. Para privados, diseñar URL/QR opaco revocable por destinatario o acceso autenticado y validación del destino; no usar QR de enlace como Pass. Revalidar permiso, revisión, estado y derecho antes de cada render, media o exportación; no confiar en snapshot obsoleto. Ver 23.

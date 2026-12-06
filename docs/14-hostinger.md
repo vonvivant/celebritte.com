@@ -39,3 +39,6 @@ Adaptador de sesiones usa PDO MySQL runtime independiente, autocommit y consulta
 
 ## Actualización 0.10.0
 Recuperación experimental usa PDO MySQL dedicado de runtime, autocommit, prepared nativos y lock de usuario. Validar UTC, TTL, concurrencia, rollback, memoria y rate limit antes de habilitar; no desplegar ni enviar correo real todavía.
+
+## Actualización 0.11.0
+Nuevo módulo Sharing puro y adaptador QR experimental. Composer y GD no disponibles localmente; verificar extensiones y PHP 8.5 en hosting, fijar Endroid 6.x y transitivas mediante lockfile, auditar dependencias y licencias, probar memoria y escaneo antes de habilitar. Media social propia fuera de webroot con gateway autorizado, HTTPS canónico, sin API QR de terceros. Endpoint ICS pendiente. No se instalaron paquetes ni desplegó.

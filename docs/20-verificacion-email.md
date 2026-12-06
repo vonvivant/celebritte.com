@@ -43,3 +43,6 @@ Verificación permanece separada del login. PasswordSession sólo admite cuentas
 
 ## Actualización 0.10.0
 RESET_PASSWORD es propósito independiente y TTL inicial 30 min; VERIFY_EMAIL mantiene 24 h. El nuevo flujo sólo revoca tokens de su propósito. El cambio de email y su vinculación/versionado continúan pendientes, así como entrega y reenvío limitados.
+
+## Actualización 0.11.0
+El bloque de email de invitación y calendarios es distinto de VERIFY_EMAIL. No incluir calendario ni tarjetas en mensajes de seguridad, ni reutilizar tokens. La entrega segura de verificación sigue pendiente; este incremento no ejecutó SMTP ni outbox.
