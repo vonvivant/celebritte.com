@@ -80,3 +80,6 @@ DT-001 abierto (main sin protección). DT-002/023/027/028/029/030 pendientes de 
 | DT-034 | P0 | Entrega y confirmación protegidas | Outbox transaccional y cifrado de bearer temporal, gestión de claves, TTL, dedupe/reintentos y revocación, SMTP probado, GET sin efecto y POST explícito, rate limit, respuesta uniforme, no referrer/logs/analytics y pruebas HTTP |
 
 Total 34 tareas registradas. Ningún P0 cerrado sólo por pruebas simuladas.
+
+## QA complementario 0.8.0 — 2026-12-06
+Se conserva la vigencia provisional de 24 h del código publicado. Se verificaron los blobs de la versión remota y se reejecutaron sus 68 aserciones de verificación y 191 de registro; luego se agregaron cinco aserciones para commit incierto durante consumo e identificador inválido sin acceso al store. Suite final: 73 + 191 = 264 comprobaciones ejecutadas y aprobadas con PHP 8.4.24; 2.202 de otras suites son evidencia histórica (2.466 acumuladas). Sin DB real ni cierre de DT-026/031/033/034. No desplegable.

@@ -70,4 +70,14 @@ $db=new VerificationPdoSpy(); $db->results=[$user,1,1]; $db->failCommit=true; re
 $db=new VerificationPdoSpy(); $db->failBegin=true; rejectsVerification(fn()=>(new PdoEmailVerificationStore($db))->consume($digest),RuntimeException::class); checkVerification($db->calls===[] && $db->rollbacks===0);
 $db=new VerificationPdoSpy(); $db->active=true; rejectsVerification(fn()=>(new PdoEmailVerificationStore($db))->issue($id,$digest),LogicException::class); checkVerification($db->active && $db->rollbacks===0 && $db->calls===[]);
 $db=new VerificationPdoSpy(); $adapter=new PdoEmailVerificationStore($db); checkVerification(!$adapter->consume('bad')); rejectsVerification(fn()=>$adapter->issue($id,'bad'),InvalidArgumentException::class); checkVerification($db->calls===[]);
+// A lost commit acknowledgement during consumption must never return a successful verification.
+$db=new VerificationPdoSpy(); $db->results=[$user,$user,1,1,1]; $db->failCommit=true;
+$adapter=new PdoEmailVerificationStore($db);
+try { $adapter->consume($digest); checkVerification(false); }
+catch (RuntimeException $e) { checkVerification($e->getMessage()==='Verification operation not confirmed' && $e->getPrevious()===null); }
+checkVerification(count($db->calls)===5 && $db->commits===1);
+checkVerification($db->rollbacks===1 && !$db->active);
+// Invalid identifier cannot reach the store or trigger a token issuance.
+$before=count($store->issued); rejectsVerification(fn()=>$service->issue(str_repeat('A',32)),InvalidArgumentException::class);
+checkVerification(count($store->issued)===$before);
 echo "OK: $n email verification assertions (fake PDO; no database)\n";

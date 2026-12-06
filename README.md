@@ -58,3 +58,6 @@ F1: alta interna de cuenta con email ASCII normalizado, Argon2id, IDs aleatorios
 
 ## Actualización 0.8.0
 F1: EmailVerification y PdoEmailVerificationStore experimental emiten tokens de 256 bits, guardan digest, revocan anteriores y consumen con vigencia inicial de 24 horas y transacción. No SMTP, outbox, endpoint público, sesión ni recuperación de contraseña. `bash scripts/test.sh` incorpora tests/email_verification.php. PHP 8.4.24: 68 checks nuevos + 191 de registro reejecutados = 259 en este incremento; 2.202 históricos de otras suites, 2.461 acumulados. Ver docs/20-verificacion-email.md. No desplegar.
+
+## QA complementario 0.8.0 — 2026-12-06
+Se conserva la vigencia provisional de 24 h del código publicado. Se verificaron los blobs de la versión remota y se reejecutaron sus 68 aserciones de verificación y 191 de registro; luego se agregaron cinco aserciones para commit incierto durante consumo e identificador inválido sin acceso al store. Suite final: 73 + 191 = 264 comprobaciones ejecutadas y aprobadas con PHP 8.4.24; 2.202 de otras suites son evidencia histórica (2.466 acumuladas). Sin DB real ni cierre de DT-026/031/033/034. No desplegable.
