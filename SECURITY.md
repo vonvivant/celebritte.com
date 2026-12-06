@@ -15,3 +15,6 @@ Configuración de DB sólo desde rutas confiables de bootstrap/CLI, fuera de web
 
 ## Actualización 0.6.0
 El runner sólo acepta los bytes exactos de 001. El adaptador requiere conexión dedicada sin reconexión, autocommit y permisos DDL segregados. Lock cooperativo, no impide cambios externos. Verificación final sólo de nombres de tablas; estructura y permisos pendientes. No exponer por HTTP ni utilizar en producción. Cerrar conexión aun si RELEASE_LOCK falla; redactar errores PDO.
+
+## Actualización 0.7.0
+El alta interna no concede sesión ni email verificado ni publicación. Email ASCII case-insensitive, no alias rewriting; política revisable. Preparar rate limit, antienumeración (incluido timing), cuotas y verificación antes de exponer endpoints. PDO usa transacción propia con prepared nativos; errores genéricos y sin retry, cerrar conexión ante fallo/commit ambiguo. No registrar email/password/hash ni argumentos. OwnerDraftAccess exige IDs del actor y workspace verificados, titularidad, cuenta/membresía activas, email verificado y estado DRAFT; snapshot confiable coherente, no datos HTTP. Sin enforcement HTTP/SQL ni pruebas de concurrencia real. Ver 19.

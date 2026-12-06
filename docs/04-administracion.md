@@ -33,3 +33,6 @@ Sin panel ni precios operativos aún. Configuración de conexión DB es exclusiv
 
 ## Actualización 0.6.0
 Migraciones y ledger pertenecen a operaciones, no al administrador comercial. No ofrecer ejecución SQL o reparación en panel. Precios, usuarios, MFA y auditoría aún pendientes.
+
+## Actualización 0.7.0
+Alta interna produce filas mínimas de usuario, locale, perfil y membresía; admin podrá consultar sólo metadata autorizada, nunca hashes ni credenciales. No existe listado, suspensión efectiva, MFA o gestión de precios aún. Operaciones de alta no otorgan roles globales.

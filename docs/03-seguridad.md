@@ -47,3 +47,6 @@ Nuevas barreras: realpath fuera de raíces, archivo regular privado (sin permiso
 
 ## Actualización 0.6.0
 SHA-256 fijo antes de lock; APPLYING antes del DDL; fallos quedan FAILED o APPLYING si no se confirma transición. No retry automático. Lock cooperativo; cambios externos, ledger adulterado y permisos excesivos siguen fuera de su garantía. Comparar nombres no valida columnas, FK ni restricciones. Adaptador sin prueba real; no usar en producción ni exponer por HTTP. Ver 18.
+
+## Actualización 0.7.0
+Validar email, slug y locale antes de Argon2id; no normalizar aliases, rechazar Unicode/espacios en email hasta ampliar contrato; case-fold ASCII completo es decisión provisional, revisar compatibilidad. Alta no verificada y perfil privado, no sesión. Cuatro INSERT parametrizados en transacción propia; no tomar transacción del caller. Ante error intentar rollback, redactar excepción, descartar conexión y reconciliar commit incierto sin retry ciego. Rate limit, respuesta uniforme/timing, expiración de cuentas pendientes, outbox/verificación, control de unicidad real y recuperación siguen P0. OwnerDraftAccess deniega salvo dueño y workspace iguales, cuenta/email/membresía/rol válidos y DRAFT; resolver actor desde sesión, membership del actor en workspace, snapshot coherente con locks para mutaciones, no datos del cliente. No acredita aislamiento de SQL.

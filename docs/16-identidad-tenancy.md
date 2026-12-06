@@ -28,3 +28,6 @@ Nueva infraestructura permite preparar conexión PDO para repositorios futuros, 
 
 ## Actualización 0.6.0
 001 permanece byte a byte. El runner orquesta nueve CREATE TABLE, no implementa registro. Antes de repositorios/alta, validar estructura, FK cruzadas, unicidad, estados y restore en MariaDB aislada. Fake backend no acredita persistencia ni aislamiento.
+
+## Actualización 0.7.0
+Registration implementa alta interna con cuatro INSERT parametrizados y transacción propia en adaptador PDO experimental; hash antes de transacción, email no verificado, workspace personal, OWNER y perfil no público. OwnerDraftAccess es política pura sobre snapshot del servidor; no consulta BD ni crea eventos. EmailKey y política provisional detalladas en 19. Pendientes token/outbox, session/login, recuperación, OAuth y pruebas de DB.

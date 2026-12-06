@@ -27,3 +27,6 @@ Nuevo probe CLI: `php scripts/db-probe.php /ruta/privada/config.json /ruta/webro
 
 ## Actualización 0.6.0
 Sin comando de aplicación. Mantener `php scripts/migration-plan.php` como inventario sólo lectura y `db-probe.php` como probe. No ejecutar SQL sobre datos reales. Verificar GET_LOCK, conexión dedicada/autocommit, cuentas DDL/DML, visibilidad de schema, límites del hosting y restore aislado antes de CLI.
+
+## Actualización 0.7.0
+Alta PDO aún experimental sin driver real. No instalar ni ejecutar sobre producción. Validar runtime DML separado del migrador, prepared nativos, excepciones, InnoDB y FK; probar rollback y concurrencia, consumo Argon2id, permisos y límites. No exponer scripts, errores ni hashes. Envío de correo, OAuth y login siguen sin integrar.

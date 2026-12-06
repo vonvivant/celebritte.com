@@ -43,3 +43,6 @@ src/Infrastructure/DatabaseConfig.php valida JSON externo y construye PDO MySQL 
 
 ## Actualización 0.6.0
 MigrationRunner y MigrationBackend separan orquestación de persistencia. PdoMigrationBackend experimental usa GET_LOCK por esquema, autocommit y ledger celebritte_schema_ledger con nombre, sha256, estado y timestamps UTC. Sólo 001 soportada; .gitattributes fija LF. Nueve tablas de dominio y una de ledger previstas, ninguna creada en DB real. Validación estructural pendiente.
+
+## Actualización 0.7.0
+Nuevos RegistrationStore/Registration y PdoRegistrationStore, EmailKey y OwnerDraftAccess. Adaptador experimental inserta users/workspaces/memberships/profiles en transacción propia, IDs aleatorios de 16 bytes convertidos desde hex, email_verified_at NULL, OWNER activo y public_opt_in=0. 001 permanece inmutable; no nuevos DDL. No hay lookup, endpoints, sessions, outbox o repositorio de eventos; la política de borrador consume un snapshot confiable, no consulta DB. Ver 19.

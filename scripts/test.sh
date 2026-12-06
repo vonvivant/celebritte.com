@@ -6,4 +6,5 @@ php tests/publication_policy.php
 php tests/identity.php
 php tests/infrastructure.php
 php tests/migration_runner.php
+php tests/registration.php
 php scripts/migration-plan.php

@@ -38,3 +38,6 @@ Sin nuevas páginas ni meta tags implementados. La configuración privada debe e
 
 ## Actualización 0.6.0
 Sin nuevas páginas o meta tags implementados. Scripts, ledger y errores SQL jamás se exponen públicamente. Se mantienen SEO/GEO y privacidad.
+
+## Actualización 0.7.0
+Alta crea perfil con public_opt_in=0, sin ruta pública. No incluir emails/IDs privados, cuentas sin verificar ni borradores en indexación, metadata o sitemap. Sin nuevas páginas, meta tags o CMS implementados; objetivo editorial permanece.

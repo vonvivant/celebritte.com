@@ -65,3 +65,6 @@ Incremento de infraestructura sin cambios en Studio o catálogo: 310 diseños to
 
 ## Actualización 0.6.0
 Sin cambio en catálogo/editor. Cero diseños funcionales; 310 plantillas editables, licencias y traducciones ES/EN/PT permanecen como gate de lanzamiento.
+
+## Actualización 0.7.0
+La cuenta interna será base para persistir borradores; OwnerDraftAccess es política pura inicial y no un editor ni repositorio. Demo anónima continúa prevista y separada. Cero diseños implementados; 310 editables y tres idiomas siguen gate.

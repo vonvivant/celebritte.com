@@ -24,3 +24,6 @@ Sin integraciones externas activas. Las credenciales de DB no se reutilizan para
 
 ## Actualización 0.6.0
 Sin activación de servicios externos. El ledger técnico no es cola Remember ni inbox de webhooks; la persistencia de correo/pagos requiere migraciones revisadas y transacciones independientes.
+
+## Actualización 0.7.0
+Registro por email sólo provisiona filas; no envía correo de verificación ni crea token, sin SMTP/outbox. OAuth Google/Microsoft todavía pendiente; no vincular identidades por email coincidente. No activar recordatorios ni integración externa hasta permisos, cuotas y pruebas.

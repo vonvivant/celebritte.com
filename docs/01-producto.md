@@ -38,3 +38,6 @@ Sin modificación del modelo comercial, privacidad, editor gratuito, multievento
 
 ## Actualización 0.6.0
 Sin cambios comerciales. Avance de infraestructura; no hay registro ni eventos operativos. 310 plantillas, ES/EN/PT, sin IA, demo gratuita, pago por publicación y privacidad por evento permanecen vigentes.
+
+## Actualización 0.7.0
+Alta interna prepara cuenta, workspace personal, OWNER y perfil privado opt-in desactivado. No registra invitados, verifica email, inicia sesión ni crea eventos todavía. Para el primer flujo de borradores persistidos se propone dueño con email verificado; demo anónima gratuita sigue separada. Colaboradores y otros estados tendrán permisos específicos. Sin cambios en modelo comercial ni requisitos de lanzamiento.

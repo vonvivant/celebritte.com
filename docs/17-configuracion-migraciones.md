@@ -38,3 +38,6 @@ PHP 8.4.24 local: cinco nuevos archivos PHP pasaron lint y 41 aserciones infraes
 
 ## Actualización 0.6.0
 El contrato de ejecución tiene ahora MigrationRunner y PdoMigrationBackend experimentales: fuente SHA-256 fija, lock cooperativo, ledger persistente y rechazo de estados no APPLIED. Sin CLI de aplicación ni DB real probada. Ver 18. Probes existentes no aplican DDL.
+
+## Actualización 0.7.0
+Registration usa conexión runtime DML, no cuenta de migración. No iniciar alta dentro de transacción ajena ni reusar conexión tras fallo; el commit incierto exige reconciliación sin retry ciego. Sin DDL nuevo ni validación real. Probes no modifican datos. Ver 19.

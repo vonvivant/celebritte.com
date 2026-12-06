@@ -21,3 +21,6 @@ El núcleo de publicación no cambia. PDO y planificador no resuelven derecho, r
 
 ## Actualización 0.6.0
 001 no contiene derechos de publicación, revisiones ni grants. Runner y ledger no autorizan usuarios ni cambian política. No habilitar rutas por éxito de migración.
+
+## Actualización 0.7.0
+OwnerDraftAccess es política interna separada de Policy de publicación. Exige dueño verificado y DRAFT; no permite leer publicación ni invitación, ni concede entitlement. No usar un ID como credencial. Resolver cuenta/membresía/estado coherente en repositorio y aplicar autorización por operación; no cambiar la política pública ni habilitar rutas.

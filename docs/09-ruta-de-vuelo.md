@@ -43,3 +43,6 @@ F0/F1 parciales: configuración segura local, adaptador PDO, probe CLI, inventar
 
 ## Actualización 0.6.0
 F0/F1 parciales: ejecutor de 001, adaptador PDO experimental y pruebas simuladas. DT-028 avanza sin cerrarse. Próximo gate: MariaDB aislada autorizada, lock/ledger/DDL, estructura y recuperación; no habilitar CLI antes de evidencia. En paralelo, diseñar contratos de repositorios y alta sin afirmar integración.
+
+## Actualización 0.7.0
+F1 parcial: alta interna transaccional (adaptador experimental), email normalizado y política de borrador del propietario. Se mantienen los gates F0/F1. Siguiente: verificación de email y outbox, repositorios de lectura con aislamiento SQL, login/sesiones, recuperación, limitación de intentos, OAuth y pruebas MariaDB. No exponer el alta pública hasta completar controles; no declarar multiusuario persistente ni F1 completa.

@@ -1,0 +1,30 @@
+# 19 — Registro interno y autorización inicial de borradores
+
+Estado 0.7.0: componentes internos, adaptador experimental y política pura. No hay endpoints, sesiones, correo, OAuth ni repositorio de eventos. No desplegar.
+
+## Contrato de alta
+EmailKey::normalize acepta mailbox ASCII imprimible, máximo 254 bytes, sin espacios, comillas ni barra inversa, válido según FILTER_VALIDATE_EMAIL. Convierte todo a minúsculas y no elimina puntos ni plus tags. Es una decisión provisional de clave de cuenta: SMTP puede distinguir mayúsculas en local part. Revisar dirección original de entrega, compatibilidad y colisiones antes de habilitar alta real; no tratar el email normalizado como prueba de identidad. EAI y dominios Unicode no se aceptan; punycode explícito sí.
+Registration::register recibe email, password, slug y locale. Valida email/slug/locale es,en,pt antes del hash; usa Credentials (Argon2id) y random_bytes(16) independientes para user y workspace. Devuelve IDs hex de 32 caracteres y slug, no email, password o hash. IDs no son credenciales. El hash se calcula fuera de la transacción breve. No es endpoint público; límites/antienumeración y verificación deben preceder su exposición.
+
+PdoRegistrationStore implementa RegistrationStore con PDO MySQL dedicado, excepciones, prepared nativos y sin persistencia. Depende de 001 validada y conexión runtime DML, no migrador. Valida de nuevo IDs, clave normalizada, slug, locale y algoritmo del hash. Rechaza transacción existente; no asume propiedad de la ajena. Una transacción propia:
+1. users: ID binario, email_key único, hash, email_verified_at NULL, ACTIVE, locale.
+2. workspaces: ID binario personal.
+3. memberships: OWNER/ACTIVE, usuario y workspace asociados.
+4. profiles: usuario/workspace/slug y public_opt_in=0.
+Confirmar una fila afectada por INSERT y commit. No crea token, correo, sesión, evento, entitlement ni rol de admin. Si hay excepción, intentar rollback sólo de la propia transacción; devolver error genérico sin SQL ni datos sensibles. Fallo de conexión o commit ambiguo no equivale a rollback confirmado: descartar conexión y reconciliar por procedimiento privado. No reintentar automáticamente. La unicidad de email/slug y FK dependen de DB real, no de validación de entrada.
+
+## Autorización
+OwnerDraftAccess::allows consume snapshot coherente resuelto por servidor: actor desde sesión válida, workspace autorizado, propietario del evento, workspace del evento, cuenta activa, email verificado, membresía activa OWNER del actor en el mismo workspace y lifecycle DRAFT. Valida sintaxis de los cuatro IDs y exige igualdad de actor/owner y workspace/eventWorkspace más todos los flags. Deniega todo lo demás; no es política de colaboración ni acceso a publicado. Los datos NO provienen de parámetros de cliente, cookie no verificada o JSON editable; la clase no consulta DB ni autentica. Futuros repositorios deben acotar por actor y workspace, verificar ownership, estados y revocación en la misma operación/transacción; usar locks o condición atómica para mutaciones. Evitar TOCTOU, no reutilizar snapshot tras cambio de sesión/permisos. No retornar 403/404 que enumeren recursos privados.
+
+Demo anónima y edición simulada gratuita siguen separadas del flujo de borradores persistidos del dueño verificado. Alta no concede publicación; Policy del dominio de publicación sigue siendo independiente del pago y privacidad.
+
+## Próximos gates
+- MariaDB aislada: 001 y estructura/constraints verificadas, roles DML/DDL, pruebas con dos conexiones de email/slug duplicados y competencia, error real en cada INSERT, ausencia de filas parciales y preservación de transacción ajena; verificar commit incierto y reconciliación. Sin datos reales.
+- Normalización: revisar entrega, IDN/EAI, alias, colisiones y ciclo de cuentas; distinguir email sintáctico de dirección verificada. UI con traducciones y respuestas uniformes.
+- Antes de abrir alta: rate limit multidimensional (antes de Argon2id), cuotas, medición de memoria/concurrencia, protección anti-enumeración y timing, CSRF según transporte, límites de cuerpo. No publicar hashes ni PII en logs.
+- Verificación: token hash, TTL/purpose/uso único atómico, outbox transaccional, reenvío acotado, caducidad de cuentas pendientes, invalidación de tokens anteriores y no canjear por previews de correo. Separar verificación de sesión/login; recuperación y revocación.
+- Autorización real: pruebas A/B contra DB/HTTP, cuenta suspendida, membresía revocada, rol incorrecto, cambio concurrente, acceso por ID y slug, archivos/exports/jobs, otros estados y colaboradores. No asumir que FK implica permiso.
+- OAuth Google/Microsoft: OIDC issuer+subject, firma/nonce/PKCE y consentimiento de linking; no vincular por email coincidente.
+
+## Evidencia
+PHP CLI 8.4.24: lint de tres archivos de producción nuevos y suite; 191 aserciones aprobadas. RecordingStore y FakeAccountPdo ejercitan flujo y rollback solicitado, no almacenamiento ni SQL real. Matriz de 128 combinaciones de autorización más ID inválido. Reejecución adicional de 98 aserciones del runner de migración. 289 checks ejecutados en este incremento; 2.104 históricos de otras suites. Total de suites distintas 2.393. Hashes de archivos probados y dependencias cotejados con árbol remoto. No hay driver PDO MySQL ni MariaDB en laboratorio. DT-003/004/025/026/027/031/032 abiertos.

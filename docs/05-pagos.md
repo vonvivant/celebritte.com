@@ -23,3 +23,6 @@ Sin cambio en reglas de facturaci처n y entitlement. La futura persistencia usar�
 
 ## Actualizaci처n 0.6.0
 Ledger de schema no es ledger financiero ni acredita pago. Sin tablas de facturaci처n, 처rdenes ni derechos. Futuras migraciones requieren revisi처n y pruebas reales.
+
+## Actualizaci처n 0.7.0
+Alta de usuario/espacio no concede entitlements ni cobro; no utilizar propietario de workspace como prueba de pago. Sigue pendiente billing, webhooks, planes/precios y acceso de pago. Sin cambios de mercado o checkout.

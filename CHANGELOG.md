@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — 2026-12-05
+- Alta interna Registration, EmailKey, puerto RegistrationStore y adaptador PDO experimental con cuatro escrituras transaccionales.
+- Política pura OwnerDraftAccess para dueño verificado; perfil privado por defecto, sin login ni verificación automática.
+- 191 aserciones nuevas y 98 de migraciones reejecutadas: 289 en esta intervención. Lint y hashes cotejados; suites restantes históricas.
+- Documentación completa revisada, contrato de alta y autorización, 32 tareas de deuda. Sin DB real ni endpoints; no desplegable.
+
 ## 0.6.0 — 2026-12-05
 - Ejecutor restringido a 001 con SHA-256 fijo, adaptador PDO experimental, lock y ledger persistente.
 - Bloqueo ante DDL parcial, LF para migraciones y runner de pruebas ampliado.

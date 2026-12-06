@@ -36,3 +36,6 @@ Decisiones provisionales 0.5.0: formato JSON externo de cinco campos, archivo si
 
 ## Actualización 0.6.0
 Decisiones provisionales: SHA-256 fijado a 001 y LF, sin parser SQL general; conexión dedicada, lock cooperativo por esquema, ledger compare-and-set desde APPLYING. Sin reparación automática ni aplicación productiva. Nuevas migraciones requieren revisión explícita. Decisiones comerciales intactas.
+
+## Actualización 0.7.0
+Decisiones provisionales 0.7.0: email ASCII no quoted, sin espacios, 254 bytes máximo, case-fold del mailbox completo y sin alias rewriting; revisar compatibilidad de local parts sensibles a mayúsculas, EAI/IDN y dirección de entrega antes de lanzamiento. Alta interna crea cuatro filas, sin sesión ni verificación automática. Primera política de borrador requiere propietario y email verificado, no concede colaboración ni publicación. No modificar decisiones comerciales.

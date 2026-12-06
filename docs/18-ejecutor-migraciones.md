@@ -43,3 +43,6 @@ Detener despliegue y nuevas escrituras; preservar evidencia redactada, hash del 
 
 ## Evidencia
 98 aserciones aprobadas con backend simulado en PHP 8.4.24: recorrido normal, no-op, inventario incorrecto, fuente alterada, lock denegado, fallo al iniciar, fallo en cada CREATE TABLE, fallos de verificación/finalización, drift y bloqueo de reintentos. Lint de 3 PHP nuevos y MigrationPlan. Los blobs probados, incluidos 001 y MigrationPlan, coinciden con los del árbol preparado en GitHub. No prueba sintaxis SQL del motor, lock real, DDL real, persistencia ni restore. DT-023/027/028/029/030 abiertas. Las 2.104 aserciones anteriores son evidencia histórica, no una nueva ejecución.
+
+## Actualización 0.7.0
+001 y runner permanecen sin cambios. Las 98 aserciones simuladas se reejecutaron en 0.7.0 y aprobaron. El nuevo registro consume el esquema previsto, no lo crea; sin CLI de aplicación ni aceptación de MariaDB real. Gates estructurales y de recuperación siguen abiertos.

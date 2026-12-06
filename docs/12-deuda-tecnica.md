@@ -60,3 +60,13 @@ DT-001 sigue abierto (main sin protección). DT-023/028 avanzan con ejecutor res
 | DT-030 | P0 | Aceptación real y CLI restringida | MariaDB aislada, lock en dos conexiones, interrupción real, autocommit, transición ambigua, roles separados, visibilidad de schema, restore y CLI fail-closed con destino confirmado, sin HTTP |
 
 Total 30 tareas registradas. Ningún nuevo cierre P0.
+
+## Actualización 0.7.0
+DT-001 sigue abierto (main sin protección); DT-002/023/027/028/029/030 siguen pendientes de MariaDB real y hosting. DT-003/004/025 avanzan con alta, normalización, perfil y política pura; no cerrar sin integración. DT-026/019 siguen abiertos (sesiones y OAuth).
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-031 | P0 | Alta pública y verificación segura | Outbox/token/TTL, recuperación de cuentas pendientes, rate limit y cuotas antes de Argon2id, antienumeración incl. tiempos, correo real, bloqueo concurrente de duplicados, rollback real y reconciliación de commit incierto |
+| DT-032 | P0 | Autorización de borradores persistidos | Sesión confiable, membresía/rol y estado resueltos por SQL, aislamiento A/B, condiciones atómicas ante revocación, no confiar en snapshot de cliente, permisos de colaboradores definidos |
+
+Total 32 tareas registradas; ningún bloqueante cerrado por simulación. 191 checks nuevos y 98 reejecutados; falta evidencia de persistencia/HTTP. Ver 19.
