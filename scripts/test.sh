@@ -7,4 +7,5 @@ php tests/identity.php
 php tests/infrastructure.php
 php tests/migration_runner.php
 php tests/registration.php
+php tests/email_verification.php
 php scripts/migration-plan.php

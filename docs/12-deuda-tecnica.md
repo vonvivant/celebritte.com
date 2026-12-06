@@ -70,3 +70,13 @@ DT-001 sigue abierto (main sin protección); DT-002/023/027/028/029/030 siguen p
 | DT-032 | P0 | Autorización de borradores persistidos | Sesión confiable, membresía/rol y estado resueltos por SQL, aislamiento A/B, condiciones atómicas ante revocación, no confiar en snapshot de cliente, permisos de colaboradores definidos |
 
 Total 32 tareas registradas; ningún bloqueante cerrado por simulación. 191 checks nuevos y 98 reejecutados; falta evidencia de persistencia/HTTP. Ver 19.
+
+## Actualización 0.8.0
+DT-001 abierto (main sin protección). DT-002/023/027/028/029/030 pendientes de MariaDB y hosting. DT-026/031 avanzan en verificación interna; no hay sesiones, reset, outbox, SMTP, endpoint ni control de abuso. DT-032 no cambia. No cerrar por simulación.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-033 | P0 | Verificación real y vínculo con dirección de email | MariaDB aislada, dos conexiones, replay/reenvío concurrente, caducidad exacta, propósito y revocación, bloqueo ante suspensión, rollback real; cambio de email bajo lock y versión/dirección vinculada |
+| DT-034 | P0 | Entrega y confirmación protegidas | Outbox transaccional y cifrado de bearer temporal, gestión de claves, TTL, dedupe/reintentos y revocación, SMTP probado, GET sin efecto y POST explícito, rate limit, respuesta uniforme, no referrer/logs/analytics y pruebas HTTP |
+
+Total 34 tareas registradas. Ningún P0 cerrado sólo por pruebas simuladas.

@@ -39,3 +39,6 @@ Decisiones provisionales: SHA-256 fijado a 001 y LF, sin parser SQL general; con
 
 ## Actualización 0.7.0
 Decisiones provisionales 0.7.0: email ASCII no quoted, sin espacios, 254 bytes máximo, case-fold del mailbox completo y sin alias rewriting; revisar compatibilidad de local parts sensibles a mayúsculas, EAI/IDN y dirección de entrega antes de lanzamiento. Alta interna crea cuatro filas, sin sesión ni verificación automática. Primera política de borrador requiere propietario y email verificado, no concede colaboración ni publicación. No modificar decisiones comerciales.
+
+## Actualización 0.8.0
+Decisiones provisionales: TTL 24 h por reloj UTC de DB, token de 256 bits, digest SHA-256 binario, propósito VERIFY_EMAIL, revocación de pendientes al emitir y consumir, lock de usuario antes de mutar tokens. No permitir cambio de email hasta vincular tokens a dirección/version e invalidarlos bajo el mismo lock. El token crudo sólo es para entrega confiable, sin transporte aún. Ninguna decisión comercial cambia.

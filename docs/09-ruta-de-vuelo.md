@@ -46,3 +46,6 @@ F0/F1 parciales: ejecutor de 001, adaptador PDO experimental y pruebas simuladas
 
 ## Actualización 0.7.0
 F1 parcial: alta interna transaccional (adaptador experimental), email normalizado y política de borrador del propietario. Se mantienen los gates F0/F1. Siguiente: verificación de email y outbox, repositorios de lectura con aislamiento SQL, login/sesiones, recuperación, limitación de intentos, OAuth y pruebas MariaDB. No exponer el alta pública hasta completar controles; no declarar multiusuario persistente ni F1 completa.
+
+## Actualización 0.8.0
+F1 parcial: emisión y consumo de token de verificación con adaptador experimental. Siguiente: outbox protegido, envío SMTP, endpoints con rate limits y confirmación POST, autenticación y sesiones; en paralelo, aceptación MariaDB real. No cerrar F0/F1 ni habilitar registro público por pruebas simuladas.

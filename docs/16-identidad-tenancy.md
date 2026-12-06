@@ -31,3 +31,6 @@ Nueva infraestructura permite preparar conexión PDO para repositorios futuros, 
 
 ## Actualización 0.7.0
 Registration implementa alta interna con cuatro INSERT parametrizados y transacción propia en adaptador PDO experimental; hash antes de transacción, email no verificado, workspace personal, OWNER y perfil no público. OwnerDraftAccess es política pura sobre snapshot del servidor; no consulta BD ni crea eventos. EmailKey y política provisional detalladas en 19. Pendientes token/outbox, session/login, recuperación, OAuth y pruebas de DB.
+
+## Actualización 0.8.0
+EmailVerification y adaptador experimental usan identity_tokens de 001; no alteran schema. Emisión/consumo internos con lock de usuario, propósito, digest, TTL y revocación. No integrados al alta ni al login, sin reset, SMTP u outbox. Ver 20. El cambio de email futuro requiere versión/dirección vinculada al token y revocación atómica.

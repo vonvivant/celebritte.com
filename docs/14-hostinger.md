@@ -30,3 +30,6 @@ Sin comando de aplicación. Mantener `php scripts/migration-plan.php` como inven
 
 ## Actualización 0.7.0
 Alta PDO aún experimental sin driver real. No instalar ni ejecutar sobre producción. Validar runtime DML separado del migrador, prepared nativos, excepciones, InnoDB y FK; probar rollback y concurrencia, consumo Argon2id, permisos y límites. No exponer scripts, errores ni hashes. Envío de correo, OAuth y login siguen sin integrar.
+
+## Actualización 0.8.0
+El adaptador de verificación usa runtime DML, prepared nativos, InnoDB, reloj DB UTC y locks de fila; requiere laboratorio MariaDB real antes de habilitar. Probar zona UTC, precisión temporal y dos conexiones. SMTP, cron de outbox y entrega real siguen pendientes. No ejecutar ni exponer componentes a producción.

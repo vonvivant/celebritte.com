@@ -18,3 +18,6 @@ El runner sólo acepta los bytes exactos de 001. El adaptador requiere conexión
 
 ## Actualización 0.7.0
 El alta interna no concede sesión ni email verificado ni publicación. Email ASCII case-insensitive, no alias rewriting; política revisable. Preparar rate limit, antienumeración (incluido timing), cuotas y verificación antes de exponer endpoints. PDO usa transacción propia con prepared nativos; errores genéricos y sin retry, cerrar conexión ante fallo/commit ambiguo. No registrar email/password/hash ni argumentos. OwnerDraftAccess exige IDs del actor y workspace verificados, titularidad, cuenta/membresía activas, email verificado y estado DRAFT; snapshot confiable coherente, no datos HTTP. Sin enforcement HTTP/SQL ni pruebas de concurrencia real. Ver 19.
+
+## Actualización 0.8.0
+Verificación de correo interna: token CSPRNG de 256 bits, digest binario, propósito VERIFY_EMAIL, vigencia provisional 24 h, revocación y consumo condicional con lock de cuenta. No devolver bearer por HTTP ni registrarlo; sólo componente de entrega confiable. Sin envío implementado. Antes de endpoints: rate limit, respuestas uniformes, POST de confirmación (GET no consume), no-store, no referrer, sin terceros, cambio de email bajo mismo lock y revocación, outbox protegido y pruebas concurrentes reales. No concede sesión. Adaptador PDO experimental sin MariaDB real.

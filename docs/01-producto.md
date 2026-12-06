@@ -41,3 +41,6 @@ Sin cambios comerciales. Avance de infraestructura; no hay registro ni eventos o
 
 ## Actualización 0.7.0
 Alta interna prepara cuenta, workspace personal, OWNER y perfil privado opt-in desactivado. No registra invitados, verifica email, inicia sesión ni crea eventos todavía. Para el primer flujo de borradores persistidos se propone dueño con email verificado; demo anónima gratuita sigue separada. Colaboradores y otros estados tendrán permisos específicos. Sin cambios en modelo comercial ni requisitos de lanzamiento.
+
+## Actualización 0.8.0
+Verificación interna de correo implementada; el envío, reenvío web y confirmación pública siguen pendientes. No iniciar sesión ni publicar por verificar email. Se conservan demo, multievento, pago por evento/adicionales, tres idiomas y 310 diseños.

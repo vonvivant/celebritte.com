@@ -68,3 +68,6 @@ Sin cambio en catálogo/editor. Cero diseños funcionales; 310 plantillas editab
 
 ## Actualización 0.7.0
 La cuenta interna será base para persistir borradores; OwnerDraftAccess es política pura inicial y no un editor ni repositorio. Demo anónima continúa prevista y separada. Cero diseños implementados; 310 editables y tres idiomas siguen gate.
+
+## Actualización 0.8.0
+Verificación interna acerca el flujo de dueño verificado para borradores, pero aún no hay editor, rutas ni catálogo operativo. Demo anónima independiente; 310 diseños desde lanzamiento.

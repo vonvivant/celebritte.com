@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 — 2026-12-06
+- Servicio interno de verificación de correo y adaptador PDO experimental: digest, vigencia inicial 24 h, revocación y consumo condicional transaccional.
+- 68 aserciones nuevas y 191 de registro reejecutadas (259); lint y hashes cotejados. Sin prueba de motor real.
+- Documentación completa sincronizada, contrato de verificación y 34 tareas de deuda. Sin envío, outbox, endpoint ni despliegue.
+
 ## 0.7.0 — 2026-12-05
 - Alta interna Registration, EmailKey, puerto RegistrationStore y adaptador PDO experimental con cuatro escrituras transaccionales.
 - Política pura OwnerDraftAccess para dueño verificado; perfil privado por defecto, sin login ni verificación automática.

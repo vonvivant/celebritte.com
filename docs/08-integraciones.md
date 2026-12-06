@@ -27,3 +27,6 @@ Sin activación de servicios externos. El ledger técnico no es cola Remember ni
 
 ## Actualización 0.7.0
 Registro por email sólo provisiona filas; no envía correo de verificación ni crea token, sin SMTP/outbox. OAuth Google/Microsoft todavía pendiente; no vincular identidades por email coincidente. No activar recordatorios ni integración externa hasta permisos, cuotas y pruebas.
+
+## Actualización 0.8.0
+Se implementó emisión y consumo internos de token; no SMTP ni cola. El token crudo sólo se entrega a componente confiable futuro. Outbox deberá cifrar payload temporal, gestionar TTL, dedupe, supresión y revocación; no guardar token en texto plano ni enviarlo tras reenvío si ya inválido. No confundir con Remember. OAuth Google/Microsoft y resto pendientes.

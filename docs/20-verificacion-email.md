@@ -1,0 +1,36 @@
+# 20 — Verificación de correo electrónico
+
+Estado 0.8.0: servicio interno y adaptador PDO experimental. Sin integración con alta pública, correo, sesión o recuperación. No desplegar.
+
+## Contrato
+EmailVerification::issue acepta ID de usuario hex minúsculo de 32 caracteres. Genera token CSPRNG de 32 bytes codificado como 64 caracteres hex, calcula digest SHA-256 binario, solicita emisión al store y sólo retorna bearer tras confirmación del store. Si no elegible, retorna null. El bearer sólo puede pasar a un componente confiable de entrega, nunca a una respuesta HTTP, analítica, logs ni historial de soporte. No entregar a quien conozca un ID. Consume valida formato antes de acceder al store y pasa sólo digest. No concede sesión ni publicación. El store no es mecanismo de autenticación del solicitante.
+
+## Persistencia experimental
+PdoEmailVerificationStore requiere PDO MySQL dedicado con excepciones, prepared nativos y sin persistencia; usa 001 intacta. No participa en transacción ajena. Todas las mutaciones de verificación bloquean primero fila de usuario con SELECT FOR UPDATE, exigiendo ACTIVE y email_verified_at NULL.
+Emisión:
+1. Bloquear y comprobar usuario elegible.
+2. Revocar tokens VERIFY_EMAIL pendientes del mismo usuario; no tocar RESET_PASSWORD.
+3. Insertar digest BINARY(32), propósito, created_at y expires_at=UTC_TIMESTAMP(6)+INTERVAL 24 HOUR. TTL inicial provisional.
+4. Confirmar una fila insertada y commit.
+
+Consumo:
+1. Resolver user_id por digest y propósito. La lectura inicial no autoriza; las condiciones se revalidan en las escrituras.
+2. Bloquear usuario y comprobar elegibilidad.
+3. Reclamar exactamente una fila por digest, user_id, propósito, consumed_at NULL, revoked_at NULL y expires_at>UTC_TIMESTAMP(6). El instante de expiración es excluyente.
+4. Marcar email_verified_at sólo si cuenta activa y todavía no verificada; exigir una fila.
+5. Revocar otras concesiones VERIFY_EMAIL pendientes y confirmar transacción.
+6. Retornar false para token no elegible, sin modificar cuenta; fallo de consulta o commit produce excepción genérica, intenta rollback y requiere descartar conexión. Commit ambiguo no implica rollback confirmado ni permite retry ciego.
+
+Todas las rutas que cambien email, estado o tokens deberán compartir el orden de locks y las invariantes. 001 no guarda versión/dirección asociada al token: no implementar cambio de email hasta extender el contrato y revocar atómicamente, vinculando token con dirección/version. Las lecturas y las actualizaciones concurrentes requieren validación real con InnoDB. El código no acredita entrega ni identidad hasta que el flujo completo sea aceptado.
+
+## Entrega futura, no implementada
+- Integrar registro y emisión con outbox transaccional revisado. Guardar sólo digest en identidad; si un job debe almacenar bearer para entregar, cifrar payload temporal con clave externa, AEAD, acceso mínimo, expiración y purga. No guardar texto plano. Coordinar clave/rotación con backups.
+- Envíos/reenvíos autorizados, límites por cuenta, IP y destino, enfriamiento y cuotas de correo. No revocar/emitir ilimitadamente ni permitir spam o bloqueo de verificación ajena. Respuestas públicas uniformes y estrategia de timing. Deduplicar jobs, cancelar obsoletos y revalidar estado/TTL antes del envío; SMTP no garantiza exactly-once.
+- Enlace HTTPS con host canónico; no confiar en Host, sin contenido de terceros, no referrer ni cache. No consumir por GET o previsualizadores. Confirmación explícita mediante POST; diseñar handoff sin bearer en logs, URLs limpias, CSRF y cookies seguras según transporte. No usar el token como sesión.
+- Plantillas y errores ES/EN/PT, aviso de expiración y reenvío seguro; entregar sólo a dirección vinculada. No usar verificación para marketing ni Remember.
+- Recuperación RESET_PASSWORD, sesión/login, MFA y OAuth son otros flujos, aún pendientes.
+
+## QA
+68 aserciones nuevas en PHP 8.4.24: formato y digest, llamadas y predicados SQL, emisión/consumo con fixtures, casos de no elegibilidad, fallo en cada consulta, filas inesperadas, commit, begin y transacción ajena. Fake PDO no ejecuta SQL ni simula verdaderamente concurrencia o rollback. 191 aserciones de registro reejecutadas, 259 aprobadas ahora; 2.202 históricas de otras suites, 2.461 acumuladas. Lint y hashes cotejados. No driver PDO MySQL ni MariaDB local.
+
+Pendiente laboratorio real: 001 validada, cuenta runtime con permisos mínimos; dos conexiones consumiendo el mismo token, consumo vs reenvío, reenvíos simultáneos, expiración exacta, token revocado/consumido y propósito equivocado, cuenta suspendida, fallo en cada sentencia y rollback durable, commit ambiguo, cambios de dirección y revocación. Comprobar reloj DB, InnoDB, locks/deadlocks, errores genéricos y ausencia de secretos. Posteriormente pruebas SMTP/outbox, HTTP, rate limits, antienumeración, navegación y scanner de correo. DT-026/031/033/034 abiertos.

@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.7.0 — 2026-12-05. Fundaciones parciales. No desplegable.**
+**Versión 0.8.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -26,6 +26,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Configuración y migraciones](docs/17-configuracion-migraciones.md)
 - [Ejecutor de migraciones](docs/18-ejecutor-migraciones.md)
 - [Registro y autorización](docs/19-registro-autorizacion.md)
+- [Verificación de correo](docs/20-verificacion-email.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -54,3 +55,6 @@ Ejecutor experimental de 001 con SHA-256 fijo, puerto MigrationBackend, adaptado
 
 ## Actualización 0.7.0
 F1: alta interna de cuenta con email ASCII normalizado, Argon2id, IDs aleatorios, espacio personal, membresía OWNER y perfil privado en una transacción PDO experimental. Política pura de acceso a borradores del dueño verificado. Sin endpoints HTTP, login, envío de verificación, sesiones ni eventos persistidos. `bash scripts/test.sh` incluye tests/registration.php. En esta intervención pasaron 191 aserciones nuevas y 98 de migraciones (289 ejecutadas); 2.104 anteriores no reejecutadas, 2.393 acumuladas. Ver docs/19-registro-autorizacion.md. No desplegar.
+
+## Actualización 0.8.0
+F1: EmailVerification y PdoEmailVerificationStore experimental emiten tokens de 256 bits, guardan digest, revocan anteriores y consumen con vigencia inicial de 24 horas y transacción. No SMTP, outbox, endpoint público, sesión ni recuperación de contraseña. `bash scripts/test.sh` incorpora tests/email_verification.php. PHP 8.4.24: 68 checks nuevos + 191 de registro reejecutados = 259 en este incremento; 2.202 históricos de otras suites, 2.461 acumulados. Ver docs/20-verificacion-email.md. No desplegar.

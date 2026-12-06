@@ -46,3 +46,6 @@ Detener despliegue y nuevas escrituras; preservar evidencia redactada, hash del 
 
 ## Actualización 0.7.0
 001 y runner permanecen sin cambios. Las 98 aserciones simuladas se reejecutaron en 0.7.0 y aprobaron. El nuevo registro consume el esquema previsto, no lo crea; sin CLI de aplicación ni aceptación de MariaDB real. Gates estructurales y de recuperación siguen abiertos.
+
+## Actualización 0.8.0
+Runner y 001 no modificados en 0.8.0; sus pruebas no se reejecutaron en este incremento. La verificación consume el esquema previsto, no lo crea. Validación estructural, lock de migración y restore siguen como gates.

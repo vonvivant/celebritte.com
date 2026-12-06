@@ -41,3 +41,6 @@ El contrato de ejecución tiene ahora MigrationRunner y PdoMigrationBackend expe
 
 ## Actualización 0.7.0
 Registration usa conexión runtime DML, no cuenta de migración. No iniciar alta dentro de transacción ajena ni reusar conexión tras fallo; el commit incierto exige reconciliación sin retry ciego. Sin DDL nuevo ni validación real. Probes no modifican datos. Ver 19.
+
+## Actualización 0.8.0
+Sin migración nueva; 001 permanece inmutable. Adaptador de verificación usa conexión DML dedicada con transacción propia. Descartar tras fallo y reconciliar commit ambiguo; no retry ciego. Sin pruebas de motor ni credenciales reales.

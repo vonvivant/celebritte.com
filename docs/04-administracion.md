@@ -36,3 +36,6 @@ Migraciones y ledger pertenecen a operaciones, no al administrador comercial. No
 
 ## Actualización 0.7.0
 Alta interna produce filas mínimas de usuario, locale, perfil y membresía; admin podrá consultar sólo metadata autorizada, nunca hashes ni credenciales. No existe listado, suspensión efectiva, MFA o gestión de precios aún. Operaciones de alta no otorgan roles globales.
+
+## Actualización 0.8.0
+Estado de verificación podrá mostrarse como metadata a admin autorizado; no exponer tokens/digests ni ofrecer verificación arbitraria sin política auditada. No panel implementado, precios y MFA siguen pendientes.

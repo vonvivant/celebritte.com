@@ -26,3 +26,6 @@ Ledger de schema no es ledger financiero ni acredita pago. Sin tablas de factura
 
 ## Actualización 0.7.0
 Alta de usuario/espacio no concede entitlements ni cobro; no utilizar propietario de workspace como prueba de pago. Sigue pendiente billing, webhooks, planes/precios y acceso de pago. Sin cambios de mercado o checkout.
+
+## Actualización 0.8.0
+Verificar correo no activa un evento ni crea derecho financiero. Sin cambios en Mercado Pago, precios, cupones, estados o conciliación.

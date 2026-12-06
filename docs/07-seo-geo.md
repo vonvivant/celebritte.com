@@ -41,3 +41,6 @@ Sin nuevas páginas o meta tags implementados. Scripts, ledger y errores SQL jam
 
 ## Actualización 0.7.0
 Alta crea perfil con public_opt_in=0, sin ruta pública. No incluir emails/IDs privados, cuentas sin verificar ni borradores en indexación, metadata o sitemap. Sin nuevas páginas, meta tags o CMS implementados; objetivo editorial permanece.
+
+## Actualización 0.8.0
+Futuras rutas de verificación: no indexar, Cache-Control no-store, Referrer-Policy no-referrer, sin analytics ni metadatos con tokens. No GET mutante; token nunca en sitemap. Sin SEO/CMS nuevo.

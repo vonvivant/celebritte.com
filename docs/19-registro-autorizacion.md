@@ -28,3 +28,6 @@ Demo anónima y edición simulada gratuita siguen separadas del flujo de borrado
 
 ## Evidencia
 PHP CLI 8.4.24: lint de tres archivos de producción nuevos y suite; 191 aserciones aprobadas. RecordingStore y FakeAccountPdo ejercitan flujo y rollback solicitado, no almacenamiento ni SQL real. Matriz de 128 combinaciones de autorización más ID inválido. Reejecución adicional de 98 aserciones del runner de migración. 289 checks ejecutados en este incremento; 2.104 históricos de otras suites. Total de suites distintas 2.393. Hashes de archivos probados y dependencias cotejados con árbol remoto. No hay driver PDO MySQL ni MariaDB en laboratorio. DT-003/004/025/026/027/031/032 abiertos.
+
+## Actualización 0.8.0
+Verificación interna disponible por separado: emisión y consumo de token para cuenta activa no verificada; todavía no se llama desde Registration, no hay outbox/SMTP ni endpoint. No afirmar registro público funcional. Reejecutadas 191 aserciones de registro y autorización con fake PDO. Ver 20 para gates de entrega, cambio de email y concurrencia.

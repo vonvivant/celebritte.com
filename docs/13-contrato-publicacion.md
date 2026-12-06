@@ -24,3 +24,6 @@ El núcleo de publicación no cambia. PDO y planificador no resuelven derecho, r
 
 ## Actualización 0.7.0
 OwnerDraftAccess es política interna separada de Policy de publicación. Exige dueño verificado y DRAFT; no permite leer publicación ni invitación, ni concede entitlement. No usar un ID como credencial. Resolver cuenta/membresía/estado coherente en repositorio y aplicar autorización por operación; no cambiar la política pública ni habilitar rutas.
+
+## Actualización 0.8.0
+Verificar email cambia sólo email_verified_at y consume la concesión de identidad; no crea sesión ni derecho de publicación. OwnerDraftAccess sigue exigiendo todos los demás predicados. No confundir token VERIFY_EMAIL con grant de invitado. Ninguna ruta pública se habilita.
