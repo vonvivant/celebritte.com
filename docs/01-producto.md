@@ -44,3 +44,6 @@ Alta interna prepara cuenta, workspace personal, OWNER y perfil privado opt-in d
 
 ## Actualización 0.8.0
 Verificación interna de correo implementada; el envío, reenvío web y confirmación pública siguen pendientes. No iniciar sesión ni publicar por verificar email. Se conservan demo, multievento, pago por evento/adicionales, tres idiomas y 310 diseños.
+
+## Actualización 0.9.0
+Se incorporó autenticación interna por email y contraseña de cuentas verificadas y sesión de cliente; no login web, cookie ni OAuth. Demo anónima sigue independiente. La sesión sólo identifica usuario, no autoriza evento, pago o administración.

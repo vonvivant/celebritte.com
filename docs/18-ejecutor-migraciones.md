@@ -49,3 +49,6 @@ Detener despliegue y nuevas escrituras; preservar evidencia redactada, hash del 
 
 ## Actualización 0.8.0
 Runner y 001 no modificados en 0.8.0; sus pruebas no se reejecutaron en este incremento. La verificación consume el esquema previsto, no lo crea. Validación estructural, lock de migración y restore siguen como gates.
+
+## Actualización 0.9.0
+Sin modificación de 001, runner ni ledger. El adaptador de sesiones depende de la tabla sessions prevista, no la crea. No se reejecutaron tests de migraciones ni se probó MariaDB. Gates de integridad y recuperación permanecen.

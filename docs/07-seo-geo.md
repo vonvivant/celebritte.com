@@ -44,3 +44,6 @@ Alta crea perfil con public_opt_in=0, sin ruta pública. No incluir emails/IDs p
 
 ## Actualización 0.8.0
 Futuras rutas de verificación: no indexar, Cache-Control no-store, Referrer-Policy no-referrer, sin analytics ni metadatos con tokens. No GET mutante; token nunca en sitemap. Sin SEO/CMS nuevo.
+
+## Actualización 0.9.0
+Sesiones y futuros endpoints de login/logout no se indexarán; no incluir bearer en URL, analítica, OG ni sitemap. Sin nuevas páginas ni meta tags implementados.

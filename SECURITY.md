@@ -21,3 +21,6 @@ El alta interna no concede sesión ni email verificado ni publicación. Email AS
 
 ## Actualización 0.8.0
 Verificación de correo interna: token CSPRNG de 256 bits, digest binario, propósito VERIFY_EMAIL, vigencia provisional 24 h, revocación y consumo condicional con lock de cuenta. No devolver bearer por HTTP ni registrarlo; sólo componente de entrega confiable. Sin envío implementado. Antes de endpoints: rate limit, respuestas uniformes, POST de confirmación (GET no consume), no-store, no referrer, sin terceros, cambio de email bajo mismo lock y revocación, outbox protegido y pruebas concurrentes reales. No concede sesión. Adaptador PDO experimental sin MariaDB real.
+
+## Actualización 0.9.0
+PasswordSession es interno; exige throttling antes de Argon2id. Dummy hash con parámetros actuales reduce diferencias de costo, no garantiza antienumeración. Candidato activo y verificado, hash revalidado bajo lock antes de insertar digest de sesión; TTL absoluto 12 h y resolución comprueba vigencia, revocación y estado de cuenta. No cookie/HTTP, idle timeout, MFA ni revocación global. Cambios de contraseña/email/estado deben revocar todas las sesiones atómicamente bajo lock para impedir resurrección al reactivar cuenta. No exponer hash/token ni reutilizar sesión prelogin; cierre de conexión ante error/commit incierto. Ver 21.

@@ -32,3 +32,6 @@ Evidencia 0.8.0: PHP CLI 8.4.24; lint de EmailVerification.php, PdoEmailVerifica
 
 ## QA complementario 0.8.0 — 2026-12-06
 Se conserva la vigencia provisional de 24 h del código publicado. Se verificaron los blobs de la versión remota y se reejecutaron sus 68 aserciones de verificación y 191 de registro; luego se agregaron cinco aserciones para commit incierto durante consumo e identificador inválido sin acceso al store. Suite final: 73 + 191 = 264 comprobaciones ejecutadas y aprobadas con PHP 8.4.24; 2.202 de otras suites son evidencia histórica (2.466 acumuladas). Sin DB real ni cierre de DT-026/031/033/034. No desplegable.
+
+## Actualización 0.9.0
+Evidencia 0.9.0: PHP CLI 8.4.24, lint aprobado de PasswordSession.php, PdoPasswordSessionStore.php y tests/password_session.php. 25 aserciones nuevas aprobadas con fake store: dummy hash inválido, candidato ausente, contraseña incorrecta, input inválido, hash inválido, normalización, tokens nuevos y digests, emisión denegada/commit incierto, resolución y revocación repetida. El adapter PDO sólo pasó lint; no se probaron sus consultas, lock, expiración SQL ni transacciones reales. Hashes Git de los tres archivos y dos dependencias cotejados. 2.466 aserciones anteriores históricas, no reejecutadas (2.491 acumuladas). Sin PDO MySQL/MariaDB local; sin HTTP, CI ni producción.

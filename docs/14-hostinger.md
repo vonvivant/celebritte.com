@@ -33,3 +33,6 @@ Alta PDO aún experimental sin driver real. No instalar ni ejecutar sobre produc
 
 ## Actualización 0.8.0
 El adaptador de verificación usa runtime DML, prepared nativos, InnoDB, reloj DB UTC y locks de fila; requiere laboratorio MariaDB real antes de habilitar. Probar zona UTC, precisión temporal y dos conexiones. SMTP, cron de outbox y entrega real siguen pendientes. No ejecutar ni exponer componentes a producción.
+
+## Actualización 0.9.0
+Adaptador de sesiones usa PDO MySQL runtime independiente, autocommit y consultas preparadas nativas. Probar SELECT FOR UPDATE, reloj UTC y TTL, permisos DML, consumo Argon2id y límites de hosting con dos conexiones. No exponer scripts ni habilitar login; sin driver local ni aceptación de hosting.

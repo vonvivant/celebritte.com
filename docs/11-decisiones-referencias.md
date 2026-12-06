@@ -42,3 +42,6 @@ Decisiones provisionales 0.7.0: email ASCII no quoted, sin espacios, 254 bytes m
 
 ## Actualización 0.8.0
 Decisiones provisionales: TTL 24 h por reloj UTC de DB, token de 256 bits, digest SHA-256 binario, propósito VERIFY_EMAIL, revocación de pendientes al emitir y consumir, lock de usuario antes de mutar tokens. No permitir cambio de email hasta vincular tokens a dirección/version e invalidarlos bajo el mismo lock. El token crudo sólo es para entrega confiable, sin transporte aún. Ninguna decisión comercial cambia.
+
+## Actualización 0.9.0
+Decisiones provisionales 0.9.0: login por contraseña sólo para cuenta activa y email verificado; sesión absoluta inicial 12 horas UTC, no se renueva por lectura. Dummy hash precomputado con parámetros actuales y comparación fuera de transacción; revalidación de hash bajo lock antes de emitir. No se habilita login público ni sesiones admin. Vigencia de verificación de email se mantiene en 24 h. Sin cambios comerciales.

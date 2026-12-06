@@ -44,3 +44,6 @@ Registration usa conexión runtime DML, no cuenta de migración. No iniciar alta
 
 ## Actualización 0.8.0
 Sin migración nueva; 001 permanece inmutable. Adaptador de verificación usa conexión DML dedicada con transacción propia. Descartar tras fallo y reconciliar commit ambiguo; no retry ciego. Sin pruebas de motor ni credenciales reales.
+
+## Actualización 0.9.0
+Sesiones usan conexión runtime DML, no migrador; requieren autocommit y ausencia de transacción ajena. No compartir conexión con una unidad de trabajo abierta. Ante error descartar conexión y reconciliar commit incierto sin retry automático. No se alteró 001; idle expiry y demás extensiones requerirán migración explícita.

@@ -30,3 +30,6 @@ Registro por email sólo provisiona filas; no envía correo de verificación ni 
 
 ## Actualización 0.8.0
 Se implementó emisión y consumo internos de token; no SMTP ni cola. El token crudo sólo se entrega a componente confiable futuro. Outbox deberá cifrar payload temporal, gestionar TTL, dedupe, supresión y revocación; no guardar token en texto plano ni enviarlo tras reenvío si ya inválido. No confundir con Remember. OAuth Google/Microsoft y resto pendientes.
+
+## Actualización 0.9.0
+Autenticación por contraseña interna; no entrega de correos, recuperación, OAuth ni MFA. No compartir token de sesión con SMTP, Maps, Mercado Pago u otros proveedores. Las integraciones de identidad conservarán contrato separado.

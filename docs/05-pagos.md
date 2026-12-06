@@ -29,3 +29,6 @@ Alta de usuario/espacio no concede entitlements ni cobro; no utilizar propietari
 
 ## Actualización 0.8.0
 Verificar correo no activa un evento ni crea derecho financiero. Sin cambios en Mercado Pago, precios, cupones, estados o conciliación.
+
+## Actualización 0.9.0
+Autenticación identifica cuenta; no acredita derecho de publicación ni pago. Checkout exigirá autorización actual del evento, sesión y CSRF; sin cambios en billing.

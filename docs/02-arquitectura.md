@@ -49,3 +49,6 @@ Nuevos RegistrationStore/Registration y PdoRegistrationStore, EmailKey y OwnerDr
 
 ## Actualización 0.8.0
 EmailVerificationStore/EmailVerification y PdoEmailVerificationStore experimental utilizan users e identity_tokens de 001 sin DDL nuevo. Emisión revoca pendientes e inserta digest; consumo resuelve cuenta, bloquea fila de usuario y reclama token condicionalmente, actualiza email_verified_at y revoca restantes, todo en transacción propia. No outbox ni transporte; todavía no hay integración de alta automática.
+
+## Actualización 0.9.0
+PasswordSession usa puerto PasswordSessionStore y adaptador PDO experimental sobre users/sessions de 001. Candidato activo/verificado, verificación fuera de transacción, revalidación bajo lock y nueva sesión digest BINARY(32), TTL 12 h. Lectura join estado/expiración/revocación; logout UPDATE condicional. Autocommit requerido y conexión independiente. Sin DDL nuevo; no idle timeout ni revocación global; ver 21.

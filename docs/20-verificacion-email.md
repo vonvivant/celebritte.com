@@ -37,3 +37,6 @@ Pendiente laboratorio real: 001 validada, cuenta runtime con permisos mínimos; 
 
 ## QA complementario 0.8.0 — 2026-12-06
 Se conserva la vigencia provisional de 24 h del código publicado. Se verificaron los blobs de la versión remota y se reejecutaron sus 68 aserciones de verificación y 191 de registro; luego se agregaron cinco aserciones para commit incierto durante consumo e identificador inválido sin acceso al store. Suite final: 73 + 191 = 264 comprobaciones ejecutadas y aprobadas con PHP 8.4.24; 2.202 de otras suites son evidencia histórica (2.466 acumuladas). Sin DB real ni cierre de DT-026/031/033/034. No desplegable.
+
+## Actualización 0.9.0
+Verificación permanece separada del login. PasswordSession sólo admite cuentas activas con email verificado y contraseña válida; el token VERIFY_EMAIL no se usa como sesión ni inicia sesión automáticamente. TTL de verificación permanece 24 h. SMTP/outbox, reenvío público y pruebas reales siguen pendientes; no se reejecutó la suite de verificación.

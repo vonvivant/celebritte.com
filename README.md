@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.8.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
+**Versión 0.9.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -27,6 +27,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Ejecutor de migraciones](docs/18-ejecutor-migraciones.md)
 - [Registro y autorización](docs/19-registro-autorizacion.md)
 - [Verificación de correo](docs/20-verificacion-email.md)
+- [Autenticación y sesiones](docs/21-autenticacion-sesiones.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -61,3 +62,6 @@ F1: EmailVerification y PdoEmailVerificationStore experimental emiten tokens de 
 
 ## QA complementario 0.8.0 — 2026-12-06
 Se conserva la vigencia provisional de 24 h del código publicado. Se verificaron los blobs de la versión remota y se reejecutaron sus 68 aserciones de verificación y 191 de registro; luego se agregaron cinco aserciones para commit incierto durante consumo e identificador inválido sin acceso al store. Suite final: 73 + 191 = 264 comprobaciones ejecutadas y aprobadas con PHP 8.4.24; 2.202 de otras suites son evidencia histórica (2.466 acumuladas). Sin DB real ni cierre de DT-026/031/033/034. No desplegable.
+
+## Actualización 0.9.0
+F1: servicio interno PasswordSession y PdoPasswordSessionStore experimental; login por contraseña para cuenta activa/verificada, comparación dummy para ausencia de candidato, token nuevo de 256 bits con digest, revalidación de hash bajo lock, resolución de sesión y logout. TTL absoluto provisional 12 h. Sin cookie, HTTP, inactividad, limitación de intentos, recuperación, MFA ni OAuth. 25 aserciones nuevas aprobadas con fake store y PHP 8.4.24; 2.466 históricas no reejecutadas (2.491 acumuladas). Ver docs/21-autenticacion-sesiones.md. No desplegar.

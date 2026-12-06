@@ -27,3 +27,6 @@ OwnerDraftAccess es política interna separada de Policy de publicación. Exige 
 
 ## Actualización 0.8.0
 Verificar email cambia sólo email_verified_at y consume la concesión de identidad; no crea sesión ni derecho de publicación. OwnerDraftAccess sigue exigiendo todos los demás predicados. No confundir token VERIFY_EMAIL con grant de invitado. Ninguna ruta pública se habilita.
+
+## Actualización 0.9.0
+Resolver una sesión sólo aporta identidad del actor. No reemplaza OwnerDraftAccess, Policy ni autorización SQL actual; no otorga entitlement, grant de invitación o administración. Mutaciones requieren revalidación de sesión y permisos bajo transacción coherente para evitar carreras de revocación. Sin cambios de política pública.

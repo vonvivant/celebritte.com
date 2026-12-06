@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 — 2026-12-06
+- Servicio interno de autenticación por contraseña y sesiones, puerto y adaptador PDO experimental.
+- Comparación dummy, revalidación de hash bajo lock, token nuevo, expiración absoluta y logout individual.
+- 25 aserciones nuevas con fake store y lint de tres PHP; suites anteriores no reejecutadas.
+- Documentación revisada, contrato de sesiones y 37 tareas de deuda. Sin HTTP, rate limit, idle timeout, revocación global ni MariaDB real; no desplegable.
+
 ## 0.8.0 — 2026-12-06
 - Servicio interno de verificación de correo y adaptador PDO experimental: digest, vigencia inicial 24 h, revocación y consumo condicional transaccional.
 - 68 aserciones nuevas y 191 de registro reejecutadas (259); lint y hashes cotejados. Sin prueba de motor real.

@@ -8,4 +8,5 @@ php tests/infrastructure.php
 php tests/migration_runner.php
 php tests/registration.php
 php tests/email_verification.php
+php tests/password_session.php
 php scripts/migration-plan.php

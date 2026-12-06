@@ -39,3 +39,6 @@ Alta interna produce filas mínimas de usuario, locale, perfil y membresía; adm
 
 ## Actualización 0.8.0
 Estado de verificación podrá mostrarse como metadata a admin autorizado; no exponer tokens/digests ni ofrecer verificación arbitraria sin política auditada. No panel implementado, precios y MFA siguen pendientes.
+
+## Actualización 0.9.0
+Sesión de cliente no es sesión administrativa. No concede rol global ni MFA. Suspensión/reactivación y reset deberán revocar todas las sesiones con auditoría y operación transaccional; listado/revocación por admin pendientes.

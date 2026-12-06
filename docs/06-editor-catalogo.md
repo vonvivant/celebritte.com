@@ -71,3 +71,6 @@ La cuenta interna será base para persistir borradores; OwnerDraftAccess es pol�
 
 ## Actualización 0.8.0
 Verificación interna acerca el flujo de dueño verificado para borradores, pero aún no hay editor, rutas ni catálogo operativo. Demo anónima independiente; 310 diseños desde lanzamiento.
+
+## Actualización 0.9.0
+Sesiones internas preparan acceso al futuro editor autenticado, pero no implementan borradores persistidos ni catálogo. Demo anónima separada; 310 diseños y tres idiomas permanecen gate.

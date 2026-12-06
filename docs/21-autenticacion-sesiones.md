@@ -1,0 +1,25 @@
+# 21 — Autenticación por contraseña y sesiones
+
+Estado 0.9.0: servicio interno y adaptador PDO experimental. No desplegable ni endpoint público. Sin autenticación administrativa, OAuth, recuperación o transporte HTTP.
+
+## Contrato y ciclo de sesión
+PasswordSession usa PasswordSessionStore. El caller debe aplicar límites de cuerpo, cuotas, rate limiter y controles de abuso antes de Argon2id. Configurar dummy hash precomputado con los mismos parámetros actuales de Credentials, fuera del request; no generar por login ni usar un hash real de cliente. El servicio rechaza dummy hash que requiera rehash. Normaliza email mediante EmailKey y limita contraseña a 1024 bytes sin NUL; entradas sintácticamente inválidas se rechazan antes de consultar. La consulta candidate recupera sólo ID y hash de cuenta activa, verificada y con contraseña. Si no hay candidato o algoritmo es incorrecto, se compara contra el dummy hash y jamás se concede sesión. Una comparación dummy reduce diferencias obvias de costo; no garantiza timing uniforme, en especial con hashes antiguos, consultas y errores diferentes.
+
+Verificar Argon2id fuera de transacción. Si contraseña coincide, generar 32 bytes CSPRNG codificados hex minúscula y persistir sólo digest SHA-256 binario. Retornar bearer únicamente al transporte confiable tras confirmación de persistencia. No retornar hash, PII o token en logs, URLs o respuestas de error. Cada login emite un token nuevo; no adopta un ID de sesión suministrado por cliente. No implementa rotación de una sesión previa ni invalidación de todas las anteriores.
+
+## Adaptador PDO
+Requiere 001 validada y conexión independiente de runtime con PDO MySQL, exceptions, native prepares, no persistente y autocommit. No operar dentro de transacción ajena.
+- candidate: SELECT id,password_hash por email_key y estado elegible.
+- issue: validar ID hex de 32 caracteres, digest de 32 bytes y algoritmo Argon2id. Abrir transacción propia. SELECT password_hash de cuenta activa verificada FOR UPDATE; comparar exacto con hash de snapshot mediante hash_equals. No emitir si cambió. Si elegible, INSERT sessions digest, user_id, UTC_TIMESTAMP(6) y expiración +12 horas. Confirmar fila y commit; ante error rollback si posible, excepción genérica, descartar conexión y reconciliar sin retry ciego.
+- resolve: validar digest, SELECT JOIN sessions/users; exigir no revocado, expires_at estrictamente mayor que reloj DB, cuenta activa y verificada. Retornar sólo ID hex o null. No renovar TTL.
+- logout/revoke: UPDATE revocación por digest si no revocado, idempotente. Error de DB no debe presentarse como revocación confirmada.
+
+TTL absoluto inicial 12 h (provisional). No existe idle timeout, renovación, limpieza, límite de sesiones o control de dispositivos. Resolver sesión no equivale a autorización sobre workspace, evento, datos privados, pagos o administración. El snapshot no es garantía ante revocación concurrente; revalidar identidad y autorización en la operación protegida. Los futuros flujos de reset/cambio de contraseña, cambio de email, suspensión, eliminación/reactivación deben bloquear usuario y revocar sesiones atómicamente. No reactivar cuentas con sesiones anteriores aún válidas. Falta implementación de revocación global y prueba de carrera con emisión. No reutilizar este servicio para MFA admin.
+
+## Transporte futuro
+Cookie host-only con Secure, HttpOnly, SameSite adecuado, Path=/, sin Domain compartido y expiración no mayor que TTL; TLS, CSRF para mutaciones, logout POST, rotación tras login/elevación y manejo de sesión anterior. No poner bearer en localStorage ni URL. Respuesta genérica y localizada, no-store, rate limiting por cuenta/IP/contexto, auditoría redactada y mitigación de carga Argon2id. No confiar en IP reenviada sin proxy confiable. Rehash gradual con compare-and-set y prueba de carrera. Separar autenticación, MFA, autorización y OAuth. No abrir endpoints hasta gates completos.
+
+## QA
+25 aserciones con fake store y PHP 8.4.24: rechazo de dummy inválido, cuenta ausente, contraseña incorrecta, normalización e input inválido, hash incorrecto, token fresco y digest, emisión denegada/commit incierto, resolución, logout y repetición. Lint de tres PHP nuevos, y hashes Git de éstos y dependencias cotejados con árbol remoto. El adaptador PDO sólo fue cargado/lintado, no se ejecutaron sus métodos con motor ni spy. Las 2.466 aserciones anteriores son históricas; total acumulado 2.491, no suite integral. No hay driver PDO MySQL ni MariaDB local.
+
+Pendiente: MariaDB aislada, consultas/locks, TTL exacto, revocación, estado suspendido/no verificado, cambios de hash, dos conexiones emitiendo frente a reset, error en INSERT/commit, rollback y recuperación; validación de autorización bajo revocación concurrente. HTTP, cookies, CSRF, sesiones fijadas, replay, inactividad, carga, antienumeración, MFA y recuperación. DT-024/026/031/035/036/037 abiertas. Mantener F0/F1 abiertas.

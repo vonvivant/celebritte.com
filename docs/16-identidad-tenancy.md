@@ -34,3 +34,6 @@ Registration implementa alta interna con cuatro INSERT parametrizados y transacc
 
 ## Actualización 0.8.0
 EmailVerification y adaptador experimental usan identity_tokens de 001; no alteran schema. Emisión/consumo internos con lock de usuario, propósito, digest, TTL y revocación. No integrados al alta ni al login, sin reset, SMTP u outbox. Ver 20. El cambio de email futuro requiere versión/dirección vinculada al token y revocación atómica.
+
+## Actualización 0.9.0
+Se añadió PasswordSession y PdoPasswordSessionStore experimental. Login con contraseña para cuenta activa/verificada, token nuevo y digest, revalidación de hash bajo lock; resolución de identidad y logout individual. No roles de evento ni sesión admin, ni autorización SQL real. Ver 21. Mantener separados verificación, recuperación, sesión, OAuth y grants de invitados.

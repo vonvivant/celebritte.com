@@ -83,3 +83,14 @@ Total 34 tareas registradas. Ningún P0 cerrado sólo por pruebas simuladas.
 
 ## QA complementario 0.8.0 — 2026-12-06
 Se conserva la vigencia provisional de 24 h del código publicado. Se verificaron los blobs de la versión remota y se reejecutaron sus 68 aserciones de verificación y 191 de registro; luego se agregaron cinco aserciones para commit incierto durante consumo e identificador inválido sin acceso al store. Suite final: 73 + 191 = 264 comprobaciones ejecutadas y aprobadas con PHP 8.4.24; 2.202 de otras suites son evidencia histórica (2.466 acumuladas). Sin DB real ni cierre de DT-026/031/033/034. No desplegable.
+
+## Actualización 0.9.0
+DT-026 avanza con sesión interna de cliente, resolución y logout individual; no cerrar. DT-024/031/034 y los bloqueantes de MariaDB/hosting siguen abiertos. Rama main no protegida al inicio.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-035 | P0 | Login público y mitigación de abuso | Rate limiter antes de Argon2id, cuotas de recursos, dummy hash precomputado, respuestas/timing uniformes, pruebas de carga y antienumeración; rehash seguro |
+| DT-036 | P0 | Sesiones HTTP y ciclo completo | Cookies seguras, CSRF, expiración por inactividad y absoluta, rotación al autenticar/elevar, no bearer en URL/log, logout POST, pruebas de fijación y replay, límites y purga |
+| DT-037 | P0 | Revocación global y carreras de identidad | Reset/cambio de password/email, suspensión y reactivación revocan todas las sesiones en transacción bajo lock del usuario; MariaDB real con dos conexiones, emisión vs reset, revocación vs mutación, commit incierto; MFA admin separado |
+
+Total: 37 tareas registradas. 25 nuevas aserciones unitarias; ninguna integración real ni cierre de bloqueante. Ver 21.

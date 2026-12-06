@@ -31,3 +31,6 @@ PHP CLI 8.4.24: lint de tres archivos de producción nuevos y suite; 191 asercio
 
 ## Actualización 0.8.0
 Verificación interna disponible por separado: emisión y consumo de token para cuenta activa no verificada; todavía no se llama desde Registration, no hay outbox/SMTP ni endpoint. No afirmar registro público funcional. Reejecutadas 191 aserciones de registro y autorización con fake PDO. Ver 20 para gates de entrega, cambio de email y concurrencia.
+
+## Actualización 0.9.0
+Alta no inicia sesión automáticamente. El nuevo servicio interno sólo considera cuentas activas y verificadas con password_hash; aplica dummy hash para candidato ausente e inválido. OwnerDraftAccess sigue política pura; resolver sesión no concede acceso a borradores sin verificar workspace/rol/estado actuales. Ver 21.

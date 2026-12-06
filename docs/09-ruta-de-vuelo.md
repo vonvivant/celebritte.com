@@ -49,3 +49,6 @@ F1 parcial: alta interna transaccional (adaptador experimental), email normaliza
 
 ## Actualización 0.8.0
 F1 parcial: emisión y consumo de token de verificación con adaptador experimental. Siguiente: outbox protegido, envío SMTP, endpoints con rate limits y confirmación POST, autenticación y sesiones; en paralelo, aceptación MariaDB real. No cerrar F0/F1 ni habilitar registro público por pruebas simuladas.
+
+## Actualización 0.9.0
+F1 parcial: login interno y sesión individual experimental. Próximo bloque: revocación global, recuperación de contraseña, limitación de intentos, inactividad y transporte HTTP seguro; en paralelo, outbox/email y QA de MariaDB. No abrir login público ni cerrar F1. OAuth Google/Microsoft y MFA administrativo siguen obligatorios.
