@@ -71,3 +71,6 @@ Sin cambios a billing ni Mercado Pago. La carga de identidad no incorpora rutas 
 
 ## Actualización 0.22.0
 Sin cambios a billing, Mercado Pago o goals. Smoke limitado a login/logout, sin llamadas a proveedores ni transacciones de pago.
+
+## Actualización 0.23.0
+El aprovisionador sólo genera claves de identidad y cuotas; no credenciales de Mercado Pago ni SMTP. Billing separado de objetivos informativos; sin cobros nuevos.

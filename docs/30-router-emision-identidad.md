@@ -32,3 +32,6 @@ Router ejecutado con grafo real de componentes, salvo persistencia de sesiones. 
 
 ## Actualización 0.22.0
 IdentityRouter e IdentityEmitter ejecutados con el grafo real por HTTP local; 13 escenarios aprobados. Verificados 405 Allow GET, POST, 204 sin Content-Length, cookies separadas y no-store. Sigue pendiente FPM/TLS/hosting; fixture no es front controller de producción. Ver 34.
+
+## Actualización 0.23.0
+Sin cambios de router/emisor; smoke de bootstrap HTTP de 13 escenarios reejecutado. Aprovisionamiento no habilita entrypoint público ni invoca emisor.

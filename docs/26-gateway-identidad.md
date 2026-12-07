@@ -53,3 +53,6 @@ Gateway real ejecutado vía bootstrap y router, sin dobles de cuota, CSRF o Pass
 
 ## Actualización 0.22.0
 Gateway real probado por red local con componentes ensamblados, incluyendo fallo de cuota y credencial incorrecta, login y logout. Sólo store de sesión y TLS simulados; no validar persistencia o autorización real.
+
+## Actualización 0.23.0
+Aprovisionador no invoca gateway. Regresiones de bootstrap y recorrido HTTP con los componentes existentes aprobadas; persistencia de sesión de laboratorio sigue simulada.

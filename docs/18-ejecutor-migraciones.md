@@ -88,3 +88,6 @@ Sin cambios al runner, ledger ni 001. El bootstrap ejecutado con store simulado 
 
 ## Actualización 0.22.0
 El smoke HTTP no ejecuta SQL ni migraciones. Runner, ledger y 001 intactos; siguen pendientes pruebas reales de estructura, locks y restauración.
+
+## Actualización 0.23.0
+Aprovisionamiento de identidad no ejecuta migraciones, no modifica ledger ni schema. No se probó DB real.

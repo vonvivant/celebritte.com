@@ -70,3 +70,6 @@ El cargador declara Registration y EmailKey por la dependencia de normalización
 
 ## Actualización 0.22.0
 Smoke limitado a login/logout; no habilita registro ni verifica autorización persistente. Alta pública y permisos de workspace/evento pendientes.
+
+## Actualización 0.23.0
+No se crean cuentas mediante el aprovisionador; sólo configuración de identidad. Alta pública y autorización persistente siguen pendientes.

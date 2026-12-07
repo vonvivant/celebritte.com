@@ -81,3 +81,6 @@ La composición de identidad no habilita /admin ni panel organizador. No exponer
 
 ## Actualización 0.22.0
 Sin cambios de roles o paneles. El fixture de autenticación no es una cuenta administrativa ni credencial de producción; mantener tests y configuración fuera de raíz web. DT-057/058/059 abiertas.
+
+## Actualización 0.23.0
+Aprovisionamiento es tarea operativa CLI, nunca función de /admin ni panel organizador. No exponer claves, hashes ni rutas privadas en UI, logs o soporte. Panel y permisos pendientes sin cambios.

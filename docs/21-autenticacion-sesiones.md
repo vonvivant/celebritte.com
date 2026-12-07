@@ -59,3 +59,6 @@ IdentityBootstrap::assemble ejecutado con PasswordSession real y store simulado;
 
 ## Actualización 0.22.0
 Login/logout reales a través de HTTP local, con PasswordSession real y store secuencial ficticio que persiste un digest entre solicitudes. Verificados emisión, GET sin revocación, POST inválido sin revocación y POST válido con limpieza. No acredita TTL, idle, transacciones, concurrencia o MariaDB.
+
+## Actualización 0.23.0
+Hash señuelo nuevo generado offline con Credentials; no se almacena contraseña origen. El aprovisionador no crea ni revoca sesiones; rotación y TTL exacto pendientes.

@@ -35,3 +35,6 @@ Avance 0.21.0: carga fija de 16 archivos mediante src/identity-runtime.php, ejec
 
 ## Actualización 0.22.0
 IdentityConfig y assemble ejecutados en cada solicitud HTTP de laboratorio, configuración temporal inicializada offline por fixture exclusivo. No utilizar ese inicializador en producción; provisionamiento real y factory PDO pendientes. 50 regresiones de configuración aprobadas.
+
+## Actualización 0.23.0
+IdentityProvisioner y CLI implementan instalación nueva del layout descrito; usan loader real para confirmar configuración. Padre canónico 0700 y destino inexistente, sin rotación o reparación. 33 aserciones nuevas, 50 de configuración reejecutadas. Ver 35.

@@ -76,3 +76,6 @@ No se añadió carga o ejecución del servicio de verificación ni entrega de co
 
 ## Actualización 0.22.0
 Sin cambios a emisión/consumo de tokens o SMTP. El smoke no envía correos ni prueba verificación de identidad.
+
+## Actualización 0.23.0
+No genera claves de correo ni emite tokens de verificación. Mantener entrega y outbox separados.

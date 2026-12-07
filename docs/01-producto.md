@@ -86,3 +86,6 @@ Bootstrap de login/logout probado internamente con persistencia de sesión simul
 
 ## Actualización 0.22.0
 Login/logout recorren HTTP de laboratorio con servicios reales y persistencia simulada; no se habilitaron rutas públicas. Panel, agenda, wishlist, goals manuales sin cobros y demás prestaciones mantienen su alcance.
+
+## Actualización 0.23.0
+Avance de infraestructura de identidad sin nuevas rutas de usuario ni cambios comerciales. Panel organizador, mensajes/deseos, RSVP, emails, cronograma, goals sin pagos, wishlist y catálogo mantienen alcance.

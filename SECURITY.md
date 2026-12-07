@@ -63,3 +63,6 @@ La carga fija de declaraciones no deriva paths de clases o solicitudes. El route
 
 ## Actualización 0.22.0
 Smoke HTTP aislado en loopback con PHP -S, raíz web vacía y configuración efímera, sin exposición de fixtures. No copiar tests/fixtures/identity_http_lab.php a producción: sintetiza HTTPS sólo para pruebas y usa cuenta ficticia/store secuencial no transaccional. Verifica rechazo de Host/ruta/método/CSRF/origen/cookie duplicada, estado de cuotas corrupto sin reparación, emisión/limpieza de cookies separadas y revocación del digest de laboratorio. No acredita TLS, navegador, framing de proxy, concurrencia, DB o hosting. Ver 34.
+
+## Actualización 0.23.0
+Aprovisionador offline create-only: directorio padre privado 0700 y destino inexistente, realpath canónico disjunto de web/app, mkdir exclusivo, umask 077, archivos exclusivos 0600, CSPRNG y hash señuelo actual; validación con cargador real. Nunca ejecutar desde HTTP o sobre estado existente; fallo deja destino para inspección offline, no rollback automático. No garantiza ACL/padres/UID, durabilidad de directorio o aislamiento frente a mismo UID. No imprimir secretos. Sin despliegue.

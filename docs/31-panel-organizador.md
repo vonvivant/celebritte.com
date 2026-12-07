@@ -43,3 +43,6 @@ Sin cambios al panel ni GoalProgress. El bootstrap de identidad ya fue ejecutado
 
 ## Actualización 0.22.0
 Sin cambios al panel o GoalProgress. El smoke de identidad no acredita persistencia de cuentas ni autorización del organizador. Mantener RSVP, bandeja, emails, cronograma, goals sin pagos y wishlist como requisitos de lanzamiento.
+
+## Actualización 0.23.0
+Sin cambios a panel o GoalProgress. Aprovisionar identidad no autoriza recursos del organizador. Se mantienen RSVP, mensajes/deseos, notificaciones email, cronograma, goals manuales sin pagos y wishlist como requisitos de lanzamiento.

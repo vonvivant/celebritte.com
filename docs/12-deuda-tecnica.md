@@ -212,3 +212,6 @@ DT-061 avanza: carga fija y assemble ejecutado con store de sesión simulado, co
 
 ## Actualización 0.22.0
 DT-055/056/061 avanzan con recorrido HTTP real en loopback y emisión SAPI con componentes reales; mantener abiertos por TLS, FPM, navegador, bootstrap de producción y MariaDB pendientes. DT-043/044 avanzan con rechazo de cuota corrupta en red; DT-047/051/053 avanzan con rutas y cookies reales, no exposición pública. DT-060 sigue pendiente de aprovisionamiento de producción. DT-057/058/059 intactas. Total: 61 tareas; no duplicar deuda ni cerrar bloqueantes. 13 escenarios HTTP nuevos, 73 regresiones PHP aprobadas, ver 34.
+
+## Actualización 0.23.0
+DT-060 avanza con aprovisionamiento offline reproducible y 33 pruebas nuevas, más 3 escenarios CLI. Mantener abierta por verificación UID/FPM/ACL/padres, durabilidad, concurrencia de instalación, recuperación y rotación. DT-055/056/061 conservan evidencia HTTP de laboratorio reejecutada, pendientes entrada real, TLS/FPM/DB/hosting. DT-044 sigue abierta para cuotas reales. No abrir deuda duplicada ni cerrar P0; total 61 tareas. 106 aserciones PHP ejecutadas, 13 escenarios HTTP y 3 CLI separados. Ver 35.

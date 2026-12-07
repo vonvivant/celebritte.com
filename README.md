@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.22.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
+**Versión 0.23.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -41,6 +41,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Bootstrap de identidad](docs/32-bootstrap-identidad.md)
 - [Integración del bootstrap](docs/33-integracion-bootstrap.md)
 - [HTTP de laboratorio](docs/34-http-laboratorio-identidad.md)
+- [Aprovisionamiento de identidad](docs/35-aprovisionamiento-identidad.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -117,3 +118,6 @@ F1: src/identity-runtime.php carga declaraciones de identidad en orden fijo, sin
 
 ## Actualización 0.22.0
 F1: recorrido HTTP real por loopback con PHP -S, router, formulario, CSRF, Argon2id, cuotas locales y emisor reales; TLS sintetizado y store de sesión de laboratorio secuencial en archivo. 13 escenarios HTTP aprobados (separados de las 5.216 aserciones PHP acumuladas); 23 de bootstrap y 50 de configuración reejecutadas, 73 regresiones aprobadas. Ejecutar python3 tests/identity_bootstrap_http.py con PHP CLI y Python estándar. Sin front controller de producción, MariaDB, navegador, FPM, TLS real ni despliegue. Ver docs/34-http-laboratorio-identidad.md.
+
+## Actualización 0.23.0
+F1: IdentityProvisioner y scripts/identity-provision.php preparan configuración privada nueva exclusivamente offline, con claves CSPRNG, hash señuelo, cuotas vacías, permisos y validación por IdentityConfig. Rechazan destinos existentes; no rotan ni reparan estado. 33 aserciones nuevas, 73 regresiones PHP, 13 escenarios HTTP de loopback y 3 escenarios CLI aprobados. 5.249 aserciones PHP acumuladas; 5.143 históricas no reejecutadas. Sin MariaDB, TLS real, FPM o despliegue. Ver docs/35-aprovisionamiento-identidad.md.

@@ -84,3 +84,6 @@ Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y n
 
 ## Actualización 0.22.0
 0.22.0: fixture CLI/cli-server sólo loopback, directorio privado efímero 0700, raíz web vacía, sesiones de prueba en digest hex de archivo y ejecución secuencial. Harness Python estándar administra puerto local, proceso y limpieza; no usar -O. Host/origen/método/URI/cookies/cuerpo reales de HTTP; HTTPS se sintetiza exclusivamente en lab. No incorporar fixture a producción.
+
+## Actualización 0.23.0
+0.23.0: instalación nueva únicamente mediante CLI explícito, padre privado existente 0700, destino inexistente y basename ASCII permitido; mkdir y archivos exclusivos, umask 077 restaurada, fsync de archivo y validación runtime. Fallo incompleto se conserva offline sin borrar ni reintentar. No rotación ni recuperación automática. Sin cambios comerciales.

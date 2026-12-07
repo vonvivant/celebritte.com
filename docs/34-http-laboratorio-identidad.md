@@ -36,3 +36,6 @@ Todos los escenarios comprueban Cache-Control no-store; los 204 carecen de cuerp
 ## Pendientes
 
 Aprovisionamiento offline de producción, front controller cerrado por defecto, PDO MySQL/MariaDB real y pruebas transaccionales, verificación de TLS/Host/peer, FPM/Hostinger, framing y headers ambiguos, navegador y UX, carga y concurrencia. La prueba no acredita autenticación de producción ni autorización de evento. Mantener DT-043/044/047/051/053/055/056/060/061 y demás bloqueantes abiertos. No desplegar.
+
+## Actualización 0.23.0
+13 escenarios HTTP reejecutados en PHP 8.4.24, sin TLS real ni persistencia de producción. Fixture conserva init propio y no invoca instalador de producción; el nuevo CLI se probó por separado en destino temporal. Ver 35.

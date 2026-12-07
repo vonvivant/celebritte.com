@@ -72,3 +72,6 @@ Sin cambios a Remember/SMTP, calendario, OAuth o pagos; el cargador de identidad
 
 ## Actualización 0.22.0
 Sin cambios a SMTP, Remember, OAuth, QR, calendario o pagos. La prueba HTTP sólo ejecuta login/logout y no contacta servicios externos.
+
+## Actualización 0.23.0
+Aprovisionamiento offline sólo de identidad; no genera SMTP, OIDC, credenciales de calendario o Mercado Pago. Mantener secretos independientes, correo y outbox pendientes.

@@ -60,3 +60,6 @@ Sin cambios al servicio de recuperación ni a su entrega. El cargador sólo ensa
 
 ## Actualización 0.22.0
 Sin cambios a reset; no se ejecutó su suite ni se habilitaron rutas de recuperación. Entrega y revocación transaccional real pendientes.
+
+## Actualización 0.23.0
+Sin cambios a recuperación. Aprovisionar claves no es restablecer contraseñas ni recuperar cuotas o sesiones. Sin SMTP.

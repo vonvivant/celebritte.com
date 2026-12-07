@@ -62,3 +62,6 @@ Integración de FileRateLimitStore real en bootstrap: cuota persistida antes de 
 
 ## Actualización 0.22.0
 El smoke con FileRateLimitStore real comprueba que solicitudes inválidas no alteran cuota, estado corrupto devuelve 503 sin cookie ni sesión y permanece intacto, y el login válido pasa por cuota persistida. La reparación del fixture es exclusivamente de laboratorio. No prueba agotamiento de límites, carga, múltiples workers o hosting.
+
+## Actualización 0.23.0
+El instalador crea quota.lock y quota.json inicial sólo en destino completamente nuevo. Repetición rechazada antes de modificar estado, verificada por hashes. Nunca usar para reparar archivo corrupto o reiniciar cuotas en tráfico; rotación y recuperación siguen pendientes.

@@ -69,3 +69,6 @@ Bootstrap probado no concede permisos sobre publicación, invitaciones, media o 
 
 ## Actualización 0.22.0
 Sin cambios a Policy, derechos ni grants. La autenticación de laboratorio no concede autorización de publicación, media, RSVP o panel.
+
+## Actualización 0.23.0
+Aprovisionar identidad no activa eventos ni otorga grants, permisos de media o panel. Policy y requisitos de publicación intactos.

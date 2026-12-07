@@ -83,3 +83,6 @@ Carga fija y composición ejecutadas, 50 regresiones de IdentityConfig aprobadas
 
 ## Actualización 0.22.0
 El smoke crea secretos aleatorios y cuota inicial exclusivamente en directorio temporal de instalación ficticia. No genera secretos de producción, no conecta DB ni cambia 001. No usar init de fixture para aprovisionar runtime.
+
+## Actualización 0.23.0
+IdentityProvisioner crea layout de IdentityConfig para destino nuevo, valida mediante loader y no genera db.json ni ejecuta SQL. DatabaseConfig sigue independiente. No tocar cuotas existentes ni 001. Ver 35.

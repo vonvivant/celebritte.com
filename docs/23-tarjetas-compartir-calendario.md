@@ -55,3 +55,6 @@ Sin cambios al módulo Sharing. Identidad ensamblada no concede acceso a tarjeta
 
 ## Actualización 0.22.0
 Sin cambios a Sharing, QR, ICS o meta tags. El smoke no incluye rutas de evento ni media y no concede acceso a ellos.
+
+## Actualización 0.23.0
+Sin cambios a tarjetas, QR, metadata o calendario. Secretos y cuotas privadas no deben aparecer en exportaciones o enlaces.

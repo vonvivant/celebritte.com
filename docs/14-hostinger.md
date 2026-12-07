@@ -75,3 +75,6 @@ El cargador de identidad utiliza paths fijos relativos al código; no instalar f
 
 ## Actualización 0.22.0
 Smoke PHP -S por 127.0.0.1 con output_buffering=0, expose_php=0 y display_errors=0; no acredita TLS, FPM, compresión, proxy o configuración Hostinger. No subir fixture, Python de QA ni estado de laboratorio a webroot. Validar runtime real antes de habilitar.
+
+## Actualización 0.23.0
+CLI de instalación nueva disponible, pero no ejecutado en hosting. Operador verifica rutas reales y disjuntas, padre privado 0700, UID de FPM, ACL, permisos efectivos y filesystem local. No ejecutar como root si el runtime usa otra cuenta sin procedimiento revisado. No colocar scripts/configuración en webroot. No rotar ni reponer cuotas con este comando.

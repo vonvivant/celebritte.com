@@ -113,3 +113,6 @@ Identidad ensamblada internamente, sin acceso a Studio o editor. Los 310 diseño
 
 ## Actualización 0.22.0
 Sin cambios al editor, tarjetas, catálogo o bloques de agenda/wishlist. Autenticación de laboratorio no otorga autorización de recursos; siguen pendientes Studio y 310 diseños.
+
+## Actualización 0.23.0
+Sin cambios a Studio, tarjetas, editor o catálogo de 310 diseños. Aprovisionamiento de identidad no concede acceso ni habilita publicación.

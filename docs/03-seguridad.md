@@ -95,3 +95,6 @@ Integración probada: CSRF previo a cuota, cuota persistida antes de lookup, dat
 
 ## Actualización 0.22.0
 13 escenarios de red local verifican Host, URI, método, origen, CSRF, duplicación de cookie, cuotas corruptas, login/logout y ausencia de cookies en errores. Prueba usa TLS sintético, cookies Secure reenviadas manualmente, cuenta ficticia y store secuencial no transaccional; no trasladar ese contexto a runtime. Infraestructura real y pruebas de navegador, carga y concurrencia siguen pendientes.
+
+## Actualización 0.23.0
+Aprovisionamiento exclusivo offline con rutas canónicas, padre 0700, umask 077, mkdir y fopen xb, archivos 0600, CSPRNG y Argon2id. No sobrescribe claves, lock ni cuotas. Fallo parcial no habilita runtime y requiere inspección; no borrar/reintentar sobre destino existente. Operador verifica padres, ACL, UID/FPM y ausencia de tráfico. fsync de archivo no prueba durabilidad del directorio. Sin rotación ni recuperación automatizada. Ver 35.

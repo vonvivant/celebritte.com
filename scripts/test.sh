@@ -21,4 +21,5 @@ php tests/identity_router.php
 php tests/goal_progress.php
 php tests/identity_config.php
 php tests/identity_bootstrap.php
+php tests/identity_provision.php
 php scripts/migration-plan.php

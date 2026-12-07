@@ -91,3 +91,6 @@ F1 parcial: carga reproducible y composición ejecutada con router/CSRF/Argon2id
 
 ## Actualización 0.22.0
 F1 parcial: recorrido HTTP de loopback con bootstrap y componentes reales aprobado en 13 escenarios; TLS y sesiones persistentes siguen simulados. Próximo: aprovisionamiento offline reproducible y front controller cerrado por defecto, luego MariaDB real, FPM/TLS/Hostinger y navegador. Registro, verify/reset, SMTP, OAuth y MFA siguen pendientes. Mantener gate de panel y 310 plantillas.
+
+## Actualización 0.23.0
+F1: aprovisionamiento offline create-only implementado y probado. Recorrido HTTP local 13 escenarios reejecutado. Próximo: entrada de producción cerrada por defecto, MariaDB real, PHP-FPM/TLS/Hostinger y navegador; continuar registro/verificación/reset, SMTP, OAuth y MFA. Panel y 310 diseños siguen gate de lanzamiento.

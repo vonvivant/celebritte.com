@@ -86,3 +86,6 @@ Sin cambios a SEO, OG o sitemap. El cargador y configuración de identidad no so
 
 ## Actualización 0.22.0
 Smoke verifica Cache-Control no-store en todas las respuestas de identidad ensayadas; no acredita caché de proxy o buscador. Sin cambios a OG, sitemap o páginas SEO. Nunca publicar fixtures.
+
+## Actualización 0.23.0
+Los archivos generados y scripts deben permanecer fuera de webroot; no incluir en sitemap, metadata, previews, logs ni rutas públicas. Sin cambios a SEO o ShareMetadata.

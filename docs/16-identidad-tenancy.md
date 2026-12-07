@@ -76,3 +76,6 @@ IdentityBootstrap::assemble ya ejecutado con store de sesión simulado, no actor
 
 ## Actualización 0.22.0
 Store de laboratorio sólo persiste un digest de sesión ficticio entre solicitudes secuenciales, no valida tenancy, rol, expiración o transacciones. No es adapter de producción. Separar autorización real del panel.
+
+## Actualización 0.23.0
+Instalación privada genera únicamente secretos de transporte, cuotas y hash señuelo; no crea usuarios, sesiones, workspaces ni roles. Sin cambios a schema o aislamiento persistente.

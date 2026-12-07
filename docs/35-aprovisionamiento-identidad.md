@@ -1,0 +1,31 @@
+# 35 — Aprovisionamiento offline de identidad
+
+Estado 0.23.0: instalador create-only implementado y probado localmente. No activa runtime ni ejecuta SQL. No desplegar.
+
+## Procedimiento
+
+Sólo para una instalación nueva y autorizada, sin tráfico. El operador verifica el webroot real, raíz de aplicación, todos los padres y ACL, identidad efectiva de PHP-FPM y filesystem local. Elegir un padre existente, canónico, privado 0700 y un destino inexistente bajo ese padre, fuera de ambas raíces en las dos direcciones. El nombre final admite ASCII alfanumérico inicial y hasta 63 caracteres adicionales alfanuméricos, guion o guion bajo. No usar rutas relativas, alias ni symlink. No ejecutar como una cuenta distinta de la prevista sin validar propietario y permisos efectivos.
+
+Desde el repositorio, con el PHP CLI del entorno autorizado:
+
+```sh
+php scripts/identity-provision.php /ruta/privada/identity /ruta/webroot
+```
+
+Las rutas son ejemplos; no ejecutar literalmente ni inferir rutas del alojamiento. El padre debe existir antes. La raíz de aplicación se obtiene de dirname(__DIR__) del script. No pasar secretos como argumentos, ni copiar código o archivos privados a webroot. El CLI sólo admite SAPI cli, requiere dos argumentos y devuelve 0 con IDENTITY_PROVISIONED; runtime not enabled, 1 ante error de instalación, 2 ante uso incorrecto. No imprime valores de claves ni hash; no registrar argumentos o trazas sensibles. La aplicación queda deshabilitada hasta cumplir los gates correspondientes.
+
+## Implementación
+
+IdentityProvisioner::create comprueba rutas y modos, exige destino ausente incluso si es un symlink colgante. Usa mkdir exclusivo, umask 077 temporal restaurada en finally y fopen xb para archivos. Crea directorios 0700, archivos 0600. Genera dos claves independientes con random_bytes(32), hash señuelo mediante Credentials::hashPassword sobre contraseña aleatoria que no se almacena, quota.lock vacío y quota.json con {"last":0,"buckets":[]}. El loader IdentityConfig valida la configuración final. No crea db.json, usuario, sesión o schema. No carga ni ejecuta HTTP.
+
+Se comprueba fwrite completo, fflush y fsync antes de cerrar cada archivo. No hay transacción de directorio ni garantía de durabilidad ante corte eléctrico. Si falla después de mkdir, conservar destino parcial para inspección offline; no borrar, reusar o completar automáticamente. Un segundo intento se rechaza sin cambiar archivos. La creación exclusiva evita adoptar un directorio ya creado por otro instalador cooperativo, pero no se probó concurrencia ni interferencia de un actor con mismo UID. No es sandbox contra padres no confiables, ACL o actores privilegiados. Confirmar UID de FPM y todos los permisos efectivos antes de usar.
+
+## Prohibiciones operativas
+
+No usar como rotador, reparador de cuotas, recuperación de sesión o procedimiento de despliegue. Nunca reiniciar quota.json ni reemplazar quota.lock durante tráfico. Rotación coordinada, backups privados, recuperación controlada y validación de durabilidad/ACL quedan pendientes. El instalador no demuestra que un directorio incompleto sea inutilizable en todas las circunstancias: no habilitar runtime a partir de un intento fallido. Inspeccionar en ventana autorizada y decidir recuperación antes de cualquier nuevo intento; no eliminar material de producción por inferencia.
+
+## Evidencia
+
+PHP 8.4.24 local. Ejecutar php tests/identity_provision.php: 33 aserciones nuevas aprobadas, rutas y solapamiento, permisos, alias y symlink colgante, umask, claves independientes, hash vigente, estado inicial, repetición con hashes intactos, destino preexistente parcial preservado e instalaciones independientes. Se ejecutaron tres escenarios CLI manuales: instalación correcta, rechazo del segundo intento con hashes intactos, uso incorrecto (código 2). Lint del conjunto local aprobado. Regresiones: 50 de configuración y 23 de bootstrap, 73 aprobadas; 106 aserciones PHP ejecutadas en esta intervención. 13 escenarios HTTP de loopback reejecutados, con TLS sintético y persistencia de sesiones simulada. Total 5.249 aserciones PHP acumuladas, 5.143 históricas no reejecutadas; escenarios HTTP y CLI contabilizados por separado. Hashes de archivos probados cotejados con candidato.
+
+No se inyectaron fallos de disco o fsync, ni se probó concurrencia de instaladores, power loss, UID/ACL reales de hosting, rotación, MariaDB, TLS real, PHP-FPM o navegador. DT-060 avanza y sigue abierta; DT-044/055/056/061 y gates previos permanecen. Próximo: entrypoint de producción cerrado por defecto, arranque seguro y validación de infraestructura y DB. Sin despliegue.

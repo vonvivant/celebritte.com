@@ -41,3 +41,6 @@ La composición mediante IdentityBootstrap ejecuta IdentityHttp y genera descrip
 
 ## Actualización 0.22.0
 Smoke por loopback verifica no-store, ausencia de cookies en error y dos Set-Cookie independientes en 204 sin Content-Length ni cuerpo, con descriptores reales. No acredita efectos de compresión, buffering o proxy de producción.
+
+## Actualización 0.23.0
+Sin cambios al descriptor de respuesta. Aprovisionamiento CLI no emite cookies ni respuesta HTTP de identidad. Los 13 escenarios de laboratorio se reejecutaron correctamente.

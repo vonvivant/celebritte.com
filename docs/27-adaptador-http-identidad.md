@@ -53,3 +53,6 @@ IdentityPost se carga mediante lista fija y se ejecuta en el recorrido con strea
 
 ## Actualización 0.22.0
 Parser recibe variables de PHP -S y cuerpo real de php://input, no contexto enteramente fabricado; HTTPS se inyecta sólo en fixture. Rechazos de Host, ruta, método y cookie duplicada verificados. No acredita parsing de red ambiguo, proxy ni FPM.
+
+## Actualización 0.23.0
+No hay nuevas rutas ni cambios de parser. El script de aprovisionamiento rechaza SAPI no CLI. Prueba HTTP anterior reejecutada, sin TLS real.

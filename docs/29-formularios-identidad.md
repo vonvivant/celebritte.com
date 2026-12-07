@@ -39,3 +39,6 @@ Recorrido GET→POST de login/logout en español ejecutado desde el bootstrap co
 
 ## Actualización 0.22.0
 GET real por loopback obtiene formulario de login/logout y CSRF; cliente Python envía POST URL-encoded con cookies explícitas. Comentario del formulario actualizado para reconocer chequeo de cuerpo por IdentityRouter y responsabilidad de framing del servidor. Sin navegador, UX o TLS real.
+
+## Actualización 0.23.0
+Sin cambios a formularios o idioma. Se reejecutó recorrido HTTP de laboratorio con configuración temporal; navegador real y UX siguen pendientes.

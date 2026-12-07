@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.23.0 — 2026-12-07
+- Aprovisionamiento offline create-only de identidad con CSPRNG, Argon2id, cuotas iniciales y validación del cargador; comando CLI sin secretos en salida.
+- 33 aserciones nuevas, 73 regresiones PHP, 13 escenarios HTTP de loopback y 3 CLI aprobados; sin sobrescritura de estado.
+- Documentación y deuda técnica sincronizadas. Sin rotación, DB real, hosting ni despliegue.
+
 ## 0.22.0 — 2026-12-07
 - Smoke HTTP de loopback con bootstrap, router, cuotas, credenciales y emisor reales, TLS y store de sesión simulados.
 - 13 escenarios HTTP aprobados y 73 aserciones PHP de regresión aprobadas. Comentario del formulario actualizado; sin nuevas aserciones PHP acumuladas.

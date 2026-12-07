@@ -91,3 +91,6 @@ src/identity-runtime.php carga 16 archivos de declaraciones de identidad mediant
 
 ## Actualización 0.22.0
 Smoke de integración utiliza src/identity-runtime.php, IdentityConfig y IdentityBootstrap::assemble, recibe HTTP real de loopback y emite por IdentityEmitter. Sólo TLS y persistencia de sesiones se simulan; fixture aislado de runtime. Sin nuevas rutas, DDL o dependencias de producción. Ver 34.
+
+## Actualización 0.23.0
+IdentityProvisioner es operación offline separada de IdentityBootstrap, ejecutada por scripts/identity-provision.php. Crea layout fijo nuevo y valida mediante IdentityConfig; no conecta DB ni se carga en runtime. No hay DDL nuevo ni front controller.

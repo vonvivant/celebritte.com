@@ -35,3 +35,6 @@ Recorrido HTTP de laboratorio con componentes ensamblados y persistencia de sesi
 
 ## Actualización 0.22.0
 Avance: 13 escenarios HTTP de loopback con componentes ensamblados reales, PHP -S y emisión SAPI; TLS sintetizado exclusivamente en fixture, store de sesión secuencial ficticio. 23 regresiones bootstrap y 50 configuración aprobadas. No se introdujo front controller público ni se probó MariaDB. Ver 34.
+
+## Actualización 0.23.0
+Aprovisionador se carga de manera explícita por CLI, fuera de la lista de runtime. Bootstrap conserva factory PDO sin fallback; 23 aserciones de integración reejecutadas. Sin DB real.

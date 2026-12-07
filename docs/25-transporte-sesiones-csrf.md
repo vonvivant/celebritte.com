@@ -49,3 +49,6 @@ Prueba de composición con SessionTransport real y clave privada cargada: token 
 
 ## Actualización 0.22.0
 Prueba HTTP real local con claves y tokens reales temporales, origen inválido y cookie duplicada rechazados, CSRF incorrecto rechazado, cookies Secure/HttpOnly/SameSite verificadas como texto y cabeceras separadas. Cliente reenvía cookies manualmente sobre HTTP local, no prueba comportamiento de navegador ni TLS real.
+
+## Actualización 0.23.0
+csrf.hex y quota.hex se generan con llamadas independientes a random_bytes(32), se guardan 0600 y se verifican por IdentityConfig. No se rotan claves existentes ni modifican TTL o cookies.
