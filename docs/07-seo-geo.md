@@ -83,3 +83,6 @@ Configuración privada y archivos de cuotas fuera de raíces públicas/aplicaci�
 
 ## Actualización 0.21.0
 Sin cambios a SEO, OG o sitemap. El cargador y configuración de identidad no son rutas públicas; preservar no-store/noindex en autenticación y exclusión de secretos y panel privado.
+
+## Actualización 0.22.0
+Smoke verifica Cache-Control no-store en todas las respuestas de identidad ensayadas; no acredita caché de proxy o buscador. Sin cambios a OG, sitemap o páginas SEO. Nunca publicar fixtures.

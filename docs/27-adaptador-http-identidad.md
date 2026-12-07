@@ -50,3 +50,6 @@ Bootstrap no lee variables de servidor ni cuerpo; parser previo intacto. Entrypo
 
 ## Actualización 0.21.0
 IdentityPost se carga mediante lista fija y se ejecuta en el recorrido con streams sintéticos. No se probó parsing HTTP de red, duplicados colapsados por servidor, proxy ni PHP-FPM.
+
+## Actualización 0.22.0
+Parser recibe variables de PHP -S y cuerpo real de php://input, no contexto enteramente fabricado; HTTPS se inyecta sólo en fixture. Rechazos de Host, ruta, método y cookie duplicada verificados. No acredita parsing de red ambiguo, proxy ni FPM.

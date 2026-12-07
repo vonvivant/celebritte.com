@@ -29,3 +29,6 @@ IdentityBootstrap define ensamblado del router con configuración privada y PDO 
 
 ## Actualización 0.21.0
 Router ejecutado con grafo real de componentes, salvo persistencia de sesiones. Añadidos __debugInfo y __serialize para redactar el grafo y bloquear serialización. Esto no protege objetos internos inspeccionados individualmente. No se reejecutó smoke SAPI; el nuevo recorrido usa streams sintéticos.
+
+## Actualización 0.22.0
+IdentityRouter e IdentityEmitter ejecutados con el grafo real por HTTP local; 13 escenarios aprobados. Verificados 405 Allow GET, POST, 204 sin Content-Length, cookies separadas y no-store. Sigue pendiente FPM/TLS/hosting; fixture no es front controller de producción. Ver 34.

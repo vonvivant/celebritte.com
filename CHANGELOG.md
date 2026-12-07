@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.22.0 — 2026-12-07
+- Smoke HTTP de loopback con bootstrap, router, cuotas, credenciales y emisor reales, TLS y store de sesión simulados.
+- 13 escenarios HTTP aprobados y 73 aserciones PHP de regresión aprobadas. Comentario del formulario actualizado; sin nuevas aserciones PHP acumuladas.
+- Documentación y deuda técnica sincronizadas. Sin front controller público, MariaDB, navegador, TLS real ni despliegue.
+
 ## 0.21.0 — 2026-12-07
 - Carga fija de dependencias de identidad y prueba ejecutable del bootstrap con cuotas reales locales y persistencia de sesión simulada.
 - Redacción del router y bloqueo de serialize; comentario del adaptador PDO actualizado.

@@ -110,3 +110,6 @@ Bootstrap de identidad no implementa Studio, panel del organizador, tarjetas o c
 
 ## Actualización 0.21.0
 Identidad ensamblada internamente, sin acceso a Studio o editor. Los 310 diseños, agenda, wishlist y tarjetas mantienen alcance; no hay plantillas nuevas.
+
+## Actualización 0.22.0
+Sin cambios al editor, tarjetas, catálogo o bloques de agenda/wishlist. Autenticación de laboratorio no otorga autorización de recursos; siguen pendientes Studio y 310 diseños.

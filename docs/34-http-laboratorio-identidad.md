@@ -1,0 +1,38 @@
+# 34 — Recorrido HTTP de laboratorio de identidad
+
+Estado 0.22.0: prueba de red local reproducible del bootstrap y emisor reales. TLS y persistencia de cuentas/sesiones son simulados. Sin front controller público, MariaDB ni despliegue.
+
+## Ejecución
+
+Desde el repositorio, ejecutar python3 tests/identity_bootstrap_http.py con Python 3 estándar (sin -O), PHP CLI con Argon2id y disponibilidad de sockets loopback. No requiere librerías Python adicionales. Ejecutar por separado de scripts/test.sh: la suite HTTP necesita iniciar un proceso local y no debe ejecutarse implícitamente en un hosting. Para regresiones CLI: php tests/identity_bootstrap.php y php tests/identity_config.php.
+
+El harness crea un directorio temporal 0700, inicializa exclusivamente fixtures nuevos mediante tests/fixtures/identity_http_lab.php init, provisiona claves CSPRNG y hashes sintéticos, y abre PHP -S ligado a 127.0.0.1 en puerto efímero con raíz web vacía. Desactiva workers adicionales mediante entorno, display_errors, expose_php y output_buffering. Usa timeouts, termina el proceso en finally y elimina los archivos temporales. No hay tráfico hacia Internet. Puede fallar si el puerto se ocupa entre la selección y el arranque; repetir la prueba local desde cero es seguro. No usar Python optimizado porque omite asserts.
+
+## Alcance y aislamiento
+
+El fixture exige CELEBRITTE_HTTP_LAB, directorio canónico privado, CLI para init o cli-server desde loopback con DOCUMENT_ROOT exacto. No copiar fixtures, hashes o secretos de prueba a webroot ni ejecutar servidor en dirección pública. El cliente realiza solicitudes HTTP reales al servidor local con Host celebritte.com; el fixture marca HTTPS=on únicamente para probar el contrato directo sin TLS. URI, método, Host, Origin, cookie, peer y cuerpo provienen de la solicitud de red local. Nunca aplicar esa sustitución de HTTPS en runtime. Cliente reenvía manualmente cookies Secure sobre loopback; no acredita aceptación, expiración o SameSite en navegador.
+
+El fixture carga el runtime fijo y IdentityConfig, usa IdentityBootstrap::assemble y IdentityEmitter. Sólo el store de cuenta/sesión es ficticio: cuenta sintética, hash de prueba y un digest hex persistido en archivo entre requests secuenciales. No ofrece transacciones, TTL, múltiples sesiones, concurrencia, permisos ni persistencia de producción. No utilizarlo como fallback a PDO. El archivo de cuotas sí lo gestiona FileRateLimitStore real. El test altera y restaura deliberadamente su estado corrupto exclusivamente en el directorio temporal; en runtime no se debe reparar/resetear automáticamente.
+
+## Evidencia
+
+PHP 8.4.24 local. Lint del fixture PHP y del comentario actualizado de IdentityForm. El smoke pasó 13 escenarios HTTP, ejecutados dos veces y contabilizados una vez:
+1. Host no canónico: 403.
+2. Ruta con query no permitida: 404.
+3. Método PUT: 405, Allow GET, POST.
+4. GET login: 200, cookie preauth y formulario con CSRF, sin revelar binding.
+5. POST con CSRF incorrecto: 403.
+6. POST con Origin incorrecto: 403.
+7. POST con cookie duplicada: 403.
+8. Cuotas corruptas: 503, sin sesión ni reparación.
+9. Contraseña incorrecta: 400, cuota persistida, sin sesión.
+10. Login válido: 204, dos cookies independientes, digest persistido coincide con SHA-256 del bearer.
+11. GET logout: 200, no revoca ni revela bearer.
+12. POST logout con CSRF incorrecto: 403, sesión permanece.
+13. POST logout válido: 204, digest eliminado y dos cookies de limpieza.
+
+Todos los escenarios comprueban Cache-Control no-store; los 204 carecen de cuerpo y Content-Length, y los errores no tienen cookies. Se verificó que las solicitudes inválidas no modifican cuotas ni sesión, y que el estado de cuotas no contiene email crudo. Se reejecutaron 23 aserciones de bootstrap y 50 de configuración, 73 aprobadas. Total histórico PHP 5.216 aserciones, sin sumar regresiones o escenarios HTTP como nuevas aserciones PHP; 5.143 no reejecutadas. Los 13 escenarios se contabilizan aparte. Hashes de archivos probados cotejados con el árbol candidato.
+
+## Pendientes
+
+Aprovisionamiento offline de producción, front controller cerrado por defecto, PDO MySQL/MariaDB real y pruebas transaccionales, verificación de TLS/Host/peer, FPM/Hostinger, framing y headers ambiguos, navegador y UX, carga y concurrencia. La prueba no acredita autenticación de producción ni autorización de evento. Mantener DT-043/044/047/051/053/055/056/060/061 y demás bloqueantes abiertos. No desplegar.

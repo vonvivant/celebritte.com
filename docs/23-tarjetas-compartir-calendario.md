@@ -52,3 +52,6 @@ Sin cambios a Sharing ni goals. Bootstrap no concede acceso a tarjetas, QR, cale
 
 ## Actualización 0.21.0
 Sin cambios al módulo Sharing. Identidad ensamblada no concede acceso a tarjetas privadas, exportaciones, calendarios o media. Gate de permisos y prestaciones de lanzamiento intacto.
+
+## Actualización 0.22.0
+Sin cambios a Sharing, QR, ICS o meta tags. El smoke no incluye rutas de evento ni media y no concede acceso a ellos.

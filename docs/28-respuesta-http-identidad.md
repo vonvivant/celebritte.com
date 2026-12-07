@@ -38,3 +38,6 @@ Factory privado prepara IdentityHttp, pero no emite respuestas ni traduce fallos
 
 ## Actualización 0.21.0
 La composición mediante IdentityBootstrap ejecuta IdentityHttp y genera descriptores reales de login/logout, con persistencia de sesión simulada. Se comprobó ausencia de cookies ante errores y dos cookies en éxito. Sin nueva emisión SAPI o tráfico HTTP de red.
+
+## Actualización 0.22.0
+Smoke por loopback verifica no-store, ausencia de cookies en error y dos Set-Cookie independientes en 204 sin Content-Length ni cuerpo, con descriptores reales. No acredita efectos de compresión, buffering o proxy de producción.

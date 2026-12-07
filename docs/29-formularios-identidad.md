@@ -36,3 +36,6 @@ IdentityConfig y factory no cambian formularios, CSRF, cookies ni locale. Carga 
 
 ## Actualización 0.21.0
 Recorrido GET→POST de login/logout en español ejecutado desde el bootstrap con claves privadas temporales, CSRF y cuotas locales reales. No se probó navegación real ni se modificaron las traducciones o el diseño. Continúan pendientes UX y cookies de múltiples pestañas.
+
+## Actualización 0.22.0
+GET real por loopback obtiene formulario de login/logout y CSRF; cliente Python envía POST URL-encoded con cookies explícitas. Comentario del formulario actualizado para reconocer chequeo de cuerpo por IdentityRouter y responsabilidad de framing del servidor. Sin navegador, UX o TLS real.

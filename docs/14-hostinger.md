@@ -72,3 +72,6 @@ Validar directorio privado absoluto real disjunto de web/app, UID propietario co
 
 ## Actualización 0.21.0
 El cargador de identidad utiliza paths fijos relativos al código; no instalar fixtures en webroot. Pruebas CLI de filesystem local, no FPM ni Hostinger; validar PHP 8.5, PDO MySQL, configuración privada, permisos efectivos y emisión SAPI antes de habilitar.
+
+## Actualización 0.22.0
+Smoke PHP -S por 127.0.0.1 con output_buffering=0, expose_php=0 y display_errors=0; no acredita TLS, FPM, compresión, proxy o configuración Hostinger. No subir fixture, Python de QA ni estado de laboratorio a webroot. Validar runtime real antes de habilitar.

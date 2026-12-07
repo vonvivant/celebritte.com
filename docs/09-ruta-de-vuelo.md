@@ -88,3 +88,6 @@ F1 parcial: cargador privado validado con 50 aserciones y factory de ensamblado 
 
 ## Actualización 0.21.0
 F1 parcial: carga reproducible y composición ejecutada con router/CSRF/Argon2id/cuotas reales y sesión simulada. Próximo bloque: recorrido HTTP de laboratorio con estos componentes, entrypoint cerrado por defecto y aprovisionamiento controlado; luego pruebas de MariaDB y Hostinger. Registro/verify/reset, SMTP, OAuth y MFA pendientes. Panel 31 intacto; no cerrar fases.
+
+## Actualización 0.22.0
+F1 parcial: recorrido HTTP de loopback con bootstrap y componentes reales aprobado en 13 escenarios; TLS y sesiones persistentes siguen simulados. Próximo: aprovisionamiento offline reproducible y front controller cerrado por defecto, luego MariaDB real, FPM/TLS/Hostinger y navegador. Registro, verify/reset, SMTP, OAuth y MFA siguen pendientes. Mantener gate de panel y 310 plantillas.

@@ -81,3 +81,6 @@ Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y n
 
 ## Actualización 0.21.0
 0.21.0: carga explícita fija de 16 archivos, no autoload por nombre ni Composer requerido para identidad actual; usar require_once desde código confiable. Protege grafo de router en var_dump/serialize; no garantizar redacción independiente de todos los objetos. Factory production no sustituye PDO por dobles. Sin cambios comerciales.
+
+## Actualización 0.22.0
+0.22.0: fixture CLI/cli-server sólo loopback, directorio privado efímero 0700, raíz web vacía, sesiones de prueba en digest hex de archivo y ejecución secuencial. Harness Python estándar administra puerto local, proceso y limpieza; no usar -O. Host/origen/método/URI/cookies/cuerpo reales de HTTP; HTTPS se sintetiza exclusivamente en lab. No incorporar fixture a producción.

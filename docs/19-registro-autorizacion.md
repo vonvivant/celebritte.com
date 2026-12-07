@@ -67,3 +67,6 @@ Configuración y factory sólo para login/logout. Registro requiere ensamblado p
 
 ## Actualización 0.21.0
 El cargador declara Registration y EmailKey por la dependencia de normalización de login; no llama Registration::register ni activa rutas de alta. Registro público, CSRF/cuotas previas, verificación y autorización persistente siguen pendientes.
+
+## Actualización 0.22.0
+Smoke limitado a login/logout; no habilita registro ni verifica autorización persistente. Alta pública y permisos de workspace/evento pendientes.

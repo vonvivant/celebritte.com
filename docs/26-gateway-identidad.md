@@ -50,3 +50,6 @@ IdentityBootstrap::assemble define composición del gateway con SessionTransport
 
 ## Actualización 0.21.0
 Gateway real ejecutado vía bootstrap y router, sin dobles de cuota, CSRF o PasswordSession; único doble es store de cuenta/sesión. Fallo de credencial se mapea a 400 de formulario; fallo de emisión 503 sin cookies. Sin consultas DB ni nuevos endpoints.
+
+## Actualización 0.22.0
+Gateway real probado por red local con componentes ensamblados, incluyendo fallo de cuota y credencial incorrecta, login y logout. Sólo store de sesión y TLS simulados; no validar persistencia o autorización real.

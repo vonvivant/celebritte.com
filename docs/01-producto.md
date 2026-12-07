@@ -83,3 +83,6 @@ Avance interno F1 en configuración y ensamblado de login/logout; sin UI o ruta 
 
 ## Actualización 0.21.0
 Bootstrap de login/logout probado internamente con persistencia de sesión simulada. No hay rutas públicas nuevas ni cambios comerciales. Se conservan el panel del organizador, notificaciones, agenda, goals sin cobro, wishlist y catálogo de lanzamiento.
+
+## Actualización 0.22.0
+Login/logout recorren HTTP de laboratorio con servicios reales y persistencia simulada; no se habilitaron rutas públicas. Panel, agenda, wishlist, goals manuales sin cobros y demás prestaciones mantienen su alcance.

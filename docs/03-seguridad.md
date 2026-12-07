@@ -92,3 +92,6 @@ Nuevo cargador de identidad: ruta real canónica, raíces web/app disjuntas, dir
 
 ## Actualización 0.21.0
 Integración probada: CSRF previo a cuota, cuota persistida antes de lookup, datos de cuota HMAC, fallo de archivo y emisión sin cookies, revocación previa a limpieza. Carga fija no controlada por request. Router redacta grafo en debug y bloquea serialización; objetos internos aún requieren revisión de redacción independiente, sin garantías ante reflexión o var_export. Ausencia de driver bloquea factory. Sin HTTP de red, DB ni hosting nuevos.
+
+## Actualización 0.22.0
+13 escenarios de red local verifican Host, URI, método, origen, CSRF, duplicación de cookie, cuotas corruptas, login/logout y ausencia de cookies en errores. Prueba usa TLS sintético, cookies Secure reenviadas manualmente, cuenta ficticia y store secuencial no transaccional; no trasladar ese contexto a runtime. Infraestructura real y pruebas de navegador, carga y concurrencia siguen pendientes.

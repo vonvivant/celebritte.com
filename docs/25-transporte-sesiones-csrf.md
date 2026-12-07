@@ -46,3 +46,6 @@ CSRF key se carga desde csrf.hex de 64 hex minúscula+LF, se convierte a 32 byte
 
 ## Actualización 0.21.0
 Prueba de composición con SessionTransport real y clave privada cargada: token GET válido atraviesa router POST, token inválido rechaza antes de cuota; login emite dos cookies, logout las limpia después de revocación simulada. Sin prueba de navegador o TLS real.
+
+## Actualización 0.22.0
+Prueba HTTP real local con claves y tokens reales temporales, origen inválido y cookie duplicada rechazados, CSRF incorrecto rechazado, cookies Secure/HttpOnly/SameSite verificadas como texto y cabeceras separadas. Cliente reenvía cookies manualmente sobre HTTP local, no prueba comportamiento de navegador ni TLS real.

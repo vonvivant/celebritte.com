@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.21.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
+**Versión 0.22.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -40,6 +40,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Panel del organizador](docs/31-panel-organizador.md)
 - [Bootstrap de identidad](docs/32-bootstrap-identidad.md)
 - [Integración del bootstrap](docs/33-integracion-bootstrap.md)
+- [HTTP de laboratorio](docs/34-http-laboratorio-identidad.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -113,3 +114,6 @@ F1: IdentityConfig carga claves separadas CSRF/cuotas y hash señuelo desde arch
 
 ## Actualización 0.21.0
 F1: src/identity-runtime.php carga declaraciones de identidad en orden fijo, sin secretos ni dispatch. IdentityBootstrap::assemble probado con componentes reales, cuotas locales y store de sesión simulado. Router redacta debug y bloquea serialize. 23 aserciones nuevas y 50 regresiones de configuración aprobadas (73 ejecutadas; 5.216 acumuladas). Factory production rechaza ausencia de PDO MySQL, no se probó conexión real. Sin entrypoint, HTTP de red nuevo ni despliegue. Ver docs/33-integracion-bootstrap.md.
+
+## Actualización 0.22.0
+F1: recorrido HTTP real por loopback con PHP -S, router, formulario, CSRF, Argon2id, cuotas locales y emisor reales; TLS sintetizado y store de sesión de laboratorio secuencial en archivo. 13 escenarios HTTP aprobados (separados de las 5.216 aserciones PHP acumuladas); 23 de bootstrap y 50 de configuración reejecutadas, 73 regresiones aprobadas. Ejecutar python3 tests/identity_bootstrap_http.py con PHP CLI y Python estándar. Sin front controller de producción, MariaDB, navegador, FPM, TLS real ni despliegue. Ver docs/34-http-laboratorio-identidad.md.

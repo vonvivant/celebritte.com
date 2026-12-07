@@ -73,3 +73,6 @@ Factory de identidad compone login/logout y PDO dedicado; no prueba persistencia
 
 ## Actualización 0.21.0
 IdentityBootstrap::assemble ya ejecutado con store de sesión simulado, no actor persistido ni roles reales. No otorga acceso a workspace/evento; autorización A/B y panel pendientes.
+
+## Actualización 0.22.0
+Store de laboratorio sólo persiste un digest de sesión ficticio entre solicitudes secuenciales, no valida tenancy, rol, expiración o transacciones. No es adapter de producción. Separar autorización real del panel.

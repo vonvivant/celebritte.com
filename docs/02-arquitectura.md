@@ -88,3 +88,6 @@ IdentityConfig carga layout privado fijo; IdentityBootstrap::production conecta 
 
 ## Actualización 0.21.0
 src/identity-runtime.php carga 16 archivos de declaraciones de identidad mediante require_once y orden fijo. No autoload genérico, no IO de secretos ni dispatch al incluir. IdentityBootstrap::assemble ejecutado con store de sesión simulado y resto real. Router protege debug y serialización; production sigue con PDO dedicado y sin fallback. Ver 33.
+
+## Actualización 0.22.0
+Smoke de integración utiliza src/identity-runtime.php, IdentityConfig y IdentityBootstrap::assemble, recibe HTTP real de loopback y emite por IdentityEmitter. Sólo TLS y persistencia de sesiones se simulan; fixture aislado de runtime. Sin nuevas rutas, DDL o dependencias de producción. Ver 34.

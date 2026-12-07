@@ -60,3 +60,6 @@ IdentityConfig exige directorio canónico privado disjunto de web/app, archivos 
 
 ## Actualización 0.21.0
 La carga fija de declaraciones no deriva paths de clases o solicitudes. El router ensamblado redacta var_dump y bloquea serialize; no garantiza redacción de objetos internos inspeccionados por separado, reflexión o var_export. Prueba real de cuotas locales previas a lookup, estado corrupto fail-closed y CSRF inválido sin consumo. Sin fallback ante ausencia de PDO MySQL. No desplegar ni habilitar rutas antes de validar FPM/TLS/DB/hosting; ver 33.
+
+## Actualización 0.22.0
+Smoke HTTP aislado en loopback con PHP -S, raíz web vacía y configuración efímera, sin exposición de fixtures. No copiar tests/fixtures/identity_http_lab.php a producción: sintetiza HTTPS sólo para pruebas y usa cuenta ficticia/store secuencial no transaccional. Verifica rechazo de Host/ruta/método/CSRF/origen/cookie duplicada, estado de cuotas corrupto sin reparación, emisión/limpieza de cookies separadas y revocación del digest de laboratorio. No acredita TLS, navegador, framing de proxy, concurrencia, DB o hosting. Ver 34.

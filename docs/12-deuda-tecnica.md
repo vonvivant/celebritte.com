@@ -209,3 +209,6 @@ Total: 61 tareas registradas. 50 nuevas aserciones de configuración aprobadas, 
 
 ## Actualización 0.21.0
 DT-061 avanza: carga fija y assemble ejecutado con store de sesión simulado, componentes restantes reales. DT-043/044/046/055/060 avanzan con integración y redacción superior; no cerrar hasta evidencia real de hosting/DB/HTTP y aprovisionamiento. Se mantiene DT-046 para redacción de todos los objetos sensibles, errores, logs y argumentos, no sólo router. DT-057/058/059 del panel sin cambios. Total: 61 tareas registradas; 23 aserciones nuevas y 50 regresiones aprobadas, sin cierre de P0 ni alta redundante. Ver 33.
+
+## Actualización 0.22.0
+DT-055/056/061 avanzan con recorrido HTTP real en loopback y emisión SAPI con componentes reales; mantener abiertos por TLS, FPM, navegador, bootstrap de producción y MariaDB pendientes. DT-043/044 avanzan con rechazo de cuota corrupta en red; DT-047/051/053 avanzan con rutas y cookies reales, no exposición pública. DT-060 sigue pendiente de aprovisionamiento de producción. DT-057/058/059 intactas. Total: 61 tareas; no duplicar deuda ni cerrar bloqueantes. 13 escenarios HTTP nuevos, 73 regresiones PHP aprobadas, ver 34.

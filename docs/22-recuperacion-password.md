@@ -57,3 +57,6 @@ Sin cambios a recuperación. El hash señuelo de login no es credencial de reset
 
 ## Actualización 0.21.0
 Sin cambios al servicio de recuperación ni a su entrega. El cargador sólo ensambla login/logout; reset requiere integración específica y pruebas transaccionales reales.
+
+## Actualización 0.22.0
+Sin cambios a reset; no se ejecutó su suite ni se habilitaron rutas de recuperación. Entrega y revocación transaccional real pendientes.

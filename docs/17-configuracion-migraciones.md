@@ -80,3 +80,6 @@ IdentityConfig añade layout fijo privado separado del archivo DB; realpath can�
 
 ## Actualización 0.21.0
 Carga fija y composición ejecutadas, 50 regresiones de IdentityConfig aprobadas. Factory production con driver ausente bloquea antes de conexión; no se probó MariaDB. No tocar 001 ni ledger.
+
+## Actualización 0.22.0
+El smoke crea secretos aleatorios y cuota inicial exclusivamente en directorio temporal de instalación ficticia. No genera secretos de producción, no conecta DB ni cambia 001. No usar init de fixture para aprovisionar runtime.

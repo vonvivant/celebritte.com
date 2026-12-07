@@ -32,3 +32,6 @@ Los componentes son reales excepto store de cuentas/sesiones, que reside en memo
 ## Siguiente gate
 
 Recorrido HTTP de laboratorio con componentes ensamblados y persistencia de sesión de laboratorio, aislado de runtime y sin exposición pública; luego entrypoint cerrado por defecto, provisionamiento reproducible, conexión MariaDB real, validación schema, TLS/Host/peer, PHP-FPM/Hostinger y navegador. Revisar ciclo de vida de sesión y redacción de todos los objetos. Registro, verificación, reset, outbox/SMTP, OAuth y MFA pendientes. DT-043/044/046/055/060/061 siguen abiertas. Panel organizador y prestaciones de lanzamiento sin cambios. No desplegar.
+
+## Actualización 0.22.0
+Avance: 13 escenarios HTTP de loopback con componentes ensamblados reales, PHP -S y emisión SAPI; TLS sintetizado exclusivamente en fixture, store de sesión secuencial ficticio. 23 regresiones bootstrap y 50 configuración aprobadas. No se introdujo front controller público ni se probó MariaDB. Ver 34.

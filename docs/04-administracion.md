@@ -78,3 +78,6 @@ Configuración privada de identidad pertenece a operaciones, no a /admin ni pane
 
 ## Actualización 0.21.0
 La composición de identidad no habilita /admin ni panel organizador. No exponer el grafo del router ni sus stores/secretos en soporte o telemetría. Permisos y MFA separados permanecen pendientes.
+
+## Actualización 0.22.0
+Sin cambios de roles o paneles. El fixture de autenticación no es una cuenta administrativa ni credencial de producción; mantener tests y configuración fuera de raíz web. DT-057/058/059 abiertas.

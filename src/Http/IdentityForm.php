@@ -15,7 +15,7 @@ final readonly class IdentityForm
     public function __debugInfo(): array { return ['status'=>$this->status,'response'=>'[redacted]']; }
     public function __serialize(): array { throw new \LogicException('Form cannot be serialized'); }
 
-    /** Trusted direct-HTTPS server context; GET must have no body (enforced by future SAPI). */
+    /** Trusted direct-HTTPS server context; GET must have no body (checked by IdentityRouter; framing is a server responsibility). */
     public static function render(#[\SensitiveParameter] array $server, SessionTransport $transport,string $locale,int $now): self
     {
         if (($server['HTTPS']??null)!=='on' || ($server['HTTP_HOST']??null)!=='celebritte.com') { return self::response(403); }

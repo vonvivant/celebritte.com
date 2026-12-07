@@ -85,3 +85,6 @@ IdentityBootstrap no ejecuta migraciones ni repara schema; presupone 001 validad
 
 ## Actualización 0.21.0
 Sin cambios al runner, ledger ni 001. El bootstrap ejecutado con store simulado no ejecuta migraciones ni SQL. Pruebas de estructura, lock y restauración reales siguen pendientes.
+
+## Actualización 0.22.0
+El smoke HTTP no ejecuta SQL ni migraciones. Runner, ledger y 001 intactos; siguen pendientes pruebas reales de estructura, locks y restauración.

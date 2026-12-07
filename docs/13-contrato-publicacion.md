@@ -66,3 +66,6 @@ Bootstrap sólo ensambla identidad; no autoriza publicación, media, invitacione
 
 ## Actualización 0.21.0
 Bootstrap probado no concede permisos sobre publicación, invitaciones, media o panel. Sesión e identidad siguen separadas de autorización y derechos por evento.
+
+## Actualización 0.22.0
+Sin cambios a Policy, derechos ni grants. La autenticación de laboratorio no concede autorización de publicación, media, RSVP o panel.

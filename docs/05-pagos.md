@@ -68,3 +68,6 @@ Las claves CSRF y cuotas del bootstrap son exclusivas de identidad; no reutiliza
 
 ## Actualización 0.21.0
 Sin cambios a billing ni Mercado Pago. La carga de identidad no incorpora rutas de pago o webhooks. Goals manuales del organizador siguen sin cobros.
+
+## Actualización 0.22.0
+Sin cambios a billing, Mercado Pago o goals. Smoke limitado a login/logout, sin llamadas a proveedores ni transacciones de pago.

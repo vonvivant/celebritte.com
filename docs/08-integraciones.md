@@ -69,3 +69,6 @@ Bootstrap configura únicamente identidad de contraseña; sin SMTP/outbox, notif
 
 ## Actualización 0.21.0
 Sin cambios a Remember/SMTP, calendario, OAuth o pagos; el cargador de identidad sólo declara componentes de login/logout. Los futuros jobs conservan configuración y permisos propios.
+
+## Actualización 0.22.0
+Sin cambios a SMTP, Remember, OAuth, QR, calendario o pagos. La prueba HTTP sólo ejecuta login/logout y no contacta servicios externos.

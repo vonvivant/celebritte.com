@@ -59,3 +59,6 @@ IdentityConfig exige quota.hex separado de CSRF y directorio quotas preaprovisio
 
 ## Actualización 0.21.0
 Integración de FileRateLimitStore real en bootstrap: cuota persistida antes de lookup, HMAC del email normalizado cotejado, sin IP/email crudos; estado corrupto devuelve 503 sin lookup y permanece intacto. El fixture se repara explícitamente sólo en laboratorio. No prueba FPM, cargas, disco lleno ni concurrencia en hosting.
+
+## Actualización 0.22.0
+El smoke con FileRateLimitStore real comprueba que solicitudes inválidas no alteran cuota, estado corrupto devuelve 503 sin cookie ni sesión y permanece intacto, y el login válido pasa por cuota persistida. La reparación del fixture es exclusivamente de laboratorio. No prueba agotamiento de límites, carga, múltiples workers o hosting.

@@ -32,3 +32,6 @@ PHP CLI 8.4.24: lint de IdentityConfig.php, IdentityBootstrap.php y tests/identi
 
 ## Actualización 0.21.0
 Avance 0.21.0: carga fija de 16 archivos mediante src/identity-runtime.php, ejecución de IdentityBootstrap::assemble con store de sesión simulado y resto real. 23 aserciones nuevas, 50 regresiones de configuración. Se verificó fallo de production() por ausencia de PDO MySQL sin fallback; no se probó conexión real. Router redactado en debug; revisar objetos internos. Ver 33. No habilitar rutas.
+
+## Actualización 0.22.0
+IdentityConfig y assemble ejecutados en cada solicitud HTTP de laboratorio, configuración temporal inicializada offline por fixture exclusivo. No utilizar ese inicializador en producción; provisionamiento real y factory PDO pendientes. 50 regresiones de configuración aprobadas.
