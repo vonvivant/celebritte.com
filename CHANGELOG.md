@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.0 — 2026-12-06
+- Adaptador IdentityPost de entrada estricta para login/logout, formulario limitado y dispatch al gateway.
+- 98 aserciones nuevas de parser aprobadas y lint; suites anteriores no reejecutadas. Sin ejecución de dispatch ni servidor HTTP real.
+- Documentación completa y deuda técnica actualizadas; sin despliegue.
+
 ## 0.14.0 — 2026-12-06
 - Gateway interno de login/logout que coordina HTTPS/CSRF, cuota, credenciales, cookies y revocación.
 - 32 aserciones nuevas y 295 de transporte reejecutadas: 327 aprobadas; hashes cotejados.

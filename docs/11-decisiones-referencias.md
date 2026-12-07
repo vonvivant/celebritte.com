@@ -60,3 +60,6 @@ Decisiones provisionales: origen https://celebritte.com exacto, cookies __Host- 
 
 ## Actualización 0.14.0
 Decisión técnica provisional: login sólo sin cookie de sesión previa (logout primero), preauth CSRF y cuota; 204 al emitir/revocar correctamente, 403 contexto inválido, 401 credencial/eligibilidad, 429 cuota, 503 fallo. Cookie con Max-Age 43140 s y DB autoritativa; no se obtiene TTL restante exacto. Revisar UX de sesión expirada/cookie inválida, antienumeración, tiempos y logout abusivo. Sin cambios comerciales.
+
+## Actualización 0.15.0
+Decisiones provisionales: rutas exactas POST /auth/login y /auth/logout; HTTPS=on y host celebritte.com, modo directo sin proxy; Content-Type exacto URL-encoded, Content-Length canónica y máximo 8192 bytes. Campos literales permitidos email/password/csrf o csrf; rechazar forwarding y override. Compatibilidad Hostinger/proxy y navegador real pendiente; no relajar silenciosamente. Sin cambios comerciales.

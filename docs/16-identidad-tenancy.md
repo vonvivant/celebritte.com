@@ -52,3 +52,6 @@ SessionTransport prepara cookies de preauth y sesión separadas, y CSRF por acci
 
 ## Actualización 0.14.0
 Login/logout internos coordinados por IdentityGateway; sesión nueva sólo después de quota y PasswordSession, logout revoca antes de limpiar. No implementa resolución de actor para otros endpoints ni RBAC, registro, verificación o reset HTTP. Ver 26.
+
+## Actualización 0.15.0
+Se prepara parser de login/logout y dispatch a IdentityGateway. No crea rutas de registro o verificación ni resuelve roles/tenant. Parsear solicitud no implica autorización, y dispatch debe probarse con servicios reales y stores de laboratorio.

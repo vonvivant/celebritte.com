@@ -1,0 +1,37 @@
+# 27 — Adaptador de entrada HTTP de identidad
+
+Estado 0.15.0: parser estricto y contrato de dispatch. No hay front controller, rutas públicas activas, emisión de respuesta HTTP ni despliegue.
+
+## Contexto y rutas
+
+IdentityPost::parse recibe variables de servidor confiables y cuerpo crudo previamente acotado. No construir el contexto desde datos del cliente ni usar directamente mapas de parámetros que colapsen duplicados. El bootstrap futuro debe leer php://input con límite de 8192 bytes más un byte de detección, validar límites de request en infraestructura antes de PHP y no registrar cuerpo, cookies, contraseñas ni CSRF.
+
+Modo directo únicamente: HTTPS debe ser exactamente "on", HTTP_HOST exactamente "celebritte.com", REMOTE_ADDR una IP válida. Rechaza presencia de Forwarded, X-Forwarded-*, X-Real-IP, override de método, Transfer-Encoding o Content-Encoding representados en variables de servidor. El parser no puede certificar que PHP/FPM o un proxy no colapsaron cabeceras duplicadas o transformaron la solicitud. Validar framing, duplicados, normalización y confianza de variables en servidor real. No habilitar detrás de proxy hasta definir y probar un contrato explícito.
+
+Rutas exactas POST /auth/login y /auth/logout, sin query, alias, ruta codificada ni barras adicionales. Content-Type exactamente application/x-www-form-urlencoded, sin parámetros en este incremento. Content-Length obligatorio, decimal canónico, sin signo ni ceros iniciales salvo cero, coherente con longitud real y máximo 8192 bytes. Compatibilidad real del navegador y hosting pendiente.
+
+## Formulario y cabeceras
+
+Login exige exactamente email (254 bytes), password (1024 bytes), csrf (85 bytes). Logout sólo csrf (85 bytes). Nombres literales; rechaza campos inesperados, duplicados, notación array, segmentos sin igual, escapes porcentuales inválidos y NUL tras decodificación. Decodificación URL-encoded una sola vez; validación de credenciales y token corresponde a servicios posteriores. Origin, Sec-Fetch-Site y Cookie tienen límites de 256, 32 y 8192 bytes y no admiten controles ni comas. La ausencia de esas cabeceras puede pasar el parser; el gateway valida su obligatoriedad y significado antes de operar. No confundir parseo correcto con autenticación o autorización.
+
+IdentityPost::dispatch entrega la acción y los campos a IdentityGateway, que conserva controles de origen, CSRF, cookies, cuota y credenciales, o revocación al cerrar sesión. No se probó dispatch en la nueva suite. El objeto redacta sus datos al usar var_dump y bloquea serialize; no garantiza protección frente a reflexión, var_export o procesos con permisos.
+
+## Resultados de rechazo
+
+| Status interno | Motivo |
+|---|---|
+| 400 | Contexto, cabeceras, longitud o formulario inválidos |
+| 403 | HTTPS/host no admitido |
+| 404 | Ruta no reconocida |
+| 405 | Método distinto de POST |
+| 411 | Content-Length ausente |
+| 413 | Cuerpo demasiado grande |
+| 415 | Content-Type no admitido |
+
+RequestRejected utiliza mensaje fijo sin valores de entrada. El adaptador futuro debe traducir status a respuesta segura (incluido Allow en 405), no-store, mensajes ES/EN/PT, cabeceras defensivas y Set-Cookie separados. No se emiten headers aún. Sin GET de mutación, sin endpoint público ni fallback permisivo.
+
+## QA y pendientes
+
+PHP CLI 8.4.24: lint de IdentityPost.php y tests/identity_post.php; 98 aserciones nuevas aprobadas con fixtures de variables de servidor. Casos de rutas, método, host/TLS, forwarding, override, longitud, tipo, IP, cabeceras, formulario, límites, redacción y bloqueo de serialize. Hashes de ambos PHP cotejados con árbol remoto. Suite anterior de 4.520 aserciones conserva evidencia histórica y no fue reejecutada; total acumulado 4.618, no corrida integral.
+
+Pendientes: ejecutar dispatch con gateway y stores de laboratorio, bootstrap privado, lectura acotada real y emisión segura de respuesta, formularios GET no mutantes y CSRF, pruebas de parser HTTP/proxy/FPM/TLS/navegador, carga y antienumeración, compatibilidad Hostinger, MariaDB real, registro/verify/reset, idle, revocación y OAuth/MFA. DT-045/047/048/049/050 abiertas. No desplegar.

@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.14.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
+**Versión 0.15.0 — 2026-12-06. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -33,6 +33,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Rate limiting](docs/24-rate-limiting.md)
 - [Transporte de sesiones y CSRF](docs/25-transporte-sesiones-csrf.md)
 - [Gateway de identidad](docs/26-gateway-identidad.md)
+- [Adaptador HTTP de identidad](docs/27-adaptador-http-identidad.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -85,3 +86,6 @@ F1: SessionTransport genera valores Set-Cookie host-only Secure/HttpOnly y SameS
 
 ## Actualización 0.14.0
 F1: IdentityGateway compone SessionTransport, AuthThrottle y PasswordSession para login/logout internos. Verifica contexto HTTPS, POST, origen, cookie y CSRF antes de cuota y credenciales; logout revoca antes de limpiar. Contrato de respuesta sin emisión HTTP. 32 aserciones nuevas y 295 de transporte reejecutadas (327 en este incremento); 4.520 acumuladas. Sin router, formularios, navegador ni MariaDB/hosting real. Ver docs/26-gateway-identidad.md. No desplegar.
+
+## Actualización 0.15.0
+F1: IdentityPost introduce adaptador de entrada para POST /auth/login y /auth/logout, contexto directo HTTPS canónico, formulario URL-encoded estricto de hasta 8192 bytes y dispatch al gateway. No es un endpoint activo ni lee red por sí solo. 98 aserciones nuevas de parser aprobadas en PHP 8.4.24; 4.520 históricas no reejecutadas (4.618 acumuladas). Dispatch, respuesta HTTP, formularios y hosting siguen pendientes. Ver docs/27-adaptador-http-identidad.md. No desplegar.

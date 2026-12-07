@@ -89,3 +89,6 @@ Editor aún no conectado. Para guardar borradores, exportar tarjetas o editar me
 
 ## Actualización 0.14.0
 El gateway prepara el futuro acceso autenticado al editor; no abre Studio ni cambia plantillas, tarjetas o exportación. Autorización y permisos por evento siguen pendientes.
+
+## Actualización 0.15.0
+Sin cambio visual ni de catálogo. El adaptador prepara autenticación de acceso; no autoriza editor, perfiles, tarjetas o exportaciones. Mantener gates de 310 plantillas.

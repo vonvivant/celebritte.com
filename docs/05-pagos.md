@@ -47,3 +47,6 @@ CSRF de cliente no aplica a webhook Mercado Pago. Futuros checkout/mutaciones de
 
 ## Actualización 0.14.0
 No se reutilizan los scopes login/logout para checkout o Mercado Pago. Gateway no concede entitlement ni autorización sobre órdenes. Sin cambios de cobro.
+
+## Actualización 0.15.0
+El parser de identidad no admite callbacks/webhooks ni checkout; Mercado Pago necesitará parsing, firma y deduplicación específicos. No cambia derechos ni cobros.

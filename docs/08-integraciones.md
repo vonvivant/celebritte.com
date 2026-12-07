@@ -48,3 +48,6 @@ El helper de CSRF cubre acciones de identidad y logout, no callbacks OAuth, webh
 
 ## Actualización 0.14.0
 El gateway sólo integra login/logout de contraseña; no SMTP, verificación, reset, OIDC ni webhooks. Los flujos de retorno OAuth y proveedores mantienen contratos de seguridad propios.
+
+## Actualización 0.15.0
+IdentityPost no admite callbacks OIDC, SMTP, webhooks, invitaciones ni calendarios. Cada integración necesita su propia validación de transporte. No cambios a servicios externos.

@@ -31,3 +31,6 @@ Sin cambios al núcleo Sharing. La futura edición/exportación que implique mut
 
 ## Actualización 0.14.0
 Sin cambios a tarjetas, QR, calendarios o meta tags. Gateway no autoriza exportaciones ni eventos privados; cada ruta requiere identidad/permisos vigentes y controles propios. Prestaciones base y gates comerciales conservados.
+
+## Actualización 0.15.0
+Sin cambios a Sharing. Las rutas de tarjetas, media e ICS requieren controladores propios y autorización vigente; no utilizar el parser de login/logout para publicación o exportación. Requisitos de producto conservados.

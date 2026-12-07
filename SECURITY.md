@@ -39,3 +39,6 @@ SessionTransport es helper puro, no middleware. Cookies __Host-celebritte_sessio
 
 ## Actualización 0.14.0
 IdentityGateway exige contexto HTTPS canónico confiable y CSRF antes de login/logout; cuota antes de lookup/hash en login. Rechaza login si detecta cookie de sesión previa; logout revoca antes de limpiar. Respuestas internas 403/429/401/503 sin cookies, 204 con cookies sólo tras confirmación del servicio. No exponer objeto, cabeceras ni excepciones a logs; emitir Set-Cookie por separado y no-store. TTL cookie provisional 43140 s, expiración DB autoritativa, exacta restante pendiente. No garantiza antienumeración ni impide abuso del logout; falta parser, bootstrap, rutas, límites de request/proxy y pruebas reales. Ver 26.
+
+## Actualización 0.15.0
+IdentityPost acepta sólo contexto directo HTTPS y host canónico exacto, rutas POST exactas, Content-Length coherente y formulario limitado con nombres literales únicos. Rechaza forwarding, method override y encodings no soportados; no usar detrás de proxy sin contrato confiable. PHP puede colapsar cabeceras antes del parser: verificar rechazo de ambigüedad en servidor/proxy. Validar CSRF, cookies y cuota en IdentityGateway; parsear no autoriza. No registrar cuerpo, server array, cookies o credenciales. No hay rutas activas, emisión HTTP, ni prueba real de dispatch. Ver 27.

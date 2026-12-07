@@ -62,3 +62,6 @@ Formularios de identidad y páginas con tokens CSRF deben ser no-store y noindex
 
 ## Actualización 0.14.0
 Login/logout futuros requieren no-store y noindex según contexto; no publicar cookies ni CSRF en URLs, metadatos, caches, analytics o sitemap. Sin cambios a ShareMetadata, tarjetas o SEO.
+
+## Actualización 0.15.0
+Rutas de identidad preparadas excluyen query strings y no deben indexarse ni almacenar datos en caches/logs/analytics. No hay páginas públicas, meta tags nuevos ni respuestas HTTP emitidas; SSR/SEO siguen pendientes.

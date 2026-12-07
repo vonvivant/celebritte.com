@@ -62,3 +62,6 @@ No DDL nuevo. Clave CSRF aleatoria de 32 bytes independiente de HMAC de cuotas y
 
 ## Actualización 0.14.0
 Sin nuevas migraciones. Bootstrap futuro proveerá clave CSRF, HMAC cuota, dummy hash, conexión runtime y store local mediante configuración privada. No imprimir objetos ni cabeceras. 001 intacta.
+
+## Actualización 0.15.0
+Sin DDL ni cambios a secretos DB. Adaptador no lee configuración; bootstrap privado y composición de dependencias permanecen pendientes. No aceptar contexto de servidor desde cuerpo.

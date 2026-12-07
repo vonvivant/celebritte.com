@@ -57,3 +57,6 @@ La sesión de cliente y CSRF helper no habilitan administración. Admin requiere
 
 ## Actualización 0.14.0
 Gateway exclusivo de cliente, no habilita login de administrador ni MFA. Status internos no son auditoría. Operaciones de soporte, métricas sin PII, suspensión y revocación global pendientes.
+
+## Actualización 0.15.0
+Adaptador sólo admite login/logout de cliente, no rutas admin. No expone mensajes, parámetros o auditoría sensible. MFA, gestión de cuentas y autorización administrativa no cambian.

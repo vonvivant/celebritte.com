@@ -51,3 +51,6 @@ Validar TLS y origen canónico de producción, redirección de host sin credenci
 
 ## Actualización 0.14.0
 Gateway no es endpoint PHP ni emite headers. Falta configurar TLS/Host/proxy, PHP-FPM parser y límites, claves privadas, cuota local validada, emisión de Set-Cookie separado y headers no-store. No desplegar el gateway ad hoc. MariaDB y entorno real siguen sin validar.
+
+## Actualización 0.15.0
+Modo directo del parser requiere HTTPS=on, host exacto y REMOTE_ADDR de servidor; rechaza forwarding/override/encoding. Hostinger/FPM y eventual proxy deben verificarse antes de activar: no asumir variables confiables ni duplicados preservados. Limitar cuerpo y cabeceras en servidor antes de PHP y lectura acotada de php://input. Sin front controller desplegado.

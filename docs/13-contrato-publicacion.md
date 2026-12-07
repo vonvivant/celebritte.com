@@ -45,3 +45,6 @@ CSRF no concede acceso a evento ni reemplaza Policy o autorización SQL. Mutacio
 
 ## Actualización 0.14.0
 Gateway sólo autentica login/logout; no concede permisos ni crea grants, publicación, entitlement o acceso a media. Las rutas protegidas deben revalidar sesión y autorización actuales dentro de la operación correspondiente.
+
+## Actualización 0.15.0
+IdentityPost sólo reconoce dos rutas de autenticación. No autoriza eventos o assets, no resuelve grants ni altera Policy. Las rutas futuras deben tener contrato separado de entrada y revalidación de permisos.

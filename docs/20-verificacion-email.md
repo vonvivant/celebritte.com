@@ -55,3 +55,6 @@ Las acciones verify_issue y verify_consume disponen de scope CSRF preauth; el GE
 
 ## Actualización 0.14.0
 Sin cambios al ciclo de verificación. El gateway no integra verify_issue ni verify_consume: siguen pendientes caller protegido por preauth/CSRF/cuotas, entrega y pruebas de MariaDB.
+
+## Actualización 0.15.0
+El parser de esta versión sólo reconoce login/logout. No habilita emisión o consumo de VERIFY_EMAIL; sus rutas futuras deberán validar contexto, cuerpo, CSRF y cuotas, y no exponer bearer.

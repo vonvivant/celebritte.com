@@ -71,3 +71,6 @@ Cookies host-only con prefijo __Host-, Secure/HttpOnly/Path=/, Lax sesión y Str
 
 ## Actualización 0.14.0
 Gateway de login valida HTTPS, cookie preauth, POST/origin/fetch-site y CSRF antes de cuota; cuota antes de lookup/hash; no reemplaza sesión previa. Logout valida cookie y CSRF y revoca antes de responder. Fallos de store se traducen a 503 sin cookies; no exponer trazas. No sustituye parser/HTTPS confiable, rate limit de logout, CSRF en otras acciones, rotación de sesiones, expiración exacta, autorización de eventos ni pruebas de antienumeración. No desplegar.
+
+## Actualización 0.15.0
+Parser de entrada: host/HTTPS exactos, rutas sin query/alias, POST, tipo exacto application/x-www-form-urlencoded, longitud decimal canónica y cuerpo <=8192 bytes; allowlist de campos, sin duplicados, arrays, nombres codificados, escapes inválidos ni NUL. Rechaza cabeceras con controles/comas y forwarding/override/encoding presentes. REMOTE_ADDR provisto por servidor confiable; no confiar en booleanos ni headers colapsados. CSRF/origen/cookies y cuota siguen responsabilidad del gateway al despachar. No acredita seguridad HTTP de extremo a extremo.

@@ -50,3 +50,6 @@ Evidencia 0.13.0: PHP CLI 8.4.24, lint de SessionTransport.php y tests/session_t
 
 ## Actualización 0.14.0
 Evidencia 0.14.0: PHP CLI 8.4.24, lint de IdentityGateway.php y tests/identity_gateway.php. 32 aserciones nuevas con PasswordSession/AuthThrottle/SessionTransport reales y stores simulados: contexto/CSRF/cookies inválidos, orden cuota/lookup/issue, denegación, error de store, credencial inválida, cookie fresca y revocación antes de limpiar. Reejecutadas 295 de transporte (327 aprobadas en esta intervención). Blobs del gateway, test y dependencias cotejados; las otras 4.193 aserciones son históricas (4.520 acumuladas). Sin solicitudes HTTP reales, navegador, MariaDB ni Hostinger. Ver 26.
+
+## Actualización 0.15.0
+Evidencia 0.15.0: PHP CLI 8.4.24, lint de IdentityPost.php y tests/identity_post.php; 98 aserciones aprobadas con fixtures de contexto servidor, rutas/métodos, host/TLS, cabeceras, límites, campos y redacción. No se ejecutó dispatch al gateway, ni servidor HTTP, navegador, FPM, TLS, MariaDB o Hostinger. Hashes Git de los dos PHP locales cotejados. 4.520 históricas no reejecutadas (4.618 acumuladas). Ver 27.

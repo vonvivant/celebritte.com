@@ -41,3 +41,6 @@ SessionTransport complementa AuthThrottle, no lo sustituye. Caller HTTP: verific
 
 ## Actualización 0.14.0
 AuthThrottle queda integrado al login interno antes del lookup/hash por IdentityGateway; denegación 429 o fallo 503 sin cookies. No se integró aún a registro, verificación, recuperación ni logout. IP debe ser confiable; falta parser, pruebas de carga, antienumeración y validación del store real. Ver 26.
+
+## Actualización 0.15.0
+IdentityPost prepara contexto de IP directo desde REMOTE_ADDR, rechazando forwarding y override. Al despachar login, IdentityGateway debe aplicar cuota antes de lookup/hash. No se ejecutó dispatch en las nuevas pruebas, ni se verificó infraestructura/proxy o carga.

@@ -67,3 +67,6 @@ F1 parcial: SessionTransport y pruebas de cookies/CSRF; falta middleware obligat
 
 ## Actualización 0.14.0
 F1 parcial: gateway interno de login/logout compone controles existentes; próximo gate es adaptador HTTP real con parser estricto, bootstrap privado, formularios no-store, rate limit de todas las acciones y pruebas de navegador/DB/hosting. Revocación por estado, idle timeout, outbox, OAuth y MFA pendientes. No cerrar F1 ni gates comerciales.
+
+## Actualización 0.15.0
+F1 parcial: entrada estricta login/logout preparada, tests de parser aprobados. Siguiente: bootstrap seguro, lectura acotada y front controller no público en laboratorio, formularios y emisión de respuesta/cookies, prueba dispatch real y HTTP; luego registro/verificación/reset, idle y revocación, SMTP/outbox, OAuth y MFA. No cerrar F1 ni desplegar.

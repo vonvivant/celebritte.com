@@ -38,3 +38,6 @@ SessionTransport prepara cookies __Host-celebritte_session (Lax) y preauth (Stri
 
 ## Actualización 0.14.0
 IdentityGateway coordina login y logout internos: preauth válido y ausencia de cookie de sesión previa, cuota antes de credenciales, cookie fresca sólo tras emisión confirmada y limpieza de preauth; logout requiere CSRF y revocación antes de limpiar cookies. Max-Age provisional 43140 s; vigencia DB autoritativa y TTL restante exacto pendiente. Sin emisión de cabeceras, rutas o navegador. Ver 26.
+
+## Actualización 0.15.0
+IdentityPost prepara entrada POST estricta y dispatch a IdentityGateway para login/logout. No emite cookies ni procesa solicitudes de red todavía; dispatch no se ejecutó en pruebas nuevas. TTL restante, idle timeout y revocación por estado siguen pendientes. Ver 27.

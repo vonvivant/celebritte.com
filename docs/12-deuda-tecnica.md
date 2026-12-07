@@ -145,3 +145,13 @@ DT-036/043/045 avanzan con integración interna de login/logout, no rutas. DT-04
 | DT-048 | P0 | Ciclo de sesión y errores de transporte | TTL restante exacto, recuperación de cookie caducada/malformada sin fijación, revocación global/idle, protección de abuso logout, resultados ambiguos de DB/red, timing y métricas, pruebas de concurrencia real |
 
 Total: 48 tareas registradas. 32 nuevas aserciones y 295 reejecutadas, ninguna integración externa ni cierre de P0. Ver 26.
+
+## Actualización 0.15.0
+DT-045/047 avanzan con parser y dispatch definido; no cerrar hasta probar composición y HTTP real. DT-043/048 y bloqueantes DB/hosting siguen abiertos.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-049 | P0 | Entrada y parser en infraestructura real | Lectura limitada antes de asignación, límites del servidor, rechazo de cabeceras duplicadas y framing ambiguo, mapeo de HTTPS/Host/peer y proxy confiable, rutas exactas, pruebas HTTP y dispatch con gateway real |
+| DT-050 | P0 | Bootstrap y respuesta de identidad | Configuración privada y fail-closed, formularios preauth/logout, cookies separadas, no-store, status y Allow, respuestas localizadas, CSRF/cuotas obligatorios y pruebas de navegador sin bypass |
+
+Total: 50 tareas registradas. 98 aserciones nuevas de parser, ningún bloqueante cerrado. Ver 27.

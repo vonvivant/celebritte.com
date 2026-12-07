@@ -49,3 +49,6 @@ El registro web futuro exigirá cookie preauth, CSRF vinculado a register, POST/
 
 ## Actualización 0.14.0
 IdentityGateway integra exclusivamente login/logout. El registro público aún requiere adaptador HTTP con preauth CSRF y AuthThrottle antes de Argon2id; no se modificaron alta, roles, perfiles ni OwnerDraftAccess.
+
+## Actualización 0.15.0
+IdentityPost no admite /auth/register. Alta pública sigue pendiente de allowlist de formulario, CSRF, cuota, entrega y pruebas reales. No cambia el servicio interno de registro ni OwnerDraftAccess.

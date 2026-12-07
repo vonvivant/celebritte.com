@@ -28,3 +28,6 @@ PHP CLI 8.4.24: lint de SessionTransport.php y tests/session_transport.php; 295 
 
 ## Actualización 0.14.0
 IdentityGateway compone helpers con login/logout y retorna IdentityResult para futuro transporte. Contexto TLS verificado, método/origen/fetch-site, cookie cruda y CSRF preceden mutación. Login aplica cuota antes de credenciales y limpia preauth tras éxito; logout revoca antes de limpiar. Rechaza cookie de sesión preexistente en login. No emite HTTP ni reemplaza parser/validación de infraestructura. Reejecutadas 295 aserciones de helper; ver 26.
+
+## Actualización 0.15.0
+El parser acota cabeceras y cuerpo, admite sólo POST en rutas exactas, y deja la decisión de CSRF/origen/cookie al gateway. No emite Set-Cookie ni garantiza ausencia de duplicados colapsados por servidor. Pruebas HTTP y navegador pendientes.

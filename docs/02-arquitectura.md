@@ -67,3 +67,6 @@ Nuevo helper Security/SessionTransport.php, sin dependencias DB: generación/par
 
 ## Actualización 0.14.0
 IdentityGateway une SessionTransport, AuthThrottle y PasswordSession; devuelve IdentityResult (status y cookies privadas para transporte), no llama header()/HTTP. Caller debe verificar HTTPS/peer/headers y reloj; backend de sesión y cuota son puertos ya existentes. Sin DDL nuevo. Ver 26.
+
+## Actualización 0.15.0
+Nuevo módulo Http: IdentityPost parsea contexto de servidor y cuerpo acotado de dos rutas POST, construye solicitud privada y define dispatch a IdentityGateway. No lee php://input ni emite respuesta por sí mismo, sin front controller. Modo directo HTTPS exclusivamente. Ver 27.

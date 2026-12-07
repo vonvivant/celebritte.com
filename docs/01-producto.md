@@ -62,3 +62,6 @@ Preparado transporte de cookies y CSRF para los futuros formularios de cuenta. N
 
 ## Actualización 0.14.0
 Login y logout internos coordinados con controles de seguridad, sin UI ni endpoints públicos. Cambio de cuenta requiere cerrar sesión primero; recuperación, OAuth y MFA siguen pendientes de integración. Se mantienen todas las decisiones comerciales y funciones de compartir.
+
+## Actualización 0.15.0
+Se prepara entrada HTTP estricta de login/logout; no hay formularios visibles ni endpoints activos. Registro, recuperación, OAuth y MFA siguen pendientes. Las prestaciones comerciales, tarjetas y 310 diseños permanecen intactas.

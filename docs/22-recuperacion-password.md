@@ -39,3 +39,6 @@ reset_request y reset_consume tienen scopes CSRF preauth separados; GET de enlac
 
 ## Actualización 0.14.0
 Sin modificación de recuperación ni revocación por reset. Gateway no integra reset_request/reset_consume; deben usar CSRF preauth, cuota antes de lookup/Argon2id, entrega autorizada y no auto-login.
+
+## Actualización 0.15.0
+El adaptador no admite reset_request ni reset_consume; sus contratos de parsing, CSRF, cuotas y entrega siguen pendientes. No modifica recuperación ni revocación global al reset.
