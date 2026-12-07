@@ -67,3 +67,6 @@ Router y emisor no resuelven actor ni permisos; sólo delegan login/logout al co
 
 ## Actualización 0.19.0
 Panel exige actor activo y capacidad scoped a evento/workspace; anfitrión no adquiere admin global. Colaboradores requieren permisos específicos, con revocación efectiva. Datos y notificaciones no deben escapar de su evento. Sin nuevas tablas o autorización implementadas.
+
+## Actualización 0.20.0
+Factory de identidad compone login/logout y PDO dedicado; no prueba persistencia ni resuelve actor/roles, no otorga permisos al panel. Sin nuevas tablas ni migraciones.

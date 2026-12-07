@@ -40,3 +40,6 @@ IdentityForm usa preauth nueva por render de login, TTL 600 s y CSRF firmado lig
 
 ## Actualización 0.18.0
 IdentityEmitter conserva cada Set-Cookie por separado en SAPI; verificado con dos cookies sintéticas, no con navegador o credenciales reales. No modificar los atributos de SessionTransport ni confundir emisión con autorización.
+
+## Actualización 0.20.0
+CSRF key se carga desde csrf.hex de 64 hex minúscula+LF, se convierte a 32 bytes, distinta de quota key y no cero. La generación offline y rotación coordinada siguen siendo requisitos. No altera cookies, TTL o scopes.

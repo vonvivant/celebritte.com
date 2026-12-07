@@ -44,3 +44,6 @@ El recorrido de formulario GET a IdentityHttp POST probó login, rechazo del tok
 
 ## Actualización 0.18.0
 IdentityRouter delega POST al adaptador existente. IdentityWire mapea 401 interno a 400 de formulario en la salida, sin cambiar el gateway. Pruebas nuevas con dobles y sin persistencia; no reejecutada suite gateway.
+
+## Actualización 0.20.0
+IdentityBootstrap::assemble define composición del gateway con SessionTransport, AuthThrottle, store de cuotas local y PasswordSession; factory production usa PDO. Sólo lint del factory, no recorrido ejecutado. No habilitar HTTP.

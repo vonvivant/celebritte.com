@@ -82,3 +82,6 @@ IdentityRouter coordina IdentityForm (GET) e IdentityHttp (POST) en IdentityWire
 
 ## Actualización 0.19.0
 Nuevo módulo Event/GoalProgress puro. Propuesta de datos futuros scoped por workspace/evento: RSVP y personas, mensajes/deseos, estado de lectura/moderación, agenda, goals/ajustes versionados, wishlist y outbox de notificación. No modificar DDL 001 ni crear tablas hasta migración revisada. Persistir moneda y unidades menores, no floats; separar completamente de órdenes y conciliación MP. Rutas privadas /app/eventos/{id} y subrutas requieren actor, membresía y capacidad. Ver 31.
+
+## Actualización 0.20.0
+IdentityConfig carga layout privado fijo; IdentityBootstrap::production conecta DatabaseConfig y PdoPasswordSessionStore, assemble compone SessionTransport/AuthThrottle/FileRateLimitStore/PasswordSession/IdentityGateway/IdentityHttp/IdentityRouter. No autoload, entrypoint, migración ni emisión. Assembly sólo lint en esta versión. Ver 32.

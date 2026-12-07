@@ -75,3 +75,6 @@ Decisiones provisionales 0.17.0: formularios HTML sin JS/CSS externo, ES/EN/PT s
 
 ## Actualización 0.19.0
 Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y notificaciones por email al organizador, cronograma editable, goals de invitados/recaudación y costo/valor de tarjeta de casamiento sin pagos, wishlist. Decisiones provisionales: privado por defecto, importe por tarjeta y cantidad de unidades, progreso declarado manualmente, asistencia calculada por personas confirmadas incluyendo acompañantes, wishlist separada de deseos escritos. Diferenciar costo de impresión de valor de referencia; no generar obligaciones. Ver 31.
+
+## Actualización 0.20.0
+0.20.0: layout privado canónico fijo, csrf.hex y quota.hex con 64 hex minúscula+LF, dummy.hash Argon2id actual+LF, quotas/ preaprovisionado, directorios 0700 y archivos 0400/0600; dueño consistente, nlink=1. Claves distintas no cero, entropía generada fuera de request. Factory PDO dedicado y assemble explícito para lab, sin fallback. No autoload ni ruta pública. Decisiones técnicas provisionales pendientes de aceptación hosting.

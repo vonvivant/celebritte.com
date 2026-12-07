@@ -63,3 +63,6 @@ Sin cambios a OAuth, SMTP, calendario, QR o pagos. Router de identidad no acepta
 
 ## Actualización 0.19.0
 Nuevo flujo de email al organizador por cada confirmación/cambio RSVP, mensaje, deseo y notificación relevante. Bandeja interna persistente como fuente primaria; outbox transaccional y dedupe por evento/ocurrencia/destinatario, revalidación de permisos y email verificado, reintentos limitados y alerta ante fallo. SMTP y plantillas ES/EN/PT pendientes; no incluir texto privado o datos sensibles en asunto/cuerpo por defecto, enlazar panel autenticado. No reutilizar bearer ni automatizar cobros. Ver 31.
+
+## Actualización 0.20.0
+Bootstrap configura únicamente identidad de contraseña; sin SMTP/outbox, notificaciones del organizador, OAuth, QR o calendarios. Cada integración conserva claves y contratos propios.

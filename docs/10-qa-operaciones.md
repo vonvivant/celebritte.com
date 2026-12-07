@@ -65,3 +65,6 @@ Evidencia 0.18.0: PHP CLI 8.4.24; lint del router y suite, 29 aserciones aprobad
 
 ## Actualización 0.19.0
 PHP CLI 8.4.24: lint de GoalProgress.php y tests/goal_progress.php, 93 aserciones nuevas aprobadas, hashes cotejados; 5.050 anteriores son evidencia histórica no reejecutada, 5.143 acumuladas. Cálculos de asistencia, dinero en unidades menores, objetivos ausentes, excedente, límites y rechazo de entrada. No pruebas de panel, datos RSVP, DB, SMTP o HTTP. Agregar QA A/B, carreras de RSVP, reenvío/dedupe de notificaciones y permisos de agenda/wishlist/goals antes de lanzamiento.
+
+## Actualización 0.20.0
+Evidencia 0.20.0: PHP CLI 8.4.24, lint IdentityConfig.php, IdentityBootstrap.php y tests/identity_config.php. 50 aserciones nuevas aprobadas con archivos temporales y Credentials real: rutas/solapamiento, formato y separación de claves, hash señuelo, modos, symlink/hardlink, archivos ausentes, límite, redacción y serialize, no reparación de cuotas. Hashes cotejados de los tres archivos y Credentials. 5.143 anteriores no reejecutadas, 5.193 acumuladas. Factory sólo lint; sin PDO MySQL, ensamblado ejecutado, HTTP, DB, FPM o hosting. No afirmar integración completa.

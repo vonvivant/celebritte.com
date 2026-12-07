@@ -46,3 +46,6 @@ Sin cambios al módulo Sharing. Las rutas de QR, tarjetas, OG y calendarios no p
 
 ## Actualización 0.19.0
 El valor/costo de tarjeta de casamiento en goals es referencia manual de planificación, independiente de la tarjeta digital/física exportable y de su costo de impresión. No añade checkout, obligación de pago ni enlace de cobro. Cronograma podrá complementar calendario con actividades autorizadas; no publicar datos privados. Ver 31.
+
+## Actualización 0.20.0
+Sin cambios a Sharing ni goals. Bootstrap no concede acceso a tarjetas, QR, calendario o media privada; rutas y permisos propios siguen pendientes.

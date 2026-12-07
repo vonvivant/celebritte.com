@@ -61,3 +61,6 @@ IdentityForm incorpora sólo login/logout, no formulario de alta. Registro manti
 
 ## Actualización 0.18.0
 Router sólo admite login/logout; registro y resolución de actor no se exponen. Alta requiere parser, CSRF, cuota, autorización y pruebas específicas.
+
+## Actualización 0.20.0
+Configuración y factory sólo para login/logout. Registro requiere ensamblado propio, CSRF y cuotas antes de hash, verificación y permisos persistentes. No se modificó Registration.

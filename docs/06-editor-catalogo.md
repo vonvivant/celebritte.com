@@ -104,3 +104,6 @@ Router de identidad no implementa Studio ni editor. Mantener 310 diseños editab
 
 ## Actualización 0.19.0
 Agregar bloques opcionales Cronograma y Wishlist a la invitación (visibilidad explícita, datos aprobados y publicados). Panel privado gestiona contenido; el editor define estilo y composición; distinguir mensajes privados de deseos públicos aprobados. No publicar automáticamente goals económicos, lista de invitados o estados de lectura. Catálogo 310 diseños intacto.
+
+## Actualización 0.20.0
+Bootstrap de identidad no implementa Studio, panel del organizador, tarjetas o catálogo. Conserva las 310 plantillas y los bloques de agenda/wishlist previstos.

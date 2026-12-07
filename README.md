@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.19.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
+**Versión 0.20.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -38,6 +38,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Formularios de identidad](docs/29-formularios-identidad.md)
 - [Router y emisión de identidad](docs/30-router-emision-identidad.md)
 - [Panel del organizador](docs/31-panel-organizador.md)
+- [Bootstrap de identidad](docs/32-bootstrap-identidad.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -105,3 +106,6 @@ F1: IdentityRouter y IdentityWire unifican GET/POST de login/logout y IdentityEm
 
 ## Actualización 0.19.0
 Nuevo requisito: mini panel privado por evento para anfitrión y colaboradores autorizados; RSVP, mensajes y buenos deseos, notificaciones internas y email al organizador, cronograma, goals de asistencia/recaudación/valor de tarjeta de casamiento y wishlist. GoalProgress implementa cálculo puro en enteros de personas y unidades monetarias menores, faltante/excedente y progreso; 93 aserciones nuevas aprobadas en PHP 8.4.24 (5.143 acumuladas, 5.050 históricas). No se procesa dinero ni se generan órdenes por goals. Panel, datos persistentes, SMTP y rutas todavía pendientes. Ver docs/31-panel-organizador.md. El bootstrap privado de F1 continúa pendiente.
+
+## Actualización 0.20.0
+F1: IdentityConfig carga claves separadas CSRF/cuotas y hash señuelo desde archivos privados de formato fijo; IdentityBootstrap define ensamblado del router con store de sesión inyectable y factory PDO real. 50 aserciones nuevas de configuración aprobadas en PHP 8.4.24; 5.143 históricas no reejecutadas (5.193 acumuladas). Lint del ensamblado aprobado, no ejecutado; sin PDO MySQL, front controller, HTTP real ni despliegue. Ver docs/32-bootstrap-identidad.md. El panel organizador conserva el contrato 31.

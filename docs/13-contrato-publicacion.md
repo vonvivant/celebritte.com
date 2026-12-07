@@ -60,3 +60,6 @@ Router exclusivo de identidad, no concede autorización de publicación o grants
 
 ## Actualización 0.19.0
 Panel de organizador privado e independiente de invitación publicada. RSVP/deseos de invitados requieren acceso autorizado y estado elegible; la bandeja, lista de invitados y objetivos económicos nunca se incluyen automáticamente en revisión pública. Cronograma/wishlist y deseos moderados sólo con visibilidad aprobada; revalidar Policy y permisos en acceso y jobs.
+
+## Actualización 0.20.0
+Bootstrap sólo ensambla identidad; no autoriza publicación, media, invitaciones, panel o goals. Revalidar actor/capacidad/evento por separado. Sin cambios a Policy.

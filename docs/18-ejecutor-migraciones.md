@@ -79,3 +79,6 @@ Sin cambios a 001, runner o ledger; helper de transporte puro, no usa DB. No se 
 
 ## Actualización 0.18.0
 Sin cambios al runner, ledger ni migración 001. No se ejecutaron SQL ni pruebas de MariaDB; la prueba HTTP de laboratorio no usa base de datos.
+
+## Actualización 0.20.0
+IdentityBootstrap no ejecuta migraciones ni repara schema; presupone 001 validada y cuenta runtime separada. No se ejecutó SQL ni runner. Gates de DB real permanecen.

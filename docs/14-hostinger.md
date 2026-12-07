@@ -66,3 +66,6 @@ IdentityEmitter exige contexto de salida limpio, sin headers previos ni buffers 
 
 ## Actualización 0.19.0
 Panel y email futuro requieren MariaDB, cron/outbox, cuotas SMTP y secretos fuera de webroot, sin daemon permanente. GoalProgress es PHP puro y no necesita DB para probar. No habilitar rutas ni enviar correos desde demo o entorno de pruebas. Sin despliegue.
+
+## Actualización 0.20.0
+Validar directorio privado absoluto real disjunto de web/app, UID propietario consistente con FPM, modos 0700/0400/0600, ACL/padres, cuota local y permisos de rename. Configuración DB separada. IdentityBootstrap usa PDO dedicado; falta probar PHP 8.5, PDO MySQL, FPM y hosting. No copiar archivos privados o fixtures a webroot; ver 32.

@@ -54,3 +54,6 @@ IdentityRouter admite sólo dos rutas exactas con HTTPS/host canónicos, GET/POS
 
 ## Actualización 0.19.0
 Panel organizador: aislamiento por workspace/evento y capacidades; no roles globales por ser dueño. Bandeja/RSVP/objetivos privados por defecto, deseos moderados, wishlist opt-in. Email a destinatario organizador verificado y revalidado, contenido mínimo y enlace autenticado sin token; impedir IDOR, spam, fuga en OG/cache y CSV injection. GoalProgress sólo cálculo, no autorización ni finanzas. Sin UI/DB/SMTP implementados.
+
+## Actualización 0.20.0
+IdentityConfig exige directorio canónico privado disjunto de web/app, archivos regulares de propietario consistente, permisos restrictivos, un solo enlace y metadatos coherentes con descriptor abierto. Claves separadas y hash Argon2id de formato/costo actual, no secretos versionados. No acredita entropía real, ACL/padres, UID de FPM ni resistencia a actor local con igual UID; no usar rutas del cliente. Cuotas preexistentes, estado validado al consumir, no reset automático. IdentityBootstrap define producción con PDO dedicado y composición de controles; no ejecutado aún. No abrir rutas hasta pruebas reales; configurar display_errors off y no registrar configuración/objetos. Ver 32.

@@ -1,0 +1,31 @@
+# 32 — Configuración privada y ensamblado de identidad
+
+Estado 0.20.0: IdentityConfig implementado y probado con archivos temporales; IdentityBootstrap definido y validado sintácticamente, aún no ejecutado. No hay entrypoint ni despliegue.
+
+## Layout y aprovisionamiento
+
+El operador debe seleccionar un directorio absoluto canónico real, separado del webroot y de la raíz de la aplicación en ambas direcciones. No colocar una raíz pública dentro del directorio privado ni viceversa. Nunca derivar rutas de headers, formulario o parámetros HTTP. Verificar dueño, UID efectivo de PHP-FPM, ACL y todos los padres confiables. Directorio de identidad y subdirectorio quotas con modos 0700, archivos regulares 0400 o 0600 y un solo enlace, mismo propietario que directorio; usar 0600 para estado mutable. No habilitar lectura por otros usuarios o sitios compartidos.
+
+Layout fijo:
+- csrf.hex: 64 caracteres hex minúsculos y LF final (65 bytes), clave aleatoria de 32 bytes.
+- quota.hex: mismo formato, clave aleatoria independiente.
+- dummy.hash: hash Argon2id de una contraseña aleatoria no utilizada por ninguna cuenta, generado con Credentials::hashPassword offline, seguido de LF. No guardar la contraseña origen.
+- quotas/quota.lock: archivo estable preexistente, no reemplazar durante tráfico.
+- quotas/quota.json: estado preexistente, inicialmente {"last":0,"buckets":[]} exclusivamente en instalación limpia autorizada. No resetear estado existente.
+- DatabaseConfig conserva archivo separado de conexión y contrato anterior; no incluir credenciales DB en archivos de identidad.
+
+Generar claves con CSPRNG fuera de la solicitud, umask 077 y permisos comprobados; no imprimir ni versionar valores, tampoco ejemplos de secretos reales. No introducir claves por panel. El cargador rechaza claves iguales o todo cero pero no certifica su entropía. El hash señuelo exige formato PHC actual (Argon2id v19, m=65536,t=3,p=1, salt y digest de longitudes esperadas) y no requerir rehash. Esto no demuestra que su contraseña origen sea aleatoria; es responsabilidad del aprovisionamiento.
+
+## Validación y límites
+
+IdentityConfig::load verifica realpath canónico exacto, raíces existentes y disjuntas; directorios privados y quota writable; archivos no symlink final ni hardlink, propietario consistente, modo restrictivo, dev/ino de lstat/fstat coincidentes, tamaño limitado. Lecturas de claves y dummy acotadas, no se generan secretos al arrancar. Sólo inspecciona existencia/metadatos de cuota; el contenido se valida bajo lock en FileRateLimitStore al consumir. Nunca reconstruye archivos ausentes o corruptos. Una inspección concurrente con rename puede fallar de forma conservadora; probar disponibilidad y carreras antes de producción.
+
+No es sandbox contra procesos con mismo UID, padres no confiables, ACL, cambios concurrentes maliciosos o actores privilegiados. Revisar permisos efectivos, propietario FPM y aislamiento de cuenta en hosting. La configuración comprueba coherencia de dueño, no que sea UID efectivo. Debug redactado y serialize bloqueado, pero no protege frente a reflexión, var_export o volcados de memoria. No registrar objetos ni errores con argumentos; display_errors deshabilitado en runtime. Revisar también redacción de objetos de servicios ensamblados. Rotar secretos y hash en ventana controlada, no durante tráfico; rotación CSRF invalida formularios, rotación HMAC cuotas requiere política para no resetear límites.
+
+## Ensamblado
+
+IdentityBootstrap::production recibe IdentityConfig y DatabaseConfig validados, crea conexión dedicada y PdoPasswordSessionStore, y delega a assemble(). assemble recibe store explícito para laboratorio y construye SessionTransport, AuthThrottle con FileRateLimitStore, PasswordSession, IdentityGateway, IdentityHttp e IdentityRouter. No autoload ni entrypoint en esta versión: el caller deberá cargar dependencias reproduciblemente y usar production en runtime, nunca dobles de laboratorio. No abrir rutas sin validar schema 001, credenciales runtime mínimas, conexión real y configuración SAPI. Factory no ejecuta migraciones, no lee superglobales, no emite respuesta ni llama route. Ante fallo de configuración/conexión el futuro caller debe fallar cerrado y devolver error genérico sin cookies; nunca fallback permisivo o retry automático de operación comprometida. No reutilizar conexión tras operación incierta.
+
+## Evidencia y pendientes
+
+PHP CLI 8.4.24: lint de IdentityConfig.php, IdentityBootstrap.php y tests/identity_config.php; 50 aserciones nuevas aprobadas usando Credentials real y archivos temporales. Casos: éxito, rutas/solapamiento, formato de claves y duplicación, dummy incompatible, modos, ausencia/symlink/hardlink, tamaños, debug/serialize, cuotas no reparadas. Hashes Git de archivos nuevos y Credentials cotejados. 5.143 aserciones históricas no reejecutadas, 5.193 acumuladas. No prueba de ensamblado, PDO MySQL, MariaDB, HTTP, TLS, FPM ni hosting. Factory sólo lint. DT-060/061 abiertas junto con DT-027/044/046/050/055 y anteriores. Próximo: carga reproducible de dependencias y prueba de composición real con store de laboratorio, provisionamiento seguro, entrypoint restringido, pruebas HTTP y motor real. Sin despliegue.

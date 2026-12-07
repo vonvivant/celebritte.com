@@ -86,3 +86,6 @@ Router rechaza host/TLS no canónicos, rutas y métodos no permitidos; GET lee u
 
 ## Actualización 0.19.0
 Panel organizador no equivale a /admin. Autorización por evento en lecturas, mutaciones, filtros, exports y jobs; verificar actor activo, membresía y capacidad, revocación y concurrencia. RSVP y mensajes privados no indexables; buenos deseos publicados sólo tras opt-in y moderación; wishlist visibilidad explícita. Notificación transaccional deduplicada, revalidar destinatario/permiso antes de envío; no exponer PII o contenido sensible en email por defecto. CSRF, rate limiting, escaping, moderación, retención y export CSV seguro pendientes. GoalProgress valida límites y sintaxis de moneda únicamente, no verifica permisos.
+
+## Actualización 0.20.0
+Nuevo cargador de identidad: ruta real canónica, raíces web/app disjuntas, directorios 0700, archivos 0400/0600 regulares y de propietario consistente, nlink=1, comparación dev/ino, lectura acotada. Claves hex minúscula 32 bytes distintas y no cero, hash señuelo Argon2id actual. No garantiza aleatoriedad, hash de contraseña desconocida, ACL/padres o actor mismo UID; generar offline. Revisar carrera con rename de cuotas y rotación fuera de tráfico. Configuración falla con excepción, sin fallback; el futuro caller debe bloquear y redactar. No se ejecutó bootstrap ni PDO real.

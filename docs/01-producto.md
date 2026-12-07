@@ -77,3 +77,6 @@ Se incorporó el router de las dos rutas de identidad y el emisor de respuestas;
 
 ## Actualización 0.19.0
 Requisito nuevo de producto: panel privado por cada evento, con dashboard de RSVP/personas/acompañantes, pendientes/rechazos, mensajes privados, buenos deseos moderados, notificaciones internas y email al organizador por cada alta/cambio válido. Cronograma editable con visibilidad por actividad. Goals editables de invitados, recaudación declarada y valor de referencia de tarjeta de casamiento por unidad/cantidad/cubierto, y wishlist de regalos/experiencias con estados. Sin cobro de tarjetas, custodia, pagos, deudas ni dinero procesado; separado del billing de Celebritte. Requisitos de lanzamiento a integrar en F3/F5 y gate F6, funciones avanzadas en F7. GoalProgress implementado; el resto es contrato pendiente.
+
+## Actualización 0.20.0
+Avance interno F1 en configuración y ensamblado de login/logout; sin UI o ruta pública nueva. Panel organizador, notificaciones, cronograma, goals sin cobro y wishlist siguen requisitos de lanzamiento pendientes de integración, no se modificó GoalProgress. Sin cambios comerciales.

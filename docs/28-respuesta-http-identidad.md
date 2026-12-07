@@ -32,3 +32,6 @@ IdentityForm describe respuestas GET HTML 200 con Content-Type UTF-8 y longitud 
 
 ## Actualización 0.18.0
 IdentityWire unifica descriptores GET/POST y mapea 401 interno a 400 sin modificar cabeceras. IdentityEmitter valida contexto limpio, nombres/controles y longitud antes de emitir; no agrega Content-Length a 204 y preserva cookies separadas. Smoke SAPI con respuestas sintéticas, no reejecutada suite anterior. Ver 30.
+
+## Actualización 0.20.0
+Factory privado prepara IdentityHttp, pero no emite respuestas ni traduce fallos de arranque. Entrypoint futuro debe bloquear ante error de configuración antes de operación, con respuesta genérica y sin trazas sensibles. Sin nuevas pruebas HTTP.

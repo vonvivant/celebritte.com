@@ -44,3 +44,6 @@ IdentityForm agrega descriptor GET para las rutas exactas /auth/login y /auth/lo
 
 ## Actualización 0.18.0
 Router limita rutas exactas y métodos GET/POST, exige HTTPS/host y rechaza cuerpo real de GET mediante lectura de un byte. POST delega al parser previo. No acredita parsing de red o cabeceras duplicadas; no reejecutada suite parser.
+
+## Actualización 0.20.0
+Bootstrap no lee variables de servidor ni cuerpo; parser previo intacto. Entrypoint de laboratorio y luego runtime deben suministrar contexto confiable y bloquear ante error de configuración. No prueba HTTP nueva.

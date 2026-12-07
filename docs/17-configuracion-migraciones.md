@@ -74,3 +74,6 @@ Sin DDL, secretos nuevos ni cambios a 001. Formularios reutilizan SessionTranspo
 
 ## Actualización 0.18.0
 Sin cambios DDL ni secretos. Bootstrap futuro debe configurar SessionTransport, stores, gateway y contexto privado, sin cargar fixtures. Configuración SAPI limpia es requisito adicional pendiente de aceptación en hosting.
+
+## Actualización 0.20.0
+IdentityConfig añade layout fijo privado separado del archivo DB; realpath canónico disjunto de ambas raíces, archivos acotados y dueño consistente, claves y hash validado. No crea ni repara estado de cuotas. IdentityBootstrap::production compone DatabaseConfig::connect y PdoPasswordSessionStore; sin ejecución real. DDL 001 intacto. Ver 32.

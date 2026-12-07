@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.0 — 2026-12-07
+- IdentityConfig: layout privado fijo, claves separadas, validación de permisos/rutas/archivos/hash señuelo; 50 aserciones aprobadas.
+- IdentityBootstrap: factory PDO y ensamblado de identidad definidos, lint aprobado; no ejecutados por falta de integración y PDO MySQL.
+- Documentación completa y deuda técnica sincronizadas, preservando requisitos del panel organizador. Sin despliegue.
+
 ## 0.19.0 — 2026-12-07
 - Contrato de panel organizador por evento: RSVP, mensajes, deseos, email de notificación, cronograma, objetivos manuales y wishlist.
 - GoalProgress implementado y 93 aserciones nuevas aprobadas; sin procesamiento de dinero ni datos persistentes.

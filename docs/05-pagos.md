@@ -62,3 +62,6 @@ Router de identidad no admite rutas de cobro o webhooks. No reutilizar su emisor
 
 ## Actualización 0.19.0
 Los goals del evento (recaudación declarada, valor de tarjeta de casamiento y referencia de costo) son exclusivamente organizativos. No checkout, botón de pago, pedido, cuenta por cobrar, saldo financiero, conciliación, comisión, transferencia o integración MP para goals. Sólo el anfitrión autorizado actualiza importes declarados; separar recaudación de costo de impresión y evitar sumarlos automáticamente. Mercado Pago sigue sólo para prestaciones de Celebritte. Wishlist no vende ni procesa compras.
+
+## Actualización 0.20.0
+Las claves CSRF y cuotas del bootstrap son exclusivas de identidad; no reutilizar para Mercado Pago. Goals manuales y billing siguen separados. Sin cambios de pagos.

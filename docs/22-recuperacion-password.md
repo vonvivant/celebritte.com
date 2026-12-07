@@ -51,3 +51,6 @@ Sin cambios al reset. Los formularios de recuperación deberán ser específicos
 
 ## Actualización 0.18.0
 Sin cambios al reset ni sus tokens. Router de identidad aún no admite rutas de recuperación; integrar CSRF, cuotas y revocación transaccional antes de exposición.
+
+## Actualización 0.20.0
+Sin cambios a recuperación. El hash señuelo de login no es credencial de reset; mantener flujos, cuotas y secretos separados. Reset HTTP/SMTP pendientes.

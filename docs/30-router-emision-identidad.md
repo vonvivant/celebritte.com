@@ -23,3 +23,6 @@ PHP 8.4.24. Lint de IdentityRouter.php y tests/identity_router.php. Ejecutar php
 - Bootstrap privado y front controller cerrado por defecto hasta pruebas de servicios reales, contexto HTTP confiable, configuración de servidor y DB; no usar dobles de laboratorio en runtime.
 - Integrar servicios reales en smoke HTTP, revisar respuesta final de errores, no-store/cookies/CSRF con navegador, carga, duplicados/framing, timeouts, GET y logout abusivos, pérdida de respuesta.
 - Validar MariaDB y Hostinger; exactitud del TTL, revocación por estado e inactividad, registro, verify/reset, SMTP, OAuth y MFA. DT-047/049/050/051/052/053/054/055/056 abiertas. No desplegar.
+
+## Actualización 0.20.0
+IdentityBootstrap define ensamblado del router con configuración privada y PDO dedicado; no invoca route() ni IdentityEmitter. Factory sólo lint, falta autoload, entrada y pruebas completas de laboratorio antes de uso real. Ver 32.

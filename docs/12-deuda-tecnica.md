@@ -196,3 +196,13 @@ Nuevo alcance de panel organizador; GoalProgress es cálculo puro, no cierra per
 | DT-059 | P0 | Cronograma, goals y wishlist | CRUD versionado y permisos, zonas horarias y visibilidad, montos minor-unit y moneda válida, edición manual auditada, estados, UI responsive y tests de aislamiento; sin órdenes ni pagos |
 
 Total: 59 tareas registradas. 93 aserciones nuevas aprobadas, sin cierre de bloqueantes. Ver 31.
+
+## Actualización 0.20.0
+DT-027/044/046/050/055 avanzan con cargador y factory definidos, 50 pruebas de configuración. Factory sólo lint, sin pruebas de ensamblado ni PDO real; no cerrar. Panel DT-057/058/059 y resto intactos.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-060 | P0 | Provisionamiento y custodia de identidad | Generación offline CSPRNG/hash señuelo, UID/FPM, ACL/padres/modes y rutas reales, cuota privada, rotación coordinada, recuperación y redacción de secretos; probar concurrencia de inspección/rename |
+| DT-061 | P0 | Ensamblado ejecutable y bootstrap HTTP | Carga reproducible de dependencias, prueba factory con store de laboratorio y PDO real, contexto confiable, errores de arranque fail-closed, entrypoint y recorrido HTTP, integración Hostinger sin fixtures públicos |
+
+Total: 61 tareas registradas. 50 nuevas aserciones de configuración aprobadas, ningún bloqueante cerrado. Ver 32.

@@ -53,3 +53,6 @@ El recorrido de formulario de login hasta POST verificó rechazo de CSRF inváli
 
 ## Actualización 0.18.0
 El router delega POST a IdentityHttp y no añade caminos alternativos de login. Las pruebas nuevas simulan ese componente, por lo que no acreditan cuotas reales en HTTP; límites GET, logout, FPM y carga pendientes.
+
+## Actualización 0.20.0
+IdentityConfig exige quota.hex separado de CSRF y directorio quotas preaprovisionado, archivos presentes y privados, mismo UID propietario. Inspecciona metadatos/longitud; no lee/valida contenido de cuota ni toma lock, eso corresponde a FileRateLimitStore al consumir. No reparar o inicializar automáticamente. Validar carreras de rename, rotación y FS real. Ver 32.

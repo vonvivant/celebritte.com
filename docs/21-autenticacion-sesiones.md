@@ -50,3 +50,6 @@ IdentityForm genera preauth nueva y CSRF de login o CSRF de logout ligado a cook
 
 ## Actualización 0.18.0
 IdentityRouter y IdentityEmitter preparan despacho y emisión del flujo existente; la nueva prueba HTTP usa dobles, no acredita login/logout persistente. TTL exacto, revocación real, inactividad y recuperación de cookie pendientes.
+
+## Actualización 0.20.0
+IdentityBootstrap::production usa DatabaseConfig y PdoPasswordSessionStore dedicado, PasswordSession con hash señuelo de IdentityConfig. No se ejecutó factory ni PDO real; no cambiar TTL, idle o revocación sin evidencia.

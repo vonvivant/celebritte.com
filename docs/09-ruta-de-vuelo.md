@@ -82,3 +82,6 @@ F1 parcial: router y emisor SAPI, 29 aserciones con dobles y 4 escenarios HTTP d
 
 ## Actualización 0.19.0
 0.19.0: se anticipa núcleo de cálculo de goals del nuevo panel organizador y contrato de producto. F3: RSVP, bandeja, mensajes/deseos y permisos. F5: email de notificación, cronograma, goals y wishlist integrados al editor/panel. F6: aceptación del panel básico completo sin procesamiento de fondos; A/B de aislamiento, email y dedupe, conteos y edición manual, agenda y wishlist. F7 conserva gestión avanzada. F1 bootstrap privado y pruebas de servicios reales siguen como siguiente bloque técnico; no cerrar fases.
+
+## Actualización 0.20.0
+F1 parcial: cargador privado validado con 50 aserciones y factory de ensamblado escrita, sólo lint del factory. Siguiente: autoload explícito/entrypoint de laboratorio, prueba de ensamblado y recorrido HTTP completo con componentes reales, y MariaDB/PHP-FPM/Hostinger. F3/F5/F6 conservan nuevo panel básico, goals sin pagos y notificaciones. No cerrar fases.

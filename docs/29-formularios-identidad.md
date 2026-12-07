@@ -30,3 +30,6 @@ PHP CLI 8.4.24: lint de IdentityForm.php y tests/identity_form.php; 238 asercion
 
 ## Actualización 0.18.0
 IdentityRouter selecciona GET o POST en las rutas compartidas, rechaza cuerpo leído de GET y responde 405 con Allow GET, POST. IdentityEmitter puede emitir el descriptor HTML en SAPI limpio. Smoke local usa formulario sintético; no acredita el recorrido real de autenticación. Mantener pendientes de UX, navegador, bootstrap y hosting.
+
+## Actualización 0.20.0
+IdentityConfig y factory no cambian formularios, CSRF, cookies ni locale. Carga de dependencias y recorrido GET/POST con bootstrap real pendientes; no exponer formularios todavía.

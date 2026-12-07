@@ -67,3 +67,6 @@ Los formularios GET de login/logout no consumen tokens de verificación ni enví
 
 ## Actualización 0.18.0
 No se agregaron rutas de verificación ni entrega. No dirigir tokens de correo al router de login/logout ni ampliar su lista de rutas sin revisar el contrato.
+
+## Actualización 0.20.0
+Sin cambios a emisión/consumo de token ni correo. Claves de identidad no se reutilizan para cifrar outbox, firmar enlaces ni autenticar SMTP. Verify necesita integración propia.

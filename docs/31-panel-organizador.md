@@ -34,3 +34,6 @@ Lista editable de regalos/experiencias deseados, separada de mensajes y buenos d
 ## Aceptación y evidencia
 
 F3: panel, RSVP, mensajes/deseos y permisos; F5: email, agenda, goals, wishlist y editor; gate básico F6. F7 conserva gestión avanzada. DT-057/058/059 abiertas, no sustituir gates previos de identidad, MariaDB, SMTP, Hostinger y 310 plantillas. Probar aislamiento A/B, roles revocados, replay y concurrencia RSVP, dedupe y fallos SMTP, cambios de fecha/zona, visibilidad, límites de importes, moneda, historial y ausencia de cualquier orden/pago generado por goals. Demo sólo fixtures sin email ni RSVP real. PHP 8.4.24: lint de GoalProgress.php y tests/goal_progress.php, 93 aserciones aprobadas y hashes cotejados; 5.050 anteriores no reejecutadas, 5.143 acumuladas. No DB, UI, SMTP ni HTTP nuevos probados. Bootstrap F1 sigue pendiente.
+
+## Actualización 0.20.0
+Sin cambios al panel ni GoalProgress. Bootstrap de login/logout es dependencia de identidad futura, no concede capacidades del organizador. RSVP, mensajes/deseos, emails, agenda, goals sin pagos y wishlist mantienen alcance de lanzamiento; DT-057/058/059 abiertas.
