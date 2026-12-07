@@ -43,6 +43,10 @@ final class IdentityRouter
 {
     public function __construct(private readonly SessionTransport $transport,private readonly IdentityHttp $post) {}
 
+    // The assembled graph contains stores, HMAC keys and a password hash. Never dump it.
+    public function __debugInfo(): array { return ['router'=>'[redacted]']; }
+    public function __serialize(): array { throw new \LogicException('Router cannot be serialized'); }
+
     public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,string $locale,int $now): IdentityWire
     {
         try {

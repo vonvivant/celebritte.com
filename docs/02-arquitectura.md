@@ -85,3 +85,6 @@ Nuevo módulo Event/GoalProgress puro. Propuesta de datos futuros scoped por wor
 
 ## Actualización 0.20.0
 IdentityConfig carga layout privado fijo; IdentityBootstrap::production conecta DatabaseConfig y PdoPasswordSessionStore, assemble compone SessionTransport/AuthThrottle/FileRateLimitStore/PasswordSession/IdentityGateway/IdentityHttp/IdentityRouter. No autoload, entrypoint, migración ni emisión. Assembly sólo lint en esta versión. Ver 32.
+
+## Actualización 0.21.0
+src/identity-runtime.php carga 16 archivos de declaraciones de identidad mediante require_once y orden fijo. No autoload genérico, no IO de secretos ni dispatch al incluir. IdentityBootstrap::assemble ejecutado con store de sesión simulado y resto real. Router protege debug y serialización; production sigue con PDO dedicado y sin fallback. Ver 33.

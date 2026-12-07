@@ -43,3 +43,6 @@ IdentityEmitter conserva cada Set-Cookie por separado en SAPI; verificado con do
 
 ## Actualización 0.20.0
 CSRF key se carga desde csrf.hex de 64 hex minúscula+LF, se convierte a 32 bytes, distinta de quota key y no cero. La generación offline y rotación coordinada siguen siendo requisitos. No altera cookies, TTL o scopes.
+
+## Actualización 0.21.0
+Prueba de composición con SessionTransport real y clave privada cargada: token GET válido atraviesa router POST, token inválido rechaza antes de cuota; login emite dos cookies, logout las limpia después de revocación simulada. Sin prueba de navegador o TLS real.

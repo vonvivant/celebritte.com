@@ -85,3 +85,6 @@ F1 parcial: router y emisor SAPI, 29 aserciones con dobles y 4 escenarios HTTP d
 
 ## Actualización 0.20.0
 F1 parcial: cargador privado validado con 50 aserciones y factory de ensamblado escrita, sólo lint del factory. Siguiente: autoload explícito/entrypoint de laboratorio, prueba de ensamblado y recorrido HTTP completo con componentes reales, y MariaDB/PHP-FPM/Hostinger. F3/F5/F6 conservan nuevo panel básico, goals sin pagos y notificaciones. No cerrar fases.
+
+## Actualización 0.21.0
+F1 parcial: carga reproducible y composición ejecutada con router/CSRF/Argon2id/cuotas reales y sesión simulada. Próximo bloque: recorrido HTTP de laboratorio con estos componentes, entrypoint cerrado por defecto y aprovisionamiento controlado; luego pruebas de MariaDB y Hostinger. Registro/verify/reset, SMTP, OAuth y MFA pendientes. Panel 31 intacto; no cerrar fases.

@@ -70,3 +70,6 @@ Panel exige actor activo y capacidad scoped a evento/workspace; anfitrión no ad
 
 ## Actualización 0.20.0
 Factory de identidad compone login/logout y PDO dedicado; no prueba persistencia ni resuelve actor/roles, no otorga permisos al panel. Sin nuevas tablas ni migraciones.
+
+## Actualización 0.21.0
+IdentityBootstrap::assemble ya ejecutado con store de sesión simulado, no actor persistido ni roles reales. No otorga acceso a workspace/evento; autorización A/B y panel pendientes.

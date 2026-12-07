@@ -47,3 +47,6 @@ IdentityRouter delega POST al adaptador existente. IdentityWire mapea 401 intern
 
 ## Actualización 0.20.0
 IdentityBootstrap::assemble define composición del gateway con SessionTransport, AuthThrottle, store de cuotas local y PasswordSession; factory production usa PDO. Sólo lint del factory, no recorrido ejecutado. No habilitar HTTP.
+
+## Actualización 0.21.0
+Gateway real ejecutado vía bootstrap y router, sin dobles de cuota, CSRF o PasswordSession; único doble es store de cuenta/sesión. Fallo de credencial se mapea a 400 de formulario; fallo de emisión 503 sin cookies. Sin consultas DB ni nuevos endpoints.

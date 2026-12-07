@@ -53,3 +53,6 @@ IdentityRouter y IdentityEmitter preparan despacho y emisión del flujo existent
 
 ## Actualización 0.20.0
 IdentityBootstrap::production usa DatabaseConfig y PdoPasswordSessionStore dedicado, PasswordSession con hash señuelo de IdentityConfig. No se ejecutó factory ni PDO real; no cambiar TTL, idle o revocación sin evidencia.
+
+## Actualización 0.21.0
+IdentityBootstrap::assemble ejecutado con PasswordSession real y store simulado; login/logout a través del router con preauth y cuotas locales reales. Verificado rechazo de emisión fallida sin cookie y revocación antes de limpiar. PdoPasswordSessionStore se declara, no ejecuta consultas; comentario actualizado para distinguir persistencia de transporte HTTP. TTL exacto, idle y revocación real pendientes.

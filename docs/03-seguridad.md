@@ -89,3 +89,6 @@ Panel organizador no equivale a /admin. Autorización por evento en lecturas, mu
 
 ## Actualización 0.20.0
 Nuevo cargador de identidad: ruta real canónica, raíces web/app disjuntas, directorios 0700, archivos 0400/0600 regulares y de propietario consistente, nlink=1, comparación dev/ino, lectura acotada. Claves hex minúscula 32 bytes distintas y no cero, hash señuelo Argon2id actual. No garantiza aleatoriedad, hash de contraseña desconocida, ACL/padres o actor mismo UID; generar offline. Revisar carrera con rename de cuotas y rotación fuera de tráfico. Configuración falla con excepción, sin fallback; el futuro caller debe bloquear y redactar. No se ejecutó bootstrap ni PDO real.
+
+## Actualización 0.21.0
+Integración probada: CSRF previo a cuota, cuota persistida antes de lookup, datos de cuota HMAC, fallo de archivo y emisión sin cookies, revocación previa a limpieza. Carga fija no controlada por request. Router redacta grafo en debug y bloquea serialización; objetos internos aún requieren revisión de redacción independiente, sin garantías ante reflexión o var_export. Ausencia de driver bloquea factory. Sin HTTP de red, DB ni hosting nuevos.

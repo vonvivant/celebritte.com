@@ -57,3 +57,6 @@ Panel organizador: aislamiento por workspace/evento y capacidades; no roles glob
 
 ## Actualización 0.20.0
 IdentityConfig exige directorio canónico privado disjunto de web/app, archivos regulares de propietario consistente, permisos restrictivos, un solo enlace y metadatos coherentes con descriptor abierto. Claves separadas y hash Argon2id de formato/costo actual, no secretos versionados. No acredita entropía real, ACL/padres, UID de FPM ni resistencia a actor local con igual UID; no usar rutas del cliente. Cuotas preexistentes, estado validado al consumir, no reset automático. IdentityBootstrap define producción con PDO dedicado y composición de controles; no ejecutado aún. No abrir rutas hasta pruebas reales; configurar display_errors off y no registrar configuración/objetos. Ver 32.
+
+## Actualización 0.21.0
+La carga fija de declaraciones no deriva paths de clases o solicitudes. El router ensamblado redacta var_dump y bloquea serialize; no garantiza redacción de objetos internos inspeccionados por separado, reflexión o var_export. Prueba real de cuotas locales previas a lookup, estado corrupto fail-closed y CSRF inválido sin consumo. Sin fallback ante ausencia de PDO MySQL. No desplegar ni habilitar rutas antes de validar FPM/TLS/DB/hosting; ver 33.

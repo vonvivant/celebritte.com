@@ -77,3 +77,6 @@ Sin cambios DDL ni secretos. Bootstrap futuro debe configurar SessionTransport, 
 
 ## Actualización 0.20.0
 IdentityConfig añade layout fijo privado separado del archivo DB; realpath canónico disjunto de ambas raíces, archivos acotados y dueño consistente, claves y hash validado. No crea ni repara estado de cuotas. IdentityBootstrap::production compone DatabaseConfig::connect y PdoPasswordSessionStore; sin ejecución real. DDL 001 intacto. Ver 32.
+
+## Actualización 0.21.0
+Carga fija y composición ejecutadas, 50 regresiones de IdentityConfig aprobadas. Factory production con driver ausente bloquea antes de conexión; no se probó MariaDB. No tocar 001 ni ledger.

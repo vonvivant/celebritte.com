@@ -65,3 +65,6 @@ Los goals del evento (recaudación declarada, valor de tarjeta de casamiento y r
 
 ## Actualización 0.20.0
 Las claves CSRF y cuotas del bootstrap son exclusivas de identidad; no reutilizar para Mercado Pago. Goals manuales y billing siguen separados. Sin cambios de pagos.
+
+## Actualización 0.21.0
+Sin cambios a billing ni Mercado Pago. La carga de identidad no incorpora rutas de pago o webhooks. Goals manuales del organizador siguen sin cobros.

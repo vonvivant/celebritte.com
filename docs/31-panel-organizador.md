@@ -37,3 +37,6 @@ F3: panel, RSVP, mensajes/deseos y permisos; F5: email, agenda, goals, wishlist 
 
 ## Actualización 0.20.0
 Sin cambios al panel ni GoalProgress. Bootstrap de login/logout es dependencia de identidad futura, no concede capacidades del organizador. RSVP, mensajes/deseos, emails, agenda, goals sin pagos y wishlist mantienen alcance de lanzamiento; DT-057/058/059 abiertas.
+
+## Actualización 0.21.0
+Sin cambios al panel ni GoalProgress. El bootstrap de identidad ya fue ejecutado con store simulado, pero no concede autorización del panel ni acredita persistencia. Se mantienen RSVP, mensajes, deseos, notificaciones email, cronograma, goals manuales sin pagos y wishlist como requisitos de lanzamiento. DT-057/058/059 abiertas.

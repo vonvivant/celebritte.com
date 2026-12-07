@@ -80,3 +80,6 @@ Panel y RSVP, bandeja, metas privadas, invitados y notificaciones fuera de sitem
 
 ## Actualización 0.20.0
 Configuración privada y archivos de cuotas fuera de raíces públicas/aplicación; no exponer por rutas, sitemaps, previews, errores ni logs. Sin cambios en ShareMetadata o páginas SEO.
+
+## Actualización 0.21.0
+Sin cambios a SEO, OG o sitemap. El cargador y configuración de identidad no son rutas públicas; preservar no-store/noindex en autenticación y exclusión de secretos y panel privado.

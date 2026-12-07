@@ -54,3 +54,6 @@ Sin cambios al reset ni sus tokens. Router de identidad aún no admite rutas de 
 
 ## Actualización 0.20.0
 Sin cambios a recuperación. El hash señuelo de login no es credencial de reset; mantener flujos, cuotas y secretos separados. Reset HTTP/SMTP pendientes.
+
+## Actualización 0.21.0
+Sin cambios al servicio de recuperación ni a su entrega. El cargador sólo ensambla login/logout; reset requiere integración específica y pruebas transaccionales reales.

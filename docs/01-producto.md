@@ -80,3 +80,6 @@ Requisito nuevo de producto: panel privado por cada evento, con dashboard de RSV
 
 ## Actualización 0.20.0
 Avance interno F1 en configuración y ensamblado de login/logout; sin UI o ruta pública nueva. Panel organizador, notificaciones, cronograma, goals sin cobro y wishlist siguen requisitos de lanzamiento pendientes de integración, no se modificó GoalProgress. Sin cambios comerciales.
+
+## Actualización 0.21.0
+Bootstrap de login/logout probado internamente con persistencia de sesión simulada. No hay rutas públicas nuevas ni cambios comerciales. Se conservan el panel del organizador, notificaciones, agenda, goals sin cobro, wishlist y catálogo de lanzamiento.

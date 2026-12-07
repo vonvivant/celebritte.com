@@ -82,3 +82,6 @@ Sin cambios al runner, ledger ni migración 001. No se ejecutaron SQL ni pruebas
 
 ## Actualización 0.20.0
 IdentityBootstrap no ejecuta migraciones ni repara schema; presupone 001 validada y cuenta runtime separada. No se ejecutó SQL ni runner. Gates de DB real permanecen.
+
+## Actualización 0.21.0
+Sin cambios al runner, ledger ni 001. El bootstrap ejecutado con store simulado no ejecuta migraciones ni SQL. Pruebas de estructura, lock y restauración reales siguen pendientes.

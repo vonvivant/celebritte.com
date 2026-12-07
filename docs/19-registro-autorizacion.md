@@ -64,3 +64,6 @@ Router sólo admite login/logout; registro y resolución de actor no se exponen.
 
 ## Actualización 0.20.0
 Configuración y factory sólo para login/logout. Registro requiere ensamblado propio, CSRF y cuotas antes de hash, verificación y permisos persistentes. No se modificó Registration.
+
+## Actualización 0.21.0
+El cargador declara Registration y EmailKey por la dependencia de normalización de login; no llama Registration::register ni activa rutas de alta. Registro público, CSRF/cuotas previas, verificación y autorización persistente siguen pendientes.

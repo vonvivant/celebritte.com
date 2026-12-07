@@ -107,3 +107,6 @@ Agregar bloques opcionales Cronograma y Wishlist a la invitación (visibilidad e
 
 ## Actualización 0.20.0
 Bootstrap de identidad no implementa Studio, panel del organizador, tarjetas o catálogo. Conserva las 310 plantillas y los bloques de agenda/wishlist previstos.
+
+## Actualización 0.21.0
+Identidad ensamblada internamente, sin acceso a Studio o editor. Los 310 diseños, agenda, wishlist y tarjetas mantienen alcance; no hay plantillas nuevas.

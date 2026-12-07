@@ -69,3 +69,6 @@ Panel y email futuro requieren MariaDB, cron/outbox, cuotas SMTP y secretos fuer
 
 ## Actualización 0.20.0
 Validar directorio privado absoluto real disjunto de web/app, UID propietario consistente con FPM, modos 0700/0400/0600, ACL/padres, cuota local y permisos de rename. Configuración DB separada. IdentityBootstrap usa PDO dedicado; falta probar PHP 8.5, PDO MySQL, FPM y hosting. No copiar archivos privados o fixtures a webroot; ver 32.
+
+## Actualización 0.21.0
+El cargador de identidad utiliza paths fijos relativos al código; no instalar fixtures en webroot. Pruebas CLI de filesystem local, no FPM ni Hostinger; validar PHP 8.5, PDO MySQL, configuración privada, permisos efectivos y emisión SAPI antes de habilitar.

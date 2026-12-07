@@ -63,3 +63,6 @@ Panel de organizador privado e independiente de invitación publicada. RSVP/dese
 
 ## Actualización 0.20.0
 Bootstrap sólo ensambla identidad; no autoriza publicación, media, invitaciones, panel o goals. Revalidar actor/capacidad/evento por separado. Sin cambios a Policy.
+
+## Actualización 0.21.0
+Bootstrap probado no concede permisos sobre publicación, invitaciones, media o panel. Sesión e identidad siguen separadas de autorización y derechos por evento.

@@ -78,3 +78,6 @@ Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y n
 
 ## Actualización 0.20.0
 0.20.0: layout privado canónico fijo, csrf.hex y quota.hex con 64 hex minúscula+LF, dummy.hash Argon2id actual+LF, quotas/ preaprovisionado, directorios 0700 y archivos 0400/0600; dueño consistente, nlink=1. Claves distintas no cero, entropía generada fuera de request. Factory PDO dedicado y assemble explícito para lab, sin fallback. No autoload ni ruta pública. Decisiones técnicas provisionales pendientes de aceptación hosting.
+
+## Actualización 0.21.0
+0.21.0: carga explícita fija de 16 archivos, no autoload por nombre ni Composer requerido para identidad actual; usar require_once desde código confiable. Protege grafo de router en var_dump/serialize; no garantizar redacción independiente de todos los objetos. Factory production no sustituye PDO por dobles. Sin cambios comerciales.

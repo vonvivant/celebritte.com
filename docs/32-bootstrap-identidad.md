@@ -29,3 +29,6 @@ IdentityBootstrap::production recibe IdentityConfig y DatabaseConfig validados, 
 ## Evidencia y pendientes
 
 PHP CLI 8.4.24: lint de IdentityConfig.php, IdentityBootstrap.php y tests/identity_config.php; 50 aserciones nuevas aprobadas usando Credentials real y archivos temporales. Casos: éxito, rutas/solapamiento, formato de claves y duplicación, dummy incompatible, modos, ausencia/symlink/hardlink, tamaños, debug/serialize, cuotas no reparadas. Hashes Git de archivos nuevos y Credentials cotejados. 5.143 aserciones históricas no reejecutadas, 5.193 acumuladas. No prueba de ensamblado, PDO MySQL, MariaDB, HTTP, TLS, FPM ni hosting. Factory sólo lint. DT-060/061 abiertas junto con DT-027/044/046/050/055 y anteriores. Próximo: carga reproducible de dependencias y prueba de composición real con store de laboratorio, provisionamiento seguro, entrypoint restringido, pruebas HTTP y motor real. Sin despliegue.
+
+## Actualización 0.21.0
+Avance 0.21.0: carga fija de 16 archivos mediante src/identity-runtime.php, ejecución de IdentityBootstrap::assemble con store de sesión simulado y resto real. 23 aserciones nuevas, 50 regresiones de configuración. Se verificó fallo de production() por ausencia de PDO MySQL sin fallback; no se probó conexión real. Router redactado en debug; revisar objetos internos. Ver 33. No habilitar rutas.

@@ -70,3 +70,6 @@ No se agregaron rutas de verificación ni entrega. No dirigir tokens de correo a
 
 ## Actualización 0.20.0
 Sin cambios a emisión/consumo de token ni correo. Claves de identidad no se reutilizan para cifrar outbox, firmar enlaces ni autenticar SMTP. Verify necesita integración propia.
+
+## Actualización 0.21.0
+No se añadió carga o ejecución del servicio de verificación ni entrega de correo. El bootstrap de login/logout conserva ámbito separado; no reutilizar sus claves para entrega de tokens.

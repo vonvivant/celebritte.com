@@ -75,3 +75,6 @@ Nuevo mini panel /app/eventos/{id} por evento, independiente de /admin: dashboar
 
 ## Actualización 0.20.0
 Configuración privada de identidad pertenece a operaciones, no a /admin ni panel del organizador. No permitir editar claves, hash señuelo o archivos de cuotas desde UI; no mostrar rutas/secretos. El panel 31 y sus permisos permanecen pendientes.
+
+## Actualización 0.21.0
+La composición de identidad no habilita /admin ni panel organizador. No exponer el grafo del router ni sus stores/secretos en soporte o telemetría. Permisos y MFA separados permanecen pendientes.

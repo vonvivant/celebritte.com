@@ -1,0 +1,34 @@
+# 33 — Carga reproducible e integración del bootstrap
+
+Estado 0.21.0: carga fija y composición de identidad ejecutada en CLI. Sin front controller, HTTP de red nuevo, persistencia de sesiones real ni despliegue.
+
+## Carga de declaraciones
+
+El código confiable puede cargar src/identity-runtime.php mediante require_once. El archivo declara una lista fija y ordenada de 16 archivos del ámbito de login/logout. Algunas declaraciones agrupan interfaces y clases, por lo que no se usa un autoload basado en nombre de clase. No recibe rutas del cliente, no abre conexiones, no carga secretos ni despacha HTTP. No es un punto de entrada público ni un cargador general de toda la aplicación. Mantener el código y tests fuera de webroot. No mezclar versiones de archivos o redefiniciones de símbolos en el mismo proceso.
+
+IdentityBootstrap::assemble recibe IdentityConfig y PasswordSessionStore explícito; utiliza SessionTransport, AuthThrottle, FileRateLimitStore, PasswordSession, IdentityGateway, IdentityHttp e IdentityRouter reales. En runtime sólo production() debe crear el store PDO dedicado a partir de DatabaseConfig; no adoptar la inyección de un doble ni fallback cuando falte el driver o falle conexión. El futuro entrypoint debe manejar errores de arranque sin secretos y sin reintentos ciegos.
+
+## Protección de depuración
+
+IdentityRouter añade __debugInfo redactado y __serialize que rechaza serialización. Su grafo incluye claves HMAC, hash señuelo, configuración y stores; nunca volcarlo en logs o soporte. El control no acredita que todas las dependencias sean seguras si se inspeccionan directamente y no protege reflexión, var_export o memoria. Mantener DT-046 abierta, revisar objetos sensibles de forma independiente y argumentos de excepciones, display_errors, logs y telemetría. El comentario de PdoPasswordSessionStore distingue persistencia de transporte HTTP ya preparado. No se cambió su SQL.
+
+## Evidencia reproducible
+
+PHP CLI 8.4.24. Ejecutar php tests/identity_bootstrap.php y php tests/identity_config.php. Se reconstruyeron archivos del remoto con hashes Git cotejados; lint de los 19 archivos PHP del conjunto local aprobado. 23 aserciones nuevas y 50 regresiones aprobadas (73 en esta intervención). Las restantes 5.143 aserciones son históricas no reejecutadas; total acumulado 5.216, no corrida integral.
+
+Pruebas:
+- Carga repetida require_once sin salida, interfaces y clases declaradas.
+- Archivos de configuración temporales, claves aleatorias y hash Argon2id sintético.
+- Formulario GET de login sin lookup ni cambio de cuotas; POST con CSRF inválido no llega a cuotas ni lookup.
+- Estado de cuotas corrupto devuelve 503 sin consultar cuenta, sin cookie y sin alterar estado.
+- POST de contraseña incorrecta devuelve 400; cuota real persistida antes de lookup; HMAC de cuenta normalizada cotejado, sin IP ni email crudos en estado.
+- Ensamblar nuevamente con configuración y cuotas existentes; fallo simulado de emisión devuelve 503 sin cookie; login correcto emite sesión nueva y limpia preauth.
+- GET de logout sin revocación, POST revoca en store simulado y devuelve dos cookies de limpieza.
+- Redacción del router y bloqueo de serialización.
+- Factory production sin PDO MySQL rechaza arranque sin fallback. El caso de driver ausente se omite explícitamente si PDO MySQL está instalado, sin intentar conexión.
+
+Los componentes son reales excepto store de cuentas/sesiones, que reside en memoria. El contexto HTTPS y streams son sintéticos, no tráfico de red ni prueba de navegador. No hay conexión PDO real, ni validación MariaDB, TLS, PHP-FPM, Hostinger, carga o concurrencia de servidor. La reparación deliberada de quota.json corrupto en el test es sólo de fixture local; runtime no debe reparar o resetear cuotas automáticamente.
+
+## Siguiente gate
+
+Recorrido HTTP de laboratorio con componentes ensamblados y persistencia de sesión de laboratorio, aislado de runtime y sin exposición pública; luego entrypoint cerrado por defecto, provisionamiento reproducible, conexión MariaDB real, validación schema, TLS/Host/peer, PHP-FPM/Hostinger y navegador. Revisar ciclo de vida de sesión y redacción de todos los objetos. Registro, verificación, reset, outbox/SMTP, OAuth y MFA pendientes. DT-043/044/046/055/060/061 siguen abiertas. Panel organizador y prestaciones de lanzamiento sin cambios. No desplegar.

@@ -26,3 +26,6 @@ PHP 8.4.24. Lint de IdentityRouter.php y tests/identity_router.php. Ejecutar php
 
 ## Actualización 0.20.0
 IdentityBootstrap define ensamblado del router con configuración privada y PDO dedicado; no invoca route() ni IdentityEmitter. Factory sólo lint, falta autoload, entrada y pruebas completas de laboratorio antes de uso real. Ver 32.
+
+## Actualización 0.21.0
+Router ejecutado con grafo real de componentes, salvo persistencia de sesiones. Añadidos __debugInfo y __serialize para redactar el grafo y bloquear serialización. Esto no protege objetos internos inspeccionados individualmente. No se reejecutó smoke SAPI; el nuevo recorrido usa streams sintéticos.

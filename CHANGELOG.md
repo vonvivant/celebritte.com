@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.0 — 2026-12-07
+- Carga fija de dependencias de identidad y prueba ejecutable del bootstrap con cuotas reales locales y persistencia de sesión simulada.
+- Redacción del router y bloqueo de serialize; comentario del adaptador PDO actualizado.
+- 23 aserciones nuevas y 50 de configuración reejecutadas, 73 aprobadas; falta PDO MySQL real, entrypoint y hosting. Sin despliegue.
+
 ## 0.20.0 — 2026-12-07
 - IdentityConfig: layout privado fijo, claves separadas, validación de permisos/rutas/archivos/hash señuelo; 50 aserciones aprobadas.
 - IdentityBootstrap: factory PDO y ensamblado de identidad definidos, lint aprobado; no ejecutados por falta de integración y PDO MySQL.

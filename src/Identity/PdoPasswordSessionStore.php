@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Celebritte\Identity;
 
-/** Experimental 001 adapter; no idle expiry, MFA, OAuth or HTTP cookie transport yet. */
+/** Experimental 001 persistence adapter; HTTP cookie transport is handled separately. No idle expiry, MFA or OAuth. */
 final class PdoPasswordSessionStore implements PasswordSessionStore
 {
     public function __construct(private readonly \PDO $pdo)

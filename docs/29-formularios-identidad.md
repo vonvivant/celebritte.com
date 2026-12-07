@@ -33,3 +33,6 @@ IdentityRouter selecciona GET o POST en las rutas compartidas, rechaza cuerpo le
 
 ## Actualización 0.20.0
 IdentityConfig y factory no cambian formularios, CSRF, cookies ni locale. Carga de dependencias y recorrido GET/POST con bootstrap real pendientes; no exponer formularios todavía.
+
+## Actualización 0.21.0
+Recorrido GET→POST de login/logout en español ejecutado desde el bootstrap con claves privadas temporales, CSRF y cuotas locales reales. No se probó navegación real ni se modificaron las traducciones o el diseño. Continúan pendientes UX y cookies de múltiples pestañas.

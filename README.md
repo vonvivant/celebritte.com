@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.20.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
+**Versión 0.21.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -39,6 +39,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Router y emisión de identidad](docs/30-router-emision-identidad.md)
 - [Panel del organizador](docs/31-panel-organizador.md)
 - [Bootstrap de identidad](docs/32-bootstrap-identidad.md)
+- [Integración del bootstrap](docs/33-integracion-bootstrap.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -109,3 +110,6 @@ Nuevo requisito: mini panel privado por evento para anfitrión y colaboradores a
 
 ## Actualización 0.20.0
 F1: IdentityConfig carga claves separadas CSRF/cuotas y hash señuelo desde archivos privados de formato fijo; IdentityBootstrap define ensamblado del router con store de sesión inyectable y factory PDO real. 50 aserciones nuevas de configuración aprobadas en PHP 8.4.24; 5.143 históricas no reejecutadas (5.193 acumuladas). Lint del ensamblado aprobado, no ejecutado; sin PDO MySQL, front controller, HTTP real ni despliegue. Ver docs/32-bootstrap-identidad.md. El panel organizador conserva el contrato 31.
+
+## Actualización 0.21.0
+F1: src/identity-runtime.php carga declaraciones de identidad en orden fijo, sin secretos ni dispatch. IdentityBootstrap::assemble probado con componentes reales, cuotas locales y store de sesión simulado. Router redacta debug y bloquea serialize. 23 aserciones nuevas y 50 regresiones de configuración aprobadas (73 ejecutadas; 5.216 acumuladas). Factory production rechaza ausencia de PDO MySQL, no se probó conexión real. Sin entrypoint, HTTP de red nuevo ni despliegue. Ver docs/33-integracion-bootstrap.md.

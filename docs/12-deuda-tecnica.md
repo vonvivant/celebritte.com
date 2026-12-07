@@ -206,3 +206,6 @@ DT-027/044/046/050/055 avanzan con cargador y factory definidos, 50 pruebas de c
 | DT-061 | P0 | Ensamblado ejecutable y bootstrap HTTP | Carga reproducible de dependencias, prueba factory con store de laboratorio y PDO real, contexto confiable, errores de arranque fail-closed, entrypoint y recorrido HTTP, integración Hostinger sin fixtures públicos |
 
 Total: 61 tareas registradas. 50 nuevas aserciones de configuración aprobadas, ningún bloqueante cerrado. Ver 32.
+
+## Actualización 0.21.0
+DT-061 avanza: carga fija y assemble ejecutado con store de sesión simulado, componentes restantes reales. DT-043/044/046/055/060 avanzan con integración y redacción superior; no cerrar hasta evidencia real de hosting/DB/HTTP y aprovisionamiento. Se mantiene DT-046 para redacción de todos los objetos sensibles, errores, logs y argumentos, no sólo router. DT-057/058/059 del panel sin cambios. Total: 61 tareas registradas; 23 aserciones nuevas y 50 regresiones aprobadas, sin cierre de P0 ni alta redundante. Ver 33.

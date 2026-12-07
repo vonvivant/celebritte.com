@@ -56,3 +56,6 @@ El router delega POST a IdentityHttp y no añade caminos alternativos de login. 
 
 ## Actualización 0.20.0
 IdentityConfig exige quota.hex separado de CSRF y directorio quotas preaprovisionado, archivos presentes y privados, mismo UID propietario. Inspecciona metadatos/longitud; no lee/valida contenido de cuota ni toma lock, eso corresponde a FileRateLimitStore al consumir. No reparar o inicializar automáticamente. Validar carreras de rename, rotación y FS real. Ver 32.
+
+## Actualización 0.21.0
+Integración de FileRateLimitStore real en bootstrap: cuota persistida antes de lookup, HMAC del email normalizado cotejado, sin IP/email crudos; estado corrupto devuelve 503 sin lookup y permanece intacto. El fixture se repara explícitamente sólo en laboratorio. No prueba FPM, cargas, disco lleno ni concurrencia en hosting.

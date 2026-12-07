@@ -49,3 +49,6 @@ El valor/costo de tarjeta de casamiento en goals es referencia manual de planifi
 
 ## Actualización 0.20.0
 Sin cambios a Sharing ni goals. Bootstrap no concede acceso a tarjetas, QR, calendario o media privada; rutas y permisos propios siguen pendientes.
+
+## Actualización 0.21.0
+Sin cambios al módulo Sharing. Identidad ensamblada no concede acceso a tarjetas privadas, exportaciones, calendarios o media. Gate de permisos y prestaciones de lanzamiento intacto.

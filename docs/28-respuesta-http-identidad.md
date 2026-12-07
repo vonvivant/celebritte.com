@@ -35,3 +35,6 @@ IdentityWire unifica descriptores GET/POST y mapea 401 interno a 400 sin modific
 
 ## Actualización 0.20.0
 Factory privado prepara IdentityHttp, pero no emite respuestas ni traduce fallos de arranque. Entrypoint futuro debe bloquear ante error de configuración antes de operación, con respuesta genérica y sin trazas sensibles. Sin nuevas pruebas HTTP.
+
+## Actualización 0.21.0
+La composición mediante IdentityBootstrap ejecuta IdentityHttp y genera descriptores reales de login/logout, con persistencia de sesión simulada. Se comprobó ausencia de cookies ante errores y dos cookies en éxito. Sin nueva emisión SAPI o tráfico HTTP de red.

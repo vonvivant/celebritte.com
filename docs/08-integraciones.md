@@ -66,3 +66,6 @@ Nuevo flujo de email al organizador por cada confirmación/cambio RSVP, mensaje,
 
 ## Actualización 0.20.0
 Bootstrap configura únicamente identidad de contraseña; sin SMTP/outbox, notificaciones del organizador, OAuth, QR o calendarios. Cada integración conserva claves y contratos propios.
+
+## Actualización 0.21.0
+Sin cambios a Remember/SMTP, calendario, OAuth o pagos; el cargador de identidad sólo declara componentes de login/logout. Los futuros jobs conservan configuración y permisos propios.
