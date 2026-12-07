@@ -185,3 +185,14 @@ DT-047/050/051/053 avanzan con router y emisor SAPI probado en loopback con dobl
 | DT-056 | P0 | Emisión terminal y compatibilidad de servidor | Verificar contexto limpio, output buffering/compresión, cabeceras automáticas y cookies, pérdida de respuesta tras commit, semántica y mensajes 400/429/503, no logs sensibles, pruebas reales en hosting |
 
 Total: 56 tareas registradas. 29 nuevas aserciones y 4 escenarios sintéticos HTTP aprobados; ningún bloqueante cerrado. Ver 30.
+
+## Actualización 0.19.0
+Nuevo alcance de panel organizador; GoalProgress es cálculo puro, no cierra persistencia ni seguridad. DT-055/056 continúan abiertas; no se avanzó con bootstrap en esta intervención.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-057 | P0 | Panel, RSVP y bandeja por evento | Permisos A/B, conteos por persona, acompañantes, cambios/duplicados, lectura/moderación, privacidad, exportación y UI |
+| DT-058 | P0 | Notificaciones al organizador | Outbox durable, email verificado, preferencias y destinos autorizados, dedupe, retry, no fuga de PII, SMTP real ES/EN/PT y pruebas de abuso |
+| DT-059 | P0 | Cronograma, goals y wishlist | CRUD versionado y permisos, zonas horarias y visibilidad, montos minor-unit y moneda válida, edición manual auditada, estados, UI responsive y tests de aislamiento; sin órdenes ni pagos |
+
+Total: 59 tareas registradas. 93 aserciones nuevas aprobadas, sin cierre de bloqueantes. Ver 31.

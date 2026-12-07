@@ -51,3 +51,6 @@ IdentityForm sólo genera descriptores GET de rutas exactas en contexto directo 
 
 ## Actualización 0.18.0
 IdentityRouter admite sólo dos rutas exactas con HTTPS/host canónicos, GET/POST, GET sin cuerpo leído y POST delegado al parser existente. IdentityEmitter exige contexto de salida limpio, lista permitida de headers, ausencia de controles y longitud coherente; conserva Set-Cookie por separado. Rechaza output buffering activo. No confiar en variables de cliente ni montar fixtures en webroot. Las pruebas SAPI de loopback utilizan contexto y respuestas sintéticos, no prueban TLS, autenticación, PHP-FPM o servidor real. No reintentar mutaciones ante pérdida de respuesta. Ver 30.
+
+## Actualización 0.19.0
+Panel organizador: aislamiento por workspace/evento y capacidades; no roles globales por ser dueño. Bandeja/RSVP/objetivos privados por defecto, deseos moderados, wishlist opt-in. Email a destinatario organizador verificado y revalidado, contenido mínimo y enlace autenticado sin token; impedir IDOR, spam, fuga en OG/cache y CSV injection. GoalProgress sólo cálculo, no autorización ni finanzas. Sin UI/DB/SMTP implementados.

@@ -43,3 +43,6 @@ Sin cambios a Sharing, QR, meta tags ni calendario. Los formularios de identidad
 
 ## Actualización 0.18.0
 Sin cambios al módulo Sharing. Las rutas de QR, tarjetas, OG y calendarios no pertenecen al router de identidad; necesitan autorización, cache y emisión específicas. No se reejecutó sharing.
+
+## Actualización 0.19.0
+El valor/costo de tarjeta de casamiento en goals es referencia manual de planificación, independiente de la tarjeta digital/física exportable y de su costo de impresión. No añade checkout, obligación de pago ni enlace de cobro. Cronograma podrá complementar calendario con actividades autorizadas; no publicar datos privados. Ver 31.

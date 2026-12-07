@@ -79,3 +79,6 @@ IdentityForm es descriptor GET con status, headers y cuerpo HTML; reutiliza Sess
 
 ## Actualización 0.18.0
 IdentityRouter coordina IdentityForm (GET) e IdentityHttp (POST) en IdentityWire; IdentityEmitter es adaptador terminal SAPI, no front controller. No abre conexión DB ni carga secretos. Los tests de contrato usan dobles aislados y smoke local separado. Ver 30.
+
+## Actualización 0.19.0
+Nuevo módulo Event/GoalProgress puro. Propuesta de datos futuros scoped por workspace/evento: RSVP y personas, mensajes/deseos, estado de lectura/moderación, agenda, goals/ajustes versionados, wishlist y outbox de notificación. No modificar DDL 001 ni crear tablas hasta migración revisada. Persistir moneda y unidades menores, no floats; separar completamente de órdenes y conciliación MP. Rutas privadas /app/eventos/{id} y subrutas requieren actor, membresía y capacidad. Ver 31.

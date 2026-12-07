@@ -83,3 +83,6 @@ Formularios GET exactos login/logout, modo directo HTTPS, IP válida, sin cuerpo
 
 ## Actualización 0.18.0
 Router rechaza host/TLS no canónicos, rutas y métodos no permitidos; GET lee un byte para detectar cuerpo. Los validadores existentes conservan controles adicionales. Emisor exige headers_sent falso, headers_list vacío y ob_get_level cero, lista de cabeceras y longitud válida, Set-Cookie separado. No garantiza framing anterior a PHP, TLS real, ni atomicidad entre persistencia y respuesta. 401 interno se traduce a 400 de formulario, sin challenge artificial; revisar UX y antienumeración. No desplegar ni exponer fixtures.
+
+## Actualización 0.19.0
+Panel organizador no equivale a /admin. Autorización por evento en lecturas, mutaciones, filtros, exports y jobs; verificar actor activo, membresía y capacidad, revocación y concurrencia. RSVP y mensajes privados no indexables; buenos deseos publicados sólo tras opt-in y moderación; wishlist visibilidad explícita. Notificación transaccional deduplicada, revalidar destinatario/permiso antes de envío; no exponer PII o contenido sensible en email por defecto. CSRF, rate limiting, escaping, moderación, retención y export CSV seguro pendientes. GoalProgress valida límites y sintaxis de moneda únicamente, no verifica permisos.

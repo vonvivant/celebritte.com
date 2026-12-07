@@ -1,0 +1,36 @@
+# 31 — Panel privado del organizador
+
+Estado 0.19.0: requisito de producto y contrato de implementación; núcleo GoalProgress implementado y probado. No existe aún UI, persistencia del panel, SMTP ni rutas activas. No desplegar.
+
+## Acceso y navegación
+
+Cada evento de un mismo anfitrión tiene panel privado propio en /app/eventos/{id}. No es /admin, ni concede privilegios globales. El dueño activo y verificado administra su evento; colaboradores sólo con membresía activa y capacidad explícita para invitados, mensajes, agenda, objetivos o wishlist. Permisos por evento y workspace en cada lectura, modificación, exportación y job. No confiar en IDs, contadores, roles o flags del cliente. Proteger con sesión, CSRF, cuotas, revalidación y pruebas A/B. No indexar, cachear públicamente ni exponer PII en OG/sitemap.
+
+## Dashboard y bandeja
+
+Dashboard muestra personas invitadas, confirmadas (incluidos acompañantes autorizados), rechazadas y pendientes; distinguir personas de invitaciones/familias y no duplicar acompañantes por reenvío o reintento. RSVP admite cambio de estado, cupos y fecha de respuesta; revalidar permisos/cupo y deduplicar en transacción. Los datos de contacto y preferencias alimentarias son privados y minimizados. Bandeja interna con mensajes privados y buenos deseos en categorías distintas, fecha, no leídos, búsqueda/filtros, moderación, estados de archivo y borrado según retención. Deseos sólo visibles a invitados si el anfitrión opta por ello, existe autorización y moderación aprobada; mensajes privados nunca publicados automáticamente. Exportaciones autorizadas y CSV seguro. Evitar spam, contenido activo e IDOR.
+
+## Notificaciones
+
+Por cada confirmación, cambio de RSVP, mensaje, deseo y notificación relevante, crear evento interno durable y una notificación por email al organizador. Destino por defecto: correo verificado del dueño; colaboradores/destinos adicionales sólo con autorización y verificación explícitas. No permitir que invitado elija destinatario. Outbox atómico con escritura de origen y dedupe por evento/ocurrencia/destinatario; revalidar permiso, estado, destino y supresión antes de despachar. Plantillas ES/EN/PT, asunto y cuerpo con información mínima, sin secretos ni texto privado por defecto, enlace al panel autenticado. No enviar contraseña, bearer o credencial de invitado. SMTP con retry limitado, lease, alertas, estado ambiguo separado y métricas honestas; fallo de email no elimina RSVP ni bandeja. Evitar bombardear al organizador mediante límites de ingreso y políticas de agrupación sólo si éste las elige; por defecto se notifica cada evento válido. No mezclar notificación con correo comercial o invitaciones Remember. Sin envío real todavía.
+
+## Cronograma
+
+CRUD de actividades con título, descripción, fecha/hora de inicio y fin, ubicación opcional, orden y visibilidad (privado organizador por defecto, invitados autorizados opcionalmente). Zona IANA y timestamps UTC; admitir cambio de día, actividades simultáneas y señalar conflictos sin bloquearlos arbitrariamente. Versiones y revisión publicada coherentes con cambios del evento; no publicar datos privados ni revelar agenda por cache/ICS. Bloque opcional en editor; distinguir cronograma para invitados de tareas internas. Validación y persistencia pendientes.
+
+## Goals sin pagos
+
+- Asistencia: objetivo de personas editable por organizador, actual derivado de personas confirmadas y acompañantes autorizados desde RSVP persistido; correcciones auditadas al registro de asistencia, no inventar asistentes mediante el cálculo.
+- Recaudación: meta e importe acumulado declarado manualmente por anfitrión; faltante, excedente y barra. No afirmar que el dinero fue recibido o verificado por Celebritte.
+- Casamientos: valor de referencia por tarjeta y cantidad (unidad configurable: persona/tarjeta/familia), total estimado y monto cubierto declarado. Es un objetivo informativo, no monto debido por invitado. Separar valor de referencia de aporte de costo de impresión de tarjetas físicas; presupuesto de impresión futuro con cantidades y costos propios. No sumar automáticamente goals para evitar doble conteo. No solicitar dinero ni habilitar pago.
+- Goals privados por defecto. Cualquier visualización voluntaria para invitados requiere consentimiento/visibilidad explícitos y datos agregados; no exponer importes por persona. La cuenta organizadora puede actualizar metas y valores declarados con historial actor/fecha/versión y control de concurrencia. No existe checkout, pedido, cartera, saldo, deuda, pago, comisión, transferencia, recaudación efectiva ni integración Mercado Pago por goals. Billing de Celebritte permanece separado.
+
+GoalProgress::guests, fundraising y weddingCards son cálculos puros sobre datos confiables, no permisos ni persistencia. Enteros no negativos; objetivo positivo o null deshabilitado, tarjeta con producto cero deshabilita meta. Máximo provisional 1.000.000 personas/unidades y 1.000.000.000.000 unidades monetarias menores; validar producto antes de multiplicar, PHP 64 bits requerido. Código de moneda de tres mayúsculas: sintaxis únicamente; futuro caller valida moneda soportada, exponente y formato locale. Sin conversión monetaria ni float. Devuelve objetivo, actual, faltante, excedente, basisPoints truncados y acotados 0–10000; ausencia de objetivo retorna null para progreso/faltante/excedente. No se deducen importes entre metas.
+
+## Wishlist
+
+Lista editable de regalos/experiencias deseados, separada de mensajes y buenos deseos escritos: nombre, descripción, imagen autorizada, cantidad, prioridad, enlace externo opcional validado y estados deseado/reservado/recibido. Propietario controla visibilidad privada o para invitados. Reservas por invitado son una extensión propuesta con validación de cupo y concurrencia; no revelar identidad del reservante salvo permiso. No pagos, compra ni marketplace. No usar URL externa arbitraria como fetch del servidor. Moderación, accesibilidad e i18n.
+
+## Aceptación y evidencia
+
+F3: panel, RSVP, mensajes/deseos y permisos; F5: email, agenda, goals, wishlist y editor; gate básico F6. F7 conserva gestión avanzada. DT-057/058/059 abiertas, no sustituir gates previos de identidad, MariaDB, SMTP, Hostinger y 310 plantillas. Probar aislamiento A/B, roles revocados, replay y concurrencia RSVP, dedupe y fallos SMTP, cambios de fecha/zona, visibilidad, límites de importes, moneda, historial y ausencia de cualquier orden/pago generado por goals. Demo sólo fixtures sin email ni RSVP real. PHP 8.4.24: lint de GoalProgress.php y tests/goal_progress.php, 93 aserciones aprobadas y hashes cotejados; 5.050 anteriores no reejecutadas, 5.143 acumuladas. No DB, UI, SMTP ni HTTP nuevos probados. Bootstrap F1 sigue pendiente.

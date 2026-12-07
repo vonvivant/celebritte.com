@@ -57,3 +57,6 @@ Formularios GET no autentican ni autorizan eventos. El POST conserva controles d
 
 ## Actualización 0.18.0
 Router exclusivo de identidad, no concede autorización de publicación o grants; eventos, media y exportaciones necesitan routers y permisos específicos. Policy intacta.
+
+## Actualización 0.19.0
+Panel de organizador privado e independiente de invitación publicada. RSVP/deseos de invitados requieren acceso autorizado y estado elegible; la bandeja, lista de invitados y objetivos económicos nunca se incluyen automáticamente en revisión pública. Cronograma/wishlist y deseos moderados sólo con visibilidad aprobada; revalidar Policy y permisos en acceso y jobs.

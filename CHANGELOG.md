@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.0 — 2026-12-07
+- Contrato de panel organizador por evento: RSVP, mensajes, deseos, email de notificación, cronograma, objetivos manuales y wishlist.
+- GoalProgress implementado y 93 aserciones nuevas aprobadas; sin procesamiento de dinero ni datos persistentes.
+- Ruta de vuelo, documentación de módulos afectados y deuda técnica actualizadas; sin UI, SMTP, DB ni despliegue.
+
 ## 0.18.0 — 2026-12-07
 - Router GET/POST de identidad, descriptor unificado y emisión SAPI con cookies separadas; 401 interno mapeado a 400 de formulario.
 - 29 aserciones de contrato con dobles y 4 escenarios HTTP de loopback sintéticos aprobados; hashes cotejados. Sin reejecución integral.

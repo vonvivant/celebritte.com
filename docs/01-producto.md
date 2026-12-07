@@ -74,3 +74,6 @@ Formularios HTML básicos de iniciar/cerrar sesión en ES/EN/PT, aún sin interf
 
 ## Actualización 0.18.0
 Se incorporó el router de las dos rutas de identidad y el emisor de respuestas; no constituye aún interfaz accesible a usuarios. Sin cambios a precios, tarjetas, catálogo, calendarios o alcance comercial.
+
+## Actualización 0.19.0
+Requisito nuevo de producto: panel privado por cada evento, con dashboard de RSVP/personas/acompañantes, pendientes/rechazos, mensajes privados, buenos deseos moderados, notificaciones internas y email al organizador por cada alta/cambio válido. Cronograma editable con visibilidad por actividad. Goals editables de invitados, recaudación declarada y valor de referencia de tarjeta de casamiento por unidad/cantidad/cubierto, y wishlist de regalos/experiencias con estados. Sin cobro de tarjetas, custodia, pagos, deudas ni dinero procesado; separado del billing de Celebritte. Requisitos de lanzamiento a integrar en F3/F5 y gate F6, funciones avanzadas en F7. GoalProgress implementado; el resto es contrato pendiente.

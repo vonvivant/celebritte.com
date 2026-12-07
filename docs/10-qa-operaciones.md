@@ -62,3 +62,6 @@ Evidencia 0.17.0: PHP CLI 8.4.24; lint de IdentityForm.php y tests/identity_form
 
 ## Actualización 0.18.0
 Evidencia 0.18.0: PHP CLI 8.4.24; lint del router y suite, 29 aserciones aprobadas con dobles de IdentityForm/IdentityHttp/SessionTransport, 4 escenarios HTTP por loopback usando PHP -S y curl (GET 200, POST 204 con dos Set-Cookie y sin Content-Length/cuerpo, PUT 405 Allow GET, POST, POST con 401 interno mapeado a 400 sin cookies). Contexto TLS y respuestas sintéticos, no prueba de login real. Hashes de los tres archivos nuevos cotejados. 5.021 anteriores no reejecutadas, 5.050 acumuladas; smoke separado. Sin FPM, TLS, MariaDB, navegador ni Hostinger.
+
+## Actualización 0.19.0
+PHP CLI 8.4.24: lint de GoalProgress.php y tests/goal_progress.php, 93 aserciones nuevas aprobadas, hashes cotejados; 5.050 anteriores son evidencia histórica no reejecutada, 5.143 acumuladas. Cálculos de asistencia, dinero en unidades menores, objetivos ausentes, excedente, límites y rechazo de entrada. No pruebas de panel, datos RSVP, DB, SMTP o HTTP. Agregar QA A/B, carreras de RSVP, reenvío/dedupe de notificaciones y permisos de agenda/wishlist/goals antes de lanzamiento.

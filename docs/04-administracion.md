@@ -69,3 +69,6 @@ Formularios exclusivos de cliente; no interfaz ni autenticación administrativa/
 
 ## Actualización 0.18.0
 Router limitado a login/logout de cliente; no abre panel, rutas administrativas, MFA ni roles. Los fixtures de prueba no son credenciales y no deben alojarse públicamente.
+
+## Actualización 0.19.0
+Nuevo mini panel /app/eventos/{id} por evento, independiente de /admin: dashboard de invitados y RSVP, bandeja de mensajes/deseos, no leídos y notificaciones, cronograma, goals y wishlist. Dueño gestiona objetivos manuales y colaboradores explícitamente autorizados; permisos separados para invitados, agenda, mensajes y goals, sin acceso global ni facturación. Recaudación y valor de tarjeta de casamiento son estadísticas declaradas, no cuentas por cobrar. Registrar cambios con actor/fecha/versión, sin floats; UI, datos y autorización persistente pendientes. Ver 31.

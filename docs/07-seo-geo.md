@@ -74,3 +74,6 @@ Formularios de identidad incluyen no-store, X-Robots-Tag noindex,nofollow y no-r
 
 ## Actualización 0.18.0
 Router conserva cabeceras defensivas de los descriptores de identidad; no incorpora páginas SEO, meta tags nuevos ni sitemap. No exponer rutas o fixtures de autenticación en indexación.
+
+## Actualización 0.19.0
+Panel y RSVP, bandeja, metas privadas, invitados y notificaciones fuera de sitemap/OG/indexación/caches. Sólo agenda y wishlist expresamente visibles en revisión pública, deseos aprobados si opt-in y sin datos privados. Los goals económicos serán privados por defecto. No páginas nuevas en este incremento.

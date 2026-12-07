@@ -64,3 +64,6 @@ GET de login crea únicamente binding anónimo; GET logout genera CSRF ligado a 
 
 ## Actualización 0.18.0
 Router y emisor no resuelven actor ni permisos; sólo delegan login/logout al contrato previo. Las pruebas nuevas son dobles de componentes, no certifican sesión o aislamiento real.
+
+## Actualización 0.19.0
+Panel exige actor activo y capacidad scoped a evento/workspace; anfitrión no adquiere admin global. Colaboradores requieren permisos específicos, con revocación efectiva. Datos y notificaciones no deben escapar de su evento. Sin nuevas tablas o autorización implementadas.

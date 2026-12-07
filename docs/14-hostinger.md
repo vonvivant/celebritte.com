@@ -63,3 +63,6 @@ Formularios GET requieren contexto directo HTTPS/host/peer, ausencia de cuerpo r
 
 ## Actualización 0.18.0
 IdentityEmitter exige contexto de salida limpio, sin headers previos ni buffers activos. En laboratorio PHP -S se usó expose_php=0 y output_buffering=0; validar PHP-FPM, compresión, buffering, headers automáticos, TLS y configuración del webserver antes de uso real. No copiar fixtures ni scripts a webroot. No se probó Hostinger.
+
+## Actualización 0.19.0
+Panel y email futuro requieren MariaDB, cron/outbox, cuotas SMTP y secretos fuera de webroot, sin daemon permanente. GoalProgress es PHP puro y no necesita DB para probar. No habilitar rutas ni enviar correos desde demo o entorno de pruebas. Sin despliegue.

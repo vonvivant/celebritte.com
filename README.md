@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.18.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
+**Versión 0.19.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -37,6 +37,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Respuesta HTTP de identidad](docs/28-respuesta-http-identidad.md)
 - [Formularios de identidad](docs/29-formularios-identidad.md)
 - [Router y emisión de identidad](docs/30-router-emision-identidad.md)
+- [Panel del organizador](docs/31-panel-organizador.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -101,3 +102,6 @@ F1: IdentityForm genera formularios HTML GET de login/logout ES/EN/PT, preauth C
 
 ## Actualización 0.18.0
 F1: IdentityRouter y IdentityWire unifican GET/POST de login/logout y IdentityEmitter emite status, cabeceras separadas y cuerpo desde SAPI limpio. 29 aserciones de contrato con dobles y 4 escenarios HTTP de loopback sintéticos aprobados en PHP 8.4.24; 5.050 aserciones acumuladas (5.021 históricas no reejecutadas). Ejecutar php tests/identity_router.php y, por separado, bash tests/identity_router_http.sh en laboratorio local. No hay front controller público, bootstrap real, DB, navegador ni despliegue. Ver docs/30-router-emision-identidad.md.
+
+## Actualización 0.19.0
+Nuevo requisito: mini panel privado por evento para anfitrión y colaboradores autorizados; RSVP, mensajes y buenos deseos, notificaciones internas y email al organizador, cronograma, goals de asistencia/recaudación/valor de tarjeta de casamiento y wishlist. GoalProgress implementa cálculo puro en enteros de personas y unidades monetarias menores, faltante/excedente y progreso; 93 aserciones nuevas aprobadas en PHP 8.4.24 (5.143 acumuladas, 5.050 históricas). No se procesa dinero ni se generan órdenes por goals. Panel, datos persistentes, SMTP y rutas todavía pendientes. Ver docs/31-panel-organizador.md. El bootstrap privado de F1 continúa pendiente.

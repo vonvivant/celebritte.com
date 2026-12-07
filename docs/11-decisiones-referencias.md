@@ -72,3 +72,6 @@ Decisiones provisionales 0.17.0: formularios HTML sin JS/CSS externo, ES/EN/PT s
 
 ## Actualización 0.18.0
 0.18.0: rutas compartidas GET/POST y Allow GET, POST; lectura de 1 byte en GET; status 401 interno mapeado a 400 de formulario para no emitir 401 sin challenge. Emisor rechaza buffers activos y headers preexistentes; configurar expose_php=0 y output_buffering=0 en laboratorio. Requiere validar compatibilidad en hosting y UX. No cambia producto.
+
+## Actualización 0.19.0
+Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y notificaciones por email al organizador, cronograma editable, goals de invitados/recaudación y costo/valor de tarjeta de casamiento sin pagos, wishlist. Decisiones provisionales: privado por defecto, importe por tarjeta y cantidad de unidades, progreso declarado manualmente, asistencia calculada por personas confirmadas incluyendo acompañantes, wishlist separada de deseos escritos. Diferenciar costo de impresión de valor de referencia; no generar obligaciones. Ver 31.

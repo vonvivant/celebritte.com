@@ -59,3 +59,6 @@ Formularios de login/logout no autorizan pago ni publicación. No reutilizar sco
 
 ## Actualización 0.18.0
 Router de identidad no admite rutas de cobro o webhooks. No reutilizar su emisor como contrato de Mercado Pago sin diseño específico. Entitlements y precios sin cambios.
+
+## Actualización 0.19.0
+Los goals del evento (recaudación declarada, valor de tarjeta de casamiento y referencia de costo) son exclusivamente organizativos. No checkout, botón de pago, pedido, cuenta por cobrar, saldo financiero, conciliación, comisión, transferencia o integración MP para goals. Sólo el anfitrión autorizado actualiza importes declarados; separar recaudación de costo de impresión y evitar sumarlos automáticamente. Mercado Pago sigue sólo para prestaciones de Celebritte. Wishlist no vende ni procesa compras.

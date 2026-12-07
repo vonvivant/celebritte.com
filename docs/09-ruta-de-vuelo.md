@@ -79,3 +79,6 @@ F1 parcial: formularios GET básicos ES/EN/PT y recorrido login/logout GET→POS
 
 ## Actualización 0.18.0
 F1 parcial: router y emisor SAPI, 29 aserciones con dobles y 4 escenarios HTTP de loopback sintéticos. Próximo bloque: bootstrap privado y recorrido HTTP con los servicios reales, pruebas de infraestructura, DB y sesiones. Registro, verify/reset, SMTP, OAuth y MFA pendientes. No cerrar F1.
+
+## Actualización 0.19.0
+0.19.0: se anticipa núcleo de cálculo de goals del nuevo panel organizador y contrato de producto. F3: RSVP, bandeja, mensajes/deseos y permisos. F5: email de notificación, cronograma, goals y wishlist integrados al editor/panel. F6: aceptación del panel básico completo sin procesamiento de fondos; A/B de aislamiento, email y dedupe, conteos y edición manual, agenda y wishlist. F7 conserva gestión avanzada. F1 bootstrap privado y pruebas de servicios reales siguen como siguiente bloque técnico; no cerrar fases.

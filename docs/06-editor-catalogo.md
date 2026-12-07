@@ -101,3 +101,6 @@ HTML inicial de login/logout sin diseño definitivo ni acceso a Studio. No conta
 
 ## Actualización 0.18.0
 Router de identidad no implementa Studio ni editor. Mantener 310 diseños editables y separación de autorización por recurso; ninguna plantilla nueva en este incremento.
+
+## Actualización 0.19.0
+Agregar bloques opcionales Cronograma y Wishlist a la invitación (visibilidad explícita, datos aprobados y publicados). Panel privado gestiona contenido; el editor define estilo y composición; distinguir mensajes privados de deseos públicos aprobados. No publicar automáticamente goals económicos, lista de invitados o estados de lectura. Catálogo 310 diseños intacto.

@@ -18,4 +18,5 @@ php tests/identity_post.php
 php tests/identity_http.php
 php tests/identity_form.php
 php tests/identity_router.php
+php tests/goal_progress.php
 php scripts/migration-plan.php
