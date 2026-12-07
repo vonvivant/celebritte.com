@@ -155,3 +155,13 @@ DT-045/047 avanzan con parser y dispatch definido; no cerrar hasta probar compos
 | DT-050 | P0 | Bootstrap y respuesta de identidad | Configuración privada y fail-closed, formularios preauth/logout, cookies separadas, no-store, status y Allow, respuestas localizadas, CSRF/cuotas obligatorios y pruebas de navegador sin bypass |
 
 Total: 50 tareas registradas. 98 aserciones nuevas de parser, ningún bloqueante cerrado. Ver 27.
+
+## Actualización 0.16.0
+DT-045/047/049/050 avanzan con composición parser/gateway, lectura acotada y descriptor de respuesta; no cerrar hasta prueba SAPI, navegador, bootstrap e infraestructura. DT-048 y demás bloqueantes siguen abiertos. Main sin protección al inicio.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-051 | P0 | Emisión SAPI y semántica HTTP final | Emitir status y headers exactamente una vez, cookies separadas sin salida previa, no-store efectivo, 204 sin Content-Length, mapeo correcto de 401 (incluida exigencia de desafío si se conserva), 405/429/503, errores/UX localizados y pruebas de navegador y proxy |
+| DT-052 | P0 | Límites y fallos reales de transporte | Límites previos a PHP, timeouts, buffering, framing y duplicados, interrupción de stream, pérdida de respuesta tras commit, recuperación de sesión/cookie y telemetría redactada; pruebas PHP-FPM/Hostinger y carga |
+
+Total: 52 tareas registradas. 165 aserciones nuevas y 98 regresiones aprobadas; sin cierre de P0. Ver 28.

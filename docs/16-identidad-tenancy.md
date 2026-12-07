@@ -55,3 +55,6 @@ Login/logout internos coordinados por IdentityGateway; sesión nueva sólo despu
 
 ## Actualización 0.15.0
 Se prepara parser de login/logout y dispatch a IdentityGateway. No crea rutas de registro o verificación ni resuelve roles/tenant. Parsear solicitud no implica autorización, y dispatch debe probarse con servicios reales y stores de laboratorio.
+
+## Actualización 0.16.0
+La cadena de entrada HTTP interna llega a IdentityGateway con parser y respuestas probados; login/logout únicamente. No crea sesiones reales de navegador ni resuelve actor/rol en rutas protegidas. Registro, verify/reset, OAuth/MFA y autorización persistente pendientes.

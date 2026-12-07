@@ -44,3 +44,6 @@ AuthThrottle queda integrado al login interno antes del lookup/hash por Identity
 
 ## Actualización 0.15.0
 IdentityPost prepara contexto de IP directo desde REMOTE_ADDR, rechazando forwarding y override. Al despachar login, IdentityGateway debe aplicar cuota antes de lookup/hash. No se ejecutó dispatch en las nuevas pruebas, ni se verificó infraestructura/proxy o carga.
+
+## Actualización 0.16.0
+Se comprobó mediante composición de stream/parser/gateway real con store de cuota simulado que la cuota se evalúa antes de lookup y emisión de sesión. Denegación 429 y fallo 503 sin cookies. No se probó el store local bajo HTTP/FPM, ni cuotas de otras acciones.

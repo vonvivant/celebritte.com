@@ -1,0 +1,28 @@
+# 28 — Composición de entrada y respuesta HTTP de identidad
+
+Estado 0.16.0: adaptador interno probado con streams de memoria y stores simulados. Sin front controller público, emisión SAPI, navegador o despliegue.
+
+## Entrada y dispatch
+
+IdentityHttp recibe IdentityGateway y, en handle(), variables confiables de servidor, stream bloqueante de entrada y tiempo de servidor. No construir contexto/tiempo desde datos del cliente. Lee como máximo 8193 bytes (un byte adicional para detectar exceso sobre 8192); si supera el límite, 413. Stream inválido/fallo de lectura: 503. IdentityPost valida HTTPS/Host directo, framing representado por variables de servidor, rutas, POST, contenido, IP, cabeceras y formulario. El dispatch real vuelve a aplicar los controles del gateway: CSRF, cookie, origen y cuota antes de credenciales para login; revocación antes de limpieza para logout. RequestRejected conserva su status permitido; otros errores se convierten en 503 sin revelar excepción.
+
+La lectura acotada no limita memoria ya consumida por el servidor/PHP, no garantiza timeout ni framing correcto de red. Requiere stream bloqueante confiable desde el comienzo del cuerpo, configuración de límites previa a PHP y validación de infraestructura. No usar ruta de archivo controlada por usuario. El caller conserva responsabilidad de cerrar stream.
+
+## Respuesta interna
+
+IdentityResponse contiene status y lista ordenada de pares nombre/valor. No tiene cuerpo ni ejecuta header(), http_response_code() o salida. Los pares Set-Cookie se preservan de forma independiente. Sólo se aceptan los status 204, 400, 401, 403, 404, 405, 411, 413, 415, 429, 503; desconocido se convierte a 503. En 204 se exigen dos cookies: sesión canónica emitida o eliminada y preauth eliminada. La sesión emitida se compara con SessionTransport (token hex64, Max-Age válido <=43200, Path=/, Secure, HttpOnly, SameSite=Lax). No aceptar cookies arbitrarias, duplicadas, atributos alterados ni inyección de cabeceras. En error no se permite ninguna cookie; un resultado incoherente se convierte a 503.
+
+Cabeceras siempre propuestas: Cache-Control no-store, X-Robots-Tag noindex,nofollow, Referrer-Policy no-referrer, X-Content-Type-Options nosniff, Content-Security-Policy default-src 'none'; frame-ancestors 'none'; base-uri 'none'. 405 incluye Allow POST. Respuesta vacía: Content-Length 0 salvo 204, que no debe llevar Content-Length. Referencia RFC 9110. El status 401 es todavía interno; antes de emitir públicamente se debe decidir el mapeo de error de formulario o proporcionar el desafío de autenticación que exige HTTP. Revisar 429/503, Retry-After cuando corresponda, mensajes ES/EN/PT y UX sin enumeración.
+
+Debug redacta cabeceras, serialize bloqueado; no garantiza ocultación ante reflexión, var_export ni procesos con privilegios. No volcar objetos de entrada o salida, cookies, passwords, CSRF ni trazas sensibles. Si falla la respuesta después de persistencia, no asumir rollback: reconciliar estado, gestionar sesión huérfana y no repetir automáticamente operaciones no idempotentes.
+
+## QA
+
+Ejecutar php tests/identity_http.php y php tests/identity_post.php o bash scripts/test.sh. PHP CLI 8.4.24: lint de ambos archivos PHP nuevos; 165 aserciones aprobadas de integración con IdentityPost/IdentityGateway/AuthThrottle/SessionTransport/PasswordSession reales y stores simulados. 98 aserciones de parser reejecutadas: 263 aprobadas en esta intervención. El stream sintético de 100000 bytes se leyó sólo hasta 8193; se verificó rechazo 413. Casos: contexto inválido antes de cuota/lookup, falta de longitud, cuota denegada/error, contraseña incorrecta, fallo emisión, login, logout y fallo de revocación, dos cookies separadas, headers, rechazo de resultado incoherente y redacción/serialize. Hashes Git de archivos nuevos y dependencias probadas cotejados. Otras 4520 aserciones conservan evidencia histórica, total 4783 acumuladas; no corrida integral.
+
+## Gates
+
+- Front controller y bootstrap privado con configuración de servidor confiable; formularios GET no-store/preauth, integración SAPI con cookies separadas y sin salida previa, semántica HTTP correcta, localización y accesibilidad.
+- Pruebas de framing, duplicados, TLS, proxy, PHP-FPM/Hostinger, buffering y timeouts; carga, fallos de red y pérdida de respuesta tras commit.
+- MariaDB real, expiración exacta de sesión/cookie, recuperación de cookie inválida, inactividad, revocación y cuota de logout.
+- Registro, verificación, reset, SMTP/outbox, OAuth/MFA y autorización persistente siguen pendientes. DT-045/047/048/049/050/051/052 abiertas. No desplegar.

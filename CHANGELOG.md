@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0 — 2026-12-07
+- IdentityHttp integra lectura acotada, parser y gateway de login/logout; IdentityResponse valida cookies y describe cabeceras seguras sin emitir HTTP.
+- 165 aserciones nuevas y 98 de parser reejecutadas: 263 aprobadas con stores simulados; hashes cotejados.
+- Documentación y deuda técnica sincronizadas. Sin front controller, SAPI, navegador, MariaDB real ni producción.
+
 ## 0.15.0 — 2026-12-06
 - Adaptador IdentityPost de entrada estricta para login/logout, formulario limitado y dispatch al gateway.
 - 98 aserciones nuevas de parser aprobadas y lint; suites anteriores no reejecutadas. Sin ejecución de dispatch ni servidor HTTP real.

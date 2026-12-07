@@ -15,4 +15,5 @@ php tests/rate_limit.php
 php tests/session_transport.php
 php tests/identity_gateway.php
 php tests/identity_post.php
+php tests/identity_http.php
 php scripts/migration-plan.php

@@ -48,3 +48,6 @@ Gateway sólo autentica login/logout; no concede permisos ni crea grants, public
 
 ## Actualización 0.15.0
 IdentityPost sólo reconoce dos rutas de autenticación. No autoriza eventos o assets, no resuelve grants ni altera Policy. Las rutas futuras deben tener contrato separado de entrada y revalidación de permisos.
+
+## Actualización 0.16.0
+IdentityHttp/IdentityResponse no crean permisos ni autorizan eventos o media. Rutas de publicación, metadata y tarjetas necesitan respuestas propias y autorización vigente por recurso. Sin cambios a Policy.

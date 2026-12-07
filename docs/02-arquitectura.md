@@ -70,3 +70,6 @@ IdentityGateway une SessionTransport, AuthThrottle y PasswordSession; devuelve I
 
 ## Actualización 0.15.0
 Nuevo módulo Http: IdentityPost parsea contexto de servidor y cuerpo acotado de dos rutas POST, construye solicitud privada y define dispatch a IdentityGateway. No lee php://input ni emite respuesta por sí mismo, sin front controller. Modo directo HTTPS exclusivamente. Ver 27.
+
+## Actualización 0.16.0
+IdentityHttp recibe stream de entrada confiable y contexto de servidor, limita lectura, parsea y ejecuta IdentityGateway. IdentityResponse describe status y lista ordenada de pares de cabeceras, preservando Set-Cookie múltiples; no usa header() ni front controller. No nuevos datos o migraciones. Ver 28.

@@ -58,3 +58,6 @@ Sin cambios al ciclo de verificación. El gateway no integra verify_issue ni ver
 
 ## Actualización 0.15.0
 El parser de esta versión sólo reconoce login/logout. No habilita emisión o consumo de VERIFY_EMAIL; sus rutas futuras deberán validar contexto, cuerpo, CSRF y cuotas, y no exponer bearer.
+
+## Actualización 0.16.0
+Sin cambios al flujo de verificación. No existe endpoint público de emisión/consumo ni entrega de correo. La futura integración deberá utilizar lectura acotada, controles de origen/CSRF, cuota y respuestas uniformes.

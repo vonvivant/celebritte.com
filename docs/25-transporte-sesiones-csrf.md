@@ -31,3 +31,6 @@ IdentityGateway compone helpers con login/logout y retorna IdentityResult para f
 
 ## Actualización 0.15.0
 El parser acota cabeceras y cuerpo, admite sólo POST en rutas exactas, y deja la decisión de CSRF/origen/cookie al gateway. No emite Set-Cookie ni garantiza ausencia de duplicados colapsados por servidor. Pruebas HTTP y navegador pendientes.
+
+## Actualización 0.16.0
+IdentityResponse acepta únicamente el par canónico de sesión emitida o eliminada y limpieza preauth. Preserva cada Set-Cookie como par separado, sin emitir cabeceras. CSRF real de login/logout probado a través del parser; navegador, emisión SAPI y formularios siguen pendientes.

@@ -53,3 +53,6 @@ Evidencia 0.14.0: PHP CLI 8.4.24, lint de IdentityGateway.php y tests/identity_g
 
 ## Actualización 0.15.0
 Evidencia 0.15.0: PHP CLI 8.4.24, lint de IdentityPost.php y tests/identity_post.php; 98 aserciones aprobadas con fixtures de contexto servidor, rutas/métodos, host/TLS, cabeceras, límites, campos y redacción. No se ejecutó dispatch al gateway, ni servidor HTTP, navegador, FPM, TLS, MariaDB o Hostinger. Hashes Git de los dos PHP locales cotejados. 4.520 históricas no reejecutadas (4.618 acumuladas). Ver 27.
+
+## Actualización 0.16.0
+Evidencia 0.16.0: PHP CLI 8.4.24, lint de IdentityResponse.php y tests/identity_http.php; 165 aserciones nuevas aprobadas (stream de entrada, parser/gateway reales, stores simulados) y 98 del parser reejecutadas, total 263. Límites de cuerpo, errores antes de lookup, cuota, CSRF, login/logout, revocación fallida, cookies exactas, status y headers, redacción/serialización. Verificados hashes de ambos PHP y dependencias usadas, incluido test previo. 4.520 anteriores de otras suites conservan evidencia histórica, total acumulado 4.783. No tráfico HTTP, navegador, SAPI, MariaDB ni infraestructura real probados.

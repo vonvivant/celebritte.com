@@ -92,3 +92,6 @@ El gateway prepara el futuro acceso autenticado al editor; no abre Studio ni cam
 
 ## Actualización 0.15.0
 Sin cambio visual ni de catálogo. El adaptador prepara autenticación de acceso; no autoriza editor, perfiles, tarjetas o exportaciones. Mantener gates de 310 plantillas.
+
+## Actualización 0.16.0
+Sin cambios a Studio, plantillas o tarjetas. El nuevo adaptador sólo prepara autenticación de cliente; acceder al editor exige autorización vigente por workspace/evento y rutas todavía pendientes.

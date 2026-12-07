@@ -54,3 +54,6 @@ Gateway no es endpoint PHP ni emite headers. Falta configurar TLS/Host/proxy, PH
 
 ## Actualización 0.15.0
 Modo directo del parser requiere HTTPS=on, host exacto y REMOTE_ADDR de servidor; rechaza forwarding/override/encoding. Hostinger/FPM y eventual proxy deben verificarse antes de activar: no asumir variables confiables ni duplicados preservados. Limitar cuerpo y cabeceras en servidor antes de PHP y lectura acotada de php://input. Sin front controller desplegado.
+
+## Actualización 0.16.0
+IdentityHttp lee un máximo de 8193 bytes de un stream confiable; no evita buffering previo de PHP o servidor. Validar php://input, límites de webserver, timeouts, headers repetidos, TLS, Host/peer directo y ausencia de output previo. Emisión SAPI debe preservar cada Set-Cookie y no añadir Content-Length a 204. Sin front controller ni pruebas Hostinger reales.

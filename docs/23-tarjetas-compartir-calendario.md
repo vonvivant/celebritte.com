@@ -34,3 +34,6 @@ Sin cambios a tarjetas, QR, calendarios o meta tags. Gateway no autoriza exporta
 
 ## Actualización 0.15.0
 Sin cambios a Sharing. Las rutas de tarjetas, media e ICS requieren controladores propios y autorización vigente; no utilizar el parser de login/logout para publicación o exportación. Requisitos de producto conservados.
+
+## Actualización 0.16.0
+Sin cambios al módulo Sharing. El descriptor de respuesta de identidad no debe aplicarse indiscriminadamente a media, OG, calendarios o tarjetas, que requieren semántica, cache y autorización propias. Se mantienen los requisitos comerciales y de privacidad.

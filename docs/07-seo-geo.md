@@ -65,3 +65,6 @@ Login/logout futuros requieren no-store y noindex según contexto; no publicar c
 
 ## Actualización 0.15.0
 Rutas de identidad preparadas excluyen query strings y no deben indexarse ni almacenar datos en caches/logs/analytics. No hay páginas públicas, meta tags nuevos ni respuestas HTTP emitidas; SSR/SEO siguen pendientes.
+
+## Actualización 0.16.0
+IdentityResponse incluye X-Robots-Tag noindex,nofollow y Cache-Control no-store para respuestas de identidad; no afecta ShareMetadata, sitemaps ni catálogo. No exponer CSRF, cookies, credenciales o rutas privadas en previews ni analytics. Sin nuevas páginas.

@@ -52,3 +52,6 @@ IdentityGateway integra exclusivamente login/logout. El registro público aún r
 
 ## Actualización 0.15.0
 IdentityPost no admite /auth/register. Alta pública sigue pendiente de allowlist de formulario, CSRF, cuota, entrega y pruebas reales. No cambia el servicio interno de registro ni OwnerDraftAccess.
+
+## Actualización 0.16.0
+IdentityHttp integra únicamente login/logout. El registro todavía no tiene parser/ruta ni respuesta pública; deberá preservar preauth, CSRF y cuota antes de Argon2id. Sin cambios en Registration ni autorización de dueño.

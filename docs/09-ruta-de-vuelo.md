@@ -70,3 +70,6 @@ F1 parcial: gateway interno de login/logout compone controles existentes; próxi
 
 ## Actualización 0.15.0
 F1 parcial: entrada estricta login/logout preparada, tests de parser aprobados. Siguiente: bootstrap seguro, lectura acotada y front controller no público en laboratorio, formularios y emisión de respuesta/cookies, prueba dispatch real y HTTP; luego registro/verificación/reset, idle y revocación, SMTP/outbox, OAuth y MFA. No cerrar F1 ni desplegar.
+
+## Actualización 0.16.0
+F1 parcial: lectura acotada y dispatch del parser al gateway probados de extremo a extremo en memoria con stores simulados; descriptor de respuesta segura. Siguiente: formularios GET/preauth, emisión SAPI y bootstrap privado, pruebas HTTP reales, MariaDB y Hostinger. Registro/verify/reset, idle timeout, revocación por estado, outbox, OAuth y MFA pendientes. No cerrar fases.

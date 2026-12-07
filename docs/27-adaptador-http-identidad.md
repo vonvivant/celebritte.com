@@ -35,3 +35,6 @@ RequestRejected utiliza mensaje fijo sin valores de entrada. El adaptador futuro
 PHP CLI 8.4.24: lint de IdentityPost.php y tests/identity_post.php; 98 aserciones nuevas aprobadas con fixtures de variables de servidor. Casos de rutas, método, host/TLS, forwarding, override, longitud, tipo, IP, cabeceras, formulario, límites, redacción y bloqueo de serialize. Hashes de ambos PHP cotejados con árbol remoto. Suite anterior de 4.520 aserciones conserva evidencia histórica y no fue reejecutada; total acumulado 4.618, no corrida integral.
 
 Pendientes: ejecutar dispatch con gateway y stores de laboratorio, bootstrap privado, lectura acotada real y emisión segura de respuesta, formularios GET no mutantes y CSRF, pruebas de parser HTTP/proxy/FPM/TLS/navegador, carga y antienumeración, compatibilidad Hostinger, MariaDB real, registro/verify/reset, idle, revocación y OAuth/MFA. DT-045/047/048/049/050 abiertas. No desplegar.
+
+## Actualización 0.16.0
+Se implementó lectura acotada (8193 bytes) de stream bloqueante confiable, dispatch a gateway y descriptor de respuesta. Las 98 aserciones previas del parser fueron reejecutadas; se agregaron 165 de integración/response. No se probó SAPI, tráfico HTTP, navegador o infraestructura. Ver 28.

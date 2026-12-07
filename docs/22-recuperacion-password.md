@@ -42,3 +42,6 @@ Sin modificación de recuperación ni revocación por reset. Gateway no integra 
 
 ## Actualización 0.15.0
 El adaptador no admite reset_request ni reset_consume; sus contratos de parsing, CSRF, cuotas y entrega siguen pendientes. No modifica recuperación ni revocación global al reset.
+
+## Actualización 0.16.0
+Sin cambios al reset. La integración de login/logout no habilita recuperación pública. El futuro adaptador reset requiere cuota previa a lookup/Argon2id, CSRF, entrega autorizada, revocación confirmada y respuesta sin sesión automática.

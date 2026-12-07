@@ -35,3 +35,6 @@ Pendiente: adaptador HTTP y bootstrap seguro; formularios no-store y parsing est
 
 ## Actualización 0.15.0
 IdentityPost define dispatch hacia este gateway con campos parseados y contexto directo. Requiere que servidor entregue variables auténticas y cuerpo acotado. La suite 0.15.0 prueba parser aislado, no ejecuta dispatch ni composición real. Bootstrap, respuesta, formularios y pruebas de extremo a extremo permanecen pendientes. Ver 27.
+
+## Actualización 0.16.0
+IdentityHttp consume IdentityResult mediante IdentityResponse; prueba de composición desde cuerpo URL-encoded hasta login/logout con stores simulados, orden cuota/lookup/issue y revocación antes de limpiar. 165 aserciones nuevas incluyen rechazo de resultados malformados. TTL exacto y semántica pública de status pendientes; no hay front controller.

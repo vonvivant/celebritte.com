@@ -63,3 +63,6 @@ Decisión técnica provisional: login sólo sin cookie de sesión previa (logout
 
 ## Actualización 0.15.0
 Decisiones provisionales: rutas exactas POST /auth/login y /auth/logout; HTTPS=on y host celebritte.com, modo directo sin proxy; Content-Type exacto URL-encoded, Content-Length canónica y máximo 8192 bytes. Campos literales permitidos email/password/csrf o csrf; rechazar forwarding y override. Compatibilidad Hostinger/proxy y navegador real pendiente; no relajar silenciosamente. Sin cambios comerciales.
+
+## Actualización 0.16.0
+Decisiones 0.16.0: respuesta interna vacía, lista de pares header para conservar Set-Cookie separados; 204 sin Content-Length (RFC 9110), otros status con longitud 0, 405 Allow POST. CSP default-src none/frame-ancestors none/base-uri none y no-store/noindex/no-referrer/nosniff. Leer 8193 bytes como máximo en stream bloqueante confiable. Status internos, incluido 401, requieren mapeo final y UX HTTP antes de exposición. Sin cambios comerciales.

@@ -42,3 +42,6 @@ IdentityGateway exige contexto HTTPS canónico confiable y CSRF antes de login/l
 
 ## Actualización 0.15.0
 IdentityPost acepta sólo contexto directo HTTPS y host canónico exacto, rutas POST exactas, Content-Length coherente y formulario limitado con nombres literales únicos. Rechaza forwarding, method override y encodings no soportados; no usar detrás de proxy sin contrato confiable. PHP puede colapsar cabeceras antes del parser: verificar rechazo de ambigüedad en servidor/proxy. Validar CSRF, cookies y cuota en IdentityGateway; parsear no autoriza. No registrar cuerpo, server array, cookies o credenciales. No hay rutas activas, emisión HTTP, ni prueba real de dispatch. Ver 27.
+
+## Actualización 0.16.0
+IdentityHttp limita lectura a 8193 bytes para detectar exceso sobre 8192, usa parser y gateway sin fallback permisivo. IdentityResponse sólo acepta status enumerados y par canónico sesión/preauth en éxito; errores sin cookies, no-store, noindex, no-referrer, nosniff y CSP restrictiva. 204 sin Content-Length, 405 con Allow POST. No emite headers ni controla framing/duplicados colapsados por infraestructura, TLS o buffering previo. No registrar objetos/cookies/cuerpos; la redacción de debug no sustituye control de logs. El mapeo público de 401 y demás respuestas aún requiere revisión HTTP y UX. No desplegar.

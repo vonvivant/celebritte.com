@@ -51,3 +51,6 @@ El gateway sólo integra login/logout de contraseña; no SMTP, verificación, re
 
 ## Actualización 0.15.0
 IdentityPost no admite callbacks OIDC, SMTP, webhooks, invitaciones ni calendarios. Cada integración necesita su propia validación de transporte. No cambios a servicios externos.
+
+## Actualización 0.16.0
+Sin cambios a SMTP/outbox, calendarios, OAuth ni Mercado Pago. IdentityHttp sólo procesa login/logout de contraseña; los callbacks y webhooks necesitan rutas, validaciones y respuestas propias.

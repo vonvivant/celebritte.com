@@ -65,3 +65,6 @@ Login y logout internos coordinados con controles de seguridad, sin UI ni endpoi
 
 ## Actualización 0.15.0
 Se prepara entrada HTTP estricta de login/logout; no hay formularios visibles ni endpoints activos. Registro, recuperación, OAuth y MFA siguen pendientes. Las prestaciones comerciales, tarjetas y 310 diseños permanecen intactas.
+
+## Actualización 0.16.0
+Login/logout internos ahora están conectados al parser y al contrato de respuesta segura. No hay formulario, UI, ruta pública ni sesión de navegador habilitada. Próximos pasos: formularios seguros, bootstrap y pruebas de servidor. Sin cambios comerciales.

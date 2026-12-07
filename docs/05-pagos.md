@@ -50,3 +50,6 @@ No se reutilizan los scopes login/logout para checkout o Mercado Pago. Gateway n
 
 ## Actualización 0.15.0
 El parser de identidad no admite callbacks/webhooks ni checkout; Mercado Pago necesitará parsing, firma y deduplicación específicos. No cambia derechos ni cobros.
+
+## Actualización 0.16.0
+No se habilitaron rutas de pago ni callbacks. El adaptador POST de identidad no debe reutilizarse para webhooks o checkout sin sus propios contratos de autenticidad, autorización e idempotencia.

@@ -60,3 +60,6 @@ Gateway exclusivo de cliente, no habilita login de administrador ni MFA. Status 
 
 ## Actualización 0.15.0
 Adaptador sólo admite login/logout de cliente, no rutas admin. No expone mensajes, parámetros o auditoría sensible. MFA, gestión de cuentas y autorización administrativa no cambian.
+
+## Actualización 0.16.0
+IdentityHttp sólo prepara login/logout de cliente; no panel administrativo ni MFA. No exponer los objetos de respuesta, headers o detalles de error en soporte/telemetría. Auditoría y operaciones de cuenta pendientes.

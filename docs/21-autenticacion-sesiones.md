@@ -41,3 +41,6 @@ IdentityGateway coordina login y logout internos: preauth válido y ausencia de 
 
 ## Actualización 0.15.0
 IdentityPost prepara entrada POST estricta y dispatch a IdentityGateway para login/logout. No emite cookies ni procesa solicitudes de red todavía; dispatch no se ejecutó en pruebas nuevas. TTL restante, idle timeout y revocación por estado siguen pendientes. Ver 27.
+
+## Actualización 0.16.0
+IdentityHttp conecta parser y gateway para login/logout; IdentityResponse valida el par exacto de cookies de éxito, preserva cabeceras por separado y no devuelve cookies en error. No se emitió HTTP real, no se cambió TTL provisional ni revocación persistente. Ver 28.

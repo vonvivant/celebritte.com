@@ -65,3 +65,6 @@ Sin nuevas migraciones. Bootstrap futuro proveerá clave CSRF, HMAC cuota, dummy
 
 ## Actualización 0.15.0
 Sin DDL ni cambios a secretos DB. Adaptador no lee configuración; bootstrap privado y composición de dependencias permanecen pendientes. No aceptar contexto de servidor desde cuerpo.
+
+## Actualización 0.16.0
+Sin DDL ni cambios de conexión. El nuevo adaptador no configura secretos ni abre DB; bootstrap privado futuro debe ensamblar stores y gateway, pasar contexto/stream confiables y fallar cerrado.
