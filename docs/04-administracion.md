@@ -63,3 +63,6 @@ Adaptador sólo admite login/logout de cliente, no rutas admin. No expone mensaj
 
 ## Actualización 0.16.0
 IdentityHttp sólo prepara login/logout de cliente; no panel administrativo ni MFA. No exponer los objetos de respuesta, headers o detalles de error en soporte/telemetría. Auditoría y operaciones de cuenta pendientes.
+
+## Actualización 0.17.0
+Formularios exclusivos de cliente; no interfaz ni autenticación administrativa/MFA. No visualizar tokens ni respuestas con cookies en panel o soporte. Auditoría y revocación de cuenta pendientes.

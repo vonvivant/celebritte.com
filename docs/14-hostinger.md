@@ -57,3 +57,6 @@ Modo directo del parser requiere HTTPS=on, host exacto y REMOTE_ADDR de servidor
 
 ## Actualización 0.16.0
 IdentityHttp lee un máximo de 8193 bytes de un stream confiable; no evita buffering previo de PHP o servidor. Validar php://input, límites de webserver, timeouts, headers repetidos, TLS, Host/peer directo y ausencia de output previo. Emisión SAPI debe preservar cada Set-Cookie y no añadir Content-Length a 204. Sin front controller ni pruebas Hostinger reales.
+
+## Actualización 0.17.0
+Formularios GET requieren contexto directo HTTPS/host/peer, ausencia de cuerpo real y cabeceras ambiguas. PHP-FPM/webserver deberán comprobar el framing antes de PHP, separar Set-Cookie, emitir HTML sin output previo y aplicar no-store efectivo. Probar prefetch, navegadores, proxies y límites de GET antes de habilitar. Sin pruebas Hostinger reales.

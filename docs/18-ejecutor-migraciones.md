@@ -73,3 +73,6 @@ Sin cambios a 001, runner o ledger; helper de transporte puro, no usa DB. No se 
 
 ## Actualización 0.16.0
 001, ledger y runner intactos. No se ejecutaron migraciones ni SQL real en 0.16.0. Gate de estructura, rollback/restore y MariaDB permanece.
+
+## Actualización 0.17.0
+001, ledger y runner sin modificaciones. Formularios no acceden a DB; no se ejecutó MariaDB ni suite de migraciones en esta intervención. Gates de integridad y restore permanecen.

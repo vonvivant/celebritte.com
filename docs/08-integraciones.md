@@ -54,3 +54,6 @@ IdentityPost no admite callbacks OIDC, SMTP, webhooks, invitaciones ni calendari
 
 ## Actualización 0.16.0
 Sin cambios a SMTP/outbox, calendarios, OAuth ni Mercado Pago. IdentityHttp sólo procesa login/logout de contraseña; los callbacks y webhooks necesitan rutas, validaciones y respuestas propias.
+
+## Actualización 0.17.0
+Formularios de identidad sin dependencias externas. No se integró OAuth, SMTP, Mercado Pago ni calendario. Callbacks y verificación por correo necesitarán contratos y flujos propios; no relajar el origen de formularios existentes.

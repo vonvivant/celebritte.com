@@ -58,3 +58,6 @@ Se prepara parser de login/logout y dispatch a IdentityGateway. No crea rutas de
 
 ## Actualización 0.16.0
 La cadena de entrada HTTP interna llega a IdentityGateway con parser y respuestas probados; login/logout únicamente. No crea sesiones reales de navegador ni resuelve actor/rol en rutas protegidas. Registro, verify/reset, OAuth/MFA y autorización persistente pendientes.
+
+## Actualización 0.17.0
+GET de login crea únicamente binding anónimo; GET logout genera CSRF ligado a bearer sin verificar identidad activa ni revocar. POST sigue validando contexto, cuota y credenciales o revocación. No se añadió sesión admin, autorización de workspace ni endpoints públicos.

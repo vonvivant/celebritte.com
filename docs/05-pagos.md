@@ -53,3 +53,6 @@ El parser de identidad no admite callbacks/webhooks ni checkout; Mercado Pago ne
 
 ## Actualización 0.16.0
 No se habilitaron rutas de pago ni callbacks. El adaptador POST de identidad no debe reutilizarse para webhooks o checkout sin sus propios contratos de autenticidad, autorización e idempotencia.
+
+## Actualización 0.17.0
+Formularios de login/logout no autorizan pago ni publicación. No reutilizar scopes CSRF o preauth de identidad como credenciales de checkout ni callbacks. Sin cambios comerciales o de billing.

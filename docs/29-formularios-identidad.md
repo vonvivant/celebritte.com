@@ -1,0 +1,29 @@
+# 29 — Formularios seguros de identidad
+
+Estado 0.17.0: descriptores HTML GET y recorrido GET→POST probado en memoria. No existe router público, emisión de cabeceras SAPI ni despliegue.
+
+## Contrato de entrada
+
+IdentityForm::render recibe variables de servidor confiables, SessionTransport configurado con clave privada, locale elegido por servidor (es/en/pt) y tiempo de servidor. No aceptar el contexto de formulario, headers o reloj como autoridad suministrada por cliente. Modo directo HTTPS exactamente on y HTTP_HOST exactamente celebritte.com; REMOTE_ADDR válida. Rechaza forwarding, override y transfer/content encoding representados en variables. Infraestructura debe impedir framing ambiguo, cabeceras duplicadas colapsadas y cuerpos GET, y validar TLS/Host/peer real. Se admiten rutas exactas GET /auth/login y /auth/logout, sin query ni alias; Content-Length ausente o "0" y Content-Type ausente o vacío. Origin ausente o canónico; Sec-Fetch-Site ausente, none o same-origin. Se rechaza cross-site/same-site si se informa, decisión provisional que debe probarse en navegación real. Cookie cruda acotada a 8192 bytes y sin controles/comas; rechazar valores pertinentes ambiguos.
+
+## Formularios y bindings
+
+- Login: rechazar cualquier ocurrencia del nombre de cookie de sesión previa, y preauth malformada/duplicada cuando presente. Crear binding anónimo CSPRNG nuevo de 32 bytes, cookie host-only __Host-celebritte_preauth de 600 s, Secure/HttpOnly/SameSite=Strict, CSRF ligado a binding y acción login. La cookie no se expone en HTML; el CSRF sí aparece exclusivamente como campo oculto. Cada render renueva binding: formularios previos dejan de funcionar con la cookie nueva; no implica revocación de la pareja anterior conservada. Evaluar UX de múltiples pestañas, prefetch, navegación y recuperación sin fijación.
+- Logout: exigir bearer de sesión bien formado y no duplicado; sólo generar CSRF ligado a logout. GET no resuelve identidad activa, no revoca, no modifica cuenta, no emite cookie nueva. El POST conserva revocación del gateway y limpieza posterior. Un bearer válido sintácticamente no prueba sesión vigente.
+- HTML fijo ES/EN/PT, UTF-8, lang, viewport, etiquetas asociadas, email/password con autocomplete y límites orientativos, botón y formulario POST same-origin. Los límites del servidor se miden en bytes y son autoritativos. No interpolar datos de usuario, URLs arbitrarias ni bearer; sólo texto de catálogo fijo, ruta y locale permitidos y CSRF de formato controlado. No hay CSS/JS ni recursos externos. Diseño visual final, accesibilidad y mensajes de error pendientes.
+
+## Respuesta y conexión al POST
+
+IdentityForm contiene status, lista de pares header y body; no ejecuta header(), http_response_code() ni salida. 200 con HTML UTF-8 y Content-Length en bytes, cabeceras Cache-Control no-store, X-Robots-Tag noindex, nofollow, Referrer-Policy no-referrer, nosniff y CSP default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'. 405 interno incluye Allow GET; router para ruta compartida debe anunciar GET, POST según semántica final. Errores 400/403/404/405/503 sin cuerpo ni cookies. Debug redactado y serialize bloqueado; no volcar objetos, cabeceras, token CSRF o HTML a logs/cache. No se protege contra reflexión u otro proceso con permisos.
+
+El POST de ambos formularios usa IdentityPost, IdentityHttp, IdentityGateway y SessionTransport sin cambios. Login verifica contexto/CSRF y cuota antes de lookup/Argon2id, emite sesión nueva y limpia preauth; logout revoca antes de limpiar cookies. No se adopta preauth como identidad, no se altera TTL absoluto de sesión ni se elimina la necesidad de revisar expiración exacta y revocación real. GET no gasta cuota de login; requiere controles propios de infraestructura.
+
+## Evidencia
+
+PHP CLI 8.4.24: lint de IdentityForm.php y tests/identity_form.php; 238 aserciones nuevas aprobadas, más 165 de tests/identity_http.php reejecutadas, total 403 aprobadas en esta intervención. Verificaciones: cabeceras, longitud, locale ES/EN/PT, estructura HTML y campos, token y cookie, cambio de binding, rechazo de rutas y contextos, cookies ambiguas, redacción/serialize, login GET→POST y logout GET→POST con servicios existentes reales y stores simulados. Se comprobó que GET logout no invoca revocación y que un CSRF asociado a otro binding es rechazado antes de cuota/lookup. Hashes Git de código nuevo, test, dependencias y test de regresión cotejados. 4.618 aserciones de otras suites conservan evidencia histórica, 5.021 acumuladas sin duplicar regresiones. No corrida integral ni pruebas de navegador, SAPI, FPM, DB o Hostinger.
+
+## Gates pendientes
+
+- Router/dispatcher y bootstrap privado, lectura real de cuerpo y validación de servidor, emisión de status/headers/body con cookies separadas, no-store efectivo y semántica de errores/Allow/401.
+- Compatibilidad de navegador, formularios y password managers, accesibilidad, idioma y mensajes uniformes, navegación externa y prefetch, múltiples pestañas, recuperación de cookie caducada/malformada y protección contra abuso de GET/logout. Prueba de TLS/Host/proxy y headers duplicados.
+- MariaDB real, cuotas y carga, TTL exacto, inactividad y revocación por estado, registro/verificación/reset, SMTP/outbox, OAuth y MFA administrativos. DT-045/047/048/049/050/051/052/053/054 abiertas. No desplegar.

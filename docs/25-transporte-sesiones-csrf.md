@@ -34,3 +34,6 @@ El parser acota cabeceras y cuerpo, admite sólo POST en rutas exactas, y deja l
 
 ## Actualización 0.16.0
 IdentityResponse acepta únicamente el par canónico de sesión emitida o eliminada y limpieza preauth. Preserva cada Set-Cookie como par separado, sin emitir cabeceras. CSRF real de login/logout probado a través del parser; navegador, emisión SAPI y formularios siguen pendientes.
+
+## Actualización 0.17.0
+IdentityForm usa preauth nueva por render de login, TTL 600 s y CSRF firmado ligado a cookie y acción. Logout GET sólo firma token ligado a bearer, no lo revela en HTML ni muta estado. Reemplazar cookie invalida formularios anteriores con binding distinto, no garantiza revocación del token anterior si se conserva su cookie. Navegación externa, múltiples pestañas y navegador real pendientes. Ver 29.

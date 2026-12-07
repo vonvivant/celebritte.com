@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.0 — 2026-12-07
+- Formularios GET de login/logout ES/EN/PT con preauth y CSRF, HTML fijo y cabeceras defensivas; recorrido interno GET/POST probado.
+- 238 aserciones nuevas y 165 de HTTP reejecutadas: 403 aprobadas, hashes cotejados.
+- Documentación y deuda técnica sincronizadas. Sin SAPI, front controller, navegador, DB real ni despliegue.
+
 ## 0.16.0 — 2026-12-07
 - IdentityHttp integra lectura acotada, parser y gateway de login/logout; IdentityResponse valida cookies y describe cabeceras seguras sin emitir HTTP.
 - 165 aserciones nuevas y 98 de parser reejecutadas: 263 aprobadas con stores simulados; hashes cotejados.

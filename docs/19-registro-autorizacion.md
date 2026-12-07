@@ -55,3 +55,6 @@ IdentityPost no admite /auth/register. Alta pública sigue pendiente de allowlis
 
 ## Actualización 0.16.0
 IdentityHttp integra únicamente login/logout. El registro todavía no tiene parser/ruta ni respuesta pública; deberá preservar preauth, CSRF y cuota antes de Argon2id. Sin cambios en Registration ni autorización de dueño.
+
+## Actualización 0.17.0
+IdentityForm incorpora sólo login/logout, no formulario de alta. Registro mantiene pendientes de integración HTTP, preauth CSRF, cuotas previas a Argon2id, entrega de verificación y autorización persistente. Sin cambios al servicio Registration.

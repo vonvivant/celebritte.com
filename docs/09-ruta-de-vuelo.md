@@ -73,3 +73,6 @@ F1 parcial: entrada estricta login/logout preparada, tests de parser aprobados. 
 
 ## Actualización 0.16.0
 F1 parcial: lectura acotada y dispatch del parser al gateway probados de extremo a extremo en memoria con stores simulados; descriptor de respuesta segura. Siguiente: formularios GET/preauth, emisión SAPI y bootstrap privado, pruebas HTTP reales, MariaDB y Hostinger. Registro/verify/reset, idle timeout, revocación por estado, outbox, OAuth y MFA pendientes. No cerrar fases.
+
+## Actualización 0.17.0
+F1 parcial: formularios GET básicos ES/EN/PT y recorrido login/logout GET→POST probados en memoria con stores simulados. Siguiente: router/dispatcher y emisión SAPI de respuestas, configuración privada, prueba HTTP de laboratorio, registro/verify/reset y MariaDB. Mantener gates de seguridad y hosting; no cerrar F1 ni fases comerciales.

@@ -51,3 +51,6 @@ IdentityPost sólo reconoce dos rutas de autenticación. No autoriza eventos o a
 
 ## Actualización 0.16.0
 IdentityHttp/IdentityResponse no crean permisos ni autorizan eventos o media. Rutas de publicación, metadata y tarjetas necesitan respuestas propias y autorización vigente por recurso. Sin cambios a Policy.
+
+## Actualización 0.17.0
+Formularios GET no autentican ni autorizan eventos. El POST conserva controles de identidad; acceso a edición, media, exportación y publicación exige actor y permisos vigentes. Sin cambios a Policy ni a grants.

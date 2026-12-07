@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.16.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
+**Versión 0.17.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -35,6 +35,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Gateway de identidad](docs/26-gateway-identidad.md)
 - [Adaptador HTTP de identidad](docs/27-adaptador-http-identidad.md)
 - [Respuesta HTTP de identidad](docs/28-respuesta-http-identidad.md)
+- [Formularios de identidad](docs/29-formularios-identidad.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -93,3 +94,6 @@ F1: IdentityPost introduce adaptador de entrada para POST /auth/login y /auth/lo
 
 ## Actualización 0.16.0
 F1: IdentityHttp conecta lectura acotada del cuerpo, IdentityPost y el gateway real de login/logout; IdentityResponse valida el par de cookies y describe status y cabeceras defensivas sin emitir HTTP. 165 aserciones nuevas y 98 del parser reejecutadas (263 en esta intervención); 4.783 acumuladas sin duplicar regresiones. Sin front controller, formularios GET, SAPI, navegador, DB real ni despliegue. Ver docs/28-respuesta-http-identidad.md.
+
+## Actualización 0.17.0
+F1: IdentityForm genera formularios HTML GET de login/logout ES/EN/PT, preauth CSPRNG y CSRF ligado a cookie/acción, sin mutaciones de cuenta ni emisión HTTP. 238 aserciones nuevas y 165 de integración HTTP reejecutadas (403 ejecutadas; 5.021 acumuladas sin duplicar regresiones). Sin front controller, SAPI, navegador, MariaDB ni Hostinger real. Ver docs/29-formularios-identidad.md. No desplegar.

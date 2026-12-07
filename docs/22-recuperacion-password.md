@@ -45,3 +45,6 @@ El adaptador no admite reset_request ni reset_consume; sus contratos de parsing,
 
 ## Actualización 0.16.0
 Sin cambios al reset. La integración de login/logout no habilita recuperación pública. El futuro adaptador reset requiere cuota previa a lookup/Argon2id, CSRF, entrega autorizada, revocación confirmada y respuesta sin sesión automática.
+
+## Actualización 0.17.0
+Sin cambios al reset. Los formularios de recuperación deberán ser específicos, con contexto confiable, cuota previa a hashing, CSRF y consumo explícito POST; no iniciar sesión automáticamente. Entrega y HTTP real pendientes.

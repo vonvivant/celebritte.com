@@ -44,3 +44,6 @@ IdentityPost prepara entrada POST estricta y dispatch a IdentityGateway para log
 
 ## Actualización 0.16.0
 IdentityHttp conecta parser y gateway para login/logout; IdentityResponse valida el par exacto de cookies de éxito, preserva cabeceras por separado y no devuelve cookies en error. No se emitió HTTP real, no se cambió TTL provisional ni revocación persistente. Ver 28.
+
+## Actualización 0.17.0
+IdentityForm genera preauth nueva y CSRF de login o CSRF de logout ligado a cookie de sesión sintácticamente válida. No autentica ni revoca en GET; el POST conserva el gateway. Recorrido GET→POST probado con stores simulados. TTL real, inactividad, recuperación de cookie caducada y emisión SAPI pendientes. Ver 29.

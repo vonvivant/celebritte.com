@@ -37,3 +37,6 @@ Sin cambios a Sharing. Las rutas de tarjetas, media e ICS requieren controladore
 
 ## Actualización 0.16.0
 Sin cambios al módulo Sharing. El descriptor de respuesta de identidad no debe aplicarse indiscriminadamente a media, OG, calendarios o tarjetas, que requieren semántica, cache y autorización propias. Se mantienen los requisitos comerciales y de privacidad.
+
+## Actualización 0.17.0
+Sin cambios a Sharing, QR, meta tags ni calendario. Los formularios de identidad no se incluyen en tarjetas, sitemap o previews; las rutas de exportación y eventos privados requieren autorización propia. Prestaciones base y gates de lanzamiento intactos.

@@ -61,3 +61,6 @@ El parser de esta versión sólo reconoce login/logout. No habilita emisión o c
 
 ## Actualización 0.16.0
 Sin cambios al flujo de verificación. No existe endpoint público de emisión/consumo ni entrega de correo. La futura integración deberá utilizar lectura acotada, controles de origen/CSRF, cuota y respuestas uniformes.
+
+## Actualización 0.17.0
+Los formularios GET de login/logout no consumen tokens de verificación ni envían correos. El futuro formulario de confirmación debe preservar el contrato de GET sin consumo, POST explícito, preauth y cuotas, sin exponer bearer en logs o HTML público.

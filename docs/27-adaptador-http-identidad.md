@@ -38,3 +38,6 @@ Pendientes: ejecutar dispatch con gateway y stores de laboratorio, bootstrap pri
 
 ## Actualización 0.16.0
 Se implementó lectura acotada (8193 bytes) de stream bloqueante confiable, dispatch a gateway y descriptor de respuesta. Las 98 aserciones previas del parser fueron reejecutadas; se agregaron 165 de integración/response. No se probó SAPI, tráfico HTTP, navegador o infraestructura. Ver 28.
+
+## Actualización 0.17.0
+IdentityForm agrega descriptor GET para las rutas exactas /auth/login y /auth/logout, sin cuerpo declarado, contexto directo y selección de idioma confiable. IdentityPost mantiene parser POST intacto. Router debe comprobar cuerpo real GET, framing y Allow GET, POST para rutas compartidas; no exponer aún.

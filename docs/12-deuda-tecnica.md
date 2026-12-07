@@ -165,3 +165,13 @@ DT-045/047/049/050 avanzan con composición parser/gateway, lectura acotada y de
 | DT-052 | P0 | Límites y fallos reales de transporte | Límites previos a PHP, timeouts, buffering, framing y duplicados, interrupción de stream, pérdida de respuesta tras commit, recuperación de sesión/cookie y telemetría redactada; pruebas PHP-FPM/Hostinger y carga |
 
 Total: 52 tareas registradas. 165 aserciones nuevas y 98 regresiones aprobadas; sin cierre de P0. Ver 28.
+
+## Actualización 0.17.0
+DT-045/047/050/051 avanzan con formularios y recorrido GET→POST en memoria; no cerrar hasta SAPI, navegador y servidor reales. DT-048/049/052 y demás bloqueantes se mantienen.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-053 | P0 | Integración real de formularios GET y POST | Router con Allow correcto de ambos métodos, lectura de cuerpo y contexto directo verificados, selección de idioma confiable, emisión segura de HTML/cookies, CSP/no-store, pruebas de navegador y ausencia de mutación de cuenta en GET |
+| DT-054 | P0 | UX segura de identidad y preauth | Múltiples pestañas, caducidad/recuperación de cookies, navegación externa y prefetch, límites de GET, errores localizados, accesibilidad y compatibilidad con gestores de contraseña; evaluar reuso/rotación de preauth sin fijación ni bypass |
+
+Total: 54 tareas registradas. 238 aserciones nuevas y 165 regresiones aprobadas; sin cierre de bloqueantes. Ver 29.

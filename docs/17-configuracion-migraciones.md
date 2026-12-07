@@ -68,3 +68,6 @@ Sin DDL ni cambios a secretos DB. Adaptador no lee configuración; bootstrap pri
 
 ## Actualización 0.16.0
 Sin DDL ni cambios de conexión. El nuevo adaptador no configura secretos ni abre DB; bootstrap privado futuro debe ensamblar stores y gateway, pasar contexto/stream confiables y fallar cerrado.
+
+## Actualización 0.17.0
+Sin DDL, secretos nuevos ni cambios a 001. Formularios reutilizan SessionTransport y requieren clave CSRF ya prevista en bootstrap privado; idioma y reloj seleccionados por servidor. No guardar ni cachear HTML con CSRF.

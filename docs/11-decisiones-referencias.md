@@ -66,3 +66,6 @@ Decisiones provisionales: rutas exactas POST /auth/login y /auth/logout; HTTPS=o
 
 ## Actualización 0.16.0
 Decisiones 0.16.0: respuesta interna vacía, lista de pares header para conservar Set-Cookie separados; 204 sin Content-Length (RFC 9110), otros status con longitud 0, 405 Allow POST. CSP default-src none/frame-ancestors none/base-uri none y no-store/noindex/no-referrer/nosniff. Leer 8193 bytes como máximo en stream bloqueante confiable. Status internos, incluido 401, requieren mapeo final y UX HTTP antes de exposición. Sin cambios comerciales.
+
+## Actualización 0.17.0
+Decisiones provisionales 0.17.0: formularios HTML sin JS/CSS externo, ES/EN/PT seleccionados por caller confiable; rutas GET /auth/login y /auth/logout compartidas con POST, sin query/body declarado. Origin ausente o canónico, Fetch-Site ausente/none/same-origin. Nueva cookie preauth cada render de login, TTL 600 s; no login con cookie de sesión previa. Logout GET sólo formulario, POST revoca. Revisar experiencia de navegación externa, prefetch y múltiples pestañas antes de publicar. Sin cambios de producto.

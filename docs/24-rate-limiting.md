@@ -47,3 +47,6 @@ IdentityPost prepara contexto de IP directo desde REMOTE_ADDR, rechazando forwar
 
 ## Actualización 0.16.0
 Se comprobó mediante composición de stream/parser/gateway real con store de cuota simulado que la cuota se evalúa antes de lookup y emisión de sesión. Denegación 429 y fallo 503 sin cookies. No se probó el store local bajo HTTP/FPM, ni cuotas de otras acciones.
+
+## Actualización 0.17.0
+El recorrido de formulario de login hasta POST verificó rechazo de CSRF inválido antes de cuota/lookup y cuota antes de credenciales. GET no usa el presupuesto de login; requiere límites propios de infraestructura y pruebas de abuso/prefetch. Sin store real ni pruebas de carga nuevas.

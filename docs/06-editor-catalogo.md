@@ -95,3 +95,6 @@ Sin cambio visual ni de catálogo. El adaptador prepara autenticación de acceso
 
 ## Actualización 0.16.0
 Sin cambios a Studio, plantillas o tarjetas. El nuevo adaptador sólo prepara autenticación de cliente; acceder al editor exige autorización vigente por workspace/evento y rutas todavía pendientes.
+
+## Actualización 0.17.0
+HTML inicial de login/logout sin diseño definitivo ni acceso a Studio. No contabilizar formularios como plantillas del catálogo. Editor, tarjetas, exportación, imágenes sociales y 310 diseños siguen en su ruta de vuelo.

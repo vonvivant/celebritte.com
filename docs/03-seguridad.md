@@ -77,3 +77,6 @@ Parser de entrada: host/HTTPS exactos, rutas sin query/alias, POST, tipo exacto 
 
 ## Actualización 0.16.0
 La composición de parser, CSRF, cuota, login/logout y respuesta está probada con stores simulados. Límite de lectura 8192+1, cookies exactas, cabeceras defensivas, rechazo genérico y sin cookies en error. Infraestructura debe limitar request antes de PHP, resolver TLS/peer y evitar duplicados/framing ambiguo. No exponer cuerpos/headers ni asumir revocación tras commit incierto. Falta emisión SAPI, formularios GET, protección de logout abusivo, TTL exacto y pruebas reales. Ver 28.
+
+## Actualización 0.17.0
+Formularios GET exactos login/logout, modo directo HTTPS, IP válida, sin cuerpo declarado ni forwarding/override, origen canónico o ausente y Fetch Metadata none/same-origin o ausente. Preauth nueva por render de login, cookie host-only y TTL 600 s, token CSRF oculto; sin sesión previa. Logout exige bearer bien formado, no prueba identidad ni muta en GET. HTML fijo, CSP sin recursos y form-action self, no-store/noindex/no-referrer. No exponer secretos en logs/cache. Validar cuerpos reales GET y headers duplicados en SAPI, límites de GET, prefetch, pestañas y navegación cross-site, recuperación de cookies y pruebas de navegador. Sin producción.

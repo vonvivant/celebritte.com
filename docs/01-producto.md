@@ -68,3 +68,6 @@ Se prepara entrada HTTP estricta de login/logout; no hay formularios visibles ni
 
 ## Actualización 0.16.0
 Login/logout internos ahora están conectados al parser y al contrato de respuesta segura. No hay formulario, UI, ruta pública ni sesión de navegador habilitada. Próximos pasos: formularios seguros, bootstrap y pruebas de servidor. Sin cambios comerciales.
+
+## Actualización 0.17.0
+Formularios HTML básicos de iniciar/cerrar sesión en ES/EN/PT, aún sin interfaz visual definitiva, registro ni endpoints públicos. Inicio exige nueva preauth y cierre confirmación POST; GET no cambia cuenta ni revoca sesión. Se mantiene el catálogo y requisitos comerciales.

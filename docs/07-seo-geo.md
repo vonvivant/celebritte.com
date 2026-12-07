@@ -68,3 +68,6 @@ Rutas de identidad preparadas excluyen query strings y no deben indexarse ni alm
 
 ## Actualización 0.16.0
 IdentityResponse incluye X-Robots-Tag noindex,nofollow y Cache-Control no-store para respuestas de identidad; no afecta ShareMetadata, sitemaps ni catálogo. No exponer CSRF, cookies, credenciales o rutas privadas en previews ni analytics. Sin nuevas páginas.
+
+## Actualización 0.17.0
+Formularios de identidad incluyen no-store, X-Robots-Tag noindex,nofollow y no-referrer. Nunca indexar ni compartir tokens/cookies/formularios, ni incluirlos en sitemap/OG. Sin cambios a metadata individual ni contenido SEO.

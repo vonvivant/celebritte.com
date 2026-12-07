@@ -26,3 +26,6 @@ Ejecutar php tests/identity_http.php y php tests/identity_post.php o bash script
 - Pruebas de framing, duplicados, TLS, proxy, PHP-FPM/Hostinger, buffering y timeouts; carga, fallos de red y pérdida de respuesta tras commit.
 - MariaDB real, expiración exacta de sesión/cookie, recuperación de cookie inválida, inactividad, revocación y cuota de logout.
 - Registro, verificación, reset, SMTP/outbox, OAuth/MFA y autorización persistente siguen pendientes. DT-045/047/048/049/050/051/052 abiertas. No desplegar.
+
+## Actualización 0.17.0
+IdentityForm describe respuestas GET HTML 200 con Content-Type UTF-8 y longitud en bytes, no-store y CSP form-action self; errores vacíos sin cookies. Los POST conservan IdentityResponse. No emite SAPI; 165 aserciones HTTP reejecutadas y 238 nuevas de formularios. Ver 29.

@@ -38,3 +38,6 @@ IdentityPost define dispatch hacia este gateway con campos parseados y contexto 
 
 ## Actualización 0.16.0
 IdentityHttp consume IdentityResult mediante IdentityResponse; prueba de composición desde cuerpo URL-encoded hasta login/logout con stores simulados, orden cuota/lookup/issue y revocación antes de limpiar. 165 aserciones nuevas incluyen rechazo de resultados malformados. TTL exacto y semántica pública de status pendientes; no hay front controller.
+
+## Actualización 0.17.0
+El recorrido de formulario GET a IdentityHttp POST probó login, rechazo del token firmado para binding distinto y logout con revocación previa a limpieza, usando servicios reales y stores simulados. GET no invoca gateway. No se modificó TTL ni se añadió emisión HTTP.

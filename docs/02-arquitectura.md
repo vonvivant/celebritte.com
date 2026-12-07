@@ -73,3 +73,6 @@ Nuevo módulo Http: IdentityPost parsea contexto de servidor y cuerpo acotado de
 
 ## Actualización 0.16.0
 IdentityHttp recibe stream de entrada confiable y contexto de servidor, limita lectura, parsea y ejecuta IdentityGateway. IdentityResponse describe status y lista ordenada de pares de cabeceras, preservando Set-Cookie múltiples; no usa header() ni front controller. No nuevos datos o migraciones. Ver 28.
+
+## Actualización 0.17.0
+IdentityForm es descriptor GET con status, headers y cuerpo HTML; reutiliza SessionTransport y rutas de IdentityPost. No accede a DB, no emite headers ni invoca gateway en GET. El POST existente conserva cuota, CSRF y persistencia. Front controller futuro seleccionará GET/POST, idioma confiable y respuesta. Sin DDL. Ver 29.
