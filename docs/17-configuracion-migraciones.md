@@ -71,3 +71,6 @@ Sin DDL ni cambios de conexión. El nuevo adaptador no configura secretos ni abr
 
 ## Actualización 0.17.0
 Sin DDL, secretos nuevos ni cambios a 001. Formularios reutilizan SessionTransport y requieren clave CSRF ya prevista en bootstrap privado; idioma y reloj seleccionados por servidor. No guardar ni cachear HTML con CSRF.
+
+## Actualización 0.18.0
+Sin cambios DDL ni secretos. Bootstrap futuro debe configurar SessionTransport, stores, gateway y contexto privado, sin cargar fixtures. Configuración SAPI limpia es requisito adicional pendiente de aceptación en hosting.

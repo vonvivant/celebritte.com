@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.0 — 2026-12-07
+- Router GET/POST de identidad, descriptor unificado y emisión SAPI con cookies separadas; 401 interno mapeado a 400 de formulario.
+- 29 aserciones de contrato con dobles y 4 escenarios HTTP de loopback sintéticos aprobados; hashes cotejados. Sin reejecución integral.
+- Documentación y deuda técnica sincronizadas. Sin front controller público, bootstrap real, DB ni despliegue.
+
 ## 0.17.0 — 2026-12-07
 - Formularios GET de login/logout ES/EN/PT con preauth y CSRF, HTML fijo y cabeceras defensivas; recorrido interno GET/POST probado.
 - 238 aserciones nuevas y 165 de HTTP reejecutadas: 403 aprobadas, hashes cotejados.

@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.17.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
+**Versión 0.18.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -36,6 +36,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Adaptador HTTP de identidad](docs/27-adaptador-http-identidad.md)
 - [Respuesta HTTP de identidad](docs/28-respuesta-http-identidad.md)
 - [Formularios de identidad](docs/29-formularios-identidad.md)
+- [Router y emisión de identidad](docs/30-router-emision-identidad.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -97,3 +98,6 @@ F1: IdentityHttp conecta lectura acotada del cuerpo, IdentityPost y el gateway r
 
 ## Actualización 0.17.0
 F1: IdentityForm genera formularios HTML GET de login/logout ES/EN/PT, preauth CSPRNG y CSRF ligado a cookie/acción, sin mutaciones de cuenta ni emisión HTTP. 238 aserciones nuevas y 165 de integración HTTP reejecutadas (403 ejecutadas; 5.021 acumuladas sin duplicar regresiones). Sin front controller, SAPI, navegador, MariaDB ni Hostinger real. Ver docs/29-formularios-identidad.md. No desplegar.
+
+## Actualización 0.18.0
+F1: IdentityRouter y IdentityWire unifican GET/POST de login/logout y IdentityEmitter emite status, cabeceras separadas y cuerpo desde SAPI limpio. 29 aserciones de contrato con dobles y 4 escenarios HTTP de loopback sintéticos aprobados en PHP 8.4.24; 5.050 aserciones acumuladas (5.021 históricas no reejecutadas). Ejecutar php tests/identity_router.php y, por separado, bash tests/identity_router_http.sh en laboratorio local. No hay front controller público, bootstrap real, DB, navegador ni despliegue. Ver docs/30-router-emision-identidad.md.

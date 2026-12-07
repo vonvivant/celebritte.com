@@ -59,3 +59,6 @@ Evidencia 0.16.0: PHP CLI 8.4.24, lint de IdentityResponse.php y tests/identity_
 
 ## Actualización 0.17.0
 Evidencia 0.17.0: PHP CLI 8.4.24; lint de IdentityForm.php y tests/identity_form.php. 238 aserciones nuevas aprobadas y 165 de identity_http reejecutadas, 403 en esta intervención. Prueba locale ES/EN/PT, atributos HTML, cabeceras/longitud, cookie preauth fresca, invalidación de formulario anterior con cookie nueva, rutas/contexto inválidos, cookies ambiguas, redacción, CSRF y recorrido GET→POST login/logout con servicios reales y stores simulados. GET logout no revoca. Hashes de archivos y dependencias cotejados. 4.618 aserciones restantes históricas; 5.021 acumuladas. Sin navegador, SAPI, PHP-FPM, MariaDB ni hosting real.
+
+## Actualización 0.18.0
+Evidencia 0.18.0: PHP CLI 8.4.24; lint del router y suite, 29 aserciones aprobadas con dobles de IdentityForm/IdentityHttp/SessionTransport, 4 escenarios HTTP por loopback usando PHP -S y curl (GET 200, POST 204 con dos Set-Cookie y sin Content-Length/cuerpo, PUT 405 Allow GET, POST, POST con 401 interno mapeado a 400 sin cookies). Contexto TLS y respuestas sintéticos, no prueba de login real. Hashes de los tres archivos nuevos cotejados. 5.021 anteriores no reejecutadas, 5.050 acumuladas; smoke separado. Sin FPM, TLS, MariaDB, navegador ni Hostinger.

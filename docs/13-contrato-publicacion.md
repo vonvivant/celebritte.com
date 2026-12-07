@@ -54,3 +54,6 @@ IdentityHttp/IdentityResponse no crean permisos ni autorizan eventos o media. Ru
 
 ## Actualización 0.17.0
 Formularios GET no autentican ni autorizan eventos. El POST conserva controles de identidad; acceso a edición, media, exportación y publicación exige actor y permisos vigentes. Sin cambios a Policy ni a grants.
+
+## Actualización 0.18.0
+Router exclusivo de identidad, no concede autorización de publicación o grants; eventos, media y exportaciones necesitan routers y permisos específicos. Policy intacta.

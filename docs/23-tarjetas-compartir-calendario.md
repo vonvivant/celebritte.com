@@ -40,3 +40,6 @@ Sin cambios al módulo Sharing. El descriptor de respuesta de identidad no debe 
 
 ## Actualización 0.17.0
 Sin cambios a Sharing, QR, meta tags ni calendario. Los formularios de identidad no se incluyen en tarjetas, sitemap o previews; las rutas de exportación y eventos privados requieren autorización propia. Prestaciones base y gates de lanzamiento intactos.
+
+## Actualización 0.18.0
+Sin cambios al módulo Sharing. Las rutas de QR, tarjetas, OG y calendarios no pertenecen al router de identidad; necesitan autorización, cache y emisión específicas. No se reejecutó sharing.

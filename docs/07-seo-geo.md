@@ -71,3 +71,6 @@ IdentityResponse incluye X-Robots-Tag noindex,nofollow y Cache-Control no-store 
 
 ## Actualización 0.17.0
 Formularios de identidad incluyen no-store, X-Robots-Tag noindex,nofollow y no-referrer. Nunca indexar ni compartir tokens/cookies/formularios, ni incluirlos en sitemap/OG. Sin cambios a metadata individual ni contenido SEO.
+
+## Actualización 0.18.0
+Router conserva cabeceras defensivas de los descriptores de identidad; no incorpora páginas SEO, meta tags nuevos ni sitemap. No exponer rutas o fixtures de autenticación en indexación.

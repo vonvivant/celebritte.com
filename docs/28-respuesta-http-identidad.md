@@ -29,3 +29,6 @@ Ejecutar php tests/identity_http.php y php tests/identity_post.php o bash script
 
 ## Actualización 0.17.0
 IdentityForm describe respuestas GET HTML 200 con Content-Type UTF-8 y longitud en bytes, no-store y CSP form-action self; errores vacíos sin cookies. Los POST conservan IdentityResponse. No emite SAPI; 165 aserciones HTTP reejecutadas y 238 nuevas de formularios. Ver 29.
+
+## Actualización 0.18.0
+IdentityWire unifica descriptores GET/POST y mapea 401 interno a 400 sin modificar cabeceras. IdentityEmitter valida contexto limpio, nombres/controles y longitud antes de emitir; no agrega Content-Length a 204 y preserva cookies separadas. Smoke SAPI con respuestas sintéticas, no reejecutada suite anterior. Ver 30.

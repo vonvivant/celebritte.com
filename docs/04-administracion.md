@@ -66,3 +66,6 @@ IdentityHttp sólo prepara login/logout de cliente; no panel administrativo ni M
 
 ## Actualización 0.17.0
 Formularios exclusivos de cliente; no interfaz ni autenticación administrativa/MFA. No visualizar tokens ni respuestas con cookies en panel o soporte. Auditoría y revocación de cuenta pendientes.
+
+## Actualización 0.18.0
+Router limitado a login/logout de cliente; no abre panel, rutas administrativas, MFA ni roles. Los fixtures de prueba no son credenciales y no deben alojarse públicamente.

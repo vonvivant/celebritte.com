@@ -58,3 +58,6 @@ IdentityHttp integra únicamente login/logout. El registro todavía no tiene par
 
 ## Actualización 0.17.0
 IdentityForm incorpora sólo login/logout, no formulario de alta. Registro mantiene pendientes de integración HTTP, preauth CSRF, cuotas previas a Argon2id, entrega de verificación y autorización persistente. Sin cambios al servicio Registration.
+
+## Actualización 0.18.0
+Router sólo admite login/logout; registro y resolución de actor no se exponen. Alta requiere parser, CSRF, cuota, autorización y pruebas específicas.

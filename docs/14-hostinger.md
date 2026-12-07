@@ -60,3 +60,6 @@ IdentityHttp lee un máximo de 8193 bytes de un stream confiable; no evita buffe
 
 ## Actualización 0.17.0
 Formularios GET requieren contexto directo HTTPS/host/peer, ausencia de cuerpo real y cabeceras ambiguas. PHP-FPM/webserver deberán comprobar el framing antes de PHP, separar Set-Cookie, emitir HTML sin output previo y aplicar no-store efectivo. Probar prefetch, navegadores, proxies y límites de GET antes de habilitar. Sin pruebas Hostinger reales.
+
+## Actualización 0.18.0
+IdentityEmitter exige contexto de salida limpio, sin headers previos ni buffers activos. En laboratorio PHP -S se usó expose_php=0 y output_buffering=0; validar PHP-FPM, compresión, buffering, headers automáticos, TLS y configuración del webserver antes de uso real. No copiar fixtures ni scripts a webroot. No se probó Hostinger.

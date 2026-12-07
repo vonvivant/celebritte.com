@@ -41,3 +41,6 @@ IdentityHttp consume IdentityResult mediante IdentityResponse; prueba de composi
 
 ## Actualización 0.17.0
 El recorrido de formulario GET a IdentityHttp POST probó login, rechazo del token firmado para binding distinto y logout con revocación previa a limpieza, usando servicios reales y stores simulados. GET no invoca gateway. No se modificó TTL ni se añadió emisión HTTP.
+
+## Actualización 0.18.0
+IdentityRouter delega POST al adaptador existente. IdentityWire mapea 401 interno a 400 de formulario en la salida, sin cambiar el gateway. Pruebas nuevas con dobles y sin persistencia; no reejecutada suite gateway.

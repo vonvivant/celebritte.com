@@ -47,3 +47,6 @@ IdentityHttp conecta parser y gateway para login/logout; IdentityResponse valida
 
 ## Actualización 0.17.0
 IdentityForm genera preauth nueva y CSRF de login o CSRF de logout ligado a cookie de sesión sintácticamente válida. No autentica ni revoca en GET; el POST conserva el gateway. Recorrido GET→POST probado con stores simulados. TTL real, inactividad, recuperación de cookie caducada y emisión SAPI pendientes. Ver 29.
+
+## Actualización 0.18.0
+IdentityRouter y IdentityEmitter preparan despacho y emisión del flujo existente; la nueva prueba HTTP usa dobles, no acredita login/logout persistente. TTL exacto, revocación real, inactividad y recuperación de cookie pendientes.

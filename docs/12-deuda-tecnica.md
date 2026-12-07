@@ -175,3 +175,13 @@ DT-045/047/050/051 avanzan con formularios y recorrido GET→POST en memoria; no
 | DT-054 | P0 | UX segura de identidad y preauth | Múltiples pestañas, caducidad/recuperación de cookies, navegación externa y prefetch, límites de GET, errores localizados, accesibilidad y compatibilidad con gestores de contraseña; evaluar reuso/rotación de preauth sin fijación ni bypass |
 
 Total: 54 tareas registradas. 238 aserciones nuevas y 165 regresiones aprobadas; sin cierre de bloqueantes. Ver 29.
+
+## Actualización 0.18.0
+DT-047/050/051/053 avanzan con router y emisor SAPI probado en loopback con dobles; no se cierran hasta bootstrap, integración con servicios reales, navegador y hosting. DT-049/052/054 y bloqueantes DB siguen abiertos.
+
+| ID | Prioridad | Tarea | Evidencia requerida |
+|---|---|---|---|
+| DT-055 | P0 | Bootstrap y recorrido HTTP real de identidad | Ensamblar dependencias y configuración privada, sin fixtures; probar GET/POST con servicios reales y stores de laboratorio y posteriormente MariaDB, validación TLS/Host/peer, no bypass, navegador y FPM |
+| DT-056 | P0 | Emisión terminal y compatibilidad de servidor | Verificar contexto limpio, output buffering/compresión, cabeceras automáticas y cookies, pérdida de respuesta tras commit, semántica y mensajes 400/429/503, no logs sensibles, pruebas reales en hosting |
+
+Total: 56 tareas registradas. 29 nuevas aserciones y 4 escenarios sintéticos HTTP aprobados; ningún bloqueante cerrado. Ver 30.

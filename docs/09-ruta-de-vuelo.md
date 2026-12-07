@@ -76,3 +76,6 @@ F1 parcial: lectura acotada y dispatch del parser al gateway probados de extremo
 
 ## Actualización 0.17.0
 F1 parcial: formularios GET básicos ES/EN/PT y recorrido login/logout GET→POST probados en memoria con stores simulados. Siguiente: router/dispatcher y emisión SAPI de respuestas, configuración privada, prueba HTTP de laboratorio, registro/verify/reset y MariaDB. Mantener gates de seguridad y hosting; no cerrar F1 ni fases comerciales.
+
+## Actualización 0.18.0
+F1 parcial: router y emisor SAPI, 29 aserciones con dobles y 4 escenarios HTTP de loopback sintéticos. Próximo bloque: bootstrap privado y recorrido HTTP con los servicios reales, pruebas de infraestructura, DB y sesiones. Registro, verify/reset, SMTP, OAuth y MFA pendientes. No cerrar F1.

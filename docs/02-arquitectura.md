@@ -76,3 +76,6 @@ IdentityHttp recibe stream de entrada confiable y contexto de servidor, limita l
 
 ## Actualización 0.17.0
 IdentityForm es descriptor GET con status, headers y cuerpo HTML; reutiliza SessionTransport y rutas de IdentityPost. No accede a DB, no emite headers ni invoca gateway en GET. El POST existente conserva cuota, CSRF y persistencia. Front controller futuro seleccionará GET/POST, idioma confiable y respuesta. Sin DDL. Ver 29.
+
+## Actualización 0.18.0
+IdentityRouter coordina IdentityForm (GET) e IdentityHttp (POST) en IdentityWire; IdentityEmitter es adaptador terminal SAPI, no front controller. No abre conexión DB ni carga secretos. Los tests de contrato usan dobles aislados y smoke local separado. Ver 30.

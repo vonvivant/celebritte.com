@@ -98,3 +98,6 @@ Sin cambios a Studio, plantillas o tarjetas. El nuevo adaptador sólo prepara au
 
 ## Actualización 0.17.0
 HTML inicial de login/logout sin diseño definitivo ni acceso a Studio. No contabilizar formularios como plantillas del catálogo. Editor, tarjetas, exportación, imágenes sociales y 310 diseños siguen en su ruta de vuelo.
+
+## Actualización 0.18.0
+Router de identidad no implementa Studio ni editor. Mantener 310 diseños editables y separación de autorización por recurso; ninguna plantilla nueva en este incremento.

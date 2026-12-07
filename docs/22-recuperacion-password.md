@@ -48,3 +48,6 @@ Sin cambios al reset. La integración de login/logout no habilita recuperación 
 
 ## Actualización 0.17.0
 Sin cambios al reset. Los formularios de recuperación deberán ser específicos, con contexto confiable, cuota previa a hashing, CSRF y consumo explícito POST; no iniciar sesión automáticamente. Entrega y HTTP real pendientes.
+
+## Actualización 0.18.0
+Sin cambios al reset ni sus tokens. Router de identidad aún no admite rutas de recuperación; integrar CSRF, cuotas y revocación transaccional antes de exposición.

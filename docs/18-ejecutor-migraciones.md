@@ -76,3 +76,6 @@ Sin cambios a 001, runner o ledger; helper de transporte puro, no usa DB. No se 
 
 ## Actualización 0.17.0
 001, ledger y runner sin modificaciones. Formularios no acceden a DB; no se ejecutó MariaDB ni suite de migraciones en esta intervención. Gates de integridad y restore permanecen.
+
+## Actualización 0.18.0
+Sin cambios al runner, ledger ni migración 001. No se ejecutaron SQL ni pruebas de MariaDB; la prueba HTTP de laboratorio no usa base de datos.

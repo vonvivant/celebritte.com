@@ -41,3 +41,6 @@ Se implementó lectura acotada (8193 bytes) de stream bloqueante confiable, disp
 
 ## Actualización 0.17.0
 IdentityForm agrega descriptor GET para las rutas exactas /auth/login y /auth/logout, sin cuerpo declarado, contexto directo y selección de idioma confiable. IdentityPost mantiene parser POST intacto. Router debe comprobar cuerpo real GET, framing y Allow GET, POST para rutas compartidas; no exponer aún.
+
+## Actualización 0.18.0
+Router limita rutas exactas y métodos GET/POST, exige HTTPS/host y rechaza cuerpo real de GET mediante lectura de un byte. POST delega al parser previo. No acredita parsing de red o cabeceras duplicadas; no reejecutada suite parser.

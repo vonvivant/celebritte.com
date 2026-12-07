@@ -37,3 +37,6 @@ IdentityResponse acepta únicamente el par canónico de sesión emitida o elimin
 
 ## Actualización 0.17.0
 IdentityForm usa preauth nueva por render de login, TTL 600 s y CSRF firmado ligado a cookie y acción. Logout GET sólo firma token ligado a bearer, no lo revela en HTML ni muta estado. Reemplazar cookie invalida formularios anteriores con binding distinto, no garantiza revocación del token anterior si se conserva su cookie. Navegación externa, múltiples pestañas y navegador real pendientes. Ver 29.
+
+## Actualización 0.18.0
+IdentityEmitter conserva cada Set-Cookie por separado en SAPI; verificado con dos cookies sintéticas, no con navegador o credenciales reales. No modificar los atributos de SessionTransport ni confundir emisión con autorización.

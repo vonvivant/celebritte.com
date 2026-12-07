@@ -27,3 +27,6 @@ PHP CLI 8.4.24: lint de IdentityForm.php y tests/identity_form.php; 238 asercion
 - Router/dispatcher y bootstrap privado, lectura real de cuerpo y validación de servidor, emisión de status/headers/body con cookies separadas, no-store efectivo y semántica de errores/Allow/401.
 - Compatibilidad de navegador, formularios y password managers, accesibilidad, idioma y mensajes uniformes, navegación externa y prefetch, múltiples pestañas, recuperación de cookie caducada/malformada y protección contra abuso de GET/logout. Prueba de TLS/Host/proxy y headers duplicados.
 - MariaDB real, cuotas y carga, TTL exacto, inactividad y revocación por estado, registro/verificación/reset, SMTP/outbox, OAuth y MFA administrativos. DT-045/047/048/049/050/051/052/053/054 abiertas. No desplegar.
+
+## Actualización 0.18.0
+IdentityRouter selecciona GET o POST en las rutas compartidas, rechaza cuerpo leído de GET y responde 405 con Allow GET, POST. IdentityEmitter puede emitir el descriptor HTML en SAPI limpio. Smoke local usa formulario sintético; no acredita el recorrido real de autenticación. Mantener pendientes de UX, navegador, bootstrap y hosting.

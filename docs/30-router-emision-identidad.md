@@ -1,0 +1,25 @@
+# 30 — Router y emisión HTTP de identidad
+
+Estado 0.18.0: composición de rutas GET/POST, descriptor unificado y emisor SAPI. Sin front controller público, bootstrap real ni despliegue.
+
+## Router
+
+IdentityRouter recibe SessionTransport e IdentityHttp; route() recibe variables de servidor confiables, stream bloqueante desde comienzo del cuerpo, locale seleccionado por servidor y reloj. Exige HTTPS exactamente on, HTTP_HOST exactamente celebritte.com, REQUEST_URI exactamente /auth/login o /auth/logout. Otros host/TLS: 403; ruta no admitida: 404. GET y POST únicos métodos permitidos; otros: 405 y Allow GET, POST. Stream inválido: 503. GET lee un byte para detectar cuerpo; cuerpo presente: 400, lectura fallida o indeterminada: 503; delega a IdentityForm sólo si vacío. POST delega a IdentityHttp y sus controles existentes. No sustituye validación de framing y headers de servidor, límites previos a PHP, TLS ni peer confiable. El caller cierra stream. No normalizar rutas arbitrarias ni aceptar forwarding sin contrato aprobado.
+
+IdentityWire combina status, pares de headers y cuerpo de descriptores existentes. Conserva el HTML y cookies del GET y los headers del POST; traduce 401 interno de credenciales a 400 de formulario (no emite 401 sin desafío). Otros status preservados. En error de método del router usa Allow GET, POST. Debug redactado y serialización bloqueada; no volcar objetos o datos sensibles. No añade autorización o sesiones ni modifica TTL/CSRF.
+
+## Emisión SAPI
+
+IdentityEmitter::emit requiere headers_sent falso, headers_list vacío y ob_get_level cero. Rechaza contexto con respuesta previa o buffers en vez de mezclar cookies con otra respuesta. Antes de emitir comprueba lista permitida de nombres, ausencia de controles y Content-Length coherente con bytes del cuerpo, o ausencia de longitud y cuerpo en 204. Usa http_response_code(), header() con reemplazo excepto Set-Cookie (false), y echo del cuerpo sólo si no es 204. El caller debe terminar la solicitud después de emitir y no añadir salida. No prometer que el cliente recibió la respuesta ni reintentar una mutación comprometida por un fallo de red o SAPI. No agregar cabeceras de otro módulo ni registrar cookies, contraseñas, CSRF o cuerpos.
+
+En laboratorio se configuró expose_php=0 y output_buffering=0. Verificar defaults de PHP-FPM, compresión, buffers, headers automáticos y comportamiento real de Hostinger antes de habilitar. El servidor puede añadir Content-Type automático a una respuesta sin cuerpo; el smoke sólo acredita los headers y condiciones comprobados. Falta política de respuesta final localizada, navegación externa, múltiples pestañas, cookie inválida y antienumeración.
+
+## Evidencia reproducible
+
+PHP 8.4.24. Lint de IdentityRouter.php y tests/identity_router.php. Ejecutar php tests/identity_router.php: 29 aserciones aprobadas con dobles aislados de SessionTransport, IdentityForm, IdentityHttp e IdentityResponse. Pruebas de rutas, método, cuerpo GET, stream, dispatch, preservación de cookies, mapeo de status, redacción, serialize y rechazo de buffer. Ejecutar por separado bash tests/identity_router_http.sh (requiere curl, Bash y puerto local libre; CELEBRITTE_TEST_PORT opcional): cuatro escenarios HTTP reales en loopback con PHP -S y respuestas sintéticas, GET 200 con cuerpo/longitud, POST 204 sin cuerpo ni longitud y dos Set-Cookie independientes, PUT 405 con Allow GET, POST y fallo simulado de credenciales mapeado a 400. Cache-Control no-store comprobado. El fixture usa contexto HTTPS sintético y cookies ficticias, nunca autentica ni conecta DB. No ejecutar en una dirección pública ni copiar tests a webroot. Los tres archivos nuevos cotejados por hash. 5.021 aserciones anteriores son evidencia histórica no reejecutada; 5.050 acumuladas. Los cuatro escenarios HTTP se contabilizan por separado. No corrida integral, navegador, TLS real, PHP-FPM, MariaDB ni Hostinger.
+
+## Gates
+
+- Bootstrap privado y front controller cerrado por defecto hasta pruebas de servicios reales, contexto HTTP confiable, configuración de servidor y DB; no usar dobles de laboratorio en runtime.
+- Integrar servicios reales en smoke HTTP, revisar respuesta final de errores, no-store/cookies/CSRF con navegador, carga, duplicados/framing, timeouts, GET y logout abusivos, pérdida de respuesta.
+- Validar MariaDB y Hostinger; exactitud del TTL, revocación por estado e inactividad, registro, verify/reset, SMTP, OAuth y MFA. DT-047/049/050/051/052/053/054/055/056 abiertas. No desplegar.

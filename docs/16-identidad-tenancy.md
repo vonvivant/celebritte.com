@@ -61,3 +61,6 @@ La cadena de entrada HTTP interna llega a IdentityGateway con parser y respuesta
 
 ## Actualización 0.17.0
 GET de login crea únicamente binding anónimo; GET logout genera CSRF ligado a bearer sin verificar identidad activa ni revocar. POST sigue validando contexto, cuota y credenciales o revocación. No se añadió sesión admin, autorización de workspace ni endpoints públicos.
+
+## Actualización 0.18.0
+Router y emisor no resuelven actor ni permisos; sólo delegan login/logout al contrato previo. Las pruebas nuevas son dobles de componentes, no certifican sesión o aislamiento real.

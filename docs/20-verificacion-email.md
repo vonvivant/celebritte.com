@@ -64,3 +64,6 @@ Sin cambios al flujo de verificación. No existe endpoint público de emisión/c
 
 ## Actualización 0.17.0
 Los formularios GET de login/logout no consumen tokens de verificación ni envían correos. El futuro formulario de confirmación debe preservar el contrato de GET sin consumo, POST explícito, preauth y cuotas, sin exponer bearer en logs o HTML público.
+
+## Actualización 0.18.0
+No se agregaron rutas de verificación ni entrega. No dirigir tokens de correo al router de login/logout ni ampliar su lista de rutas sin revisar el contrato.

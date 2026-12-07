@@ -50,3 +50,6 @@ Se comprobó mediante composición de stream/parser/gateway real con store de cu
 
 ## Actualización 0.17.0
 El recorrido de formulario de login hasta POST verificó rechazo de CSRF inválido antes de cuota/lookup y cuota antes de credenciales. GET no usa el presupuesto de login; requiere límites propios de infraestructura y pruebas de abuso/prefetch. Sin store real ni pruebas de carga nuevas.
+
+## Actualización 0.18.0
+El router delega POST a IdentityHttp y no añade caminos alternativos de login. Las pruebas nuevas simulan ese componente, por lo que no acreditan cuotas reales en HTTP; límites GET, logout, FPM y carga pendientes.

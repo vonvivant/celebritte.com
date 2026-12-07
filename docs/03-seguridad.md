@@ -80,3 +80,6 @@ La composición de parser, CSRF, cuota, login/logout y respuesta está probada c
 
 ## Actualización 0.17.0
 Formularios GET exactos login/logout, modo directo HTTPS, IP válida, sin cuerpo declarado ni forwarding/override, origen canónico o ausente y Fetch Metadata none/same-origin o ausente. Preauth nueva por render de login, cookie host-only y TTL 600 s, token CSRF oculto; sin sesión previa. Logout exige bearer bien formado, no prueba identidad ni muta en GET. HTML fijo, CSP sin recursos y form-action self, no-store/noindex/no-referrer. No exponer secretos en logs/cache. Validar cuerpos reales GET y headers duplicados en SAPI, límites de GET, prefetch, pestañas y navegación cross-site, recuperación de cookies y pruebas de navegador. Sin producción.
+
+## Actualización 0.18.0
+Router rechaza host/TLS no canónicos, rutas y métodos no permitidos; GET lee un byte para detectar cuerpo. Los validadores existentes conservan controles adicionales. Emisor exige headers_sent falso, headers_list vacío y ob_get_level cero, lista de cabeceras y longitud válida, Set-Cookie separado. No garantiza framing anterior a PHP, TLS real, ni atomicidad entre persistencia y respuesta. 401 interno se traduce a 400 de formulario, sin challenge artificial; revisar UX y antienumeración. No desplegar ni exponer fixtures.

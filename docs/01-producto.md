@@ -71,3 +71,6 @@ Login/logout internos ahora están conectados al parser y al contrato de respues
 
 ## Actualización 0.17.0
 Formularios HTML básicos de iniciar/cerrar sesión en ES/EN/PT, aún sin interfaz visual definitiva, registro ni endpoints públicos. Inicio exige nueva preauth y cierre confirmación POST; GET no cambia cuenta ni revoca sesión. Se mantiene el catálogo y requisitos comerciales.
+
+## Actualización 0.18.0
+Se incorporó el router de las dos rutas de identidad y el emisor de respuestas; no constituye aún interfaz accesible a usuarios. Sin cambios a precios, tarjetas, catálogo, calendarios o alcance comercial.

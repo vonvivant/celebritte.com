@@ -69,3 +69,6 @@ Decisiones 0.16.0: respuesta interna vacía, lista de pares header para conserva
 
 ## Actualización 0.17.0
 Decisiones provisionales 0.17.0: formularios HTML sin JS/CSS externo, ES/EN/PT seleccionados por caller confiable; rutas GET /auth/login y /auth/logout compartidas con POST, sin query/body declarado. Origin ausente o canónico, Fetch-Site ausente/none/same-origin. Nueva cookie preauth cada render de login, TTL 600 s; no login con cookie de sesión previa. Logout GET sólo formulario, POST revoca. Revisar experiencia de navegación externa, prefetch y múltiples pestañas antes de publicar. Sin cambios de producto.
+
+## Actualización 0.18.0
+0.18.0: rutas compartidas GET/POST y Allow GET, POST; lectura de 1 byte en GET; status 401 interno mapeado a 400 de formulario para no emitir 401 sin challenge. Emisor rechaza buffers activos y headers preexistentes; configurar expose_php=0 y output_buffering=0 en laboratorio. Requiere validar compatibilidad en hosting y UX. No cambia producto.

@@ -56,3 +56,6 @@ No se habilitaron rutas de pago ni callbacks. El adaptador POST de identidad no 
 
 ## Actualización 0.17.0
 Formularios de login/logout no autorizan pago ni publicación. No reutilizar scopes CSRF o preauth de identidad como credenciales de checkout ni callbacks. Sin cambios comerciales o de billing.
+
+## Actualización 0.18.0
+Router de identidad no admite rutas de cobro o webhooks. No reutilizar su emisor como contrato de Mercado Pago sin diseño específico. Entitlements y precios sin cambios.

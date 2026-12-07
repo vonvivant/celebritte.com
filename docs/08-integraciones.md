@@ -57,3 +57,6 @@ Sin cambios a SMTP/outbox, calendarios, OAuth ni Mercado Pago. IdentityHttp sól
 
 ## Actualización 0.17.0
 Formularios de identidad sin dependencias externas. No se integró OAuth, SMTP, Mercado Pago ni calendario. Callbacks y verificación por correo necesitarán contratos y flujos propios; no relajar el origen de formularios existentes.
+
+## Actualización 0.18.0
+Sin cambios a OAuth, SMTP, calendario, QR o pagos. Router de identidad no acepta callbacks ni webhooks; definir sus propios contratos y pruebas.
