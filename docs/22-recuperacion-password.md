@@ -75,3 +75,6 @@ Auditoría parcial de identity_tokens no acredita consumo de reset, revocación,
 
 ## Actualización 0.27.0
 Auditoría verifica formas de columnas e índice de identity_tokens; no valida consumo, expiración, revocación ni transacciones de reset. Sin cambios al servicio.
+
+## Actualización 0.28.0
+CHECK de identity_tokens auditado con fixture; no acredita consumo de reset, revocación o expiración real. Sin cambios a recuperación.

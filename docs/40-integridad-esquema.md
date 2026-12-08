@@ -1,0 +1,29 @@
+# 40 — Integridad de CHECK y ledger de migraciones
+
+Estado 0.28.0, 2026-12-08: contrato y pruebas sintéticas aprobados; adaptador PDO no ejecutado contra MariaDB real. No desplegar.
+
+## Alcance
+
+SchemaIntegrity exige exactamente dos CHECK, uno en sessions y otro en identity_tokens, con expresión expires_at > created_at. Sólo acepta whitespace ASCII, quoting opcional de identificadores con acento grave y paréntesis exteriores balanceados. No interpreta SQL arbitrario ni acepta expresiones debilitadas, comentarios, operadores alternativos o referencias calificadas. Los nombres generados de constraints no forman parte del contrato; se exige que sean no vacíos y sin caracteres de control.
+
+El inventario debe contener exactamente 001_identity_tenancy.sql con SHA-256 4468a4e35610721c22e2fa866ba0bbc98c9f58f9fdb4f19dccbe7cd3bfdd0a04. No aceptar migraciones adicionales sin revisión explícita. Se exige un único registro APPLIED con nombre y checksum idénticos, started_at y finished_at en formato datetime(6) válido, fechas de calendario y horas válidas, fin no anterior a inicio. APPLYING, FAILED, ledger vacío, duplicado, checksum cambiado o inventario distinto detienen la auditoría. Se admiten timestamps iguales. Los valores de fecha no acreditan origen, reloj real ni ejecución efectiva de DDL.
+
+## Ejecución
+
+PdoSchemaIntegrity usa PDO mysql dedicado, no persistente, excepciones, prepared nativos y autocommit sin transacción activa. Lee information_schema.CHECK_CONSTRAINTS de MariaDB y el ledger mediante SELECT estáticos. El CLI obtiene inventario con MigrationPlan y ejecuta topología, columnas e integridad, en ese orden. DatabaseConfig establece previamente la sesión según su contrato. No se ejecuta DDL/DML, no se repara el ledger ni se habilita runtime. Errores genéricos sin datos de conexión.
+
+Sólo en laboratorio aislado, quiescente, con autorización y visibilidad completa de metadatos y lectura del ledger:
+
+```sh
+php scripts/schema-integrity.php /ruta/privada/db.json /ruta/webroot
+```
+
+Rutas ilustrativas; no poner credenciales en argumentos ni publicar scripts. Exit 0 y SCHEMA_INTEGRITY_OK significan coincidencia de los contratos cubiertos, no aprobación de release. Exit 1 ante fallo, 2 por argumentos incorrectos. Las consultas separadas no garantizan snapshot coherente bajo cambios concurrentes. No ejecutar sobre producción sin autorización y revisión operativa.
+
+## Evidencia
+
+PHP CLI 8.4.24 local. Lint de los cuatro PHP nuevos. php tests/schema_integrity.php: 52 aserciones aprobadas con metadatos y ledger sintéticos, incluyendo expresiones exactas y variantes permitidas, rechazo de CHECK incorrectos/faltantes/extra, drift de inventario, estados incompletos, hashes alterados, filas faltantes/duplicadas y fechas inválidas o invertidas. CLI sin argumentos exit 2. Los cuatro archivos cotejados por hash Git. 6.213 aserciones PHP acumuladas, 6.161 anteriores no reejecutadas. No hubo corrida integral. Sin driver PDO MySQL ni servidor MariaDB local; las consultas y representaciones reales de CHECK_CONSTRAINTS y DATETIME(6) no están verificadas.
+
+## Límites y pendientes
+
+No se prueba enforcement de CHECK/FK (incluidas variables de sesión/servidor), integridad de filas, privilegios, triggers/rutinas, procedencia del release, exactitud del reloj, transacciones, aislamiento persistente o restauración. Verificar metadatos e índices implícitos en MariaDB real; diferencias legítimas deben revisarse sin relajar el contrato por inferencia. DT-029 avanza, sigue abierta junto con DT-023/027/028/030 y los gates de identidad/hosting. Siguiente: auditoría de privilegios y objetos ejecutables, laboratorio MariaDB real y pruebas de enforcement/transacciones. Entrada pública permanece bloqueada. No desplegar.

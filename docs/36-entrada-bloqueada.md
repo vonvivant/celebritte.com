@@ -36,3 +36,6 @@ Entrada pública y verificador de layout permanecen intactos. El auditor no alte
 
 ## Actualización 0.27.0
 Entrada pública y verificador de layout permanecen intactos. El auditor no habilita runtime ni modifica public/. Sin nuevos ensayos HTTP.
+
+## Actualización 0.28.0
+Entrada pública y layout permanecen intactos. El auditor de integridad no constituye gate de apertura. Sin nuevos ensayos HTTP.

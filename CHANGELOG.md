@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.28.0 — 2026-12-08
+- Auditoría de CHECK de expiración y ledger APPLIED con checksum fijado y fechas válidas; CLI integra topología, columnas e integridad.
+- 52 aserciones sintéticas aprobadas; cuatro PHP validados, adaptador PDO no ejecutado contra motor real.
+- Documentación y deuda técnica actualizadas. Sin DDL, activación ni despliegue.
+
 ## 0.27.0 — 2026-12-08
 - Auditoría de 55 columnas y seis índices secundarios de 001 y ledger; CLI combina topología y columnas sin modificar esquema.
 - 585 aserciones sintéticas aprobadas; adaptador PDO validado sintácticamente, no ejecutado en MariaDB.

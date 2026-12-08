@@ -15,3 +15,6 @@ Sin cambios al despacho privado ni su factory. Auditoría parcial de esquema ind
 
 ## Actualización 0.27.0
 Sin cambios al dispatcher privado o factory. La auditoría parcial de columnas no constituye autorización de activación ni acredita MariaDB real.
+
+## Actualización 0.28.0
+Sin cambios al despacho privado y factory. Auditoría independiente, no probada contra MariaDB; no habilita autenticación.

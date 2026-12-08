@@ -58,3 +58,6 @@ Sin cambios a GoalProgress ni al panel. La auditoría de FK iniciales no acredit
 
 ## Actualización 0.27.0
 Sin cambios al panel ni GoalProgress. La auditoría de 001 no acredita persistencia de RSVP, mensajes/deseos, cronograma, wishlist, metas o notificaciones; requisitos intactos y sin pagos para goals.
+
+## Actualización 0.28.0
+Sin cambios al panel ni GoalProgress. Se conservan RSVP, mensajes, deseos, emails, agenda, wishlist y objetivos informativos sin pagos; auditoría de 001 no acredita permisos o persistencia del panel.

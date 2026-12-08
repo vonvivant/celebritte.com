@@ -106,3 +106,6 @@ SchemaTopology compara metadatos de tablas y claves con el contrato fijo 001 má
 
 ## Actualización 0.27.0
 SchemaColumns y PdoSchemaColumns complementan SchemaTopology mediante contrato fijo de 55 columnas e índices secundarios y SELECT de information_schema. CLI combina ambas auditorías sin DDL/DML, separado de runtime y migrador. Ver 39.
+
+## Actualización 0.28.0
+SchemaIntegrity/PdoSchemaIntegrity complementan topología y columnas con CHECK y ledger. CLI independiente combina los tres auditores sin DDL/DML; no pertenece al runtime. Ver 40.

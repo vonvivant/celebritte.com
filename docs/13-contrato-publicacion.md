@@ -84,3 +84,6 @@ Auditor de esquema verifica topología FK del evento y membresías, no implement
 
 ## Actualización 0.27.0
 Auditor comprueba tipos y defaults de lifecycle DRAFT, visibility PRIVATE, index_opt_in 0, policy_version 1 en 001. No acredita persistencia de Policy o derechos, ni permite activar eventos.
+
+## Actualización 0.28.0
+Auditoría de CHECK/ledger no acredita Policy, derechos o autorización de publicación. Sin cambios a estados de evento ni acceso.

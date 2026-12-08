@@ -68,3 +68,6 @@ Sin cambios de parser, routes o cuerpo. Auditoría de metadatos CLI no se expone
 
 ## Actualización 0.27.0
 Sin cambios de parser, entradas o rutas HTTP. Herramienta de columnas exclusivamente CLI; no se exponen detalles de metadatos al cliente.
+
+## Actualización 0.28.0
+Sin cambios de parser o rutas. Auditoría de integridad exclusivamente CLI; no exponer errores de metadatos por HTTP.

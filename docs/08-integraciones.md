@@ -87,3 +87,6 @@ Auditor sólo cubre esquema inicial de identidad/tenancy y ledger, no outbox, SM
 
 ## Actualización 0.27.0
 Se verifican tipos de issuer/subject en contrato inicial, sin implementar OAuth ni probar motor. Outbox, SMTP, calendario, MP y notificaciones pendientes.
+
+## Actualización 0.28.0
+Sin cambios a SMTP, OAuth, calendario, webhooks o notificaciones; auditor sólo cubre integridad del esquema inicial.

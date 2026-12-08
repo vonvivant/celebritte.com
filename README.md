@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.27.0 — 2026-12-08. Fundaciones parciales. No desplegable.**
+**Versión 0.28.0 — 2026-12-08. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -46,6 +46,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Despacho privado](docs/37-despacho-privado.md)
 - [Auditoría de topología](docs/38-topologia-esquema.md)
 - [Auditoría de columnas e índices](docs/39-columnas-esquema.md)
+- [Integridad de esquema y ledger](docs/40-integridad-esquema.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -137,3 +138,6 @@ F0/F1: SchemaTopology audita inventario de 001 más ledger, motor, collation de 
 
 ## Actualización 0.27.0
 F0/F1: SchemaColumns amplía la auditoría a 55 columnas de 001 y ledger (tipo, nulabilidad, default, charset/collation y ausencia de generación) y seis formas esperadas de índices secundarios. CLI schema-columns.php ejecuta primero topología y luego columnas. 585 aserciones nuevas con metadatos sintéticos aprobadas en PHP 8.4.24; 6.161 acumuladas, 5.576 históricas no reejecutadas. Adaptador PDO sólo lint, sin MariaDB real ni despliegue. Ver docs/39-columnas-esquema.md.
+
+## Actualización 0.28.0
+F0/F1: SchemaIntegrity comprueba dos CHECK de expiración y ledger APPLIED de 001 con SHA-256 fijado y fechas válidas. CLI schema-integrity.php combina topología, columnas e integridad de migración. 52 aserciones nuevas sintéticas aprobadas en PHP 8.4.24; 6.213 acumuladas, 6.161 históricas no reejecutadas. Adaptador PDO sólo lint, sin motor real ni despliegue. Ver docs/40-integridad-esquema.md.

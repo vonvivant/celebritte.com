@@ -89,3 +89,6 @@ Evidencia 0.22.0: PHP CLI 8.4.24 y Python 3 estándar, lint del fixture y Identi
 
 ## Actualización 0.27.0
 0.27.0: PHP CLI 8.4.24; lint de cuatro PHP nuevos; php tests/schema_columns.php: 585 aserciones aprobadas con fixture independiente de 55 columnas, defaults, nulabilidad, tipos, charset/collation, extras/generación, ausencia y duplicados, formas de seis índices secundarios y orden de filas. CLI sin argumentos exit 2. Hashes cotejados de los cuatro archivos. 6.161 acumuladas, 5.576 históricas no reejecutadas. Sin PDO MySQL ni MariaDB, consultas reales no ejecutadas.
+
+## Actualización 0.28.0
+0.28.0: PHP CLI 8.4.24, lint de cuatro archivos nuevos, php tests/schema_integrity.php: 52 aserciones aprobadas (CHECK, inventario fijado, estado APPLIED, checksum, fechas válidas y orden cronológico). CLI sin argumentos exit 2. Cuatro blobs cotejados. 6.213 acumuladas, 6.161 históricas no reejecutadas. Sin PDO MySQL ni servidor MariaDB; no ejecutadas consultas reales.

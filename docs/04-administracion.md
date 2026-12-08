@@ -96,3 +96,6 @@ Auditor es CLI de operaciones, no función de /admin ni panel organizador. No mo
 
 ## Actualización 0.27.0
 Auditor CLI de operaciones, no panel administrativo o de organizador. No mostrar detalles de metadatos o configuración a usuarios; no otorga permisos. Sin cambios de UI.
+
+## Actualización 0.28.0
+Auditoría de integridad es CLI de operaciones, no función de /admin ni panel. No exponer metadatos ni permitir reparar ledger desde UI.

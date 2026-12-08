@@ -36,3 +36,6 @@ DT-029 avanza, permanece abierta; DT-023/027/028/030 y gates de activación cont
 
 ## Actualización 0.27.0
 La auditoría de columnas e índices secundarios complementa este contrato sin modificarlo. El nuevo CLI schema-columns.php ejecuta primero topología y luego columnas; sigue pendiente comprobar CHECK, contenido del ledger, privilegios, enforcement y formatos reales de MariaDB. Ver 39.
+
+## Actualización 0.28.0
+SchemaIntegrity complementa topología con CHECK y ledger; CLI schema-integrity.php combina las tres auditorías. No se reejecutó la suite topológica ni se validó MariaDB real. Ver 40.

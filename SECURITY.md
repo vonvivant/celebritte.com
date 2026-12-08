@@ -78,3 +78,6 @@ Auditor de topología detecta ausencia o alteración de claves únicas y FK comp
 
 ## Actualización 0.27.0
 Auditoría de columnas e índices amplía cobertura de esquema; verifica defaults privados, tipos binarios de identificadores y digests, ENUM, precisión temporal y ausencia de expresiones generadas. No verifica CHECK, enforcement, ledger, privilegios, filas ni triggers. Metadatos de motor y formas implícitas de índices deben comprobarse en MariaDB real. No usar resultado como habilitación. Ver 39.
+
+## Actualización 0.28.0
+Auditor exige CHECK de expiración exactos y un único registro APPLIED de 001, hash fijado y fechas coherentes. No verifica enforcement de constraints, privilegios, integridad de filas o procedencia del release; sin consultas reales. No habilitar runtime por resultado parcial.

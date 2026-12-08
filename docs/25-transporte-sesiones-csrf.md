@@ -64,3 +64,6 @@ Sin cambios de cookies, CSRF o transporte. La verificación de claves de session
 
 ## Actualización 0.27.0
 Sin cambios a cookies/CSRF. Validación sintética de forma de digest y timestamps no acredita TTL o transporte real.
+
+## Actualización 0.28.0
+Sin cambios a cookies o CSRF. CHECK de expiración es contrato estructural, no prueba vigencia de cookie o sesión.

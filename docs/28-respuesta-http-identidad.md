@@ -56,3 +56,6 @@ Sin cambios de descriptores o semántica HTTP. La nueva auditoría opera únicam
 
 ## Actualización 0.27.0
 Sin cambios a descriptores de respuesta HTTP. Auditoría de metadatos es CLI independiente; no expone diagnósticos PDO a usuarios.
+
+## Actualización 0.28.0
+Sin cambios a respuestas HTTP. Auditoría de integridad exclusivamente CLI; no se exponen detalles de ledger o de conexión.

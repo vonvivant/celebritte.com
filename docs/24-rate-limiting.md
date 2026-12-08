@@ -77,3 +77,6 @@ Sin cambios en el limitador por archivo. La auditoría de esquema no verifica cu
 
 ## Actualización 0.27.0
 Sin cambios al limitador por archivo ni a sus pruebas. Auditoría de base de datos no valida cuotas o su concurrencia.
+
+## Actualización 0.28.0
+Sin cambios al almacenamiento de cuotas. Auditoría de CHECK/ledger no modifica ni verifica cuotas.

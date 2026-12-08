@@ -27,3 +27,6 @@ PHP CLI 8.4.24 local: lint de los cuatro archivos PHP nuevos. php tests/schema_c
 ## Pendientes
 
 CHECK de expiración, contenido/checksum/estado y fechas del ledger, triggers, rutinas, permisos y visibilidad completa, enforcement de FK y CHECK, integridad de filas y pruebas transaccionales en MariaDB real. Confirmar formatos y formas de índices implícitos en el motor, sin relajar el contrato sin evidencia. No sustituye autorización por recurso ni pruebas A/B, restauración o gates de infraestructura. DT-029 avanza y permanece abierta; DT-023/027/028/030 y demás bloqueantes no se cierran. Entrada pública bloqueada, sin despliegue.
+
+## Actualización 0.28.0
+SchemaIntegrity complementa columnas e índices con CHECK de expiración y ledger APPLIED de 001, checksum fijado y fechas válidas. No se reejecutó suite de columnas; quedan pendientes formatos del motor, enforcement, privilegios, triggers y filas. Ver 40.

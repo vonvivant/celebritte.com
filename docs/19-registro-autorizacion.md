@@ -85,3 +85,6 @@ Auditoría de claves verifica unicidad de users.email_key, profiles.slug y relac
 
 ## Actualización 0.27.0
 Contrato de columnas valida email_key binario, password_hash ASCII nullable, slug ASCII y membresías; no prueba persistencia transaccional, unicidad efectiva o autorización real. Registro público pendiente.
+
+## Actualización 0.28.0
+CHECK y ledger completan auditoría parcial de metadatos, sin probar alta, transacciones, autorización persistente o aislamiento real.

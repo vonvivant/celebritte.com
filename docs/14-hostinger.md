@@ -90,3 +90,6 @@ Nuevo CLI scripts/schema-topology.php para esquema aislado y quiescente con conf
 
 ## Actualización 0.27.0
 CLI scripts/schema-columns.php reutiliza DatabaseConfig, ejecuta auditoría topológica y de columnas/índices. Sólo esquema aislado quiescente autorizado, visibilidad completa de metadatos y driver mysql. No probado en hosting; comprobar formatos de COLUMN_TYPE/COLUMN_DEFAULT, collation e índices implícitos de MariaDB real. Sin despliegue.
+
+## Actualización 0.28.0
+CLI schema-integrity.php combina los tres auditores de esquema. Ejecutar sólo en laboratorio aislado y quiescente autorizado, con driver mysql, acceso de lectura al ledger y visibilidad completa de metadatos. Compatibilidad de CHECK_CONSTRAINTS y formatos de fechas pendiente de MariaDB real. No desplegar.

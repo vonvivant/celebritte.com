@@ -103,3 +103,6 @@ La nueva auditoría de topología es independiente del ejecutor: sólo SELECT de
 
 ## Actualización 0.27.0
 La auditoría de columnas e índices amplía la comprobación externa de 001 y ledger; no cambia el ejecutor ni aplica migraciones. Todavía falta verificar CHECK, contenido del ledger, compatibilidad real y recuperación ante fallos.
+
+## Actualización 0.28.0
+Auditor externo exige ledger APPLIED único de 001, checksum fijado y fechas válidas; no modifica el ejecutor, no repara estados fallidos ni aplica DDL. Prueba real y recuperación siguen pendientes.

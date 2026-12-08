@@ -41,3 +41,6 @@ Sin cambios al instalador offline o sus secretos. Auditoría de topología exige
 
 ## Actualización 0.27.0
 Sin cambios al instalador offline o a secretos. Auditoría requiere configuración DB independiente y esquema existente; no instala, repara ni migra.
+
+## Actualización 0.28.0
+Sin cambios al instalador offline. Auditor no aprovisiona secretos, repara cuotas, aplica migraciones o habilita runtime.

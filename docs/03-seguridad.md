@@ -110,3 +110,6 @@ Verificación parcial de topología: inventario exacto de tablas visibles, InnoD
 
 ## Actualización 0.27.0
 Auditoría comprueba representación esperada de columnas, nulabilidad, defaults, collation, ausencia de EXTRA/generación y formas de seis índices secundarios. Defaults PRIVATE/DRAFT y opt-ins 0 son relevantes para privacidad; no sustituyen autorización, constraints ejecutadas ni pruebas A/B. Pendientes CHECK, ledger, permisos, integridad y MariaDB real. Sin activación.
+
+## Actualización 0.28.0
+Se rechazan CHECK ausentes, extra o debilitados; ledger incompleto, alterado, duplicado o con fechas inválidas. Contrato estricto y SHA-256 fijado de 001, no prueba aplicación efectiva de restricciones ni integridad de registros históricos. Auditoría offline con visibilidad completa; sin activación.

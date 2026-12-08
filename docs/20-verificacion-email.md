@@ -91,3 +91,6 @@ Se comprueba topología de PK de identity_tokens y FK a users; no propósito, ex
 
 ## Actualización 0.27.0
 Se comprueba forma de token_digest BINARY(32), propósito ENUM y timestamps de identity_tokens; no se acredita CHECK de expiración, consumo atómico ni entrega.
+
+## Actualización 0.28.0
+Auditor exige CHECK expires_at > created_at en identity_tokens. No prueba enforcement, consumo, expiración efectiva o entrega de correo.

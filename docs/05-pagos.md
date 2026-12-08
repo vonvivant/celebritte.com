@@ -86,3 +86,6 @@ Sin cambios de esquema de billing ni Mercado Pago. La auditoría cubre únicamen
 
 ## Actualización 0.27.0
 No se modifica billing, órdenes, Mercado Pago ni goals informativos. Auditoría sólo de esquema inicial de identidad/tenancy y ledger.
+
+## Actualización 0.28.0
+Sin cambios a billing, Mercado Pago o goals; ledger de migraciones no es registro de pagos. No se procesan fondos por goals.

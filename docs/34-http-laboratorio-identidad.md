@@ -51,3 +51,6 @@ Sin cambios a fixture HTTP ni reejecución de sus escenarios. Metadatos de esque
 
 ## Actualización 0.27.0
 Sin cambios al fixture HTTP ni reejecución de escenarios. Metadatos sintéticos no equivalen a sesiones persistentes o autenticación real.
+
+## Actualización 0.28.0
+Sin cambios al fixture HTTP ni reejecución de escenarios. CHECK y ledger sintéticos no prueban sesiones persistentes reales.

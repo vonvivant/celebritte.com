@@ -106,3 +106,6 @@ F0/F1: auditor parcial de topología 001/ledger implementado y probado con metad
 
 ## Actualización 0.27.0
 F0/F1: auditor de 55 columnas e índices secundarios implementado y probado con metadatos sintéticos; CLI combina topología y columnas. Siguiente: restricciones CHECK y ledger, luego laboratorio MariaDB, permisos/enforcement, integración del despacho privado y gates de servidor. Entrada bloqueada, sin cerrar fases; panel y 310 diseños intactos.
+
+## Actualización 0.28.0
+F0/F1: CHECK y ledger auditados con datos sintéticos. Próximo: auditoría de privilegios y objetos ejecutables, laboratorio MariaDB con enforcement y transacciones, integración del despacho privado y validación de infraestructura. No activar entrada pública; panel y catálogo mantienen gates.

@@ -68,3 +68,6 @@ Auditor separado de gateway y factory; no se invoca en requests ni habilita aute
 
 ## Actualización 0.27.0
 Auditoría de columnas fuera de runtime; no se incorpora al gateway ni a la factory, no habilita autenticación. Pruebas anteriores no reejecutadas.
+
+## Actualización 0.28.0
+Auditoría fuera de runtime; no habilita autenticación ni invoca gateway. Sin nuevas pruebas de gateway.

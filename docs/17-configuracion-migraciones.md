@@ -98,3 +98,6 @@ SchemaTopology y PdoSchemaTopology separados de migrador. CLI reutiliza Database
 
 ## Actualización 0.27.0
 Auditor de columnas separado del migrador; SELECT de COLUMNS, STATISTICS y collation de ledger, sin DDL/DML. CLI ejecuta primero auditoría topológica; no verifica contenido de ledger ni checksum. 001 intacta. Ver 39.
+
+## Actualización 0.28.0
+Nuevo CLI usa MigrationPlan::inventory y compara contra SHA-256 fijado de 001 y ledger. No ejecuta DDL/DML ni modifica secretos. No sustituye restauración o verificación de permisos. Ver 40.

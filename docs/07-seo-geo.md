@@ -101,3 +101,6 @@ Sin cambios a SEO, metadatos o sitemap. No exponer auditor, configuración o err
 
 ## Actualización 0.27.0
 Se verifica default 0 de opt-in de perfil/evento en contrato de columnas; no acredita aplicación de Policy ni indexación segura. No se agregan páginas ni sitemap.
+
+## Actualización 0.28.0
+Sin cambios de SEO, metadata o sitemap. Auditor y detalles de ledger deben mantenerse fuera de rutas públicas.

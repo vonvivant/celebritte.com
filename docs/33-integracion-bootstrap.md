@@ -50,3 +50,6 @@ Sin cambios al cargador fijo de identidad. El auditor se carga por separado, no 
 
 ## Actualización 0.27.0
 Sin cambios al cargador fijo, factory o pruebas previas. El auditor se carga por separado; ninguna integración nueva con persistencia real.
+
+## Actualización 0.28.0
+Sin cambios al cargador fijo ni factory. Auditor separado del runtime; pruebas anteriores no reejecutadas.

@@ -91,3 +91,6 @@ Contrato topológico verifica PK/unique de users, profiles, workspaces, membersh
 
 ## Actualización 0.27.0
 Contrato de columnas verifica IDs BINARY(16), digests BINARY(32), claves de email/issuer/subject binarias, roles/estados ENUM y defaults, timestamps y seis índices. Complementa FK de topología; faltan pruebas A/B persistentes y autorización por recurso.
+
+## Actualización 0.28.0
+Se verifica contrato CHECK de expiración para sessions e identity_tokens y registro de migración APPLIED; no acredita expiración real, autorización o aislamiento entre workspaces.

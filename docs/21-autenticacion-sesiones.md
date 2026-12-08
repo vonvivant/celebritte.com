@@ -74,3 +74,6 @@ Se comprueba PK de sessions y FK a users, no expiración, CHECK, tipos, índices
 
 ## Actualización 0.27.0
 Contrato de sessions incluye digest binario, fechas con precisión 6, revoked_at nullable y el índice user_id,expires_at. No prueba expiración, CHECK, revocación ni sesiones reales.
+
+## Actualización 0.28.0
+Se verifica expresión CHECK de expiración en sessions, no su enforcement ni TTL, revocación o comportamiento transaccional real. Sin cambios al servicio.

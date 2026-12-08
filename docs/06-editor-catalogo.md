@@ -128,3 +128,6 @@ Sin cambios a Studio, tarjetas, catálogo o panel. La auditoría cubre identidad
 
 ## Actualización 0.27.0
 Sin cambios de Studio, tarjetas o catálogo. Los contratos de columnas auditados no incluyen assets, revisiones, editor o wishlist persistente.
+
+## Actualización 0.28.0
+Sin cambios de Studio, diseños o tarjetas. El auditor sólo cubre esquema 001 y ledger; no acredita almacenamiento de revisiones o assets.
