@@ -104,3 +104,6 @@ Avance de auditoría técnica, sin nueva interfaz o prestación comercial. Panel
 
 ## Actualización 0.28.0
 Avance interno de auditoría de esquema, sin cambios comerciales. Panel organizador, RSVP, correo, cronograma, wishlist, goals sin pagos y 310 plantillas mantienen alcance.
+
+## Actualización 0.29.0
+Avance interno de auditoría; no hay nuevos servicios públicos. Panel organizador, RSVP, mensajes y deseos, correo, cronograma, wishlist, goals sin pagos y 310 plantillas mantienen alcance.

@@ -73,3 +73,6 @@ Sin cambios al módulo Sharing ni tarjetas/calendario. La auditoría de 001 no v
 
 ## Actualización 0.28.0
 Sin cambios al módulo Sharing. Auditoría de 001 no acredita acceso a tarjetas, media, exportaciones o calendario.
+
+## Actualización 0.29.0
+Sin cambios a Sharing, QR, calendario o metadata. El auditor no acredita permisos de eventos, media o grants de invitados.

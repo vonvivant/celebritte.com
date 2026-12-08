@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.0 — 2026-12-08
+- Auditoría de objetos visibles, controles de restricciones en sesión y contrato directo de grants de login/logout con dos cuentas separadas.
+- 97 aserciones sintéticas aprobadas; cuatro PHP validados. Adaptador PDO no ejecutado contra motor real; permisos efectivos no acreditados.
+- Documentación, deuda técnica y comentarios del código nuevo actualizados. Sin cambios DDL, activación ni despliegue.
+
 ## 0.28.0 — 2026-12-08
 - Auditoría de CHECK de expiración y ledger APPLIED con checksum fijado y fechas válidas; CLI integra topología, columnas e integridad.
 - 52 aserciones sintéticas aprobadas; cuatro PHP validados, adaptador PDO no ejecutado contra motor real.

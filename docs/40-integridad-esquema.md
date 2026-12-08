@@ -27,3 +27,6 @@ PHP CLI 8.4.24 local. Lint de los cuatro PHP nuevos. php tests/schema_integrity.
 ## Límites y pendientes
 
 No se prueba enforcement de CHECK/FK (incluidas variables de sesión/servidor), integridad de filas, privilegios, triggers/rutinas, procedencia del release, exactitud del reloj, transacciones, aislamiento persistente o restauración. Verificar metadatos e índices implícitos en MariaDB real; diferencias legítimas deben revisarse sin relajar el contrato por inferencia. DT-029 avanza, sigue abierta junto con DT-023/027/028/030 y los gates de identidad/hosting. Siguiente: auditoría de privilegios y objetos ejecutables, laboratorio MariaDB real y pruebas de enforcement/transacciones. Entrada pública permanece bloqueada. No desplegar.
+
+## Actualización 0.29.0
+Nuevo auditor independiente de objetos y grants de login/logout. Comprueba variables de sesión de FK/CHECK/unique, no su enforcement efectivo ni privilegios heredados. El CLI de integridad conserva su alcance anterior; ejecutar ambos sólo en entorno autorizado y quiescente. Ver 41.

@@ -101,3 +101,6 @@ Auditor de columnas separado del migrador; SELECT de COLUMNS, STATISTICS y colla
 
 ## Actualización 0.28.0
 Nuevo CLI usa MigrationPlan::inventory y compara contra SHA-256 fijado de 001 y ledger. No ejecuta DDL/DML ni modifica secretos. No sustituye restauración o verificación de permisos. Ver 40.
+
+## Actualización 0.29.0
+CLI de seguridad usa dos DatabaseConfig privadas, misma conexión objetivo lógica y cuentas distintas. No concede/revoca grants ni modifica DDL o datos; verifica estados observados mediante consultas de lectura. Separar cuentas de auditor, migrador y login; ver 41.

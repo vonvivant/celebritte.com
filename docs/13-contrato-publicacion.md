@@ -87,3 +87,6 @@ Auditor comprueba tipos y defaults de lifecycle DRAFT, visibility PRIVATE, index
 
 ## Actualización 0.28.0
 Auditoría de CHECK/ledger no acredita Policy, derechos o autorización de publicación. Sin cambios a estados de evento ni acceso.
+
+## Actualización 0.29.0
+Auditoría de seguridad no acredita Policy ni derechos de publicación. La cuenta de login/logout no dispone de grants de eventos bajo el contrato candidato.

@@ -71,3 +71,6 @@ Sin cambios de parser, entradas o rutas HTTP. Herramienta de columnas exclusivam
 
 ## Actualización 0.28.0
 Sin cambios de parser o rutas. Auditoría de integridad exclusivamente CLI; no exponer errores de metadatos por HTTP.
+
+## Actualización 0.29.0
+Sin cambios a parser o rutas. Auditor exclusivamente CLI; nunca exponer SHOW GRANTS ni sus errores por HTTP.

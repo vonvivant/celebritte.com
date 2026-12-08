@@ -61,3 +61,6 @@ Sin cambios al panel ni GoalProgress. La auditoría de 001 no acredita persisten
 
 ## Actualización 0.28.0
 Sin cambios al panel ni GoalProgress. Se conservan RSVP, mensajes, deseos, emails, agenda, wishlist y objetivos informativos sin pagos; auditoría de 001 no acredita permisos o persistencia del panel.
+
+## Actualización 0.29.0
+Sin cambios al panel ni GoalProgress. El contrato de permisos de login/logout no autoriza datos del organizador. RSVP, mensajes/deseos, email, cronograma, wishlist y goals manuales sin pagos siguen requisitos.

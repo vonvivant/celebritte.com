@@ -80,3 +80,6 @@ Sin cambios al limitador por archivo ni a sus pruebas. Auditoría de base de dat
 
 ## Actualización 0.28.0
 Sin cambios al almacenamiento de cuotas. Auditoría de CHECK/ledger no modifica ni verifica cuotas.
+
+## Actualización 0.29.0
+Sin cambios al almacenamiento de cuotas; auditor de grants y controles de DB no verifica concurrencia o recuperación de FileRateLimitStore.

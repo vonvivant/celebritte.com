@@ -50,3 +50,6 @@ Router y emisor sin cambios; auditoría no se ejecuta por solicitud ni constituy
 
 ## Actualización 0.28.0
 Sin cambios al router o emisor. Auditor no se ejecuta por solicitud ni constituye autorización para activar runtime.
+
+## Actualización 0.29.0
+Router y emisor intactos. Auditoría de seguridad no se ejecuta por solicitud; no habilita entrada pública ni acredita FPM/TLS.

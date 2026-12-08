@@ -78,3 +78,6 @@ Auditoría verifica formas de columnas e índice de identity_tokens; no valida c
 
 ## Actualización 0.28.0
 CHECK de identity_tokens auditado con fixture; no acredita consumo de reset, revocación o expiración real. Sin cambios a recuperación.
+
+## Actualización 0.29.0
+Contrato de login/logout no habilita reset; recuperación necesita permisos explícitos propios sobre users, identity_tokens y sessions. No ampliar grants sin revisar y probar.

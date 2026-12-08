@@ -109,3 +109,6 @@ F0/F1: auditor de 55 columnas e índices secundarios implementado y probado con 
 
 ## Actualización 0.28.0
 F0/F1: CHECK y ledger auditados con datos sintéticos. Próximo: auditoría de privilegios y objetos ejecutables, laboratorio MariaDB con enforcement y transacciones, integración del despacho privado y validación de infraestructura. No activar entrada pública; panel y catálogo mantienen gates.
+
+## Actualización 0.29.0
+F0/F1: auditor de objetos visibles, checks de sesión y grants directos de cuenta dedicada de login/logout implementado y probado sintéticamente. Próximo: laboratorio MariaDB aislado para verificar visibilidad, roles/privilegios efectivos, SELECT FOR UPDATE, enforcement y transacciones; integración de despacho privado y aceptación de infraestructura. No activar entrada pública; panel y catálogo mantienen gates.

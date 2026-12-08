@@ -44,3 +44,6 @@ Sin cambios al instalador offline o a secretos. Auditoría requiere configuraci�
 
 ## Actualización 0.28.0
 Sin cambios al instalador offline. Auditor no aprovisiona secretos, repara cuotas, aplica migraciones o habilita runtime.
+
+## Actualización 0.29.0
+Sin cambios al aprovisionamiento offline. Auditor no crea cuentas DB, concede grants, instala, rota o repara secretos.

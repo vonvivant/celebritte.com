@@ -77,3 +77,6 @@ Contrato de sessions incluye digest binario, fechas con precisión 6, revoked_at
 
 ## Actualización 0.28.0
 Se verifica expresión CHECK de expiración en sessions, no su enforcement ni TTL, revocación o comportamiento transaccional real. Sin cambios al servicio.
+
+## Actualización 0.29.0
+Se propone cuenta dedicada local con SELECT users y SELECT/INSERT/UPDATE sessions, sin grants adicionales. Verificar suficiencia de permisos para SELECT FOR UPDATE, consultas de resolución y revocación en MariaDB, y considerar privilegios por columna. No se modificó store ni SQL; sin autenticación real.

@@ -53,3 +53,6 @@ Sin cambios al cargador fijo, factory o pruebas previas. El auditor se carga por
 
 ## Actualización 0.28.0
 Sin cambios al cargador fijo ni factory. Auditor separado del runtime; pruebas anteriores no reejecutadas.
+
+## Actualización 0.29.0
+Sin cambios de cargador fijo o factory. Auditor separado, sin reejecución de pruebas de bootstrap ni persistencia real.

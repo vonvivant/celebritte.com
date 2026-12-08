@@ -102,3 +102,6 @@ Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y n
 
 ## Actualización 0.28.0
 0.28.0: aceptar únicamente CHECK expires_at > created_at con quoting opcional y paréntesis exteriores; no normalizar SQL arbitrario. Exigir un único ledger APPLIED de 001 con hash fijado y timestamps datetime(6) válidos, fin no anterior a inicio. No asumir equivalencia de metadatos o enforcement sin motor real.
+
+## Actualización 0.29.0
+0.29.0: contrato candidato por tabla para login/logout, users SELECT, sessions SELECT/INSERT/UPDATE; no es contrato de mínimo privilegio por columna ni de registro/verify/reset. Cuenta de auditoría separada del login en mismo esquema; parser restrictivo de SHOW GRANTS sin normalizar formatos desconocidos. Aceptar USAGE sin opciones o con representación nativa de verificador de contraseña; no imprimirlo. Verificar representaciones, roles y operación real antes de aceptar.

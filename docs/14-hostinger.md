@@ -93,3 +93,6 @@ CLI scripts/schema-columns.php reutiliza DatabaseConfig, ejecuta auditoría topo
 
 ## Actualización 0.28.0
 CLI schema-integrity.php combina los tres auditores de esquema. Ejecutar sólo en laboratorio aislado y quiescente autorizado, con driver mysql, acceso de lectura al ledger y visibilidad completa de metadatos. Compatibilidad de CHECK_CONSTRAINTS y formatos de fechas pendiente de MariaDB real. No desplegar.
+
+## Actualización 0.29.0
+Nuevo CLI schema-security.php requiere dos configuraciones privadas y cuentas distintas del mismo esquema: auditor con visibilidad completa y login con grants directos limitados. No ejecutar en producción sin autorización. Verificar SHOW GRANTS real, roles/privilegios efectivos, permisos para locks de fila, checks de sesión, visibilidad y compatibilidad del hosting. Sin despliegue.

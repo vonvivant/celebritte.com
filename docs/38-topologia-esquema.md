@@ -39,3 +39,6 @@ La auditoría de columnas e índices secundarios complementa este contrato sin m
 
 ## Actualización 0.28.0
 SchemaIntegrity complementa topología con CHECK y ledger; CLI schema-integrity.php combina las tres auditorías. No se reejecutó la suite topológica ni se validó MariaDB real. Ver 40.
+
+## Actualización 0.29.0
+SchemaSecurity añade inventario de objetos visibles y contrato de grants de login/logout, con dos cuentas separadas. No sustituye topología ni acredita permisos efectivos. No se reejecutó esta suite; ver 41.

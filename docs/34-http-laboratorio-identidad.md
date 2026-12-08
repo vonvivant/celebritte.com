@@ -54,3 +54,6 @@ Sin cambios al fixture HTTP ni reejecución de escenarios. Metadatos sintéticos
 
 ## Actualización 0.28.0
 Sin cambios al fixture HTTP ni reejecución de escenarios. CHECK y ledger sintéticos no prueban sesiones persistentes reales.
+
+## Actualización 0.29.0
+Sin cambios al fixture HTTP ni reejecución de escenarios. Grants sintéticos no acreditan permisos efectivos o sesiones persistentes.

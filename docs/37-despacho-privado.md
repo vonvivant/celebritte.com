@@ -18,3 +18,6 @@ Sin cambios al dispatcher privado o factory. La auditoría parcial de columnas n
 
 ## Actualización 0.28.0
 Sin cambios al despacho privado y factory. Auditoría independiente, no probada contra MariaDB; no habilita autenticación.
+
+## Actualización 0.29.0
+Sin cambios al despacho privado o factory. El contrato candidato de login requiere validar privilegios efectivos y consultas reales antes de habilitar.

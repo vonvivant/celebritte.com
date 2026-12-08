@@ -81,3 +81,6 @@ Auditoría de columnas e índices amplía cobertura de esquema; verifica default
 
 ## Actualización 0.28.0
 Auditor exige CHECK de expiración exactos y un único registro APPLIED de 001, hash fijado y fechas coherentes. No verifica enforcement de constraints, privilegios, integridad de filas o procedencia del release; sin consultas reales. No habilitar runtime por resultado parcial.
+
+## Actualización 0.29.0
+Auditor de seguridad exige cero objetos ejecutables y vistas visibles, FK/CHECK/unique_checks activos en las dos sesiones, y grants directos exactos de login/logout sin delegación ni roles declarados. SHOW GRANTS puede contener verificador de autenticación: no imprimir ni registrar filas. Cuenta de auditoría separada; no se certifican permisos efectivos, roles implícitos, visibilidad o enforcement. No activar runtime por este resultado.

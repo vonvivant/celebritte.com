@@ -1,0 +1,35 @@
+# 41 — Auditoría de seguridad del esquema y grants de login/logout
+
+Estado 0.29.0, 2026-12-08: contratos puros probados con fixtures; adaptador PDO pendiente de validación real en MariaDB. Entrada pública bloqueada. No desplegar.
+
+## Inventario y controles de sesión
+
+SchemaSecurity::objects exige cero triggers, rutinas (procedimientos y funciones), eventos y vistas visibles en el esquema 001. No se infiere visibilidad completa de un conteo cero. SchemaSecurity::session exige foreign_key_checks, check_constraint_checks y unique_checks iguales a 1 en la conexión observada. No cambia variables ni acredita aplicación efectiva de restricciones, ni su permanencia en otras conexiones.
+
+## Contrato candidato de grants de login/logout
+
+La cuenta dedicada a login/logout es distinta de migración, auditoría y futuros servicios de registro, verificación y recuperación. Se propone exclusivamente SELECT sobre users y SELECT, INSERT, UPDATE sobre sessions, en el esquema configurado. No es política de mínimos privilegios por columna ni contrato para toda identidad. No concede acceso a identity_tokens, perfiles, workspaces o eventos. Verificar suficiencia de estos grants para las consultas reales, en particular SELECT FOR UPDATE, sin ampliar permisos por inferencia.
+
+SchemaSecurity::loginGrants exige cuenta local explícita user@localhost o user@127.0.0.1, nombres ASCII restringidos y CURRENT_ROLE() nulo. Interpreta un subconjunto deliberadamente estricto de SHOW GRANTS de MariaDB: un grant directo por tabla con el conjunto exacto de privilegios, principal entre acentos graves, y opcionalmente USAGE global sin opciones o con la forma IDENTIFIED BY PASSWORD y verificador nativo hexadecimal. El orden de filas y de privilegios no altera el resultado. No permite delegación, roles declarados, PROXY, grants globales distintos de USAGE, grants de esquema, otras tablas, privilegios por columna, duplicados o sintaxis desconocida. Las representaciones legítimas no contempladas (incluyendo otros plugins de autenticación y opciones de cuenta) se rechazan conservadoramente; no cambiar la autenticación para satisfacer el parser. Revisar con evidencia del motor real.
+
+SHOW GRANTS puede contener un verificador de autenticación: jamás imprimir, registrar o conservar sus filas. Los errores públicos del CLI son genéricos. No se verifica expansión de roles, PUBLIC si existe, grants heredados, permisos efectivos de servidor, objetos en otros esquemas, ni visibilidad completa. No considerar este contrato una certificación de mínimo privilegio.
+
+## Procedimiento CLI
+
+PdoSchemaSecurity exige PDO mysql dedicado, no persistente, excepciones, prepared nativos, autocommit, sin transacción activa y checks de sesión habilitados. La conexión de auditoría consulta information_schema.TRIGGERS, ROUTINES, EVENTS y VIEWS; la cuenta debe tener visibilidad completa confirmada independientemente. La conexión de login consulta DATABASE(), CURRENT_USER(), CURRENT_ROLE() y SHOW GRANTS propios. El CLI exige dos configuraciones privadas distintas, con mismo host, puerto y base, y cuentas distintas según CURRENT_USER(). DatabaseConfig inicializa previamente la sesión según su contrato. No concede o revoca grants, no escribe datos ni ejecuta DDL. No hay snapshot atómico ni garantía frente a cambios concurrentes.
+
+Sólo ejecutar en laboratorio autorizado y quiescente, con rutas verificadas:
+
+```sh
+php scripts/schema-security.php /ruta/privada/audit-db.json /ruta/privada/login-db.json /ruta/webroot
+```
+
+Rutas ilustrativas, no pasar contraseñas por argumentos. Exit 0 con SCHEMA_SECURITY_CONTRACT_OK significa coincidencia de observaciones cubiertas, no aprobación de producción; exit 1 fallo, exit 2 uso incorrecto. Ejecutar también schema-integrity.php con cuenta de auditoría autorizada; ambos auditores son complementarios, no se sustituyen. No ejecutar sobre producción sin autorización.
+
+## Evidencia reproducible
+
+PHP CLI 8.4.24 local: lint de los cuatro PHP nuevos, php tests/schema_security.php con 97 aserciones aprobadas (metadatos y grants sintéticos). Casos de inventario exacto, conteos no cero, variables de sesión no habilitadas, grants válidos y orden independiente, grants ausentes, extra, duplicados, globales, de esquema, de otras tablas, delegación, roles, proxy, principal incorrecto y formato inesperado. CLI sin argumentos exit 2. Cuatro archivos nuevos cotejados por hash Git. Total acumulado 6.310 aserciones PHP, 6.213 históricas no reejecutadas. No se ejecutaron consultas contra MariaDB ni se probó el adaptador PDO con el motor.
+
+## Pendientes y gates
+
+Validar formatos de metadatos y SHOW GRANTS en MariaDB real; comprobar visibilidad, permisos heredados/implícitos, suficiencia y restricciones de grants con pruebas positivas y negativas de SQL, integridad de filas, transacciones, enforcement FK/CHECK y aislamiento. Revisar privilegios mínimos por columna y contratos separados para registro, verificación, recuperación y demás servicios. DT-029 avanza y sigue abierta, junto con DT-023/027/028/030 y gates de infraestructura/identidad. Sin cambios al DDL 001, al front controller o al runtime público. No desplegar.

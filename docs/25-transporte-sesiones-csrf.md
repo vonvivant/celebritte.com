@@ -67,3 +67,6 @@ Sin cambios a cookies/CSRF. Validación sintética de forma de digest y timestam
 
 ## Actualización 0.28.0
 Sin cambios a cookies o CSRF. CHECK de expiración es contrato estructural, no prueba vigencia de cookie o sesión.
+
+## Actualización 0.29.0
+Sin cambios de cookies, CSRF o TTL. El contrato de permisos de sesiones no acredita autenticación efectiva, cookies o expiración.

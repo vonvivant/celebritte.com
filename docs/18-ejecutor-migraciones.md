@@ -106,3 +106,6 @@ La auditoría de columnas e índices amplía la comprobación externa de 001 y l
 
 ## Actualización 0.28.0
 Auditor externo exige ledger APPLIED único de 001, checksum fijado y fechas válidas; no modifica el ejecutor, no repara estados fallidos ni aplica DDL. Prueba real y recuperación siguen pendientes.
+
+## Actualización 0.29.0
+Auditor de seguridad separado del ejecutor. No crea ni altera objetos, ni concede permisos, ni escribe ledger. Mantener cuenta de migración independiente de login y auditor; falta probar restauración y enforcement real.

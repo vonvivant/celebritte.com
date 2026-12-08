@@ -88,3 +88,6 @@ Contrato de columnas valida email_key binario, password_hash ASCII nullable, slu
 
 ## Actualización 0.28.0
 CHECK y ledger completan auditoría parcial de metadatos, sin probar alta, transacciones, autorización persistente o aislamiento real.
+
+## Actualización 0.29.0
+El contrato de grants de login/logout no permite insertar usuarios, workspaces, memberships ni profiles; registro deberá tener contrato de permisos explícito separado. Sin cambios al servicio ni alta pública.

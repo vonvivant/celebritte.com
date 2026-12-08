@@ -57,3 +57,6 @@ Sin cambios a formularios, traducciones o cookies. Auditoría de columnas no sus
 
 ## Actualización 0.28.0
 Sin cambios a formularios, traducciones o cookies. Auditoría no sustituye pruebas de navegador.
+
+## Actualización 0.29.0
+Sin cambios a formularios, idiomas o cookies. La auditoría no acredita autenticación en navegador ni habilita las rutas.

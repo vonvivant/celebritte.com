@@ -89,3 +89,6 @@ No se modifica billing, órdenes, Mercado Pago ni goals informativos. Auditoría
 
 ## Actualización 0.28.0
 Sin cambios a billing, Mercado Pago o goals; ledger de migraciones no es registro de pagos. No se procesan fondos por goals.
+
+## Actualización 0.29.0
+El contrato de grants sólo cubre login/logout; no habilita billing, Mercado Pago, cobros ni goals. No reutilizar esas credenciales para otros módulos.

@@ -90,3 +90,6 @@ Se verifican tipos de issuer/subject en contrato inicial, sin implementar OAuth 
 
 ## Actualización 0.28.0
 Sin cambios a SMTP, OAuth, calendario, webhooks o notificaciones; auditor sólo cubre integridad del esquema inicial.
+
+## Actualización 0.29.0
+Auditoría de grants limitada a login/logout local; no autoriza OAuth, outbox/SMTP, calendario, webhooks o pagos. Integraciones requieren contratos separados.

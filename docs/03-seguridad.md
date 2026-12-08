@@ -113,3 +113,6 @@ Auditoría comprueba representación esperada de columnas, nulabilidad, defaults
 
 ## Actualización 0.28.0
 Se rechazan CHECK ausentes, extra o debilitados; ledger incompleto, alterado, duplicado o con fechas inválidas. Contrato estricto y SHA-256 fijado de 001, no prueba aplicación efectiva de restricciones ni integridad de registros históricos. Auditoría offline con visibilidad completa; sin activación.
+
+## Actualización 0.29.0
+Contrato candidato: cuenta local de login/logout sólo SELECT users y SELECT/INSERT/UPDATE sessions; rechazar grants adicionales, de esquema/globales, de roles, delegación, proxy y formatos no admitidos. No es política de todos los servicios ni privilegios de columna mínimos. Auditar objetos con otra cuenta de visibilidad completa; verificar herencia, PUBLIC si aplica, permisos efectivos y consultas reales, incluido SELECT FOR UPDATE. No registrar SHOW GRANTS. Sin activación.

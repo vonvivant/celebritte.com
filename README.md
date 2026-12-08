@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.28.0 — 2026-12-08. Fundaciones parciales. No desplegable.**
+**Versión 0.29.0 — 2026-12-08. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -47,6 +47,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Auditoría de topología](docs/38-topologia-esquema.md)
 - [Auditoría de columnas e índices](docs/39-columnas-esquema.md)
 - [Integridad de esquema y ledger](docs/40-integridad-esquema.md)
+- [Auditoría de seguridad del esquema](docs/41-seguridad-esquema.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -141,3 +142,6 @@ F0/F1: SchemaColumns amplía la auditoría a 55 columnas de 001 y ledger (tipo, 
 
 ## Actualización 0.28.0
 F0/F1: SchemaIntegrity comprueba dos CHECK de expiración y ledger APPLIED de 001 con SHA-256 fijado y fechas válidas. CLI schema-integrity.php combina topología, columnas e integridad de migración. 52 aserciones nuevas sintéticas aprobadas en PHP 8.4.24; 6.213 acumuladas, 6.161 históricas no reejecutadas. Adaptador PDO sólo lint, sin motor real ni despliegue. Ver docs/40-integridad-esquema.md.
+
+## Actualización 0.29.0
+F0/F1: SchemaSecurity verifica inventario visible de triggers, rutinas, eventos y vistas, controles de restricciones activos en sesión y un contrato estrecho de grants directos para login/logout (users SELECT, sessions SELECT/INSERT/UPDATE). CLI schema-security.php usa dos cuentas distintas del mismo esquema. 97 aserciones nuevas sintéticas aprobadas en PHP 8.4.24; 6.310 acumuladas, 6.213 históricas no reejecutadas. Adaptador PDO sólo lint; sin verificación efectiva de roles heredados, visibilidad, motor real o despliegue. Ver docs/41-seguridad-esquema.md.

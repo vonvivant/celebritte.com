@@ -230,3 +230,6 @@ DT-029 avanza con contrato de columnas y seis índices secundarios, 585 asercion
 
 ## Actualización 0.28.0
 DT-029 avanza con CHECK y ledger, 52 aserciones sintéticas. Pendientes privilegios, triggers/rutinas, integridad de filas, enforcement, visibilidad completa, formatos de metadatos e índices implícitos de MariaDB. DT-023/027/028/030 y DT-055/056/061 siguen abiertas; DT-001 protección de rama pendiente. Total 61 tareas, sin altas redundantes ni cierres P0. Ver 40.
+
+## Actualización 0.29.0
+DT-029 avanza con objetos visibles, checks de sesión y grants directos de login/logout; 97 aserciones sintéticas. Pendientes visibilidad completa, roles heredados/implícitos, privilegios efectivos y suficiencia de grants (incluido SELECT FOR UPDATE), objetos fuera de esquema, enforcement e integridad de filas en MariaDB. DT-023/027/028/030 y DT-055/056/061 siguen abiertas; DT-001 protección de rama pendiente. Total 61 tareas, sin altas redundantes ni cierres P0. Ver 41.

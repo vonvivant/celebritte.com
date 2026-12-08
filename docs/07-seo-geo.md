@@ -104,3 +104,6 @@ Se verifica default 0 de opt-in de perfil/evento en contrato de columnas; no acr
 
 ## Actualización 0.28.0
 Sin cambios de SEO, metadata o sitemap. Auditor y detalles de ledger deben mantenerse fuera de rutas públicas.
+
+## Actualización 0.29.0
+Sin cambios SEO, metadata o sitemap. No exponer scripts de auditoría ni metadatos/grants mediante HTTP.

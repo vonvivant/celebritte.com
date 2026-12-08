@@ -94,3 +94,6 @@ Contrato de columnas verifica IDs BINARY(16), digests BINARY(32), claves de emai
 
 ## Actualización 0.28.0
 Se verifica contrato CHECK de expiración para sessions e identity_tokens y registro de migración APPLIED; no acredita expiración real, autorización o aislamiento entre workspaces.
+
+## Actualización 0.29.0
+El contrato candidato de login/logout permite lectura users y lectura/alta/actualización sessions, sin grants de otros recursos. No acredita autorización por workspace o roles efectivos, ni es política de todos los adaptadores de identidad. Se requiere prueba A/B y de mínimos privilegios real.

@@ -53,3 +53,6 @@ CLI de columnas reutiliza DatabaseConfig, sin cargar IdentityBootstrap ni secret
 
 ## Actualización 0.28.0
 CLI de integridad reutiliza DatabaseConfig y MigrationPlan sin cargar IdentityBootstrap ni secretos CSRF/cuotas. Sin conexión real probada.
+
+## Actualización 0.29.0
+El auditor usa configuraciones DatabaseConfig distintas para auditoría y login, sin cargar IdentityBootstrap. La factory de producción no cambia; no se conecta a motor real en esta intervención.

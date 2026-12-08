@@ -59,3 +59,6 @@ Sin cambios a descriptores de respuesta HTTP. Auditoría de metadatos es CLI ind
 
 ## Actualización 0.28.0
 Sin cambios a respuestas HTTP. Auditoría de integridad exclusivamente CLI; no se exponen detalles de ledger o de conexión.
+
+## Actualización 0.29.0
+Sin cambios en respuestas HTTP; auditor exclusivamente CLI. No revelar grants, verificadores ni diagnósticos PDO en respuestas.

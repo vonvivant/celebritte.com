@@ -30,3 +30,6 @@ CHECK de expiración, contenido/checksum/estado y fechas del ledger, triggers, r
 
 ## Actualización 0.28.0
 SchemaIntegrity complementa columnas e índices con CHECK de expiración y ledger APPLIED de 001, checksum fijado y fechas válidas. No se reejecutó suite de columnas; quedan pendientes formatos del motor, enforcement, privilegios, triggers y filas. Ver 40.
+
+## Actualización 0.29.0
+La auditoría de seguridad complementa los contratos de columnas e índices, sin modificar sus comprobaciones. Persisten las pruebas de representaciones de metadatos, visibilidad y enforcement real. Ver 41.

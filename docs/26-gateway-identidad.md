@@ -71,3 +71,6 @@ Auditoría de columnas fuera de runtime; no se incorpora al gateway ni a la fact
 
 ## Actualización 0.28.0
 Auditoría fuera de runtime; no habilita autenticación ni invoca gateway. Sin nuevas pruebas de gateway.
+
+## Actualización 0.29.0
+Auditor de seguridad separado del gateway y factory. El contrato candidato cubre persistencia de login/logout, no grants de registro, verificación o reset. No activar runtime.

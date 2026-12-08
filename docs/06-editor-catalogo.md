@@ -131,3 +131,6 @@ Sin cambios de Studio, tarjetas o catálogo. Los contratos de columnas auditados
 
 ## Actualización 0.28.0
 Sin cambios de Studio, diseños o tarjetas. El auditor sólo cubre esquema 001 y ledger; no acredita almacenamiento de revisiones o assets.
+
+## Actualización 0.29.0
+Sin cambios a Studio, assets o plantillas. La cuenta de login/logout no dispone de grants para editor o panel; diseñar credenciales y permisos propios cuando se integren.

@@ -94,3 +94,6 @@ Se comprueba forma de token_digest BINARY(32), propósito ENUM y timestamps de i
 
 ## Actualización 0.28.0
 Auditor exige CHECK expires_at > created_at en identity_tokens. No prueba enforcement, consumo, expiración efectiva o entrega de correo.
+
+## Actualización 0.29.0
+La cuenta candidata de login/logout no accede a identity_tokens ni actualiza users. Verificación requiere contrato propio de permisos, pruebas transaccionales y entrega de correo.

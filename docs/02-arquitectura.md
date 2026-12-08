@@ -109,3 +109,6 @@ SchemaColumns y PdoSchemaColumns complementan SchemaTopology mediante contrato f
 
 ## Actualización 0.28.0
 SchemaIntegrity/PdoSchemaIntegrity complementan topología y columnas con CHECK y ledger. CLI independiente combina los tres auditores sin DDL/DML; no pertenece al runtime. Ver 40.
+
+## Actualización 0.29.0
+SchemaSecurity y PdoSchemaSecurity implementan un contrato independiente de auditoría de objetos y grants de login/logout, con dos conexiones dedicadas. El runtime no los invoca y los auditores de estructura previos permanecen separados. Ver 41.
