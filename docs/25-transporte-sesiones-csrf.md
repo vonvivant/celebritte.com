@@ -58,3 +58,6 @@ Entrada bloqueada no crea preauth, CSRF ni cookies. El smoke confirma ausencia d
 
 ## Actualización 0.25.0
 No cambia CSRF/cookies; IdentityEntry delega a router real en futura integración. Entrada pública sin cookies.
+
+## Actualización 0.26.0
+Sin cambios de cookies, CSRF o transporte. La verificación de claves de sessions no demuestra vigencia o revocación de sesiones.

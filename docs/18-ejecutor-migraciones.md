@@ -97,3 +97,6 @@ Entrada bloqueada y verificador de layout no ejecutan SQL ni alteran ledger. Val
 
 ## Actualización 0.25.0
 Frontera de entrada no ejecuta SQL ni migraciones; 001 y ledger intactos.
+
+## Actualización 0.26.0
+La nueva auditoría de topología es independiente del ejecutor: sólo SELECT de metadatos, sin aplicar migraciones ni escribir ledger. Verifica estructura parcial de 001 más ledger, pero no checksum, columnas, CHECK o contenido de ledger. No sustituye aceptación de MariaDB ni recuperación tras fallo.

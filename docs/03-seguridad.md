@@ -104,3 +104,6 @@ Bloqueo de release incondicional sin flags o parámetros habilitantes; sin cooki
 
 ## Actualización 0.25.0
 Gate privado rechaza contexto antes de conexión, no es fuente de confianza TLS ni verificador de framing. Caller debe aportar contexto real, factory de producción y activación revisada; no usar flags de cliente. No cambia entrada pública bloqueada.
+
+## Actualización 0.26.0
+Verificación parcial de topología: inventario exacto de tablas visibles, InnoDB, collation de aplicación, PK/unique BTREE ascendentes sin prefijo y FK locales con orden y RESTRICT/NO ACTION. Rechaza extras, duplicados y referencias a otros esquemas. No prueba tipos/defaults/CHECK, índices no únicos, integridad existente, permisos, enforcement real o snapshot consistente. Auditar offline; no activar runtime.

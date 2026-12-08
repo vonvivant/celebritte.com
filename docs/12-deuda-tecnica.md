@@ -221,3 +221,6 @@ DT-002/006/055/056/061 avanzan con entrada bloqueada e inventario local; no cerr
 
 ## Actualización 0.25.0
 DT-047/055/056/061 avanzan con IdentityEntry y 23 pruebas de contrato; pendientes integración con factory real, emisión, TLS/Host/peer, FPM/DB/hosting. Se preservan los avances de DT-002/006 de 0.24.0; DT-060, DT-001 y panel DT-057/058/059 abiertos. Total 61 tareas; ningún cierre ni alta redundante. Ver 37.
+
+## Actualización 0.26.0
+DT-029 avanza con auditor parcial de inventario, motor/collation, claves primarias/únicas y FK ordenadas; 276 aserciones sintéticas. Pendientes columnas, defaults, CHECK, índices no únicos, ledger y checksum, triggers, privilegios, integridad y enforcement real. DT-023/027/028/030 siguen pendientes de MariaDB aislada y restauración, DT-055/056/061 de integración real, DT-001 de protección de rama. No agregar deuda redundante ni cerrar P0. Total 61 tareas. Ver 38.

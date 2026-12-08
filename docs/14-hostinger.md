@@ -84,3 +84,6 @@ public/ contiene sólo index.php bloqueado y .htaccess candidata Apache 2.4. CLI
 
 ## Actualización 0.25.0
 Sin cambios al candidato Apache ni ReleaseLayout. Frontera privada no acredita docroot efectivo, TLS, FPM, framing, ACL o PHP 8.5 en Hostinger; no instalar ni habilitar.
+
+## Actualización 0.26.0
+Nuevo CLI scripts/schema-topology.php para esquema aislado y quiescente con configuración privada; requiere PDO MySQL, MariaDB y visibilidad completa de metadatos. No ejecutado en hosting; no aplicar a producción sin autorización. Revisar compatibilidad real de information_schema y permisos. Resultado parcial no habilita release.

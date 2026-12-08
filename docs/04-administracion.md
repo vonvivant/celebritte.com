@@ -90,3 +90,6 @@ La ruta /admin no está habilitada, ni panel organizador. El verificador de layo
 
 ## Actualización 0.25.0
 No se incorpora activación desde /admin o panel. La frontera privada no otorga roles ni permisos administrativos.
+
+## Actualización 0.26.0
+Auditor es CLI de operaciones, no función de /admin ni panel organizador. No mostrar nombres de esquema, credenciales o diagnósticos PDO a usuarios. Permisos administrativos y panel pendientes.

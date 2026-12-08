@@ -68,3 +68,6 @@ El nuevo index no carga PasswordSession ni el router; 503 sin cookies. No abre l
 
 ## Actualización 0.25.0
 El dispatcher privado evita construir el router ante contexto rechazado, pero no cambia TTL, revocación, sesiones ni cookies. Camino habilitado probado con dobles, no PDO.
+
+## Actualización 0.26.0
+Se comprueba PK de sessions y FK a users, no expiración, CHECK, tipos, índices secundarios o comportamiento transaccional. Sin cambios de autenticación o sesiones.

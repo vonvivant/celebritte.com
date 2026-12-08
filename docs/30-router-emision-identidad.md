@@ -41,3 +41,6 @@ Primer punto de entrada público deliberadamente bloqueado; no conecta IdentityR
 
 ## Actualización 0.25.0
 IdentityEntry valida antes de construir IdentityRouter y delega route() si procede; probado con dobles. No cambia emisor ni se conecta a index.
+
+## Actualización 0.26.0
+Sin cambios al router o emisor. Auditoría de topología no se ejecuta por solicitud ni constituye gate de activación. FPM, TLS y MariaDB siguen pendientes.

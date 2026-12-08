@@ -80,3 +80,6 @@ Entrada bloqueada no permite pagos, callbacks ni activación de eventos. El esta
 
 ## Actualización 0.25.0
 Sin cambios a cobros, Mercado Pago o goals. IdentityEntry no admite rutas de pago.
+
+## Actualización 0.26.0
+Sin cambios de esquema de billing ni Mercado Pago. La auditoría cubre únicamente 001 y ledger; no autoriza derechos o cobros. Goals informativos separados.

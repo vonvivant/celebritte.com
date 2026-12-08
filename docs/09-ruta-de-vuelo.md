@@ -100,3 +100,6 @@ F1: entrada pública incondicionalmente bloqueada y verificación de layout loca
 
 ## Actualización 0.25.0
 F1 parcial: frontera privada previa al factory probada por contrato; se preservan entrada e inventario de 0.24.0. Próximo: conectar IdentityEntry con componentes reales en laboratorio, validar MariaDB y configuración de servidor antes de apertura. No cerrar fases; panel y catálogo conservan sus gates.
+
+## Actualización 0.26.0
+F0/F1: auditor parcial de topología 001/ledger implementado y probado con metadatos sintéticos; adaptador PDO pendiente de motor real. Próximo: contrato de columnas, CHECK, índices no únicos y ledger; pruebas MariaDB aislada, concurrencia y permisos, integración de despacho privado con factory real. Entrada pública sigue cerrada; no cerrar fases.

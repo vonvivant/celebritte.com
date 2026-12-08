@@ -100,3 +100,6 @@ public/index.php es punto de entrada aislado y bloqueado; no requiere runtime ni
 
 ## Actualización 0.25.0
 IdentityEntry se sitúa antes de IdentityRouter y del factory de producción. No se conecta al index bloqueado ni modifica ReleaseLayout. Pruebas de contrato con dobles.
+
+## Actualización 0.26.0
+SchemaTopology compara metadatos de tablas y claves con el contrato fijo 001 más ledger. PdoSchemaTopology obtiene filas mediante SELECT estáticos a information_schema. CLI separado del migrador y runtime. No DDL ni cambio de arquitectura comercial; ver 38.

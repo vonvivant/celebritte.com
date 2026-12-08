@@ -35,3 +35,6 @@ El CLI de instalación no activa el nuevo index público, que siempre responde 5
 
 ## Actualización 0.25.0
 Sin cambios a instalador. Aprovisionar secretos no desbloquea la entrada pública ni autoriza activar dispatcher.
+
+## Actualización 0.26.0
+Sin cambios al instalador offline o sus secretos. Auditoría de topología exige configuración DB independiente y esquema existente; no instala, repara ni aplica migraciones.

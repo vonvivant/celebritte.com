@@ -79,3 +79,6 @@ No se habilitó registro ni autorización de borrador. Las solicitudes que llega
 
 ## Actualización 0.25.0
 IdentityEntry no acepta rutas de alta; registro y autorización persistente siguen pendientes.
+
+## Actualización 0.26.0
+Auditoría de claves verifica unicidad de users.email_key, profiles.slug y relaciones de membresía esperadas; no prueba tipos, normalización persistente, transacciones o autorización A/B real. Registro público sigue pendiente.

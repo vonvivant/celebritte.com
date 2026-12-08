@@ -62,3 +62,6 @@ El punto de entrada bloqueado no invoca IdentityGateway; composición interna pe
 
 ## Actualización 0.25.0
 Frontera IdentityEntry precede al factory y al gateway; no modifica login/logout ni usa fallback. Prueba con dobles.
+
+## Actualización 0.26.0
+Auditor separado de gateway y factory; no se invoca en requests ni habilita autenticación. Sin ejecución de gateway real en esta versión.

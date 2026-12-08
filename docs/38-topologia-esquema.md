@@ -1,0 +1,35 @@
+# 38 — Auditoría parcial de topología de esquema
+
+Estado 0.26.0: contrato puro probado con metadatos sintéticos; adaptador PDO preparado, aún no validado contra motor real. No desplegar.
+
+## Alcance
+
+SchemaTopology::verify compara tres conjuntos de filas con el contrato explícito de migración 001 y su ledger. Espera exactamente las nueve tablas de aplicación y celebritte_schema_ledger. Todas deben ser BASE TABLE e InnoDB; las nueve tablas de aplicación deben declarar utf8mb4_unicode_ci. El ledger hereda la collation de tabla de la base según su DDL actual, por lo que no se exige una collation específica para esa tabla.
+
+Las claves primarias y únicas se comparan por tipo y columnas ordenadas, no por el nombre de índices secundarios. Se exigen índices BTREE ascendentes sin prefijos, posiciones consecutivas y ausencia de claves únicas adicionales. Las claves foráneas se comparan por tabla, columnas locales ordenadas, tabla de referencia y columnas referenciadas en el mismo esquema. Sólo RESTRICT o NO ACTION para UPDATE/DELETE. Se rechazan faltantes, extras, duplicados y referencias cruzadas. Los nombres generados por MariaDB no forman parte del contrato. Las posiciones pueden recibirse como enteros o cadenas decimales canónicas; el orden de las filas devueltas no importa.
+
+Las FK compuestas de profiles, events y event_members son especialmente relevantes para evitar referencias entre workspaces. La existencia de esas restricciones no acredita por sí sola autorización de aplicación ni ausencia de datos inconsistentes.
+
+## Adaptador y comando
+
+PdoSchemaTopology requiere una conexión mysql dedicada no persistente, errores por excepción, prepared nativos y autocommit, sin transacción activa. Ejecuta SELECT estáticos sobre information_schema.TABLES, STATISTICS, KEY_COLUMN_USAGE y REFERENTIAL_CONSTRAINTS para el esquema seleccionado. No aplica DDL/DML, ni repara tablas, ni cambia el ledger. DatabaseConfig configura previamente la sesión de conexión según su contrato. Los errores se convierten en mensajes genéricos para no exponer detalles de conexión o del esquema.
+
+Sólo ejecutar por CLI en laboratorio aislado y quiescente, con autorización y credenciales de auditoría que tengan visibilidad completa de metadatos del esquema:
+
+```sh
+php scripts/schema-topology.php /ruta/privada/db.json /ruta/webroot
+```
+
+Las rutas son ilustrativas. No pasar secretos por argumentos; no copiar el script a webroot. El comando devuelve exit 0 y SCHEMA_TOPOLOGY_OK únicamente cuando coincide la topología cubierta; exit 1 ante fallo y exit 2 por argumentos incorrectos. No equivale a aprobación de release. No ejecutar en producción sin autorización explícita y revisión operativa.
+
+## Evidencia reproducible
+
+PHP CLI 8.4.24 local: lint de los cuatro archivos PHP nuevos y ejecución de php tests/schema_topology.php, 276 aserciones aprobadas. Fixtures independientes representan tablas, índices y relaciones de 001 y ledger; pruebas de orden invertido, eliminación de filas, tablas adicionales o duplicadas, motor, tipo y collation incompatibles, columnas/posiciones de índices alteradas, índices con prefijo o dirección descendente, claves duplicadas, FK externas y cascadas. Se comprobó el código 2 del CLI sin argumentos. Hashes Git de los cuatro archivos nuevos cotejados con el árbol candidato. 5.576 aserciones PHP acumuladas; las 5.300 anteriores son evidencia histórica no reejecutada.
+
+No hay PDO MySQL ni servidor MariaDB en el entorno local; no se ejecutaron las consultas de metadatos contra un motor real. El adaptador sólo pasó lint. La compatibilidad exacta de aliases, representaciones y metadatos debe verificarse sobre la versión de MariaDB de destino.
+
+## Límites y próximos gates
+
+No se verifican tipos de columnas, longitudes, nullability, defaults, collation individual, CHECK, índices no únicos, contenido/checksum/estado del ledger, triggers, rutinas, privilegios, enforcement de FK, integridad de filas ni datos históricos. Las consultas separadas no aseguran snapshot consistente frente a DDL concurrente; no ejecutar con cambios de esquema en curso. Metadatos filtrados por privilegios pueden ocultar objetos; comprobar visibilidad y aislamiento del esquema. No sustituye validación transaccional, pruebas A/B, restauración, migrador ni autorización. No se modificó 001, ni se conecta al runtime o entrada pública.
+
+DT-029 avanza, permanece abierta; DT-023/027/028/030 y gates de activación continúan pendientes. Siguiente: contrato de columnas, CHECK, índices secundarios y ledger, auditoría de permisos y laboratorio MariaDB real. El punto de entrada público sigue cerrado. No desplegar.

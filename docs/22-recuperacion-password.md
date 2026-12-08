@@ -69,3 +69,6 @@ Sin cambios a reset; entrada bloqueada no consume tokens ni altera contraseñas 
 
 ## Actualización 0.25.0
 Sin cambios a reset o entrega; rutas de recuperación no admitidas por la frontera actual.
+
+## Actualización 0.26.0
+Auditoría parcial de identity_tokens no acredita consumo de reset, revocación, integridad de datos ni expiración. Sin cambios de recuperación.

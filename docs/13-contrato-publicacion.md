@@ -78,3 +78,6 @@ La entrada bloqueada no publica ni consulta eventos, perfiles, grants o media. P
 
 ## Actualización 0.25.0
 IdentityEntry sólo contempla login/logout, no permisos de publicación, grants, media o panel. Entrada cerrada preservada.
+
+## Actualización 0.26.0
+Auditor de esquema verifica topología FK del evento y membresías, no implementa Policy persistente ni comprueba datos o derechos. No habilita publicación o acceso.

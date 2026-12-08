@@ -30,3 +30,6 @@ No se probó Apache/LiteSpeed, PHP-FPM, TLS, navegador, Hostinger, MariaDB ni au
 
 ## Actualización 0.25.0
 La entrada pública, htaccess y ReleaseLayout permanecen exactamente como en 0.24.0; se añadieron pruebas de frontera privada separada en 0.25.0. Seis escenarios de cierre reejecutados contra index.php remoto, sin probar Apache/TLS/hosting. Ver 37.
+
+## Actualización 0.26.0
+Entrada pública y verificador de layout permanecen intactos. El auditor no altera public/ ni habilita el bloqueo. Sin pruebas HTTP nuevas.

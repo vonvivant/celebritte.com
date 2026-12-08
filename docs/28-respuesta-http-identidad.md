@@ -50,3 +50,6 @@ El bloqueo de release emite directamente 503 vacío y cabeceras defensivas, sin 
 
 ## Actualización 0.25.0
 IdentityEntry devuelve IdentityWire para rechazo o despacho; no emite por sí misma. Integración con emisor real pendiente.
+
+## Actualización 0.26.0
+Sin cambios de descriptores o semántica HTTP. La nueva auditoría opera únicamente desde CLI; no se incorpora a las respuestas ni revela diagnósticos de base de datos.

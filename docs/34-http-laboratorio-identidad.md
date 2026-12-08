@@ -45,3 +45,6 @@ Sin cambios al fixture de login/logout ni reejecución de sus 13 escenarios. Nue
 
 ## Actualización 0.25.0
 Seis escenarios de regresión contra entrada bloqueada de 0.24.0 aprobados; no se reejecutaron 13 escenarios de identidad habilitada. Próximo integrar dispatcher en laboratorio.
+
+## Actualización 0.26.0
+Sin cambios a fixture HTTP ni reejecución de sus escenarios. Metadatos de esquema simulados no equivalen a persistencia real de sesiones.

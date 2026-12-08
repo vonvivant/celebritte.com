@@ -122,3 +122,6 @@ No se habilitó Studio, demo, media ni catálogo. El inventario cerrado de dos a
 
 ## Actualización 0.25.0
 Sin cambios a Studio, tarjetas ni catálogo de 310 diseños; despacho exclusivo de identidad aún no público.
+
+## Actualización 0.26.0
+Sin cambios a Studio, tarjetas, catálogo o panel. La auditoría cubre identidad/tenancy inicial, no revisiones o assets de plantillas.

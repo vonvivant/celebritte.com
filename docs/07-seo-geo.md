@@ -95,3 +95,6 @@ Respuesta 503 con no-store y X-Robots-Tag noindex,nofollow; sin contenido comerc
 
 ## Actualización 0.25.0
 Conservar noindex/no-store de mantenimiento. Sin páginas SEO nuevas, panel y secretos no indexables.
+
+## Actualización 0.26.0
+Sin cambios a SEO, metadatos o sitemap. No exponer auditor, configuración o errores de esquema por HTTP.

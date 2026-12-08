@@ -71,3 +71,6 @@ El bloqueo de release no carga cuotas ni modifica estado. No es una defensa de c
 
 ## Actualización 0.25.0
 Rechazos preliminares no invocan factory; no se prueba cuota real en esta suite. Cuotas y protecciones del gateway permanecen.
+
+## Actualización 0.26.0
+Sin cambios en el limitador por archivo. La auditoría de esquema no verifica cuotas ni modifica sus archivos. Pruebas reales de concurrencia y hosting pendientes.

@@ -85,3 +85,6 @@ Sin ruta de verificación o envío. Entrada bloqueada no consume tokens ni despa
 
 ## Actualización 0.25.0
 Sin rutas de verificación ni envío de correo. No ampliar el gate de login/logout sin contrato específico.
+
+## Actualización 0.26.0
+Se comprueba topología de PK de identity_tokens y FK a users; no propósito, expiración, consumo atómico ni índices no únicos. Verificación y entrega real siguen pendientes.

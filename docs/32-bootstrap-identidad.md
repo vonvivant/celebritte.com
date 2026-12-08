@@ -44,3 +44,6 @@ El nuevo punto de entrada no carga IdentityConfig ni IdentityBootstrap. Verifica
 
 ## Actualización 0.25.0
 Factory de producción sigue separado. IdentityEntry prepara su invocación por solicitud y traduce error de factory a 503; falta integración real.
+
+## Actualización 0.26.0
+El auditor reutiliza DatabaseConfig desde CLI, no IdentityBootstrap ni secretos CSRF/cuotas. Sin conexión real probada ni cambio al contrato privado.

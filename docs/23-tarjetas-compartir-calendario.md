@@ -64,3 +64,6 @@ Sin cambios a Sharing, QR o calendarios; no hay rutas públicas de tarjetas o me
 
 ## Actualización 0.25.0
 Sin cambios a Sharing, QR, calendario o tarjetas. La entrada pública continúa bloqueada.
+
+## Actualización 0.26.0
+Sin cambios a tarjetas, QR, calendario o metadata. Auditoría de 001 no acredita autorización de media ni publicación de eventos privados.

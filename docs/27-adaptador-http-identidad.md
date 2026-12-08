@@ -62,3 +62,6 @@ El nuevo index no procesa formularios ni rutas de identidad. La reescritura Apac
 
 ## Actualización 0.25.0
 Prevalidación directa de contexto antes de factory; parser de cuerpo, cabeceras, origen y CSRF sigue siendo obligatorio. No valida framing de red.
+
+## Actualización 0.26.0
+Sin cambios de parser, routes o cuerpo. Auditoría de metadatos CLI no se expone por HTTP; entrada pública continúa bloqueada.

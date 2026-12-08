@@ -44,3 +44,6 @@ El runtime fijo conserva su alcance de laboratorio; no se incluye desde public/i
 
 ## Actualización 0.25.0
 IdentityEntry requiere carga explícita por futuro caller privado; lista de runtime previa intacta. No se reejecutó suite bootstrap.
+
+## Actualización 0.26.0
+Sin cambios al cargador fijo de identidad. El auditor se carga por separado, no se integra al runtime; pruebas de bootstrap anteriores no reejecutadas.

@@ -92,3 +92,6 @@ ReleaseLayout no lee secretos ni conecta DB; compara sólo dos archivos público
 
 ## Actualización 0.25.0
 IdentityEntry acepta factory por solicitud; no abre DB ni carga secretos por sí misma. El caller futuro usará IdentityBootstrap::production. Sin DDL nuevo.
+
+## Actualización 0.26.0
+SchemaTopology y PdoSchemaTopology separados de migrador. CLI reutiliza DatabaseConfig y SELECT estáticos de information_schema, no ejecuta 001 ni altera ledger. Auditoría parcial, requiere esquema completo y quiescente. Ver 38.

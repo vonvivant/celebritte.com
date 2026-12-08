@@ -48,3 +48,6 @@ Los formularios internos permanecen disponibles sólo para pruebas aisladas; pub
 
 ## Actualización 0.25.0
 Sin cambios a formularios; el punto público sigue bloqueado. No se reejecutó suite de formularios.
+
+## Actualización 0.26.0
+Sin cambios de formularios, cookies o idioma. No se habilitaron rutas públicas; el auditor no sustituye pruebas de autenticación o navegador.

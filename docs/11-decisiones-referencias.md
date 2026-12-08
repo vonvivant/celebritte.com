@@ -93,3 +93,6 @@ Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y n
 
 ## Actualización 0.25.0
 0.25.0: gate privado con booleano de confianza y factory por solicitud, no conectado al index. Se conserva exactamente entrada pública, htaccess e inventario 0.24.0 tras detectar avance concurrente en main. No activación por entorno o solicitud.
+
+## Actualización 0.26.0
+0.26.0: contrato parcial explícito de topología en código, separado de ejecutor y runtime; no comparar nombres de constraints generados, sí columnas ordenadas y tipo primaria/única; exigir FK locales sin cascada. Ledger InnoDB sin exigir collation de tabla porque DDL hereda default. No aprobar por metadatos parciales ni asumir equivalencias entre versiones. No cambios comerciales.

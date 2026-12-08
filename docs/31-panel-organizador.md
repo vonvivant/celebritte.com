@@ -52,3 +52,6 @@ Sin cambios a panel ni GoalProgress. Entrada bloqueada no permite acceder a even
 
 ## Actualización 0.25.0
 Sin cambios a panel o GoalProgress. Se mantienen RSVP, mensajes/deseos, email, cronograma, objetivos sin pagos y wishlist como requisitos de lanzamiento.
+
+## Actualización 0.26.0
+Sin cambios a GoalProgress ni al panel. La auditoría de FK iniciales no acredita permisos de anfitrión, datos de RSVP o notificaciones. Se conservan cronograma, deseos, wishlist y objetivos sin pagos.

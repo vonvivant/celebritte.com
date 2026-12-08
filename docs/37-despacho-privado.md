@@ -9,3 +9,6 @@ La entrada pública, htaccess y ReleaseLayout de 0.24.0 se conservan sin cambios
 Evidencia PHP 8.4.24: lint de los nuevos PHP y 23 aserciones aprobadas en php tests/identity_entry.php con dobles de IdentityRouter e IdentityWire. Prueba bloqueo previo al factory, rutas/métodos/contexto inválidos, stream/locale/reloj, despacho de cuatro combinaciones, excepción y retorno inválido. Se ejecutaron además seis escenarios HTTP de cierre con script local temporal sobre el index.php remoto exacto (SHA Git cotejado): 503 vacío, no-store, noindex y sin cookies incluso con flags de entorno y cabeceras/query. La suite versionada de cierre de 0.24.0 permanece como referencia reproducible. No se reejecutaron sus 11 escenarios completos ni las 5.277 aserciones PHP históricas. Total acumulado 5.300 aserciones PHP. Sin prueba de dispatcher habilitado real, PDO MySQL, MariaDB, TLS, FPM, Apache, navegador o Hostinger.
 
 DT-047/055/056/061 avanzan y permanecen abiertas. Próximo: integración de frontera con factory real en laboratorio, aceptación DB y entorno, manejo terminal de errores y release revisado. No desplegar.
+
+## Actualización 0.26.0
+Sin cambios al despacho privado ni su factory. Auditoría parcial de esquema independiente y no ejecutada contra MariaDB; no usar como autorización de activación.

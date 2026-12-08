@@ -81,3 +81,6 @@ Entrada bloqueada no despacha OAuth, webhooks, SMTP, Remember ni notificaciones.
 
 ## Actualización 0.25.0
 Sin cambios a SMTP, OAuth, calendario o Mercado Pago; el gate privado no despacha callbacks ni trabajos.
+
+## Actualización 0.26.0
+Auditor sólo cubre esquema inicial de identidad/tenancy y ledger, no outbox, SMTP, OAuth, calendario, webhooks o pagos. No realiza peticiones externas.

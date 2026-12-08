@@ -72,3 +72,6 @@ public/index.php es bloqueo de release, no autenticación: responde 503 vacío, 
 
 ## Actualización 0.25.0
 IdentityEntry exige decisión de activación confiable, HTTPS/Host/ruta/método/peer y ausencia de forwarding/override antes de factory; errores sin fallback. No conectar a public/index.php todavía. Se preservan el bloqueo incondicional y ReleaseLayout de 0.24.0.
+
+## Actualización 0.26.0
+Auditor de topología detecta ausencia o alteración de claves únicas y FK compuestas de tenancy, referencias externas y acciones CASCADE. No acredita integridad de filas, columnas, CHECK, privilegios, visibilidad completa, triggers, ni consistencia concurrente de metadatos. CLI offline, cuenta de auditoría autorizada, sin escrituras de datos ni DDL; conexión configura sesión como DatabaseConfig. No usar resultado para activar runtime. Ver 38.

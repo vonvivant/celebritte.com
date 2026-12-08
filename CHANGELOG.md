@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.26.0 — 2026-12-07
+- Auditor parcial de topología 001 y ledger: tablas, motor, collation, claves primarias/únicas y FK locales ordenadas.
+- 276 aserciones con metadatos sintéticos aprobadas; adaptador PDO y CLI preparados, sin ejecución contra motor real.
+- Documentación y deuda técnica sincronizadas. Sin cambios DDL, activación pública ni despliegue.
+
 ## 0.25.0 — 2026-12-07
 - Frontera privada IdentityEntry con gate previo al factory; se preserva la entrada bloqueada y ReleaseLayout de 0.24.0.
 - 23 nuevas aserciones de contrato aprobadas y seis escenarios HTTP de regresión sobre el index remoto; sin integración habilitada real.

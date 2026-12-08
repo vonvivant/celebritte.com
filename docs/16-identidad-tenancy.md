@@ -85,3 +85,6 @@ Entrada bloqueada no carga IdentityBootstrap ni crea sesiones o actor. No resuel
 
 ## Actualización 0.25.0
 Gate no resuelve actor, roles o sesiones; autorización persistente de eventos y panel pendiente.
+
+## Actualización 0.26.0
+Contrato topológico verifica PK/unique de users, profiles, workspaces, memberships, events y FK compuestas de evento/perfil/event_members; no sustituye autorización por capacidad, RLS lógica ni pruebas A/B persistentes. Faltan tipos y constraints completos y datos reales.

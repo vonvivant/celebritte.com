@@ -95,3 +95,6 @@ El primer punto de entrada está bloqueado a propósito: no ofrece login, regist
 
 ## Actualización 0.25.0
 Frontera privada de despacho preparada; no hay login público. Panel, mensajes, RSVP, agenda, goals sin pagos, wishlist y catálogo permanecen como requisitos.
+
+## Actualización 0.26.0
+Avance interno de auditoría de esquema, sin UI, alta de eventos ni cambios comerciales. Panel del organizador, 310 diseños, tres idiomas, notificaciones y goals sin pagos mantienen alcance.

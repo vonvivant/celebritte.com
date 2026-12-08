@@ -83,3 +83,6 @@ Evidencia 0.22.0: PHP CLI 8.4.24 y Python 3 estándar, lint del fixture y Identi
 
 ## Actualización 0.25.0
 0.25.0: PHP 8.4.24, lint de IdentityEntry y suite, 23 aserciones con dobles aprobadas. Se reejecutó prueba local de seis escenarios de cierre contra index.php de 0.24.0, hash cotejado; no se añade smoke redundante al repo. 5.277 aserciones históricas no reejecutadas, 5.300 acumuladas. Sin pruebas de dispatcher habilitado real, PDO, TLS, FPM o hosting.
+
+## Actualización 0.26.0
+0.26.0: PHP CLI 8.4.24, lint de cuatro PHP nuevos, php tests/schema_topology.php: 276 aserciones aprobadas con filas sintéticas. Aceptación de orden de filas independiente, rechazo de tablas ausentes/duplicadas/extras, motor, tipo/collation, orden/prefijo/tipo de unique, FK alteradas o externas, acciones CASCADE. CLI sin argumentos exit 2. Hashes Git de cuatro archivos cotejados. 5.576 acumuladas, 5.300 históricas no reejecutadas. Sin PDO MySQL, servidor MariaDB ni acceso a hosting; SELECT no ejecutados contra motor real.
