@@ -47,3 +47,6 @@ Sin cambios al descriptor de respuesta. Aprovisionamiento CLI no emite cookies n
 
 ## Actualización 0.24.0
 El bloqueo de release emite directamente 503 vacío y cabeceras defensivas, sin invocar IdentityResponse. No altera la semántica de las respuestas del router de identidad. PHP -S probado, Apache/FPM no.
+
+## Actualización 0.25.0
+IdentityEntry devuelve IdentityWire para rechazo o despacho; no emite por sí misma. Integración con emisor real pendiente.

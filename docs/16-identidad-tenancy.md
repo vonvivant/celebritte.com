@@ -82,3 +82,6 @@ Instalación privada genera únicamente secretos de transporte, cuotas y hash se
 
 ## Actualización 0.24.0
 Entrada bloqueada no carga IdentityBootstrap ni crea sesiones o actor. No resuelve permisos, workspaces o panel; autorización persistente pendiente.
+
+## Actualización 0.25.0
+Gate no resuelve actor, roles o sesiones; autorización persistente de eventos y panel pendiente.

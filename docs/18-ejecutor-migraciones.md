@@ -94,3 +94,6 @@ Aprovisionamiento de identidad no ejecuta migraciones, no modifica ledger ni sch
 
 ## Actualización 0.24.0
 Entrada bloqueada y verificador de layout no ejecutan SQL ni alteran ledger. Validación MariaDB y restauración siguen pendientes.
+
+## Actualización 0.25.0
+Frontera de entrada no ejecuta SQL ni migraciones; 001 y ledger intactos.

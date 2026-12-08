@@ -80,3 +80,6 @@ Evidencia 0.22.0: PHP CLI 8.4.24 y Python 3 estándar, lint del fixture y Identi
 
 ## Actualización 0.24.0
 0.24.0: PHP 8.4.24; lint de cuatro PHP nuevos aprobado. 28 aserciones de ReleaseLayout con directorios temporales; 11 escenarios HTTP con PHP -S, root public y router index.php explícito. Todos 503 vacío, no-store, noindex, no-referrer, nosniff, CSP, longitud cero, sin cookies ni redirect. CLI layout correcto, rechazo de raíz app y uso incorrecto, index CLI exit 1. Hashes de seis archivos nuevos cotejados. 5.277 aserciones PHP acumuladas, 5.249 históricas no reejecutadas; 11 escenarios separados. Sin prueba Apache rewrite, TLS, FPM, MariaDB o Hostinger.
+
+## Actualización 0.25.0
+0.25.0: PHP 8.4.24, lint de IdentityEntry y suite, 23 aserciones con dobles aprobadas. Se reejecutó prueba local de seis escenarios de cierre contra index.php de 0.24.0, hash cotejado; no se añade smoke redundante al repo. 5.277 aserciones históricas no reejecutadas, 5.300 acumuladas. Sin pruebas de dispatcher habilitado real, PDO, TLS, FPM o hosting.

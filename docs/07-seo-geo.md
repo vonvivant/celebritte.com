@@ -92,3 +92,6 @@ Los archivos generados y scripts deben permanecer fuera de webroot; no incluir e
 
 ## Actualización 0.24.0
 Respuesta 503 con no-store y X-Robots-Tag noindex,nofollow; sin contenido comercial, metadatos ni sitemap nuevos. No publicar este bloqueo como landing definitiva ni asumir que noindex sustituye autorización. Sin despliegue.
+
+## Actualización 0.25.0
+Conservar noindex/no-store de mantenimiento. Sin páginas SEO nuevas, panel y secretos no indexables.

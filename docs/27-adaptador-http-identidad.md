@@ -59,3 +59,6 @@ No hay nuevas rutas ni cambios de parser. El script de aprovisionamiento rechaza
 
 ## Actualización 0.24.0
 El nuevo index no procesa formularios ni rutas de identidad. La reescritura Apache es candidata; el smoke local usa router explícito y no valida framing o cabeceras reales.
+
+## Actualización 0.25.0
+Prevalidación directa de contexto antes de factory; parser de cuerpo, cabeceras, origen y CSRF sigue siendo obligatorio. No valida framing de red.

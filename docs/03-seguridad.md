@@ -101,3 +101,6 @@ Aprovisionamiento exclusivo offline con rutas canónicas, padre 0700, umask 077,
 
 ## Actualización 0.24.0
 Bloqueo de release incondicional sin flags o parámetros habilitantes; sin cookies, redirecciones, PII o carga de secretos. CLI de inventario detecta roots superpuestos no admitidos, extras, symlinks/hardlinks, permisos y contenido divergente; snapshot no verifica ACL, padres, vhost ni provenance de fuente. Reescritura Apache no probada. Prohibido publicar repo o fixtures; no cerrar P0.
+
+## Actualización 0.25.0
+Gate privado rechaza contexto antes de conexión, no es fuente de confianza TLS ni verificador de framing. Caller debe aportar contexto real, factory de producción y activación revisada; no usar flags de cliente. No cambia entrada pública bloqueada.

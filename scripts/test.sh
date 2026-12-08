@@ -23,4 +23,5 @@ php tests/identity_config.php
 php tests/identity_bootstrap.php
 php tests/identity_provision.php
 php tests/release_layout.php
+php tests/identity_entry.php
 php scripts/migration-plan.php

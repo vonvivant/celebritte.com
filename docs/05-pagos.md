@@ -77,3 +77,6 @@ El aprovisionador sólo genera claves de identidad y cuotas; no credenciales de 
 
 ## Actualización 0.24.0
 Entrada bloqueada no permite pagos, callbacks ni activación de eventos. El estado de publicación y los goals manuales siguen separados de billing; sin cambios.
+
+## Actualización 0.25.0
+Sin cambios a cobros, Mercado Pago o goals. IdentityEntry no admite rutas de pago.

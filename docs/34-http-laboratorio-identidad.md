@@ -42,3 +42,6 @@ Aprovisionamiento offline de producción, front controller cerrado por defecto, 
 
 ## Actualización 0.24.0
 Sin cambios al fixture de login/logout ni reejecución de sus 13 escenarios. Nueva prueba separada tests/locked_entry_http.py comprueba 11 escenarios del bloqueo con el servidor integrado PHP, sin simular una autenticación ni TLS.
+
+## Actualización 0.25.0
+Seis escenarios de regresión contra entrada bloqueada de 0.24.0 aprobados; no se reejecutaron 13 escenarios de identidad habilitada. Próximo integrar dispatcher en laboratorio.

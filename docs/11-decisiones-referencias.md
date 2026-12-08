@@ -90,3 +90,6 @@ Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y n
 
 ## Actualización 0.24.0
 0.24.0: no habilitar por env, cookie, query o header; el punto de entrada no carga runtime. Raíz pública exacta de dos archivos para release bloqueado, app/public o copia disjunta. Verificador sólo lectura y comparación SHA-256 con fuente confiable; no es firma, attestación ni autorización. Apache 2.4 candidata. No cambios de producto.
+
+## Actualización 0.25.0
+0.25.0: gate privado con booleano de confianza y factory por solicitud, no conectado al index. Se conserva exactamente entrada pública, htaccess e inventario 0.24.0 tras detectar avance concurrente en main. No activación por entorno o solicitud.

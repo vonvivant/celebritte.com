@@ -41,3 +41,6 @@ IdentityProvisioner y CLI implementan instalación nueva del layout descrito; us
 
 ## Actualización 0.24.0
 El nuevo punto de entrada no carga IdentityConfig ni IdentityBootstrap. Verificador de layout no lee secretos ni reemplaza preflight de configuración privada.
+
+## Actualización 0.25.0
+Factory de producción sigue separado. IdentityEntry prepara su invocación por solicitud y traduce error de factory a 503; falta integración real.

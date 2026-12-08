@@ -61,3 +61,6 @@ Sin cambios a tarjetas, QR, metadata o calendario. Secretos y cuotas privadas no
 
 ## Actualización 0.24.0
 Sin cambios a Sharing, QR o calendarios; no hay rutas públicas de tarjetas o media. Verificar futura distribución de assets antes de habilitar.
+
+## Actualización 0.25.0
+Sin cambios a Sharing, QR, calendario o tarjetas. La entrada pública continúa bloqueada.

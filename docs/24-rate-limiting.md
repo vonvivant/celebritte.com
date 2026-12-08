@@ -68,3 +68,6 @@ El instalador crea quota.lock y quota.json inicial sólo en destino completament
 
 ## Actualización 0.24.0
 El bloqueo de release no carga cuotas ni modifica estado. No es una defensa de carga de infraestructura; límites previos a PHP y almacenamiento real siguen pendientes.
+
+## Actualización 0.25.0
+Rechazos preliminares no invocan factory; no se prueba cuota real en esta suite. Cuotas y protecciones del gateway permanecen.

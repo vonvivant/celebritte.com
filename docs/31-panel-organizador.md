@@ -49,3 +49,6 @@ Sin cambios a panel o GoalProgress. Aprovisionar identidad no autoriza recursos 
 
 ## Actualización 0.24.0
 Sin cambios a panel ni GoalProgress. Entrada bloqueada no permite acceder a eventos o al panel; RSVP, mensajes, deseos, correo, cronograma, wishlist y goals manuales sin pagos siguen requisitos de lanzamiento.
+
+## Actualización 0.25.0
+Sin cambios a panel o GoalProgress. Se mantienen RSVP, mensajes/deseos, email, cronograma, objetivos sin pagos y wishlist como requisitos de lanzamiento.

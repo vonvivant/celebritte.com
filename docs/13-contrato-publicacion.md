@@ -75,3 +75,6 @@ Aprovisionar identidad no activa eventos ni otorga grants, permisos de media o p
 
 ## Actualización 0.24.0
 La entrada bloqueada no publica ni consulta eventos, perfiles, grants o media. Policy intacta; 503 de release no implica estado de evento ni autorización. No desplegar.
+
+## Actualización 0.25.0
+IdentityEntry sólo contempla login/logout, no permisos de publicación, grants, media o panel. Entrada cerrada preservada.

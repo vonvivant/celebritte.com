@@ -82,3 +82,6 @@ No genera claves de correo ni emite tokens de verificación. Mantener entrega y 
 
 ## Actualización 0.24.0
 Sin ruta de verificación o envío. Entrada bloqueada no consume tokens ni despacha correo.
+
+## Actualización 0.25.0
+Sin rutas de verificación ni envío de correo. No ampliar el gate de login/logout sin contrato específico.

@@ -69,3 +69,6 @@ Aprovisionador offline create-only: directorio padre privado 0700 y destino inex
 
 ## Actualización 0.24.0
 public/index.php es bloqueo de release, no autenticación: responde 503 vacío, no-store/noindex/no-referrer/nosniff/CSP, sin cookies ni acceso a config o DB. No existe flag de habilitación. .htaccess candidata, no validada en Apache. ReleaseLayout exige raíz canónica, inventario exacto de dos archivos, permisos sin escritura grupo/otros, nlink=1 y hashes coincidentes con fuente local. No acredita origen confiable, ACL/padres, configuración efectiva del servidor o seguridad ante mismo UID. Nunca publicar repo completo. Ver 36.
+
+## Actualización 0.25.0
+IdentityEntry exige decisión de activación confiable, HTTPS/Host/ruta/método/peer y ausencia de forwarding/override antes de factory; errores sin fallback. No conectar a public/index.php todavía. Se preservan el bloqueo incondicional y ReleaseLayout de 0.24.0.

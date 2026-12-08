@@ -119,3 +119,6 @@ Sin cambios a Studio, tarjetas, editor o catálogo de 310 diseños. Aprovisionam
 
 ## Actualización 0.24.0
 No se habilitó Studio, demo, media ni catálogo. El inventario cerrado de dos archivos sólo corresponde a esta versión bloqueada; los futuros assets requieren contrato de release revisado. 310 diseños intactos.
+
+## Actualización 0.25.0
+Sin cambios a Studio, tarjetas ni catálogo de 310 diseños; despacho exclusivo de identidad aún no público.

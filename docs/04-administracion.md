@@ -87,3 +87,6 @@ Aprovisionamiento es tarea operativa CLI, nunca función de /admin ni panel orga
 
 ## Actualización 0.24.0
 La ruta /admin no está habilitada, ni panel organizador. El verificador de layout es CLI de operaciones, nunca función administrativa web. No hay override de bloqueo por rol o flag.
+
+## Actualización 0.25.0
+No se incorpora activación desde /admin o panel. La frontera privada no otorga roles ni permisos administrativos.

@@ -92,3 +92,6 @@ Avance de infraestructura de identidad sin nuevas rutas de usuario ni cambios co
 
 ## Actualización 0.24.0
 El primer punto de entrada está bloqueado a propósito: no ofrece login, registro ni invitaciones. Sin cambios de producto, planes, 310 diseños, panel organizador, notificaciones o goals informativos. No despliegue.
+
+## Actualización 0.25.0
+Frontera privada de despacho preparada; no hay login público. Panel, mensajes, RSVP, agenda, goals sin pagos, wishlist y catálogo permanecen como requisitos.

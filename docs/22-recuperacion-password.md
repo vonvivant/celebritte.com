@@ -66,3 +66,6 @@ Sin cambios a recuperación. Aprovisionar claves no es restablecer contraseñas 
 
 ## Actualización 0.24.0
 Sin cambios a reset; entrada bloqueada no consume tokens ni altera contraseñas o sesiones.
+
+## Actualización 0.25.0
+Sin cambios a reset o entrega; rutas de recuperación no admitidas por la frontera actual.

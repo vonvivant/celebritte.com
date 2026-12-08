@@ -59,3 +59,6 @@ Aprovisionador no invoca gateway. Regresiones de bootstrap y recorrido HTTP con 
 
 ## Actualización 0.24.0
 El punto de entrada bloqueado no invoca IdentityGateway; composición interna permanece sin cambios. Ningún flag permite habilitarlo.
+
+## Actualización 0.25.0
+Frontera IdentityEntry precede al factory y al gateway; no modifica login/logout ni usa fallback. Prueba con dobles.

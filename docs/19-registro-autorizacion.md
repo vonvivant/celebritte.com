@@ -76,3 +76,6 @@ No se crean cuentas mediante el aprovisionador; sólo configuración de identida
 
 ## Actualización 0.24.0
 No se habilitó registro ni autorización de borrador. Las solicitudes que llegan al nuevo index reciben 503 sin acceder a identidad.
+
+## Actualización 0.25.0
+IdentityEntry no acepta rutas de alta; registro y autorización persistente siguen pendientes.

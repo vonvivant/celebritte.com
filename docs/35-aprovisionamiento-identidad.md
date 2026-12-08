@@ -32,3 +32,6 @@ No se inyectaron fallos de disco o fsync, ni se probó concurrencia de instalado
 
 ## Actualización 0.24.0
 El CLI de instalación no activa el nuevo index público, que siempre responde 503. Layout de release se verifica por separado; no modifica, rota o recupera secretos. Sin ejecución en hosting.
+
+## Actualización 0.25.0
+Sin cambios a instalador. Aprovisionar secretos no desbloquea la entrada pública ni autoriza activar dispatcher.

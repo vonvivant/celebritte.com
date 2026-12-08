@@ -97,3 +97,6 @@ IdentityProvisioner es operación offline separada de IdentityBootstrap, ejecuta
 
 ## Actualización 0.24.0
 public/index.php es punto de entrada aislado y bloqueado; no requiere runtime ni DB. public/.htaccess candidata para enviar rutas a index.php. ReleaseLayout y CLI comprueban inventario y coincidencia con fuente, sin instalar archivos. La raíz pública puede ser app/public o copia disjunta, nunca app completo. Ver 36.
+
+## Actualización 0.25.0
+IdentityEntry se sitúa antes de IdentityRouter y del factory de producción. No se conecta al index bloqueado ni modifica ReleaseLayout. Pruebas de contrato con dobles.

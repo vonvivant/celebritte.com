@@ -97,3 +97,6 @@ F1: aprovisionamiento offline create-only implementado y probado. Recorrido HTTP
 
 ## Actualización 0.24.0
 F1: entrada pública incondicionalmente bloqueada y verificación de layout local; no activar ni desplegar. Siguiente: aceptación MariaDB y esquema 001, configuración real de servidor/raíz pública, TLS/FPM/Hostinger y revisión de gate de activación; registro/verificación/reset, outbox, OAuth y MFA siguen pendientes. Panel básico y 310 diseños mantienen gates F3/F5/F6.
+
+## Actualización 0.25.0
+F1 parcial: frontera privada previa al factory probada por contrato; se preservan entrada e inventario de 0.24.0. Próximo: conectar IdentityEntry con componentes reales en laboratorio, validar MariaDB y configuración de servidor antes de apertura. No cerrar fases; panel y catálogo conservan sus gates.

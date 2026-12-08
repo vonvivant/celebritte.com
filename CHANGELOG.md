@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.25.0 — 2026-12-07
+- Frontera privada IdentityEntry con gate previo al factory; se preserva la entrada bloqueada y ReleaseLayout de 0.24.0.
+- 23 nuevas aserciones de contrato aprobadas y seis escenarios HTTP de regresión sobre el index remoto; sin integración habilitada real.
+- Documentación completa y deuda técnica actualizadas; sin despliegue.
+
 ## 0.24.0 — 2026-12-07
 - Entrada pública bloqueada incondicionalmente, configuración Apache candidata y verificador CLI de inventario de release.
 - 28 aserciones nuevas y 11 escenarios HTTP de loopback aprobados; CLI verificado localmente. Sin corrida integral.

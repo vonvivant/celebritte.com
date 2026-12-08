@@ -78,3 +78,6 @@ Aprovisionamiento offline sólo de identidad; no genera SMTP, OIDC, credenciales
 
 ## Actualización 0.24.0
 Entrada bloqueada no despacha OAuth, webhooks, SMTP, Remember ni notificaciones. No integraciones nuevas; conservar contratos de seguridad separados.
+
+## Actualización 0.25.0
+Sin cambios a SMTP, OAuth, calendario o Mercado Pago; el gate privado no despacha callbacks ni trabajos.

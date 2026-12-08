@@ -81,3 +81,6 @@ CLI de instalación nueva disponible, pero no ejecutado en hosting. Operador ver
 
 ## Actualización 0.24.0
 public/ contiene sólo index.php bloqueado y .htaccess candidata Apache 2.4. CLI scripts/release-layout.php permite comprobar inventario canónico de app/public o copia disjunta, nunca repo completo. No copia, cambia permisos ni acredita docroot efectivo. Revisar aliases, AllowOverride, rewrite, Options, ACL, padres, owner, .well-known/ACME y respuestas de vhost antes de instalación; inventario exacto no admite .well-known en esta versión, requiere contrato revisado si hosting lo necesita. PHP -S no prueba Apache/FPM/TLS. No ejecutar en hosting todavía.
+
+## Actualización 0.25.0
+Sin cambios al candidato Apache ni ReleaseLayout. Frontera privada no acredita docroot efectivo, TLS, FPM, framing, ACL o PHP 8.5 en Hostinger; no instalar ni habilitar.

@@ -89,3 +89,6 @@ IdentityProvisioner crea layout de IdentityConfig para destino nuevo, valida med
 
 ## Actualización 0.24.0
 ReleaseLayout no lee secretos ni conecta DB; compara sólo dos archivos públicos con fuente. Configuración privada y migración 001 intactas; no usar el resultado como habilitación de runtime.
+
+## Actualización 0.25.0
+IdentityEntry acepta factory por solicitud; no abre DB ni carga secretos por sí misma. El caller futuro usará IdentityBootstrap::production. Sin DDL nuevo.

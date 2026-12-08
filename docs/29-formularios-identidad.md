@@ -45,3 +45,6 @@ Sin cambios a formularios o idioma. Se reejecutó recorrido HTTP de laboratorio 
 
 ## Actualización 0.24.0
 Los formularios internos permanecen disponibles sólo para pruebas aisladas; public/index.php no los renderiza ni emite preauth. Sin nuevas traducciones o UI.
+
+## Actualización 0.25.0
+Sin cambios a formularios; el punto público sigue bloqueado. No se reejecutó suite de formularios.

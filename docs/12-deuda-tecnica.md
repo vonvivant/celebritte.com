@@ -218,3 +218,6 @@ DT-060 avanza con aprovisionamiento offline reproducible y 33 pruebas nuevas, m�
 
 ## Actualización 0.24.0
 DT-002/006/055/056/061 avanzan con entrada bloqueada e inventario local; no cerrar por prueba PHP -S. DT-060 sigue pendiente de aprovisionamiento real. Verificar docroot efectivo, Apache AllowOverride/rewrite/Options, rutas estáticas y aliases, ACL/padres, procedencia de release, configuración PHP, TLS, MariaDB y pruebas de no exposición antes de cualquier despliegue. No habilitar mediante flag. 28 aserciones nuevas, 11 escenarios HTTP separados; 61 tareas registradas, sin alta redundante ni cierre de P0. Ver 36.
+
+## Actualización 0.25.0
+DT-047/055/056/061 avanzan con IdentityEntry y 23 pruebas de contrato; pendientes integración con factory real, emisión, TLS/Host/peer, FPM/DB/hosting. Se preservan los avances de DT-002/006 de 0.24.0; DT-060, DT-001 y panel DT-057/058/059 abiertos. Total 61 tareas; ningún cierre ni alta redundante. Ver 37.

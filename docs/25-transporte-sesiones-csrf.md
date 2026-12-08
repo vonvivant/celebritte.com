@@ -55,3 +55,6 @@ csrf.hex y quota.hex se generan con llamadas independientes a random_bytes(32), 
 
 ## Actualización 0.24.0
 Entrada bloqueada no crea preauth, CSRF ni cookies. El smoke confirma ausencia de Set-Cookie, no prueba comportamiento de cookies en navegador o TLS.
+
+## Actualización 0.25.0
+No cambia CSRF/cookies; IdentityEntry delega a router real en futura integración. Entrada pública sin cookies.

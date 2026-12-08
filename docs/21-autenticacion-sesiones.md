@@ -65,3 +65,6 @@ Hash señuelo nuevo generado offline con Credentials; no se almacena contraseña
 
 ## Actualización 0.24.0
 El nuevo index no carga PasswordSession ni el router; 503 sin cookies. No abre login/logout, ni modifica expiración o persistencia. Mantener gates de DB y navegador.
+
+## Actualización 0.25.0
+El dispatcher privado evita construir el router ante contexto rechazado, pero no cambia TTL, revocación, sesiones ni cookies. Camino habilitado probado con dobles, no PDO.

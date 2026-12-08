@@ -38,3 +38,6 @@ Sin cambios de router/emisor; smoke de bootstrap HTTP de 13 escenarios reejecuta
 
 ## Actualización 0.24.0
 Primer punto de entrada público deliberadamente bloqueado; no conecta IdentityRouter ni IdentityEmitter y no existe opción de desbloqueo en runtime. La candidata .htaccess y el docroot efectivo requieren aceptación real. Ver 36.
+
+## Actualización 0.25.0
+IdentityEntry valida antes de construir IdentityRouter y delega route() si procede; probado con dobles. No cambia emisor ni se conecta a index.
