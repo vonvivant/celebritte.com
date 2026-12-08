@@ -70,3 +70,6 @@ Sin cambios a cookies o CSRF. CHECK de expiración es contrato estructural, no p
 
 ## Actualización 0.29.0
 Sin cambios de cookies, CSRF o TTL. El contrato de permisos de sesiones no acredita autenticación efectiva, cookies o expiración.
+
+## Actualización 0.30.0
+Ejercicio de persistencia directa no usa cookies, CSRF o HTTP. Bearer sintético en memoria, nunca en salida CLI; digest comprobado si se ejecuta en motor.

@@ -83,3 +83,6 @@ Sin cambios al almacenamiento de cuotas. Auditoría de CHECK/ledger no modifica 
 
 ## Actualización 0.29.0
 Sin cambios al almacenamiento de cuotas; auditor de grants y controles de DB no verifica concurrencia o recuperación de FileRateLimitStore.
+
+## Actualización 0.30.0
+Ensayo CLI directo de servicio con datos sintéticos; no atraviesa gateway/quotas. No reutilizar como endpoint ni interpretar como prueba de rate limiting.

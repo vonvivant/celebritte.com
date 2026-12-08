@@ -57,3 +57,6 @@ Sin cambios al fixture HTTP ni reejecución de escenarios. CHECK y ledger sinté
 
 ## Actualización 0.29.0
 Sin cambios al fixture HTTP ni reejecución de escenarios. Grants sintéticos no acreditan permisos efectivos o sesiones persistentes.
+
+## Actualización 0.30.0
+El nuevo ensayo MariaDB es CLI, no modifica ni reejecuta el smoke HTTP. Ambos son complementarios; sigue pendiente integrar sesión real al flujo de red.

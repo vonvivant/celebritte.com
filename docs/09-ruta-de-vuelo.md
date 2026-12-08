@@ -112,3 +112,6 @@ F0/F1: CHECK y ledger auditados con datos sintéticos. Próximo: auditoría de p
 
 ## Actualización 0.29.0
 F0/F1: auditor de objetos visibles, checks de sesión y grants directos de cuenta dedicada de login/logout implementado y probado sintéticamente. Próximo: laboratorio MariaDB aislado para verificar visibilidad, roles/privilegios efectivos, SELECT FOR UPDATE, enforcement y transacciones; integración de despacho privado y aceptación de infraestructura. No activar entrada pública; panel y catálogo mantienen gates.
+
+## Actualización 0.30.0
+F0/F1: laboratorio de migración y sesiones preparado, 80 aserciones de barreras aprobadas. Próximo gate: servidor MariaDB desechable autorizado, ejecutar prepare, aprovisionar cuentas separadas, exercise y revisar resultados; luego pruebas de concurrencia, registro/verify/reset y despacho privado. No desplegar ni repetir desarrollo de auditores sin evidencia real. Panel y catálogo intactos.

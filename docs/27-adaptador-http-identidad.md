@@ -74,3 +74,6 @@ Sin cambios de parser o rutas. Auditoría de integridad exclusivamente CLI; no e
 
 ## Actualización 0.29.0
 Sin cambios a parser o rutas. Auditor exclusivamente CLI; nunca exponer SHOW GRANTS ni sus errores por HTTP.
+
+## Actualización 0.30.0
+Sin cambios de parser o rutas. Laboratorio CLI mutante exclusivamente aislado, sin entrada HTTP.

@@ -105,3 +105,6 @@ Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y n
 
 ## Actualización 0.29.0
 0.29.0: contrato candidato por tabla para login/logout, users SELECT, sessions SELECT/INSERT/UPDATE; no es contrato de mínimo privilegio por columna ni de registro/verify/reset. Cuenta de auditoría separada del login en mismo esquema; parser restrictivo de SHOW GRANTS sin normalizar formatos desconocidos. Aceptar USAGE sin opciones o con representación nativa de verificador de contraseña; no imprimirlo. Verificar representaciones, roles y operación real antes de aceptar.
+
+## Actualización 0.30.0
+0.30.0: laboratorio opt-in de dos etapas, nombre celebritte_lab_ seguido de 16 hex minúsculos y flag --disposable; cuenta migradora separada, fixture y login distintos, esquema vacío antes de migrar y aplicación sin filas antes de ensayo. No borrar ni limpiar automáticamente; conservar filas y estados para inspección. Validar aislamiento real independientemente.

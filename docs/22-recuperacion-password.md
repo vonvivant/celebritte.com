@@ -81,3 +81,6 @@ CHECK de identity_tokens auditado con fixture; no acredita consumo de reset, rev
 
 ## Actualización 0.29.0
 Contrato de login/logout no habilita reset; recuperación necesita permisos explícitos propios sobre users, identity_tokens y sessions. No ampliar grants sin revisar y probar.
+
+## Actualización 0.30.0
+Sin cambios a reset; el ensayo de sesiones no prueba recuperación, consumo de tokens o revocación de todas las sesiones.

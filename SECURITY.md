@@ -84,3 +84,6 @@ Auditor exige CHECK de expiración exactos y un único registro APPLIED de 001, 
 
 ## Actualización 0.29.0
 Auditor de seguridad exige cero objetos ejecutables y vistas visibles, FK/CHECK/unique_checks activos en las dos sesiones, y grants directos exactos de login/logout sin delegación ni roles declarados. SHOW GRANTS puede contener verificador de autenticación: no imprimir ni registrar filas. Cuenta de auditoría separada; no se certifican permisos efectivos, roles implícitos, visibilidad o enforcement. No activar runtime por este resultado.
+
+## Actualización 0.30.0
+Laboratorio CLI mutante exclusivamente para servidor aislado, esquema desechable nuevo y autorización explícita; prefijo de base y flag son barreras, no prueba de aislamiento. Requiere cuentas separadas, visibilidad completa y ausencia de tráfico. No ejecuta DROP ni limpieza automática, conserva fixtures y falla sin retry. No imprimir secretos. Los tests de enforcement y grants reales están preparados, no ejecutados; ver 42.

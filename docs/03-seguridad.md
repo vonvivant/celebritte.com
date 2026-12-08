@@ -116,3 +116,6 @@ Se rechazan CHECK ausentes, extra o debilitados; ledger incompleto, alterado, du
 
 ## Actualización 0.29.0
 Contrato candidato: cuenta local de login/logout sólo SELECT users y SELECT/INSERT/UPDATE sessions; rechazar grants adicionales, de esquema/globales, de roles, delegación, proxy y formatos no admitidos. No es política de todos los servicios ni privilegios de columna mínimos. Auditar objetos con otra cuenta de visibilidad completa; verificar herencia, PUBLIC si aplica, permisos efectivos y consultas reales, incluido SELECT FOR UPDATE. No registrar SHOW GRANTS. Sin activación.
+
+## Actualización 0.30.0
+Se preparan pruebas reales negativas de UPDATE users y SELECT identity_tokens con cuenta login, CHECK/FK en transacción revertida y login/logout con digest. Sólo barreras y sintaxis probadas; códigos MariaDB y suficiencia de grants pendientes. No asumir que el nombre de esquema garantiza aislamiento.

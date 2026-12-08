@@ -47,3 +47,6 @@ Sin cambios al instalador offline. Auditor no aprovisiona secretos, repara cuota
 
 ## Actualización 0.29.0
 Sin cambios al aprovisionamiento offline. Auditor no crea cuentas DB, concede grants, instala, rota o repara secretos.
+
+## Actualización 0.30.0
+Sin cambios al aprovisionador. El laboratorio no instala claves CSRF/cuotas ni modifica configuración privada; cuentas y base desechable deben provisionarse independientemente.

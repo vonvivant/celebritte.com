@@ -56,3 +56,6 @@ CLI de integridad reutiliza DatabaseConfig y MigrationPlan sin cargar IdentityBo
 
 ## Actualización 0.29.0
 El auditor usa configuraciones DatabaseConfig distintas para auditoría y login, sin cargar IdentityBootstrap. La factory de producción no cambia; no se conecta a motor real en esta intervención.
+
+## Actualización 0.30.0
+Laboratorio reutiliza DatabaseConfig y carga de identidad fija, no aprovisiona secretos de runtime ni invoca IdentityBootstrap. Configuraciones separadas de migración, fixture y login; sin ejecución real.

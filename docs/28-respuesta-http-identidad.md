@@ -62,3 +62,6 @@ Sin cambios a respuestas HTTP. Auditoría de integridad exclusivamente CLI; no s
 
 ## Actualización 0.29.0
 Sin cambios en respuestas HTTP; auditor exclusivamente CLI. No revelar grants, verificadores ni diagnósticos PDO en respuestas.
+
+## Actualización 0.30.0
+Sin cambios a respuestas HTTP. Laboratorio MariaDB ejercita persistencia directamente, no emite cookies ni respuestas.

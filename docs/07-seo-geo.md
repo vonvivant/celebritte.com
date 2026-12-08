@@ -107,3 +107,6 @@ Sin cambios de SEO, metadata o sitemap. Auditor y detalles de ledger deben mante
 
 ## Actualización 0.29.0
 Sin cambios SEO, metadata o sitemap. No exponer scripts de auditoría ni metadatos/grants mediante HTTP.
+
+## Actualización 0.30.0
+Sin cambios a SEO o sitemap. Scripts y fixtures de laboratorio fuera de webroot; dominio de correo sintético example.invalid no debe publicarse.

@@ -97,3 +97,6 @@ Auditor exige CHECK expires_at > created_at en identity_tokens. No prueba enforc
 
 ## Actualización 0.29.0
 La cuenta candidata de login/logout no accede a identity_tokens ni actualiza users. Verificación requiere contrato propio de permisos, pruebas transaccionales y entrega de correo.
+
+## Actualización 0.30.0
+La cuenta de prueba se siembra ya verificada exclusivamente en laboratorio. No se valida emisión/consumo de tokens ni SMTP.

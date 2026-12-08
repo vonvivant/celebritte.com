@@ -104,3 +104,6 @@ Nuevo CLI usa MigrationPlan::inventory y compara contra SHA-256 fijado de 001 y 
 
 ## Actualización 0.29.0
 CLI de seguridad usa dos DatabaseConfig privadas, misma conexión objetivo lógica y cuentas distintas. No concede/revoca grants ni modifica DDL o datos; verifica estados observados mediante consultas de lectura. Separar cuentas de auditor, migrador y login; ver 41.
+
+## Actualización 0.30.0
+prepare reutiliza DatabaseConfig y MigrationRunner con bytes fijados de 001, exige esquema vacío y audita resultado; exercise exige aplicación sin filas y cuentas separadas. No modificar 001, ni lanzar sobre producción. Ver 42.

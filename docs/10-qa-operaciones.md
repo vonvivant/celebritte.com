@@ -95,3 +95,6 @@ Evidencia 0.22.0: PHP CLI 8.4.24 y Python 3 estándar, lint del fixture y Identi
 
 ## Actualización 0.29.0
 0.29.0: PHP CLI 8.4.24; lint de cuatro archivos nuevos, php tests/schema_security.php: 97 aserciones aprobadas con metadatos/grants sintéticos. Rechazo de objetos extra o faltantes en reporte, controles desactivados, grants amplios o incompletos, cuentas no locales, delegación, roles, proxy y sintaxis no admitida. CLI sin argumentos exit 2. Cuatro blobs cotejados. 6.310 acumuladas, 6.213 históricas no reejecutadas. Sin driver PDO MySQL ni servidor MariaDB, no consultas reales ni prueba de permisos efectivos.
+
+## Actualización 0.30.0
+0.30.0: PHP CLI 8.4.24; lint de MariaDbLab.php, mariadb-lab.php y mariadb_lab_guard.php. 80 aserciones nuevas aprobadas sin DB, dos pruebas CLI de uso incorrecto exit 2. Hashes de los tres archivos cotejados. 6.390 acumuladas, 6.310 históricas no reejecutadas. Las etapas prepare/exercise, consultas, DDL, DML y constraints reales NO se ejecutaron. No hay driver PDO MySQL ni servidor MariaDB. Ver 42.

@@ -91,3 +91,6 @@ CHECK y ledger completan auditoría parcial de metadatos, sin probar alta, trans
 
 ## Actualización 0.29.0
 El contrato de grants de login/logout no permite insertar usuarios, workspaces, memberships ni profiles; registro deberá tener contrato de permisos explícito separado. Sin cambios al servicio ni alta pública.
+
+## Actualización 0.30.0
+El laboratorio inserta una cuenta verificada sintética mediante cuenta fixture; no prueba Registration/PdoRegistrationStore ni autorización A/B. Registro real y permisos persistentes siguen pendientes.

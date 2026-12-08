@@ -1,0 +1,39 @@
+# 42 — Laboratorio desechable de MariaDB
+
+Estado 0.30.0, 2026-12-08: orquestador preparado y barreras probadas sin motor; ejecución real pendiente. No desplegar.
+
+## Condiciones obligatorias
+
+Este comando es MUTANTE: crea tablas y filas sintéticas. Nunca ejecutarlo en producción, hosting con datos reales ni servidor compartido con producción. Usar un servidor MariaDB aislado y descartable, sin tráfico ni DDL/DML concurrente, autorizado por el operador, con PHP y PDO MySQL, Argon2id, configuración privada y visibilidad completa de metadatos. El operador debe verificar independientemente aislamiento, identidad del servidor, cuentas, versión y procedencia de código. El nombre de base y flag son barreras contra errores, no prueba de aislamiento.
+
+Crear previamente un esquema completamente vacío con nombre celebritte_lab_ seguido de exactamente 16 dígitos hexadecimales minúsculos. No usar el ejemplo como nombre real sin verificar. Preparar configuración de migración privada para ese esquema exclusivamente, sin privilegios sobre otros esquemas. DatabaseConfig exige host local, archivo fuera de ambas raíces y permisos privados; no enviar secretos por argumentos o logs. No automatizar CREATE DATABASE, CREATE USER, GRANT, DROP o limpieza. El operador debe aprovisionar las cuentas de forma separada y comprobar su alcance antes de ejecutar.
+
+## Fase prepare
+
+```sh
+php scripts/mariadb-lab.php prepare --disposable /ruta/privada/migration-db.json /ruta/webroot
+```
+
+Rutas ilustrativas. Exige CLI, flag exacto, nombre permitido, DATABASE() idéntico, versión que contenga MariaDB, controles de sesión y ausencia de objetos visibles, y esquema sin tablas. Invoca MigrationRunner y PdoMigrationBackend reales con la migración fijada 001. Sólo tras éxito confirmado repite deliberadamente para comprobar que no reaplica DDL. Audita topología, columnas, CHECK y ledger; exige aplicación sin filas. LAB_PREPARED significa que la fase terminó, no que producción esté aprobada.
+
+## Fase exercise
+
+Aprovisionar previamente dos cuentas distintas, fixture y login, para el mismo esquema, host y puerto. La cuenta fixture debe tener visibilidad completa de metadatos, lectura del ledger y todas las tablas, e INSERT de users/sessions para las pruebas. La cuenta login debe respetar el contrato candidato de 41: SELECT users y SELECT, INSERT, UPDATE sessions. No ampliar grants para hacer pasar las pruebas por inferencia; revisar resultados reales. No usar la cuenta migradora como cuenta de login. Mantener configuraciones privadas distintas.
+
+```sh
+php scripts/mariadb-lab.php exercise --disposable /ruta/privada/fixture-db.json /ruta/privada/login-db.json /ruta/webroot
+```
+
+Comprueba nuevamente objetos, checks de sesión, topología, columnas e integridad, y que las nueve tablas de aplicación estén vacías. Comprueba cuentas distintas por CURRENT_USER(), configuración coincidente y grants de login. Dos operaciones de cero filas deben ser rechazadas por privilegios: UPDATE users y SELECT identity_tokens, código esperado 1142. Si son aceptadas o fallan por otro motivo, detener.
+
+Si todo coincide, siembra un usuario ACTIVE y verificado con ID y credenciales aleatorios y correo example.invalid, sin crear perfil ni enviar mensajes. Prueba CHECK de expiración igual a creación (4025) y FK a usuario inexistente (1452) sobre sessions con cuenta fixture dentro de transacción que revierte. Después usa PasswordSession y PdoPasswordSessionStore reales: contraseña incorrecta sin sesión, login correcto y resolución, digest binario y usuario exactos, TTL 43200 segundos, logout repetido y rechazo de sesión revocada. No atraviesa gateway, rate limiting, CSRF ni HTTP. No prueba concurrencia, registro, verify/reset, FK compuestas o CHECK de identity_tokens. Los códigos de error y formatos de metadatos son expectativas pendientes de verificación real.
+
+LAB_EXERCISE_OK significa que el flujo previsto terminó. El usuario sintético y la sesión revocada quedan persistidos intencionalmente. No realizar limpieza automática, DROP, DELETE ni repetir sobre esquema usado. Exit 1 informa únicamente etapa fija del fallo; revisar el estado offline y no reintentar tras DDL parcial o commit incierto. Exit 2 indica uso incorrecto. El operador decide cómo descartar el entorno completo después de conservar evidencia no sensible. No publicar tokens, hashes, credenciales, SHOW GRANTS ni diagnósticos que los contengan.
+
+## Evidencia local
+
+PHP CLI 8.4.24: lint de los tres PHP nuevos aprobado; php tests/mariadb_lab_guard.php, 80 aserciones aprobadas con inventarios y excepciones sintéticos. Casos de nombres inválidos, conteos ausentes/no cero/extra, tipos inesperados y códigos exactos de rechazo. CLI sin argumentos y flag incorrecto exit 2. Los tres blobs fueron cotejados por hash Git. 6.390 aserciones PHP acumuladas; 6.310 anteriores no reejecutadas. No hay PDO MySQL ni servidor MariaDB local; ninguna fase prepare/exercise, consulta real, migración, inserción, transacción o login contra motor fue ejecutada. No contabilizar el laboratorio como aprobado.
+
+## Siguiente gate
+
+Con un entorno aislado autorizado, ejecutar las dos fases y revisar metadatos, visibilidad, privilegios y enforcement real. Si falla por diferencias de versión, documentar evidencia antes de ajustar contrato. Después extender pruebas a registro, verify/reset, aislamiento A/B, concurrencia y restore; integrar despacho privado y HTTP con persistencia real. DT-023/027/028/029/030 y demás bloqueantes continúan abiertos. Sin cambios a 001 ni a public/index.php. No desplegar.

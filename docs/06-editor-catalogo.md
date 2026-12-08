@@ -134,3 +134,6 @@ Sin cambios de Studio, diseños o tarjetas. El auditor sólo cubre esquema 001 y
 
 ## Actualización 0.29.0
 Sin cambios a Studio, assets o plantillas. La cuenta de login/logout no dispone de grants para editor o panel; diseñar credenciales y permisos propios cuando se integren.
+
+## Actualización 0.30.0
+Sin cambios al editor, assets o 310 diseños. El laboratorio sólo cubre fundaciones de identidad, no Studio o catálogo.

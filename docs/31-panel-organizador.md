@@ -64,3 +64,6 @@ Sin cambios al panel ni GoalProgress. Se conservan RSVP, mensajes, deseos, email
 
 ## Actualización 0.29.0
 Sin cambios al panel ni GoalProgress. El contrato de permisos de login/logout no autoriza datos del organizador. RSVP, mensajes/deseos, email, cronograma, wishlist y goals manuales sin pagos siguen requisitos.
+
+## Actualización 0.30.0
+Sin cambios al panel ni GoalProgress. RSVP, mensajes, buenos deseos, emails, agenda, wishlist y metas informativas sin pagos conservan alcance y prioridades; el laboratorio sólo cubre sesiones.

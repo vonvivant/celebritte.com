@@ -30,3 +30,6 @@ No se prueba enforcement de CHECK/FK (incluidas variables de sesión/servidor), 
 
 ## Actualización 0.29.0
 Nuevo auditor independiente de objetos y grants de login/logout. Comprueba variables de sesión de FK/CHECK/unique, no su enforcement efectivo ni privilegios heredados. El CLI de integridad conserva su alcance anterior; ejecutar ambos sólo en entorno autorizado y quiescente. Ver 41.
+
+## Actualización 0.30.0
+Laboratorio integra auditoría de CHECK y ledger y prevé una prueba negativa de CHECK de sessions con rollback. No se ejecutó contra el motor ni se acreditó enforcement de identity_tokens.

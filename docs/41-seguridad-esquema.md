@@ -33,3 +33,6 @@ PHP CLI 8.4.24 local: lint de los cuatro PHP nuevos, php tests/schema_security.p
 ## Pendientes y gates
 
 Validar formatos de metadatos y SHOW GRANTS en MariaDB real; comprobar visibilidad, permisos heredados/implícitos, suficiencia y restricciones de grants con pruebas positivas y negativas de SQL, integridad de filas, transacciones, enforcement FK/CHECK y aislamiento. Revisar privilegios mínimos por columna y contratos separados para registro, verificación, recuperación y demás servicios. DT-029 avanza y sigue abierta, junto con DT-023/027/028/030 y gates de infraestructura/identidad. Sin cambios al DDL 001, al front controller o al runtime público. No desplegar.
+
+## Actualización 0.30.0
+exercise integra auditor de objetos y grants, más dos pruebas negativas de privilegios de login y FK/CHECK sobre sessions. Sigue pendiente comprobar visibilidad, roles efectivos, códigos de error y suficiencia en MariaDB real. Ver 42.

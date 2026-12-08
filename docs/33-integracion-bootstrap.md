@@ -56,3 +56,6 @@ Sin cambios al cargador fijo ni factory. Auditor separado del runtime; pruebas a
 
 ## Actualización 0.29.0
 Sin cambios de cargador fijo o factory. Auditor separado, sin reejecución de pruebas de bootstrap ni persistencia real.
+
+## Actualización 0.30.0
+Laboratorio carga src/identity-runtime.php y usa servicio/adapter de sesión directamente; no prueba nuevo ensamblado con HTTP o factory de producción. Sin reejecución de suite anterior.

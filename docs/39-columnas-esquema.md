@@ -33,3 +33,6 @@ SchemaIntegrity complementa columnas e índices con CHECK de expiración y ledge
 
 ## Actualización 0.29.0
 La auditoría de seguridad complementa los contratos de columnas e índices, sin modificar sus comprobaciones. Persisten las pruebas de representaciones de metadatos, visibilidad y enforcement real. Ver 41.
+
+## Actualización 0.30.0
+Laboratorio incluye auditoría de columnas e índices previa al ejercicio; no acredita aún representaciones de MariaDB ni formas implícitas de índices. Sin cambios de contrato.

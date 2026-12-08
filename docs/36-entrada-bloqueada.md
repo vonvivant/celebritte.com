@@ -42,3 +42,6 @@ Entrada pública y layout permanecen intactos. El auditor de integridad no const
 
 ## Actualización 0.29.0
 Entrada pública y verificador de layout permanecen intactos. La auditoría de seguridad no activa runtime ni modifica public/.
+
+## Actualización 0.30.0
+public/index.php y .htaccess permanecen intactos. El laboratorio no tiene vía de activación de runtime ni autorización de release.

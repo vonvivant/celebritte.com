@@ -233,3 +233,6 @@ DT-029 avanza con CHECK y ledger, 52 aserciones sintéticas. Pendientes privileg
 
 ## Actualización 0.29.0
 DT-029 avanza con objetos visibles, checks de sesión y grants directos de login/logout; 97 aserciones sintéticas. Pendientes visibilidad completa, roles heredados/implícitos, privilegios efectivos y suficiencia de grants (incluido SELECT FOR UPDATE), objetos fuera de esquema, enforcement e integridad de filas en MariaDB. DT-023/027/028/030 y DT-055/056/061 siguen abiertas; DT-001 protección de rama pendiente. Total 61 tareas, sin altas redundantes ni cierres P0. Ver 41.
+
+## Actualización 0.30.0
+DT-023/027/028/029/030 avanzan con laboratorio reproducible preparado y 80 pruebas de barreras. Mantener abiertas hasta ejecución de motor, auditorías, permisos efectivos, CHECK/FK, transacciones y restore. Revisión de errores MariaDB 1142/4025/1452, visibilidad e índices implícitos pendiente. DT-055/056/061 y DT-001 siguen abiertas. Total 61 tareas registradas; sin alta redundante ni cierre de P0. Ver 42.

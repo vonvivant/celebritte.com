@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.30.0 — 2026-12-08
+- Laboratorio MariaDB desechable en dos fases: migración y ejercicio de permisos, CHECK/FK, login, persistencia y logout.
+- 80 aserciones de barreras aprobadas, tres PHP con lint y dos casos CLI de uso incorrecto. Flujo con motor aún no ejecutado.
+- Documentación y deuda técnica sincronizadas. Sin cambios a 001 o entrada pública, sin despliegue.
+
 ## 0.29.0 — 2026-12-08
 - Auditoría de objetos visibles, controles de restricciones en sesión y contrato directo de grants de login/logout con dos cuentas separadas.
 - 97 aserciones sintéticas aprobadas; cuatro PHP validados. Adaptador PDO no ejecutado contra motor real; permisos efectivos no acreditados.

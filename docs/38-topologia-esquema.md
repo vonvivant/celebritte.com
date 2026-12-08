@@ -42,3 +42,6 @@ SchemaIntegrity complementa topología con CHECK y ledger; CLI schema-integrity.
 
 ## Actualización 0.29.0
 SchemaSecurity añade inventario de objetos visibles y contrato de grants de login/logout, con dos cuentas separadas. No sustituye topología ni acredita permisos efectivos. No se reejecutó esta suite; ver 41.
+
+## Actualización 0.30.0
+Laboratorio prepare y exercise invocan el auditor topológico real; no se ejecutaron contra MariaDB. El contrato y los fixtures anteriores no cambian; revisar compatibilidad de metadatos en la primera ejecución autorizada.

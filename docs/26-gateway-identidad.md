@@ -74,3 +74,6 @@ Auditoría fuera de runtime; no habilita autenticación ni invoca gateway. Sin n
 
 ## Actualización 0.29.0
 Auditor de seguridad separado del gateway y factory. El contrato candidato cubre persistencia de login/logout, no grants de registro, verificación o reset. No activar runtime.
+
+## Actualización 0.30.0
+Laboratorio de servicio/DB separado del gateway, no activa rutas. Integración de despacho privado con factory real sigue pendiente.

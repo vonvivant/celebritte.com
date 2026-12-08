@@ -112,3 +112,6 @@ SchemaIntegrity/PdoSchemaIntegrity complementan topología y columnas con CHECK 
 
 ## Actualización 0.29.0
 SchemaSecurity y PdoSchemaSecurity implementan un contrato independiente de auditoría de objetos y grants de login/logout, con dos conexiones dedicadas. El runtime no los invoca y los auditores de estructura previos permanecen separados. Ver 41.
+
+## Actualización 0.30.0
+MariaDbLab contiene barreras puras y scripts/mariadb-lab.php orquesta migración inicial y ejercicio separado con cuentas de fixture y login. Fuera del runtime; opera sólo en esquema desechable autorizado, conserva filas sintéticas, no activa HTTP. Ver 42.

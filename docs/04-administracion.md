@@ -102,3 +102,6 @@ Auditoría de integridad es CLI de operaciones, no función de /admin ni panel. 
 
 ## Actualización 0.29.0
 El nuevo auditor CLI no pertenece a /admin o panel organizador. El operador de auditoría no es una cuenta de usuario final; no exponer grants ni verificadores en la UI. Sin permisos nuevos para administración.
+
+## Actualización 0.30.0
+Laboratorio exclusivo de operaciones CLI; no panel administrativo ni del organizador. No crea usuarios reales ni habilita privilegios desde UI. Cuentas de ensayo deben aprovisionarse fuera del script.

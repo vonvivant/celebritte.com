@@ -53,3 +53,6 @@ Sin cambios al router o emisor. Auditor no se ejecuta por solicitud ni constituy
 
 ## Actualización 0.29.0
 Router y emisor intactos. Auditoría de seguridad no se ejecuta por solicitud; no habilita entrada pública ni acredita FPM/TLS.
+
+## Actualización 0.30.0
+Sin cambios al router/emisor. Laboratorio separado de entrada HTTP, sin habilitación o prueba de FPM.

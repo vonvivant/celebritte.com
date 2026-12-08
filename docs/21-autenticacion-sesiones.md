@@ -80,3 +80,6 @@ Se verifica expresión CHECK de expiración en sessions, no su enforcement ni TT
 
 ## Actualización 0.29.0
 Se propone cuenta dedicada local con SELECT users y SELECT/INSERT/UPDATE sessions, sin grants adicionales. Verificar suficiencia de permisos para SELECT FOR UPDATE, consultas de resolución y revocación en MariaDB, y considerar privilegios por columna. No se modificó store ni SQL; sin autenticación real.
+
+## Actualización 0.30.0
+exercise está preparado para usar PasswordSession y PdoPasswordSessionStore reales con cuenta dedicada: contraseña errónea, login, resolución, digest, TTL 12h y logout repetido. No ejecutado en motor; sin concurrencia, idle o navegador.

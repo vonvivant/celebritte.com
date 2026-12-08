@@ -93,3 +93,6 @@ Sin cambios a SMTP, OAuth, calendario, webhooks o notificaciones; auditor sólo 
 
 ## Actualización 0.29.0
 Auditoría de grants limitada a login/logout local; no autoriza OAuth, outbox/SMTP, calendario, webhooks o pagos. Integraciones requieren contratos separados.
+
+## Actualización 0.30.0
+Laboratorio no envía correo ni llama proveedores; cuenta sintética example.invalid, sin OAuth, SMTP, MP o calendario. Integraciones permanecen pendientes.

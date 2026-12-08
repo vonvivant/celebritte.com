@@ -21,3 +21,6 @@ Sin cambios al despacho privado y factory. Auditoría independiente, no probada 
 
 ## Actualización 0.29.0
 Sin cambios al despacho privado o factory. El contrato candidato de login requiere validar privilegios efectivos y consultas reales antes de habilitar.
+
+## Actualización 0.30.0
+Sin cambios a IdentityEntry ni su factory. Laboratorio de persistencia preparado, no integra el dispatcher habilitado real.

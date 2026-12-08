@@ -109,3 +109,6 @@ Auditor externo exige ledger APPLIED único de 001, checksum fijado y fechas vá
 
 ## Actualización 0.29.0
 Auditor de seguridad separado del ejecutor. No crea ni altera objetos, ni concede permisos, ni escribe ledger. Mantener cuenta de migración independiente de login y auditor; falta probar restauración y enforcement real.
+
+## Actualización 0.30.0
+prepare invoca el ejecutor real sólo en esquema desechable nuevo y comprueba segunda ejecución idempotente tras éxito confirmado. No se ejecutó contra MariaDB. No reintentar tras fallo o commit ambiguo ni usar producción.

@@ -92,3 +92,6 @@ Sin cambios a billing, Mercado Pago o goals; ledger de migraciones no es registr
 
 ## Actualización 0.29.0
 El contrato de grants sólo cubre login/logout; no habilita billing, Mercado Pago, cobros ni goals. No reutilizar esas credenciales para otros módulos.
+
+## Actualización 0.30.0
+Sin cambios a Mercado Pago, billing o goals informativos. Laboratorio de identidad no procesa pagos ni usa datos comerciales.

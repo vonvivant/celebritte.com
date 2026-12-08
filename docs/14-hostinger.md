@@ -96,3 +96,6 @@ CLI schema-integrity.php combina los tres auditores de esquema. Ejecutar sólo e
 
 ## Actualización 0.29.0
 Nuevo CLI schema-security.php requiere dos configuraciones privadas y cuentas distintas del mismo esquema: auditor con visibilidad completa y login con grants directos limitados. No ejecutar en producción sin autorización. Verificar SHOW GRANTS real, roles/privilegios efectivos, permisos para locks de fila, checks de sesión, visibilidad y compatibilidad del hosting. Sin despliegue.
+
+## Actualización 0.30.0
+No ejecutar laboratorio mutante en producción ni en base de hosting existente. Requiere servidor aislado y esquema nuevo desechable, acceso explícito a MariaDB, PDO MySQL, tres cuentas de laboratorio y configuración privada. El nombre de esquema y flag no prueban aislamiento. Primero realizar ejecución local o entorno descartable autorizado; gates Hostinger intactos.

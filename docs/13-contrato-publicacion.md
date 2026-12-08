@@ -90,3 +90,6 @@ Auditoría de CHECK/ledger no acredita Policy, derechos o autorización de publi
 
 ## Actualización 0.29.0
 Auditoría de seguridad no acredita Policy ni derechos de publicación. La cuenta de login/logout no dispone de grants de eventos bajo el contrato candidato.
+
+## Actualización 0.30.0
+Laboratorio comprueba esquema inicial y sesión, no publicación, derechos, grants de invitados ni autorización de eventos. Policy intacta.

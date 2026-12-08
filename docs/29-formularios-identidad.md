@@ -60,3 +60,6 @@ Sin cambios a formularios, traducciones o cookies. Auditoría no sustituye prueb
 
 ## Actualización 0.29.0
 Sin cambios a formularios, idiomas o cookies. La auditoría no acredita autenticación en navegador ni habilita las rutas.
+
+## Actualización 0.30.0
+Sin cambios a formularios y traducciones. Ejercicio CLI no sustituye navegador o pruebas de transporte.

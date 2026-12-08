@@ -97,3 +97,6 @@ Se verifica contrato CHECK de expiración para sessions e identity_tokens y regi
 
 ## Actualización 0.29.0
 El contrato candidato de login/logout permite lectura users y lectura/alta/actualización sessions, sin grants de otros recursos. No acredita autorización por workspace o roles efectivos, ni es política de todos los adaptadores de identidad. Se requiere prueba A/B y de mínimos privilegios real.
+
+## Actualización 0.30.0
+Laboratorio prevé comprobar FK y CHECK en sessions, login/logout real y digest persistido. No prueba todavía aislamiento A/B entre workspaces, registro o permisos de eventos. Ninguna etapa real ejecutada.

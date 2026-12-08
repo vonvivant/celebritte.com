@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.29.0 — 2026-12-08. Fundaciones parciales. No desplegable.**
+**Versión 0.30.0 — 2026-12-08. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -48,6 +48,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Auditoría de columnas e índices](docs/39-columnas-esquema.md)
 - [Integridad de esquema y ledger](docs/40-integridad-esquema.md)
 - [Auditoría de seguridad del esquema](docs/41-seguridad-esquema.md)
+- [Laboratorio MariaDB](docs/42-laboratorio-mariadb.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -145,3 +146,6 @@ F0/F1: SchemaIntegrity comprueba dos CHECK de expiración y ledger APPLIED de 00
 
 ## Actualización 0.29.0
 F0/F1: SchemaSecurity verifica inventario visible de triggers, rutinas, eventos y vistas, controles de restricciones activos en sesión y un contrato estrecho de grants directos para login/logout (users SELECT, sessions SELECT/INSERT/UPDATE). CLI schema-security.php usa dos cuentas distintas del mismo esquema. 97 aserciones nuevas sintéticas aprobadas en PHP 8.4.24; 6.310 acumuladas, 6.213 históricas no reejecutadas. Adaptador PDO sólo lint; sin verificación efectiva de roles heredados, visibilidad, motor real o despliegue. Ver docs/41-seguridad-esquema.md.
+
+## Actualización 0.30.0
+F0/F1: laboratorio MariaDB en dos etapas (prepare y exercise) para un esquema desechable explícito, con migración 001, auditores, pruebas negativas de permisos y constraints, y sesiones reales previstas. 80 aserciones nuevas de barreras aprobadas y tres PHP con lint; dos usos incorrectos CLI rechazados. 6.390 aserciones acumuladas, 6.310 históricas no reejecutadas. El flujo con motor no se ejecutó por falta de MariaDB/PDO MySQL; no desplegar. Ver docs/42-laboratorio-mariadb.md.
