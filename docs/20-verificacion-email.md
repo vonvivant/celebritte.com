@@ -79,3 +79,6 @@ Sin cambios a emisión/consumo de tokens o SMTP. El smoke no envía correos ni p
 
 ## Actualización 0.23.0
 No genera claves de correo ni emite tokens de verificación. Mantener entrega y outbox separados.
+
+## Actualización 0.24.0
+Sin ruta de verificación o envío. Entrada bloqueada no consume tokens ni despacha correo.

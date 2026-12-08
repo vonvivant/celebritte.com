@@ -46,3 +46,6 @@ Sin cambios al panel o GoalProgress. El smoke de identidad no acredita persisten
 
 ## Actualización 0.23.0
 Sin cambios a panel o GoalProgress. Aprovisionar identidad no autoriza recursos del organizador. Se mantienen RSVP, mensajes/deseos, notificaciones email, cronograma, goals manuales sin pagos y wishlist como requisitos de lanzamiento.
+
+## Actualización 0.24.0
+Sin cambios a panel ni GoalProgress. Entrada bloqueada no permite acceder a eventos o al panel; RSVP, mensajes, deseos, correo, cronograma, wishlist y goals manuales sin pagos siguen requisitos de lanzamiento.

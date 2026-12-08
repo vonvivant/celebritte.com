@@ -84,3 +84,6 @@ Sin cambios de roles o paneles. El fixture de autenticación no es una cuenta ad
 
 ## Actualización 0.23.0
 Aprovisionamiento es tarea operativa CLI, nunca función de /admin ni panel organizador. No exponer claves, hashes ni rutas privadas en UI, logs o soporte. Panel y permisos pendientes sin cambios.
+
+## Actualización 0.24.0
+La ruta /admin no está habilitada, ni panel organizador. El verificador de layout es CLI de operaciones, nunca función administrativa web. No hay override de bloqueo por rol o flag.

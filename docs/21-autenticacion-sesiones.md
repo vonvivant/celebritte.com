@@ -62,3 +62,6 @@ Login/logout reales a través de HTTP local, con PasswordSession real y store se
 
 ## Actualización 0.23.0
 Hash señuelo nuevo generado offline con Credentials; no se almacena contraseña origen. El aprovisionador no crea ni revoca sesiones; rotación y TTL exacto pendientes.
+
+## Actualización 0.24.0
+El nuevo index no carga PasswordSession ni el router; 503 sin cookies. No abre login/logout, ni modifica expiración o persistencia. Mantener gates de DB y navegador.

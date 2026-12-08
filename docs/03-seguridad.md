@@ -98,3 +98,6 @@ Integración probada: CSRF previo a cuota, cuota persistida antes de lookup, dat
 
 ## Actualización 0.23.0
 Aprovisionamiento exclusivo offline con rutas canónicas, padre 0700, umask 077, mkdir y fopen xb, archivos 0600, CSPRNG y Argon2id. No sobrescribe claves, lock ni cuotas. Fallo parcial no habilita runtime y requiere inspección; no borrar/reintentar sobre destino existente. Operador verifica padres, ACL, UID/FPM y ausencia de tráfico. fsync de archivo no prueba durabilidad del directorio. Sin rotación ni recuperación automatizada. Ver 35.
+
+## Actualización 0.24.0
+Bloqueo de release incondicional sin flags o parámetros habilitantes; sin cookies, redirecciones, PII o carga de secretos. CLI de inventario detecta roots superpuestos no admitidos, extras, symlinks/hardlinks, permisos y contenido divergente; snapshot no verifica ACL, padres, vhost ni provenance de fuente. Reescritura Apache no probada. Prohibido publicar repo o fixtures; no cerrar P0.

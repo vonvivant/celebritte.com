@@ -63,3 +63,6 @@ Sin cambios a reset; no se ejecutó su suite ni se habilitaron rutas de recupera
 
 ## Actualización 0.23.0
 Sin cambios a recuperación. Aprovisionar claves no es restablecer contraseñas ni recuperar cuotas o sesiones. Sin SMTP.
+
+## Actualización 0.24.0
+Sin cambios a reset; entrada bloqueada no consume tokens ni altera contraseñas o sesiones.

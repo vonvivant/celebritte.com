@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.23.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
+**Versión 0.24.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -42,6 +42,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Integración del bootstrap](docs/33-integracion-bootstrap.md)
 - [HTTP de laboratorio](docs/34-http-laboratorio-identidad.md)
 - [Aprovisionamiento de identidad](docs/35-aprovisionamiento-identidad.md)
+- [Entrada bloqueada](docs/36-entrada-bloqueada.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -121,3 +122,6 @@ F1: recorrido HTTP real por loopback con PHP -S, router, formulario, CSRF, Argon
 
 ## Actualización 0.23.0
 F1: IdentityProvisioner y scripts/identity-provision.php preparan configuración privada nueva exclusivamente offline, con claves CSPRNG, hash señuelo, cuotas vacías, permisos y validación por IdentityConfig. Rechazan destinos existentes; no rotan ni reparan estado. 33 aserciones nuevas, 73 regresiones PHP, 13 escenarios HTTP de loopback y 3 escenarios CLI aprobados. 5.249 aserciones PHP acumuladas; 5.143 históricas no reejecutadas. Sin MariaDB, TLS real, FPM o despliegue. Ver docs/35-aprovisionamiento-identidad.md.
+
+## Actualización 0.24.0
+F1: primer punto de entrada público bloqueado incondicionalmente (503 sin cuerpo, cookies ni carga de identidad); public/.htaccess candidata Apache 2.4; verificador CLI de inventario y hashes de raíz pública. 28 aserciones nuevas y 11 escenarios HTTP de loopback aprobados, 5.277 aserciones acumuladas (5.249 históricas no reejecutadas). Sin ruta de habilitación, DB, Apache/FPM/TLS/Hostinger validados ni despliegue. Ver docs/36-entrada-bloqueada.md.

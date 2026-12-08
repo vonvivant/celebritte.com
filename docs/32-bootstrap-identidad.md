@@ -38,3 +38,6 @@ IdentityConfig y assemble ejecutados en cada solicitud HTTP de laboratorio, conf
 
 ## Actualización 0.23.0
 IdentityProvisioner y CLI implementan instalación nueva del layout descrito; usan loader real para confirmar configuración. Padre canónico 0700 y destino inexistente, sin rotación o reparación. 33 aserciones nuevas, 50 de configuración reejecutadas. Ver 35.
+
+## Actualización 0.24.0
+El nuevo punto de entrada no carga IdentityConfig ni IdentityBootstrap. Verificador de layout no lee secretos ni reemplaza preflight de configuración privada.

@@ -87,3 +87,6 @@ Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y n
 
 ## Actualización 0.23.0
 0.23.0: instalación nueva únicamente mediante CLI explícito, padre privado existente 0700, destino inexistente y basename ASCII permitido; mkdir y archivos exclusivos, umask 077 restaurada, fsync de archivo y validación runtime. Fallo incompleto se conserva offline sin borrar ni reintentar. No rotación ni recuperación automática. Sin cambios comerciales.
+
+## Actualización 0.24.0
+0.24.0: no habilitar por env, cookie, query o header; el punto de entrada no carga runtime. Raíz pública exacta de dos archivos para release bloqueado, app/public o copia disjunta. Verificador sólo lectura y comparación SHA-256 con fuente confiable; no es firma, attestación ni autorización. Apache 2.4 candidata. No cambios de producto.

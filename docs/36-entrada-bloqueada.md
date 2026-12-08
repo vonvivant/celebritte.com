@@ -1,0 +1,29 @@
+# 36 — Punto de entrada bloqueado y verificación del release
+
+Estado 0.24.0: primer punto de entrada público, bloqueado incondicionalmente. No desplegar ni activar autenticación.
+
+## Contrato de bloqueo
+
+public/index.php no carga declaraciones de identidad, configuración privada, dependencias, sesiones ni base de datos. En CLI termina con código 1; al ejecutarse por HTTP responde 503 con cuerpo vacío, Content-Length 0, Content-Type text/plain; charset=UTF-8, Cache-Control no-store, X-Robots-Tag noindex, nofollow, Referrer-Policy no-referrer, X-Content-Type-Options nosniff y CSP default-src 'none'; frame-ancestors 'none'; base-uri 'none'. No emite Set-Cookie ni Location. No hay camino de activación por entorno, query, header, cookie o formulario. El bloqueo se aplica a las solicitudes que efectivamente llegan a este archivo; no garantiza configuración de servidor, tratamiento de métodos especiales, aliases, errores externos o archivos servidos fuera de él.
+
+public/.htaccess es configuración candidata Apache 2.4: Options -Indexes, DirectoryIndex index.php y rewrite a index.php mediante END. No se ha probado en Apache, LiteSpeed, Hostinger ni FPM; no instalar sin comprobar módulos, AllowOverride, reglas del vhost, TLS, aliases, archivos ocultos, rutas estáticas y ausencia de exposición del repositorio. PHP -S no interpreta .htaccess.
+
+## Inventario de release cerrado
+
+La raíz pública exclusiva de esta versión debe ser app/public o una copia disjunta de la raíz de aplicación, con exactamente index.php y .htaccess. Ningún otro archivo o subdirectorio, tampoco .git, tests, uploads, credenciales o scripts. No admitir automáticamente .well-known/ACME: si el hosting lo requiere, revisar y probar el contrato antes de cambiar el inventario. Este inventario no es el futuro catálogo de assets de una versión habilitada.
+
+ReleaseLayout::verify recibe directorios canónicos absolutos, sin aliases, y exige la relación de raíces descrita. Rechaza escritura de grupo/otros, archivos no regulares, enlaces simbólicos finales y duros, archivos vacíos o superiores a 16384 bytes; compara dev/ino de lstat/fstat y SHA-256 de cada archivo abierto con la fuente app/public. Lee como máximo 16385 bytes. No escribe ni instala archivos. No autentica la fuente, no verifica firma o commit, UID, ACL, padres, configuración de vhost o docroot efectivo. Es una comprobación puntual y no resiste modificaciones posteriores ni actores privilegiados o del mismo UID. Comparar con una fuente de procedencia previamente verificada y revisar infraestructura fuera del código.
+
+CLI de sólo lectura, exclusivamente en entorno autorizado:
+
+```sh
+php scripts/release-layout.php /ruta/canonica/public
+```
+
+La ruta es ilustrativa. Exit 0 y LOCKED_LAYOUT_OK no constituyen aprobación de release; exit 1 indica fallo, 2 argumentos incorrectos. El script no habilita runtime ni crea configuración. No copiar el repositorio completo a public_html.
+
+## Evidencia reproducible
+
+PHP 8.4.24 local. Lint de los cuatro archivos PHP nuevos. Ejecutar php tests/release_layout.php: 28 aserciones aprobadas con directorios temporales, raíz propia y copia disjunta, rechazo de raíces incompatibles, extras, permisos, enlaces, archivos alterados o demasiado grandes. CLI layout correcto, rechazo de raíz app, uso incorrecto; index por CLI exit 1. Ejecutar por separado python3 tests/locked_entry_http.py: 11 escenarios aprobados usando PHP -S sobre 127.0.0.1, docroot public y router index.php explícito. GET, POST, HEAD, PUT, OPTIONS, rutas de identidad/admin y archivos, Host alternativo y flags ficticios por entorno/query/cookie/headers: todos 503, cuerpo vacío y cabeceras defensivas, sin cookies ni redirección. El test termina el servidor y utiliza puerto local temporal; no abrirlo a Internet. Se verificaron hashes Git de los seis archivos nuevos. 5.277 aserciones PHP acumuladas; 5.249 anteriores no reejecutadas. Los 11 escenarios HTTP se contabilizan aparte.
+
+No se probó Apache/LiteSpeed, PHP-FPM, TLS, navegador, Hostinger, MariaDB ni autenticación de producción. No usar el resultado para habilitar login. DT-002/006/055/056/061 avanzan pero siguen abiertas; DT-060 y demás bloqueantes permanecen. Próximo: aceptación de base de datos y servidor real, diseño y revisión del gate de activación antes de cualquier exposición. No desplegar.

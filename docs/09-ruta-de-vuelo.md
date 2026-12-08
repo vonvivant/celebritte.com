@@ -94,3 +94,6 @@ F1 parcial: recorrido HTTP de loopback con bootstrap y componentes reales aproba
 
 ## Actualización 0.23.0
 F1: aprovisionamiento offline create-only implementado y probado. Recorrido HTTP local 13 escenarios reejecutado. Próximo: entrada de producción cerrada por defecto, MariaDB real, PHP-FPM/TLS/Hostinger y navegador; continuar registro/verificación/reset, SMTP, OAuth y MFA. Panel y 310 diseños siguen gate de lanzamiento.
+
+## Actualización 0.24.0
+F1: entrada pública incondicionalmente bloqueada y verificación de layout local; no activar ni desplegar. Siguiente: aceptación MariaDB y esquema 001, configuración real de servidor/raíz pública, TLS/FPM/Hostinger y revisión de gate de activación; registro/verificación/reset, outbox, OAuth y MFA siguen pendientes. Panel básico y 310 diseños mantienen gates F3/F5/F6.

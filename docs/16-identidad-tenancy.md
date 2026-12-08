@@ -79,3 +79,6 @@ Store de laboratorio sólo persiste un digest de sesión ficticio entre solicitu
 
 ## Actualización 0.23.0
 Instalación privada genera únicamente secretos de transporte, cuotas y hash señuelo; no crea usuarios, sesiones, workspaces ni roles. Sin cambios a schema o aislamiento persistente.
+
+## Actualización 0.24.0
+Entrada bloqueada no carga IdentityBootstrap ni crea sesiones o actor. No resuelve permisos, workspaces o panel; autorización persistente pendiente.

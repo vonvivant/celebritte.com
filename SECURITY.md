@@ -66,3 +66,6 @@ Smoke HTTP aislado en loopback con PHP -S, raíz web vacía y configuración ef�
 
 ## Actualización 0.23.0
 Aprovisionador offline create-only: directorio padre privado 0700 y destino inexistente, realpath canónico disjunto de web/app, mkdir exclusivo, umask 077, archivos exclusivos 0600, CSPRNG y hash señuelo actual; validación con cargador real. Nunca ejecutar desde HTTP o sobre estado existente; fallo deja destino para inspección offline, no rollback automático. No garantiza ACL/padres/UID, durabilidad de directorio o aislamiento frente a mismo UID. No imprimir secretos. Sin despliegue.
+
+## Actualización 0.24.0
+public/index.php es bloqueo de release, no autenticación: responde 503 vacío, no-store/noindex/no-referrer/nosniff/CSP, sin cookies ni acceso a config o DB. No existe flag de habilitación. .htaccess candidata, no validada en Apache. ReleaseLayout exige raíz canónica, inventario exacto de dos archivos, permisos sin escritura grupo/otros, nlink=1 y hashes coincidentes con fuente local. No acredita origen confiable, ACL/padres, configuración efectiva del servidor o seguridad ante mismo UID. Nunca publicar repo completo. Ver 36.

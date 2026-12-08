@@ -35,3 +35,6 @@ IdentityRouter e IdentityEmitter ejecutados con el grafo real por HTTP local; 13
 
 ## Actualización 0.23.0
 Sin cambios de router/emisor; smoke de bootstrap HTTP de 13 escenarios reejecutado. Aprovisionamiento no habilita entrypoint público ni invoca emisor.
+
+## Actualización 0.24.0
+Primer punto de entrada público deliberadamente bloqueado; no conecta IdentityRouter ni IdentityEmitter y no existe opción de desbloqueo en runtime. La candidata .htaccess y el docroot efectivo requieren aceptación real. Ver 36.

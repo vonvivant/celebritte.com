@@ -91,3 +91,6 @@ El smoke HTTP no ejecuta SQL ni migraciones. Runner, ledger y 001 intactos; sigu
 
 ## Actualización 0.23.0
 Aprovisionamiento de identidad no ejecuta migraciones, no modifica ledger ni schema. No se probó DB real.
+
+## Actualización 0.24.0
+Entrada bloqueada y verificador de layout no ejecutan SQL ni alteran ledger. Validación MariaDB y restauración siguen pendientes.

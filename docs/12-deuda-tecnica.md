@@ -215,3 +215,6 @@ DT-055/056/061 avanzan con recorrido HTTP real en loopback y emisión SAPI con c
 
 ## Actualización 0.23.0
 DT-060 avanza con aprovisionamiento offline reproducible y 33 pruebas nuevas, más 3 escenarios CLI. Mantener abierta por verificación UID/FPM/ACL/padres, durabilidad, concurrencia de instalación, recuperación y rotación. DT-055/056/061 conservan evidencia HTTP de laboratorio reejecutada, pendientes entrada real, TLS/FPM/DB/hosting. DT-044 sigue abierta para cuotas reales. No abrir deuda duplicada ni cerrar P0; total 61 tareas. 106 aserciones PHP ejecutadas, 13 escenarios HTTP y 3 CLI separados. Ver 35.
+
+## Actualización 0.24.0
+DT-002/006/055/056/061 avanzan con entrada bloqueada e inventario local; no cerrar por prueba PHP -S. DT-060 sigue pendiente de aprovisionamiento real. Verificar docroot efectivo, Apache AllowOverride/rewrite/Options, rutas estáticas y aliases, ACL/padres, procedencia de release, configuración PHP, TLS, MariaDB y pruebas de no exposición antes de cualquier despliegue. No habilitar mediante flag. 28 aserciones nuevas, 11 escenarios HTTP separados; 61 tareas registradas, sin alta redundante ni cierre de P0. Ver 36.

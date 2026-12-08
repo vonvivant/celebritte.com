@@ -73,3 +73,6 @@ Smoke limitado a login/logout; no habilita registro ni verifica autorización pe
 
 ## Actualización 0.23.0
 No se crean cuentas mediante el aprovisionador; sólo configuración de identidad. Alta pública y autorización persistente siguen pendientes.
+
+## Actualización 0.24.0
+No se habilitó registro ni autorización de borrador. Las solicitudes que llegan al nuevo index reciben 503 sin acceder a identidad.

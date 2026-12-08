@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.24.0 — 2026-12-07
+- Entrada pública bloqueada incondicionalmente, configuración Apache candidata y verificador CLI de inventario de release.
+- 28 aserciones nuevas y 11 escenarios HTTP de loopback aprobados; CLI verificado localmente. Sin corrida integral.
+- Documentación y deuda técnica sincronizadas. Sin habilitación de identidad, Apache/FPM/TLS/DB/hosting real ni despliegue.
+
 ## 0.23.0 — 2026-12-07
 - Aprovisionamiento offline create-only de identidad con CSPRNG, Argon2id, cuotas iniciales y validación del cargador; comando CLI sin secretos en salida.
 - 33 aserciones nuevas, 73 regresiones PHP, 13 escenarios HTTP de loopback y 3 CLI aprobados; sin sobrescritura de estado.

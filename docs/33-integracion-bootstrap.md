@@ -38,3 +38,6 @@ Avance: 13 escenarios HTTP de loopback con componentes ensamblados reales, PHP -
 
 ## Actualización 0.23.0
 Aprovisionador se carga de manera explícita por CLI, fuera de la lista de runtime. Bootstrap conserva factory PDO sin fallback; 23 aserciones de integración reejecutadas. Sin DB real.
+
+## Actualización 0.24.0
+El runtime fijo conserva su alcance de laboratorio; no se incluye desde public/index.php. No reejecutadas las suites de bootstrap en esta versión. Factory PDO y aceptación real pendientes.

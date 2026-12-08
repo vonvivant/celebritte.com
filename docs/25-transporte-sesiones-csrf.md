@@ -52,3 +52,6 @@ Prueba HTTP real local con claves y tokens reales temporales, origen inválido y
 
 ## Actualización 0.23.0
 csrf.hex y quota.hex se generan con llamadas independientes a random_bytes(32), se guardan 0600 y se verifican por IdentityConfig. No se rotan claves existentes ni modifican TTL o cookies.
+
+## Actualización 0.24.0
+Entrada bloqueada no crea preauth, CSRF ni cookies. El smoke confirma ausencia de Set-Cookie, no prueba comportamiento de cookies en navegador o TLS.

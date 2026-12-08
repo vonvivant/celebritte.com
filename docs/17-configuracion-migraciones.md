@@ -86,3 +86,6 @@ El smoke crea secretos aleatorios y cuota inicial exclusivamente en directorio t
 
 ## Actualización 0.23.0
 IdentityProvisioner crea layout de IdentityConfig para destino nuevo, valida mediante loader y no genera db.json ni ejecuta SQL. DatabaseConfig sigue independiente. No tocar cuotas existentes ni 001. Ver 35.
+
+## Actualización 0.24.0
+ReleaseLayout no lee secretos ni conecta DB; compara sólo dos archivos públicos con fuente. Configuración privada y migración 001 intactas; no usar el resultado como habilitación de runtime.

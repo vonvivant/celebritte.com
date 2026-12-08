@@ -56,3 +56,6 @@ Gateway real probado por red local con componentes ensamblados, incluyendo fallo
 
 ## Actualización 0.23.0
 Aprovisionador no invoca gateway. Regresiones de bootstrap y recorrido HTTP con los componentes existentes aprobadas; persistencia de sesión de laboratorio sigue simulada.
+
+## Actualización 0.24.0
+El punto de entrada bloqueado no invoca IdentityGateway; composición interna permanece sin cambios. Ningún flag permite habilitarlo.

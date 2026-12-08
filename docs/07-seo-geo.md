@@ -89,3 +89,6 @@ Smoke verifica Cache-Control no-store en todas las respuestas de identidad ensay
 
 ## Actualización 0.23.0
 Los archivos generados y scripts deben permanecer fuera de webroot; no incluir en sitemap, metadata, previews, logs ni rutas públicas. Sin cambios a SEO o ShareMetadata.
+
+## Actualización 0.24.0
+Respuesta 503 con no-store y X-Robots-Tag noindex,nofollow; sin contenido comercial, metadatos ni sitemap nuevos. No publicar este bloqueo como landing definitiva ni asumir que noindex sustituye autorización. Sin despliegue.

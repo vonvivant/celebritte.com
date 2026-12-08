@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-find src tests scripts -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
+find src tests scripts public -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
 php tests/publication_policy.php
 php tests/identity.php
 php tests/infrastructure.php
@@ -22,4 +22,5 @@ php tests/goal_progress.php
 php tests/identity_config.php
 php tests/identity_bootstrap.php
 php tests/identity_provision.php
+php tests/release_layout.php
 php scripts/migration-plan.php

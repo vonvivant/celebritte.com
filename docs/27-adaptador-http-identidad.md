@@ -56,3 +56,6 @@ Parser recibe variables de PHP -S y cuerpo real de php://input, no contexto ente
 
 ## Actualización 0.23.0
 No hay nuevas rutas ni cambios de parser. El script de aprovisionamiento rechaza SAPI no CLI. Prueba HTTP anterior reejecutada, sin TLS real.
+
+## Actualización 0.24.0
+El nuevo index no procesa formularios ni rutas de identidad. La reescritura Apache es candidata; el smoke local usa router explícito y no valida framing o cabeceras reales.

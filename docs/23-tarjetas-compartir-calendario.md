@@ -58,3 +58,6 @@ Sin cambios a Sharing, QR, ICS o meta tags. El smoke no incluye rutas de evento 
 
 ## Actualización 0.23.0
 Sin cambios a tarjetas, QR, metadata o calendario. Secretos y cuotas privadas no deben aparecer en exportaciones o enlaces.
+
+## Actualización 0.24.0
+Sin cambios a Sharing, QR o calendarios; no hay rutas públicas de tarjetas o media. Verificar futura distribución de assets antes de habilitar.

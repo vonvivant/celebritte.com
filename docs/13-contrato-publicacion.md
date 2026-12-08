@@ -72,3 +72,6 @@ Sin cambios a Policy, derechos ni grants. La autenticación de laboratorio no co
 
 ## Actualización 0.23.0
 Aprovisionar identidad no activa eventos ni otorga grants, permisos de media o panel. Policy y requisitos de publicación intactos.
+
+## Actualización 0.24.0
+La entrada bloqueada no publica ni consulta eventos, perfiles, grants o media. Policy intacta; 503 de release no implica estado de evento ni autorización. No desplegar.

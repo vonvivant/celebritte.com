@@ -116,3 +116,6 @@ Sin cambios al editor, tarjetas, catálogo o bloques de agenda/wishlist. Autenti
 
 ## Actualización 0.23.0
 Sin cambios a Studio, tarjetas, editor o catálogo de 310 diseños. Aprovisionamiento de identidad no concede acceso ni habilita publicación.
+
+## Actualización 0.24.0
+No se habilitó Studio, demo, media ni catálogo. El inventario cerrado de dos archivos sólo corresponde a esta versión bloqueada; los futuros assets requieren contrato de release revisado. 310 diseños intactos.

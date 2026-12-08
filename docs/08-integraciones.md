@@ -75,3 +75,6 @@ Sin cambios a SMTP, Remember, OAuth, QR, calendario o pagos. La prueba HTTP sól
 
 ## Actualización 0.23.0
 Aprovisionamiento offline sólo de identidad; no genera SMTP, OIDC, credenciales de calendario o Mercado Pago. Mantener secretos independientes, correo y outbox pendientes.
+
+## Actualización 0.24.0
+Entrada bloqueada no despacha OAuth, webhooks, SMTP, Remember ni notificaciones. No integraciones nuevas; conservar contratos de seguridad separados.

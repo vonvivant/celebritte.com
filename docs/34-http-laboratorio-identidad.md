@@ -39,3 +39,6 @@ Aprovisionamiento offline de producción, front controller cerrado por defecto, 
 
 ## Actualización 0.23.0
 13 escenarios HTTP reejecutados en PHP 8.4.24, sin TLS real ni persistencia de producción. Fixture conserva init propio y no invoca instalador de producción; el nuevo CLI se probó por separado en destino temporal. Ver 35.
+
+## Actualización 0.24.0
+Sin cambios al fixture de login/logout ni reejecución de sus 13 escenarios. Nueva prueba separada tests/locked_entry_http.py comprueba 11 escenarios del bloqueo con el servidor integrado PHP, sin simular una autenticación ni TLS.

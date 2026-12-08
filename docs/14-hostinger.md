@@ -78,3 +78,6 @@ Smoke PHP -S por 127.0.0.1 con output_buffering=0, expose_php=0 y display_errors
 
 ## Actualización 0.23.0
 CLI de instalación nueva disponible, pero no ejecutado en hosting. Operador verifica rutas reales y disjuntas, padre privado 0700, UID de FPM, ACL, permisos efectivos y filesystem local. No ejecutar como root si el runtime usa otra cuenta sin procedimiento revisado. No colocar scripts/configuración en webroot. No rotar ni reponer cuotas con este comando.
+
+## Actualización 0.24.0
+public/ contiene sólo index.php bloqueado y .htaccess candidata Apache 2.4. CLI scripts/release-layout.php permite comprobar inventario canónico de app/public o copia disjunta, nunca repo completo. No copia, cambia permisos ni acredita docroot efectivo. Revisar aliases, AllowOverride, rewrite, Options, ACL, padres, owner, .well-known/ACME y respuestas de vhost antes de instalación; inventario exacto no admite .well-known en esta versión, requiere contrato revisado si hosting lo necesita. PHP -S no prueba Apache/FPM/TLS. No ejecutar en hosting todavía.

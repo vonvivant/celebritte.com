@@ -44,3 +44,6 @@ Smoke por loopback verifica no-store, ausencia de cookies en error y dos Set-Coo
 
 ## Actualización 0.23.0
 Sin cambios al descriptor de respuesta. Aprovisionamiento CLI no emite cookies ni respuesta HTTP de identidad. Los 13 escenarios de laboratorio se reejecutaron correctamente.
+
+## Actualización 0.24.0
+El bloqueo de release emite directamente 503 vacío y cabeceras defensivas, sin invocar IdentityResponse. No altera la semántica de las respuestas del router de identidad. PHP -S probado, Apache/FPM no.

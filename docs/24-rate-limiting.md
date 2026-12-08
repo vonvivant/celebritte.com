@@ -65,3 +65,6 @@ El smoke con FileRateLimitStore real comprueba que solicitudes inválidas no alt
 
 ## Actualización 0.23.0
 El instalador crea quota.lock y quota.json inicial sólo en destino completamente nuevo. Repetición rechazada antes de modificar estado, verificada por hashes. Nunca usar para reparar archivo corrupto o reiniciar cuotas en tráfico; rotación y recuperación siguen pendientes.
+
+## Actualización 0.24.0
+El bloqueo de release no carga cuotas ni modifica estado. No es una defensa de carga de infraestructura; límites previos a PHP y almacenamiento real siguen pendientes.

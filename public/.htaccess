@@ -1,0 +1,6 @@
+# Apache 2.4 candidate configuration; validate on the actual hosting before use.
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+RewriteRule ^index\.php$ - [END]
+RewriteRule ^ index.php [END]

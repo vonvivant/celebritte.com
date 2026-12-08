@@ -94,3 +94,6 @@ Smoke de integración utiliza src/identity-runtime.php, IdentityConfig y Identit
 
 ## Actualización 0.23.0
 IdentityProvisioner es operación offline separada de IdentityBootstrap, ejecutada por scripts/identity-provision.php. Crea layout fijo nuevo y valida mediante IdentityConfig; no conecta DB ni se carga en runtime. No hay DDL nuevo ni front controller.
+
+## Actualización 0.24.0
+public/index.php es punto de entrada aislado y bloqueado; no requiere runtime ni DB. public/.htaccess candidata para enviar rutas a index.php. ReleaseLayout y CLI comprueban inventario y coincidencia con fuente, sin instalar archivos. La raíz pública puede ser app/public o copia disjunta, nunca app completo. Ver 36.

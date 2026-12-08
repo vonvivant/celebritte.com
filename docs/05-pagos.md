@@ -74,3 +74,6 @@ Sin cambios a billing, Mercado Pago o goals. Smoke limitado a login/logout, sin 
 
 ## Actualización 0.23.0
 El aprovisionador sólo genera claves de identidad y cuotas; no credenciales de Mercado Pago ni SMTP. Billing separado de objetivos informativos; sin cobros nuevos.
+
+## Actualización 0.24.0
+Entrada bloqueada no permite pagos, callbacks ni activación de eventos. El estado de publicación y los goals manuales siguen separados de billing; sin cambios.
