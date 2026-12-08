@@ -81,3 +81,6 @@ IdentityEntry sólo contempla login/logout, no permisos de publicación, grants,
 
 ## Actualización 0.26.0
 Auditor de esquema verifica topología FK del evento y membresías, no implementa Policy persistente ni comprueba datos o derechos. No habilita publicación o acceso.
+
+## Actualización 0.27.0
+Auditor comprueba tipos y defaults de lifecycle DRAFT, visibility PRIVATE, index_opt_in 0, policy_version 1 en 001. No acredita persistencia de Policy o derechos, ni permite activar eventos.

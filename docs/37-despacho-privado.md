@@ -12,3 +12,6 @@ DT-047/055/056/061 avanzan y permanecen abiertas. Próximo: integración de fron
 
 ## Actualización 0.26.0
 Sin cambios al despacho privado ni su factory. Auditoría parcial de esquema independiente y no ejecutada contra MariaDB; no usar como autorización de activación.
+
+## Actualización 0.27.0
+Sin cambios al dispatcher privado o factory. La auditoría parcial de columnas no constituye autorización de activación ni acredita MariaDB real.

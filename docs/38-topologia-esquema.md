@@ -33,3 +33,6 @@ No hay PDO MySQL ni servidor MariaDB en el entorno local; no se ejecutaron las c
 No se verifican tipos de columnas, longitudes, nullability, defaults, collation individual, CHECK, índices no únicos, contenido/checksum/estado del ledger, triggers, rutinas, privilegios, enforcement de FK, integridad de filas ni datos históricos. Las consultas separadas no aseguran snapshot consistente frente a DDL concurrente; no ejecutar con cambios de esquema en curso. Metadatos filtrados por privilegios pueden ocultar objetos; comprobar visibilidad y aislamiento del esquema. No sustituye validación transaccional, pruebas A/B, restauración, migrador ni autorización. No se modificó 001, ni se conecta al runtime o entrada pública.
 
 DT-029 avanza, permanece abierta; DT-023/027/028/030 y gates de activación continúan pendientes. Siguiente: contrato de columnas, CHECK, índices secundarios y ledger, auditoría de permisos y laboratorio MariaDB real. El punto de entrada público sigue cerrado. No desplegar.
+
+## Actualización 0.27.0
+La auditoría de columnas e índices secundarios complementa este contrato sin modificarlo. El nuevo CLI schema-columns.php ejecuta primero topología y luego columnas; sigue pendiente comprobar CHECK, contenido del ledger, privilegios, enforcement y formatos reales de MariaDB. Ver 39.

@@ -88,3 +88,6 @@ Sin rutas de verificación ni envío de correo. No ampliar el gate de login/logo
 
 ## Actualización 0.26.0
 Se comprueba topología de PK de identity_tokens y FK a users; no propósito, expiración, consumo atómico ni índices no únicos. Verificación y entrega real siguen pendientes.
+
+## Actualización 0.27.0
+Se comprueba forma de token_digest BINARY(32), propósito ENUM y timestamps de identity_tokens; no se acredita CHECK de expiración, consumo atómico ni entrega.

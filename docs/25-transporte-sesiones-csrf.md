@@ -61,3 +61,6 @@ No cambia CSRF/cookies; IdentityEntry delega a router real en futura integració
 
 ## Actualización 0.26.0
 Sin cambios de cookies, CSRF o transporte. La verificación de claves de sessions no demuestra vigencia o revocación de sesiones.
+
+## Actualización 0.27.0
+Sin cambios a cookies/CSRF. Validación sintética de forma de digest y timestamps no acredita TTL o transporte real.

@@ -65,3 +65,6 @@ Frontera IdentityEntry precede al factory y al gateway; no modifica login/logout
 
 ## Actualización 0.26.0
 Auditor separado de gateway y factory; no se invoca en requests ni habilita autenticación. Sin ejecución de gateway real en esta versión.
+
+## Actualización 0.27.0
+Auditoría de columnas fuera de runtime; no se incorpora al gateway ni a la factory, no habilita autenticación. Pruebas anteriores no reejecutadas.

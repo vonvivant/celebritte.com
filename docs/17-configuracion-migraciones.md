@@ -95,3 +95,6 @@ IdentityEntry acepta factory por solicitud; no abre DB ni carga secretos por sí
 
 ## Actualización 0.26.0
 SchemaTopology y PdoSchemaTopology separados de migrador. CLI reutiliza DatabaseConfig y SELECT estáticos de information_schema, no ejecuta 001 ni altera ledger. Auditoría parcial, requiere esquema completo y quiescente. Ver 38.
+
+## Actualización 0.27.0
+Auditor de columnas separado del migrador; SELECT de COLUMNS, STATISTICS y collation de ledger, sin DDL/DML. CLI ejecuta primero auditoría topológica; no verifica contenido de ledger ni checksum. 001 intacta. Ver 39.

@@ -33,3 +33,6 @@ La entrada pública, htaccess y ReleaseLayout permanecen exactamente como en 0.2
 
 ## Actualización 0.26.0
 Entrada pública y verificador de layout permanecen intactos. El auditor no altera public/ ni habilita el bloqueo. Sin pruebas HTTP nuevas.
+
+## Actualización 0.27.0
+Entrada pública y verificador de layout permanecen intactos. El auditor no habilita runtime ni modifica public/. Sin nuevos ensayos HTTP.

@@ -65,3 +65,6 @@ Prevalidación directa de contexto antes de factory; parser de cuerpo, cabeceras
 
 ## Actualización 0.26.0
 Sin cambios de parser, routes o cuerpo. Auditoría de metadatos CLI no se expone por HTTP; entrada pública continúa bloqueada.
+
+## Actualización 0.27.0
+Sin cambios de parser, entradas o rutas HTTP. Herramienta de columnas exclusivamente CLI; no se exponen detalles de metadatos al cliente.

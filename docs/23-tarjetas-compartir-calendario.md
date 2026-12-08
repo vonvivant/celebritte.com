@@ -67,3 +67,6 @@ Sin cambios a Sharing, QR, calendario o tarjetas. La entrada pública continúa 
 
 ## Actualización 0.26.0
 Sin cambios a tarjetas, QR, calendario o metadata. Auditoría de 001 no acredita autorización de media ni publicación de eventos privados.
+
+## Actualización 0.27.0
+Sin cambios al módulo Sharing ni tarjetas/calendario. La auditoría de 001 no verifica permisos de media, grants o exportaciones.

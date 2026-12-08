@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.27.0 — 2026-12-08
+- Auditoría de 55 columnas y seis índices secundarios de 001 y ledger; CLI combina topología y columnas sin modificar esquema.
+- 585 aserciones sintéticas aprobadas; adaptador PDO validado sintácticamente, no ejecutado en MariaDB.
+- Documentación y deuda técnica actualizadas. Sin cambios DDL, activación pública ni despliegue.
+
 ## 0.26.0 — 2026-12-07
 - Auditor parcial de topología 001 y ledger: tablas, motor, collation, claves primarias/únicas y FK locales ordenadas.
 - 276 aserciones con metadatos sintéticos aprobadas; adaptador PDO y CLI preparados, sin ejecución contra motor real.

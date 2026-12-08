@@ -125,3 +125,6 @@ Sin cambios a Studio, tarjetas ni catálogo de 310 diseños; despacho exclusivo 
 
 ## Actualización 0.26.0
 Sin cambios a Studio, tarjetas, catálogo o panel. La auditoría cubre identidad/tenancy inicial, no revisiones o assets de plantillas.
+
+## Actualización 0.27.0
+Sin cambios de Studio, tarjetas o catálogo. Los contratos de columnas auditados no incluyen assets, revisiones, editor o wishlist persistente.

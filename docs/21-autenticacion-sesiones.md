@@ -71,3 +71,6 @@ El dispatcher privado evita construir el router ante contexto rechazado, pero no
 
 ## Actualización 0.26.0
 Se comprueba PK de sessions y FK a users, no expiración, CHECK, tipos, índices secundarios o comportamiento transaccional. Sin cambios de autenticación o sesiones.
+
+## Actualización 0.27.0
+Contrato de sessions incluye digest binario, fechas con precisión 6, revoked_at nullable y el índice user_id,expires_at. No prueba expiración, CHECK, revocación ni sesiones reales.

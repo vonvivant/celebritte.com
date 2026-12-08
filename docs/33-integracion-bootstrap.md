@@ -47,3 +47,6 @@ IdentityEntry requiere carga explícita por futuro caller privado; lista de runt
 
 ## Actualización 0.26.0
 Sin cambios al cargador fijo de identidad. El auditor se carga por separado, no se integra al runtime; pruebas de bootstrap anteriores no reejecutadas.
+
+## Actualización 0.27.0
+Sin cambios al cargador fijo, factory o pruebas previas. El auditor se carga por separado; ninguna integración nueva con persistencia real.

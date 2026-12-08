@@ -100,3 +100,6 @@ Frontera de entrada no ejecuta SQL ni migraciones; 001 y ledger intactos.
 
 ## Actualización 0.26.0
 La nueva auditoría de topología es independiente del ejecutor: sólo SELECT de metadatos, sin aplicar migraciones ni escribir ledger. Verifica estructura parcial de 001 más ledger, pero no checksum, columnas, CHECK o contenido de ledger. No sustituye aceptación de MariaDB ni recuperación tras fallo.
+
+## Actualización 0.27.0
+La auditoría de columnas e índices amplía la comprobación externa de 001 y ledger; no cambia el ejecutor ni aplica migraciones. Todavía falta verificar CHECK, contenido del ledger, compatibilidad real y recuperación ante fallos.

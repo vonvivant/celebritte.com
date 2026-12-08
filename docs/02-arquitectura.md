@@ -103,3 +103,6 @@ IdentityEntry se sitúa antes de IdentityRouter y del factory de producción. No
 
 ## Actualización 0.26.0
 SchemaTopology compara metadatos de tablas y claves con el contrato fijo 001 más ledger. PdoSchemaTopology obtiene filas mediante SELECT estáticos a information_schema. CLI separado del migrador y runtime. No DDL ni cambio de arquitectura comercial; ver 38.
+
+## Actualización 0.27.0
+SchemaColumns y PdoSchemaColumns complementan SchemaTopology mediante contrato fijo de 55 columnas e índices secundarios y SELECT de information_schema. CLI combina ambas auditorías sin DDL/DML, separado de runtime y migrador. Ver 39.

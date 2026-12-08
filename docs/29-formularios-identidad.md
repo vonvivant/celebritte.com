@@ -51,3 +51,6 @@ Sin cambios a formularios; el punto público sigue bloqueado. No se reejecutó s
 
 ## Actualización 0.26.0
 Sin cambios de formularios, cookies o idioma. No se habilitaron rutas públicas; el auditor no sustituye pruebas de autenticación o navegador.
+
+## Actualización 0.27.0
+Sin cambios a formularios, traducciones o cookies. Auditoría de columnas no sustituye pruebas de navegador o autenticación real.

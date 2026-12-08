@@ -1,0 +1,29 @@
+# 39 — Auditoría de columnas e índices secundarios
+
+Estado 0.27.0, 2026-12-08: implementación probada con metadatos sintéticos; no validada en MariaDB real. No desplegar.
+
+## Alcance
+
+SchemaColumns::verify compara un inventario exacto de 55 columnas de las nueve tablas de migración 001 y celebritte_schema_ledger. Exige nombres, COLUMN_TYPE, nulabilidad, default literal, charset y collation individuales, EXTRA vacío y ausencia de expresión generada. No compara el orden físico de columnas. Los valores esperados se transcribieron de 001 y del DDL del ledger; no se modificó ninguno.
+
+El contrato incluye IDs binarios de 16 bytes, digests de 32 bytes, claves binarias de email/identidad, hashes de contraseña ASCII, slugs ASCII, timestamps datetime(6), enumeraciones de roles/estados/idioma, valores de privacidad por defecto y versión de política unsigned. El ENUM state del ledger hereda el charset/collation de su tabla; el adaptador obtiene ambos de information_schema. Los defaults se comparan estrictamente con la representación esperada de MariaDB, incluyendo literales de texto entre comillas y SQL NULL nullable como null o NULL sin comillas. Los formatos reales de COLUMN_TYPE y COLUMN_DEFAULT deben confirmarse en la versión de destino antes de afirmar compatibilidad. No convertir diferencias automáticamente a equivalencias.
+
+Se comparan seis formas esperadas de índices secundarios no únicos (incluidos soportes de FK implícitos), BTREE ascendentes, sin prefijos y con posiciones consecutivas: identities(user_id), memberships(user_id), events(workspace_id,owner_user_id), event_members(workspace_id,user_id), sessions(user_id,expires_at), identity_tokens(user_id,purpose,expires_at). Se ignoran nombres de índice generados y orden de filas de metadatos, no el orden de columnas dentro de cada índice. Se rechazan faltantes, extras y duplicados. Las formas de índices generados por el motor son una hipótesis pendiente de prueba real; una diferencia legítima bloqueará conservadoramente la auditoría y deberá revisarse.
+
+## Adaptador y procedimiento
+
+PdoSchemaColumns usa una conexión mysql dedicada, no persistente, con errores por excepción, prepared nativos, autocommit y sin transacción activa. Obtiene charset/collation de ledger y metadatos de information_schema.COLUMNS y STATISTICS mediante SELECT estáticos. Los errores se convierten en mensajes genéricos. La auditoría no escribe datos o DDL; DatabaseConfig configura previamente la sesión de conexión. No es una instantánea atómica frente a cambios de esquema concurrentes. Ejecutar sólo sobre laboratorio aislado y quiescente, con autorización y visibilidad completa de metadatos.
+
+```sh
+php scripts/schema-columns.php /ruta/privada/db.json /ruta/webroot
+```
+
+Las rutas son ilustrativas. No pasar secretos en argumentos ni publicar scripts. El CLI invoca primero PdoSchemaTopology y luego PdoSchemaColumns; exit 0 y SCHEMA_COLUMNS_OK significan sólo coincidencia del contrato cubierto, exit 1 indica fallo, exit 2 argumentos incorrectos. No instala, repara, migra, habilita identidad ni aprueba release.
+
+## Evidencia
+
+PHP CLI 8.4.24 local: lint de los cuatro archivos PHP nuevos. php tests/schema_columns.php: 585 aserciones aprobadas con fixture sintético independiente transcrito de 001 y el ledger. Se probaron 55 columnas, orden invertido de filas, faltantes, duplicados, extras, diferencias de tipo/nulabilidad/default/charset/collation/EXTRA/generación, y seis índices secundarios con mutaciones de posiciones, columnas, prefijo, dirección y tipo. CLI sin argumentos devuelve código 2. Los cuatro blobs nuevos coinciden por hash Git con los archivos locales probados. Total PHP acumulado 6.161 aserciones; 5.576 anteriores no reejecutadas. No se ejecutaron consultas PDO contra un motor ni una suite integral.
+
+## Pendientes
+
+CHECK de expiración, contenido/checksum/estado y fechas del ledger, triggers, rutinas, permisos y visibilidad completa, enforcement de FK y CHECK, integridad de filas y pruebas transaccionales en MariaDB real. Confirmar formatos y formas de índices implícitos en el motor, sin relajar el contrato sin evidencia. No sustituye autorización por recurso ni pruebas A/B, restauración o gates de infraestructura. DT-029 avanza y permanece abierta; DT-023/027/028/030 y demás bloqueantes no se cierran. Entrada pública bloqueada, sin despliegue.

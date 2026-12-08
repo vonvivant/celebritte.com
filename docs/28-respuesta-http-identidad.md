@@ -53,3 +53,6 @@ IdentityEntry devuelve IdentityWire para rechazo o despacho; no emite por sí mi
 
 ## Actualización 0.26.0
 Sin cambios de descriptores o semántica HTTP. La nueva auditoría opera únicamente desde CLI; no se incorpora a las respuestas ni revela diagnósticos de base de datos.
+
+## Actualización 0.27.0
+Sin cambios a descriptores de respuesta HTTP. Auditoría de metadatos es CLI independiente; no expone diagnósticos PDO a usuarios.

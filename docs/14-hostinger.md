@@ -87,3 +87,6 @@ Sin cambios al candidato Apache ni ReleaseLayout. Frontera privada no acredita d
 
 ## Actualización 0.26.0
 Nuevo CLI scripts/schema-topology.php para esquema aislado y quiescente con configuración privada; requiere PDO MySQL, MariaDB y visibilidad completa de metadatos. No ejecutado en hosting; no aplicar a producción sin autorización. Revisar compatibilidad real de information_schema y permisos. Resultado parcial no habilita release.
+
+## Actualización 0.27.0
+CLI scripts/schema-columns.php reutiliza DatabaseConfig, ejecuta auditoría topológica y de columnas/índices. Sólo esquema aislado quiescente autorizado, visibilidad completa de metadatos y driver mysql. No probado en hosting; comprobar formatos de COLUMN_TYPE/COLUMN_DEFAULT, collation e índices implícitos de MariaDB real. Sin despliegue.

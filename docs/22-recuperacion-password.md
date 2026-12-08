@@ -72,3 +72,6 @@ Sin cambios a reset o entrega; rutas de recuperación no admitidas por la fronte
 
 ## Actualización 0.26.0
 Auditoría parcial de identity_tokens no acredita consumo de reset, revocación, integridad de datos ni expiración. Sin cambios de recuperación.
+
+## Actualización 0.27.0
+Auditoría verifica formas de columnas e índice de identity_tokens; no valida consumo, expiración, revocación ni transacciones de reset. Sin cambios al servicio.

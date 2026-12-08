@@ -75,3 +75,6 @@ IdentityEntry exige decisión de activación confiable, HTTPS/Host/ruta/método/
 
 ## Actualización 0.26.0
 Auditor de topología detecta ausencia o alteración de claves únicas y FK compuestas de tenancy, referencias externas y acciones CASCADE. No acredita integridad de filas, columnas, CHECK, privilegios, visibilidad completa, triggers, ni consistencia concurrente de metadatos. CLI offline, cuenta de auditoría autorizada, sin escrituras de datos ni DDL; conexión configura sesión como DatabaseConfig. No usar resultado para activar runtime. Ver 38.
+
+## Actualización 0.27.0
+Auditoría de columnas e índices amplía cobertura de esquema; verifica defaults privados, tipos binarios de identificadores y digests, ENUM, precisión temporal y ausencia de expresiones generadas. No verifica CHECK, enforcement, ledger, privilegios, filas ni triggers. Metadatos de motor y formas implícitas de índices deben comprobarse en MariaDB real. No usar resultado como habilitación. Ver 39.

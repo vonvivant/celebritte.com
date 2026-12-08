@@ -38,3 +38,6 @@ Sin cambios a instalador. Aprovisionar secretos no desbloquea la entrada públic
 
 ## Actualización 0.26.0
 Sin cambios al instalador offline o sus secretos. Auditoría de topología exige configuración DB independiente y esquema existente; no instala, repara ni aplica migraciones.
+
+## Actualización 0.27.0
+Sin cambios al instalador offline o a secretos. Auditoría requiere configuración DB independiente y esquema existente; no instala, repara ni migra.

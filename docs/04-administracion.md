@@ -93,3 +93,6 @@ No se incorpora activación desde /admin o panel. La frontera privada no otorga 
 
 ## Actualización 0.26.0
 Auditor es CLI de operaciones, no función de /admin ni panel organizador. No mostrar nombres de esquema, credenciales o diagnósticos PDO a usuarios. Permisos administrativos y panel pendientes.
+
+## Actualización 0.27.0
+Auditor CLI de operaciones, no panel administrativo o de organizador. No mostrar detalles de metadatos o configuración a usuarios; no otorga permisos. Sin cambios de UI.

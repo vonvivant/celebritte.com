@@ -86,3 +86,6 @@ Evidencia 0.22.0: PHP CLI 8.4.24 y Python 3 estándar, lint del fixture y Identi
 
 ## Actualización 0.26.0
 0.26.0: PHP CLI 8.4.24, lint de cuatro PHP nuevos, php tests/schema_topology.php: 276 aserciones aprobadas con filas sintéticas. Aceptación de orden de filas independiente, rechazo de tablas ausentes/duplicadas/extras, motor, tipo/collation, orden/prefijo/tipo de unique, FK alteradas o externas, acciones CASCADE. CLI sin argumentos exit 2. Hashes Git de cuatro archivos cotejados. 5.576 acumuladas, 5.300 históricas no reejecutadas. Sin PDO MySQL, servidor MariaDB ni acceso a hosting; SELECT no ejecutados contra motor real.
+
+## Actualización 0.27.0
+0.27.0: PHP CLI 8.4.24; lint de cuatro PHP nuevos; php tests/schema_columns.php: 585 aserciones aprobadas con fixture independiente de 55 columnas, defaults, nulabilidad, tipos, charset/collation, extras/generación, ausencia y duplicados, formas de seis índices secundarios y orden de filas. CLI sin argumentos exit 2. Hashes cotejados de los cuatro archivos. 6.161 acumuladas, 5.576 históricas no reejecutadas. Sin PDO MySQL ni MariaDB, consultas reales no ejecutadas.

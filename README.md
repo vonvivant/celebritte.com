@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.26.0 — 2026-12-07. Fundaciones parciales. No desplegable.**
+**Versión 0.27.0 — 2026-12-08. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -45,6 +45,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Entrada bloqueada](docs/36-entrada-bloqueada.md)
 - [Despacho privado](docs/37-despacho-privado.md)
 - [Auditoría de topología](docs/38-topologia-esquema.md)
+- [Auditoría de columnas e índices](docs/39-columnas-esquema.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -133,3 +134,6 @@ F1: IdentityEntry añade frontera privada de despacho antes del factory. La entr
 
 ## Actualización 0.26.0
 F0/F1: SchemaTopology audita inventario de 001 más ledger, motor, collation de tablas de aplicación, claves únicas/primarias ordenadas y relaciones FK locales. PdoSchemaTopology y CLI de metadatos de sólo lectura preparados, sin ejecución contra motor real. 276 aserciones nuevas con fixtures sintéticos, 5.576 acumuladas; 5.300 históricas no reejecutadas. No modifica DDL, no habilita entrada pública. Ver docs/38-topologia-esquema.md.
+
+## Actualización 0.27.0
+F0/F1: SchemaColumns amplía la auditoría a 55 columnas de 001 y ledger (tipo, nulabilidad, default, charset/collation y ausencia de generación) y seis formas esperadas de índices secundarios. CLI schema-columns.php ejecuta primero topología y luego columnas. 585 aserciones nuevas con metadatos sintéticos aprobadas en PHP 8.4.24; 6.161 acumuladas, 5.576 históricas no reejecutadas. Adaptador PDO sólo lint, sin MariaDB real ni despliegue. Ver docs/39-columnas-esquema.md.

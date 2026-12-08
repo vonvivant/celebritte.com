@@ -224,3 +224,6 @@ DT-047/055/056/061 avanzan con IdentityEntry y 23 pruebas de contrato; pendiente
 
 ## Actualización 0.26.0
 DT-029 avanza con auditor parcial de inventario, motor/collation, claves primarias/únicas y FK ordenadas; 276 aserciones sintéticas. Pendientes columnas, defaults, CHECK, índices no únicos, ledger y checksum, triggers, privilegios, integridad y enforcement real. DT-023/027/028/030 siguen pendientes de MariaDB aislada y restauración, DT-055/056/061 de integración real, DT-001 de protección de rama. No agregar deuda redundante ni cerrar P0. Total 61 tareas. Ver 38.
+
+## Actualización 0.27.0
+DT-029 avanza con contrato de columnas y seis índices secundarios, 585 aserciones sintéticas; siguen pendientes CHECK, contenido/checksum/estado del ledger, triggers, permisos, enforcement y datos, compatibilidad de metadatos e índices implícitos en MariaDB. DT-023/027/028/030 y DT-055/056/061 siguen abiertas; DT-001 protección de rama pendiente. Total 61 tareas, sin duplicar ni cerrar P0. Ver 39.

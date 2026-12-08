@@ -103,3 +103,6 @@ F1 parcial: frontera privada previa al factory probada por contrato; se preserva
 
 ## Actualización 0.26.0
 F0/F1: auditor parcial de topología 001/ledger implementado y probado con metadatos sintéticos; adaptador PDO pendiente de motor real. Próximo: contrato de columnas, CHECK, índices no únicos y ledger; pruebas MariaDB aislada, concurrencia y permisos, integración de despacho privado con factory real. Entrada pública sigue cerrada; no cerrar fases.
+
+## Actualización 0.27.0
+F0/F1: auditor de 55 columnas e índices secundarios implementado y probado con metadatos sintéticos; CLI combina topología y columnas. Siguiente: restricciones CHECK y ledger, luego laboratorio MariaDB, permisos/enforcement, integración del despacho privado y gates de servidor. Entrada bloqueada, sin cerrar fases; panel y 310 diseños intactos.

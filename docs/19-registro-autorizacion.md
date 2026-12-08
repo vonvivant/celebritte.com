@@ -82,3 +82,6 @@ IdentityEntry no acepta rutas de alta; registro y autorización persistente sigu
 
 ## Actualización 0.26.0
 Auditoría de claves verifica unicidad de users.email_key, profiles.slug y relaciones de membresía esperadas; no prueba tipos, normalización persistente, transacciones o autorización A/B real. Registro público sigue pendiente.
+
+## Actualización 0.27.0
+Contrato de columnas valida email_key binario, password_hash ASCII nullable, slug ASCII y membresías; no prueba persistencia transaccional, unicidad efectiva o autorización real. Registro público pendiente.

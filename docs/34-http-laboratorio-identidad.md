@@ -48,3 +48,6 @@ Seis escenarios de regresión contra entrada bloqueada de 0.24.0 aprobados; no s
 
 ## Actualización 0.26.0
 Sin cambios a fixture HTTP ni reejecución de sus escenarios. Metadatos de esquema simulados no equivalen a persistencia real de sesiones.
+
+## Actualización 0.27.0
+Sin cambios al fixture HTTP ni reejecución de escenarios. Metadatos sintéticos no equivalen a sesiones persistentes o autenticación real.

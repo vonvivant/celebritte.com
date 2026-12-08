@@ -25,4 +25,5 @@ php tests/identity_provision.php
 php tests/release_layout.php
 php tests/identity_entry.php
 php tests/schema_topology.php
+php tests/schema_columns.php
 php scripts/migration-plan.php

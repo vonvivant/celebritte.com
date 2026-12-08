@@ -107,3 +107,6 @@ Gate privado rechaza contexto antes de conexión, no es fuente de confianza TLS 
 
 ## Actualización 0.26.0
 Verificación parcial de topología: inventario exacto de tablas visibles, InnoDB, collation de aplicación, PK/unique BTREE ascendentes sin prefijo y FK locales con orden y RESTRICT/NO ACTION. Rechaza extras, duplicados y referencias a otros esquemas. No prueba tipos/defaults/CHECK, índices no únicos, integridad existente, permisos, enforcement real o snapshot consistente. Auditar offline; no activar runtime.
+
+## Actualización 0.27.0
+Auditoría comprueba representación esperada de columnas, nulabilidad, defaults, collation, ausencia de EXTRA/generación y formas de seis índices secundarios. Defaults PRIVATE/DRAFT y opt-ins 0 son relevantes para privacidad; no sustituyen autorización, constraints ejecutadas ni pruebas A/B. Pendientes CHECK, ledger, permisos, integridad y MariaDB real. Sin activación.

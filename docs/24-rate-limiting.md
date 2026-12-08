@@ -74,3 +74,6 @@ Rechazos preliminares no invocan factory; no se prueba cuota real en esta suite.
 
 ## Actualización 0.26.0
 Sin cambios en el limitador por archivo. La auditoría de esquema no verifica cuotas ni modifica sus archivos. Pruebas reales de concurrencia y hosting pendientes.
+
+## Actualización 0.27.0
+Sin cambios al limitador por archivo ni a sus pruebas. Auditoría de base de datos no valida cuotas o su concurrencia.

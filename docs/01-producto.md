@@ -98,3 +98,6 @@ Frontera privada de despacho preparada; no hay login público. Panel, mensajes, 
 
 ## Actualización 0.26.0
 Avance interno de auditoría de esquema, sin UI, alta de eventos ni cambios comerciales. Panel del organizador, 310 diseños, tres idiomas, notificaciones y goals sin pagos mantienen alcance.
+
+## Actualización 0.27.0
+Avance de auditoría técnica, sin nueva interfaz o prestación comercial. Panel del organizador, RSVP, mensajes/deseos, correo, agenda, wishlist, goals sin pagos y 310 plantillas conservan alcance.

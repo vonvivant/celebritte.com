@@ -84,3 +84,6 @@ Sin cambios a SMTP, OAuth, calendario o Mercado Pago; el gate privado no despach
 
 ## Actualización 0.26.0
 Auditor sólo cubre esquema inicial de identidad/tenancy y ledger, no outbox, SMTP, OAuth, calendario, webhooks o pagos. No realiza peticiones externas.
+
+## Actualización 0.27.0
+Se verifican tipos de issuer/subject en contrato inicial, sin implementar OAuth ni probar motor. Outbox, SMTP, calendario, MP y notificaciones pendientes.

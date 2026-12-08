@@ -83,3 +83,6 @@ Sin cambios a cobros, Mercado Pago o goals. IdentityEntry no admite rutas de pag
 
 ## Actualización 0.26.0
 Sin cambios de esquema de billing ni Mercado Pago. La auditoría cubre únicamente 001 y ledger; no autoriza derechos o cobros. Goals informativos separados.
+
+## Actualización 0.27.0
+No se modifica billing, órdenes, Mercado Pago ni goals informativos. Auditoría sólo de esquema inicial de identidad/tenancy y ledger.

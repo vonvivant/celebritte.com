@@ -44,3 +44,6 @@ IdentityEntry valida antes de construir IdentityRouter y delega route() si proce
 
 ## Actualización 0.26.0
 Sin cambios al router o emisor. Auditoría de topología no se ejecuta por solicitud ni constituye gate de activación. FPM, TLS y MariaDB siguen pendientes.
+
+## Actualización 0.27.0
+Router y emisor sin cambios; auditoría no se ejecuta por solicitud ni constituye gate de activación. FPM, TLS y MariaDB pendientes.

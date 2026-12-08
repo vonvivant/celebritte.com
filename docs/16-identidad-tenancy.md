@@ -88,3 +88,6 @@ Gate no resuelve actor, roles o sesiones; autorización persistente de eventos y
 
 ## Actualización 0.26.0
 Contrato topológico verifica PK/unique de users, profiles, workspaces, memberships, events y FK compuestas de evento/perfil/event_members; no sustituye autorización por capacidad, RLS lógica ni pruebas A/B persistentes. Faltan tipos y constraints completos y datos reales.
+
+## Actualización 0.27.0
+Contrato de columnas verifica IDs BINARY(16), digests BINARY(32), claves de email/issuer/subject binarias, roles/estados ENUM y defaults, timestamps y seis índices. Complementa FK de topología; faltan pruebas A/B persistentes y autorización por recurso.

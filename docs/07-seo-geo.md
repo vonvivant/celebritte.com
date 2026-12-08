@@ -98,3 +98,6 @@ Conservar noindex/no-store de mantenimiento. Sin páginas SEO nuevas, panel y se
 
 ## Actualización 0.26.0
 Sin cambios a SEO, metadatos o sitemap. No exponer auditor, configuración o errores de esquema por HTTP.
+
+## Actualización 0.27.0
+Se verifica default 0 de opt-in de perfil/evento en contrato de columnas; no acredita aplicación de Policy ni indexación segura. No se agregan páginas ni sitemap.

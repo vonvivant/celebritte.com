@@ -47,3 +47,6 @@ Factory de producción sigue separado. IdentityEntry prepara su invocación por 
 
 ## Actualización 0.26.0
 El auditor reutiliza DatabaseConfig desde CLI, no IdentityBootstrap ni secretos CSRF/cuotas. Sin conexión real probada ni cambio al contrato privado.
+
+## Actualización 0.27.0
+CLI de columnas reutiliza DatabaseConfig, sin cargar IdentityBootstrap ni secretos de CSRF/cuotas. Adaptador no ejecutado en motor real; contrato privado intacto.
