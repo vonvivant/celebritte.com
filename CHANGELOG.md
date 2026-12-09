@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.33.0 — 2026-12-09
+- Meta comercial reducida de 310 a 50 diseños premium, 50 briefs individuales, 12 pilotos y 38 pendientes, 0 aprobados.
+- Inventario v2, prueba estructural actualizada y estudios CSS de Noir doré y La gran función.
+- Sin nueva ejecución de Chromium/PHP ni aprobación visual; no desplegar.
+
 ## 0.32.0 — 2026-12-09
 - Dirección artística: cuatro pilotos refinados, dos con ornamentos vectoriales originales y editables en visibilidad, sin aumentar inventario.
 - Prueba Chromium de 12 pilotos/24 vistas, texto, ornamentos y undo aprobada; nombres accesibles de controles corregidos.

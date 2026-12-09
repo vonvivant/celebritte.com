@@ -62,3 +62,6 @@ Laboratorio carga src/identity-runtime.php y usa servicio/adapter de sesión dir
 
 ## Actualización 0.32.0
 No se reejecutó integración de identidad; refinamiento sólo frontend.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium, 12 pilotos, 0 aprobados; cifras previas históricas. Sin cambios funcionales o nuevas pruebas en este módulo; gates intactos. Ver 45.

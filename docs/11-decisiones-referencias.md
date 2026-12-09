@@ -1,7 +1,7 @@
 # 11 — Decisiones y referencias
 
 ## Confirmadas — 2026-12-05
-Marca Celebritte, celebritte.com; repositorio https://github.com/vonvivant/celebritte.com.git; reemplaza nombres anteriores. Hosting Hostinger compartido. Mercado LATAM. Cobro por evento + adicionales. Duración configurable desde admin. Publicaciones reales gratuitas configurables desde admin. Registro email, Google y Microsoft. Idiomas español, inglés, portugués. 310 plantillas totalmente editables desde el primer lanzamiento comercial. Alto SEO/GEO y meta tags, sin IA, Mercado Pago, Google Maps, calendarios, Remember mensual/semanal/personalizado, canciones, LookBook, admin precios/usuarios, /miusuario, múltiples eventos y privacidad pública/privada/por invitación, demo y edición gratuitas, seguridad máxima.
+Marca Celebritte, celebritte.com; repositorio https://github.com/vonvivant/celebritte.com.git; reemplaza nombres anteriores. Hosting Hostinger compartido. Mercado LATAM. Cobro por evento + adicionales. Duración configurable desde admin. Publicaciones reales gratuitas configurables desde admin. Registro email, Google y Microsoft. Idiomas español, inglés, portugués. 50 plantillas totalmente editables desde el primer lanzamiento comercial. Alto SEO/GEO y meta tags, sin IA, Mercado Pago, Google Maps, calendarios, Remember mensual/semanal/personalizado, canciones, LookBook, admin precios/usuarios, /miusuario, múltiples eventos y privacidad pública/privada/por invitación, demo y edición gratuitas, seguridad máxima.
 
 ## Propuestas y pendientes
 - PHP 8.5/MariaDB, Composer, React/TypeScript y SSR; comprobar hosting plan, SSH, extensiones, cron, TLS, cuotas, almacenamiento y backup.
@@ -114,3 +114,6 @@ Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y n
 
 ## Actualización 0.32.0
 Se establece benchmark Greenery Premium, Salvia, Esencia, Pasaporte, Magnolia. No se pudo inspeccionar visualmente la demo en vivo con el acceso actual; fichas comerciales sí recuperadas. Prioridad calidad sobre cantidad. Umbral artístico propuesto 27/30 sin criterio <4, revisión humana obligatoria y no certificada. Ver 44.
+
+## Actualización 0.33.0
+Decisión explícita del usuario: reducir 310 a 50 y superar ejemplos; distribución creativa propuesta, conservar 12 pilotos sin aprobación. Gate 95/100 propuesto, pendiente revisión humana. Ver 45.

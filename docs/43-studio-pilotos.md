@@ -52,3 +52,6 @@ DT-010/013/014 avanzan, siguen abiertos; DT-012/015/018/032 y panel DT-057/058/0
 
 ## Actualización 0.32.0
 0.32.0: se refinaron cuatro bases existentes, con SVG original y visible/oculta en botánica/floral. El inventario no cambia: 12 pilotos, 298 por crear, 0 aprobados comercialmente. Nuevo estándar de calidad 44 y prueba studio_art_direction.py aprobada, 24 vistas. No se alcanzó hito 40, por prioridad explícita de calidad visual.
+
+## Actualización 0.33.0
+El inventario vigente es v2: 50 briefs, 12 pilotos, 38 pendientes, 0 aprobados. Los números de 0.31/0.32 son históricos. Noir doré y La gran función reciben estudios CSS sin nuevos pilotos; QA de navegador pendiente. Ver 45.

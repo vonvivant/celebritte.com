@@ -68,3 +68,6 @@ Sin cambios a respuestas HTTP. Laboratorio MariaDB ejercita persistencia directa
 
 ## Actualización 0.32.0
 Sin cambios al contrato HTTP de identidad; el piloto no emite cookies.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium, 12 pilotos, 0 aprobados; cifras previas históricas. Sin cambios funcionales o nuevas pruebas en este módulo; gates intactos. Ver 45.

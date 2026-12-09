@@ -51,3 +51,6 @@ Studio piloto se almacena fuera de public/. No modifica el front controller, .ht
 
 ## Actualización 0.32.0
 El piloto sigue fuera de public/; el punto de entrada permanece bloqueado e intacto.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium, 12 pilotos, 0 aprobados; cifras previas históricas. Sin cambios funcionales o nuevas pruebas en este módulo; gates intactos. Ver 45.

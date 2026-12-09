@@ -101,3 +101,6 @@ Studio piloto permite editar gratuitamente sin cuenta ni pago; no crea orden, de
 
 ## Actualización 0.32.0
 Sin cambios de billing. Calidad visual exigida para los 310 diseños; objetivos económicos del panel siguen informativos, sin pagos.
+
+## Actualización 0.33.0
+Sin cambio de billing, duración o derechos por evento; 50 bases como meta comercial.

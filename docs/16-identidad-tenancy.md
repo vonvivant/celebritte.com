@@ -106,3 +106,6 @@ Prototipo sin usuario o workspace, no guarda borradores ni concede acceso. Futur
 
 ## Actualización 0.32.0
 Cambios visuales locales sin usuario/workspace; no añaden persistencia, autorización ni roles.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

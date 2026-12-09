@@ -89,3 +89,6 @@ Ensayo CLI directo de servicio con datos sintéticos; no atraviesa gateway/quota
 
 ## Actualización 0.32.0
 Sin cambios a cuotas. El piloto es local y no habilita endpoints.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

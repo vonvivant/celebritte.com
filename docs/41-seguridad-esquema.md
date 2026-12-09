@@ -39,3 +39,6 @@ exercise integra auditor de objetos y grants, más dos pruebas negativas de priv
 
 ## Actualización 0.32.0
 Sin cambios a auditoría de privilegios y objetos; gates reales pendientes.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium, 12 pilotos, 0 aprobados; cifras previas históricas. Sin cambios funcionales o nuevas pruebas en este módulo; gates intactos. Ver 45.

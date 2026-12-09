@@ -110,3 +110,6 @@ prepare reutiliza DatabaseConfig y MigrationRunner con bytes fijados de 001, exi
 
 ## Actualización 0.32.0
 Revisión 0.32.0: avance de Studio exclusivamente local; configuración privada y migración 001 sin cambios.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

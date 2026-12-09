@@ -6,7 +6,7 @@ Estado 0.32.0, 2026-12-09. Por pedido explícito del usuario, la calidad visual 
 
 Referencias aportadas por el usuario: InvitArte Greenery Premium (https://invitarteonline.com.ar/greenerypremium), Salvia, Esencia, Pasaporte y Magnolia. Catálogo público: https://tienda.invitarteonline.com.ar/invitaciones-boda. Se pudo recuperar información comercial y funcional de las fichas; la demo Greenery Premium no devolvió contenido visual renderizado en esta intervención. Falta comparación visual directa de las cinco demos en móvil y escritorio. No afirmar paridad o superioridad hasta realizarla. Las capturas conceptuales previas de Celebritte son referencias internas, no producto implementado.
 
-## Criterio obligatorio para las 310
+## Criterio obligatorio (vigente: 50; texto histórico 0.32.0)
 
 Cada base debe tener dirección artística propia: concepto, composición de portada, tipografía, proporciones, ritmo de secciones, ilustraciones o fotografías, iconografía, microinteracciones y diseño de cierre. No contar cambios de colores, textos, idioma, duplicados ni simple reordenamiento como bases nuevas. No mezclar panel del editor con la invitación de invitados. Diseñar móvil primero y adaptar de verdad a desktop. No repetir una cuadrícula de tarjetas genéricas en todas las familias. Crear recursos originales o con licencia verificable y registrar procedencia; no reutilizar assets de competidores. Control de edición sobre todos los elementos relevantes, incluidos ornamentos, imágenes, fondos, escalas, tipografías, posiciones, colores y visibilidad; no aplanar la invitación en una sola imagen. Animaciones opcionales con prefers-reduced-motion, contraste WCAG AA y navegación por teclado; música opcional con control explícito. Cronograma, mapa, cuenta regresiva, RSVP, deseos, wishlist y calendario deben funcionar cuando se habiliten; objetivos privados informativos, sin cobros.
 
@@ -25,3 +25,6 @@ python3 tests/studio_art_direction.py: aprobado en Chromium local mediante carga
 ## Ruta
 
 Refinar las 12 bases hasta obtener evidencia artística y funcional suficiente antes de acelerar lotes de 40/100/210/310. Reutilizar componentes técnicos sin repetir dirección artística. Faltan recursos licenciados/originales de alta calidad, editor avanzado, i18n, persistencia, seguridad, QA multi-navegador y revisión visual humana. Mantener gates de identidad/MariaDB/hosting y requisitos del panel. Producción NO-GO.
+
+## Actualización 0.33.0
+Meta vigente 50, 12 pilotos, 38 por crear, 0 aprobados. El objetivo histórico 310 queda sustituido; ver 45 para los 50 briefs y gate 95/100 propuesto. Los estudios CSS de Noir doré y La gran función no acreditan calidad comercial ni pruebas nuevas de navegador. Producción NO-GO.

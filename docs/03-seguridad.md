@@ -125,3 +125,6 @@ Demo offline, no fetch, no formulario real, texto por textContent y CSS con cont
 
 ## Actualización 0.32.0
 Los ornamentos fijos no aceptan SVG arbitrario. Visibilidad en estado local, sin red ni side effects. No equivale a validación de media, CSP de producción, WCAG o autorización. Gate técnico permanece.
+
+## Actualización 0.33.0
+Los estudios CSS usan tokens existentes, no incorporan recursos externos ni markup de usuario; sin auditoría nueva.

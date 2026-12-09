@@ -7,7 +7,7 @@ Modo guiado y avanzado: drag/drop accesible, agregar/eliminar/duplicar/reordenar
 
 Bloques: portada, sobre, monograma, texto, foto, galería, video, fecha, countdown, mapa, agenda, dress code, LookBook, música, playlist, RSVP, regalos, FAQs, compartir, mensajes, QR, mesa, menú, encuesta, trivia, álbum, agradecimiento, cápsula del tiempo. Preview simulado separado de operaciones reales. Colaboración con permisos/revisiones/conflictos; inicialmente CAS y aviso de conflicto o editor activo.
 
-## Catálogo obligatorio al lanzamiento: 310 diseños base
+## Catálogo obligatorio al lanzamiento: 50 diseños base
 | Familia | Cantidad |
 |---|---:|
 | Botánicas y naturales | 20 |
@@ -45,9 +45,9 @@ Bloques: portada, sobre, monograma, texto, foto, galería, video, fecha, countdo
 | Acuarelas artísticas | 5 |
 | Arquitectura y geometría | 5 |
 | Editorial de alta costura | 5 |
-| **Total** | **310** |
+| **Total** | **50** |
 
-Entregas internas acumulativas 12/40/100/210/310. NO lanzamiento comercial hasta 310 aprobadas, incluso si editor y pagos ya funcionan. No contar variantes de color ni traducciones como diseños base. Cada uno con nombre original, layout/animación/estética propia, demo sintética, ficha SEO, preview móvil/escritorio, accesibilidad, render tests, inventario/licencias. No copiar marcas, ilustraciones o contenidos de referencias. Objetivos adicionales 250+ familias tipográficas licenciadas, 150+ paletas, 60+ entradas, 100+ transiciones, 500+ fondos/texturas, 1.000+ iconos/adornos, 100+ sobres; cargar sólo fuentes/recursos necesarios.
+Entregas internas acumulativas 12/40/100/210/50. NO lanzamiento comercial hasta 50 aprobadas, incluso si editor y pagos ya funcionan. No contar variantes de color ni traducciones como diseños base. Cada uno con nombre original, layout/animación/estética propia, demo sintética, ficha SEO, preview móvil/escritorio, accesibilidad, render tests, inventario/licencias. No copiar marcas, ilustraciones o contenidos de referencias. Objetivos adicionales 250+ familias tipográficas licenciadas, 150+ paletas, 60+ entradas, 100+ transiciones, 500+ fondos/texturas, 1.000+ iconos/adornos, 100+ sobres; cargar sólo fuentes/recursos necesarios.
 
 ## Definition of done
 - Esquema válido, IDs y assets únicos/referenciados, responsive 320–1440px, teclado, contraste, reducción de movimiento.
@@ -143,3 +143,6 @@ Primer lote interno de 12 pilotos renderizados con 12 composiciones/estéticas y
 
 ## Actualización 0.32.0
 Priorizar dirección artística de alta calidad y originalidad, referencias InvitArte como piso, no copia. Cuatro pilotos refinados, ilustraciones vectoriales propias botánica/floral con control visible/oculta; no contar como nuevos diseños. Nuevo gate de revisión visual, tipografía, ritmo, recursos, responsive, edición y licencias, ver 44. 12/310 pilotos, 0 aprobados.
+
+## Actualización 0.33.0
+Meta 50, hitos 12/25/40/50 de pilotos, 0 aprobados. Cada brief tiene composición, arte y movimiento distintos; edición completa sigue pendiente. Ver 45.

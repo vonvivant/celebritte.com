@@ -97,3 +97,6 @@ El laboratorio inserta una cuenta verificada sintética mediante cuenta fixture;
 
 ## Actualización 0.32.0
 El editor refinado sigue anónimo y local; no implementa registro o autorización de borradores.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

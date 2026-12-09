@@ -43,3 +43,6 @@ Avance de catálogo independiente del laboratorio MariaDB. No se ejecutaron prep
 
 ## Actualización 0.32.0
 No se ejecutó prepare/exercise. El refinamiento visual no cierra los gates de motor.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium, 12 pilotos, 0 aprobados; cifras previas históricas. Sin cambios funcionales o nuevas pruebas en este módulo; gates intactos. Ver 45.

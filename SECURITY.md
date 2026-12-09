@@ -93,3 +93,6 @@ Studio piloto fuera de public/, demo local sin red, cuenta, almacenamiento persi
 
 ## Actualización 0.32.0
 Ornamentos SVG construidos por DOM a partir de geometría fija, sin markup de usuario ni red. Se mantienen las restricciones del piloto; no habilitar upload SVG ni reutilizar CSP experimental en producción. Falta auditoría de seguridad integral y a11y.
+
+## Actualización 0.33.0
+Sin cambio a autorización, CSP, media o superficie pública; el Studio sigue aislado. El nuevo catálogo no implica publicación.

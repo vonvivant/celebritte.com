@@ -76,3 +76,6 @@ Ejercicio de persistencia directa no usa cookies, CSRF o HTTP. Bearer sintético
 
 ## Actualización 0.32.0
 Sin cambios a transporte, cookies o CSRF; Studio no emite sesión.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

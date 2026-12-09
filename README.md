@@ -1,10 +1,10 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.32.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
+**Versión 0.33.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
-Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por activar un evento y sus adicionales. Hosting compartido Hostinger, mercado Latinoamérica, español/inglés/portugués, registro email/Google/Microsoft. El lanzamiento comercial exige 310 diseños base totalmente editables; 250+ familias tipográficas y 150+ paletas son objetivos de catálogo. Meta editorial de 1.000 páginas SEO/GEO útiles, sin multiplicación artificial de contenido. Precios, planes, duración y publicaciones gratuitas configurables desde administración.
+Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por activar un evento y sus adicionales. Hosting compartido Hostinger, mercado Latinoamérica, español/inglés/portugués, registro email/Google/Microsoft. El lanzamiento comercial exige 50 diseños base totalmente editables; 250+ familias tipográficas y 150+ paletas son objetivos de catálogo. Meta editorial de 1.000 páginas SEO/GEO útiles, sin multiplicación artificial de contenido. Precios, planes, duración y publicaciones gratuitas configurables desde administración.
 
 ## Documentación
 - [Producto](docs/01-producto.md)
@@ -51,6 +51,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Laboratorio MariaDB](docs/42-laboratorio-mariadb.md)
 - [Studio y 12 pilotos](docs/43-studio-pilotos.md)
 - [Dirección artística](docs/44-direccion-artistica.md)
+- [Colección premium de 50](docs/45-coleccion-premium.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -63,7 +64,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 
 ## Pruebas
 Ejecutar bash scripts/test.sh con PHP CLI 8.4+. Objetivo de producción PHP 8.5, aún no validado en Hostinger.
-El núcleo puro de publicación no acredita autenticación, DB, HTTP, integración de pago o despliegue. 1.920 aserciones unitarias locales aprobadas al renombrar el namespace. No hay 310 plantillas implementadas ni panel funcional.
+El núcleo puro de publicación no acredita autenticación, DB, HTTP, integración de pago o despliegue. 1.920 aserciones unitarias locales aprobadas al renombrar el namespace. No hay 50 plantillas implementadas ni panel funcional.
 
 ## Procedencia
 Importación revisada del proyecto local v0.2.0 (anteriormente Celebrélie, commit local 6b7394e0ccbbcb8e843c277bd76c5b6795e254f3). El historial remoto se inicializó por separado; no se afirma que el SHA local sea ancestro remoto. Las decisiones más recientes prevalecen. Confirmar registro de dominio y antecedentes marcarios antes del lanzamiento.
@@ -157,3 +158,6 @@ F2/F5 anticipadas por pedido de catálogo: 12 pilotos editables en studio/pilot.
 
 ## Actualización 0.32.0
 Studio 0.32.0: se prioriza calidad artística frente al hito de 40 por instrucción del usuario. Cuatro bases refinadas de las 12 existentes: Herbario de amor, Pétalos de seda, Blanco editorial y Pasaporte al sí. Ilustraciones vectoriales propias para dos, controles accesibles y prueba Chromium de 24 vistas aprobada. 12 pilotos, 298 por crear, 0 aprobados comercialmente. Ver docs/44-direccion-artistica.md. Sin despliegue.
+
+## Actualización 0.33.0
+Meta comercial vigente: 50 bases premium originales y completamente editables. 50 briefs, 12 pilotos, 38 por implementar, 0 aprobados. Ver docs/45-coleccion-premium.md. Las cifras de versiones anteriores son históricas. Estudios CSS de Noir doré y La gran función pendientes de QA; no desplegar.

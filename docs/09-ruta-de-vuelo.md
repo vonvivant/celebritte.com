@@ -9,12 +9,12 @@ Fases por dependencias y gates, no promesas de calendario. Cada fase: documentac
 | F2 Studio y demo | Esquema/renderer, editor guiado/avanzado, bloques, media, preview aislada, 12 diseños piloto | Responsive, XSS/uploads, borradores inaccesibles, sin efectos |
 | F3 Publicación/privacidad | Revisiones, permisos, tokens, perfiles, tres visibilidades, RSVP/cupos | Matriz, revocación, cambio privacidad/cache/noindex, concurrencia |
 | F4 Admin/billing | Usuarios, precios, planes/adicionales/vigencias, publicaciones gratuitas, cupones, sandbox MP, inbox/outbox, conciliación, derechos/reembolsos | Cero bypass o doble derecho; replay/monto y precio histórico |
-| F5 Integraciones y catálogo | Remember, Maps, ICS, música, LookBook, CMS/SEO, traducciones ES/EN/PT; lotes internos 40/100/210/310 | 310 diseños aprobados y editables, idiomas completos, licencias, pruebas integraciones |
+| F5 Integraciones y catálogo | Remember, Maps, ICS, música, LookBook, CMS/SEO, traducciones ES/EN/PT; lotes internos 40/100/210/50 | 50 diseños aprobados y editables, idiomas completos, licencias, pruebas integraciones |
 | F6 Lanzamiento comercial | QA integral, preflight real, restauración, pagos por país habilitado, operación/rollback, SEO comercial | TODOS los gates, cero críticos/altos y cero bloqueo de lanzamiento |
 | F7 Gestión y recuerdos | SeatMap, QR, álbum, juegos, encuestas, agenda, presupuesto, exportación, TimeCapsule | Concurrencia QR, privacidad fotos/menores, carga, moderación, retención |
 | F8 Profesionales y expansión | Colaboradores, marca blanca, dominios, directorios, referidos, marketplace; crecer hacia 1000 páginas útiles | Aislamiento y contratos, pagos, QA SEO, límites/gasto |
 
-La decisión explícita de 310 plantillas desde el primer día comercial reemplaza la propuesta anterior de lanzamiento con 40. Se admiten pilotos privados sin comercialización antes de 310. ES/EN/PT y los tres métodos de registro también son gate, no extras futuros. Pagos e integración legal por mercados verificados; LATAM no significa habilitar cobros en países no autorizados.
+La decisión explícita de 50 plantillas desde el primer día comercial reemplaza la propuesta anterior de lanzamiento con 40. Se admiten pilotos privados sin comercialización antes de 50. ES/EN/PT y los tres métodos de registro también son gate, no extras futuros. Pagos e integración legal por mercados verificados; LATAM no significa habilitar cobros en países no autorizados.
 
 ## Aceptación global
 AC01 demo anónima sintética sin correo/QR real.
@@ -26,7 +26,7 @@ AC06 admin versiona precio; nueva quote usa nueva versión, orden/compra vigente
 AC07 admin lista usuarios con paginación; sin contraseñas/tokens.
 AC08 pago sandbox válido concede una vez; falso/pendiente/inconsistente no concede.
 AC09 Remember respeta zona horaria, cancelación, consentimiento, bajas, cuotas y dedupe.
-AC10 310 diseños aprobados, responsive, totalmente editables, sin código arbitrario ni IA; demos aisladas.
+AC10 50 diseños aprobados, responsive, totalmente editables, sin código arbitrario ni IA; demos aisladas.
 AC11 SEO/OG/sitemap sólo contenido autorizado; canonical y landings diferenciadas.
 AC12 backup cifrado restaurado, rollback ensayado, logs redactados y alertas.
 AC13 ES/EN/PT en web, editor, emails y catálogo; errores/consentimientos localizados; locale/hreflang coherente.
@@ -121,3 +121,6 @@ F2/F5 anticipadas por pedido de catálogo: 12 pilotos editables y probados en Ch
 
 ## Actualización 0.32.0
 Por pedido del usuario, refinar calidad antes de completar hito 40. Cuatro bases existentes mejoradas, 12 pilotos totales, 298 por crear, 0 aprobadas. Gate artístico obligatorio por base; preservar F0/F1 y lanzamiento 310. Ver 44.
+
+## Actualización 0.33.0
+Reemplazar hitos de inventario anteriores por 12/25/40/50. 12 pilotos, 38 por implementar, 50 por aprobar. Priorizar arte y revisión antes de volumen. Mantener gates F0/F1.

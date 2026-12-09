@@ -87,3 +87,6 @@ Sin cambios a reset; el ensayo de sesiones no prueba recuperación, consumo de t
 
 ## Actualización 0.32.0
 Sin cambios a recuperación de contraseña o entrega de tokens.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

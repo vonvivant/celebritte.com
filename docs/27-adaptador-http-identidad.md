@@ -80,3 +80,6 @@ Sin cambios de parser o rutas. Laboratorio CLI mutante exclusivamente aislado, s
 
 ## Actualización 0.32.0
 Sin cambios al parser HTTP ni sus pruebas.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

@@ -103,3 +103,6 @@ La cuenta de prueba se siembra ya verificada exclusivamente en laboratorio. No s
 
 ## Actualización 0.32.0
 Sin cambios a verificación o SMTP. El prototipo no envía mensajes.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

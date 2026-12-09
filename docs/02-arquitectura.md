@@ -121,3 +121,6 @@ Studio piloto aislado en studio/pilot.html (HTML/CSS/JS nativo autocontenido, es
 
 ## Actualización 0.32.0
 Refinamiento CSS de cuatro composiciones y SVG fijo por DOM en dos, estado ornament visible/oculto y etiquetas accesibles. No cambia arquitectura productiva ni persistencia. Mantener renderer y edición desacoplados de recursos artísticos.
+
+## Actualización 0.33.0
+Inventario schemaVersion 2 con briefs y estados separados; no modifica arquitectura productiva ni persistencia.

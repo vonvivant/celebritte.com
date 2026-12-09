@@ -111,3 +111,6 @@ Plan de catálogo distingue familias y cupos objetivo, pilotos y aprobados (0). 
 
 ## Actualización 0.32.0
 Aprobación comercial de catálogo requiere evidencia visual humana por base, diferenciación, recursos licenciados y QA; no incrementar contador al refinar una plantilla. Estado 12 pilotos, 0 aprobados.
+
+## Actualización 0.33.0
+El contador comercial permanece en cero; aprobación individual con evidencia visual, técnica y licencias.

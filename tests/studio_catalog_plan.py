@@ -1,4 +1,4 @@
-"""Inventory check: distinguish planned slots, implemented pilots and approved releases."""
+"""Inventory and brief consistency; never equate a concept with a rendered design."""
 import json
 import re
 from pathlib import Path
@@ -6,15 +6,25 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 plan = json.loads((root / 'studio/catalog-plan.json').read_text(encoding='utf-8'))
 html = (root / 'studio/pilot.html').read_text(encoding='utf-8')
-assert plan['schemaVersion'] == 1 and plan['target'] == 310
-assert plan['milestones'] == [12, 40, 100, 210, 310]
+assert plan['schemaVersion'] == 2 and plan['target'] == 50
+assert plan['milestones'] == [12, 25, 40, 50]
 families = plan['families']
-assert len(families) == len({row[0] for row in families}) == 35
+assert len(families) == len({row[0] for row in families})
 assert sum(row[1] for row in families) == plan['target']
-assert all(0 <= len(ids) <= target for _, target, ids in families)
+concepts = plan['concepts']
+assert len(concepts) == len({c['id'] for c in concepts}) == 50
+for field in ('name', 'concept', 'composition', 'art', 'motion'):
+    assert all(c[field].strip() for c in concepts)
+    assert len({c[field] for c in concepts}) == 50, field
+assert all(c['status'] in ('planned', 'pilot') for c in concepts)
+for family, target, ids in families:
+    members = [c for c in concepts if c['family'] == family]
+    assert len(members) == target
+    assert sorted(ids) == sorted(c['id'] for c in members if c['status'] == 'pilot')
 pilots = [(id_, family) for family, _, ids in families for id_ in ids]
 assert len(pilots) == len({id_ for id_, _ in pilots}) == 12
 rendered = re.findall(r"^ \['([^']+)','[^']+','([^']+)',", html, re.M)
 assert sorted(rendered) == sorted(pilots)
+assert sum(c['status'] == 'planned' for c in concepts) == 38
 assert plan['approved'] == []
-print('OK: 35 families, 310 planned, 12 matching pilots, 298 pending, 0 approved')
+print('OK: 50 distinct briefs, 12 matching pilots, 38 planned, 0 approved')

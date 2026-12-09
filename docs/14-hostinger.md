@@ -105,3 +105,6 @@ studio/ y tests/ permanecen fuera de public/. Prototipo se abre localmente; no c
 
 ## Actualización 0.32.0
 Studio refinado sigue fuera de public/; no cambiar inventario de release ni publicar demo. Sin cambios de servidor.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

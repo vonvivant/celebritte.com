@@ -80,3 +80,6 @@ Laboratorio de servicio/DB separado del gateway, no activa rutas. Integración d
 
 ## Actualización 0.32.0
 Refinamiento local de Studio independiente del gateway; ninguna ruta nueva.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

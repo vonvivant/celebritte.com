@@ -17,7 +17,7 @@
 | DT-011 | P0 | Remember lanzamiento | Outbox, retry, consentimiento/baja, tz, dedupe |
 | DT-012 | P0 | SEO base y CMS | Meta tags, canonical, sitemap, privados excluidos, auditoría; 1000 páginas crecimiento |
 | DT-013 | P0 | Demo gratuita | Fixtures, sin correo/invitado real, cuota |
-| DT-014 | P0 | 310 plantillas lanzamiento | 310 aprobadas, edición completa, licencias, responsive |
+| DT-014 | P0 | 50 plantillas premium lanzamiento | 50 aprobadas, edición completa, licencias, responsive |
 | DT-015 | P0 | Integraciones lanzamiento | Maps/calendario/audio/LookBook, licencias y límites |
 | DT-016 | P0 | Legal/retención/incidentes | Políticas por mercado, canal privado, borrado comprobado |
 | DT-017 | P1 | CI/versiones | Runner reproducible PHP 8.5 y futura DB; CI no obligatorio si evidencia local |
@@ -242,3 +242,6 @@ DT-010/013/014 avanzan con primer editor piloto y 12 diseños renderizados; 298 
 
 ## Actualización 0.32.0
 DT-010/013/014 avanzan con cuatro refinamientos y prueba de ornamentos, no cierran. Exigir comparación visual real de referencias, revisión humana por base, recursos originales/licenciados, editor completo (incluidos ornamentos y capas), a11y, animaciones y responsive, i18n y módulos reales. 12 pilotos, 298 por crear, 310 por aprobar. DT-012/015/018/032 y panel DT-057/058/059 abiertos; 61 tareas, sin alta redundante. Gates DB/hosting y protección de rama pendientes.
+
+## Actualización 0.33.0
+DT-010/013/014 siguen abiertas; 50 briefs, 12 pilotos, 38 por crear, 50 por aprobar. Exigir assets originales/licenciados, editor completo, revisión de 1.225 pares, evidencia responsive e i18n, comparación visual real con referencias. DT-012/015/018/032 y panel pendientes; sin cierres ni alta redundante.

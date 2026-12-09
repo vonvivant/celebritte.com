@@ -86,3 +86,6 @@ exercise está preparado para usar PasswordSession y PdoPasswordSessionStore rea
 
 ## Actualización 0.32.0
 Sin cambios a sesiones ni autenticación. El prototipo no carga identidad.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

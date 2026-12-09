@@ -99,3 +99,6 @@ El piloto sólo renderiza invitación ficticia local, no crea ni cambia revisió
 
 ## Actualización 0.32.0
 Mejoras visuales no alteran Policy, grants, derechos o publicación; demo local sigue sin efectos reales.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.

@@ -1,43 +1,729 @@
 {
-  "schemaVersion": 1,
-  "target": 310,
-  "milestones": [12, 40, 100, 210, 310],
+  "schemaVersion": 2,
+  "target": 50,
+  "milestones": [
+    12,
+    25,
+    40,
+    50
+  ],
   "families": [
-    ["Botánicas y naturales", 20, ["herbario-de-amor"]],
-    ["Florales y románticas", 20, ["petalos-de-seda"]],
-    ["Lujo y elegancia", 20, ["noir-dore"]],
-    ["Minimalistas y modernas", 15, ["blanco-editorial"]],
-    ["Vintage y retro", 15, ["postal-del-ayer"]],
-    ["Cinematográficas", 10, ["la-gran-funcion"]],
-    ["Viajes y aventuras", 10, ["pasaporte-al-si"]],
-    ["Fantasía y cuentos", 10, ["luna-de-cristal"]],
-    ["Infantiles", 25, ["orbita-de-colores"]],
-    ["Gaming y tecnología", 10, ["nivel-siguiente"]],
-    ["Deportes", 10, []],
-    ["Musicales", 10, []],
-    ["Religiosas", 10, ["luz-de-gracia"]],
-    ["Corporativas", 10, ["foro-horizonte"]],
-    ["Estacionales y festivas", 15, []],
-    ["Old Money", 5, []],
-    ["Rococó y barroco", 5, []],
-    ["Renacimiento", 5, []],
-    ["Mitología griega", 5, []],
-    ["Japonesa y oriental", 5, []],
-    ["Mediterránea", 5, []],
-    ["Provenza francesa", 5, []],
-    ["Tropical y caribeña", 5, []],
-    ["Medieval y reinos", 5, []],
-    ["Astrología y zodíaco", 5, []],
-    ["Steampunk", 5, []],
-    ["Cyberpunk y futurismo", 5, []],
-    ["Comics y pop art", 5, []],
-    ["Disco y años 80", 5, []],
-    ["Rock, jazz y blues", 5, []],
-    ["Circo y carnaval", 5, []],
-    ["Argentina y tradiciones regionales", 5, []],
-    ["Acuarelas artísticas", 5, []],
-    ["Arquitectura y geometría", 5, []],
-    ["Editorial de alta costura", 5, []]
+    [
+      "Botánicas y naturales",
+      3,
+      [
+        "herbario-de-amor"
+      ]
+    ],
+    [
+      "Florales y románticas",
+      1,
+      [
+        "petalos-de-seda"
+      ]
+    ],
+    [
+      "Lujo y elegancia",
+      2,
+      [
+        "noir-dore"
+      ]
+    ],
+    [
+      "Minimalistas y modernas",
+      2,
+      [
+        "blanco-editorial"
+      ]
+    ],
+    [
+      "Vintage y retro",
+      2,
+      [
+        "postal-del-ayer"
+      ]
+    ],
+    [
+      "Cinematográficas",
+      1,
+      [
+        "la-gran-funcion"
+      ]
+    ],
+    [
+      "Viajes y aventuras",
+      1,
+      [
+        "pasaporte-al-si"
+      ]
+    ],
+    [
+      "Fantasía y cuentos",
+      2,
+      [
+        "luna-de-cristal"
+      ]
+    ],
+    [
+      "Infantiles",
+      5,
+      [
+        "orbita-de-colores"
+      ]
+    ],
+    [
+      "Gaming y tecnología",
+      1,
+      [
+        "nivel-siguiente"
+      ]
+    ],
+    [
+      "Religiosas",
+      5,
+      [
+        "luz-de-gracia"
+      ]
+    ],
+    [
+      "Corporativas",
+      2,
+      [
+        "foro-horizonte"
+      ]
+    ],
+    [
+      "Mediterránea",
+      2,
+      []
+    ],
+    [
+      "Editorial de alta costura",
+      3,
+      []
+    ],
+    [
+      "Rococó y barroco",
+      2,
+      []
+    ],
+    [
+      "Acuarelas artísticas",
+      3,
+      []
+    ],
+    [
+      "Japonesa y oriental",
+      1,
+      []
+    ],
+    [
+      "Astrología y zodíaco",
+      1,
+      []
+    ],
+    [
+      "Argentina y tradiciones regionales",
+      1,
+      []
+    ],
+    [
+      "Provenza francesa",
+      1,
+      []
+    ],
+    [
+      "Old Money",
+      1,
+      []
+    ],
+    [
+      "Disco y años 80",
+      1,
+      []
+    ],
+    [
+      "Medieval y reinos",
+      1,
+      []
+    ],
+    [
+      "Rock, jazz y blues",
+      1,
+      []
+    ],
+    [
+      "Arquitectura y geometría",
+      2,
+      []
+    ],
+    [
+      "Circo y carnaval",
+      1,
+      []
+    ],
+    [
+      "Tropical y caribeña",
+      1,
+      []
+    ],
+    [
+      "Estacionales y festivas",
+      1,
+      []
+    ]
+  ],
+  "concepts": [
+    {
+      "id": "herbario-de-amor",
+      "name": "Herbario de amor",
+      "family": "Botánicas y naturales",
+      "event": "Casamiento",
+      "concept": "Atlas botánico de especies nativas",
+      "composition": "Pliego de herbario con nombres verticales",
+      "art": "Grabados de hojas y etiquetas científicas",
+      "motion": "Despliegue de hojas",
+      "status": "pilot"
+    },
+    {
+      "id": "petalos-de-seda",
+      "name": "Pétalos de seda",
+      "family": "Florales y románticas",
+      "event": "Quinceañera",
+      "concept": "Alta costura floral",
+      "composition": "Cascada asimétrica de flores y retrato",
+      "art": "Pétalos de seda con transparencias",
+      "motion": "Caída lenta de pétalos",
+      "status": "pilot"
+    },
+    {
+      "id": "noir-dore",
+      "name": "Noir doré",
+      "family": "Lujo y elegancia",
+      "event": "Cumpleaños adulto",
+      "concept": "Gala art déco",
+      "composition": "Portal escalonado y eje tipográfico",
+      "art": "Líneas metálicas y abanicos geométricos",
+      "motion": "Revelado de cortinas geométricas",
+      "status": "pilot"
+    },
+    {
+      "id": "blanco-editorial",
+      "name": "Blanco editorial",
+      "family": "Minimalistas y modernas",
+      "event": "Cumpleaños adulto",
+      "concept": "Revista de diseño",
+      "composition": "Retícula editorial asimétrica",
+      "art": "Filetes y numeración tipográfica",
+      "motion": "Paso de página",
+      "status": "pilot"
+    },
+    {
+      "id": "postal-del-ayer",
+      "name": "Postal del ayer",
+      "family": "Vintage y retro",
+      "event": "Aniversario",
+      "concept": "Archivo epistolar",
+      "composition": "Collage de postales superpuestas",
+      "art": "Sellos, papel y fotografías de archivo",
+      "motion": "Deslizamiento de postales",
+      "status": "pilot"
+    },
+    {
+      "id": "la-gran-funcion",
+      "name": "La gran función",
+      "family": "Cinematográficas",
+      "event": "Cumpleaños adulto",
+      "concept": "Premiere cinematográfica",
+      "composition": "Cartel vertical con créditos",
+      "art": "Marquesina y entradas troqueladas",
+      "motion": "Apertura de iris",
+      "status": "pilot"
+    },
+    {
+      "id": "pasaporte-al-si",
+      "name": "Pasaporte al sí",
+      "family": "Viajes y aventuras",
+      "event": "Casamiento",
+      "concept": "Diario de viaje",
+      "composition": "Doble página de pasaporte",
+      "art": "Sellos personalizados y mapa ilustrado",
+      "motion": "Estampado de sello",
+      "status": "pilot"
+    },
+    {
+      "id": "luna-de-cristal",
+      "name": "Luna de cristal",
+      "family": "Fantasía y cuentos",
+      "event": "Quinceañera",
+      "concept": "Palacio lunar",
+      "composition": "Arco de cristal con órbita central",
+      "art": "Prismas y constelación fantástica",
+      "motion": "Destello refractado",
+      "status": "pilot"
+    },
+    {
+      "id": "orbita-de-colores",
+      "name": "Órbita de colores",
+      "family": "Infantiles",
+      "event": "Infantil",
+      "concept": "Expedición espacial infantil",
+      "composition": "Órbitas alrededor del nombre",
+      "art": "Planetas y cohetes ilustrados",
+      "motion": "Órbita pausada",
+      "status": "pilot"
+    },
+    {
+      "id": "nivel-siguiente",
+      "name": "Nivel siguiente",
+      "family": "Gaming y tecnología",
+      "event": "Cumpleaños adulto",
+      "concept": "Aventura arcade",
+      "composition": "Pantalla de selección de misión",
+      "art": "Sprites originales y HUD",
+      "motion": "Carga de nivel",
+      "status": "pilot"
+    },
+    {
+      "id": "luz-de-gracia",
+      "name": "Luz de gracia",
+      "family": "Religiosas",
+      "event": "Bautismo",
+      "concept": "Luz de capilla",
+      "composition": "Nave y vitral vertical",
+      "art": "Vitral de lirios",
+      "motion": "Luz atravesando vidrio",
+      "status": "pilot"
+    },
+    {
+      "id": "foro-horizonte",
+      "name": "Foro horizonte",
+      "family": "Corporativas",
+      "event": "Corporativo",
+      "concept": "Congreso contemporáneo",
+      "composition": "Programa editorial modular",
+      "art": "Diagramas de conexiones",
+      "motion": "Trazado de red",
+      "status": "pilot"
+    },
+    {
+      "id": "jardin-secreto",
+      "name": "Jardín secreto",
+      "family": "Botánicas y naturales",
+      "event": "Casamiento",
+      "concept": "Jardín nocturno inglés",
+      "composition": "Puerta entre enredaderas",
+      "art": "Rosas y fauna nocturna pintadas",
+      "motion": "Apertura de verja",
+      "status": "planned"
+    },
+    {
+      "id": "villa-limone",
+      "name": "Villa Limone",
+      "family": "Mediterránea",
+      "event": "Casamiento",
+      "concept": "Villa italiana costera",
+      "composition": "Ventana panorámica con azulejos",
+      "art": "Acuarela de limones y arquitectura",
+      "motion": "Apertura de postigos",
+      "status": "planned"
+    },
+    {
+      "id": "atelier-marfil",
+      "name": "Atelier marfil",
+      "family": "Editorial de alta costura",
+      "event": "Casamiento",
+      "concept": "Vestido de novia escultórico",
+      "composition": "Pliegues diagonales de papel",
+      "art": "Relieve de encaje y monograma",
+      "motion": "Despliegue de pliegues",
+      "status": "planned"
+    },
+    {
+      "id": "carta-de-obsidiana",
+      "name": "Carta de obsidiana",
+      "family": "Rococó y barroco",
+      "event": "Casamiento",
+      "concept": "Romance barroco oscuro",
+      "composition": "Medallón oval en altar pictórico",
+      "art": "Óleo de dalias oscuras y marco tallado",
+      "motion": "Aparición desde claroscuro",
+      "status": "planned"
+    },
+    {
+      "id": "marea-de-perlas",
+      "name": "Marea de perlas",
+      "family": "Acuarelas artísticas",
+      "event": "Casamiento",
+      "concept": "Costa nacarada",
+      "composition": "Horizonte acuático abierto",
+      "art": "Acuarela marina y conchas",
+      "motion": "Ondulación de marea",
+      "status": "planned"
+    },
+    {
+      "id": "grulla-de-papel",
+      "name": "Grulla de papel",
+      "family": "Japonesa y oriental",
+      "event": "Casamiento",
+      "concept": "Arte de plegado",
+      "composition": "Composición diagonal de origami",
+      "art": "Papel washi y grullas",
+      "motion": "Plegado de papel",
+      "status": "planned"
+    },
+    {
+      "id": "olivos-y-piedra",
+      "name": "Olivos y piedra",
+      "family": "Mediterránea",
+      "event": "Casamiento",
+      "concept": "Arquitectura rural",
+      "composition": "Patio de piedra con inscripción",
+      "art": "Grabado de olivos y arcos",
+      "motion": "Recorrido de sombra",
+      "status": "planned"
+    },
+    {
+      "id": "meridiano",
+      "name": "Meridiano",
+      "family": "Astrología y zodíaco",
+      "event": "Casamiento",
+      "concept": "Cartografía celeste",
+      "composition": "Carta astronómica circular",
+      "art": "Estrellas grabadas y coordenadas",
+      "motion": "Giro de planisferio",
+      "status": "planned"
+    },
+    {
+      "id": "estancia-del-sur",
+      "name": "Estancia del sur",
+      "family": "Argentina y tradiciones regionales",
+      "event": "Casamiento",
+      "concept": "Paisaje de estancia argentina",
+      "composition": "Franja panorámica y escudo",
+      "art": "Ilustración de pastizal y horizonte",
+      "motion": "Movimiento de pastos",
+      "status": "planned"
+    },
+    {
+      "id": "la-casa-de-las-rosas",
+      "name": "La casa de las rosas",
+      "family": "Provenza francesa",
+      "event": "Casamiento",
+      "concept": "Jardín provenzal diurno",
+      "composition": "Tríptico de ventanas",
+      "art": "Rosas antiguas y persianas",
+      "motion": "Apertura de tríptico",
+      "status": "planned"
+    },
+    {
+      "id": "crown-nocturne",
+      "name": "Crown Nocturne",
+      "family": "Old Money",
+      "event": "Quinceañera",
+      "concept": "Retrato de gala",
+      "composition": "Marco de retrato elevado",
+      "art": "Perlas, brocado y tiara original",
+      "motion": "Ascenso de telón",
+      "status": "planned"
+    },
+    {
+      "id": "ballet-de-nubes",
+      "name": "Ballet de nubes",
+      "family": "Fantasía y cuentos",
+      "event": "Quinceañera",
+      "concept": "Ballet etéreo",
+      "composition": "Escenario de capas textiles",
+      "art": "Tul y cintas ilustradas",
+      "motion": "Elevación de tul",
+      "status": "planned"
+    },
+    {
+      "id": "opalina",
+      "name": "Opalina",
+      "family": "Editorial de alta costura",
+      "event": "Quinceañera",
+      "concept": "Joyería opalescente",
+      "composition": "Joyero abierto con facetas",
+      "art": "Cabujones iridiscentes",
+      "motion": "Barrido de luz",
+      "status": "planned"
+    },
+    {
+      "id": "suenos-de-tinta",
+      "name": "Sueños de tinta",
+      "family": "Acuarelas artísticas",
+      "event": "Quinceañera",
+      "concept": "Libro ilustrado surrealista",
+      "composition": "Página de cuento con márgenes vivos",
+      "art": "Mariposas y tinta lavada",
+      "motion": "Expansión de tinta",
+      "status": "planned"
+    },
+    {
+      "id": "satin-electrico",
+      "name": "Satín eléctrico",
+      "family": "Disco y años 80",
+      "event": "Quinceañera",
+      "concept": "Pista disco couture",
+      "composition": "Escenario diagonal reflectante",
+      "art": "Bola disco y satín ilustrado",
+      "motion": "Reflejos lentos",
+      "status": "planned"
+    },
+    {
+      "id": "aurora-real",
+      "name": "Aurora real",
+      "family": "Medieval y reinos",
+      "event": "Quinceañera",
+      "concept": "Reino de aurora",
+      "composition": "Portal gótico luminoso",
+      "art": "Tapiz y almenas fantásticas",
+      "motion": "Apertura de portal",
+      "status": "planned"
+    },
+    {
+      "id": "vinilo-privado",
+      "name": "Vinilo privado",
+      "family": "Rock, jazz y blues",
+      "event": "Cumpleaños adulto",
+      "concept": "Club de jazz",
+      "composition": "Funda de disco desplegable",
+      "art": "Surcos y cartel de club",
+      "motion": "Giro de vinilo",
+      "status": "planned"
+    },
+    {
+      "id": "club-terracota",
+      "name": "Club terracota",
+      "family": "Arquitectura y geometría",
+      "event": "Cumpleaños adulto",
+      "concept": "Galería brutalista cálida",
+      "composition": "Bloques escalonados",
+      "art": "Escultura abstracta y sombras",
+      "motion": "Desplazamiento de bloques",
+      "status": "planned"
+    },
+    {
+      "id": "bosque-de-bolsillo",
+      "name": "Bosque de bolsillo",
+      "family": "Infantiles",
+      "event": "Infantil",
+      "concept": "Bosque de miniaturas",
+      "composition": "Diorama por estratos",
+      "art": "Animales de fieltro ilustrados",
+      "motion": "Aparición por capas",
+      "status": "planned"
+    },
+    {
+      "id": "circo-de-papel",
+      "name": "Circo de papel",
+      "family": "Circo y carnaval",
+      "event": "Infantil",
+      "concept": "Circo artesanal",
+      "composition": "Carpa desplegable",
+      "art": "Figuras de papel recortado",
+      "motion": "Despliegue de carpa",
+      "status": "planned"
+    },
+    {
+      "id": "arrecife-feliz",
+      "name": "Arrecife feliz",
+      "family": "Infantiles",
+      "event": "Infantil",
+      "concept": "Exploración submarina",
+      "composition": "Mirilla submarina",
+      "art": "Corales y peces originales",
+      "motion": "Burbujas ascendentes",
+      "status": "planned"
+    },
+    {
+      "id": "huellas-gigantes",
+      "name": "Huellas gigantes",
+      "family": "Infantiles",
+      "event": "Infantil",
+      "concept": "Museo paleontológico",
+      "composition": "Mapa de excavación",
+      "art": "Fósiles y dinosaurios ilustrados",
+      "motion": "Descubrimiento de fósil",
+      "status": "planned"
+    },
+    {
+      "id": "tren-de-caramelo",
+      "name": "Tren de caramelo",
+      "family": "Infantiles",
+      "event": "Infantil",
+      "concept": "Ferrocarril de juguete",
+      "composition": "Viñeta horizontal por vagones",
+      "art": "Locomotora y paisaje de madera",
+      "motion": "Viaje de tren",
+      "status": "planned"
+    },
+    {
+      "id": "nido-de-lino",
+      "name": "Nido de lino",
+      "family": "Botánicas y naturales",
+      "event": "Baby shower",
+      "concept": "Textil de cuna",
+      "composition": "Nido circular tejido",
+      "art": "Bordado de ramitas",
+      "motion": "Apertura de manta",
+      "status": "planned"
+    },
+    {
+      "id": "cuento-de-liebres",
+      "name": "Cuento de liebres",
+      "family": "Acuarelas artísticas",
+      "event": "Baby shower",
+      "concept": "Álbum ilustrado infantil",
+      "composition": "Doble página con viñetas",
+      "art": "Liebres y pradera en acuarela",
+      "motion": "Vuelta de hoja",
+      "status": "planned"
+    },
+    {
+      "id": "primera-lluvia",
+      "name": "Primera lluvia",
+      "family": "Minimalistas y modernas",
+      "event": "Baby shower",
+      "concept": "Móvil escultórico",
+      "composition": "Composición suspendida",
+      "art": "Gotas de cerámica ilustradas",
+      "motion": "Balanceo suave",
+      "status": "planned"
+    },
+    {
+      "id": "pequeno-sol",
+      "name": "Pequeño sol",
+      "family": "Tropical y caribeña",
+      "event": "Baby shower",
+      "concept": "Amanecer tropical",
+      "composition": "Horizonte semicircular",
+      "art": "Palmas y sol en gouache",
+      "motion": "Salida del sol",
+      "status": "planned"
+    },
+    {
+      "id": "agua-y-paloma",
+      "name": "Agua y paloma",
+      "family": "Religiosas",
+      "event": "Bautismo",
+      "concept": "Bautismo junto al agua",
+      "composition": "Cauce vertical luminoso",
+      "art": "Paloma y ondas grabadas",
+      "motion": "Ondas concéntricas",
+      "status": "planned"
+    },
+    {
+      "id": "capilla-de-lino",
+      "name": "Capilla de lino",
+      "family": "Religiosas",
+      "event": "Bautismo",
+      "concept": "Capilla rural",
+      "composition": "Fachada bordada",
+      "art": "Campanario y ramitas de lino",
+      "motion": "Apertura de puerta",
+      "status": "planned"
+    },
+    {
+      "id": "pan-y-espiga",
+      "name": "Pan y espiga",
+      "family": "Religiosas",
+      "event": "Comunión",
+      "concept": "Simbolismo de trigo",
+      "composition": "Friso horizontal sacramental",
+      "art": "Espigas y cáliz ilustrados",
+      "motion": "Crecimiento de espigas",
+      "status": "planned"
+    },
+    {
+      "id": "jardin-de-fe",
+      "name": "Jardín de fe",
+      "family": "Religiosas",
+      "event": "Comunión",
+      "concept": "Claustro floral",
+      "composition": "Patio cuadrangular",
+      "art": "Mosaico y flores blancas",
+      "motion": "Recorrido de claustro",
+      "status": "planned"
+    },
+    {
+      "id": "dos-anillos",
+      "name": "Dos anillos",
+      "family": "Lujo y elegancia",
+      "event": "Aniversario",
+      "concept": "Orfebrería contemporánea",
+      "composition": "Dos círculos entrelazados",
+      "art": "Metal trabajado y grabados",
+      "motion": "Entrelazado de anillos",
+      "status": "planned"
+    },
+    {
+      "id": "album-de-una-vida",
+      "name": "Álbum de una vida",
+      "family": "Vintage y retro",
+      "event": "Aniversario",
+      "concept": "Memoria familiar",
+      "composition": "Línea temporal de álbum",
+      "art": "Marcos fotográficos y anotaciones",
+      "motion": "Despliegue de acordeón",
+      "status": "planned"
+    },
+    {
+      "id": "ultima-pagina",
+      "name": "Última página",
+      "family": "Editorial de alta costura",
+      "event": "Graduación",
+      "concept": "Libro de fin de etapa",
+      "composition": "Cubierta con lomo tipográfico",
+      "art": "Ex libris y cintas",
+      "motion": "Apertura de libro",
+      "status": "planned"
+    },
+    {
+      "id": "trazo-futuro",
+      "name": "Trazo futuro",
+      "family": "Arquitectura y geometría",
+      "event": "Graduación",
+      "concept": "Estudio de diseño",
+      "composition": "Plano técnico expandido",
+      "art": "Trazos de proyecto y escalas",
+      "motion": "Dibujo de plano",
+      "status": "planned"
+    },
+    {
+      "id": "materia",
+      "name": "Materia",
+      "family": "Corporativas",
+      "event": "Corporativo",
+      "concept": "Exposición de materiales",
+      "composition": "Muestrario de superficies",
+      "art": "Texturas de piedra y metal",
+      "motion": "Deslizamiento de muestras",
+      "status": "planned"
+    },
+    {
+      "id": "solsticio",
+      "name": "Solsticio",
+      "family": "Estacionales y festivas",
+      "event": "Especial",
+      "concept": "Fiesta del cambio de estación",
+      "composition": "Reloj solar de sombras",
+      "art": "Paisaje estacional ilustrado",
+      "motion": "Avance de sombra",
+      "status": "planned"
+    },
+    {
+      "id": "mascara-de-venecia",
+      "name": "Máscara de Venecia",
+      "family": "Rococó y barroco",
+      "event": "Especial",
+      "concept": "Baile de máscaras",
+      "composition": "Máscara en proscenio",
+      "art": "Filigrana veneciana original",
+      "motion": "Revelación de máscara",
+      "status": "planned"
+    }
   ],
   "approved": []
 }

@@ -8,7 +8,7 @@ Entornos aislados, laboratorio local si no hay recursos adicionales. Hostinger c
 Backups cifrados DB/media/config no secreta, retención/acceso mínimo, copia separada, restore y consistencia. RPO 24h/RTO 4h son propuestas pendientes, billing/outbox reconciliar para reducir pérdida lógica. Alertas colas, SMTP, webhooks, divergencia pago, cuota, errores, latencia, backup. Incidentes: contener, revocar, evidencia mínima, corregir, restaurar, evaluar notificación legal, postmortem. Mantenimiento con webhook durable o error para retry y conciliación. Llaves separadas, logs sin PII.
 
 ## NO-GO
-Críticos/altos abiertos, aislamiento roto, bypass pago, secretos expuestos, privados indexados, restore no probado, TLS/MFA admin ausente, pagos inconciliados, correo sin cuotas, assets sin licencia, menos de 310 diseños aprobados, idiomas o métodos de login faltantes. Excepciones menores con propietario, mitigación, fecha y aceptación explícita.
+Críticos/altos abiertos, aislamiento roto, bypass pago, secretos expuestos, privados indexados, restore no probado, TLS/MFA admin ausente, pagos inconciliados, correo sin cuotas, assets sin licencia, menos de 50 diseños aprobados, idiomas o métodos de login faltantes. Excepciones menores con propietario, mitigación, fecha y aceptación explícita.
 
 Registro autoritativo: 12; IDs históricos previos a 0.2.0 no reutilizados como nuevos bugs. Mantener CHANGELOG, SECURITY, CONTRIBUTING, ADR, OPENAPI, INSTALL, RUNBOOK y QA junto al código; últimos cinco pendientes cuando corresponda.
 
@@ -104,3 +104,6 @@ Evidencia 0.22.0: PHP CLI 8.4.24 y Python 3 estándar, lint del fixture y Identi
 
 ## Actualización 0.32.0
 0.32.0: python3 tests/studio_art_direction.py aprobado en Chromium local, 12 pilotos, 24 previews, texto y ornamentos editables, undo, 320px, sin JS errors/red externa. Se corrigió nombre accesible del selector tras fallo de localización. Capturas de portada de cuatro bases; sin QA artístico completo, paridad comercial ni corrida integral anterior. 6.390 PHP históricas no reejecutadas. HTML y test cotejados.
+
+## Actualización 0.33.0
+Comprobación estructural JS de los 50 briefs únicos y correspondencia 12 IDs/familias con HTML realizada antes de crear árbol. Prueba Python actualizada, no ejecutada; Chromium y PHP no reejecutados. Estudios CSS pendientes de render, contraste, viewport y QA visual.

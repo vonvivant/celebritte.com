@@ -73,3 +73,6 @@ El editor piloto incluye bloques visuales de agenda, RSVP, deseos y wishlist sin
 
 ## Actualización 0.32.0
 La mejora de invitaciones no equivale a panel del organizador. Se mantienen RSVP, mensajes, deseos, notificaciones por email, cronograma, wishlist y goals informativos sin pagos; persistencia y autorización pendientes.
+
+## Actualización 0.33.0
+Meta vigente de catálogo: 50 bases premium, 12 pilotos, 0 aprobados; cifras previas históricas. Sin cambios funcionales o nuevas pruebas en este módulo; gates intactos. Ver 45.

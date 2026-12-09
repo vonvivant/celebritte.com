@@ -4,7 +4,7 @@ GEO es visibilidad en resultados generativos de buscadores, no incorporación de
 
 | Grupo | Objetivo |
 |---|---:|
-| Fichas de plantillas | 310 |
+| Fichas de plantillas | 50 |
 | Tipos de eventos | 60 |
 | Estilos y temáticas | 80 |
 | Funcionalidades | 50 |
@@ -116,3 +116,6 @@ Los 12 pilotos no generan páginas públicas ni fichas SEO; no indexar fixtures.
 
 ## Actualización 0.32.0
 Mantener fichas SEO/GEO originales sólo para diseños con identidad propia y contenido real, capturas revisadas y ES/EN/PT; no publicar 310 fichas de baja calidad ni indexar pilotos.
+
+## Actualización 0.33.0
+Meta 50 fichas de plantilla originales, no 310; mantener objetivo general de páginas útiles separado. No indexar pilotos.

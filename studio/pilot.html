@@ -18,9 +18,24 @@
 .travel .hero{border:0;margin:clamp(10px,3cqw,32px);background:var(--paper);box-shadow:0 0 0 1px var(--accent);align-content:center}.travel .hero:before{right:10%;top:8%;width:24%;border:2px double var(--accent);opacity:.6}.travel .hero:after{inset:12px;border:1px dashed var(--accent)}.travel .hero h1{max-width:10ch;font-weight:600;letter-spacing:-.055em}.travel .sections{gap:12px;padding:clamp(10px,3cqw,32px)}.travel .section{border-radius:0;border:1px solid var(--accent);border-bottom:2px dashed var(--accent);padding:clamp(24px,5cqw,56px)}.travel .section[data-type=details],.travel .section[data-type=rsvp]{grid-column:1/-1}.travel .section[data-type=rsvp]{background:var(--ink);color:var(--bg)}.travel .section[data-type=rsvp] button{color:var(--bg);border-color:var(--bg);border-radius:0}
 @container (max-width:520px){.botanical .hero,.floral .hero,.travel .hero,.editorial .hero{min-height:470px;padding:36px 26px}.editorial .hero h1{font-size:clamp(40px,11cqw,58px)}.editorial .sections{grid-template-columns:1fr}}
 .art-ornament{position:absolute;bottom:-2%;left:-1%;width:clamp(65px,20cqw,220px);height:auto;pointer-events:none;color:var(--accent);opacity:.62;z-index:-1}.art-ornament.mirror{left:auto;right:-1%;top:-2%;bottom:auto;transform:rotate(180deg)}.botanical .art-ornament{color:color-mix(in srgb,var(--ink) 75%,var(--accent))}.floral .art-ornament{width:clamp(70px,24cqw,255px);opacity:.72}.botanical .hero:after{opacity:.15}@container(max-width:520px){.art-ornament,.floral .art-ornament{width:24%;opacity:.4}}
+/* Studio 0.33: two distinct art-direction studies; not approved or complete assets.
+   Theme tokens remain editable; no external images or arbitrary markup. */
+.noir .hero{min-height:clamp(460px,74cqw,780px);background:linear-gradient(135deg,transparent 48%,color-mix(in srgb,var(--accent) 9%,transparent) 49%,transparent 51%)}
+.noir .hero:before{inset:clamp(14px,4cqw,44px);border:4px double var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.noir .hero:after{inset:clamp(24px,6cqw,66px);transform:none;border:1px solid var(--accent);background:linear-gradient(90deg,var(--accent) 0 1px,transparent 1px) left top/12% 13% repeat-x}
+.noir .mark{font-size:clamp(36px,7cqw,80px);letter-spacing:.15em}
+.noir .sections{gap:0;padding:0 clamp(16px,6cqw,64px)}
+.noir .section{background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:0;text-align:center}
+.cinema .hero{min-height:clamp(440px,68cqw,720px);justify-items:start;text-align:left;padding:clamp(28px,8cqw,90px);background:radial-gradient(ellipse at 85% 8%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 54%)}
+.cinema .hero:before{inset:10px 12px;border-block:8px dotted var(--accent);border-inline:0;opacity:.45}
+.cinema .hero h1{font-weight:850;letter-spacing:-.065em;text-transform:uppercase}
+.cinema .hero .mark{font-size:24px;margin:0 0 24px}
+.cinema .sections{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+.cinema .section{border:0;border-radius:0;border-bottom:1px dashed var(--accent);padding:clamp(22px,6cqw,64px)}
+.cinema .section:nth-child(even){background:var(--bg)}
 </style>
 </head><body>
-<header><strong>Celebritte<span style="color:#d7b78b">.</span> Studio</strong><small>Laboratorio privado · 12 diseños piloto · no publica ni envía mensajes</small></header>
+<header><strong>Celebritte<span style="color:#d7b78b">.</span> Studio</strong><small>Laboratorio privado · 12 pilotos / 50 conceptos · no publica ni envía mensajes</small></header>
 <main><aside aria-label="Editor de diseño"><h2>Personalizá tu invitación</h2><p class="lab-note">Los cambios son locales y temporales. Cambiar de plantilla descarta la edición actual.</p><label>Plantilla<select id="template"></select></label><div class="tools"><button id="undo" type="button">Deshacer</button><button id="redo" type="button">Rehacer</button><button id="reset" type="button">Restablecer</button></div><h3>Portada y tema</h3><div id="theme"></div><h3>Secciones</h3><div id="blocks"></div><label>Nuevo bloque<select id="addType"></select></label><button id="add" type="button">Agregar sección</button><p id="status" role="status" class="lab-note"></p></aside><div class="workspace"><div class="toolbar"><div><strong id="currentName"></strong><div class="lab-note" id="currentFamily"></div></div><div class="tools"><button id="mobile" type="button" aria-pressed="false">Móvil</button><button id="desktop" type="button" aria-pressed="true">Escritorio</button><button id="export" type="button">Exportar JSON</button></div></div><div id="canvas" class="canvas desktop"><article id="preview" class="page" aria-label="Vista previa de invitación"></article></div></div></main>
 <script>
 'use strict';

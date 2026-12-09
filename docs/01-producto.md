@@ -116,3 +116,6 @@ Primer lote de 12 pilotos editables de invitación ficticia y selector de compos
 
 ## Actualización 0.32.0
 Referencias de calidad mínimas: Greenery Premium, Salvia, Esencia, Pasaporte y Magnolia de InvitArte, sin copiar. Los 310 diseños deben competir por acabado real; cuatro pilotos refinados, no nuevos diseños ni aprobación comercial.
+
+## Actualización 0.33.0
+Meta vigente 50 diseños únicos; se mantiene diseño gratis y publicación paga. Las metas de 310 previas quedan sustituidas.

@@ -102,3 +102,6 @@ Bloques RSVP, deseos, galería, cronograma y regalos son demostraciones locales,
 
 ## Actualización 0.32.0
 Benchmark funcional incluye música, galería, calendario, mapa, RSVP, cronograma y secciones temáticas; implementar capacidades sin copiar fuentes o pagos de terceros. Integraciones aún pendientes.
+
+## Actualización 0.33.0
+Animaciones y módulos del brief son propuestas, no funcionalidades implementadas. Integraciones siguen pendientes.

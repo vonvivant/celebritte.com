@@ -1,0 +1,64 @@
+# 45 — Colección curada de 50 invitaciones
+
+Vigente desde 0.33.0; reemplaza la meta histórica de 310. 50 conceptos, 12 pilotos, 38 pendientes de implementación, 0 aprobados. Distribución editorial propuesta, no validada por el usuario individualmente. El inventario ejecutable es studio/catalog-plan.json. No contabilizar briefs como diseños terminados.
+
+| Nombre | Evento | Concepto | Composición | Recurso artístico | Movimiento propuesto |
+|---|---|---|---|---|---|
+| Herbario de amor | Casamiento | Atlas botánico de especies nativas | Pliego de herbario con nombres verticales | Grabados de hojas y etiquetas científicas | Despliegue de hojas |
+| Pétalos de seda | Quinceañera | Alta costura floral | Cascada asimétrica de flores y retrato | Pétalos de seda con transparencias | Caída lenta de pétalos |
+| Noir doré | Cumpleaños adulto | Gala art déco | Portal escalonado y eje tipográfico | Líneas metálicas y abanicos geométricos | Revelado de cortinas geométricas |
+| Blanco editorial | Cumpleaños adulto | Revista de diseño | Retícula editorial asimétrica | Filetes y numeración tipográfica | Paso de página |
+| Postal del ayer | Aniversario | Archivo epistolar | Collage de postales superpuestas | Sellos, papel y fotografías de archivo | Deslizamiento de postales |
+| La gran función | Cumpleaños adulto | Premiere cinematográfica | Cartel vertical con créditos | Marquesina y entradas troqueladas | Apertura de iris |
+| Pasaporte al sí | Casamiento | Diario de viaje | Doble página de pasaporte | Sellos personalizados y mapa ilustrado | Estampado de sello |
+| Luna de cristal | Quinceañera | Palacio lunar | Arco de cristal con órbita central | Prismas y constelación fantástica | Destello refractado |
+| Órbita de colores | Infantil | Expedición espacial infantil | Órbitas alrededor del nombre | Planetas y cohetes ilustrados | Órbita pausada |
+| Nivel siguiente | Cumpleaños adulto | Aventura arcade | Pantalla de selección de misión | Sprites originales y HUD | Carga de nivel |
+| Luz de gracia | Bautismo | Luz de capilla | Nave y vitral vertical | Vitral de lirios | Luz atravesando vidrio |
+| Foro horizonte | Corporativo | Congreso contemporáneo | Programa editorial modular | Diagramas de conexiones | Trazado de red |
+| Jardín secreto | Casamiento | Jardín nocturno inglés | Puerta entre enredaderas | Rosas y fauna nocturna pintadas | Apertura de verja |
+| Villa Limone | Casamiento | Villa italiana costera | Ventana panorámica con azulejos | Acuarela de limones y arquitectura | Apertura de postigos |
+| Atelier marfil | Casamiento | Vestido de novia escultórico | Pliegues diagonales de papel | Relieve de encaje y monograma | Despliegue de pliegues |
+| Carta de obsidiana | Casamiento | Romance barroco oscuro | Medallón oval en altar pictórico | Óleo de dalias oscuras y marco tallado | Aparición desde claroscuro |
+| Marea de perlas | Casamiento | Costa nacarada | Horizonte acuático abierto | Acuarela marina y conchas | Ondulación de marea |
+| Grulla de papel | Casamiento | Arte de plegado | Composición diagonal de origami | Papel washi y grullas | Plegado de papel |
+| Olivos y piedra | Casamiento | Arquitectura rural | Patio de piedra con inscripción | Grabado de olivos y arcos | Recorrido de sombra |
+| Meridiano | Casamiento | Cartografía celeste | Carta astronómica circular | Estrellas grabadas y coordenadas | Giro de planisferio |
+| Estancia del sur | Casamiento | Paisaje de estancia argentina | Franja panorámica y escudo | Ilustración de pastizal y horizonte | Movimiento de pastos |
+| La casa de las rosas | Casamiento | Jardín provenzal diurno | Tríptico de ventanas | Rosas antiguas y persianas | Apertura de tríptico |
+| Crown Nocturne | Quinceañera | Retrato de gala | Marco de retrato elevado | Perlas, brocado y tiara original | Ascenso de telón |
+| Ballet de nubes | Quinceañera | Ballet etéreo | Escenario de capas textiles | Tul y cintas ilustradas | Elevación de tul |
+| Opalina | Quinceañera | Joyería opalescente | Joyero abierto con facetas | Cabujones iridiscentes | Barrido de luz |
+| Sueños de tinta | Quinceañera | Libro ilustrado surrealista | Página de cuento con márgenes vivos | Mariposas y tinta lavada | Expansión de tinta |
+| Satín eléctrico | Quinceañera | Pista disco couture | Escenario diagonal reflectante | Bola disco y satín ilustrado | Reflejos lentos |
+| Aurora real | Quinceañera | Reino de aurora | Portal gótico luminoso | Tapiz y almenas fantásticas | Apertura de portal |
+| Vinilo privado | Cumpleaños adulto | Club de jazz | Funda de disco desplegable | Surcos y cartel de club | Giro de vinilo |
+| Club terracota | Cumpleaños adulto | Galería brutalista cálida | Bloques escalonados | Escultura abstracta y sombras | Desplazamiento de bloques |
+| Bosque de bolsillo | Infantil | Bosque de miniaturas | Diorama por estratos | Animales de fieltro ilustrados | Aparición por capas |
+| Circo de papel | Infantil | Circo artesanal | Carpa desplegable | Figuras de papel recortado | Despliegue de carpa |
+| Arrecife feliz | Infantil | Exploración submarina | Mirilla submarina | Corales y peces originales | Burbujas ascendentes |
+| Huellas gigantes | Infantil | Museo paleontológico | Mapa de excavación | Fósiles y dinosaurios ilustrados | Descubrimiento de fósil |
+| Tren de caramelo | Infantil | Ferrocarril de juguete | Viñeta horizontal por vagones | Locomotora y paisaje de madera | Viaje de tren |
+| Nido de lino | Baby shower | Textil de cuna | Nido circular tejido | Bordado de ramitas | Apertura de manta |
+| Cuento de liebres | Baby shower | Álbum ilustrado infantil | Doble página con viñetas | Liebres y pradera en acuarela | Vuelta de hoja |
+| Primera lluvia | Baby shower | Móvil escultórico | Composición suspendida | Gotas de cerámica ilustradas | Balanceo suave |
+| Pequeño sol | Baby shower | Amanecer tropical | Horizonte semicircular | Palmas y sol en gouache | Salida del sol |
+| Agua y paloma | Bautismo | Bautismo junto al agua | Cauce vertical luminoso | Paloma y ondas grabadas | Ondas concéntricas |
+| Capilla de lino | Bautismo | Capilla rural | Fachada bordada | Campanario y ramitas de lino | Apertura de puerta |
+| Pan y espiga | Comunión | Simbolismo de trigo | Friso horizontal sacramental | Espigas y cáliz ilustrados | Crecimiento de espigas |
+| Jardín de fe | Comunión | Claustro floral | Patio cuadrangular | Mosaico y flores blancas | Recorrido de claustro |
+| Dos anillos | Aniversario | Orfebrería contemporánea | Dos círculos entrelazados | Metal trabajado y grabados | Entrelazado de anillos |
+| Álbum de una vida | Aniversario | Memoria familiar | Línea temporal de álbum | Marcos fotográficos y anotaciones | Despliegue de acordeón |
+| Última página | Graduación | Libro de fin de etapa | Cubierta con lomo tipográfico | Ex libris y cintas | Apertura de libro |
+| Trazo futuro | Graduación | Estudio de diseño | Plano técnico expandido | Trazos de proyecto y escalas | Dibujo de plano |
+| Materia | Corporativo | Exposición de materiales | Muestrario de superficies | Texturas de piedra y metal | Deslizamiento de muestras |
+| Solsticio | Especial | Fiesta del cambio de estación | Reloj solar de sombras | Paisaje estacional ilustrado | Avance de sombra |
+| Máscara de Venecia | Especial | Baile de máscaras | Máscara en proscenio | Filigrana veneciana original | Revelación de máscara |
+
+## Producción y revisión
+
+Cada brief exige paleta, tipografía, assets con licencia/procedencia, portada y micrositio completo, edición de capas, estados y responsive. Evitar emojis como ornamento final. Animación opcional con alternativa estática y prefers-reduced-motion. No reutilizar una composición cambiando colores. Comparar pares por silueta, jerarquía, recursos, narrativa y movimiento; 1.225 pares posibles. Revisar capturas completas y casos editados en ES/EN/PT. Gate 95/100 propuesto en conversación: impacto 25, originalidad 25, composición 15, recursos 10, móvil 10, animación 5, edición 10; requiere además todos los gates técnicos y revisión visual humana. No afirmar superioridad sobre InvitArte sin evidencia directa. El gate anterior 27/30 permanece histórico. No hay puntuaciones reales.
+
+## Cambio de esta revisión
+
+Noir doré y La gran función reciben estudios CSS de composición y ritmo, no recursos artísticos finales. No se agregan pilotos, no se cierra deuda y no se publica. Pendiente render y QA visual de ambos, tipografías y recursos originales, editor avanzado, integración y pruebas completas.
