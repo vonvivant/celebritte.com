@@ -114,3 +114,7 @@ Tarjeta local con foto de portada compartida, marco y encuadre editables, visibi
 
 ## Actualización 0.43.0
 La rueda cromática modifica los colores compartidos por tarjeta y micrositio; no cambia exportación o publicación. Ver 49. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.44.0
+El atlas botánico comparte capas y colores entre tarjeta y micrositio; exportación definitiva e impresión siguen pendientes. Ver 51. Sin nueva prueba Chromium/PHP. NO-GO.

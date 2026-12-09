@@ -135,3 +135,7 @@ Cambio limitado a fotografía y encuadre del Studio local; sin cambios funcional
 
 ## Actualización 0.43.0
 Sin cambios en identidad; historial local no aislado por cuenta. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.44.0
+Sin cambios de identidad ni aislamiento. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.

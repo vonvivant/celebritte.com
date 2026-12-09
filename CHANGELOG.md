@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.44.0 — 2026-12-09
+- Atlas botánico compartido por tarjeta y portada con capas RGB editables, densidades y animaciones finitas.
+- Sintaxis JS comprobada; prueba Playwright preparada, no ejecutada. Sin nuevas bases ni aprobación comercial.
+
+
 ## 0.43.0 — 2026-12-09
 - Rueda cromática, plano de saturación/luminosidad y selección por clic, arrastre o teclado sin sliders; conserva RGB/HEX y 30 recientes.
 - Sin cambio en catálogo, fotos ni aprobación comercial; prueba de navegador ampliada, no ejecutada.

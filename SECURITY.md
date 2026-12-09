@@ -122,3 +122,7 @@ Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 
 
 ## Actualización 0.43.0
 Sin nueva red ni HTML arbitrario; rueda CSS y RGB validado. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.44.0
+SVG fijo por DOM, color validado; sin auditoría nueva. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.

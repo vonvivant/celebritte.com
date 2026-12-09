@@ -145,3 +145,7 @@ Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 
 
 ## Actualización 0.43.0
 Selector de rueda cromática y plano de color, sin sliders; mantener 30 recientes. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.44.0
+Herbario editable por capas, sin nueva aprobación comercial. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.

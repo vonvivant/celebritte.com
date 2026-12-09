@@ -143,3 +143,7 @@ Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 
 
 ## Actualización 0.43.0
 Decisión del usuario: rueda cromática estilo Adobe, no sliders. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.44.0
+Se conserva decisión de rueda cromática sin sliders y tres niveles. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.

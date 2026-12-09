@@ -88,3 +88,7 @@ Cambio limitado a fotografía y encuadre del Studio local; sin cambios funcional
 
 ## Actualización 0.43.0
 Sin cambio funcional en este subsistema; rueda cromática limitada al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 49. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.44.0
+Sin cambio funcional en este subsistema; arte botánico limitado al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 51. Sin nueva prueba Chromium/PHP. NO-GO.

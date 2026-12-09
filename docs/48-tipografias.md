@@ -29,3 +29,7 @@ Sin cambios en este módulo; Studio incorpora encuadre de fotografía por separa
 
 ## Actualización 0.43.0
 Sin cambios en familias tipográficas; el selector de color común se utilizará en futuros controles por elemento. Ver 49. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.44.0
+Se preservan controles tipográficos y catálogo de fuentes; el atlas no añade dependencias tipográficas ni altera títulos. Ver 51. Sin nueva prueba Chromium/PHP. NO-GO.

@@ -131,3 +131,7 @@ Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 
 
 ## Actualización 0.43.0
 Sin integraciones externas. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.44.0
+Sin nuevas integraciones externas. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.

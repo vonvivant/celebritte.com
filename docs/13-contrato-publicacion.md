@@ -128,3 +128,7 @@ Cambio limitado a fotografía y encuadre del Studio local; sin cambios funcional
 
 ## Actualización 0.43.0
 Historial separado del evento; color elegido en estado local. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.44.0
+Sin cambio de publicación; JSON local incluye campos de arte. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.
