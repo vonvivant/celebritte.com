@@ -257,3 +257,9 @@ DT-014 sigue P0: validar los ocho estudios refinados en Chromium, recursos origi
 Cada base tiene tres perfiles: minimalista, intermedio y avanzado. Meta 50 bases únicas y hasta 150 presentaciones, no 150 bases. Studio piloto: selección reversible en estado local, conserva textos, imágenes, paleta y bloques; exportación JSON incluye density y motion. Intermedio por defecto; avanzado añade capas decorativas y animaciones CSS acotadas, con apagado explícito y prefers-reduced-motion. Son prototipos compartidos, no tres direcciones artísticas finales por base. Pendientes: recursos temáticos originales por nivel, coreografía de apertura y scroll, transiciones específicas, tarjeta coherente, QA 36 variantes piloto y 150 finales, rendimiento móvil, accesibilidad y revisión humana. No desplegar.
 
 DT-014/010 siguen P0: validar los tres niveles por base, conservar datos al cambiar, undo/redo, exportación, contraste, movimiento y límites de rendimiento. Sin cierre.
+
+
+## Actualización 0.36.0 — arte temático avanzado
+Los 12 pilotos reciben motivos vectoriales propios de geometría fija y 12 entradas animadas diferenciadas por composición. Se reemplazan los glifos decorativos compartidos por SVG DOM sin markup de usuario; 16 motivos acotados en márgenes, animaciones finitas, sin red. Conserva niveles, controles de ornamento y movimiento reducido. No equivale a ilustración comercial final, apertura cinematográfica, scroll coreografiado ni validación visual. Pendiente Chromium, PHP, contraste, edición, rendimiento y revisión humana; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobados, NO-GO.
+
+DT-014/010: mantener abiertos; verificar 36 combinaciones de piloto, ausencia de solapamiento, apagado de efectos, reduced-motion y coherencia con tarjeta. Sin cierre.

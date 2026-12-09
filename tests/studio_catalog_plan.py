@@ -45,3 +45,13 @@ for level in ('minimal', 'intermediate', 'advanced'):
 assert 'Nivel de detalle' in html and 'prefers-reduced-motion:reduce' in html
 assert 'motion-off' in html and 'detailLayer(state.style)' in html
 print('OK: preset wiring present; browser behavior not established')
+
+# Each pilot composition must have a distinct fixed vector profile and entry keyframe.
+profiles = json.loads(re.search(r'const artProfiles=Object.freeze\((\{[^\n]+\})\);', html).group(1))
+assert len(profiles) == 12
+assert len({p['path'] for p in profiles.values()}) == 12
+assert len({p['name'] for p in profiles.values()}) == 12
+for style, profile in profiles.items():
+    assert '@keyframes motif-' + profile['name'] in html
+    assert '.motion-on.density-advanced.' + style + ' .theme-motif' in html
+print('OK: 12 distinct thematic vector and motion definitions (static only)')
