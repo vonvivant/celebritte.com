@@ -33,3 +33,6 @@ Sin cambios en familias tipográficas; el selector de color común se utilizará
 
 ## Actualización 0.44.0
 Se preservan controles tipográficos y catálogo de fuentes; el atlas no añade dependencias tipográficas ni altera títulos. Ver 51. Sin nueva prueba Chromium/PHP. NO-GO.
+
+## Actualización 0.45.0
+Sin cambios funcionales en este módulo; nuevo arte vectorial en el Studio principal. Ver 52.

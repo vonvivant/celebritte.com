@@ -305,3 +305,6 @@ DT-010/014: validar precisión del círculo/plano, tacto, cancelación de pointe
 Herbario de amor incorpora dos ilustraciones vectoriales proporcionales compartidas por portada y tarjeta, con capas independientes de follaje, flores y destellos, seis campos nuevos de estado, rueda cromática RGB/HEX y 30 recientes. Minimalista sin atlas, intermedia seis ramas/dos flores, avanzada catorce ramas/ocho flores/32 destellos si están habilitados. Animaciones finitas y movimiento reducido. Se conserva fotografía/encuadre y tipografía. El SVG sigue siendo fijo y no permite editar cada pétalo ni posición. Sintaxis JS comprobada; prueba Chromium preparada, no ejecutada. 50 bases objetivo, 12 pilotos, 36 variantes y cero aprobaciones. No desplegar. Ver 51.
 
 DT-010/014: traslado parcial de Herbario al Studio; verificar capas, visibilidad, contraste, móvil, exportación, undo/redo, foto y accesibilidad. Falta geometría editable por elemento, composición de capítulos de la demo y revisión humana; no cerrar P0.
+
+## Actualización 0.45.0
+Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. DT-010/013/014 siguen abiertas: cuatro láminas adicionales, faltan revisión visual, licencias/procedencia, editor de capas, refinamiento tipográfico, recursos restantes, QA y 38 pilotos. Sin cierres ni altas redundantes.

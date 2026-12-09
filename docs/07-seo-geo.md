@@ -149,3 +149,6 @@ Sin nuevas páginas ni indexación. Ver 49. Sin nueva ejecución Chromium/PHP. N
 
 ## Actualización 0.44.0
 Sin nuevas páginas indexables. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.45.0
+Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. No indexar pilotos ni atribuir calidad comercial sin revisión.

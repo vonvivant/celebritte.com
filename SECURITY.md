@@ -126,3 +126,6 @@ Sin nueva red ni HTML arbitrario; rueda CSS y RGB validado. Ver 49. Sin nueva ej
 
 ## Actualización 0.44.0
 SVG fijo por DOM, color validado; sin auditoría nueva. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.45.0
+Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Geometría SVG fija por DOM; sin archivos externos ni SVG arbitrario. No modifica CSP ni seguridad de media.

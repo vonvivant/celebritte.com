@@ -16,3 +16,6 @@ Por pedido del usuario se reemplaza el selector nativo por rueda cromática comp
 
 ## Actualización 0.44.0 — arte botánico editable
 Herbario de amor incorpora dos ilustraciones vectoriales proporcionales compartidas por portada y tarjeta, con capas independientes de follaje, flores y destellos, seis campos nuevos de estado, rueda cromática RGB/HEX y 30 recientes. Minimalista sin atlas, intermedia seis ramas/dos flores, avanzada catorce ramas/ocho flores/32 destellos si están habilitados. Animaciones finitas y movimiento reducido. Se conserva fotografía/encuadre y tipografía. El SVG sigue siendo fijo y no permite editar cada pétalo ni posición. Sintaxis JS comprobada; prueba Chromium preparada, no ejecutada. 50 bases objetivo, 12 pilotos, 36 variantes y cero aprobaciones. No desplegar. Ver 51.
+
+## Actualización 0.45.0
+Sin cambios funcionales en este módulo; nuevo arte vectorial en el Studio principal. Ver 52.

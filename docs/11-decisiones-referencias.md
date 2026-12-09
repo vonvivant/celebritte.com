@@ -147,3 +147,6 @@ Decisión del usuario: rueda cromática estilo Adobe, no sliders. Ver 49. Sin nu
 
 ## Actualización 0.44.0
 Se conserva decisión de rueda cromática sin sliders y tres niveles. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.45.0
+Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Decisión experimental: láminas vectoriales en flujo normal, escala y opacidad discretas; se preserva el atlas de la versión concurrente 0.44.

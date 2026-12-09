@@ -138,3 +138,6 @@ Sin despliegue ni cambio de hosting. Ver 49. Sin nueva ejecución Chromium/PHP. 
 
 ## Actualización 0.44.0
 Sin despliegue ni cambio de hosting. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.45.0
+Avance limitado a ilustraciones del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Gates intactos. Ver 52.

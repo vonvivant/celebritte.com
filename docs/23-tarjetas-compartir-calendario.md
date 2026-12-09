@@ -118,3 +118,6 @@ La rueda cromática modifica los colores compartidos por tarjeta y micrositio; n
 
 ## Actualización 0.44.0
 El atlas botánico comparte capas y colores entre tarjeta y micrositio; exportación definitiva e impresión siguen pendientes. Ver 51. Sin nueva prueba Chromium/PHP. NO-GO.
+
+## Actualización 0.45.0
+Cuatro tarjetas comparten láminas SVG con sus portadas; escala y opacidad editables. No hay exportación gráfica o envío; ver 52.

@@ -154,3 +154,6 @@ HSV para interfaz; RGB HEX canónico en estado y exportación. Ver 49. Sin nueva
 
 ## Actualización 0.44.0
 Capas compartidas por tarjeta y micrositio en estado local; renderer productivo pendiente. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.45.0
+Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Dos campos locales adicionales, artSize y artOpacity; sin migraciones ni almacenamiento productivo.

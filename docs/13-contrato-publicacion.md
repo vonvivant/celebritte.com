@@ -132,3 +132,6 @@ Historial separado del evento; color elegido en estado local. Ver 49. Sin nueva 
 
 ## Actualización 0.44.0
 Sin cambio de publicación; JSON local incluye campos de arte. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.45.0
+Avance limitado a ilustraciones del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Gates intactos. Ver 52.

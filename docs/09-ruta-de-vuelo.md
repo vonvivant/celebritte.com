@@ -154,3 +154,6 @@ Validar rueda, tacto, teclado y accesibilidad antes de producción. Ver 49. Sin 
 
 ## Actualización 0.44.0
 Priorizar revisión artística, contraste y edición por elemento. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.45.0
+Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Prioridad: render real, revisión artística y recursos restantes antes de incrementar inventario.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.45.0 — 2026-12-09
+- Cuatro láminas originales de rosas, art déco, luna/cristales y atlas de viaje, compartidas entre tarjeta y portada, escala y opacidad editables.
+- Se conserva íntegro el avance botánico 0.44. Sintaxis JS y cuatro SVG en DOM simulado comprobados; Playwright preparado, no ejecutado. Sin nuevas bases ni aprobación comercial.
+
 ## 0.44.0 — 2026-12-09
 - Atlas botánico compartido por tarjeta y portada con capas RGB editables, densidades y animaciones finitas.
 - Sintaxis JS comprobada; prueba Playwright preparada, no ejecutada. Sin nuevas bases ni aprobación comercial.

@@ -149,3 +149,6 @@ Selector de rueda cromática y plano de color, sin sliders; mantener 30 reciente
 
 ## Actualización 0.44.0
 Herbario editable por capas, sin nueva aprobación comercial. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.45.0
+Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Cuatro pilotos reciben ilustraciones independientes de texto y foto; se conserva el atlas botánico 0.44.

@@ -139,3 +139,6 @@ Sin cambios en identidad; historial local no aislado por cuenta. Ver 49. Sin nue
 
 ## Actualización 0.44.0
 Sin cambios de identidad ni aislamiento. Ver 51. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.45.0
+Avance limitado a ilustraciones del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Gates intactos. Ver 52.

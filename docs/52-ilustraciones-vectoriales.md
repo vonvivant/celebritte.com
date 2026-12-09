@@ -1,0 +1,11 @@
+# 52 — Ilustraciones vectoriales originales
+
+Versión 0.45.0. Cuatro estudios gráficos originales creados mediante geometría fija SVG DOM en studio/pilot.html. Pétalos de seda: cuatro rosas, pétalos de cuatro capas y trazos finos. Noir doré: abanico, rayos escalonados y rombo. Luna de cristal: creciente, constelación y prismas facetados. Pasaporte al sí: atlas ficticio, curvas, ruta y rosa de los vientos. Se conserva el atlas botánico 0.44 con sus capas y colores, sin superponerle una segunda lámina; otros siete pilotos mantienen sus motivos anteriores.
+
+## Edición
+
+Una misma geometría se reutiliza en tarjeta y portada; el texto y la foto se mantienen independientes. Los controles Escala de ilustración (70/100/125%) y Opacidad de ilustración (40/70/100%) aparecen para las cuatro láminas, con estado local, undo/redo y JSON existente. Intermedio y avanzado las muestran cuando el ornamento está habilitado; minimalista las omite. El tamaño se acota al contenedor; la opacidad y el color de tema no requieren importar SVG. No se implementa edición de nodos, capas libres, recolor independiente, ni nuevos assets fotográficos. Herbario y su demo independiente se conservan.
+
+## Evidencia
+
+Compilación sintáctica del JavaScript posterior a reconciliar el avance concurrente 0.44 aprobada. Se ejecutó la fábrica de SVG con DOM simulado: cuatro árboles con 284, 39, 32 y 34 nodos incluida raíz; se comprobaron opacidad 0.7, escala 1.25 y rechazo de estilos no soportados. Se comprobó estructuralmente que se conservan la función y ambos puntos de uso del atlas botánico. No es render de navegador ni certificación artística. tests/studio_plates.py prepara pruebas Playwright de paridad geométrica, dos tamaños de vista, tres niveles, controles, undo y aislamiento; no ejecutadas. No se reejecutó PHP. Atributos SVG fijos, sin importación de markup ni red. Pendiente revisar contraste, tipografía real, solapamientos, rendimiento y capturas completas de referencia. Gate vigente 27/30, ningún criterio inferior a 4, revisión humana y gates técnicos adicionales. 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Producción NO-GO.
