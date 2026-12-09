@@ -29,3 +29,7 @@ Herbario: 54 objetos estables, desplazamiento X/Y, escala, rotación, opacidad, 
 
 ## Actualización 0.48.0
 Sin cambios funcionales en este módulo; ampliación del inspector vectorial del Studio principal. Ver 55.
+
+
+## Actualización 0.49.0
+Se conserva rueda cromática y 30 colores recientes; arrastrar no altera historial cromático. Ver 56. Sin nueva prueba Chromium/PHP. NO-GO.

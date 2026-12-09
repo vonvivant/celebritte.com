@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.49.0 — 2026-12-09
+- Modo de selección y arrastre directo de objetos botánicos con coordenadas SVG, cancelación y undo por gesto.
+- Conserva 273 objetos editables por inspector; sintaxis y matemática comprobadas; Playwright pendiente.
+
+
 ## 0.48.0 — 2026-12-09
 - Inspector individual de 219 objetos de once láminas: posición, escala, rotación, opacidad, orden, color y visibilidad. Conserva 54 objetos botánicos.
 - Sintaxis JS, 11 estilos en DOM simulado y componente aislado en Chromium comprobados. Suite de Studio completa pendiente; sin nuevas bases ni aprobación comercial.

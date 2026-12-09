@@ -16,3 +16,7 @@ Herbario: 54 objetos estables, desplazamiento X/Y, escala, rotación, opacidad, 
 
 ## Actualización 0.48.0
 Se conserva el inspector de 54 objetos botánicos; el inspector vectorial adicional no modifica Herbario. Ver 55.
+
+
+## Actualización 0.49.0
+El atlas admite arrastre local acotado en modo explícito; se conservan capas y colores. Ver 56. Sin nueva prueba Chromium/PHP. NO-GO.

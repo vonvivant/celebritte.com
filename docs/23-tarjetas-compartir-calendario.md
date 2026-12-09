@@ -131,3 +131,7 @@ Los objetos de Herbario comparten overrides en tarjeta y micrositio; impresión 
 
 ## Actualización 0.48.0
 Tarjetas y portadas comparten overrides de 219 objetos de once ilustraciones; no se añade exportación gráfica, QR ni envío. Ver 55.
+
+
+## Actualización 0.49.0
+El arrastre actualiza offsets compartidos por tarjeta y micrositio; selección y modo de edición no se exportan. Ver 56. Sin nueva prueba Chromium/PHP. NO-GO.

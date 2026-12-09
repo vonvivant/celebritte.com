@@ -162,3 +162,7 @@ Herbario editable por objeto; se preservan doce pilotos con arte temático. Ver 
 
 ## Actualización 0.48.0
 Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Doce pilotos con edición de objetos: 219 grupos/trazos en once láminas y 54 objetos botánicos previos; no se añade inventario.
+
+
+## Actualización 0.49.0
+Herbario admite arrastre directo en tarjeta y portada; no aumenta catálogo. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.

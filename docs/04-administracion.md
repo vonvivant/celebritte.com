@@ -157,3 +157,7 @@ Sin cambio administrativo. Ver 54. Sin nueva ejecución Chromium/PHP. NO-GO.
 
 ## Actualización 0.48.0
 Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Sin cambio de permisos o aprobación.
+
+
+## Actualización 0.49.0
+Sin cambio administrativo. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.

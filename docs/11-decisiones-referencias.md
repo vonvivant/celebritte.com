@@ -160,3 +160,7 @@ Se conserva rueda cromática y tres niveles. Ver 54. Sin nueva ejecución Chromi
 
 ## Actualización 0.48.0
 Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Se eligió granularidad de hijo raíz (grupo/trazo); no todos los pétalos/nodos internos. Transformación alrededor de caja del objeto. Sin arrastre libre ni animación por objeto de estas once láminas.
+
+
+## Actualización 0.49.0
+Decisión: modo explícito de edición, conserva rueda y tres niveles. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.

@@ -46,3 +46,7 @@ Se conservan controles tipográficos y catálogo; no se modifica instalación de
 
 ## Actualización 0.48.0
 Sin cambios funcionales en este módulo; ampliación del inspector vectorial del Studio principal. Ver 55.
+
+
+## Actualización 0.49.0
+Sin cambio funcional en este subsistema; edición directa limitada al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 56. Sin nueva prueba Chromium/PHP. NO-GO.

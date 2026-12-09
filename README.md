@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.48.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
+**Versión 0.49.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -62,6 +62,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Colección vectorial](docs/53-coleccion-vectorial.md)
 - [Inspector de objetos botánicos](docs/54-objetos-botanicos.md)
 - [Objetos vectoriales](docs/55-objetos-vectoriales.md)
+- [Edición directa en lienzo](docs/56-edicion-lienzo.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -226,3 +227,7 @@ Herbario: 54 objetos estables, desplazamiento X/Y, escala, rotación, opacidad, 
 
 ## Actualización 0.48.0
 Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Ver docs/55-objetos-vectoriales.md. NO-GO.
+
+
+## Actualización 0.49.0 — edición directa en lienzo
+Herbario incorpora modo explícito Mover ornamentos, selección en el SVG y arrastre de ramas/flores/destellos visibles, indicador de selección y sincronización del inspector. Coordenadas locales por matriz inversa (incluido lado derecho reflejado), límites existentes, borrador visual y un commit de undo por gesto completado; Escape/cancelación revierte, edición no exporta selección. El modo suspende animación del atlas y no afecta apertura ni foto; se desactiva en minimalista o sin ornamento. Se conserva el inspector de 219 objetos de once láminas y 54 botánicos (273 total). Arrastre sólo botánico; tiradores de escala/rotación, teclado directo y otros estilos pendientes. Sintaxis y matemática comprobadas; nueva prueba Playwright preparada, no ejecutada. 50 bases objetivo, 12 pilotos, 38 pendientes, cero aprobadas. Ver 56. NO-GO.

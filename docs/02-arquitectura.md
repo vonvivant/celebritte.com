@@ -167,3 +167,7 @@ Overrides locales por ID compartidos por tarjeta y micrositio; renderer producti
 
 ## Actualización 0.48.0
 Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Estado plateObjects separado por estilo e identificador estable; overrides locales, sin migración ni persistencia productiva.
+
+
+## Actualización 0.49.0
+Borrador de gesto en DOM, estado confirmado una vez por gesto, selección efímera. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.

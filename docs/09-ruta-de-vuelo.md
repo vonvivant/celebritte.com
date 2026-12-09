@@ -167,3 +167,7 @@ Priorizar QA del inspector, contraste y móvil. Ver 54. Sin nueva ejecución Chr
 
 ## Actualización 0.48.0
 Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Priorizar validación integral del Studio, QA artístico y 38 bases restantes.
+
+
+## Actualización 0.49.0
+Validar arrastre, tacto, foco, cancelación y ampliar a otros estilos. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.

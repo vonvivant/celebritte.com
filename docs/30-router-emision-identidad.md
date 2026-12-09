@@ -105,3 +105,7 @@ Sin cambio funcional en este subsistema; inspector botánico limitado al Studio 
 
 ## Actualización 0.48.0
 Cambio limitado al inspector vectorial del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Gates intactos. Ver 55.
+
+
+## Actualización 0.49.0
+Sin cambio funcional en este subsistema; edición directa limitada al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 56. Sin nueva prueba Chromium/PHP. NO-GO.

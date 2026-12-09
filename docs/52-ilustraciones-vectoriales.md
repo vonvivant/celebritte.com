@@ -19,3 +19,7 @@ Herbario: 54 objetos estables, desplazamiento X/Y, escala, rotación, opacidad, 
 
 ## Actualización 0.48.0
 Once láminas disponen de inspector de 219 objetos raíz editables, compartidos entre tarjeta y portada. Se preserva Herbario. DOM simulado y componente aislado Chromium comprobados; integración completa y evaluación artística pendientes. 12/50 pilotos, 0 aprobados. Ver 55.
+
+
+## Actualización 0.49.0
+Sin cambio funcional en este subsistema; edición directa limitada al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 56. Sin nueva prueba Chromium/PHP. NO-GO.

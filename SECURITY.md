@@ -139,3 +139,7 @@ IDs fijos, límites y RGB validado; sin SVG arbitrario. Ver 54. Sin nueva ejecuc
 
 ## Actualización 0.48.0
 Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Geometría fija, transformaciones numéricas acotadas y color HEX validado; sin entrada de SVG arbitrario.
+
+
+## Actualización 0.49.0
+Modo de edición local y offsets acotados; sin nuevos datos arbitrarios. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.
