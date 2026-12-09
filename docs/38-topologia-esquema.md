@@ -45,3 +45,6 @@ SchemaSecurity añade inventario de objetos visibles y contrato de grants de log
 
 ## Actualización 0.30.0
 Laboratorio prepare y exercise invocan el auditor topológico real; no se ejecutaron contra MariaDB. El contrato y los fixtures anteriores no cambian; revisar compatibilidad de metadatos en la primera ejecución autorizada.
+
+## Actualización 0.32.0
+Sin cambios al auditor de topología; no reejecutado en esta intervención de diseño.

@@ -56,3 +56,6 @@ Router y emisor intactos. Auditoría de seguridad no se ejecuta por solicitud; n
 
 ## Actualización 0.30.0
 Sin cambios al router/emisor. Laboratorio separado de entrada HTTP, sin habilitación o prueba de FPM.
+
+## Actualización 0.32.0
+Sin cambios al router/emisor; no se habilita runtime.

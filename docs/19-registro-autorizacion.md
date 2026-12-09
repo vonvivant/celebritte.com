@@ -94,3 +94,6 @@ El contrato de grants de login/logout no permite insertar usuarios, workspaces, 
 
 ## Actualización 0.30.0
 El laboratorio inserta una cuenta verificada sintética mediante cuenta fixture; no prueba Registration/PdoRegistrationStore ni autorización A/B. Registro real y permisos persistentes siguen pendientes.
+
+## Actualización 0.32.0
+El editor refinado sigue anónimo y local; no implementa registro o autorización de borradores.

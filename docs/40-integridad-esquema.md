@@ -33,3 +33,6 @@ Nuevo auditor independiente de objetos y grants de login/logout. Comprueba varia
 
 ## Actualización 0.30.0
 Laboratorio integra auditoría de CHECK y ledger y prevé una prueba negativa de CHECK de sessions con rollback. No se ejecutó contra el motor ni se acreditó enforcement de identity_tokens.
+
+## Actualización 0.32.0
+Sin cambios a CHECK o ledger; 001 intacta.

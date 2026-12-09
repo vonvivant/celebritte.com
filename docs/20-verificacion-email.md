@@ -100,3 +100,6 @@ La cuenta candidata de login/logout no accede a identity_tokens ni actualiza use
 
 ## Actualización 0.30.0
 La cuenta de prueba se siembra ya verificada exclusivamente en laboratorio. No se valida emisión/consumo de tokens ni SMTP.
+
+## Actualización 0.32.0
+Sin cambios a verificación o SMTP. El prototipo no envía mensajes.

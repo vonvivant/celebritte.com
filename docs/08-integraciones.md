@@ -99,3 +99,6 @@ Laboratorio no envía correo ni llama proveedores; cuenta sintética example.inv
 
 ## Actualización 0.31.0
 Bloques RSVP, deseos, galería, cronograma y regalos son demostraciones locales, sin correo, cobros, mapas, calendario, Remember, música o proveedores. No generan efectos reales. Integraciones completas pendientes.
+
+## Actualización 0.32.0
+Benchmark funcional incluye música, galería, calendario, mapa, RSVP, cronograma y secciones temáticas; implementar capacidades sin copiar fuentes o pagos de terceros. Integraciones aún pendientes.

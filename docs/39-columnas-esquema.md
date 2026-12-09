@@ -36,3 +36,6 @@ La auditoría de seguridad complementa los contratos de columnas e índices, sin
 
 ## Actualización 0.30.0
 Laboratorio incluye auditoría de columnas e índices previa al ejercicio; no acredita aún representaciones de MariaDB ni formas implícitas de índices. Sin cambios de contrato.
+
+## Actualización 0.32.0
+Sin cambios al auditor de columnas/índices; MariaDB real pendiente.

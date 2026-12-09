@@ -24,3 +24,6 @@ Sin cambios al despacho privado o factory. El contrato candidato de login requie
 
 ## Actualización 0.30.0
 Sin cambios a IdentityEntry ni su factory. Laboratorio de persistencia preparado, no integra el dispatcher habilitado real.
+
+## Actualización 0.32.0
+Sin cambios al despacho privado o factory.

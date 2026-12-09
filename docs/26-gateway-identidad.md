@@ -77,3 +77,6 @@ Auditor de seguridad separado del gateway y factory. El contrato candidato cubre
 
 ## Actualización 0.30.0
 Laboratorio de servicio/DB separado del gateway, no activa rutas. Integración de despacho privado con factory real sigue pendiente.
+
+## Actualización 0.32.0
+Refinamiento local de Studio independiente del gateway; ninguna ruta nueva.

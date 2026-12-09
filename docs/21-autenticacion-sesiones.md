@@ -83,3 +83,6 @@ Se propone cuenta dedicada local con SELECT users y SELECT/INSERT/UPDATE session
 
 ## Actualización 0.30.0
 exercise está preparado para usar PasswordSession y PdoPasswordSessionStore reales con cuenta dedicada: contraseña errónea, login, resolución, digest, TTL 12h y logout repetido. No ejecutado en motor; sin concurrencia, idle o navegador.
+
+## Actualización 0.32.0
+Sin cambios a sesiones ni autenticación. El prototipo no carga identidad.

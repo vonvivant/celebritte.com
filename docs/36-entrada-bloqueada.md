@@ -48,3 +48,6 @@ public/index.php y .htaccess permanecen intactos. El laboratorio no tiene vía d
 
 ## Actualización 0.31.0
 Studio piloto se almacena fuera de public/. No modifica el front controller, .htaccess o inventario de release bloqueado; no habilitar rutas mediante este archivo.
+
+## Actualización 0.32.0
+El piloto sigue fuera de public/; el punto de entrada permanece bloqueado e intacto.

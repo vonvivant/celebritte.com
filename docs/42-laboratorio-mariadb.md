@@ -40,3 +40,6 @@ Con un entorno aislado autorizado, ejecutar las dos fases y revisar metadatos, v
 
 ## Actualización 0.31.0
 Avance de catálogo independiente del laboratorio MariaDB. No se ejecutaron prepare/exercise ni se modificó la migración. Los gates F0/F1 permanecen abiertos.
+
+## Actualización 0.32.0
+No se ejecutó prepare/exercise. El refinamiento visual no cierra los gates de motor.

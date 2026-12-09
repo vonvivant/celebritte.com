@@ -122,3 +122,6 @@ Se preparan pruebas reales negativas de UPDATE users y SELECT identity_tokens co
 
 ## Actualización 0.31.0
 Demo offline, no fetch, no formulario real, texto por textContent y CSS con controles fijos. CSP prototipo permite inline y sólo img data; no autorizarla para producción. Archivos locales sólo MIME permitido y 512 KiB, sin validación de contenido/EXIF/decodificación robusta; no upload. JSON exporta estado e imágenes, no se importa. Faltan XSS/URL/media, contraste, límites globales, autorización y pruebas A/B; no publicar.
+
+## Actualización 0.32.0
+Los ornamentos fijos no aceptan SVG arbitrario. Visibilidad en estado local, sin red ni side effects. No equivale a validación de media, CSP de producción, WCAG o autorización. Gate técnico permanece.

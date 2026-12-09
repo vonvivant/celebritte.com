@@ -49,3 +49,6 @@ Requiere Python, Playwright y Chromium para el segundo comando. Suite de inventa
 ## Ruta y gates
 
 DT-010/013/014 avanzan, siguen abiertos; DT-012/015/018/032 y panel DT-057/058/059 pendientes. Sin cambios a 001 ni front controller, MariaDB y hosting sin validar. Siguiente hito: 40 bases, evolucionar modelo y renderer a componentes reutilizables y ampliar edición y controles de seguridad. Antes de lanzamiento: 310 aprobadas (edición completa, diferenciación real, licencias, SEO, ES/EN/PT, responsive 320–1440, accesibilidad, pruebas de seguridad y publicación). Estado producción NO-GO.
+
+## Actualización 0.32.0
+0.32.0: se refinaron cuatro bases existentes, con SVG original y visible/oculta en botánica/floral. El inventario no cambia: 12 pilotos, 298 por crear, 0 aprobados comercialmente. Nuevo estándar de calidad 44 y prueba studio_art_direction.py aprobada, 24 vistas. No se alcanzó hito 40, por prioridad explícita de calidad visual.

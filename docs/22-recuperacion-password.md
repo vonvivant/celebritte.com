@@ -84,3 +84,6 @@ Contrato de login/logout no habilita reset; recuperación necesita permisos expl
 
 ## Actualización 0.30.0
 Sin cambios a reset; el ensayo de sesiones no prueba recuperación, consumo de tokens o revocación de todas las sesiones.
+
+## Actualización 0.32.0
+Sin cambios a recuperación de contraseña o entrega de tokens.

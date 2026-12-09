@@ -36,3 +36,6 @@ Validar formatos de metadatos y SHOW GRANTS en MariaDB real; comprobar visibilid
 
 ## Actualización 0.30.0
 exercise integra auditor de objetos y grants, más dos pruebas negativas de privilegios de login y FK/CHECK sobre sessions. Sigue pendiente comprobar visibilidad, roles efectivos, códigos de error y suficiencia en MariaDB real. Ver 42.
+
+## Actualización 0.32.0
+Sin cambios a auditoría de privilegios y objetos; gates reales pendientes.

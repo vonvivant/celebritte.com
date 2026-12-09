@@ -118,3 +118,6 @@ MariaDbLab contiene barreras puras y scripts/mariadb-lab.php orquesta migración
 
 ## Actualización 0.31.0
 Studio piloto aislado en studio/pilot.html (HTML/CSS/JS nativo autocontenido, estado versionado schemaVersion 1 en memoria, render con DOM y registro fijo de tipos). No reemplaza decisión de arquitectura del Studio React/TS y SSR productivo; extraer modelo, renderer y validación compartida al evolucionar. Catálogo plan JSON separado de public/; sin DB ni rutas. Ver 43.
+
+## Actualización 0.32.0
+Refinamiento CSS de cuatro composiciones y SVG fijo por DOM en dos, estado ornament visible/oculto y etiquetas accesibles. No cambia arquitectura productiva ni persistencia. Mantener renderer y edición desacoplados de recursos artísticos.

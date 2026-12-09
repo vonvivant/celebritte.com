@@ -102,3 +102,6 @@ No ejecutar laboratorio mutante en producción ni en base de hosting existente. 
 
 ## Actualización 0.31.0
 studio/ y tests/ permanecen fuera de public/. Prototipo se abre localmente; no copiar a public_html ni ampliar inventario de release bloqueado. PHP-FPM, MariaDB, TLS, build y servidor reales continúan pendientes.
+
+## Actualización 0.32.0
+Studio refinado sigue fuera de public/; no cambiar inventario de release ni publicar demo. Sin cambios de servidor.

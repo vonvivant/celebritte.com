@@ -59,3 +59,6 @@ El auditor usa configuraciones DatabaseConfig distintas para auditoría y login,
 
 ## Actualización 0.30.0
 Laboratorio reutiliza DatabaseConfig y carga de identidad fija, no aprovisiona secretos de runtime ni invoca IdentityBootstrap. Configuraciones separadas de migración, fixture y login; sin ejecución real.
+
+## Actualización 0.32.0
+Sin cambios a bootstrap o configuración privada; Studio local no los carga.

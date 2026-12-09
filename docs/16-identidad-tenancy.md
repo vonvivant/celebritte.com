@@ -103,3 +103,6 @@ Laboratorio prevé comprobar FK y CHECK en sessions, login/logout real y digest 
 
 ## Actualización 0.31.0
 Prototipo sin usuario o workspace, no guarda borradores ni concede acceso. Futuro Studio requiere actor, autorización A/B, revisión CAS y persistencia segura.
+
+## Actualización 0.32.0
+Cambios visuales locales sin usuario/workspace; no añaden persistencia, autorización ni roles.

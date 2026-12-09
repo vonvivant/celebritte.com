@@ -60,3 +60,6 @@ Sin cambios al fixture HTTP ni reejecución de escenarios. Grants sintéticos no
 
 ## Actualización 0.30.0
 El nuevo ensayo MariaDB es CLI, no modifica ni reejecuta el smoke HTTP. Ambos son complementarios; sigue pendiente integrar sesión real al flujo de red.
+
+## Actualización 0.32.0
+Sin cambios al laboratorio HTTP; prueba de Studio es Chromium con HTML local, no tráfico HTTP de autenticación.

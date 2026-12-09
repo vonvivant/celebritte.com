@@ -90,3 +90,6 @@ Laboratorio CLI mutante exclusivamente para servidor aislado, esquema desechable
 
 ## Actualización 0.31.0
 Studio piloto fuera de public/, demo local sin red, cuenta, almacenamiento persistente o efectos de RSVP/deseos. CSP local restrictiva (script/style inline sólo prototipo), textContent para textos, imágenes locales JPG/PNG/WebP por MIME y tamaño <=512 KiB; no subir a servidor ni considerar validador de contenido real. Export JSON puede incluir imágenes y texto del usuario: conservar privado. No importar JSON no validado. Editor/renderer productivos requieren esquema validado servidor, CSP sin unsafe-inline, autorización y media segura. Ver 43.
+
+## Actualización 0.32.0
+Ornamentos SVG construidos por DOM a partir de geometría fija, sin markup de usuario ni red. Se mantienen las restricciones del piloto; no habilitar upload SVG ni reutilizar CSP experimental en producción. Falta auditoría de seguridad integral y a11y.

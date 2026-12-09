@@ -82,3 +82,6 @@ Sin cambios a Sharing. El laboratorio no publica tarjetas, calendarios, enlaces 
 
 ## Actualización 0.31.0
 12 pilotos son páginas de invitación web, no tarjetas exportadas. JSON de estado no es tarjeta ni PDF/ICS/QR. Mantener prestaciones de tarjetas físicas/digitales editables y calendarios como requisito separado.
+
+## Actualización 0.32.0
+La dirección artística de invitaciones web no acredita tarjetas físicas/digitales, QR o calendario; mantenerlos como entregables editables separados.

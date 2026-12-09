@@ -239,3 +239,6 @@ DT-023/027/028/029/030 avanzan con laboratorio reproducible preparado y 80 prueb
 
 ## Actualización 0.31.0
 DT-010/013/014 avanzan con primer editor piloto y 12 diseños renderizados; 298 por crear y 310 por aprobar. DT-010: pendiente schema cliente/servidor, renderer/edición completa, undo/redo persistente, media (validación real, límites, EXIF, licencia), a11y, XSS y autorización. DT-013: demo anónima pública aislada, cuotas y no efectos. DT-014: 310 base originales, QA por idioma/dispositivo, licencias y fichas. DT-012/015/018 pendientes SEO, integraciones, ES/EN/PT. DT-032 borradores persistidos y DT-057/058/059 panel pendientes. Gates MariaDB y hosting no cerrados, DT-001 rama sin protección. Total 61 tareas registradas, sin alta redundante ni cierres P0. Ver 43.
+
+## Actualización 0.32.0
+DT-010/013/014 avanzan con cuatro refinamientos y prueba de ornamentos, no cierran. Exigir comparación visual real de referencias, revisión humana por base, recursos originales/licenciados, editor completo (incluidos ornamentos y capas), a11y, animaciones y responsive, i18n y módulos reales. 12 pilotos, 298 por crear, 310 por aprobar. DT-012/015/018/032 y panel DT-057/058/059 abiertos; 61 tareas, sin alta redundante. Gates DB/hosting y protección de rama pendientes.

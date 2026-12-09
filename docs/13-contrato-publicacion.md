@@ -96,3 +96,6 @@ Laboratorio comprueba esquema inicial y sesión, no publicación, derechos, gran
 
 ## Actualización 0.31.0
 El piloto sólo renderiza invitación ficticia local, no crea ni cambia revisión publicada, visibilidad, grants o derechos. No sustituye Policy ni autorización.
+
+## Actualización 0.32.0
+Mejoras visuales no alteran Policy, grants, derechos o publicación; demo local sigue sin efectos reales.

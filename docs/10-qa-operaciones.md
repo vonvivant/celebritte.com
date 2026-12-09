@@ -101,3 +101,6 @@ Evidencia 0.22.0: PHP CLI 8.4.24 y Python 3 estándar, lint del fixture y Identi
 
 ## Actualización 0.31.0
 0.31.0: python tests/studio_catalog_plan.py aprobó 35 familias, suma 310, 12 IDs coincidentes, 298 pendientes y 0 aprobados; python tests/studio_pilot.py aprobó 12 composiciones y 24 vistas, edición segura de texto literal, tema, reordenar, agregar/duplicar/eliminar, undo/redo, RSVP sin efecto, imágenes permitidas/rechazo SVG, export JSON, sin requests externas ni errores JS, viewport 320px. Chromium 144.0.7559.96 y Playwright; carga del HTML en memoria (file:// bloqueado por política del entorno), no prueba despliegue ni otros navegadores. Revisión visual puntual del primer piloto. 6.390 aserciones PHP históricas no reejecutadas; no sumarlas a pruebas Studio. Los cuatro blobs cotejados. Sin aprobación comercial.
+
+## Actualización 0.32.0
+0.32.0: python3 tests/studio_art_direction.py aprobado en Chromium local, 12 pilotos, 24 previews, texto y ornamentos editables, undo, 320px, sin JS errors/red externa. Se corrigió nombre accesible del selector tras fallo de localización. Capturas de portada de cuatro bases; sin QA artístico completo, paridad comercial ni corrida integral anterior. 6.390 PHP históricas no reejecutadas. HTML y test cotejados.

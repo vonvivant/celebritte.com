@@ -1,0 +1,27 @@
+# 44 — Dirección artística y gate de calidad del catálogo
+
+Estado 0.32.0, 2026-12-09. Por pedido explícito del usuario, la calidad visual prevalece sobre la velocidad de producir 310 bases. Objetivo: igualar o superar el acabado de las referencias comerciales originales; no copiar sus recursos, marcas, textos, layouts exactos o código.
+
+## Benchmark
+
+Referencias aportadas por el usuario: InvitArte Greenery Premium (https://invitarteonline.com.ar/greenerypremium), Salvia, Esencia, Pasaporte y Magnolia. Catálogo público: https://tienda.invitarteonline.com.ar/invitaciones-boda. Se pudo recuperar información comercial y funcional de las fichas; la demo Greenery Premium no devolvió contenido visual renderizado en esta intervención. Falta comparación visual directa de las cinco demos en móvil y escritorio. No afirmar paridad o superioridad hasta realizarla. Las capturas conceptuales previas de Celebritte son referencias internas, no producto implementado.
+
+## Criterio obligatorio para las 310
+
+Cada base debe tener dirección artística propia: concepto, composición de portada, tipografía, proporciones, ritmo de secciones, ilustraciones o fotografías, iconografía, microinteracciones y diseño de cierre. No contar cambios de colores, textos, idioma, duplicados ni simple reordenamiento como bases nuevas. No mezclar panel del editor con la invitación de invitados. Diseñar móvil primero y adaptar de verdad a desktop. No repetir una cuadrícula de tarjetas genéricas en todas las familias. Crear recursos originales o con licencia verificable y registrar procedencia; no reutilizar assets de competidores. Control de edición sobre todos los elementos relevantes, incluidos ornamentos, imágenes, fondos, escalas, tipografías, posiciones, colores y visibilidad; no aplanar la invitación en una sola imagen. Animaciones opcionales con prefers-reduced-motion, contraste WCAG AA y navegación por teclado; música opcional con control explícito. Cronograma, mapa, cuenta regresiva, RSVP, deseos, wishlist y calendario deben funcionar cuando se habiliten; objetivos privados informativos, sin cobros.
+
+## Gate propuesto de aprobación
+
+Revisar cada base contra seis dimensiones (0–5): originalidad, composición/ritmo, jerarquía tipográfica, recursos visuales, responsive/accesibilidad y editabilidad. Umbral propuesto: 27/30, ningún criterio inferior a 4. Es un criterio interno provisional, no una certificación ni puntuación obtenida. Exigir capturas completas a 320/390/768/1440 px, casos de texto largo ES/EN/PT, con/sin foto, variaciones editadas, contraste y comportamiento real de bloques. Exigir revisión humana del acabado comparado con referencias comerciales. Ningún piloto obtiene estado aprobado sólo por pasar pruebas DOM. Mantener inventario de aprobado separado de piloto.
+
+## Implementación 0.32.0
+
+Se refinaron Herbario de amor, Pétalos de seda, Blanco editorial y Pasaporte al sí: portadas más amplias, líneas y geometrías propias, ritmos de secciones diferenciados, CTA RSVP visualmente integrado. En botánico y floral se incorporaron ilustraciones vectoriales propias mediante DOM SVG fijo (no markup de usuario), ligadas a colores del tema y control Visible/Oculta con undo/redo y estado exportable. Se añadieron nombres accesibles explícitos a los campos. No se implementó edición de nodos SVG, fotografía curada, animaciones, módulos funcionales completos ni nuevos diseños en esta revisión. Mantener separados los 12 pilotos actuales de 298 bases por crear, 0 aprobadas comercialmente. No se alcanzó el hito de 40: se priorizó calidad por instrucción del usuario.
+
+## Evidencia
+
+python3 tests/studio_art_direction.py: aprobado en Chromium local mediante carga HTML en memoria; 12 pilotos y 24 comprobaciones de preview móvil/escritorio, título editable y undo, SVG visible/oculto y undo, pétalos vectoriales, ausencia de ornamentos en viaje, viewport 320px, sin errores JS ni solicitudes HTTP externas. Se generaron capturas de portada de las cuatro bases refinadas; no una revisión visual de todas las páginas completas ni certificación de accesibilidad. El primer intento de localizar el selector por nombre accesible falló; se corrigió con aria-label explícito y la prueba pasó. No se reejecutaron suite completa previa de Studio ni 6.390 aserciones PHP históricas. Cotejar hashes de HTML y prueba antes de publicar. Prototipo fuera de public/, sin backend ni despliegue. DT-010/013/014 permanecen abiertas; 61 tareas existentes, sin alta redundante.
+
+## Ruta
+
+Refinar las 12 bases hasta obtener evidencia artística y funcional suficiente antes de acelerar lotes de 40/100/210/310. Reutilizar componentes técnicos sin repetir dirección artística. Faltan recursos licenciados/originales de alta calidad, editor avanzado, i18n, persistencia, seguridad, QA multi-navegador y revisión visual humana. Mantener gates de identidad/MariaDB/hosting y requisitos del panel. Producción NO-GO.

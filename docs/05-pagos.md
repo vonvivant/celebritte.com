@@ -98,3 +98,6 @@ Sin cambios a Mercado Pago, billing o goals informativos. Laboratorio de identid
 
 ## Actualización 0.31.0
 Studio piloto permite editar gratuitamente sin cuenta ni pago; no crea orden, derechos, publicación o cobros. Mantener billing separado del editor, tarjetas y goals.
+
+## Actualización 0.32.0
+Sin cambios de billing. Calidad visual exigida para los 310 diseños; objetivos económicos del panel siguen informativos, sin pagos.

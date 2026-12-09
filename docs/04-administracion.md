@@ -108,3 +108,6 @@ Laboratorio exclusivo de operaciones CLI; no panel administrativo ni del organiz
 
 ## Actualización 0.31.0
 Plan de catálogo distingue familias y cupos objetivo, pilotos y aprobados (0). No existe CRUD de catálogo administrativo ni publicación de plantillas por rol; futuros permisos, versionado, aprobación, licencias y auditoría deben controlar el contador comercial.
+
+## Actualización 0.32.0
+Aprobación comercial de catálogo requiere evidencia visual humana por base, diferenciación, recursos licenciados y QA; no incrementar contador al refinar una plantilla. Estado 12 pilotos, 0 aprobados.

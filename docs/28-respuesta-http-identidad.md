@@ -65,3 +65,6 @@ Sin cambios en respuestas HTTP; auditor exclusivamente CLI. No revelar grants, v
 
 ## Actualización 0.30.0
 Sin cambios a respuestas HTTP. Laboratorio MariaDB ejercita persistencia directamente, no emite cookies ni respuestas.
+
+## Actualización 0.32.0
+Sin cambios al contrato HTTP de identidad; el piloto no emite cookies.

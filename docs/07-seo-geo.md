@@ -113,3 +113,6 @@ Sin cambios a SEO o sitemap. Scripts y fixtures de laboratorio fuera de webroot;
 
 ## Actualización 0.31.0
 Los 12 pilotos no generan páginas públicas ni fichas SEO; no indexar fixtures. Inventario de familias y slugs sirve para futura estrategia 310 fichas originales, canonical, OG, previews y traducciones revisadas. Mantener SSR y contenido diferencial como gate, no generar landings delgadas.
+
+## Actualización 0.32.0
+Mantener fichas SEO/GEO originales sólo para diseños con identidad propia y contenido real, capturas revisadas y ES/EN/PT; no publicar 310 fichas de baja calidad ni indexar pilotos.

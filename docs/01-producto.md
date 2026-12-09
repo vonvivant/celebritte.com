@@ -113,3 +113,6 @@ Laboratorio interno de identidad preparado, sin nueva interfaz ni prestación co
 
 ## Actualización 0.31.0
 Primer lote de 12 pilotos editables de invitación ficticia y selector de composición, sin registro, pago o publicación. Demo local sin efectos; no equivale a editor comercial gratuito persistente. 298 diseños por crear y 310 aún por aprobar. Se mantienen modelo comercial y panel.
+
+## Actualización 0.32.0
+Referencias de calidad mínimas: Greenery Premium, Salvia, Esencia, Pasaporte y Magnolia de InvitArte, sin copiar. Los 310 diseños deben competir por acabado real; cuatro pilotos refinados, no nuevos diseños ni aprobación comercial.

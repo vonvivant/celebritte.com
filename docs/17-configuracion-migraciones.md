@@ -107,3 +107,6 @@ CLI de seguridad usa dos DatabaseConfig privadas, misma conexión objetivo lógi
 
 ## Actualización 0.30.0
 prepare reutiliza DatabaseConfig y MigrationRunner con bytes fijados de 001, exige esquema vacío y audita resultado; exercise exige aplicación sin filas y cuentas separadas. No modificar 001, ni lanzar sobre producción. Ver 42.
+
+## Actualización 0.32.0
+Revisión 0.32.0: avance de Studio exclusivamente local; configuración privada y migración 001 sin cambios.

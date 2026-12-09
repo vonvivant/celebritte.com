@@ -111,3 +111,6 @@ Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y n
 
 ## Actualización 0.31.0
 0.31.0: anticipar catálogo y demo local sin esperar MariaDB; 12 composiciones originales CSS, datos ficticios y fuentes del sistema sin assets remotos. No contar pilotos como aprobados ni variantes cromáticas como diseños nuevos. Prototipo HTML/CSS/JS nativo fuera de public/, no reemplaza decisión React/TS/SSR productiva. Manifest distingue meta, piloto y aprobado; hito 40 posterior.
+
+## Actualización 0.32.0
+Se establece benchmark Greenery Premium, Salvia, Esencia, Pasaporte, Magnolia. No se pudo inspeccionar visualmente la demo en vivo con el acceso actual; fichas comerciales sí recuperadas. Prioridad calidad sobre cantidad. Umbral artístico propuesto 27/30 sin criterio <4, revisión humana obligatoria y no certificada. Ver 44.

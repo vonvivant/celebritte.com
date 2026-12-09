@@ -112,3 +112,6 @@ Auditor de seguridad separado del ejecutor. No crea ni altera objetos, ni conced
 
 ## Actualización 0.30.0
 prepare invoca el ejecutor real sólo en esquema desechable nuevo y comprueba segunda ejecución idempotente tras éxito confirmado. No se ejecutó contra MariaDB. No reintentar tras fallo o commit ambiguo ni usar producción.
+
+## Actualización 0.32.0
+Sin cambios de ejecutor ni nueva evidencia de MariaDB; gate de migraciones permanece abierto.

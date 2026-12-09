@@ -70,3 +70,6 @@ Sin cambios al panel ni GoalProgress. RSVP, mensajes, buenos deseos, emails, age
 
 ## Actualización 0.31.0
 El editor piloto incluye bloques visuales de agenda, RSVP, deseos y wishlist sin efectos externos. No sustituye panel, bandeja, metas, correos, autorización o persistencia. Se mantienen objetivos informativos sin pagos.
+
+## Actualización 0.32.0
+La mejora de invitaciones no equivale a panel del organizador. Se mantienen RSVP, mensajes, deseos, notificaciones por email, cronograma, wishlist y goals informativos sin pagos; persistencia y autorización pendientes.

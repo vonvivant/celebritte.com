@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.31.0 — 2026-12-08. Fundaciones parciales. No desplegable.**
+**Versión 0.32.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -50,6 +50,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Auditoría de seguridad del esquema](docs/41-seguridad-esquema.md)
 - [Laboratorio MariaDB](docs/42-laboratorio-mariadb.md)
 - [Studio y 12 pilotos](docs/43-studio-pilotos.md)
+- [Dirección artística](docs/44-direccion-artistica.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -153,3 +154,6 @@ F0/F1: laboratorio MariaDB en dos etapas (prepare y exercise) para un esquema de
 
 ## Actualización 0.31.0
 F2/F5 anticipadas por pedido de catálogo: 12 pilotos editables en studio/pilot.html, inventario studio/catalog-plan.json (35 familias, 310 previstos, 12 pilotos, 298 por crear, 0 aprobados comercialmente). Abrir HTML local, fuera de public/. Chromium 144: smoke de los 12 diseños y 24 vistas, edición, imágenes, JSON y aislamiento; prueba de inventario aprobada. Editor experimental sólo ES, memoria temporal, no servidor, publicación o envíos. 6.390 aserciones PHP históricas sin reejecutar; pruebas Studio separadas. Ver docs/43-studio-pilotos.md. No desplegar.
+
+## Actualización 0.32.0
+Studio 0.32.0: se prioriza calidad artística frente al hito de 40 por instrucción del usuario. Cuatro bases refinadas de las 12 existentes: Herbario de amor, Pétalos de seda, Blanco editorial y Pasaporte al sí. Ilustraciones vectoriales propias para dos, controles accesibles y prueba Chromium de 24 vistas aprobada. 12 pilotos, 298 por crear, 0 aprobados comercialmente. Ver docs/44-direccion-artistica.md. Sin despliegue.

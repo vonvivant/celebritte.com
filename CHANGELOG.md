@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.32.0 — 2026-12-09
+- Dirección artística: cuatro pilotos refinados, dos con ornamentos vectoriales originales y editables en visibilidad, sin aumentar inventario.
+- Prueba Chromium de 12 pilotos/24 vistas, texto, ornamentos y undo aprobada; nombres accesibles de controles corregidos.
+- Gate de calidad visual frente a referencias comerciales, sin afirmar paridad; 12 pilotos, 298 por crear, 0 aprobados. Sin despliegue.
+
 ## 0.31.0 — 2026-12-08
 - Primer lote de 12 plantillas piloto diferenciadas con editor offline, imágenes locales, bloques editables, undo/redo y export JSON.
 - Inventario de 35 familias y 310 diseños objetivo, 12 pilotos, 298 por crear, 0 aprobados comercialmente.

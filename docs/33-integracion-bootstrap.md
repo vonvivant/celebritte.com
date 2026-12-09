@@ -59,3 +59,6 @@ Sin cambios de cargador fijo o factory. Auditor separado, sin reejecución de pr
 
 ## Actualización 0.30.0
 Laboratorio carga src/identity-runtime.php y usa servicio/adapter de sesión directamente; no prueba nuevo ensamblado con HTTP o factory de producción. Sin reejecución de suite anterior.
+
+## Actualización 0.32.0
+No se reejecutó integración de identidad; refinamiento sólo frontend.

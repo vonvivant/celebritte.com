@@ -63,3 +63,6 @@ Sin cambios a formularios, idiomas o cookies. La auditoría no acredita autentic
 
 ## Actualización 0.30.0
 Sin cambios a formularios y traducciones. Ejercicio CLI no sustituye navegador o pruebas de transporte.
+
+## Actualización 0.32.0
+Los controles de Studio incorporan nombres accesibles explícitos; no se modificaron formularios de autenticación.

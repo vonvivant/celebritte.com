@@ -118,3 +118,6 @@ F0/F1: laboratorio de migración y sesiones preparado, 80 aserciones de barreras
 
 ## Actualización 0.31.0
 F2/F5 anticipadas por pedido de catálogo: 12 pilotos editables y probados en Chromium, primera entrega interna de render/edición básica; no alcanza gate F2 completo. Inventario: 35 familias, 310 meta, 12 pilotos, 298 por crear, 0 aprobadas comercialmente. Siguiente 28 diseños para hito 40, en paralelo extraer modelo/renderer y completar edición, validación, responsive, ES/EN/PT, fichas, licencias y QA. Gates F0/F1/MariaDB y panel intactos; no despliegue.
+
+## Actualización 0.32.0
+Por pedido del usuario, refinar calidad antes de completar hito 40. Cuatro bases existentes mejoradas, 12 pilotos totales, 298 por crear, 0 aprobadas. Gate artístico obligatorio por base; preservar F0/F1 y lanzamiento 310. Ver 44.

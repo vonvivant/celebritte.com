@@ -86,3 +86,6 @@ Sin cambios al almacenamiento de cuotas; auditor de grants y controles de DB no 
 
 ## Actualización 0.30.0
 Ensayo CLI directo de servicio con datos sintéticos; no atraviesa gateway/quotas. No reutilizar como endpoint ni interpretar como prueba de rate limiting.
+
+## Actualización 0.32.0
+Sin cambios a cuotas. El piloto es local y no habilita endpoints.

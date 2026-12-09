@@ -140,3 +140,6 @@ Sin cambios al editor, assets o 310 diseños. El laboratorio sólo cubre fundaci
 
 ## Actualización 0.31.0
 Primer lote interno de 12 pilotos renderizados con 12 composiciones/estéticas y orden de secciones distintos, 8 bloques iniciales cada uno, edición de textos, composición, 4 colores, fuentes del sistema, espaciado/radio, imágenes locales, reordenar/agregar/duplicar/eliminar, undo/redo y export JSON. 35 familias/310 objetivo, 298 por crear, 0 diseños comercialmente aprobados. No se cuenta variante de color como base. Cuenta regresiva, cronograma, galería y wishlist son bloques visuales simples; RSVP/deseos simulados. Falta editor completo (capas, drag/drop, animaciones, música, media y bindings/visibilidad, importación validada, persistencia), ES/EN/PT, fichas SEO, revisión a11y/licencias/visual. Ver 43.
+
+## Actualización 0.32.0
+Priorizar dirección artística de alta calidad y originalidad, referencias InvitArte como piso, no copia. Cuatro pilotos refinados, ilustraciones vectoriales propias botánica/floral con control visible/oculta; no contar como nuevos diseños. Nuevo gate de revisión visual, tipografía, ritmo, recursos, responsive, edición y licencias, ver 44. 12/310 pilotos, 0 aprobados.

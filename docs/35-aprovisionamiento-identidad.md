@@ -50,3 +50,6 @@ Sin cambios al aprovisionamiento offline. Auditor no crea cuentas DB, concede gr
 
 ## Actualización 0.30.0
 Sin cambios al aprovisionador. El laboratorio no instala claves CSRF/cuotas ni modifica configuración privada; cuentas y base desechable deben provisionarse independientemente.
+
+## Actualización 0.32.0
+Sin cambios a aprovisionamiento o secretos.
