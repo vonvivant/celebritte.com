@@ -9,7 +9,7 @@ Fases por dependencias y gates, no promesas de calendario. Cada fase: documentac
 | F2 Studio y demo | Esquema/renderer, editor guiado/avanzado, bloques, media, preview aislada, 12 diseños piloto | Responsive, XSS/uploads, borradores inaccesibles, sin efectos |
 | F3 Publicación/privacidad | Revisiones, permisos, tokens, perfiles, tres visibilidades, RSVP/cupos | Matriz, revocación, cambio privacidad/cache/noindex, concurrencia |
 | F4 Admin/billing | Usuarios, precios, planes/adicionales/vigencias, publicaciones gratuitas, cupones, sandbox MP, inbox/outbox, conciliación, derechos/reembolsos | Cero bypass o doble derecho; replay/monto y precio histórico |
-| F5 Integraciones y catálogo | Remember, Maps, ICS, música, LookBook, CMS/SEO, traducciones ES/EN/PT; lotes internos 40/100/210/50 | 50 diseños aprobados y editables, idiomas completos, licencias, pruebas integraciones |
+| F5 Integraciones y catálogo | Remember, Maps, ICS, música, LookBook, CMS/SEO, traducciones ES/EN/PT; lotes internos 25/40/50 | 50 diseños aprobados y editables, idiomas completos, licencias, pruebas integraciones |
 | F6 Lanzamiento comercial | QA integral, preflight real, restauración, pagos por país habilitado, operación/rollback, SEO comercial | TODOS los gates, cero críticos/altos y cero bloqueo de lanzamiento |
 | F7 Gestión y recuerdos | SeatMap, QR, álbum, juegos, encuestas, agenda, presupuesto, exportación, TimeCapsule | Concurrencia QR, privacidad fotos/menores, carga, moderación, retención |
 | F8 Profesionales y expansión | Colaboradores, marca blanca, dominios, directorios, referidos, marketplace; crecer hacia 1000 páginas útiles | Aislamiento y contratos, pagos, QA SEO, límites/gasto |
@@ -124,3 +124,7 @@ Por pedido del usuario, refinar calidad antes de completar hito 40. Cuatro bases
 
 ## Actualización 0.33.0
 Reemplazar hitos de inventario anteriores por 12/25/40/50. 12 pilotos, 38 por implementar, 50 por aprobar. Priorizar arte y revisión antes de volumen. Mantener gates F0/F1.
+
+
+## Actualización 0.34.0
+Meta vigente: 50 diseños, hitos 12/25/40/50; 12 pilotos, 38 pendientes, 0 aprobados. Las metas anteriores son históricas. Gate artístico vigente: seis criterios 0–5, mínimo 27/30 y ninguno inferior a 4, revisión humana y gates técnicos/licencias adicionales. Sin nueva validación Chromium/PHP ni producción.

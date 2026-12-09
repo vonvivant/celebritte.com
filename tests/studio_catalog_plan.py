@@ -28,3 +28,12 @@ assert sorted(rendered) == sorted(pilots)
 assert sum(c['status'] == 'planned' for c in concepts) == 38
 assert plan['approved'] == []
 print('OK: 50 distinct briefs, 12 matching pilots, 38 planned, 0 approved')
+
+# Current documentation must match inventory rather than historical quotas.
+doc = (root / 'docs/06-editor-catalogo.md').read_text(encoding='utf-8')
+section = doc.split('## Catálogo obligatorio al lanzamiento: 50 diseños base', 1)[1].split('## Definition of done', 1)[0]
+rows = re.findall(r'^\| ([^|]+?) \| (\d+) \|$', section, re.M)
+assert [(name, int(count)) for name, count in rows] == [(row[0], row[1]) for row in families]
+assert '12/25/40/50' in section
+assert '12/40/100/210/50' not in section
+print('OK: documentation quotas and milestones')

@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.33.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
+**Versión 0.34.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -161,3 +161,7 @@ Studio 0.32.0: se prioriza calidad artística frente al hito de 40 por instrucci
 
 ## Actualización 0.33.0
 Meta comercial vigente: 50 bases premium originales y completamente editables. 50 briefs, 12 pilotos, 38 por implementar, 0 aprobados. Ver docs/45-coleccion-premium.md. Las cifras de versiones anteriores son históricas. Estudios CSS de Noir doré y La gran función pendientes de QA; no desplegar.
+
+
+## Actualización 0.34.0
+Meta vigente: 50 diseños, hitos 12/25/40/50; 12 pilotos, 38 pendientes, 0 aprobados. Las metas anteriores son históricas. Gate artístico vigente: seis criterios 0–5, mínimo 27/30 y ninguno inferior a 4, revisión humana y gates técnicos/licencias adicionales. Sin nueva validación Chromium/PHP ni producción.

@@ -33,6 +33,22 @@
 .cinema .sections{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
 .cinema .section{border:0;border-radius:0;border-bottom:1px dashed var(--accent);padding:clamp(22px,6cqw,64px)}
 .cinema .section:nth-child(even){background:var(--bg)}
+/* 0.34: independent intermediate art studies; fixed geometry and editable theme tokens, not final assets. */
+.postal .hero{min-height:clamp(420px,65cqw,690px);padding:clamp(30px,8cqw,88px);background:repeating-linear-gradient(0deg,transparent 0 29px,color-mix(in srgb,var(--accent) 13%,transparent) 29px 30px),var(--paper)}
+.postal .hero:before{inset:5%;border:1px solid var(--accent);transform:rotate(-2deg);background:none}
+.postal .hero:after{inset:8%;border:1px dashed var(--accent);transform:rotate(2deg);background:none}
+.postal .hero h1{font-weight:400;letter-spacing:-.045em;max-width:12ch}
+.postal .sections{gap:0;padding:clamp(12px,4cqw,42px);grid-template-columns:1fr}
+.postal .section{border:0;border-radius:0;border-bottom:1px dashed var(--accent);padding:clamp(22px,5cqw,54px);background:var(--paper)}
+.postal .section:nth-child(even){background:var(--bg)}
+.fairytale .hero{min-height:clamp(440px,70cqw,750px);padding:clamp(32px,8cqw,92px);background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 65%),var(--bg)}
+.fairytale .hero:before{inset:5%;border:1px solid var(--accent);border-radius:50% 50% 0 0;transform:none;background:none}
+.fairytale .hero:after{inset:12%;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);border-radius:50% 50% 0 0;transform:none;background:none}
+.fairytale .hero h1{font-weight:400;max-width:10ch;letter-spacing:-.04em}
+.fairytale .sections{grid-template-columns:1fr;gap:0;padding:0 clamp(14px,5cqw,60px)}
+.fairytale .section{border:0;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:transparent;text-align:center;padding:clamp(26px,6cqw,66px)}
+.fairytale .section[data-type=rsvp]{background:var(--paper);border:1px solid var(--accent)}
+@container(max-width:520px){.postal .hero,.fairytale .hero{min-height:440px;padding:32px 24px}}
 </style>
 </head><body>
 <header><strong>Celebritte<span style="color:#d7b78b">.</span> Studio</strong><small>Laboratorio privado · 12 pilotos / 50 conceptos · no publica ni envía mensajes</small></header>

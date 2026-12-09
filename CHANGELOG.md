@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.0 — 2026-12-09
+- Corrección de cupos e hitos, restauración del gate 27/30.
+- Estudios CSS de Postal del ayer y Luna de cristal; sin nuevos pilotos.
+- Prueba de coherencia documental añadida; Chromium/PHP y revisión humana pendientes.
+
 ## 0.33.0 — 2026-12-09
 - Meta comercial reducida de 310 a 50 diseños premium, 50 briefs individuales, 12 pilotos y 38 pendientes, 0 aprobados.
 - Inventario v2, prueba estructural actualizada y estudios CSS de Noir doré y La gran función.

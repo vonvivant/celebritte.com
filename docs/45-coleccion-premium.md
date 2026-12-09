@@ -57,8 +57,14 @@ Vigente desde 0.33.0; reemplaza la meta histórica de 310. 50 conceptos, 12 pilo
 
 ## Producción y revisión
 
-Cada brief exige paleta, tipografía, assets con licencia/procedencia, portada y micrositio completo, edición de capas, estados y responsive. Evitar emojis como ornamento final. Animación opcional con alternativa estática y prefers-reduced-motion. No reutilizar una composición cambiando colores. Comparar pares por silueta, jerarquía, recursos, narrativa y movimiento; 1.225 pares posibles. Revisar capturas completas y casos editados en ES/EN/PT. Gate 95/100 propuesto en conversación: impacto 25, originalidad 25, composición 15, recursos 10, móvil 10, animación 5, edición 10; requiere además todos los gates técnicos y revisión visual humana. No afirmar superioridad sobre InvitArte sin evidencia directa. El gate anterior 27/30 permanece histórico. No hay puntuaciones reales.
+Cada brief exige paleta, tipografía, assets con licencia/procedencia, portada y micrositio completo, edición de capas, estados y responsive. Evitar emojis como ornamento final. Animación opcional con alternativa estática y prefers-reduced-motion. No reutilizar una composición cambiando colores. Comparar pares por silueta, jerarquía, recursos, narrativa y movimiento; 1.225 pares posibles. Revisar capturas completas y casos editados en ES/EN/PT. Gate vigente: originalidad, composición visual, jerarquía tipográfica, recursos gráficos, responsive y accesibilidad, personalización; cada criterio 0–5, mínimo 27/30 y ninguno inferior a 4. Revisión humana y gates técnicos/licencias adicionales obligatorios. No afirmar superioridad sobre InvitArte sin evidencia directa. No hay puntuaciones reales.
 
 ## Cambio de esta revisión
 
 Noir doré y La gran función reciben estudios CSS de composición y ritmo, no recursos artísticos finales. No se agregan pilotos, no se cierra deuda y no se publica. Pendiente render y QA visual de ambos, tipografías y recursos originales, editor avanzado, integración y pruebas completas.
+
+
+## Actualización 0.34.0
+Meta vigente: 50 diseños, hitos 12/25/40/50; 12 pilotos, 38 pendientes, 0 aprobados. Las metas anteriores son históricas. Gate artístico vigente: seis criterios 0–5, mínimo 27/30 y ninguno inferior a 4, revisión humana y gates técnicos/licencias adicionales. Sin nueva validación Chromium/PHP ni producción.
+
+Postal del ayer: papel pautado y marcos epistolares. Luna de cristal: arco lunar y ritmo vertical. Estudios CSS sin render validado.

@@ -245,3 +245,9 @@ DT-010/013/014 avanzan con cuatro refinamientos y prueba de ornamentos, no cierr
 
 ## Actualización 0.33.0
 DT-010/013/014 siguen abiertas; 50 briefs, 12 pilotos, 38 por crear, 50 por aprobar. Exigir assets originales/licenciados, editor completo, revisión de 1.225 pares, evidencia responsive e i18n, comparación visual real con referencias. DT-012/015/018/032 y panel pendientes; sin cierres ni alta redundante.
+
+
+## Actualización 0.34.0
+Meta vigente: 50 diseños, hitos 12/25/40/50; 12 pilotos, 38 pendientes, 0 aprobados. Las metas anteriores son históricas. Gate artístico vigente: seis criterios 0–5, mínimo 27/30 y ninguno inferior a 4, revisión humana y gates técnicos/licencias adicionales. Sin nueva validación Chromium/PHP ni producción.
+
+DT-014 sigue P0: validar los ocho estudios refinados en Chromium, recursos originales y licenciados, edición completa y evidencia de tarjeta/micrositio. No cerrar ninguna deuda por CSS o documentación.
