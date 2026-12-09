@@ -58,3 +58,7 @@ Selector reutilizable para todo campo de color del Studio (fondo, texto, acento 
 
 ## Actualización 0.42.0
 Foto de portada compartida con tarjeta, visibilidad independiente, encuadre en dos ejes y marco automático o explícito. No incrementa catálogo ni acredita acabado comercial. QA de navegador pendiente. Ver 50.
+
+
+## Actualización 0.43.0 — rueda cromática RGB
+Por pedido del usuario se reemplaza el selector nativo por rueda cromática completa (tono/saturación) y plano bidimensional de saturación/luminosidad, estilo selector gráfico de diseño, sin sliders. Clic/arrastre aplica al completar gesto; teclado, RGB y HEX siguen disponibles; cancelación restaura valor aplicado. Se conservan los 30 recientes únicos y persistencia local, sin registrar movimientos intermedios. Componente común para fondo, texto, acento y tarjetas; futuro arte por capas pendiente. Se preserva fotografía/encuadre de 0.42.0. Pruebas de navegador ampliadas, no ejecutadas; sin nuevas aprobaciones ni despliegue. Ver 49. NO-GO.

@@ -9,3 +9,7 @@ Se reutiliza entrada local JPG/PNG/WebP de hasta 512 KiB y data URL; no se incor
 ## Evidencia
 
 Compilación sintáctica del script JS con Function aprobada sin ejecución del DOM. tests/studio_photo.py prepara 24 combinaciones (12 bases × 2 tamaños de vista), paridad de fuente, marco, encuadre, ajuste, visibilidad, undo y aislamiento. No se ejecutó Chromium ni PHP. Pendiente comprobar render, estilos calculados, contraste, fotos reales y textos extensos, accesibilidad y comparación con referencias. 50 bases, 12 pilotos, 38 pendientes, 0 aprobadas; gate artístico 27/30 sin criterio menor de 4 más revisión humana y gates técnicos. NO-GO.
+
+
+## Actualización 0.43.0 — rueda cromática RGB
+Por pedido del usuario se reemplaza el selector nativo por rueda cromática completa (tono/saturación) y plano bidimensional de saturación/luminosidad, estilo selector gráfico de diseño, sin sliders. Clic/arrastre aplica al completar gesto; teclado, RGB y HEX siguen disponibles; cancelación restaura valor aplicado. Se conservan los 30 recientes únicos y persistencia local, sin registrar movimientos intermedios. Componente común para fondo, texto, acento y tarjetas; futuro arte por capas pendiente. Se preserva fotografía/encuadre de 0.42.0. Pruebas de navegador ampliadas, no ejecutadas; sin nuevas aprobaciones ni despliegue. Ver 49. NO-GO.

@@ -168,6 +168,8 @@
 .page .photo-circle{aspect-ratio:1;border-radius:50%}
 .density-minimal .invitation-photo{border-width:0;padding:0}
 @container(max-width:520px){.page .invitation-photo{width:min(100%,260px)}.page .invite-card .invitation-photo{width:min(100%,190px)}}
+/* Full hue/saturation circle and two-dimensional value plane; no native range sliders. */
+.chromatic-palette{display:grid;gap:8px;justify-items:stretch}.chromatic-palette>p{margin:0;font-size:11px}.chromatic-wheel,.chromatic-square{position:relative;touch-action:none;cursor:crosshair;user-select:none;outline-offset:4px}.chromatic-wheel{width:min(100%,230px);aspect-ratio:1;justify-self:center;border-radius:50%;background:radial-gradient(circle,white 0%,transparent 70.7107%),conic-gradient(from 0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);background:radial-gradient(circle closest-side,#fff,transparent),conic-gradient(from 0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);box-shadow:0 0 0 1px #999}.chromatic-square{height:110px;border-radius:5px;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,var(--wheel-hue,#f00));box-shadow:0 0 0 1px #999}.color-marker{position:absolute;width:13px;height:13px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px #222;transform:translate(-50%,-50%);pointer-events:none}.chromatic-wheel:focus-visible,.chromatic-square:focus-visible{outline:3px solid #8153bd}.color-sample{padding:8px;text-align:center;border-radius:5px;font:600 12px monospace;border:1px solid #999}
 </style>
 </head><body>
 <header><strong>Celebritte<span style="color:#d7b78b">.</span> Studio</strong><small>Laboratorio privado · 12 pilotos / 50 conceptos · no publica ni envía mensajes</small></header>
@@ -211,6 +213,11 @@ function normalizeColor(value){return typeof value==='string'&&/^#[0-9a-f]{6}$/i
 function cleanColors(values){return Array.isArray(values)?[...new Set(values.map(normalizeColor).filter(Boolean))].slice(0,COLOR_HISTORY_LIMIT):[];}
 function rgbToHex(values){if(values.length!==3||values.some(v=>typeof v!=='number'||!Number.isInteger(v)||v<0||v>255))return null;return '#'+values.map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();}
 function hexToRgb(value){const c=normalizeColor(value);return c?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):null;}
+// HSV is a presentation coordinate system; stored colors remain canonical RGB hex.
+function clamp01(n){return Math.max(0,Math.min(1,n));}
+function rgbToHsv(rgb,fallbackHue=0){const [r,g,b]=rgb.map(n=>n/255),max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;let h=fallbackHue;if(d){h=max===r?((g-b)/d)%6:max===g?(b-r)/d+2:(r-g)/d+4;h=((h*60)%360+360)%360;}return [h,max===0?0:d/max,max];}
+function hsvToHex(h,s,v){if(![h,s,v].every(Number.isFinite))return null;h=((h%360)+360)%360;s=clamp01(s);v=clamp01(v);const c=v*s,x=c*(1-Math.abs((h/60)%2-1)),m=v-c;const rgb=[[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(h/60)];return rgbToHex(rgb.map(n=>Math.round((n+m)*255)));}
+function wheelPoint(x,y){const dx=x-.5,dy=y-.5;return [((Math.atan2(dx,-dy)*180/Math.PI)%360+360)%360,clamp01(Math.hypot(dx,dy)*2)];}
 function readColors(){try{return cleanColors(JSON.parse(localStorage.getItem(COLOR_HISTORY_KEY)||'[]'));}catch{return [];}}
 let recentColors=readColors(),colorWidgets=[];
 function persistColors(){try{localStorage.setItem(COLOR_HISTORY_KEY,JSON.stringify(recentColors));return true;}catch{return false;}}
@@ -218,7 +225,14 @@ function rememberColor(value){const c=normalizeColor(value);if(!c)return false;r
 function refreshColorSuggestions(){for(const widget of colorWidgets)widget.refresh();}
 function colorField(parent,label,value,callback){
  const box=el('fieldset');box.className='rgb-field';box.append(el('legend',label));
- const picker=el('input');picker.type='color';picker.setAttribute('aria-label',label);
+ const palette=el('div');palette.className='chromatic-palette';
+ const wheel=el('div');wheel.className='chromatic-wheel';wheel.tabIndex=0;wheel.setAttribute('role','group');wheel.setAttribute('aria-label',label+' rueda cromática: flechas izquierda y derecha cambian tono, arriba y abajo saturación, Enter aplica');
+ const wheelMark=el('span');wheelMark.className='color-marker';wheelMark.setAttribute('aria-hidden','true');wheel.append(wheelMark);
+ const square=el('div');square.className='chromatic-square';square.tabIndex=0;square.setAttribute('role','group');square.setAttribute('aria-label',label+' superficie de luminosidad: flechas izquierda y derecha cambian saturación, arriba y abajo luminosidad, Enter aplica');
+ const squareMark=el('span');squareMark.className='color-marker';squareMark.setAttribute('aria-hidden','true');square.append(squareMark);
+ const sample=el('div');sample.className='color-sample';sample.setAttribute('aria-hidden','true');
+ const paletteHelp=el('p','Elegí el tono en la rueda y la luminosidad en el cuadro. Clic o arrastre; también podés usar RGB y HEX.');paletteHelp.className='lab-note';
+ palette.append(wheel,el('p','Saturación y luminosidad'),square,sample,paletteHelp);
  const hex=el('input');hex.type='text';hex.maxLength=7;hex.setAttribute('aria-label',label+' HEX');hex.spellcheck=false;
  const row=el('div');row.className='rgb-channels';
  const channels=['R','G','B'].map(name=>{const l=el('label',name),i=el('input');i.type='number';i.min='0';i.max='255';i.step='1';i.setAttribute('aria-label',label+' '+name);l.append(i);row.append(l);return i;});
@@ -229,16 +243,25 @@ function colorField(parent,label,value,callback){
  const status=el('p');status.className='lab-note';status.setAttribute('role','status');
  const title=el('p','Colores recientes');title.className='recent-title';
  const suggestions=el('div');suggestions.className='recent-colors';suggestions.setAttribute('aria-label','Colores recientes de '+label);
- let current=normalizeColor(value)||'#000000';
- function sync(c){current=c;picker.value=c.toLowerCase();hex.value=c;hexToRgb(c).forEach((v,i)=>{channels[i].value=String(v);});}
+ let current=normalizeColor(value)||'#000000',hsv=rgbToHsv(hexToRgb(current));
+ function draw(c){const [h,s,v]=hsv,angle=h*Math.PI/180;wheelMark.style.left=(50+Math.sin(angle)*s*50)+'%';wheelMark.style.top=(50-Math.cos(angle)*s*50)+'%';square.style.setProperty('--wheel-hue',hsvToHex(h,1,1));squareMark.style.left=(s*100)+'%';squareMark.style.top=((1-v)*100)+'%';sample.style.backgroundColor=c;sample.textContent=c;sample.style.color=hexToRgb(c).reduce((a,n,i)=>a+n*[.299,.587,.114][i],0)>145?'#111111':'#FFFFFF';hex.value=c;hexToRgb(c).forEach((n,i)=>{channels[i].value=String(n);});}
+ function sync(c){current=c;hsv=rgbToHsv(hexToRgb(c),hsv[0]);draw(c);}
+ function draft(next){hsv=next;draw(hsvToHex(...hsv));}
+ // One commit per completed gesture; pointer cancellation restores the committed color.
+ function bindSurface(surface,isWheel){let active=null,before=null;const point=e=>{const r=surface.getBoundingClientRect();if(r.width<=0||r.height<=0)return;const x=clamp01((e.clientX-r.left)/r.width),y=clamp01((e.clientY-r.top)/r.height);if(isWheel){const [h,s]=wheelPoint(x,y);draft([h,s,hsv[2]===0?1:hsv[2]]);}else draft([hsv[0],x,1-y]);};
+ surface.addEventListener('pointerdown',e=>{if(active!==null||e.button!==0)return;e.preventDefault();surface.focus({preventScroll:true});active=e.pointerId;before=hsv.slice();surface.setPointerCapture(active);point(e);});
+ surface.addEventListener('pointermove',e=>{if(e.pointerId===active)point(e);});
+ surface.addEventListener('pointerup',e=>{if(e.pointerId!==active)return;point(e);active=null;commit(hsvToHex(...hsv));});
+ const cancel=e=>{if(e.pointerId!==active)return;active=null;hsv=before;sync(current);};surface.addEventListener('pointercancel',cancel);surface.addEventListener('lostpointercapture',cancel);
+ surface.addEventListener('keydown',e=>{const step=e.shiftKey?.1:.02;let [h,s,v]=hsv;if(e.key==='Enter'||e.key===' '){e.preventDefault();commit(hsvToHex(...hsv));return;}if(e.key==='Escape'){sync(current);return;}if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const dir=['ArrowRight','ArrowUp'].includes(e.key)?1:-1;if(isWheel){if(e.key==='ArrowLeft'||e.key==='ArrowRight')h=(h+dir*(e.shiftKey?15:3)+360)%360;else s=clamp01(s+dir*step);if(v===0)v=1;}else if(e.key==='ArrowLeft'||e.key==='ArrowRight')s=clamp01(s+dir*step);else v=clamp01(v+dir*step);draft([h,s,v]);});}
+ bindSurface(wheel,true);bindSurface(square,false);
  function commit(candidate){const c=normalizeColor(candidate);if(!c){status.textContent='Ingresá un HEX válido (#RRGGBB) o valores RGB enteros de 0 a 255.';return;}sync(c);const stored=rememberColor(c);callback(c);refreshColorSuggestions();status.textContent=stored?'Color aplicado.':'Color aplicado; historial disponible sólo en esta sesión.';}
  function refresh(){const previous=suggestions.contains(document.activeElement)?document.activeElement.dataset.recentColor:null;suggestions.replaceChildren();if(!recentColors.length){suggestions.append(el('span','Todavía no elegiste colores.'));return;}for(const c of recentColors){const b=el('button');b.type='button';b.className='recent-swatch';b.style.backgroundColor=c;b.dataset.recentColor=c;b.title=c;b.setAttribute('aria-label','Aplicar '+c+' a '+label);b.onclick=()=>commit(c);suggestions.append(b);if(previous===c)b.focus();}}
- picker.addEventListener('change',()=>commit(picker.value));
  applyHex.onclick=()=>commit(hex.value.trim());
  applyRgb.onclick=()=>commit(rgbToHex(channels.map(i=>i.value.trim()===''?NaN:Number(i.value))));
  hex.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyHex.click();}});
  for(const i of channels)i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyRgb.click();}});
- box.append(picker,hex,row,actions,title,suggestions,status);parent.append(box);sync(current);colorWidgets.push({refresh});refresh();
+ box.append(palette,hex,row,actions,title,suggestions,status);parent.append(box);sync(current);colorWidgets.push({refresh});refresh();
 }
 
 function field(parent,label,value,kind,callback,options){if(kind==='color'){colorField(parent,label,value,callback);return;}const l=el('label',label),i=el(kind==='select'?'select':kind==='textarea'?'textarea':'input');i.setAttribute('aria-label',label);if(kind==='select'){for(const [v,t,disabled] of options){const o=el('option',t);o.value=v;o.disabled=!!disabled;i.append(o);}}else if(kind!=='textarea')i.type=kind;i.value=value;if(kind==='number'){i.min=0;i.max=48;i.step=1;}if(kind==='text'||kind==='textarea')i.maxLength=kind==='text'?120:1200;i.addEventListener('change',()=>callback(kind==='number'?Math.min(48,Math.max(0,Number(i.value)||0)):i.value));l.append(i);parent.append(l);}

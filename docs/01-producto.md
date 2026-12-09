@@ -141,3 +141,7 @@ Todo selector de color debe incluir RGB/HEX y últimos 30 distintos. Ver 49. Sin
 
 ## Actualización 0.42.0
 Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Foto opcional en tarjeta y micrositio; no cambia la meta ni el modelo comercial.
+
+
+## Actualización 0.43.0
+Selector de rueda cromática y plano de color, sin sliders; mantener 30 recientes. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

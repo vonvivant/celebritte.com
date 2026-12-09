@@ -110,3 +110,7 @@ Tarjeta y micrositio comparten colores del diseño; recientes son preferencias l
 
 ## Actualización 0.42.0
 Tarjeta local con foto de portada compartida, marco y encuadre editables, visibilidad independiente. Sin exportación gráfica, QR ni envío. Ver 50.
+
+
+## Actualización 0.43.0
+La rueda cromática modifica los colores compartidos por tarjeta y micrositio; no cambia exportación o publicación. Ver 49. Sin nueva prueba Chromium/PHP. NO-GO.

@@ -16,3 +16,7 @@ Selector reutilizable para todo campo de color del Studio (fondo, texto, acento 
 
 ## Actualización 0.42.0
 Sin cambios en este módulo; Studio incorpora encuadre de fotografía por separado. Ver 50.
+
+
+## Actualización 0.43.0
+La demo artística aislada no cambia; la rueda cromática se incorpora al Studio editable. Ver 49. Sin nueva prueba Chromium/PHP. NO-GO.

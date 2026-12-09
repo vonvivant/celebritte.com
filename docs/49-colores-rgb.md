@@ -8,3 +8,7 @@ QA: `python3 tests/studio_colors.py` requiere Playwright/Chromium. Preparada, no
 
 ## Actualización 0.42.0
 Sin cambios en este módulo; Studio incorpora encuadre de fotografía por separado. Ver 50.
+
+
+## Actualización 0.43.0 — rueda cromática RGB
+Por pedido del usuario se reemplaza el selector nativo por rueda cromática completa (tono/saturación) y plano bidimensional de saturación/luminosidad, estilo selector gráfico de diseño, sin sliders. Clic/arrastre aplica al completar gesto; teclado, RGB y HEX siguen disponibles; cancelación restaura valor aplicado. Se conservan los 30 recientes únicos y persistencia local, sin registrar movimientos intermedios. Componente común para fondo, texto, acento y tarjetas; futuro arte por capas pendiente. Se preserva fotografía/encuadre de 0.42.0. Pruebas de navegador ampliadas, no ejecutadas; sin nuevas aprobaciones ni despliegue. Ver 49. NO-GO.

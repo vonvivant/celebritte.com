@@ -131,3 +131,7 @@ Historial local de laboratorio no equivale a aislamiento por usuario. Ver 49. Si
 
 ## Actualización 0.42.0
 Cambio limitado a fotografía y encuadre del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Se mantienen gates. Ver 50.
+
+
+## Actualización 0.43.0
+Sin cambios en identidad; historial local no aislado por cuenta. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

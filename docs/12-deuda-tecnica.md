@@ -293,3 +293,9 @@ DT-010/014: comprobar RGB/HEX, deduplicación, expulsión del 31.º color, persi
 
 ## Actualización 0.42.0
 Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. DT-010/013/014 y media/tarjetas permanecen abiertas. Se avanza en encuadre y visibilidad compartidos; faltan validación de imagen, exportación, controles avanzados, QA y evidencia visual. Sin cierres ni altas redundantes.
+
+
+## Actualización 0.43.0 — rueda cromática RGB
+Por pedido del usuario se reemplaza el selector nativo por rueda cromática completa (tono/saturación) y plano bidimensional de saturación/luminosidad, estilo selector gráfico de diseño, sin sliders. Clic/arrastre aplica al completar gesto; teclado, RGB y HEX siguen disponibles; cancelación restaura valor aplicado. Se conservan los 30 recientes únicos y persistencia local, sin registrar movimientos intermedios. Componente común para fondo, texto, acento y tarjetas; futuro arte por capas pendiente. Se preserva fotografía/encuadre de 0.42.0. Pruebas de navegador ampliadas, no ejecutadas; sin nuevas aprobaciones ni despliegue. Ver 49. NO-GO.
+
+DT-010/014: validar precisión del círculo/plano, tacto, cancelación de pointer, teclado, contraste y almacenamiento; extender componente común a capas futuras. Portar arte botánico al renderer sigue pendiente. Sin cierre.

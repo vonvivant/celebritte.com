@@ -126,3 +126,7 @@ Sin cambio de pagos ni derechos. Ver 49. Sin nueva ejecución Chromium/PHP. NO-G
 
 ## Actualización 0.42.0
 Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Sin cambios en pagos.
+
+
+## Actualización 0.43.0
+Sin cambios en pagos o derechos. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

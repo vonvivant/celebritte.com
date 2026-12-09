@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.43.0 — 2026-12-09
+- Rueda cromática, plano de saturación/luminosidad y selección por clic, arrastre o teclado sin sliders; conserva RGB/HEX y 30 recientes.
+- Sin cambio en catálogo, fotos ni aprobación comercial; prueba de navegador ampliada, no ejecutada.
+
+
 ## 0.42.0 — 2026-12-09
 - Foto compartida entre tarjeta y micrositio, visibilidad independiente en tarjeta, marcos temáticos y editables, ajuste y encuadre en dos ejes.
 - Sintaxis JS comprobada; prueba Playwright de 24 combinaciones preparada, no ejecutada. Sin nuevas bases ni aprobación comercial.

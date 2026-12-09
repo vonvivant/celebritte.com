@@ -28,3 +28,7 @@ Selector reutilizable para todo campo de color del Studio (fondo, texto, acento 
 
 ## Actualización 0.42.0
 Foto de portada compartida con tarjeta, visibilidad independiente, encuadre en dos ejes y marco automático o explícito. No incrementa catálogo ni acredita acabado comercial. QA de navegador pendiente. Ver 50.
+
+
+## Actualización 0.43.0
+Tarjeta y micrositio conservan los colores compartidos elegidos mediante la rueda. Ver 49. Sin nueva prueba Chromium/PHP. NO-GO.
