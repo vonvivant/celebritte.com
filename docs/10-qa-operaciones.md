@@ -98,3 +98,6 @@ Evidencia 0.22.0: PHP CLI 8.4.24 y Python 3 estándar, lint del fixture y Identi
 
 ## Actualización 0.30.0
 0.30.0: PHP CLI 8.4.24; lint de MariaDbLab.php, mariadb-lab.php y mariadb_lab_guard.php. 80 aserciones nuevas aprobadas sin DB, dos pruebas CLI de uso incorrecto exit 2. Hashes de los tres archivos cotejados. 6.390 acumuladas, 6.310 históricas no reejecutadas. Las etapas prepare/exercise, consultas, DDL, DML y constraints reales NO se ejecutaron. No hay driver PDO MySQL ni servidor MariaDB. Ver 42.
+
+## Actualización 0.31.0
+0.31.0: python tests/studio_catalog_plan.py aprobó 35 familias, suma 310, 12 IDs coincidentes, 298 pendientes y 0 aprobados; python tests/studio_pilot.py aprobó 12 composiciones y 24 vistas, edición segura de texto literal, tema, reordenar, agregar/duplicar/eliminar, undo/redo, RSVP sin efecto, imágenes permitidas/rechazo SVG, export JSON, sin requests externas ni errores JS, viewport 320px. Chromium 144.0.7559.96 y Playwright; carga del HTML en memoria (file:// bloqueado por política del entorno), no prueba despliegue ni otros navegadores. Revisión visual puntual del primer piloto. 6.390 aserciones PHP históricas no reejecutadas; no sumarlas a pruebas Studio. Los cuatro blobs cotejados. Sin aprobación comercial.

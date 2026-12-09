@@ -45,3 +45,6 @@ Entrada pública y verificador de layout permanecen intactos. La auditoría de s
 
 ## Actualización 0.30.0
 public/index.php y .htaccess permanecen intactos. El laboratorio no tiene vía de activación de runtime ni autorización de release.
+
+## Actualización 0.31.0
+Studio piloto se almacena fuera de public/. No modifica el front controller, .htaccess o inventario de release bloqueado; no habilitar rutas mediante este archivo.

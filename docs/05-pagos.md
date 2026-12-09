@@ -95,3 +95,6 @@ El contrato de grants sólo cubre login/logout; no habilita billing, Mercado Pag
 
 ## Actualización 0.30.0
 Sin cambios a Mercado Pago, billing o goals informativos. Laboratorio de identidad no procesa pagos ni usa datos comerciales.
+
+## Actualización 0.31.0
+Studio piloto permite editar gratuitamente sin cuenta ni pago; no crea orden, derechos, publicación o cobros. Mantener billing separado del editor, tarjetas y goals.

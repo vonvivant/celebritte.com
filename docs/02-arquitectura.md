@@ -115,3 +115,6 @@ SchemaSecurity y PdoSchemaSecurity implementan un contrato independiente de audi
 
 ## Actualización 0.30.0
 MariaDbLab contiene barreras puras y scripts/mariadb-lab.php orquesta migración inicial y ejercicio separado con cuentas de fixture y login. Fuera del runtime; opera sólo en esquema desechable autorizado, conserva filas sintéticas, no activa HTTP. Ver 42.
+
+## Actualización 0.31.0
+Studio piloto aislado en studio/pilot.html (HTML/CSS/JS nativo autocontenido, estado versionado schemaVersion 1 en memoria, render con DOM y registro fijo de tipos). No reemplaza decisión de arquitectura del Studio React/TS y SSR productivo; extraer modelo, renderer y validación compartida al evolucionar. Catálogo plan JSON separado de public/; sin DB ni rutas. Ver 43.

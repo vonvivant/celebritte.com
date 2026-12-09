@@ -100,3 +100,6 @@ El contrato candidato de login/logout permite lectura users y lectura/alta/actua
 
 ## Actualización 0.30.0
 Laboratorio prevé comprobar FK y CHECK en sessions, login/logout real y digest persistido. No prueba todavía aislamiento A/B entre workspaces, registro o permisos de eventos. Ninguna etapa real ejecutada.
+
+## Actualización 0.31.0
+Prototipo sin usuario o workspace, no guarda borradores ni concede acceso. Futuro Studio requiere actor, autorización A/B, revisión CAS y persistencia segura.

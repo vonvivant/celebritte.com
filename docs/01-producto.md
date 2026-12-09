@@ -110,3 +110,6 @@ Avance interno de auditoría; no hay nuevos servicios públicos. Panel organizad
 
 ## Actualización 0.30.0
 Laboratorio interno de identidad preparado, sin nueva interfaz ni prestación comercial. Panel organizador, RSVP, mensajes, emails, agenda, wishlist, goals sin pagos y 310 diseños conservan alcance.
+
+## Actualización 0.31.0
+Primer lote de 12 pilotos editables de invitación ficticia y selector de composición, sin registro, pago o publicación. Demo local sin efectos; no equivale a editor comercial gratuito persistente. 298 diseños por crear y 310 aún por aprobar. Se mantienen modelo comercial y panel.

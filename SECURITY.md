@@ -87,3 +87,6 @@ Auditor de seguridad exige cero objetos ejecutables y vistas visibles, FK/CHECK/
 
 ## Actualización 0.30.0
 Laboratorio CLI mutante exclusivamente para servidor aislado, esquema desechable nuevo y autorización explícita; prefijo de base y flag son barreras, no prueba de aislamiento. Requiere cuentas separadas, visibilidad completa y ausencia de tráfico. No ejecuta DROP ni limpieza automática, conserva fixtures y falla sin retry. No imprimir secretos. Los tests de enforcement y grants reales están preparados, no ejecutados; ver 42.
+
+## Actualización 0.31.0
+Studio piloto fuera de public/, demo local sin red, cuenta, almacenamiento persistente o efectos de RSVP/deseos. CSP local restrictiva (script/style inline sólo prototipo), textContent para textos, imágenes locales JPG/PNG/WebP por MIME y tamaño <=512 KiB; no subir a servidor ni considerar validador de contenido real. Export JSON puede incluir imágenes y texto del usuario: conservar privado. No importar JSON no validado. Editor/renderer productivos requieren esquema validado servidor, CSP sin unsafe-inline, autorización y media segura. Ver 43.

@@ -79,3 +79,6 @@ Sin cambios a Sharing, QR, calendario o metadata. El auditor no acredita permiso
 
 ## Actualización 0.30.0
 Sin cambios a Sharing. El laboratorio no publica tarjetas, calendarios, enlaces o media.
+
+## Actualización 0.31.0
+12 pilotos son páginas de invitación web, no tarjetas exportadas. JSON de estado no es tarjeta ni PDF/ICS/QR. Mantener prestaciones de tarjetas físicas/digitales editables y calendarios como requisito separado.

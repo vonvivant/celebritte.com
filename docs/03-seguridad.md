@@ -119,3 +119,6 @@ Contrato candidato: cuenta local de login/logout sólo SELECT users y SELECT/INS
 
 ## Actualización 0.30.0
 Se preparan pruebas reales negativas de UPDATE users y SELECT identity_tokens con cuenta login, CHECK/FK en transacción revertida y login/logout con digest. Sólo barreras y sintaxis probadas; códigos MariaDB y suficiencia de grants pendientes. No asumir que el nombre de esquema garantiza aislamiento.
+
+## Actualización 0.31.0
+Demo offline, no fetch, no formulario real, texto por textContent y CSS con controles fijos. CSP prototipo permite inline y sólo img data; no autorizarla para producción. Archivos locales sólo MIME permitido y 512 KiB, sin validación de contenido/EXIF/decodificación robusta; no upload. JSON exporta estado e imágenes, no se importa. Faltan XSS/URL/media, contraste, límites globales, autorización y pruebas A/B; no publicar.

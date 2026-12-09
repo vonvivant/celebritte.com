@@ -236,3 +236,6 @@ DT-029 avanza con objetos visibles, checks de sesión y grants directos de login
 
 ## Actualización 0.30.0
 DT-023/027/028/029/030 avanzan con laboratorio reproducible preparado y 80 pruebas de barreras. Mantener abiertas hasta ejecución de motor, auditorías, permisos efectivos, CHECK/FK, transacciones y restore. Revisión de errores MariaDB 1142/4025/1452, visibilidad e índices implícitos pendiente. DT-055/056/061 y DT-001 siguen abiertas. Total 61 tareas registradas; sin alta redundante ni cierre de P0. Ver 42.
+
+## Actualización 0.31.0
+DT-010/013/014 avanzan con primer editor piloto y 12 diseños renderizados; 298 por crear y 310 por aprobar. DT-010: pendiente schema cliente/servidor, renderer/edición completa, undo/redo persistente, media (validación real, límites, EXIF, licencia), a11y, XSS y autorización. DT-013: demo anónima pública aislada, cuotas y no efectos. DT-014: 310 base originales, QA por idioma/dispositivo, licencias y fichas. DT-012/015/018 pendientes SEO, integraciones, ES/EN/PT. DT-032 borradores persistidos y DT-057/058/059 panel pendientes. Gates MariaDB y hosting no cerrados, DT-001 rama sin protección. Total 61 tareas registradas, sin alta redundante ni cierres P0. Ver 43.

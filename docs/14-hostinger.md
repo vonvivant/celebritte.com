@@ -99,3 +99,6 @@ Nuevo CLI schema-security.php requiere dos configuraciones privadas y cuentas di
 
 ## Actualización 0.30.0
 No ejecutar laboratorio mutante en producción ni en base de hosting existente. Requiere servidor aislado y esquema nuevo desechable, acceso explícito a MariaDB, PDO MySQL, tres cuentas de laboratorio y configuración privada. El nombre de esquema y flag no prueban aislamiento. Primero realizar ejecución local o entorno descartable autorizado; gates Hostinger intactos.
+
+## Actualización 0.31.0
+studio/ y tests/ permanecen fuera de public/. Prototipo se abre localmente; no copiar a public_html ni ampliar inventario de release bloqueado. PHP-FPM, MariaDB, TLS, build y servidor reales continúan pendientes.

@@ -115,3 +115,6 @@ F0/F1: auditor de objetos visibles, checks de sesión y grants directos de cuent
 
 ## Actualización 0.30.0
 F0/F1: laboratorio de migración y sesiones preparado, 80 aserciones de barreras aprobadas. Próximo gate: servidor MariaDB desechable autorizado, ejecutar prepare, aprovisionar cuentas separadas, exercise y revisar resultados; luego pruebas de concurrencia, registro/verify/reset y despacho privado. No desplegar ni repetir desarrollo de auditores sin evidencia real. Panel y catálogo intactos.
+
+## Actualización 0.31.0
+F2/F5 anticipadas por pedido de catálogo: 12 pilotos editables y probados en Chromium, primera entrega interna de render/edición básica; no alcanza gate F2 completo. Inventario: 35 familias, 310 meta, 12 pilotos, 298 por crear, 0 aprobadas comercialmente. Siguiente 28 diseños para hito 40, en paralelo extraer modelo/renderer y completar edición, validación, responsive, ES/EN/PT, fichas, licencias y QA. Gates F0/F1/MariaDB y panel intactos; no despliegue.

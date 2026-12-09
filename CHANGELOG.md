@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.31.0 — 2026-12-08
+- Primer lote de 12 plantillas piloto diferenciadas con editor offline, imágenes locales, bloques editables, undo/redo y export JSON.
+- Inventario de 35 familias y 310 diseños objetivo, 12 pilotos, 298 por crear, 0 aprobados comercialmente.
+- Smoke Chromium 144 (12 diseños, 24 vistas y edición/aislamiento) y prueba de inventario aprobados. Sin producción, persistencia, i18n completa ni despliegue.
+
 ## 0.30.0 — 2026-12-08
 - Laboratorio MariaDB desechable en dos fases: migración y ejercicio de permisos, CHECK/FK, login, persistencia y logout.
 - 80 aserciones de barreras aprobadas, tres PHP con lint y dos casos CLI de uso incorrecto. Flujo con motor aún no ejecutado.

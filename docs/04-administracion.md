@@ -105,3 +105,6 @@ El nuevo auditor CLI no pertenece a /admin o panel organizador. El operador de a
 
 ## Actualización 0.30.0
 Laboratorio exclusivo de operaciones CLI; no panel administrativo ni del organizador. No crea usuarios reales ni habilita privilegios desde UI. Cuentas de ensayo deben aprovisionarse fuera del script.
+
+## Actualización 0.31.0
+Plan de catálogo distingue familias y cupos objetivo, pilotos y aprobados (0). No existe CRUD de catálogo administrativo ni publicación de plantillas por rol; futuros permisos, versionado, aprobación, licencias y auditoría deben controlar el contador comercial.

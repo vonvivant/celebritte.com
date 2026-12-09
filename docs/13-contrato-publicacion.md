@@ -93,3 +93,6 @@ Auditoría de seguridad no acredita Policy ni derechos de publicación. La cuent
 
 ## Actualización 0.30.0
 Laboratorio comprueba esquema inicial y sesión, no publicación, derechos, grants de invitados ni autorización de eventos. Policy intacta.
+
+## Actualización 0.31.0
+El piloto sólo renderiza invitación ficticia local, no crea ni cambia revisión publicada, visibilidad, grants o derechos. No sustituye Policy ni autorización.

@@ -37,3 +37,6 @@ PHP CLI 8.4.24: lint de los tres PHP nuevos aprobado; php tests/mariadb_lab_guar
 ## Siguiente gate
 
 Con un entorno aislado autorizado, ejecutar las dos fases y revisar metadatos, visibilidad, privilegios y enforcement real. Si falla por diferencias de versión, documentar evidencia antes de ajustar contrato. Después extender pruebas a registro, verify/reset, aislamiento A/B, concurrencia y restore; integrar despacho privado y HTTP con persistencia real. DT-023/027/028/029/030 y demás bloqueantes continúan abiertos. Sin cambios a 001 ni a public/index.php. No desplegar.
+
+## Actualización 0.31.0
+Avance de catálogo independiente del laboratorio MariaDB. No se ejecutaron prepare/exercise ni se modificó la migración. Los gates F0/F1 permanecen abiertos.

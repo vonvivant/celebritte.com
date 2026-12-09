@@ -110,3 +110,6 @@ Sin cambios SEO, metadata o sitemap. No exponer scripts de auditoría ni metadat
 
 ## Actualización 0.30.0
 Sin cambios a SEO o sitemap. Scripts y fixtures de laboratorio fuera de webroot; dominio de correo sintético example.invalid no debe publicarse.
+
+## Actualización 0.31.0
+Los 12 pilotos no generan páginas públicas ni fichas SEO; no indexar fixtures. Inventario de familias y slugs sirve para futura estrategia 310 fichas originales, canonical, OG, previews y traducciones revisadas. Mantener SSR y contenido diferencial como gate, no generar landings delgadas.

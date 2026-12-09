@@ -67,3 +67,6 @@ Sin cambios al panel ni GoalProgress. El contrato de permisos de login/logout no
 
 ## Actualización 0.30.0
 Sin cambios al panel ni GoalProgress. RSVP, mensajes, buenos deseos, emails, agenda, wishlist y metas informativas sin pagos conservan alcance y prioridades; el laboratorio sólo cubre sesiones.
+
+## Actualización 0.31.0
+El editor piloto incluye bloques visuales de agenda, RSVP, deseos y wishlist sin efectos externos. No sustituye panel, bandeja, metas, correos, autorización o persistencia. Se mantienen objetivos informativos sin pagos.

@@ -1,0 +1,51 @@
+# 43 — Studio piloto y catálogo de 310 diseños
+
+Estado 0.31.0 — 2026-12-08. Primer hito interno: 12 diseños piloto con edición funcional de laboratorio. No son 12 diseños comercialmente aprobados ni un editor completo. No desplegar.
+
+## Inventario
+
+studio/catalog-plan.json es el inventario de metas por familia; sus 35 filas suman 310 diseños base. Distinguir objetivo, piloto implementado y aprobado. Estado: 12 pilotos, 298 por crear, 0 aprobados comercialmente (310 pendientes de aprobación). Hitos acumulativos 12/40/100/210/310. No contar variantes de color, idiomas, tarjetas, bloques o copias como diseños base.
+
+| ID | Diseño | Familia | Evento sintético |
+|---|---|---|---|
+| herbario-de-amor | Herbario de amor | Botánicas y naturales | Casamiento |
+| petalos-de-seda | Pétalos de seda | Florales y románticas | Quince años |
+| noir-dore | Noir doré | Lujo y elegancia | Gala |
+| blanco-editorial | Blanco editorial | Minimalistas y modernas | Cumpleaños |
+| postal-del-ayer | Postal del ayer | Vintage y retro | Aniversario |
+| la-gran-funcion | La gran función | Cinematográficas | Cumpleaños |
+| pasaporte-al-si | Pasaporte al sí | Viajes y aventuras | Casamiento |
+| luna-de-cristal | Luna de cristal | Fantasía y cuentos | Quince años |
+| orbita-de-colores | Órbita de colores | Infantiles | Cumpleaños infantil |
+| nivel-siguiente | Nivel siguiente | Gaming y tecnología | Cumpleaños |
+| luz-de-gracia | Luz de gracia | Religiosas | Bautismo |
+| foro-horizonte | Foro horizonte | Corporativas | Conferencia |
+
+Cada piloto tiene dirección visual CSS, portada, paleta, nombre, copy ficticio y secuencia propia de ocho secciones. El diseño base puede cambiar de composición, no se considera una nueva plantilla por hacerlo. El próximo lote debe aportar 28 bases diferenciadas para llegar a 40, respetando cupos de familias y sin contar variaciones cosméticas.
+
+## Uso local
+
+Abrir studio/pilot.html con un navegador local moderno. HTML/CSS/JS autocontenido, sin build, cuenta o conexión. El selector de plantilla descarta cambios anteriores, como indica la interfaz. Estado temporal en memoria, 16 pasos de undo y máximo 16 bloques. Cambios de controles confirmados al salir del campo. Exportar JSON genera un archivo local que contiene schemaVersion 1, ID de plantilla, tema, texto, bloques e imágenes si fueron agregadas. No existe importación ni almacenamiento de borradores. No usar datos personales reales; el archivo exportado puede incluir texto e imágenes elegidos por el usuario.
+
+Controles: título, antetítulo, introducción, fecha y lugar visibles, adorno textual, composición, fuentes del sistema para título/cuerpo, cuatro colores, espaciado y radio, imagen local de portada y sección, título y contenido de bloque, agregar, duplicar, eliminar y reordenar, undo/redo, reset, vistas móvil/escritorio. La fecha/lugar de la portada y el texto del bloque de datos son editables de manera independiente en este prototipo. Los bloques disponibles son datos, cuenta regresiva (texto, no temporizador), agenda (texto, no cronograma estructurado), galería (una imagen por bloque), dress code, RSVP, deseos, regalos y texto adicional. RSVP y deseos sólo muestran aviso de demo, no recopilan respuestas. No hay enlaces externos, geolocalización, calendario, música, animaciones ni pagos.
+
+## Límites y seguridad
+
+Prototipo separado de public/ y del runtime PHP. Usa textContent para texto y controles fijos para estilos; CSP local con inline únicamente por diseño autocontenido, connect-src/form-action none y img-src data. Imágenes seleccionadas localmente mediante FileReader, MIME JPG/PNG/WebP y máximo 512 KiB por archivo; no es un validador de contenido/decodificación ni de EXIF y no debe reutilizarse como servicio de upload. No SVG, no URLs remotas, no llamadas a APIs, no RSVP/correo real, no persistencia en servidor o localStorage. No importar archivos JSON arbitrarios en una futura versión sin validación y límites. No exponer el piloto como producto.
+
+Faltan esquema declarativo validado en cliente/servidor, extracción de modelo/renderer y arquitectura React/TS + SSR prevista, edición de capas y posiciones, drag/drop accesible, tipografías licenciadas, animaciones, colores con contraste validado, alt editable, bindings, visibilidad, bloques completos e integraciones, gestión de recursos y licencias, permisos y revisiones persistentes, importación validada, preview/publicación separadas y cuotas. Los 12 diseños son simples bases iniciales; faltan ilustraciones/recursos curados, revisión artística y diferenciación completa. No afirmar 310 terminadas o edición completa. ES actual; EN/PT, traducción revisada, fichas SEO, snapshots visuales y QA multi-navegador pendientes.
+
+## Evidencia
+
+Ejecutar desde raíz:
+
+```sh
+python3 tests/studio_catalog_plan.py
+CHROMIUM_PATH=/usr/bin/chromium python3 tests/studio_pilot.py
+```
+
+Requiere Python, Playwright y Chromium para el segundo comando. Suite de inventario aprobada: 35 familias únicas, suma 310, hitos, límites y 12 IDs/familias coincidentes con piloto. Smoke Playwright/Chromium 144.0.7559.96 aprobado: 12 composiciones, títulos y órdenes distintos, 8 secciones cada una, 24 vistas móvil/escritorio sin overflow interno; edición de texto literal y color, reordenamiento, agregar/duplicar/eliminar, undo/redo, reset, RSVP sin efecto, imagen local aceptada/eliminada, rechazo SVG, export JSON, viewport 320px, sin errores JS ni solicitudes HTTP externas. Carga del HTML en memoria mediante set_content por bloqueo de file:// en entorno de pruebas; no prueba apertura directa en ese entorno. Revisión visual puntual del primer diseño, no de los 12 completos. Cotejo de hashes Git de cuatro archivos nuevos. No se reejecutaron 6.390 aserciones PHP históricas; no sumar pruebas Studio a ese contador.
+
+## Ruta y gates
+
+DT-010/013/014 avanzan, siguen abiertos; DT-012/015/018/032 y panel DT-057/058/059 pendientes. Sin cambios a 001 ni front controller, MariaDB y hosting sin validar. Siguiente hito: 40 bases, evolucionar modelo y renderer a componentes reutilizables y ampliar edición y controles de seguridad. Antes de lanzamiento: 310 aprobadas (edición completa, diferenciación real, licencias, SEO, ES/EN/PT, responsive 320–1440, accesibilidad, pruebas de seguridad y publicación). Estado producción NO-GO.

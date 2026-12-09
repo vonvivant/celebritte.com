@@ -108,3 +108,6 @@ Requisito del usuario: mini panel por evento, confirmaciones/mensajes/deseos y n
 
 ## Actualización 0.30.0
 0.30.0: laboratorio opt-in de dos etapas, nombre celebritte_lab_ seguido de 16 hex minúsculos y flag --disposable; cuenta migradora separada, fixture y login distintos, esquema vacío antes de migrar y aplicación sin filas antes de ensayo. No borrar ni limpiar automáticamente; conservar filas y estados para inspección. Validar aislamiento real independientemente.
+
+## Actualización 0.31.0
+0.31.0: anticipar catálogo y demo local sin esperar MariaDB; 12 composiciones originales CSS, datos ficticios y fuentes del sistema sin assets remotos. No contar pilotos como aprobados ni variantes cromáticas como diseños nuevos. Prototipo HTML/CSS/JS nativo fuera de public/, no reemplaza decisión React/TS/SSR productiva. Manifest distingue meta, piloto y aprobado; hito 40 posterior.
