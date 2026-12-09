@@ -23,3 +23,7 @@ Sin cambios funcionales en este módulo; nuevo arte vectorial en el Studio princ
 
 ## Actualización 0.46.0
 Sin cambios funcionales en este módulo; ampliación de arte del Studio principal. Ver 53.
+
+
+## Actualización 0.47.0
+Se preservan foto y encuadre; los objetos botánicos no cambian los datos de fotografía. Ver 54. Sin nueva prueba Chromium/PHP. NO-GO.

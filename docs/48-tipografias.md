@@ -39,3 +39,7 @@ Sin cambios funcionales en este módulo; nuevo arte vectorial en el Studio princ
 
 ## Actualización 0.46.0
 Sin cambios funcionales en este módulo; ampliación de arte del Studio principal. Ver 53.
+
+
+## Actualización 0.47.0
+Se conservan controles tipográficos y catálogo; no se modifica instalación de fuentes. Ver 54. Sin nueva prueba Chromium/PHP. NO-GO.

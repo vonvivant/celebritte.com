@@ -145,3 +145,7 @@ Avance limitado a ilustraciones del Studio local; sin cambios funcionales ni nue
 
 ## Actualización 0.46.0
 Cambio limitado a arte del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Gates intactos. Ver 53.
+
+
+## Actualización 0.47.0
+Sin cambio de identidad ni aislamiento. Ver 54. Sin nueva ejecución Chromium/PHP. NO-GO.

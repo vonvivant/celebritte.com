@@ -112,3 +112,7 @@ Avance limitado a ilustraciones del Studio local; sin cambios funcionales ni nue
 
 ## Actualización 0.46.0
 Cambio limitado a arte del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Gates intactos. Ver 53.
+
+
+## Actualización 0.47.0
+Sin cambio funcional en este subsistema; inspector botánico limitado al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 54. Sin nueva prueba Chromium/PHP. NO-GO.

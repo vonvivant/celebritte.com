@@ -124,3 +124,7 @@ Cuatro tarjetas comparten láminas SVG con sus portadas; escala y opacidad edita
 
 ## Actualización 0.46.0
 Los doce pilotos comparten arte propio entre tarjeta y portada; once láminas y un atlas botánico. No hay exportación gráfica ni envío; ver 53.
+
+
+## Actualización 0.47.0
+Los objetos de Herbario comparten overrides en tarjeta y micrositio; impresión y exportación definitiva pendientes. Ver 54. Sin nueva prueba Chromium/PHP. NO-GO.

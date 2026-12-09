@@ -187,3 +187,7 @@ Studio local: cuatro láminas temáticas originales adicionales; 50 bases objeti
 
 ## Actualización 0.46.0
 Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. Siete láminas adicionales en tarjeta y portada: editorial, postal, cine, cohete, arcade, vitral y arquitectura. Escala y opacidad existentes visibles en once estilos; Herbario mantiene sus capas RGB independientes.
+
+
+## Actualización 0.47.0 — inspector de objetos botánicos
+Herbario: 54 objetos estables, desplazamiento X/Y, escala, rotación, opacidad, orden relativo por lado, visibilidad, movimiento y color con rueda RGB/HEX y 30 recientes. Herencia de capa, reset por objeto, undo/redo y exportación JSON; tarjeta y portada comparten estado. Se conserva íntegra la colección de doce pilotos con arte temático de 0.46.0. Sin arrastre directo ni edición de pétalos. Sintaxis y DOM simulado comprobados para el atlas; prueba Chromium preparada no ejecutada. 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Ver 54. NO-GO.

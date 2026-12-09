@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.46.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
+**Versión 0.47.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -60,6 +60,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Arte botánico editable](docs/51-arte-botanico.md)
 - [Ilustraciones vectoriales](docs/52-ilustraciones-vectoriales.md)
 - [Colección vectorial](docs/53-coleccion-vectorial.md)
+- [Inspector de objetos botánicos](docs/54-objetos-botanicos.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -217,3 +218,7 @@ Studio local: cuatro láminas temáticas originales adicionales; 50 bases objeti
 
 ## Actualización 0.46.0
 Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. Ver docs/53-coleccion-vectorial.md. NO-GO.
+
+
+## Actualización 0.47.0 — inspector de objetos botánicos
+Herbario: 54 objetos estables, desplazamiento X/Y, escala, rotación, opacidad, orden relativo por lado, visibilidad, movimiento y color con rueda RGB/HEX y 30 recientes. Herencia de capa, reset por objeto, undo/redo y exportación JSON; tarjeta y portada comparten estado. Se conserva íntegra la colección de doce pilotos con arte temático de 0.46.0. Sin arrastre directo ni edición de pétalos. Sintaxis y DOM simulado comprobados para el atlas; prueba Chromium preparada no ejecutada. 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Ver 54. NO-GO.

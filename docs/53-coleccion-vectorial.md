@@ -21,3 +21,7 @@ Compilación sintáctica JS aprobada. Fábrica ejecutada en DOM simulado para lo
 ## Pendientes
 
 Revisión real de tarjeta/micrositio, contraste, responsive, tipografías, capas completas, fotografías, recursos profesionales, rendimiento y comparación directa con referencias; 38 bases pendientes. Gate vigente 27/30 sin criterio inferior a 4 más revisión humana y gates técnicos. 50 bases, 12 pilotos, 0 aprobados. Producción NO-GO.
+
+
+## Actualización 0.47.0 — inspector de objetos botánicos
+Herbario: 54 objetos estables, desplazamiento X/Y, escala, rotación, opacidad, orden relativo por lado, visibilidad, movimiento y color con rueda RGB/HEX y 30 recientes. Herencia de capa, reset por objeto, undo/redo y exportación JSON; tarjeta y portada comparten estado. Se conserva íntegra la colección de doce pilotos con arte temático de 0.46.0. Sin arrastre directo ni edición de pétalos. Sintaxis y DOM simulado comprobados para el atlas; prueba Chromium preparada no ejecutada. 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Ver 54. NO-GO.

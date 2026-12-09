@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.47.0 — 2026-12-09
+- Inspector individual de 54 ornamentos de Herbario, con rueda cromática, transformaciones, orden y movimiento.
+- Preserva colección vectorial de doce pilotos; sintaxis y DOM simulado comprobados, navegador pendiente.
+
+
 ## 0.46.0 — 2026-12-09
 - Siete láminas SVG originales adicionales, once estilos con fábrica compartida y atlas botánico conservado; controles de escala/opacidad en los once estilos.
 - Sintaxis JS y once árboles deterministas en DOM simulado comprobados; prueba estática reproducible Node preparada y regresiones Playwright actualizadas, no ejecutadas. Sin nuevas bases ni aprobación comercial.

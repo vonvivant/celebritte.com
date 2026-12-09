@@ -155,3 +155,7 @@ Studio local: cuatro láminas temáticas originales adicionales; 50 bases objeti
 
 ## Actualización 0.46.0
 Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. Los doce pilotos disponen de ilustración temática propia; no se añaden bases al catálogo.
+
+
+## Actualización 0.47.0
+Herbario editable por objeto; se preservan doce pilotos con arte temático. Ver 54. Sin nueva ejecución Chromium/PHP. NO-GO.

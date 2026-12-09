@@ -164,3 +164,7 @@ Studio local: cuatro láminas temáticas originales adicionales; 50 bases objeti
 
 ## Actualización 0.46.0
 Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. DOM simulado: se comprobaron etiquetas acotadas, sin atributos de eventos, href/src ni coordenadas NaN/Infinity. No es auditoría de seguridad.
+
+
+## Actualización 0.47.0
+No se añade red ni markup arbitrario; no acredita auditoría. Ver 54. Sin nueva ejecución Chromium/PHP. NO-GO.
