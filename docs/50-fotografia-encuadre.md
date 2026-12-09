@@ -27,3 +27,6 @@ Sin cambios funcionales en este módulo; ampliación de arte del Studio principa
 
 ## Actualización 0.47.0
 Se preservan foto y encuadre; los objetos botánicos no cambian los datos de fotografía. Ver 54. Sin nueva prueba Chromium/PHP. NO-GO.
+
+## Actualización 0.48.0
+Sin cambios funcionales en este módulo; ampliación del inspector vectorial del Studio principal. Ver 55.

@@ -159,3 +159,6 @@ Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes 
 
 ## Actualización 0.47.0
 Sin cambio de indexación. Ver 54. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.48.0
+Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. No indexar pilotos.

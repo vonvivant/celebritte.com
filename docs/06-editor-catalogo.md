@@ -191,3 +191,6 @@ Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes 
 
 ## Actualización 0.47.0 — inspector de objetos botánicos
 Herbario: 54 objetos estables, desplazamiento X/Y, escala, rotación, opacidad, orden relativo por lado, visibilidad, movimiento y color con rueda RGB/HEX y 30 recientes. Herencia de capa, reset por objeto, undo/redo y exportación JSON; tarjeta y portada comparten estado. Se conserva íntegra la colección de doce pilotos con arte temático de 0.46.0. Sin arrastre directo ni edición de pétalos. Sintaxis y DOM simulado comprobados para el atlas; prueba Chromium preparada no ejecutada. 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Ver 54. NO-GO.
+
+## Actualización 0.48.0
+Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Inspector de once láminas: posición, rotación, escala, opacidad, orden, color, visibilidad, herencia y reset. Herbario conserva inspector anterior. Los grupos raíz son unidades; no editor de cada nodo interno.

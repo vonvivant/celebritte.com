@@ -128,3 +128,6 @@ Los doce pilotos comparten arte propio entre tarjeta y portada; once láminas y 
 
 ## Actualización 0.47.0
 Los objetos de Herbario comparten overrides en tarjeta y micrositio; impresión y exportación definitiva pendientes. Ver 54. Sin nueva prueba Chromium/PHP. NO-GO.
+
+## Actualización 0.48.0
+Tarjetas y portadas comparten overrides de 219 objetos de once ilustraciones; no se añade exportación gráfica, QR ni envío. Ver 55.

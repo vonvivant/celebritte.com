@@ -4,8 +4,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 html = (root/'studio/pilot.html').read_text(encoding='utf-8')
-start = html.index('const plateStyles=')
-end = html.index('function cardPreview(){',start)
+start = html.index('const plateObjectDefaults=')
+end = html.index('let selectedPlateObject',start)
 factory = html[start:end]
 script = r"""
 const assert = require('node:assert/strict');
@@ -20,7 +20,7 @@ for(const style of plateStyles){
  assert.equal(p.attrs['viewBox'],'0 0 320 180');
  assert.equal(p.style.opacity,'0.7');
  assert.equal(p.style['--plate-scale'],'1.25');
- assert.ok(count(p)>=2&&count(p)<=350,style);
+ assert.ok(count(p)>=2&&count(p)<=450,style);
  assert.deepEqual(p,invitationPlate(style,'125','70'));
  signatures.add(JSON.stringify(p.children));
  const validate=n=>{
@@ -35,6 +35,19 @@ for(const style of plateStyles){
  console.log(style,count(p));
 }
 assert.equal(signatures.size,11);
+for(const style of plateStyles){
+ const base=invitationPlate(style,'100','100');
+ const id=base.children[0].attrs['data-art-object'];
+ const edited=invitationPlate(style,'100','100',{[id]:{x:999,y:-999,rotation:30,scale:125,opacity:40,visible:'off',order:100,color:'#123abc'}});
+ const group=edited.children.find(n=>n.attrs['data-art-object']===id);
+ assert.equal(group.style.transform,'translate(100px,-100px) rotate(30deg) scale(1.25)');
+ assert.equal(group.style.color,'#123ABC');
+ assert.equal(group.style.display,'none');
+ assert.equal(group.style.opacity,'0.4');
+ assert.equal(edited.children.at(-1),group);
+ assert.deepEqual(base,invitationPlate(style,'100','100',{'unknown:0':{visible:'off'}}));
+}
+console.log('PASS: object overrides isolated, bounded and ordered');
 assert.equal(invitationPlate('botanical','100','100'),null);
 assert.equal(invitationPlate('unknown','100','100'),null);
 console.log('PASS: 11 deterministic distinct SVG plates; bounded nodes and fixed DOM');

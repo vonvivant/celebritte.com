@@ -149,3 +149,6 @@ Cambio limitado a arte del Studio local; sin cambios funcionales ni nueva eviden
 
 ## Actualización 0.47.0
 Sin cambio de identidad ni aislamiento. Ver 54. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.48.0
+Cambio limitado al inspector vectorial del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Gates intactos. Ver 55.

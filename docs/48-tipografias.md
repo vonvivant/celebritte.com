@@ -43,3 +43,6 @@ Sin cambios funcionales en este módulo; ampliación de arte del Studio principa
 
 ## Actualización 0.47.0
 Se conservan controles tipográficos y catálogo; no se modifica instalación de fuentes. Ver 54. Sin nueva prueba Chromium/PHP. NO-GO.
+
+## Actualización 0.48.0
+Sin cambios funcionales en este módulo; ampliación del inspector vectorial del Studio principal. Ver 55.
