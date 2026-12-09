@@ -123,3 +123,7 @@ No desplegar; demo local y sin cambios de hosting. Ver 47. QA de demo aislada, n
 
 ## Actualización 0.40.0
 No desplegar. Validar espacio, cuota, WOFF2, MIME, cache y carga selectiva antes de Hostinger. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+Sin cambio de hosting; persistencia depende del navegador/origen. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

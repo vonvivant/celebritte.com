@@ -129,3 +129,7 @@ Sin cambios en permisos ni contadores comerciales. Ver 47. QA de demo aislada, n
 
 ## Actualización 0.40.0
 Sin cambio de permisos ni contadores comerciales; inventario no equivale a disponibilidad. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+Sin cambio de administración. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

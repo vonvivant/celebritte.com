@@ -111,3 +111,7 @@ Demo local con CSP restrictiva y sin tráfico HTTP(S) observado en smoke test; n
 
 ## Actualización 0.40.0
 Instalador npm opt-in sin scripts, licencias y versiones fijadas; falta revisión de dependencias, integridades y CSP del preview generado. No cargar fuentes remotas en invitados. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+Historial local de HEX validados, sin red; futuro aislamiento por cuenta pendiente. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

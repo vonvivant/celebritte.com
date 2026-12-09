@@ -124,3 +124,7 @@ No modifica identidad, tenancy ni persistencia. Ver 47. QA de demo aislada, no d
 
 ## Actualización 0.40.0
 Sin cambio de identidad o aislamiento; elección tipográfica sólo en estado local. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+Historial local de laboratorio no equivale a aislamiento por usuario. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

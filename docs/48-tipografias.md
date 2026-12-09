@@ -18,3 +18,7 @@ Abrir `http://127.0.0.1:8080/studio/fonts-preview.html`. No servir en producció
 ## QA
 
 No se ejecutó npm por bloqueo de DNS/red. Se añadió prueba estática de inventario/controles y prueba de navegador pendiente. Verificar selección, edición, undo/redo, tarjeta/micrositio, móvil, fuentes reales mediante document.fonts, cobertura ES/EN/PT, estilos/variantes y exportación. No se acredita aprobación artística. NO-GO.
+
+
+## Actualización 0.41.0 — colores RGB y recientes
+Selector reutilizable para todo campo de color del Studio (fondo, texto, acento y tarjetas): paleta nativa, HEX y RGB entero 0–255, validación y aplicación explícita. Historial compartido de hasta 30 colores distintos, más recientes primero, normalización HEX, sin registrar valores iniciales ni cambios de plantilla/undo. Persistencia local por navegador/origen mediante localStorage, alternativa en memoria si falla; borrar historial manualmente. No sincroniza cuentas ni incluye historial en JSON del evento. Pruebas preparadas, comprobación estática únicamente; no se acredita QA Chromium/PHP. Pendiente integración por elemento, capas artísticas y producción. NO-GO. Ver docs/49-colores-rgb.md.

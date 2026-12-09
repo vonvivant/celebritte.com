@@ -119,3 +119,7 @@ Sin cambios en precios o derechos. Ver 47. QA de demo aislada, no del subsistema
 
 ## Actualización 0.40.0
 Sin cambios de derechos ni cobros; elección de tipografía incluida en la plantilla. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+Sin cambio de pagos ni derechos. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

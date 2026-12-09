@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.41.0 — 2026-12-09
+- Selector de color reutilizable RGB/HEX/nativo y 30 recientes compartidos con persistencia local.
+- Sin sincronización de cuenta ni nueva ejecución de Chromium/PHP.
+
+
 ## 0.40.0 — 2026-12-09
 - Inventario Fontsource de 2.192 familias, selector buscable, 16 pilas locales y controles tipográficos.
 - Instalador reproducible local por familias o catálogo completo; fuentes aún no aprovisionadas.

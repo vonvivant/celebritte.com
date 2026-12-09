@@ -139,3 +139,7 @@ Se preserva la tarjeta/apertura explícita de 0.37.0 (384209d) y su foco. Studio
 
 ## Actualización 0.39.0 — demostración botánica
 Herbario de amor dispone de un estudio artístico HTML independiente en `studio/demos/herbario-de-amor.html`, enlazado desde el Studio. Tres niveles, geometría vectorial original, apertura explícita, navegación y RSVP simulado sin persistencia ni red. Prueba local de la demo en Chromium: 12 combinaciones de 390/1100 px, tres niveles y dos preferencias de movimiento; apertura, foco, reset, ausencia de overflow global y solicitudes HTTP(S). No se reejecutó el Studio integrado ni PHP. La demo no es todavía el renderer editable de producción, no incrementa el catálogo y no acredita aprobación artística ni publicación. 50 bases objetivo, 12 pilotos, 36 presentaciones piloto y 0 aprobaciones. NO-GO.
+
+
+## Actualización 0.41.0
+Validar el componente y extenderlo a capas editables futuras. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

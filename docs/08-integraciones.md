@@ -120,3 +120,7 @@ RSVP simulado sin envío ni calendario real. Ver 47. QA de demo aislada, no del 
 
 ## Actualización 0.40.0
 npm es herramienta de aprovisionamiento de laboratorio; no integra servicios remotos en invitados. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+Sin nueva integración externa. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

@@ -139,3 +139,7 @@ HTML independiente, enlace desde Studio; pendiente integración con renderer dec
 
 ## Actualización 0.40.0
 Manifest de catálogo separado del manifest de fuentes instaladas, CSS bajo demanda de mismo origen sólo en preview generado; modelo de producción pendiente. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+Componente RGB común; historial separado del estado de evento. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

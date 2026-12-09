@@ -103,3 +103,7 @@ Demo botánica con apertura y navegación local. No acredita exportación, tarje
 
 ## Actualización 0.40.0
 Tarjeta y micrositio comparten elección tipográfica; exportación determinista, licencias de fuentes y cobertura siguen pendientes. No se instalaron paquetes ni se ejecutaron pruebas Chromium/PHP. Ver 48. NO-GO.
+
+
+## Actualización 0.41.0
+Tarjeta y micrositio comparten colores del diseño; recientes son preferencias locales, excluidas del evento y exportación. Ver 49. Sin nueva prueba Chromium/PHP. NO-GO.

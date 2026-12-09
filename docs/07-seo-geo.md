@@ -134,3 +134,7 @@ No indexar demos ficticias ni publicarlas como producto. Ver 47. QA de demo aisl
 
 ## Actualización 0.40.0
 Sin nuevas páginas indexables; evaluar fuentes, CLS, caché y rendimiento antes de publicar. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+Sin efecto en indexación. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

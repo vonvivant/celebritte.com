@@ -132,3 +132,7 @@ Conserva 50 diseños, tres niveles, gate 27/30 y revisión humana. Ver 47. QA de
 
 ## Actualización 0.40.0
 Pedido vigente: todas las familias abiertas del snapshot Fontsource, más fallback local; no distribuir fuentes propietarias. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+Decisión del usuario: paleta RGB siempre y 30 colores recientes. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

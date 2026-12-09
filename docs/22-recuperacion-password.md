@@ -105,3 +105,7 @@ Sin cambio funcional en este subsistema; demo artística independiente, sin iden
 
 ## Actualización 0.40.0
 Sin cambio funcional en este subsistema; catálogo y elección tipográfica limitados al Studio. Se mantienen bloqueantes y evidencias previas. No se instalaron paquetes ni se ejecutaron pruebas Chromium/PHP. Ver 48. NO-GO.
+
+
+## Actualización 0.41.0
+Sin cambio funcional en este subsistema; selector RGB e historial sólo en Studio local. Se mantienen bloqueantes y evidencias previas. Ver 49. Sin nueva prueba Chromium/PHP. NO-GO.

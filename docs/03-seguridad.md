@@ -143,3 +143,7 @@ SVG fijo por DOM, sin inputs de markup ni operaciones reales. Ver 47. QA de demo
 
 ## Actualización 0.40.0
 Los paquetes y licencias requieren revisión; sólo URL local y descriptores acotados. Sin auditoría de cadena de suministro. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+localStorage no confiable: validar y limitar datos; sin secretos. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

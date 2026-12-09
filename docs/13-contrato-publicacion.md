@@ -117,3 +117,7 @@ No modifica publicación ni privacidad. Ver 47. QA de demo aislada, no del subsi
 
 ## Actualización 0.40.0
 Exportación JSON conserva IDs y controles; publicación, render determinista y fuentes reales pendientes. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+Historial excluido del JSON de publicación. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.

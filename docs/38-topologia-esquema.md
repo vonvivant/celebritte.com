@@ -66,3 +66,7 @@ Sin cambio funcional en este subsistema; demo botánica independiente, sin persi
 
 ## Actualización 0.40.0
 Sin cambio funcional en este subsistema; catálogo y selección tipográfica limitados al Studio. Se mantienen bloqueantes y evidencias previas. Sin aprovisionamiento de fuentes ni pruebas Chromium/PHP. Ver 48. NO-GO.
+
+
+## Actualización 0.41.0
+Sin cambio funcional en este subsistema; selector RGB e historial limitados al Studio local. Se mantienen bloqueantes y evidencias previas. Sin nuevas pruebas Chromium/PHP. Ver 49. NO-GO.

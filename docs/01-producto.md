@@ -134,3 +134,7 @@ Estudio botánico de tres niveles, no nuevo diseño comercial. Ver 47. QA de dem
 
 ## Actualización 0.40.0
 Meta tipográfica ampliada a inventario Fontsource completo de 2.192 IDs; no instalados aún. Tres niveles y elección independiente de título/cuerpo incluidos. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.
+
+
+## Actualización 0.41.0
+Todo selector de color debe incluir RGB/HEX y últimos 30 distintos. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
