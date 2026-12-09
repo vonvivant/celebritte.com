@@ -157,3 +157,6 @@ Priorizar revisión artística, contraste y edición por elemento. Ver 51. Sin n
 
 ## Actualización 0.45.0
 Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Prioridad: render real, revisión artística y recursos restantes antes de incrementar inventario.
+
+## Actualización 0.46.0
+Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. Prioridad: QA real de las doce bases y revisión artística antes de ampliar catálogo.

@@ -1,0 +1,42 @@
+"""Execute the exact SVG factory in Node with a minimal DOM, no browser dependency."""
+import subprocess
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+html = (root/'studio/pilot.html').read_text(encoding='utf-8')
+start = html.index('const plateStyles=')
+end = html.index('function cardPreview(){',start)
+factory = html[start:end]
+script = r"""
+const assert = require('node:assert/strict');
+const document={createElementNS:(ns,tag)=>({tag,attrs:{},children:[],style:{setProperty(k,v){this[k]=v}},setAttribute(k,v){this.attrs[k]=v},append(n){this.children.push(n)}})};
+""" + factory + r"""
+const count=n=>1+n.children.reduce((s,c)=>s+count(c),0);
+assert.equal(plateStyles.length,11);
+const signatures = new Set();
+for(const style of plateStyles){
+ const p=invitationPlate(style,'125','70');
+ assert.equal(p.attrs['data-plate'],style);
+ assert.equal(p.attrs['viewBox'],'0 0 320 180');
+ assert.equal(p.style.opacity,'0.7');
+ assert.equal(p.style['--plate-scale'],'1.25');
+ assert.ok(count(p)>=2&&count(p)<=350,style);
+ assert.deepEqual(p,invitationPlate(style,'125','70'));
+ signatures.add(JSON.stringify(p.children));
+ const validate=n=>{
+   assert.ok(['svg','g','path','circle','rect','ellipse'].includes(n.tag),n.tag);
+   for(const [k,v] of Object.entries(n.attrs)){
+    assert.ok(!/^on/i.test(k)&&!/(href|src)$/i.test(k),k);
+    assert.ok(!/NaN|Infinity/.test(v),v);
+   }
+   n.children.forEach(validate);
+ };
+ validate(p);
+ console.log(style,count(p));
+}
+assert.equal(signatures.size,11);
+assert.equal(invitationPlate('botanical','100','100'),null);
+assert.equal(invitationPlate('unknown','100','100'),null);
+console.log('PASS: 11 deterministic distinct SVG plates; bounded nodes and fixed DOM');
+"""
+subprocess.run(['node','-e',script],check=True)

@@ -157,3 +157,6 @@ Capas compartidas por tarjeta y micrositio en estado local; renderer productivo 
 
 ## Actualización 0.45.0
 Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Dos campos locales adicionales, artSize y artOpacity; sin migraciones ni almacenamiento productivo.
+
+## Actualización 0.46.0
+Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. Se amplía la fábrica de láminas a once estilos; se conserva el atlas botánico independiente y los campos de estado anteriores.

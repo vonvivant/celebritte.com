@@ -1,0 +1,23 @@
+# 53 — Colección vectorial de doce pilotos
+
+Versión 0.46.0. Siete estudios gráficos originales adicionales, mediante DOM SVG fijo:
+
+| Piloto | Escena |
+|---|---|
+| Blanco editorial | Folio asimétrico, pliegues, reglas de imprenta |
+| Postal del ayer | Postales superpuestas, paisaje grabado, sellos y matasellos |
+| La gran función | Claqueta inclinada, película perforada y luz de proyección |
+| Órbita de colores | Cohete, planeta anillado, luna y estrellas |
+| Nivel siguiente | Gabinete arcade, cuadrícula pixel, joystick y monedas |
+| Luz de gracia | Vidriera de capilla, paneles facetados y lirios |
+| Foro horizonte | Skyline arquitectónico y conexiones de red |
+
+Se conservan las cuatro láminas de 0.45 y el atlas botánico de 0.44. Once estilos reutilizan geometría entre tarjeta y portada; escala 70/100/125%, opacidad 40/70/100%, color de acento y visibilidad editables. Herbario conserva sus capas independientes. Minimalista omite láminas; intermedio y avanzado las muestran con ornamento activo. No se aumenta el número de bases. Textos y fotos siguen independientes; no hay editor libre de nodos ni recursos finales de fotografía.
+
+## Evidencia
+
+Compilación sintáctica JS aprobada. Fábrica ejecutada en DOM simulado para los once estilos; nodos incluida raíz: floral 284, noir 39, fairytale 32, travel 34, editorial 23, postal 21, cinema 38, kids 20, gaming 55, grace 18, forum 63. Once firmas geométricas distintas y deterministas, escala/opacidad, rechazo de estilos no soportados, etiquetas fijas sin atributos de eventos ni href/src, sin valores NaN/Infinity. Primera comprobación rechazó 18 nodos del vitral por umbral arbitrario de 20; se ajustó a presencia estructural (2–350 nodos incluyendo raíz), no criterio artístico. Se añade tests/studio_plates_static.py para repetir en Node; archivo preparado, comprobaciones equivalentes ejecutadas en JS. Playwright ampliado a once estilos; selector botánico obsoleto actualizado. No se ejecutó Chromium ni PHP en esta intervención. No es inspección visual, certificación de seguridad o aprobación comercial.
+
+## Pendientes
+
+Revisión real de tarjeta/micrositio, contraste, responsive, tipografías, capas completas, fotografías, recursos profesionales, rendimiento y comparación directa con referencias; 38 bases pendientes. Gate vigente 27/30 sin criterio inferior a 4 más revisión humana y gates técnicos. 50 bases, 12 pilotos, 0 aprobados. Producción NO-GO.

@@ -9,3 +9,6 @@ Una misma geometría se reutiliza en tarjeta y portada; el texto y la foto se ma
 ## Evidencia
 
 Compilación sintáctica del JavaScript posterior a reconciliar el avance concurrente 0.44 aprobada. Se ejecutó la fábrica de SVG con DOM simulado: cuatro árboles con 284, 39, 32 y 34 nodos incluida raíz; se comprobaron opacidad 0.7, escala 1.25 y rechazo de estilos no soportados. Se comprobó estructuralmente que se conservan la función y ambos puntos de uso del atlas botánico. No es render de navegador ni certificación artística. tests/studio_plates.py prepara pruebas Playwright de paridad geométrica, dos tamaños de vista, tres niveles, controles, undo y aislamiento; no ejecutadas. No se reejecutó PHP. Atributos SVG fijos, sin importación de markup ni red. Pendiente revisar contraste, tipografía real, solapamientos, rendimiento y capturas completas de referencia. Gate vigente 27/30, ningún criterio inferior a 4, revisión humana y gates técnicos adicionales. 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Producción NO-GO.
+
+## Actualización 0.46.0
+Siete nuevas escenas SVG: folio editorial, postales, cine, cohete, arcade, vitral y skyline. Once estilos con láminas compartidas entre tarjeta y portada, más atlas botánico independiente. DOM simulado comprobado, navegador y evaluación artística pendientes. 12/50 pilotos, 0 aprobados. Ver 53.

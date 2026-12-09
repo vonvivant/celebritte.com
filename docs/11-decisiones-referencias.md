@@ -150,3 +150,6 @@ Se conserva decisión de rueda cromática sin sliders y tres niveles. Ver 51. Si
 
 ## Actualización 0.45.0
 Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Decisión experimental: láminas vectoriales en flujo normal, escala y opacidad discretas; se preserva el atlas de la versión concurrente 0.44.
+
+## Actualización 0.46.0
+Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. Decisión experimental: siete nuevas escenas SVG en flujo normal, colores temáticos y controles discretos existentes; no equivalen a ilustraciones finales.

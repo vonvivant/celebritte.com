@@ -138,3 +138,6 @@ Sin nuevas integraciones externas. Ver 51. Sin nueva ejecución Chromium/PHP. NO
 
 ## Actualización 0.45.0
 Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Sin cambio a proveedores ni servicios.
+
+## Actualización 0.46.0
+Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. Sin cambio a proveedores ni servicios.

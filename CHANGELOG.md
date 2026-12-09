@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.46.0 — 2026-12-09
+- Siete láminas SVG originales adicionales, once estilos con fábrica compartida y atlas botánico conservado; controles de escala/opacidad en los once estilos.
+- Sintaxis JS y once árboles deterministas en DOM simulado comprobados; prueba estática reproducible Node preparada y regresiones Playwright actualizadas, no ejecutadas. Sin nuevas bases ni aprobación comercial.
+
 ## 0.45.0 — 2026-12-09
 - Cuatro láminas originales de rosas, art déco, luna/cristales y atlas de viaje, compartidas entre tarjeta y portada, escala y opacidad editables.
 - Se conserva íntegro el avance botánico 0.44. Sintaxis JS y cuatro SVG en DOM simulado comprobados; Playwright preparado, no ejecutado. Sin nuevas bases ni aprobación comercial.

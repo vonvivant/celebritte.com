@@ -63,3 +63,6 @@ Sin cambio funcional en este subsistema; arte botánico limitado al Studio local
 
 ## Actualización 0.45.0
 Avance limitado a ilustraciones del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Gates intactos. Ver 52.
+
+## Actualización 0.46.0
+Cambio limitado a arte del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Gates intactos. Ver 53.

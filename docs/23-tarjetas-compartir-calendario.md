@@ -121,3 +121,6 @@ El atlas botánico comparte capas y colores entre tarjeta y micrositio; exportac
 
 ## Actualización 0.45.0
 Cuatro tarjetas comparten láminas SVG con sus portadas; escala y opacidad editables. No hay exportación gráfica o envío; ver 52.
+
+## Actualización 0.46.0
+Los doce pilotos comparten arte propio entre tarjeta y portada; once láminas y un atlas botánico. No hay exportación gráfica ni envío; ver 53.

@@ -184,3 +184,6 @@ Herbario de amor incorpora dos ilustraciones vectoriales proporcionales comparti
 
 ## Actualización 0.45.0
 Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Cuatro composiciones con lámina SVG propia en tarjeta y portada; escala y opacidad editables, niveles intermedio/avanzado, ocultable. Herbario conserva sus capas independientes.
+
+## Actualización 0.46.0
+Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. Siete láminas adicionales en tarjeta y portada: editorial, postal, cine, cohete, arcade, vitral y arquitectura. Escala y opacidad existentes visibles en once estilos; Herbario mantiene sus capas RGB independientes.

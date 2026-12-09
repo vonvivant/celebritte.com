@@ -96,3 +96,6 @@ Herbario de amor incorpora dos ilustraciones vectoriales proporcionales comparti
 
 ## Actualización 0.45.0
 Cuatro pilotos incorporan láminas originales de rosas, abanico art déco, luna/cristales y atlas. Comparten geometría entre tarjeta y portada; escala/opacidad y visibilidad editables. DOM simulado comprobado; navegador y evaluación artística pendientes. Inventario intacto. Ver 52.
+
+## Actualización 0.46.0
+Siete nuevas escenas SVG: folio editorial, postales, cine, cohete, arcade, vitral y skyline. Once estilos con láminas compartidas entre tarjeta y portada, más atlas botánico independiente. DOM simulado comprobado, navegador y evaluación artística pendientes. 12/50 pilotos, 0 aprobados. Ver 53.

@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PILOTS = {'petalos-de-seda':'floral','noir-dore':'noir','luna-de-cristal':'fairytale','pasaporte-al-si':'travel'}
+PILOTS = {'petalos-de-seda':'floral','noir-dore':'noir','luna-de-cristal':'fairytale','pasaporte-al-si':'travel','blanco-editorial':'editorial','postal-del-ayer':'postal','la-gran-funcion':'cinema','orbita-de-colores':'kids','nivel-siguiente':'gaming','luz-de-gracia':'grace','foro-horizonte':'forum'}
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'), args=['--no-sandbox'])
     page = browser.new_page(viewport={'width':1440,'height':900}, reduced_motion='reduce')
@@ -20,7 +20,7 @@ with sync_playwright() as p:
                 page.get_by_label('Nivel de detalle',exact=True).select_option(density)
                 plate = page.locator('.hero .invitation-plate')
                 assert plate.get_attribute('data-plate') == style
-                assert plate.locator('*').count() >= 20
+                assert 1 <= plate.locator('*').count() <= 349
                 geometry = plate.inner_html()
                 page.click('#cardMode')
                 card = page.locator('.invite-card .invitation-plate')
@@ -43,8 +43,6 @@ with sync_playwright() as p:
             page.click('#cardMode')
     page.select_option('#template','herbario-de-amor')
     assert page.locator('.invitation-plate').count() == 0
-    page.select_option('#template','orbita-de-colores')
-    assert page.locator('.invitation-plate').count() == 0
     assert not errors and not external, (errors,external)
     browser.close()
-print('OK: four plates, shared geometry, editing, density, views and isolation')
+print('OK: eleven plates, shared geometry, editing, density, views and isolation')

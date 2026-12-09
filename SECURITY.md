@@ -129,3 +129,6 @@ SVG fijo por DOM, color validado; sin auditoría nueva. Ver 51. Sin nueva ejecuc
 
 ## Actualización 0.45.0
 Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Geometría SVG fija por DOM; sin archivos externos ni SVG arbitrario. No modifica CSP ni seguridad de media.
+
+## Actualización 0.46.0
+Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. Geometría SVG fija por DOM, sin recursos externos ni SVG arbitrario; CSP y media no cambian.

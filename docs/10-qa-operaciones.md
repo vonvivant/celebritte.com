@@ -140,3 +140,6 @@ Herbario de amor incorpora dos ilustraciones vectoriales proporcionales comparti
 
 ## Actualización 0.45.0
 Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Compilación sintáctica JS y generación de cuatro SVG en DOM simulado aprobadas; 284/39/32/34 nodos incluida raíz. tests/studio_plates.py preparado, no ejecutado en navegador; PHP no reejecutado.
+
+## Actualización 0.46.0
+Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. Sintaxis JS y ejecución de once fábricas en DOM simulado aprobadas; geometrías deterministas distintas y límites de nodos. Primera comprobación rechazó vitral de 18 nodos por mínimo arbitrario 20; se sustituyó por límite estructural 2–350, no criterio artístico. tests/studio_plates_static.py preparado para Node, Playwright ampliado y selector botánico antiguo corregido; no ejecutados en navegador ni PHP.

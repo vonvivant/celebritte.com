@@ -6,3 +6,6 @@ QA: sintaxis JS comprobada antes de commit; tests/studio_botanical.py preparado 
 
 ## Actualización 0.45.0
 Se preserva el atlas botánico 0.44 y sus controles independientes; las nuevas láminas se aplican a otras cuatro composiciones, sin duplicar arte en Herbario. Ver 52.
+
+## Actualización 0.46.0
+Se conserva el atlas botánico y sus capas independientes. Se corrige una prueba antigua que buscaba .art-ornament en vez de .botanical-atlas. Ver 53.

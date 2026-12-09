@@ -21,11 +21,11 @@ with sync_playwright() as p:
             assert page.locator('#preview').evaluate('(e) => e.scrollWidth <= e.clientWidth + 1'), id_
             assert page.locator('.section').count() == 8
     page.select_option('#template', 'herbario-de-amor')
-    assert page.locator('.art-ornament').count() == 2
+    assert page.locator('.botanical-atlas').count() == 2
     page.get_by_label('Ilustración de portada', exact=True).select_option('off')
-    assert page.locator('.art-ornament').count() == 0
+    assert page.locator('.botanical-atlas').count() == 0
     page.click('#undo')
-    assert page.locator('.art-ornament').count() == 2
+    assert page.locator('.botanical-atlas').count() == 2
     page.get_by_label('Título principal', exact=True).fill('Nombre editable')
     page.get_by_label('Título principal', exact=True).blur()
     assert page.locator('.hero h1').inner_text() == 'Nombre editable'

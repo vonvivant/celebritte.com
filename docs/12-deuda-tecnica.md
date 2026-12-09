@@ -308,3 +308,6 @@ DT-010/014: traslado parcial de Herbario al Studio; verificar capas, visibilidad
 
 ## Actualización 0.45.0
 Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. DT-010/013/014 siguen abiertas: cuatro láminas adicionales, faltan revisión visual, licencias/procedencia, editor de capas, refinamiento tipográfico, recursos restantes, QA y 38 pilotos. Sin cierres ni altas redundantes.
+
+## Actualización 0.46.0
+Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. DT-010/013/014 siguen abiertas: cobertura temática de doce pilotos, faltan edición completa por capa, recursos finales, evaluación humana, QA navegador, 38 bases y gate de publicación. No se cierran tareas por conteo de nodos.

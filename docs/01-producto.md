@@ -152,3 +152,6 @@ Herbario editable por capas, sin nueva aprobación comercial. Ver 51. Sin nueva 
 
 ## Actualización 0.45.0
 Studio local: cuatro láminas temáticas originales adicionales; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Cuatro pilotos reciben ilustraciones independientes de texto y foto; se conserva el atlas botánico 0.44.
+
+## Actualización 0.46.0
+Studio local: doce pilotos con arte temático, 50 bases objetivo, 38 pendientes y 0 aprobadas. Los doce pilotos disponen de ilustración temática propia; no se añaden bases al catálogo.

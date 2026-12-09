@@ -19,3 +19,6 @@ Herbario de amor incorpora dos ilustraciones vectoriales proporcionales comparti
 
 ## Actualización 0.45.0
 Sin cambios funcionales en este módulo; nuevo arte vectorial en el Studio principal. Ver 52.
+
+## Actualización 0.46.0
+Sin cambios funcionales en este módulo; ampliación de arte del Studio principal. Ver 53.

@@ -141,3 +141,6 @@ Sin despliegue ni cambio de hosting. Ver 51. Sin nueva ejecución Chromium/PHP. 
 
 ## Actualización 0.45.0
 Avance limitado a ilustraciones del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Gates intactos. Ver 52.
+
+## Actualización 0.46.0
+Cambio limitado a arte del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Gates intactos. Ver 53.
