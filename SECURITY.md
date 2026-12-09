@@ -96,3 +96,6 @@ Ornamentos SVG construidos por DOM a partir de geometría fija, sin markup de us
 
 ## Actualización 0.33.0
 Sin cambio a autorización, CSP, media o superficie pública; el Studio sigue aislado. El nuevo catálogo no implica publicación.
+
+## Actualización 0.37.0
+0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. CSP y límites de media intactos; SVG fijo por DOM, sin markup de usuario.

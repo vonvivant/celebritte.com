@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.36.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
+**Versión 0.37.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -52,6 +52,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Studio y 12 pilotos](docs/43-studio-pilotos.md)
 - [Dirección artística](docs/44-direccion-artistica.md)
 - [Colección premium de 50](docs/45-coleccion-premium.md)
+- [Tarjeta y apertura](docs/46-tarjeta-apertura.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -173,3 +174,6 @@ Cada base tiene tres perfiles: minimalista, intermedio y avanzado. Meta 50 bases
 
 ## Actualización 0.36.0 — arte temático avanzado
 Los 12 pilotos reciben motivos vectoriales propios de geometría fija y 12 entradas animadas diferenciadas por composición. Se reemplazan los glifos decorativos compartidos por SVG DOM sin markup de usuario; 16 motivos acotados en márgenes, animaciones finitas, sin red. Conserva niveles, controles de ornamento y movimiento reducido. No equivale a ilustración comercial final, apertura cinematográfica, scroll coreografiado ni validación visual. Pendiente Chromium, PHP, contraste, edición, rendimiento y revisión humana; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobados, NO-GO.
+
+## Actualización 0.37.0
+0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. Ver docs/46-tarjeta-apertura.md. No desplegar.

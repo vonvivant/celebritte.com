@@ -117,3 +117,6 @@ Se establece benchmark Greenery Premium, Salvia, Esencia, Pasaporte, Magnolia. N
 
 ## Actualización 0.33.0
 Decisión explícita del usuario: reducir 310 a 50 y superar ejemplos; distribución creativa propuesta, conservar 12 pilotos sin aprobación. Gate 95/100 propuesto, pendiente revisión humana. Ver 45.
+
+## Actualización 0.37.0
+0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. La apertura por botón nativo y foco en título son decisiones de prototipo, no diseño final.

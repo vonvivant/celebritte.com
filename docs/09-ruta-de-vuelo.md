@@ -128,3 +128,6 @@ Reemplazar hitos de inventario anteriores por 12/25/40/50. 12 pilotos, 38 por im
 
 ## Actualización 0.34.0
 Meta vigente: 50 diseños, hitos 12/25/40/50; 12 pilotos, 38 pendientes, 0 aprobados. Las metas anteriores son históricas. Gate artístico vigente: seis criterios 0–5, mínimo 27/30 y ninguno inferior a 4, revisión humana y gates técnicos/licencias adicionales. Sin nueva validación Chromium/PHP ni producción.
+
+## Actualización 0.37.0
+0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. Priorizar QA de tarjeta/micrositio y recursos finales; gates F0/F1 intactos.

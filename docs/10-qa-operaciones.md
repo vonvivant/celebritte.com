@@ -107,3 +107,6 @@ Evidencia 0.22.0: PHP CLI 8.4.24 y Python 3 estándar, lint del fixture y Identi
 
 ## Actualización 0.33.0
 Comprobación estructural JS de los 50 briefs únicos y correspondencia 12 IDs/familias con HTML realizada antes de crear árbol. Prueba Python actualizada, no ejecutada; Chromium y PHP no reejecutados. Estudios CSS pendientes de render, contraste, viewport y QA visual.
+
+## Actualización 0.37.0
+0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. Sintaxis JS validada con compilación del script; nueva prueba Playwright de 72 combinaciones preparada, no ejecutada. PHP no reejecutado.

@@ -105,3 +105,6 @@ Benchmark funcional incluye música, galería, calendario, mapa, RSVP, cronogram
 
 ## Actualización 0.33.0
 Animaciones y módulos del brief son propuestas, no funcionalidades implementadas. Integraciones siguen pendientes.
+
+## Actualización 0.37.0
+0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. No se implementa envío, calendario ni RSVP real.

@@ -76,3 +76,6 @@ La mejora de invitaciones no equivale a panel del organizador. Se mantienen RSVP
 
 ## Actualización 0.33.0
 Meta vigente de catálogo: 50 bases premium, 12 pilotos, 0 aprobados; cifras previas históricas. Sin cambios funcionales o nuevas pruebas en este módulo; gates intactos. Ver 45.
+
+## Actualización 0.37.0
+Avance limitado al Studio offline: tarjeta y apertura experimental. Sin cambios funcionales ni nuevas pruebas de este módulo; conservar gates existentes. Ver 46.

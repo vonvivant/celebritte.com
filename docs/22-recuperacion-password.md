@@ -90,3 +90,6 @@ Sin cambios a recuperación de contraseña o entrega de tokens.
 
 ## Actualización 0.33.0
 Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.
+
+## Actualización 0.37.0
+Avance limitado al Studio offline: tarjeta y apertura experimental. Sin cambios funcionales ni nuevas pruebas de este módulo; conservar gates existentes. Ver 46.

@@ -114,3 +114,6 @@ Aprobación comercial de catálogo requiere evidencia visual humana por base, di
 
 ## Actualización 0.33.0
 El contador comercial permanece en cero; aprobación individual con evidencia visual, técnica y licencias.
+
+## Actualización 0.37.0
+0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. No cambia el contador ni los permisos.

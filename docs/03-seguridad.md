@@ -128,3 +128,6 @@ Los ornamentos fijos no aceptan SVG arbitrario. Visibilidad en estado local, sin
 
 ## Actualización 0.33.0
 Los estudios CSS usan tokens existentes, no incorporan recursos externos ni markup de usuario; sin auditoría nueva.
+
+## Actualización 0.37.0
+0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. Sin red ni efectos reales; autorización y seguridad de publicación siguen pendientes.

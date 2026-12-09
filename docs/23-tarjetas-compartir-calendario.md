@@ -88,3 +88,6 @@ La dirección artística de invitaciones web no acredita tarjetas físicas/digit
 
 ## Actualización 0.33.0
 Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras anteriores son históricas. Sin cambios funcionales ni nuevas pruebas en este módulo. Se mantienen sus gates y restricciones. Ver 45.
+
+## Actualización 0.37.0
+Vista previa local de tarjeta y apertura explícita, compartiendo los datos y tema del micrositio. No exporta imagen, genera QR, comparte enlaces ni envía mensajes; contrato productivo pendiente. Ver 46.

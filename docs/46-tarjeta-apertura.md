@@ -1,0 +1,11 @@
+# 46 — Tarjeta y apertura experimental
+
+Versión 0.37.0. El botón Tarjeta alterna una vista previa local; Abrir invitación devuelve al micrositio y mueve el foco al título. La tarjeta comparte título, antetítulo, introducción, fecha, lugar, paleta y tipografía. Doce estilos CSS y motivos SVG fijos; tres niveles de detalle, con ornamentos opcionales y reducción de movimiento. No se añade una base al catálogo por cada presentación.
+
+## Límites
+
+La navegación es transitoria y no se exporta al JSON. No hay foto en la tarjeta, QR, imagen exportable, enlaces de invitados, persistencia, publicación, envío ni animación cinematográfica de apertura específica por tema. El efecto de entrada es compartido y opcional. No hay recursos fotográficos finales ni certificación de calidad o accesibilidad. Se conserva la CSP experimental y no se acepta SVG del usuario.
+
+## Evidencia y siguientes pasos
+
+Se compiló el script JS con Function sin ejecutarlo. tests/studio_card.py prepara 72 combinaciones (12 bases × 3 niveles × 2 vistas), coherencia textual, edición, undo, foco, ornamento, reducción de movimiento y aislamiento. No se ejecutó Playwright ni PHP en esta intervención. Pendiente verificar navegador, contraste, casos largos, 320/390/768/1440 px, recursos originales, foto y QR, exportación y comparación directa con referencias. Gate artístico vigente 27/30 y ningún criterio menor de 4, más revisión humana y gates técnicos. 50 bases, 12 pilotos, 38 pendientes, 0 aprobados. Producción NO-GO.

@@ -76,3 +76,6 @@ Cada base tiene tres perfiles: minimalista, intermedio y avanzado. Meta 50 bases
 
 ## Actualización 0.36.0 — arte temático avanzado
 Los 12 pilotos reciben motivos vectoriales propios de geometría fija y 12 entradas animadas diferenciadas por composición. Se reemplazan los glifos decorativos compartidos por SVG DOM sin markup de usuario; 16 motivos acotados en márgenes, animaciones finitas, sin red. Conserva niveles, controles de ornamento y movimiento reducido. No equivale a ilustración comercial final, apertura cinematográfica, scroll coreografiado ni validación visual. Pendiente Chromium, PHP, contraste, edición, rendimiento y revisión humana; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobados, NO-GO.
+
+## Actualización 0.37.0
+Vista previa de tarjeta con 12 composiciones, tres niveles de detalle, motivos SVG fijos y apertura explícita. Comparte texto y tokens con micrositio; no incluye foto ni QR. Sintaxis JS comprobada; QA Chromium y aprobación artística pendientes. Inventario 12/50, 0 aprobados. Ver 46.

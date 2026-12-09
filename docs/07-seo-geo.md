@@ -119,3 +119,6 @@ Mantener fichas SEO/GEO originales sólo para diseños con identidad propia y co
 
 ## Actualización 0.33.0
 Meta 50 fichas de plantilla originales, no 310; mantener objetivo general de páginas útiles separado. No indexar pilotos.
+
+## Actualización 0.37.0
+0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. No indexar vistas ficticias.

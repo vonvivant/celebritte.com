@@ -119,3 +119,6 @@ Referencias de calidad mínimas: Greenery Premium, Salvia, Esencia, Pasaporte y 
 
 ## Actualización 0.33.0
 Meta vigente 50 diseños únicos; se mantiene diseño gratis y publicación paga. Las metas de 310 previas quedan sustituidas.
+
+## Actualización 0.37.0
+0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. La tarjeta es una vista local, no un enlace real ni un producto comercial.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.37.0 — 2026-12-09
+- Vista previa de tarjeta para los 12 pilotos con apertura explícita, motivo temático, tres niveles y foco en el micrositio.
+- Prueba Playwright de 72 combinaciones preparada; sintaxis JS comprobada, navegador no ejecutado. Sin nuevas bases ni aprobación comercial.
+
 ## 0.36.0 — 2026-12-09
 - Doce motivos vectoriales y entradas temáticas para nivel avanzado; sin incremento del catálogo ni validación de navegador.
 

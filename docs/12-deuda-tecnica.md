@@ -263,3 +263,6 @@ DT-014/010 siguen P0: validar los tres niveles por base, conservar datos al camb
 Los 12 pilotos reciben motivos vectoriales propios de geometría fija y 12 entradas animadas diferenciadas por composición. Se reemplazan los glifos decorativos compartidos por SVG DOM sin markup de usuario; 16 motivos acotados en márgenes, animaciones finitas, sin red. Conserva niveles, controles de ornamento y movimiento reducido. No equivale a ilustración comercial final, apertura cinematográfica, scroll coreografiado ni validación visual. Pendiente Chromium, PHP, contraste, edición, rendimiento y revisión humana; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobados, NO-GO.
 
 DT-014/010: mantener abiertos; verificar 36 combinaciones de piloto, ausencia de solapamiento, apagado de efectos, reduced-motion y coherencia con tarjeta. Sin cierre.
+
+## Actualización 0.37.0
+0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. DT-010/013/014 y tarjeta/publicación siguen abiertas; faltan foto, QR, exportación de tarjeta, capas completas, comparación visual, accesibilidad y QA real. Sin cierres ni altas redundantes.
