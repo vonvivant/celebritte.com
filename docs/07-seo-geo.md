@@ -122,3 +122,7 @@ Meta 50 fichas de plantilla originales, no 310; mantener objetivo general de pá
 
 ## Actualización 0.37.0
 0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. No indexar vistas ficticias.
+
+
+## Actualización 0.38.0
+Sin nuevas páginas ni indexación; contenido legible sin observar scroll. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.

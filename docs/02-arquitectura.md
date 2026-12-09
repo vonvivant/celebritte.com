@@ -127,3 +127,7 @@ Inventario schemaVersion 2 con briefs y estados separados; no modifica arquitect
 
 ## Actualización 0.37.0
 0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. Estado de navegación transitorio, fuera del JSON; no modifica renderer productivo.
+
+
+## Actualización 0.38.0
+Observador local al preview; desconexión al reconstruir, sin persistencia del observador. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.

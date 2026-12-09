@@ -91,3 +91,7 @@ Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras an
 
 ## Actualización 0.37.0
 Vista previa local de tarjeta y apertura explícita, compartiendo los datos y tema del micrositio. No exporta imagen, genera QR, comparte enlaces ni envía mensajes; contrato productivo pendiente. Ver 46.
+
+
+## Actualización 0.38.0
+Se conserva la tarjeta y su apertura explícita; las transiciones de recorrido pertenecen al micrositio. Exportación, foto y QR siguen pendientes. Sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.

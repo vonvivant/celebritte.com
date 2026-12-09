@@ -99,3 +99,7 @@ Sin cambio a autorización, CSP, media o superficie pública; el Studio sigue ai
 
 ## Actualización 0.37.0
 0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. CSP y límites de media intactos; SVG fijo por DOM, sin markup de usuario.
+
+
+## Actualización 0.38.0
+No se amplía superficie pública ni red; falta auditoría real. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.

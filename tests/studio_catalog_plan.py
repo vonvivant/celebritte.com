@@ -55,3 +55,11 @@ for style, profile in profiles.items():
     assert '@keyframes motif-' + profile['name'] in html
     assert '.motion-on.density-advanced.' + style + ' .theme-motif' in html
 print('OK: 12 distinct thematic vector and motion definitions (static only)')
+
+# Scroll enhancement and card opening preserve readable content without observation.
+assert "scrollEffects:'on'" in html and 'Transiciones de secciones' in html
+for token in ('sectionObserver.disconnect()', 'observer.unobserve(entry.target)', 'watchSections(sections)', 'just-opened', '@keyframes thematic-arrival'):
+    assert token in html, token
+for style in profiles:
+    assert '.page.' + style + '{--arrival-x:' in html
+print('OK: thematic scroll and observer lifecycle definitions (static only)')

@@ -105,3 +105,7 @@ Meta vigente de catálogo: 50 bases premium (12 pilotos, 0 aprobados); cifras an
 
 ## Actualización 0.37.0
 Avance limitado al Studio offline: tarjeta y apertura experimental. Sin cambios funcionales ni nuevas pruebas de este módulo; conservar gates existentes. Ver 46.
+
+
+## Actualización 0.38.0
+Recorrido no cambia publicación ni derechos. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.

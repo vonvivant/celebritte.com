@@ -9,3 +9,7 @@ La navegación es transitoria y no se exporta al JSON. No hay foto en la tarjeta
 ## Evidencia y siguientes pasos
 
 Se compiló el script JS con Function sin ejecutarlo. tests/studio_card.py prepara 72 combinaciones (12 bases × 3 niveles × 2 vistas), coherencia textual, edición, undo, foco, ornamento, reducción de movimiento y aislamiento. No se ejecutó Playwright ni PHP en esta intervención. Pendiente verificar navegador, contraste, casos largos, 320/390/768/1440 px, recursos originales, foto y QR, exportación y comparación directa con referencias. Gate artístico vigente 27/30 y ningún criterio menor de 4, más revisión humana y gates técnicos. 50 bases, 12 pilotos, 38 pendientes, 0 aprobados. Producción NO-GO.
+
+
+## Actualización 0.38.0 — transiciones de recorrido
+Se preserva la tarjeta/apertura explícita de 0.37.0 (384209d) y su foco. Studio incorpora control independiente de transiciones, efecto de entrada al abrir en avanzado y desplazamientos breves por composición al llegar a secciones; IntersectionObserver de un uso por sección y desconexión al reconstruir. No se oculta contenido; minimalista sin scroll animado, intermedio suave, avanzado temático. Respeta apagado global y reduced-motion. 50 bases / 150 presentaciones objetivo, 12 pilotos / 36 variantes, 0 aprobados. Sin nueva ejecución Chromium/PHP ni aprobación humana; no desplegar.

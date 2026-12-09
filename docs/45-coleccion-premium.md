@@ -79,3 +79,7 @@ Los 12 pilotos reciben motivos vectoriales propios de geometría fija y 12 entra
 
 ## Actualización 0.37.0
 Vista previa de tarjeta con 12 composiciones, tres niveles de detalle, motivos SVG fijos y apertura explícita. Comparte texto y tokens con micrositio; no incluye foto ni QR. Sintaxis JS comprobada; QA Chromium y aprobación artística pendientes. Inventario 12/50, 0 aprobados. Ver 46.
+
+
+## Actualización 0.38.0 — transiciones de recorrido
+Se preserva la tarjeta/apertura explícita de 0.37.0 (384209d) y su foco. Studio incorpora control independiente de transiciones, efecto de entrada al abrir en avanzado y desplazamientos breves por composición al llegar a secciones; IntersectionObserver de un uso por sección y desconexión al reconstruir. No se oculta contenido; minimalista sin scroll animado, intermedio suave, avanzado temático. Respeta apagado global y reduced-motion. 50 bases / 150 presentaciones objetivo, 12 pilotos / 36 variantes, 0 aprobados. Sin nueva ejecución Chromium/PHP ni aprobación humana; no desplegar.

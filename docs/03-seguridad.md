@@ -131,3 +131,7 @@ Los estudios CSS usan tokens existentes, no incorporan recursos externos ni mark
 
 ## Actualización 0.37.0
 0.37.0: vista previa de tarjeta y apertura explícita en los 12 pilotos, con contenido y tema compartidos; 50 bases objetivo, 38 pendientes, 0 aprobadas. Sin publicación ni nuevas pruebas de navegador. Sin red ni efectos reales; autorización y seguridad de publicación siguen pendientes.
+
+
+## Actualización 0.38.0
+Sin markup de usuario nuevo; no acredita seguridad productiva. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.38.0 — 2026-12-09
+- Conserva tarjeta y apertura 0.37.0; añade transiciones progresivas de sección y entrada avanzada.
+- Doce perfiles de desplazamiento, control independiente, observador acotado; nueva prueba preparada, no ejecutada.
+
+
 ## 0.37.0 — 2026-12-09
 - Vista previa de tarjeta para los 12 pilotos con apertura explícita, motivo temático, tres niveles y foco en el micrositio.
 - Prueba Playwright de 72 combinaciones preparada; sintaxis JS comprobada, navegador no ejecutado. Sin nuevas bases ni aprobación comercial.
