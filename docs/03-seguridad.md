@@ -139,3 +139,7 @@ Sin markup de usuario nuevo; no acredita seguridad productiva. Se conserva la ta
 
 ## Actualización 0.39.0
 SVG fijo por DOM, sin inputs de markup ni operaciones reales. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.
+
+
+## Actualización 0.40.0
+Los paquetes y licencias requieren revisión; sólo URL local y descriptores acotados. Sin auditoría de cadena de suministro. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.

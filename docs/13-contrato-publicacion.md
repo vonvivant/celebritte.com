@@ -113,3 +113,7 @@ Recorrido no cambia publicación ni derechos. Se conserva la tarjeta de 0.37.0. 
 
 ## Actualización 0.39.0
 No modifica publicación ni privacidad. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.
+
+
+## Actualización 0.40.0
+Exportación JSON conserva IDs y controles; publicación, render determinista y fuentes reales pendientes. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.

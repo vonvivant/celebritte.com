@@ -130,3 +130,7 @@ Meta vigente 50 diseños únicos; se mantiene diseño gratis y publicación paga
 
 ## Actualización 0.39.0
 Estudio botánico de tres niveles, no nuevo diseño comercial. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.
+
+
+## Actualización 0.40.0
+Meta tipográfica ampliada a inventario Fontsource completo de 2.192 IDs; no instalados aún. Tres niveles y elección independiente de título/cuerpo incluidos. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.

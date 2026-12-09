@@ -99,3 +99,7 @@ Se conserva la tarjeta y su apertura explícita; las transiciones de recorrido p
 
 ## Actualización 0.39.0
 Demo botánica con apertura y navegación local. No acredita exportación, tarjeta física, QR, compartir o calendario reales. QA de demo aislada, no del subsistema. Ver 47. NO-GO.
+
+
+## Actualización 0.40.0
+Tarjeta y micrositio comparten elección tipográfica; exportación determinista, licencias de fuentes y cobertura siguen pendientes. No se instalaron paquetes ni se ejecutaron pruebas Chromium/PHP. Ver 48. NO-GO.

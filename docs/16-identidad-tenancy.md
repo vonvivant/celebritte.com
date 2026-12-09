@@ -120,3 +120,7 @@ Sin cambios de autenticación, aislamiento o persistencia. Se conserva la tarjet
 
 ## Actualización 0.39.0
 No modifica identidad, tenancy ni persistencia. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.
+
+
+## Actualización 0.40.0
+Sin cambio de identidad o aislamiento; elección tipográfica sólo en estado local. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.

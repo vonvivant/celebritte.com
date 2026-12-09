@@ -116,3 +116,7 @@ Sin integraciones nuevas. Se conserva la tarjeta de 0.37.0. Transiciones de Stud
 
 ## Actualización 0.39.0
 RSVP simulado sin envío ni calendario real. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.
+
+
+## Actualización 0.40.0
+npm es herramienta de aprovisionamiento de laboratorio; no integra servicios remotos en invitados. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.

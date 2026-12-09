@@ -128,3 +128,7 @@ Se mantiene decisión de tres niveles y movimiento configurable; sin aprobación
 
 ## Actualización 0.39.0
 Conserva 50 diseños, tres niveles, gate 27/30 y revisión humana. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.
+
+
+## Actualización 0.40.0
+Pedido vigente: todas las familias abiertas del snapshot Fontsource, más fallback local; no distribuir fuentes propietarias. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.

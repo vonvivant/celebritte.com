@@ -119,3 +119,7 @@ Sin despliegue; falta preflight y QA. Se conserva la tarjeta de 0.37.0. Transici
 
 ## Actualización 0.39.0
 No desplegar; demo local y sin cambios de hosting. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.
+
+
+## Actualización 0.40.0
+No desplegar. Validar espacio, cuota, WOFF2, MIME, cache y carga selectiva antes de Hostinger. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.

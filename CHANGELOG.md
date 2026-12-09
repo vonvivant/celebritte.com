@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.40.0 — 2026-12-09
+- Inventario Fontsource de 2.192 familias, selector buscable, 16 pilas locales y controles tipográficos.
+- Instalador reproducible local por familias o catálogo completo; fuentes aún no aprovisionadas.
+- Sin nueva validación Chromium/PHP ni aprobación comercial.
+
+
 ## 0.39.0 — 2026-12-09
 - Demo botánica independiente de tres niveles, enlazada desde Studio.
 - QA local de 12 combinaciones; sin aprobación artística, sin publicación ni nuevas bases.

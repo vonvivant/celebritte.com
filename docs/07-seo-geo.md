@@ -130,3 +130,7 @@ Sin nuevas páginas ni indexación; contenido legible sin observar scroll. Se co
 
 ## Actualización 0.39.0
 No indexar demos ficticias ni publicarlas como producto. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.
+
+
+## Actualización 0.40.0
+Sin nuevas páginas indexables; evaluar fuentes, CLS, caché y rendimiento antes de publicar. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.

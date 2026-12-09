@@ -135,3 +135,7 @@ Observador local al preview; desconexión al reconstruir, sin persistencia del o
 
 ## Actualización 0.39.0
 HTML independiente, enlace desde Studio; pendiente integración con renderer declarativo. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.
+
+
+## Actualización 0.40.0
+Manifest de catálogo separado del manifest de fuentes instaladas, CSS bajo demanda de mismo origen sólo en preview generado; modelo de producción pendiente. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.

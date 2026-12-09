@@ -107,3 +107,7 @@ No se amplía superficie pública ni red; falta auditoría real. Se conserva la 
 
 ## Actualización 0.39.0
 Demo local con CSP restrictiva y sin tráfico HTTP(S) observado en smoke test; no acredita auditoría. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.
+
+
+## Actualización 0.40.0
+Instalador npm opt-in sin scripts, licencias y versiones fijadas; falta revisión de dependencias, integridades y CSP del preview generado. No cargar fuentes remotas en invitados. Ver 48. No se descargaron paquetes ni se ejecutaron pruebas de navegador/PHP. NO-GO.

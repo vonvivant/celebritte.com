@@ -87,3 +87,7 @@ Sin cambio funcional en este subsistema; recorrido del Studio exclusivamente loc
 
 ## Actualización 0.39.0
 Sin cambio funcional en este subsistema; demo botánica independiente, sin persistencia ni efectos productivos. Se mantienen bloqueantes y evidencias previas. QA de demo aislada, no del subsistema. Ver 47. NO-GO.
+
+
+## Actualización 0.40.0
+Sin cambio funcional en este subsistema; catálogo y selección tipográfica limitados al Studio. Se mantienen bloqueantes y evidencias previas. Sin aprovisionamiento de fuentes ni pruebas Chromium/PHP. Ver 48. NO-GO.
