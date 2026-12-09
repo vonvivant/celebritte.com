@@ -121,3 +121,7 @@ El contador comercial permanece en cero; aprobación individual con evidencia vi
 
 ## Actualización 0.38.0
 Sin cambio de permisos ni aprobación del catálogo. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.
+
+
+## Actualización 0.39.0
+Sin cambios en permisos ni contadores comerciales. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.

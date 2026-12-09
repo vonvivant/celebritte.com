@@ -112,3 +112,7 @@ Animaciones y módulos del brief son propuestas, no funcionalidades implementada
 
 ## Actualización 0.38.0
 Sin integraciones nuevas. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.
+
+
+## Actualización 0.39.0
+RSVP simulado sin envío ni calendario real. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.

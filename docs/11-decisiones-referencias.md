@@ -124,3 +124,7 @@ Decisión explícita del usuario: reducir 310 a 50 y superar ejemplos; distribuc
 
 ## Actualización 0.38.0
 Se mantiene decisión de tres niveles y movimiento configurable; sin aprobación artística. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.
+
+
+## Actualización 0.39.0
+Conserva 50 diseños, tres niveles, gate 27/30 y revisión humana. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.

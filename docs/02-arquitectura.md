@@ -131,3 +131,7 @@ Inventario schemaVersion 2 con briefs y estados separados; no modifica arquitect
 
 ## Actualización 0.38.0
 Observador local al preview; desconexión al reconstruir, sin persistencia del observador. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.
+
+
+## Actualización 0.39.0
+HTML independiente, enlace desde Studio; pendiente integración con renderer declarativo. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.

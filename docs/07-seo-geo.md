@@ -126,3 +126,7 @@ Meta 50 fichas de plantilla originales, no 310; mantener objetivo general de pá
 
 ## Actualización 0.38.0
 Sin nuevas páginas ni indexación; contenido legible sin observar scroll. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.
+
+
+## Actualización 0.39.0
+No indexar demos ficticias ni publicarlas como producto. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.

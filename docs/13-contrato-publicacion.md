@@ -109,3 +109,7 @@ Avance limitado al Studio offline: tarjeta y apertura experimental. Sin cambios 
 
 ## Actualización 0.38.0
 Recorrido no cambia publicación ni derechos. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.
+
+
+## Actualización 0.39.0
+No modifica publicación ni privacidad. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.

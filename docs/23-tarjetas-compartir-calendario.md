@@ -95,3 +95,7 @@ Vista previa local de tarjeta y apertura explícita, compartiendo los datos y te
 
 ## Actualización 0.38.0
 Se conserva la tarjeta y su apertura explícita; las transiciones de recorrido pertenecen al micrositio. Exportación, foto y QR siguen pendientes. Sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.
+
+
+## Actualización 0.39.0
+Demo botánica con apertura y navegación local. No acredita exportación, tarjeta física, QR, compartir o calendario reales. QA de demo aislada, no del subsistema. Ver 47. NO-GO.

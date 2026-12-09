@@ -103,3 +103,7 @@ Sin cambio a autorización, CSP, media o superficie pública; el Studio sigue ai
 
 ## Actualización 0.38.0
 No se amplía superficie pública ni red; falta auditoría real. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.
+
+
+## Actualización 0.39.0
+Demo local con CSP restrictiva y sin tráfico HTTP(S) observado en smoke test; no acredita auditoría. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.

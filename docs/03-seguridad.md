@@ -135,3 +135,7 @@ Los estudios CSS usan tokens existentes, no incorporan recursos externos ni mark
 
 ## Actualización 0.38.0
 Sin markup de usuario nuevo; no acredita seguridad productiva. Se conserva la tarjeta de 0.37.0. Transiciones de Studio locales; sin nueva prueba Chromium/PHP. Ver 43–46. NO-GO.
+
+
+## Actualización 0.39.0
+SVG fijo por DOM, sin inputs de markup ni operaciones reales. Ver 47. QA de demo aislada, no del subsistema productivo. NO-GO.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.39.0 — 2026-12-09
+- Demo botánica independiente de tres niveles, enlazada desde Studio.
+- QA local de 12 combinaciones; sin aprobación artística, sin publicación ni nuevas bases.
+
+
 ## 0.38.0 — 2026-12-09
 - Conserva tarjeta y apertura 0.37.0; añade transiciones progresivas de sección y entrada avanzada.
 - Doce perfiles de desplazamiento, control independiente, observador acotado; nueva prueba preparada, no ejecutada.
