@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.41.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
+**Versión 0.42.0 — 2026-12-09. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -56,6 +56,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Demostración botánica y QA](docs/47-demo-herbario.md)
 - [Catálogo tipográfico](docs/48-tipografias.md)
 - [Paleta RGB e historial](docs/49-colores-rgb.md)
+- [Fotografía y encuadre](docs/50-fotografia-encuadre.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -196,3 +197,6 @@ Inventario Fontsource fijado por blob: 2.192 familias/IDs publicados, 2.183 paqu
 
 ## Actualización 0.41.0 — colores RGB y recientes
 Selector reutilizable para todo campo de color del Studio (fondo, texto, acento y tarjetas): paleta nativa, HEX y RGB entero 0–255, validación y aplicación explícita. Historial compartido de hasta 30 colores distintos, más recientes primero, normalización HEX, sin registrar valores iniciales ni cambios de plantilla/undo. Persistencia local por navegador/origen mediante localStorage, alternativa en memoria si falla; borrar historial manualmente. No sincroniza cuentas ni incluye historial en JSON del evento. Pruebas preparadas, comprobación estática únicamente; no se acredita QA Chromium/PHP. Pendiente integración por elemento, capas artísticas y producción. NO-GO. Ver docs/49-colores-rgb.md.
+
+## Actualización 0.42.0
+Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Ver docs/50-fotografia-encuadre.md. No desplegar.

@@ -65,3 +65,6 @@ Sin cambio funcional en este subsistema; catálogo y selección tipográfica lim
 
 ## Actualización 0.41.0
 Sin cambio funcional en este subsistema; selector RGB e historial limitados al Studio local. Se mantienen bloqueantes y evidencias previas. Sin nuevas pruebas Chromium/PHP. Ver 49. NO-GO.
+
+## Actualización 0.42.0
+Cambio limitado a fotografía y encuadre del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Se mantienen gates. Ver 50.

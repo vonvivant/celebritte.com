@@ -115,3 +115,6 @@ Instalador npm opt-in sin scripts, licencias y versiones fijadas; falta revisió
 
 ## Actualización 0.41.0
 Historial local de HEX validados, sin red; futuro aislamiento por cuenta pendiente. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.42.0
+Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Se reutiliza la entrada local con sus límites anteriores; no se incorporan URLs remotas ni SVG del usuario. Sin auditoría de decodificación.

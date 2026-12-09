@@ -143,3 +143,6 @@ Herbario de amor dispone de un estudio artístico HTML independiente en `studio/
 
 ## Actualización 0.41.0
 Validar el componente y extenderlo a capas editables futuras. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.42.0
+Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Priorizar QA visual, fotos reales licenciadas y exportación; inventario sin cambios.

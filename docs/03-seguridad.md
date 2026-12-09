@@ -147,3 +147,6 @@ Los paquetes y licencias requieren revisión; sólo URL local y descriptores aco
 
 ## Actualización 0.41.0
 localStorage no confiable: validar y limitar datos; sin secretos. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.42.0
+Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. No se modifican CSP, autenticación ni autorización. Sigue pendiente validación real de bytes y media.

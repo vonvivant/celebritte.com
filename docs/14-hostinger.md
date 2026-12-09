@@ -127,3 +127,6 @@ No desplegar. Validar espacio, cuota, WOFF2, MIME, cache y carga selectiva antes
 
 ## Actualización 0.41.0
 Sin cambio de hosting; persistencia depende del navegador/origen. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.42.0
+Cambio limitado a fotografía y encuadre del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Se mantienen gates. Ver 50.

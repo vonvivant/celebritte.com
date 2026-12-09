@@ -107,3 +107,6 @@ Tarjeta y micrositio comparten elección tipográfica; exportación determinista
 
 ## Actualización 0.41.0
 Tarjeta y micrositio comparten colores del diseño; recientes son preferencias locales, excluidas del evento y exportación. Ver 49. Sin nueva prueba Chromium/PHP. NO-GO.
+
+## Actualización 0.42.0
+Tarjeta local con foto de portada compartida, marco y encuadre editables, visibilidad independiente. Sin exportación gráfica, QR ni envío. Ver 50.

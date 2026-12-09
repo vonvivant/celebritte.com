@@ -136,3 +136,6 @@ Pedido vigente: todas las familias abiertas del snapshot Fontsource, más fallba
 
 ## Actualización 0.41.0
 Decisión del usuario: paleta RGB siempre y 30 colores recientes. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.42.0
+Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Encuadres discretos y foto visible por defecto en tarjeta son decisiones de prototipo.

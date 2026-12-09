@@ -124,3 +124,6 @@ npm es herramienta de aprovisionamiento de laboratorio; no integra servicios rem
 
 ## Actualización 0.41.0
 Sin nueva integración externa. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.42.0
+Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. No hay envío ni servicios nuevos.

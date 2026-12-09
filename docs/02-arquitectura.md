@@ -143,3 +143,6 @@ Manifest de catálogo separado del manifest de fuentes instaladas, CSS bajo dema
 
 ## Actualización 0.41.0
 Componente RGB común; historial separado del estado de evento. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.42.0
+Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. El estado local incorpora cinco campos de foto; export JSON los incluye, sin persistencia productiva.

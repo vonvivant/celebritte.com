@@ -121,3 +121,6 @@ Exportación JSON conserva IDs y controles; publicación, render determinista y 
 
 ## Actualización 0.41.0
 Historial excluido del JSON de publicación. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.42.0
+Cambio limitado a fotografía y encuadre del Studio local; sin cambios funcionales ni nueva evidencia de este módulo. Se mantienen gates. Ver 50.

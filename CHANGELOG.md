@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.0 — 2026-12-09
+- Foto compartida entre tarjeta y micrositio, visibilidad independiente en tarjeta, marcos temáticos y editables, ajuste y encuadre en dos ejes.
+- Sintaxis JS comprobada; prueba Playwright de 24 combinaciones preparada, no ejecutada. Sin nuevas bases ni aprobación comercial.
+
 ## 0.41.0 — 2026-12-09
 - Selector de color reutilizable RGB/HEX/nativo y 30 recientes compartidos con persistencia local.
 - Sin sincronización de cuenta ni nueva ejecución de Chromium/PHP.

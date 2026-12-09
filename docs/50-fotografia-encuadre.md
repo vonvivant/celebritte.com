@@ -1,0 +1,11 @@
+# 50 — Fotografía y encuadre
+
+Versión 0.42.0. Los 12 pilotos reutilizan la misma foto local de portada en micrositio y tarjeta. Se puede ocultar exclusivamente en tarjeta, elegir marco automático por composición, arco, óvalo, rectangular o circular, ajuste recortar/completa y posición horizontal y vertical en cinco pasos por eje. Los cinco campos nuevos forman parte del estado local y exportación JSON existente; el historial de edición conserva estos valores. No se cambia el esquema de producción ni se implementa importación.
+
+## Seguridad y alcance
+
+Se reutiliza entrada local JPG/PNG/WebP de hasta 512 KiB y data URL; no se incorpora URL remota, SVG de usuario ni CSS arbitrario. La validación real de bytes, dimensiones, decodificación, metadatos, límites globales y almacenamiento seguro sigue pendiente. No se publica ni envía nada. Marcos automáticos y posiciones discretas son decisiones experimentales. No hay editor de recorte libre, rotación, fotografía curada ni exportación gráfica de tarjeta.
+
+## Evidencia
+
+Compilación sintáctica del script JS con Function aprobada sin ejecución del DOM. tests/studio_photo.py prepara 24 combinaciones (12 bases × 2 tamaños de vista), paridad de fuente, marco, encuadre, ajuste, visibilidad, undo y aislamiento. No se ejecutó Chromium ni PHP. Pendiente comprobar render, estilos calculados, contraste, fotos reales y textos extensos, accesibilidad y comparación con referencias. 50 bases, 12 pilotos, 38 pendientes, 0 aprobadas; gate artístico 27/30 sin criterio menor de 4 más revisión humana y gates técnicos. NO-GO.

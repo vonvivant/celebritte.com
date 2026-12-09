@@ -138,3 +138,6 @@ Sin nuevas páginas indexables; evaluar fuentes, CLS, caché y rendimiento antes
 
 ## Actualización 0.41.0
 Sin efecto en indexación. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.42.0
+Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. No indexar previews ni imágenes privadas.

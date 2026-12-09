@@ -138,3 +138,6 @@ Meta tipográfica ampliada a inventario Fontsource completo de 2.192 IDs; no ins
 
 ## Actualización 0.41.0
 Todo selector de color debe incluir RGB/HEX y últimos 30 distintos. Ver 49. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+## Actualización 0.42.0
+Studio local: fotografía compartida y encuadre editable; 50 bases objetivo, 12 pilotos, 38 pendientes, 0 aprobadas. Foto opcional en tarjeta y micrositio; no cambia la meta ni el modelo comercial.
