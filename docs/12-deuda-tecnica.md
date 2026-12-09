@@ -251,3 +251,9 @@ DT-010/013/014 siguen abiertas; 50 briefs, 12 pilotos, 38 por crear, 50 por apro
 Meta vigente: 50 diseños, hitos 12/25/40/50; 12 pilotos, 38 pendientes, 0 aprobados. Las metas anteriores son históricas. Gate artístico vigente: seis criterios 0–5, mínimo 27/30 y ninguno inferior a 4, revisión humana y gates técnicos/licencias adicionales. Sin nueva validación Chromium/PHP ni producción.
 
 DT-014 sigue P0: validar los ocho estudios refinados en Chromium, recursos originales y licenciados, edición completa y evidencia de tarjeta/micrositio. No cerrar ninguna deuda por CSS o documentación.
+
+
+## Actualización 0.35.0 — niveles de riqueza visual
+Cada base tiene tres perfiles: minimalista, intermedio y avanzado. Meta 50 bases únicas y hasta 150 presentaciones, no 150 bases. Studio piloto: selección reversible en estado local, conserva textos, imágenes, paleta y bloques; exportación JSON incluye density y motion. Intermedio por defecto; avanzado añade capas decorativas y animaciones CSS acotadas, con apagado explícito y prefers-reduced-motion. Son prototipos compartidos, no tres direcciones artísticas finales por base. Pendientes: recursos temáticos originales por nivel, coreografía de apertura y scroll, transiciones específicas, tarjeta coherente, QA 36 variantes piloto y 150 finales, rendimiento móvil, accesibilidad y revisión humana. No desplegar.
+
+DT-014/010 siguen P0: validar los tres niveles por base, conservar datos al cambiar, undo/redo, exportación, contraste, movimiento y límites de rendimiento. Sin cierre.

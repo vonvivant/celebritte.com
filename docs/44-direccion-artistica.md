@@ -28,3 +28,7 @@ Refinar las 12 bases hasta obtener evidencia artística y funcional suficiente a
 
 ## Actualización 0.33.0
 Meta vigente 50, 12 pilotos, 38 por crear, 0 aprobados. El objetivo histórico 310 queda sustituido; ver 45 para los 50 briefs y gate 95/100 propuesto. Los estudios CSS de Noir doré y La gran función no acreditan calidad comercial ni pruebas nuevas de navegador. Producción NO-GO.
+
+
+## Actualización 0.35.0 — niveles de riqueza visual
+Cada base tiene tres perfiles: minimalista, intermedio y avanzado. Meta 50 bases únicas y hasta 150 presentaciones, no 150 bases. Studio piloto: selección reversible en estado local, conserva textos, imágenes, paleta y bloques; exportación JSON incluye density y motion. Intermedio por defecto; avanzado añade capas decorativas y animaciones CSS acotadas, con apagado explícito y prefers-reduced-motion. Son prototipos compartidos, no tres direcciones artísticas finales por base. Pendientes: recursos temáticos originales por nivel, coreografía de apertura y scroll, transiciones específicas, tarjeta coherente, QA 36 variantes piloto y 150 finales, rendimiento móvil, accesibilidad y revisión humana. No desplegar.

@@ -37,3 +37,11 @@ assert [(name, int(count)) for name, count in rows] == [(row[0], row[1]) for row
 assert '12/25/40/50' in section
 assert '12/40/100/210/50' not in section
 print('OK: documentation quotas and milestones')
+
+# Preset controls are independent of the base inventory; static wiring only.
+assert "density:'intermediate',motion:'on'" in html
+for level in ('minimal', 'intermediate', 'advanced'):
+    assert 'density-' + level in html
+assert 'Nivel de detalle' in html and 'prefers-reduced-motion:reduce' in html
+assert 'motion-off' in html and 'detailLayer(state.style)' in html
+print('OK: preset wiring present; browser behavior not established')

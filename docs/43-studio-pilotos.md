@@ -55,3 +55,7 @@ DT-010/013/014 avanzan, siguen abiertos; DT-012/015/018/032 y panel DT-057/058/0
 
 ## Actualización 0.33.0
 El inventario vigente es v2: 50 briefs, 12 pilotos, 38 pendientes, 0 aprobados. Los números de 0.31/0.32 son históricos. Noir doré y La gran función reciben estudios CSS sin nuevos pilotos; QA de navegador pendiente. Ver 45.
+
+
+## Actualización 0.35.0 — niveles de riqueza visual
+Cada base tiene tres perfiles: minimalista, intermedio y avanzado. Meta 50 bases únicas y hasta 150 presentaciones, no 150 bases. Studio piloto: selección reversible en estado local, conserva textos, imágenes, paleta y bloques; exportación JSON incluye density y motion. Intermedio por defecto; avanzado añade capas decorativas y animaciones CSS acotadas, con apagado explícito y prefers-reduced-motion. Son prototipos compartidos, no tres direcciones artísticas finales por base. Pendientes: recursos temáticos originales por nivel, coreografía de apertura y scroll, transiciones específicas, tarjeta coherente, QA 36 variantes piloto y 150 finales, rendimiento móvil, accesibilidad y revisión humana. No desplegar.

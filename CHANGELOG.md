@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.35.0 — 2026-12-09
+- Tres perfiles visuales seleccionables en 12 pilotos, control de animaciones y reducción de movimiento.
+- 50 bases / hasta 150 presentaciones; sin aprobación comercial ni nueva ejecución Chromium/PHP.
+
+
 ## 0.34.0 — 2026-12-09
 - Corrección de cupos e hitos, restauración del gate 27/30.
 - Estudios CSS de Postal del ayer y Luna de cristal; sin nuevos pilotos.
