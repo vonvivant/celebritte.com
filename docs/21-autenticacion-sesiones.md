@@ -152,3 +152,7 @@ Sin cambio funcional en este subsistema; guías limitadas al Studio local. Se ma
 
 ## Actualización 0.53.0
 Sin cambio funcional en este subsistema; movimiento accesible limitado al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+Sin cambio funcional en este subsistema; selección múltiple limitada al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 61. Sin nueva prueba Chromium/PHP. NO-GO.

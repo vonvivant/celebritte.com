@@ -15,3 +15,7 @@ Modo de edición de los doce pilotos con guías de alineación a bordes/centros 
 
 ## Actualización 0.53.0
 El umbral de tres píxeles también evita transformaciones involuntarias con tiradores. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+Los tiradores permanecen individuales; se ocultan durante la selección múltiple. Ver 61. Sin nueva prueba Chromium/PHP. NO-GO.

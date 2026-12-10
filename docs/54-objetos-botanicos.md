@@ -26,3 +26,7 @@ Herbario ajusta objetos dentro de cada SVG lateral, no entre lados. Ver 59. Sin 
 
 ## Actualización 0.53.0
 El desplazamiento horizontal por teclado invierte el atlas derecho reflejado. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+Selección de múltiples objetos botánicos visibles, con sentido horizontal reflejado y límites comunes. Ver 61. Sin nueva prueba Chromium/PHP. NO-GO.

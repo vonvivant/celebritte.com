@@ -180,3 +180,7 @@ Tolerancia de seis píxeles CSS; ajuste opcional. Ver 59. Sin nueva ejecución C
 
 ## Actualización 0.53.0
 Umbral de tres píxeles CSS, paso local 1/10; imán omitido por teclado. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+Se incorpora panel plano de capas visibles; agrupación persistente pendiente. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.

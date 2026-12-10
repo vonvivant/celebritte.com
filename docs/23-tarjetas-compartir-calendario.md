@@ -151,3 +151,7 @@ Las guías ajustan offsets compartidos por tarjeta y micrositio; no se exportan 
 
 ## Actualización 0.53.0
 Los desplazamientos por teclado comparten estado entre tarjeta y portada; controles y selección no se exportan. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+El desplazamiento conjunto modifica los overrides compartidos por tarjeta y portada; la selección múltiple no se exporta. Ver 61. Sin nueva prueba Chromium/PHP. NO-GO.

@@ -29,3 +29,7 @@ Las once láminas incorporan guías por bordes y centros del mismo SVG. Ver 59. 
 
 ## Actualización 0.53.0
 Las once láminas admiten desplazamiento por flechas, con límites propios. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+Las once láminas admiten selección múltiple por casillas y movimiento conjunto. Ver 61. Sin nueva prueba Chromium/PHP. NO-GO.

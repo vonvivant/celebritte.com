@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.54.0 — 2026-12-10
+- Panel de capas visibles y selección múltiple con desplazamiento conjunto acotado, historial atómico y paridad tarjeta/portada.
+- Sintaxis y seis casos lógicos comprobados; Playwright pendiente. Sin nuevas bases ni aprobación comercial.
+
+
 ## 0.53.0 — 2026-12-09
 - Selección sin salto magnético y movimiento por botones/flechas con pasos de 1/10 unidades en los doce pilotos.
 - Sintaxis y ocho casos lógicos comprobados; prueba de navegador preparada, no ejecutada. Sin nuevas bases ni aprobación comercial.

@@ -36,3 +36,7 @@ Herbario ajusta objetos dentro de cada SVG lateral, no entre lados. Ver 59. Sin 
 
 ## Actualización 0.53.0
 Se conserva el comportamiento anterior; los controles de desplazamiento sólo operan en el modo de edición directa. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+Se conserva comportamiento anterior; el nuevo panel sólo lista objetos vectoriales visibles y no modifica los demás controles. Ver 61. Sin nueva prueba Chromium/PHP. NO-GO.

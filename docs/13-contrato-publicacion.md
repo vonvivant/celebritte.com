@@ -165,3 +165,7 @@ Exportación conserva offsets, no guías ni modo. Ver 59. Sin nueva ejecución C
 
 ## Actualización 0.53.0
 Exportación conserva offsets, no controles. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+Exportación conserva offsets, no conjunto seleccionado. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.

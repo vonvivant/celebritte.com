@@ -167,3 +167,7 @@ Sin cambios de pagos ni derechos. Ver 59. Sin nueva ejecución Chromium/PHP. NO-
 
 ## Actualización 0.53.0
 Sin cambio en pagos o derechos. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+Sin cambio en pagos o derechos. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.

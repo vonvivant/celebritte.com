@@ -187,3 +187,7 @@ Proyección SVG local y candidatos congelados por gesto; guías fuera del estado
 
 ## Actualización 0.53.0
 Umbral de gesto y nudge con offsets existentes; interfaz efímera. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+Intersección de límites, acción atómica, selección fuera del estado de evento. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.

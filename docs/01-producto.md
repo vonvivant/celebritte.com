@@ -182,3 +182,7 @@ Guías magnéticas para doce pilotos, con Alt y toggle. Ver 59. Sin nueva ejecuc
 
 ## Actualización 0.53.0
 Selección sin salto y desplazamiento accesible en doce pilotos. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+Selección múltiple por casillas y movimiento conjunto en doce pilotos. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.

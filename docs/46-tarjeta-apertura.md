@@ -69,3 +69,7 @@ Las guías de edición no aparecen en el diseño final; offsets compartidos por 
 
 ## Actualización 0.53.0
 Tarjeta y portada comparten offsets modificados por flechas. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+El desplazamiento conjunto se comparte entre tarjeta y portada, selección efímera. Ver 61. Sin nueva prueba Chromium/PHP. NO-GO.

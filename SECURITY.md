@@ -159,3 +159,7 @@ Guías locales efímeras, no se acepta markup ni se agrega red. Ver 59. Sin nuev
 
 ## Actualización 0.53.0
 Movimiento acotado local, sin nuevos datos ni markup arbitrario. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.54.0
+Selección efímera y offsets acotados; no añade markup ni red. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.
