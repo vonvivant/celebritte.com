@@ -157,3 +157,7 @@ Sin cambio funcional en este subsistema; edición directa limitada al Studio loc
 
 ## Actualización 0.50.0
 Sin cambio funcional en este subsistema; tiradores limitados al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Sin cambio funcional en este subsistema; edición directa de láminas limitada al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.

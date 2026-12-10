@@ -17,3 +17,7 @@ Herbario incorpora modo explícito Mover ornamentos, selección en el SVG y arra
 
 ## Actualización 0.50.0
 Se conservan los 219 objetos de las otras once láminas; sus tiradores siguen pendientes. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0 — edición directa en doce pilotos
+El modo Mover ornamentos se extiende a las once láminas vectoriales: selección, arrastre, escala uniforme y rotación con Shift a 15°, usando los mismos overrides del inspector. Contorno y tiradores son hermanos del objeto para no modificar su pivote CSS. Coordenadas SVG, límites de lámina ±100, historial por gesto y cancelación; tarjeta/micrositio comparten estado. Se conserva Herbario y 273 objetos editables. Sintaxis JS y seis comprobaciones matemáticas ejecutadas; prueba Playwright de once estilos preparada, no ejecutada. Pendiente hit testing, recorte de tiradores, táctil, foco, contraste, guías, agrupación y QA integral. 50 bases objetivo, 12 pilotos, cero aprobadas. Ver 58. NO-GO.

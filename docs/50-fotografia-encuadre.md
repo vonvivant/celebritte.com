@@ -38,3 +38,7 @@ Sin cambio funcional en este subsistema; edición directa limitada al Studio loc
 
 ## Actualización 0.50.0
 Se conserva el comportamiento previo de este subsistema; los tiradores se limitan al modo de edición de Herbario. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Se conserva el comportamiento previo; se amplía el modo de edición directa a las otras once láminas. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.

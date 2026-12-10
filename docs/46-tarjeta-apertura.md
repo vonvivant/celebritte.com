@@ -57,3 +57,7 @@ Herbario incorpora modo explícito Mover ornamentos, selección en el SVG y arra
 
 ## Actualización 0.50.0
 Las transformaciones de Herbario se comparten entre tarjeta y portada; los controles de edición no pertenecen a la invitación. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Las once láminas comparten las transformaciones de objetos entre tarjeta y portada; los tiradores son exclusivamente de edición. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.

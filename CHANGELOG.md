@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.51.0 — 2026-12-09
+- Extiende selección, arrastre y tiradores a once láminas; mantiene Herbario, inspector y rueda RGB.
+- Sintaxis y seis casos matemáticos comprobados; Playwright pendiente. Sin nuevas bases ni aprobación comercial.
+
+
 ## 0.50.0 — 2026-12-09
 - Tiradores de escala uniforme y rotación directa en Herbario, con origen local, Shift a 15°, historial y cancelación.
 - Sintaxis y nueve casos matemáticos comprobados; Playwright pendiente. Sin nuevas bases ni aprobación comercial.

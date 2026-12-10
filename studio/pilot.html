@@ -201,6 +201,12 @@
 .botanical-selection-outline{fill:none;stroke:#2467d1;stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
 .botanical-canvas-mode .botanical-atlas .botanical-handle{fill:#fff;stroke:#2467d1;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:all;touch-action:none;cursor:nwse-resize}
 .botanical-canvas-mode .botanical-atlas .botanical-handle[data-botanical-handle=rotate]{cursor:crosshair}
+/* Direct plate editing is opt-in; selection overlays are not part of the artwork. */
+.botanical-canvas-mode .invitation-plate{pointer-events:none;overflow:visible}
+.botanical-canvas-mode .invitation-plate [data-art-object]{pointer-events:visiblePainted;cursor:grab;touch-action:none}
+.botanical-canvas-mode .invitation-plate .plate-handle{fill:white;stroke:#2467d1;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:all;touch-action:none;cursor:nwse-resize}
+.botanical-canvas-mode .invitation-plate .plate-handle[data-plate-handle=rotate]{cursor:crosshair}
+.plate-selection{pointer-events:none}
 </style>
 </head><body>
 <header><strong>Celebritte<span style="color:#d7b78b">.</span> Studio</strong><small>Laboratorio privado · 12 pilotos / 50 conceptos · no publica ni envía mensajes</small></header>
@@ -319,7 +325,7 @@ const botanicalObjects=Object.freeze(['left','right'].flatMap(side=>[
  ...BOTANICAL_FLOWERS.map((_,i)=>({id:side+'-flower-'+i,side,kind:'flower',index:i,advanced:i>=1,order:i+10})),
  ...Array.from({length:16},(_,i)=>({id:side+'-spark-'+i,side,kind:'spark',index:i,advanced:true,order:i+20}))
 ]));
-let selectedBotanicalObject='left-leaf-0',botanicalCanvasMode=false,botanicalGesture=null;
+let selectedBotanicalObject='left-leaf-0',botanicalCanvasMode=false,botanicalGesture=null,plateGesture=null;
 const objectDefaults=Object.freeze({x:0,y:0,scale:100,rotation:0,opacity:100,order:0,visible:'on',motion:'auto',color:null});
 const objectBounds=Object.freeze({x:[-120,120],y:[-240,240],scale:[25,200],rotation:[-180,180],opacity:[0,100],order:[-30,30]});
 function boundedObjectNumber(value,key){const [min,max]=objectBounds[key];return Number.isFinite(value)?Math.round(Math.max(min,Math.min(max,value))):objectDefaults[key];}
@@ -402,10 +408,11 @@ function cancelBotanicalGesture(){
  try{if(g.svg.hasPointerCapture(g.pointer))g.svg.releasePointerCapture(g.pointer);}catch{}
 }
 function updateBotanicalMode(){
- const p=by('preview'),b=by('botanicalCanvasMode'),available=state.style==='botanical'&&state.density!=='minimal'&&state.ornament==='on';
+ const p=by('preview'),b=by('botanicalCanvasMode'),available=(state.style==='botanical'||plateStyles.includes(state.style))&&state.density!=='minimal'&&state.ornament==='on';
  if(!available)botanicalCanvasMode=false;
  b.disabled=!available;b.setAttribute('aria-pressed',String(botanicalCanvasMode));p.classList.toggle('botanical-canvas-mode',botanicalCanvasMode);
  if(!botanicalCanvasMode)return;
+ if(state.style!=='botanical'){updatePlateCanvas();return;}
  for(const svg of p.querySelectorAll('.botanical-atlas')){
   svg.addEventListener('pointerdown',e=>{
    if(botanicalGesture||e.button!==0)return;const group=e.target.closest('[data-object-id]');if(!group||!svg.contains(group))return;
@@ -464,9 +471,7 @@ function applyPlateObjects(svg,layers,overrides){
  for(const {g,value:v} of ordered){
   // Transform is on the wrapper, never replacing a child's authored SVG transform.
   if(v.x||v.y||v.rotation||v.scale!==100){
-   g.style.setProperty('transform-box','fill-box');
-   g.style.setProperty('transform-origin','center');
-   g.style.setProperty('transform','translate('+v.x+'px,'+v.y+'px) rotate('+v.rotation+'deg) scale('+v.scale/100+')');
+   plateCanvasTransform(g,v);
   }
   if(v.opacity!==100)g.style.setProperty('opacity',String(v.opacity/100));
   if(v.color)g.style.setProperty('color',v.color);
@@ -622,10 +627,74 @@ function plateObjectInventory(style){
  const plate=invitationPlate(style,'100','100');
  return plate?Array.from(plate.children).map(g=>({id:g.getAttribute('data-art-object'),kind:g.getAttribute('data-art-kind')})):[];
 }
+// Shared move mode: the plate's own wrapper transform stays independent of authored geometry.
+// Selection graphics are siblings of the wrapper, so they cannot change its CSS fill-box pivot.
+function plateCanvasTransform(group,v){
+ group.style.setProperty('transform-box','fill-box');group.style.setProperty('transform-origin','center');
+ group.style.setProperty('transform','translate('+v.x+'px,'+v.y+'px) rotate('+v.rotation+'deg) scale('+v.scale/100+')');
+}
+function plateHandleDraft(kind,start,pivot,first,point,snap=false){
+ return plateObjectValue(botanicalHandleDraft(kind,start,pivot,first,point,snap));
+}
+function plateSelectionGeometry(svg,group){
+ try{
+  const b=group.getBBox(),root=svg.getScreenCTM(),matrix=group.getScreenCTM();if(!root||!matrix)return null;
+  const relative=root.inverse().multiply(matrix);
+  const project=(x,y)=>new DOMPoint(x,y).matrixTransform(relative);
+  const corners=[project(b.x,b.y),project(b.x+b.width,b.y),project(b.x+b.width,b.y+b.height),project(b.x,b.y+b.height)];
+  const center=project(b.x+b.width/2,b.y+b.height/2);
+  const top=project(b.x+b.width/2,b.y),unit=Math.max(.001,Math.min(Math.hypot(root.a,root.b),Math.hypot(root.c,root.d)));
+  const dx=top.x-center.x,dy=top.y-center.y,len=Math.hypot(dx,dy);
+  const rotate={x:top.x+(len>.001?dx/len:0)*22/unit,y:top.y+(len>.001?dy/len:-1)*22/unit};
+  if(![...corners,center,top,rotate].every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)))return null;
+  return {corners,center,top,rotate,r:7/unit};
+ }catch{return null;}
+}
+function paintPlateSelection(){
+ const preview=by('preview');for(const e of preview.querySelectorAll('.plate-selection'))e.remove();
+ if(!botanicalCanvasMode||!plateStyles.includes(state.style))return;
+ const svg=preview.querySelector('.invitation-plate'),group=svg&&Array.from(svg.querySelectorAll('[data-art-object]')).find(g=>g.getAttribute('data-art-object')===selectedPlateObject);
+ if(!group||plateObjectValue(state.plateObjects[selectedPlateObject]).visible==='off')return;
+ const geometry=plateSelectionGeometry(svg,group);if(!geometry)return;
+ const ns='http://www.w3.org/2000/svg',overlay=document.createElementNS(ns,'g');overlay.setAttribute('class','plate-selection');overlay.setAttribute('aria-hidden','true');
+ const add=(tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));overlay.append(e);return e;};
+ const {corners,top,rotate,r}=geometry,corner=corners[2];
+ add('polygon',{class:'botanical-selection-outline',points:corners.map(p=>p.x+','+p.y).join(' ')});
+ add('line',{class:'botanical-selection-outline',x1:top.x,y1:top.y,x2:rotate.x,y2:rotate.y});
+ add('rect',{class:'plate-handle','data-plate-handle':'scale','data-plate-target':selectedPlateObject,x:corner.x-r,y:corner.y-r,width:2*r,height:2*r});
+ add('circle',{class:'plate-handle','data-plate-handle':'rotate','data-plate-target':selectedPlateObject,cx:rotate.x,cy:rotate.y,r});
+ svg.append(overlay);
+}
+function cancelPlateGesture(){
+ const g=plateGesture;if(!g)return;plateGesture=null;
+ if(g.group.isConnected){plateCanvasTransform(g.group,g.start);paintPlateSelection();}
+ try{if(g.svg.hasPointerCapture(g.pointer))g.svg.releasePointerCapture(g.pointer);}catch{}
+}
+function updatePlateCanvas(){
+ const svg=by('preview').querySelector('.invitation-plate');if(!svg)return;
+ const groups=Array.from(svg.querySelectorAll('[data-art-object]'));
+ if(!groups.some(g=>g.getAttribute('data-art-object')===selectedPlateObject))selectedPlateObject=groups[0]?.getAttribute('data-art-object')||'';
+ svg.addEventListener('pointerdown',e=>{
+  if(plateGesture||botanicalGesture||e.button!==0)return;
+  const handle=e.target.closest('[data-plate-handle]'),hit=e.target.closest('[data-art-object]'),id=handle?handle.getAttribute('data-plate-target'):hit?.getAttribute('data-art-object');
+  const group=groups.find(g=>g.getAttribute('data-art-object')===id),point=localBotanicalPoint(svg,e);if(!group||!point)return;
+  const start=plateObjectValue(state.plateObjects[id]),geometry=plateSelectionGeometry(svg,group);if(!geometry||start.visible==='off')return;
+  e.preventDefault();selectedPlateObject=id;const select=document.querySelector('#plateInspector select');if(select&&Array.from(select.options).some(o=>o.value===id)){select.value=id;select.dispatchEvent(new Event('change'));by('plateInspector').open=true;}else paintPlateSelection();
+  plateGesture={svg,group,id,kind:handle?handle.getAttribute('data-plate-handle'):'move',pivot:geometry.center,point,pointer:e.pointerId,start,draft:start};
+  try{svg.setPointerCapture(e.pointerId);}catch{cancelPlateGesture();}
+ });
+ const move=e=>{const g=plateGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;const point=localBotanicalPoint(svg,e);if(!point)return;g.draft=plateHandleDraft(g.kind,g.start,g.pivot,g.point,point,e.shiftKey);plateCanvasTransform(g.group,g.draft);paintPlateSelection();};
+ svg.addEventListener('pointermove',move);
+ svg.addEventListener('pointerup',e=>{const g=plateGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;move(e);const next=g.draft;cancelPlateGesture();if(['x','y','scale','rotation'].some(k=>next[k]!==g.start[k])){change(s=>{s.plateObjects={...s.plateObjects,[g.id]:next};},true);by('status').textContent='Transformación de la ilustración actualizada.';}});
+ const cancel=e=>{if(plateGesture?.svg===svg&&plateGesture.pointer===e.pointerId)cancelPlateGesture();};
+ svg.addEventListener('pointercancel',cancel);svg.addEventListener('lostpointercapture',cancel);
+ paintPlateSelection();
+}
+
 function appendPlateInspector(parent){
  const objects=plateObjectInventory(state.style);
  if(!objects.length)return;
- const panel=el('details');panel.className='editor-block';panel.append(el('summary','Objetos individuales · ilustración'));
+ const panel=el('details');panel.className='editor-block';panel.id='plateInspector';panel.open=botanicalCanvasMode;panel.append(el('summary','Objetos individuales · ilustración'));
  const select=el('select');select.setAttribute('aria-label','Objeto de ilustración');
  const names={g:'Grupo',path:'Trazo',circle:'Círculo',rect:'Rectángulo',ellipse:'Elipse'};
  for(const [i,obj] of objects.entries()){const option=el('option',(i+1)+'. '+(names[obj.kind]||'Elemento'));option.value=obj.id;select.append(option);}
@@ -646,7 +715,7 @@ function appendPlateInspector(parent){
   const reset=el('button','Restablecer objeto de ilustración');reset.type='button';reset.onclick=()=>{change(s=>{const next={...s.plateObjects};delete next[id];s.plateObjects=next;});inspect();};
   fields.append(inherit,reset);
  }
- select.onchange=inspect;parent.append(panel);inspect();
+ select.onchange=()=>{inspect();if(botanicalCanvasMode)paintPlateSelection();};parent.append(panel);inspect();if(botanicalCanvasMode)paintPlateSelection();
 }
 function appendInvitationPlate(parent,card=false){if(state.ornament!=='on'||state.density==='minimal')return false;const plate=invitationPlate(state.style,state.artSize,state.artOpacity,state.plateObjects);if(!plate)return false;if(card)plate.classList.add('opening-art');parent.append(plate);return true;}
 function cardPreview(){const card=el('section');card.className='invite-card';card.setAttribute('aria-label','Tarjeta de invitación');if(state.style==='botanical')addBotanicalArt(card);if(!appendInvitationPlate(card,true)&&state.ornament==='on'&&state.density!=='minimal'){const profile=artProfiles[state.style];if(profile){const ns='http://www.w3.org/2000/svg',art=document.createElementNS(ns,'svg'),shape=document.createElementNS(ns,'path');art.setAttribute('class','opening-art');art.setAttribute('viewBox','-24 -24 48 48');art.setAttribute('aria-hidden','true');art.setAttribute('focusable','false');shape.setAttribute('d',profile.path);shape.setAttribute('stroke','currentColor');shape.setAttribute('stroke-width','.7');shape.setAttribute('fill','none');art.append(shape);card.append(art);}}const kicker=el('span',state.kicker);kicker.className='eyebrow';card.append(kicker,el('h1',state.title));if(state.image&&state.cardPhoto==='on')card.append(invitationPhoto());card.append(el('p',state.intro),el('p',state.date+' · '+state.place));const button=el('button','Abrir invitación');button.type='button';button.className='open-invite';button.onclick=()=>{showCard=false;render();by('preview').classList.add('just-opened');const heading=by('preview').querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus();}};card.append(button);return card;}
@@ -655,6 +724,6 @@ let sectionObserver=null;
 function watchSections(sections){if(state.motion!=='on'||state.scrollEffects!=='on'||state.density==='minimal'||typeof IntersectionObserver!=='function'||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;sectionObserver=new IntersectionObserver((entries,observer)=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('section-arrived');observer.unobserve(entry.target);}}},{threshold:0.1});for(const section of sections.children)sectionObserver.observe(section);}
 // Only explicit overrides replace artistic defaults; render creates fresh nodes, so scales never accumulate.
 function applyTypography(p){for(const e of p.querySelectorAll('h1,h2')){if(state.titleWeight!=='auto')e.style.fontWeight=state.titleWeight;if(state.titleStyle!=='auto')e.style.fontStyle=state.titleStyle;if(state.titleTracking!=='auto')e.style.letterSpacing=state.titleTracking;if(state.titleAlign!=='auto'){e.style.textAlign=state.titleAlign;e.style.width='100%';}if(state.titleScale!=='100')e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*Number(state.titleScale)/100)+'px';}for(const e of p.querySelectorAll('p')){if(state.textLeading!=='auto')e.style.lineHeight=state.textLeading;if(state.textScale!=='100')e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*Number(state.textScale)/100)+'px';}}
-function render(){cancelBotanicalGesture();loadFont(state.font);loadFont(state.bodyFont);if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}const p=by('preview');p.className='page '+state.style+' density-'+state.density+' motion-'+state.motion;p.replaceChildren();for(const [k,v] of Object.entries({bg:state.bg,ink:state.ink,accent:state.accent,paper:state.paper,head:fonts[state.font],body:fonts[state.bodyFont],space:state.space+'px',radius:state.radius+'px'}))p.style.setProperty('--'+k,v);by('cardMode').setAttribute('aria-pressed',String(showCard));if(showCard){p.append(cardPreview());applyTypography(p);updateBotanicalMode();by('currentName').textContent=state.name;by('currentFamily').textContent=state.family;by('undo').disabled=!history.length;by('redo').disabled=!future.length;by('add').disabled=state.blocks.length>=16;return;}const hero=el('div');hero.className='hero';if(state.style==='botanical')addBotanicalArt(hero);if(state.ornament==='on'&&state.style==='floral'){const art=ornament(state.style),mirror=art.cloneNode(true);mirror.classList.add('mirror');hero.append(art,mirror);}if(state.ornament==='on'&&state.density==='advanced'&&state.style!=='botanical')hero.append(detailLayer(state.style));const mark=el('span',state.mark);mark.className='mark';mark.setAttribute('aria-hidden','true');const eyebrow=el('span',state.kicker);eyebrow.className='eyebrow';appendInvitationPlate(hero);hero.append(mark,eyebrow,el('h1',state.title),el('p',state.intro),el('p',state.date+' · '+state.place));if(state.image)hero.append(invitationPhoto());p.append(hero);const sections=el('div');sections.className='sections';for(const block of state.blocks){const s=el('section');s.className='section';s.dataset.type=block.type;s.dataset.id=block.id;s.append(el('h2',block.title),el('p',block.body));if(block.image){const img=el('img');img.src=block.image;img.alt='Imagen de sección de demostración';s.append(img);}if(block.type==='rsvp'||block.type==='wishes'){const b=el('button',block.type==='rsvp'?'Confirmar (demo)':'Enviar deseo (demo)');b.type='button';b.className='demo';b.onclick=()=>by('status').textContent='Demostración: no se guardó ni envió ninguna respuesta.';s.append(b);}sections.append(s);}p.append(sections,el('footer','Celebritte · Invitación ficticia de laboratorio'));applyTypography(p);updateBotanicalMode();watchSections(sections);by('currentName').textContent=state.name;by('currentFamily').textContent=state.family;by('undo').disabled=!history.length;by('redo').disabled=!future.length;by('add').disabled=state.blocks.length>=16;}
-for(const d of designs){const o=el('option',d[1]+' — '+d[2]);o.value=d[0];by('template').append(o);}for(const [key,b] of Object.entries(blockTypes)){const o=el('option',b[0]);o.value=key;by('addType').append(o);}by('template').onchange=choose;by('reset').onclick=choose;by('undo').onclick=()=>{if(history.length){future.push(clone(state));state=history.pop();render();editor();}};by('redo').onclick=()=>{if(future.length){history.push(clone(state));state=future.pop();render();editor();}};by('add').onclick=()=>{if(state.blocks.length>=16)return;const type=by('addType').value;change(s=>s.blocks.push({id:'b'+(++serial),type,title:blockTypes[type][0],body:blockTypes[type][1],image:''}),true);};for(const mode of ['mobile','desktop'])by(mode).onclick=()=>{by('canvas').className='canvas '+mode;by('mobile').setAttribute('aria-pressed',String(mode==='mobile'));by('desktop').setAttribute('aria-pressed',String(mode==='desktop'));};by('cardMode').onclick=()=>{showCard=!showCard;render();};by('botanicalCanvasMode').onclick=()=>{botanicalCanvasMode=!botanicalCanvasMode;render();const panel=by('botanicalInspector');if(panel&&botanicalCanvasMode)panel.open=true;};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&botanicalGesture){e.preventDefault();cancelBotanicalGesture();}});by('export').onclick=()=>{const a=el('a');const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=url;a.download=state.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};choose();
+function render(){cancelBotanicalGesture();cancelPlateGesture();loadFont(state.font);loadFont(state.bodyFont);if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}const p=by('preview');p.className='page '+state.style+' density-'+state.density+' motion-'+state.motion;p.replaceChildren();for(const [k,v] of Object.entries({bg:state.bg,ink:state.ink,accent:state.accent,paper:state.paper,head:fonts[state.font],body:fonts[state.bodyFont],space:state.space+'px',radius:state.radius+'px'}))p.style.setProperty('--'+k,v);by('cardMode').setAttribute('aria-pressed',String(showCard));if(showCard){p.append(cardPreview());applyTypography(p);updateBotanicalMode();by('currentName').textContent=state.name;by('currentFamily').textContent=state.family;by('undo').disabled=!history.length;by('redo').disabled=!future.length;by('add').disabled=state.blocks.length>=16;return;}const hero=el('div');hero.className='hero';if(state.style==='botanical')addBotanicalArt(hero);if(state.ornament==='on'&&state.style==='floral'){const art=ornament(state.style),mirror=art.cloneNode(true);mirror.classList.add('mirror');hero.append(art,mirror);}if(state.ornament==='on'&&state.density==='advanced'&&state.style!=='botanical')hero.append(detailLayer(state.style));const mark=el('span',state.mark);mark.className='mark';mark.setAttribute('aria-hidden','true');const eyebrow=el('span',state.kicker);eyebrow.className='eyebrow';appendInvitationPlate(hero);hero.append(mark,eyebrow,el('h1',state.title),el('p',state.intro),el('p',state.date+' · '+state.place));if(state.image)hero.append(invitationPhoto());p.append(hero);const sections=el('div');sections.className='sections';for(const block of state.blocks){const s=el('section');s.className='section';s.dataset.type=block.type;s.dataset.id=block.id;s.append(el('h2',block.title),el('p',block.body));if(block.image){const img=el('img');img.src=block.image;img.alt='Imagen de sección de demostración';s.append(img);}if(block.type==='rsvp'||block.type==='wishes'){const b=el('button',block.type==='rsvp'?'Confirmar (demo)':'Enviar deseo (demo)');b.type='button';b.className='demo';b.onclick=()=>by('status').textContent='Demostración: no se guardó ni envió ninguna respuesta.';s.append(b);}sections.append(s);}p.append(sections,el('footer','Celebritte · Invitación ficticia de laboratorio'));applyTypography(p);updateBotanicalMode();watchSections(sections);by('currentName').textContent=state.name;by('currentFamily').textContent=state.family;by('undo').disabled=!history.length;by('redo').disabled=!future.length;by('add').disabled=state.blocks.length>=16;}
+for(const d of designs){const o=el('option',d[1]+' — '+d[2]);o.value=d[0];by('template').append(o);}for(const [key,b] of Object.entries(blockTypes)){const o=el('option',b[0]);o.value=key;by('addType').append(o);}by('template').onchange=choose;by('reset').onclick=choose;by('undo').onclick=()=>{if(history.length){future.push(clone(state));state=history.pop();render();editor();}};by('redo').onclick=()=>{if(future.length){history.push(clone(state));state=future.pop();render();editor();}};by('add').onclick=()=>{if(state.blocks.length>=16)return;const type=by('addType').value;change(s=>s.blocks.push({id:'b'+(++serial),type,title:blockTypes[type][0],body:blockTypes[type][1],image:''}),true);};for(const mode of ['mobile','desktop'])by(mode).onclick=()=>{cancelBotanicalGesture();cancelPlateGesture();by('canvas').className='canvas '+mode;by('mobile').setAttribute('aria-pressed',String(mode==='mobile'));by('desktop').setAttribute('aria-pressed',String(mode==='desktop'));if(botanicalCanvasMode){paintBotanicalSelection();paintPlateSelection();}};by('cardMode').onclick=()=>{showCard=!showCard;render();};by('botanicalCanvasMode').onclick=()=>{botanicalCanvasMode=!botanicalCanvasMode;render();const panel=by('botanicalInspector')||by('plateInspector');if(panel&&botanicalCanvasMode)panel.open=true;};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(botanicalGesture||plateGesture)){e.preventDefault();cancelBotanicalGesture();cancelPlateGesture();}});by('export').onclick=()=>{const a=el('a');const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=url;a.download=state.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};choose();
 </script></body></html>

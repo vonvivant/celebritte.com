@@ -168,3 +168,7 @@ Decisión: modo explícito de edición, conserva rueda y tres niveles. Ver 56. S
 
 ## Actualización 0.50.0
 Escala uniforme y giro con Shift a 15°; inspector numérico alternativo. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Se conserva rueda cromática y tres densidades; escala uniforme. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.

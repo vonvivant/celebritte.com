@@ -147,3 +147,7 @@ Modo de edición local y offsets acotados; sin nuevos datos arbitrarios. Ver 56.
 
 ## Actualización 0.50.0
 Transformaciones numéricas acotadas; sin datos arbitrarios. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Transformaciones acotadas y SVG local; no añade red ni markup arbitrario. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.

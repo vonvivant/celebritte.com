@@ -24,3 +24,7 @@ El atlas admite arrastre local acotado en modo explícito; se conservan capas y 
 
 ## Actualización 0.50.0
 Herbario incorpora escala uniforme y rotación por tiradores en modo explícito; capas y geometría se conservan. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Se conserva el comportamiento previo; se amplía el modo de edición directa a las otras once láminas. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.

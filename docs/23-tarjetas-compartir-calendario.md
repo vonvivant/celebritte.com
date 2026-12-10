@@ -139,3 +139,7 @@ El arrastre actualiza offsets compartidos por tarjeta y micrositio; selección y
 
 ## Actualización 0.50.0
 Escala y rotación directa modifican el mismo objeto en tarjeta y micrositio; los tiradores no se exportan. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Las transformaciones de láminas se comparten entre tarjeta y micrositio; selección y tiradores no se exportan. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.

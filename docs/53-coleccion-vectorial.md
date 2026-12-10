@@ -36,3 +36,7 @@ Se conservan las doce composiciones y sus objetos editables; arrastre sólo bot�
 
 ## Actualización 0.50.0
 Se conserva el comportamiento previo de este subsistema; los tiradores se limitan al modo de edición de Herbario. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Las once láminas reciben selección, arrastre y tiradores; se conserva la geometría original. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.

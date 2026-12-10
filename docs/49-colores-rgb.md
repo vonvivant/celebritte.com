@@ -37,3 +37,7 @@ Se conserva rueda cromática y 30 colores recientes; arrastrar no altera histori
 
 ## Actualización 0.50.0
 Se conserva el comportamiento previo de este subsistema; los tiradores se limitan al modo de edición de Herbario. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Se conserva rueda RGB y 30 recientes; los gestos geométricos no modifican colores. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.

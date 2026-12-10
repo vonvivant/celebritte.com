@@ -179,3 +179,7 @@ Sin nueva red, SVG arbitrario ni operaciones de servidor. Ver 56. Sin nueva ejec
 
 ## Actualización 0.50.0
 Sin nueva red ni cambios de autorización. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+No cambia autorización, CSP ni contratos de servidor. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.

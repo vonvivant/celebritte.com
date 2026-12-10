@@ -160,3 +160,7 @@ Sin cambio de identidad ni aislamiento. Ver 56. Sin nueva ejecución Chromium/PH
 
 ## Actualización 0.50.0
 Sin cambio de identidad ni aislamiento. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Sin cambio de identidad ni aislamiento. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.

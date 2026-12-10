@@ -170,3 +170,7 @@ Herbario admite arrastre directo en tarjeta y portada; no aumenta catálogo. Ver
 
 ## Actualización 0.50.0
 Herbario incorpora escala y rotación directas; no aumenta catálogo. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Edición directa disponible en los doce pilotos; no añade bases al catálogo. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.

@@ -1,0 +1,5 @@
+# 58 — Edición directa de láminas
+
+Los once estilos con lámina comparten el modo Mover ornamentos con Herbario. Selección de objetos visibles, arrastre X/Y ±100, escala 25–200%, rotación ±180° y Shift de 15°. La matriz inversa del SVG conserva coordenadas locales; pivote centro de fill-box. Contorno y tiradores en overlay hermano para no alterar el bbox. Borrador DOM, un commit por gesto, Escape/pointercancel/lostpointercapture restauran estado. El inspector numérico permanece como alternativa de teclado. Selección no exportable; los overrides sí, compartidos en tarjeta y portada. Minimalista y ornamento apagado deshabilitan modo. No hay selección múltiple ni agrupación. 219 objetos de láminas y 54 de Herbario; no todos visibles en cada densidad.
+
+QA: sintaxis JS y seis casos de matemática ejecutados. `tests/studio_plate_canvas.py` preparado para los once estilos; no ejecutado. Pendientes hit testing, geometría real, recorte, táctil, foco, contraste, QA general de Studio/PHP y evaluación artística. NO-GO.

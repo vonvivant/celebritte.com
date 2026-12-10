@@ -153,3 +153,7 @@ Exportación de offsets existentes; selección y gesto no se exportan. Ver 56. S
 
 ## Actualización 0.50.0
 Exportación conserva transformación, no marcas de edición. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.51.0
+Exportación incluye overrides, no tiradores ni selección. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.
