@@ -176,3 +176,7 @@ Se conserva rueda cromática y tres densidades; escala uniforme. Ver 58. Sin nue
 
 ## Actualización 0.52.0
 Tolerancia de seis píxeles CSS; ajuste opcional. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+Umbral de tres píxeles CSS, paso local 1/10; imán omitido por teclado. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.

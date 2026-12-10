@@ -147,3 +147,7 @@ Las transformaciones de láminas se comparten entre tarjeta y micrositio; selecc
 
 ## Actualización 0.52.0
 Las guías ajustan offsets compartidos por tarjeta y micrositio; no se exportan las guías ni su modo. Ver 59. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+Los desplazamientos por teclado comparten estado entre tarjeta y portada; controles y selección no se exportan. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.

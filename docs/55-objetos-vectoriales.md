@@ -25,3 +25,7 @@ El modo Mover ornamentos se extiende a las once láminas vectoriales: selección
 
 ## Actualización 0.52.0
 Las once láminas incorporan guías por bordes y centros del mismo SVG. Ver 59. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+Las once láminas admiten desplazamiento por flechas, con límites propios. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.

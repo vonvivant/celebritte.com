@@ -183,3 +183,7 @@ Overlays hermanos del objeto, pivote CSS y overrides compartidos; estado confirm
 
 ## Actualización 0.52.0
 Proyección SVG local y candidatos congelados por gesto; guías fuera del estado exportable. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+Umbral de gesto y nudge con offsets existentes; interfaz efímera. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.

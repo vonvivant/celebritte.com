@@ -155,3 +155,7 @@ Transformaciones acotadas y SVG local; no añade red ni markup arbitrario. Ver 5
 
 ## Actualización 0.52.0
 Guías locales efímeras, no se acepta markup ni se agrega red. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+Movimiento acotado local, sin nuevos datos ni markup arbitrario. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.

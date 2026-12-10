@@ -65,3 +65,7 @@ Las once láminas comparten las transformaciones de objetos entre tarjeta y port
 
 ## Actualización 0.52.0
 Las guías de edición no aparecen en el diseño final; offsets compartidos por tarjeta y portada. Ver 59. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+Tarjeta y portada comparten offsets modificados por flechas. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.

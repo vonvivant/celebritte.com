@@ -62,3 +62,7 @@ Se conserva el comportamiento previo; se amplía el modo de edición directa a l
 
 ## Actualización 0.52.0
 Se conserva el comportamiento previo; guías limitadas a objetos vectoriales, sin ajuste a texto o fotografía. Ver 59. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+Se conserva el comportamiento anterior; los controles de desplazamiento sólo operan en el modo de edición directa. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.

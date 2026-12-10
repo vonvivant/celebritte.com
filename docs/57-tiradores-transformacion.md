@@ -11,3 +11,7 @@ El modo Mover ornamentos se extiende a las once láminas vectoriales: selección
 
 ## Actualización 0.52.0 — guías magnéticas
 Modo de edición de los doce pilotos con guías de alineación a bordes/centros de objetos visibles del mismo SVG y de su viewBox, tolerancia de seis píxeles CSS, proyección local y límites existentes. Guías independientes por eje, botón de activación y Alt para desplazamiento libre; Shift conserva giro de 15°. Sólo durante arrastre; candidatos congelados por gesto, un cambio de historial, limpieza al cancelar o confirmar. No cruza atlas botánicos ni alinea con texto/foto; no hay distribución o agrupación. Sintaxis y ocho casos matemáticos ejecutados; prueba Chromium preparada no ejecutada. 50 bases objetivo, 12 pilotos, 273 objetos, cero aprobadas. Ver 59. NO-GO.
+
+
+## Actualización 0.53.0
+El umbral de tres píxeles también evita transformaciones involuntarias con tiradores. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.

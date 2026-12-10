@@ -178,3 +178,7 @@ Edición directa disponible en los doce pilotos; no añade bases al catálogo. V
 
 ## Actualización 0.52.0
 Guías magnéticas para doce pilotos, con Alt y toggle. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+Selección sin salto y desplazamiento accesible en doce pilotos. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.

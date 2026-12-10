@@ -22,3 +22,7 @@ Se conserva el comportamiento previo; se amplía el modo de edición directa a l
 
 ## Actualización 0.52.0
 Herbario ajusta objetos dentro de cada SVG lateral, no entre lados. Ver 59. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+El desplazamiento horizontal por teclado invierte el atlas derecho reflejado. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.

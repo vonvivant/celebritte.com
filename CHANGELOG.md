@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.53.0 — 2026-12-09
+- Selección sin salto magnético y movimiento por botones/flechas con pasos de 1/10 unidades en los doce pilotos.
+- Sintaxis y ocho casos lógicos comprobados; prueba de navegador preparada, no ejecutada. Sin nuevas bases ni aprobación comercial.
+
+
 ## 0.52.0 — 2026-12-09
 - Guías magnéticas por eje para los doce pilotos, con tolerancia de seis píxeles, toggle y Alt para movimiento libre.
 - Sintaxis y ocho casos matemáticos comprobados; Playwright pendiente. Sin nuevas bases ni aprobación comercial.

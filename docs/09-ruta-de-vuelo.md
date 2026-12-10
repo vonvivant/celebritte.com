@@ -183,3 +183,7 @@ Validar gestos, hit testing y táctil en doce estilos antes de ampliar catálogo
 
 ## Actualización 0.52.0
 Validar gestos, precisión y rendimiento antes de ampliar catálogo. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+Validar teclado, foco y gesto real antes de ampliar catálogo. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.

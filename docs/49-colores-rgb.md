@@ -45,3 +45,7 @@ Se conserva rueda RGB y 30 recientes; los gestos geométricos no modifican color
 
 ## Actualización 0.52.0
 Se conserva rueda cromática y 30 recientes; la alineación no modifica el historial de color. Ver 59. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+Se conserva el comportamiento anterior; los controles de desplazamiento sólo operan en el modo de edición directa. Ver 60. Sin nueva prueba Chromium/PHP. NO-GO.

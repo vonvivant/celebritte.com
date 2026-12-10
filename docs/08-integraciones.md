@@ -164,3 +164,7 @@ Sin nuevas integraciones. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.
 
 ## Actualización 0.52.0
 Sin nuevas integraciones. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.53.0
+Sin integraciones nuevas. Ver 60. Sin nueva ejecución Chromium/PHP. NO-GO.
