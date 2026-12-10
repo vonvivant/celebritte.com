@@ -1,0 +1,7 @@
+# Duplicación de objetos
+
+
+## Actualización 0.57.0 — duplicación experimental
+Copias de SVG propio con IDs y overrides independientes, desplazamiento acotado, máximo 54 copias por estilo, historial atómico y estado compartido tarjeta/micrositio. Excluye bloqueados. No clona grupos como entidad ni permite eliminar copias individualmente aún. Prueba lógica preparada; ejecución, integración y QA real pendientes. Sin nuevas plantillas ni aprobaciones. NO-GO.
+
+Pendientes: eliminación, render, undo/redo, exportación, tacto. No aceptar SVG arbitrario ni IDs ajenos al catálogo.

@@ -199,3 +199,7 @@ Validar grupos, bloqueo y QA real antes de ampliar catálogo. Ver 62. Sin nueva 
 
 ## Actualización 0.56.0
 Validar captura real, tacto y cancelación antes de ampliar catálogo. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.57.0 — duplicación experimental
+Copias de SVG propio con IDs y overrides independientes, desplazamiento acotado, máximo 54 copias por estilo, historial atómico y estado compartido tarjeta/micrositio. Excluye bloqueados. No clona grupos como entidad ni permite eliminar copias individualmente aún. Prueba lógica preparada; ejecución, integración y QA real pendientes. Sin nuevas plantillas ni aprobaciones. NO-GO.
