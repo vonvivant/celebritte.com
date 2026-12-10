@@ -179,3 +179,7 @@ Sin despliegue ni cambio de hosting. Ver 61. Sin nueva ejecución Chromium/PHP. 
 
 ## Actualización 0.55.0
 Sin despliegue ni cambio de hosting. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Sin despliegue ni cambio de hosting. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.

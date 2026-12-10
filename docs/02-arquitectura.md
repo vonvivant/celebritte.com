@@ -195,3 +195,7 @@ Intersección de límites, acción atómica, selección fuera del estado de even
 
 ## Actualización 0.55.0
 Estado por composición, grupos disjuntos y locks; selección efímera. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Borrador DOM y una operación atómica de offsets acotados. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.

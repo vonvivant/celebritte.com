@@ -19,3 +19,7 @@ Panel de objetos visibles en los doce pilotos, selección por casillas, seleccio
 
 ## Actualización 0.55.0
 El bloqueo impide arrastre y tiradores de objetos bloqueados; grupos guardados se seleccionan desde el panel y se mueven mediante flechas. Ver 62. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Las once láminas conservan la selección marcada al arrastrar un miembro desbloqueado. Ver 63. Sin nueva prueba Chromium/PHP. NO-GO.

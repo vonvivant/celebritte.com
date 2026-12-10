@@ -190,3 +190,7 @@ Selección múltiple por casillas y movimiento conjunto en doce pilotos. Ver 61.
 
 ## Actualización 0.55.0
 Grupos reutilizables y bloqueo geométrico en doce pilotos. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Arrastre directo de selecciones múltiples en doce pilotos. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.

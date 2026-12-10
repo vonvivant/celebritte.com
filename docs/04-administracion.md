@@ -185,3 +185,7 @@ Sin cambio administrativo. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.
 
 ## Actualización 0.55.0
 Sin cambio administrativo. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Sin cambio administrativo. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.

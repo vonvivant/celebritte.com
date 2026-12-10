@@ -159,3 +159,7 @@ El desplazamiento conjunto modifica los overrides compartidos por tarjeta y port
 
 ## Actualización 0.55.0
 Los grupos y bloqueos geométricos pertenecen al estado local compartido por tarjeta y micrositio; no se renderizan como elementos de la invitación. Ver 62. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Arrastre múltiple actualiza offsets compartidos por tarjeta y portada; borrador y selección no se exportan. Ver 63. Sin nueva prueba Chromium/PHP. NO-GO.

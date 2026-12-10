@@ -195,3 +195,7 @@ Validar selección múltiple, límites y foco antes de ampliar catálogo. Ver 61
 
 ## Actualización 0.55.0
 Validar grupos, bloqueo y QA real antes de ampliar catálogo. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Validar captura real, tacto y cancelación antes de ampliar catálogo. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.

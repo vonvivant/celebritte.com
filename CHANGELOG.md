@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.56.0 — 2026-12-10
+- Arrastre directo de varios objetos seleccionados, con límites conjuntos, restauración y undo atómico.
+- Sintaxis y simulación comprobadas; prueba Chromium preparada no ejecutada. Sin nuevas bases ni aprobación comercial.
+
+
 ## 0.55.0 — 2026-12-10
 - Grupos guardados y bloqueo de transformaciones en el panel de los doce pilotos, con historial y exportación local.
 - Sintaxis y seis casos de lógica comprobados; navegador integral pendiente. Sin nuevas bases ni aprobación comercial.

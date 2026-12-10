@@ -173,3 +173,7 @@ Exportación conserva offsets, no conjunto seleccionado. Ver 61. Sin nueva ejecu
 
 ## Actualización 0.55.0
 JSON local contiene grupos y locks; importación/publicación pendiente. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Exportación incluye offsets confirmados, no borradores. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.

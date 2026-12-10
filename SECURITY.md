@@ -167,3 +167,7 @@ Selección efímera y offsets acotados; no añade markup ni red. Ver 61. Sin nue
 
 ## Actualización 0.55.0
 Bloqueo de geometría de editor, no control de seguridad ni autorización. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Arrastre conjunto local, sin nuevo markup ni red. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.

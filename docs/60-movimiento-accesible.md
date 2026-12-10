@@ -11,3 +11,7 @@ Panel de objetos visibles en los doce pilotos, selección por casillas, seleccio
 
 ## Actualización 0.55.0
 Las flechas excluyen objetos bloqueados y permiten seleccionar miembros de grupos guardados. Ver 62. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Se conserva el comportamiento previo; arrastre conjunto limitado a objetos vectoriales visibles y desbloqueados. Ver 63. Sin nueva prueba Chromium/PHP. NO-GO.

@@ -15,3 +15,7 @@ Panel de objetos visibles en los doce pilotos, selección por casillas, seleccio
 
 ## Actualización 0.55.0
 Se conserva el comportamiento previo; grupos y bloqueo geométrico sólo afectan el editor de objetos vectoriales. Ver 62. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Se conservan las guías magnéticas individuales; el arrastre múltiple no aplica imán. Ver 63. Sin nueva prueba Chromium/PHP. NO-GO.

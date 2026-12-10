@@ -57,3 +57,7 @@ Se conserva comportamiento anterior; el nuevo panel sólo lista objetos vectoria
 
 ## Actualización 0.55.0
 Se conserva rueda cromática y 30 recientes; el bloqueo geométrico no impide cambios de color. Ver 62. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Se conserva el comportamiento previo; arrastre conjunto limitado a objetos vectoriales visibles y desbloqueados. Ver 63. Sin nueva prueba Chromium/PHP. NO-GO.

@@ -188,3 +188,7 @@ Se incorpora panel plano de capas visibles; agrupación persistente pendiente. V
 
 ## Actualización 0.55.0
 Grupos planos y bloqueo geométrico, no bloqueo total ni jerarquía. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Grupos reutilizables y arrastre múltiple sin imán grupal. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.

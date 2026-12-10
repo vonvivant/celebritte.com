@@ -190,3 +190,7 @@ Sin cambio de indexación. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.
 
 ## Actualización 0.55.0
 Sin cambio de indexación. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Sin cambio de indexación. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.

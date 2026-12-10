@@ -77,3 +77,7 @@ El desplazamiento conjunto se comparte entre tarjeta y portada, selección efím
 
 ## Actualización 0.55.0
 Se conserva el comportamiento previo; grupos y bloqueo geométrico sólo afectan el editor de objetos vectoriales. Ver 62. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Los offsets conjuntos confirmados se comparten entre tarjeta y micrositio. Ver 63. Sin nueva prueba Chromium/PHP. NO-GO.

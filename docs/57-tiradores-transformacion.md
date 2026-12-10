@@ -23,3 +23,7 @@ Los tiradores permanecen individuales; se ocultan durante la selección múltipl
 
 ## Actualización 0.55.0
 El bloqueo impide arrastre y tiradores de objetos bloqueados; grupos guardados se seleccionan desde el panel y se mueven mediante flechas. Ver 62. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.56.0
+Tiradores siguen siendo individuales; sin escala o giro múltiple. Ver 63. Sin nueva prueba Chromium/PHP. NO-GO.
