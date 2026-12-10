@@ -23,3 +23,7 @@ Umbral de tres píxeles CSS antes de aplicar arrastre/ajuste magnético: clic si
 
 ## Actualización 0.54.0
 El modo de edición admite selección múltiple mediante panel plano de capas visibles y desplazamiento conjunto con flechas, limitado por todos los objetos y sin ajuste magnético. El clic directo conserva selección y arrastre individuales; la selección múltiple no se exporta. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.55.0
+El bloqueo impide arrastre y tiradores de objetos bloqueados; grupos guardados se seleccionan desde el panel y se mueven mediante flechas. Ver 62. Sin nueva prueba Chromium/PHP. NO-GO.

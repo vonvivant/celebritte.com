@@ -19,3 +19,7 @@ El umbral de tres píxeles también evita transformaciones involuntarias con tir
 
 ## Actualización 0.54.0
 Los tiradores permanecen individuales; se ocultan durante la selección múltiple. Ver 61. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.55.0
+El bloqueo impide arrastre y tiradores de objetos bloqueados; grupos guardados se seleccionan desde el panel y se mueven mediante flechas. Ver 62. Sin nueva prueba Chromium/PHP. NO-GO.

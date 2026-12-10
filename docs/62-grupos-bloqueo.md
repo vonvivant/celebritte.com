@@ -1,0 +1,5 @@
+# 62 — Grupos y bloqueo de transformación
+
+Grupos guardados por composición (máximo 27, mínimo dos miembros sin grupo, IDs automáticos y miembros disjuntos). Seleccionar grupo marca miembros actualmente visibles y desbloqueados; desagrupar no cambia geometría. No hay grupos anidados ni transformaciones de grupo por mouse. Bloqueo por objeto o selección, desbloqueo de todos los objetos del estilo, incluso ocultos. Impide X/Y, escala, rotación, orden y reset por objeto, no color, opacidad, visibilidad ni animación. Los grupos y bloqueos se guardan en estado del evento y JSON local, con undo/redo; no hay persistencia por cuenta, importación ni renderer de producción. La selección actual no se exporta. Los estilos y capas mantienen su geometría original.
+
+QA: sintaxis JS y seis casos de lógica de grupo ejecutados. tests/studio_layer_groups.py preparado para 12 pilotos, no ejecutado. El runtime local tiene Chromium/Playwright pero no puede descargar el repositorio por DNS. Pendiente prueba integral de navegador, PHP, accesibilidad, import/export, revisión visual y despliegue. NO-GO.

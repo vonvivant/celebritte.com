@@ -191,3 +191,7 @@ Umbral de gesto y nudge con offsets existentes; interfaz efímera. Ver 60. Sin n
 
 ## Actualización 0.54.0
 Intersección de límites, acción atómica, selección fuera del estado de evento. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.55.0
+Estado por composición, grupos disjuntos y locks; selección efímera. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.

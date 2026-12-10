@@ -53,3 +53,7 @@ Se conserva el comportamiento anterior; los controles de desplazamiento sólo op
 
 ## Actualización 0.54.0
 Se conserva comportamiento anterior; el nuevo panel sólo lista objetos vectoriales visibles y no modifica los demás controles. Ver 61. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.55.0
+Se conserva rueda cromática y 30 recientes; el bloqueo geométrico no impide cambios de color. Ver 62. Sin nueva prueba Chromium/PHP. NO-GO.

@@ -7,3 +7,7 @@ QA ejecutado: sintaxis JS y ocho casos lógicos de umbral, persistencia del gest
 
 ## Actualización 0.54.0 — panel de capas y selección múltiple
 Panel de objetos visibles en los doce pilotos, selección por casillas, seleccionar todos/limpiar, contornos de edición y movimiento conjunto por botones/flechas de 1/10 unidades. Límite común preserva desplazamiento relativo en coordenadas locales, incluso atlas derecho reflejado; un cambio de historial por acción, selección fuera del JSON. Clic directo o inspector vuelven a edición individual. No hay arrastre múltiple, agrupación persistente, orden jerárquico ni duplicación libre. Sintaxis y seis casos de movimiento conjunto comprobados; prueba Playwright preparada no ejecutada. 50 bases objetivo, 12 pilotos, 273 objetos, cero aprobadas. Ver 61. NO-GO.
+
+
+## Actualización 0.55.0
+Las flechas excluyen objetos bloqueados y permiten seleccionar miembros de grupos guardados. Ver 62. Sin nueva prueba Chromium/PHP. NO-GO.

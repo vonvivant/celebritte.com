@@ -211,10 +211,11 @@
 .canvas-magnetic-guides line{stroke:#D12691;stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
 .canvas-nudge[hidden]{display:none}.canvas-nudge{padding:8px 12px;border-bottom:1px solid #c7c7c7}.canvas-nudge .tools{flex-wrap:wrap}.canvas-nudge .lab-note{margin:4px 0}.canvas-nudge button:focus-visible{outline:2px solid #2467d1;outline-offset:2px}
 .canvas-layers[hidden]{display:none}.canvas-layers{padding:10px 12px;border-bottom:1px solid #c7c7c7}.canvas-layers summary{cursor:pointer;font-weight:650}.canvas-layers .tools{flex-wrap:wrap}.layers-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));max-height:180px;overflow:auto;gap:4px;margin-top:8px}.layers-list label{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;overflow-wrap:anywhere}.layers-list input{width:auto;flex:none}.canvas-layer-outline{fill:none;stroke:#2467d1;stroke-width:1.5;stroke-dasharray:3 2;vector-effect:non-scaling-stroke;pointer-events:none}.canvas-multi-mode .botanical-selection,.canvas-multi-mode .plate-selection{display:none}
+.layer-row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.layer-row button,.layer-groups button{font-size:11px;padding:4px 6px}.layer-groups{display:grid;gap:4px;margin-top:8px}.layer-groups .tools{justify-content:space-between}
 </style>
 </head><body>
 <header><strong>Celebritte<span style="color:#d7b78b">.</span> Studio</strong><small>Laboratorio privado · 12 pilotos / 50 conceptos · no publica ni envía mensajes</small></header>
-<main><aside aria-label="Editor de diseño"><h2>Personalizá tu invitación</h2><p class="lab-note">Los cambios son locales y temporales. Cambiar de plantilla descarta la edición actual.</p><label>Plantilla<select id="template"></select></label><div class="tools"><button id="undo" type="button">Deshacer</button><button id="redo" type="button">Rehacer</button><button id="reset" type="button">Restablecer</button></div><h3>Portada y tema</h3><div id="theme"></div><h3>Secciones</h3><div id="blocks"></div><label>Nuevo bloque<select id="addType"></select></label><button id="add" type="button">Agregar sección</button><p id="status" role="status" class="lab-note"></p></aside><div class="workspace"><div class="toolbar"><div><strong id="currentName"></strong><div class="lab-note" id="currentFamily"></div></div><div class="tools"><button id="mobile" type="button" aria-pressed="false">Móvil</button><button id="desktop" type="button" aria-pressed="true">Escritorio</button><button id="cardMode" type="button" aria-pressed="false">Tarjeta</button><button id="botanicalCanvasMode" type="button" aria-pressed="false">Mover ornamentos</button><button id="canvasSnap" type="button" aria-pressed="true" disabled>Guías magnéticas</button><!-- Independent art prototype; does not publish or mutate editor state. --><a href="demos/herbario-de-amor.html" target="_blank" rel="noopener noreferrer">Demo Herbario</a><button id="export" type="button">Exportar JSON</button></div></div><div id="canvasNudge" class="canvas-nudge" role="group" aria-label="Mover objeto seleccionado con teclado" hidden><span id="nudgeSelection" aria-live="polite"></span><div class="tools"><button type="button" data-nudge="-1,0" aria-label="Mover a la izquierda">←</button><button type="button" data-nudge="0,-1" aria-label="Mover hacia arriba">↑</button><button type="button" data-nudge="0,1" aria-label="Mover hacia abajo">↓</button><button type="button" data-nudge="1,0" aria-label="Mover a la derecha">→</button><label><input id="nudgeLarge" type="checkbox"> Paso de 10 unidades</label></div><p class="lab-note">Flechas con foco en un botón de movimiento; Shift multiplica el paso normal por diez. Movimiento libre, sin ajuste magnético.</p></div><details id="canvasLayers" class="canvas-layers" hidden><summary>Capas y selección múltiple</summary><p class="lab-note">Marcá los objetos visibles para moverlos juntos con las flechas. El clic directo o el inspector vuelven a la selección individual.</p><div class="tools"><button type="button" id="layersAll">Seleccionar visibles</button><button type="button" id="layersClear">Limpiar selección múltiple</button><span id="layersCount" aria-live="polite"></span></div><div id="layersList" class="layers-list" role="group" aria-label="Objetos visibles de la composición"></div></details><div id="canvas" class="canvas desktop"><article id="preview" class="page" aria-label="Vista previa de invitación"></article></div></div></main>
+<main><aside aria-label="Editor de diseño"><h2>Personalizá tu invitación</h2><p class="lab-note">Los cambios son locales y temporales. Cambiar de plantilla descarta la edición actual.</p><label>Plantilla<select id="template"></select></label><div class="tools"><button id="undo" type="button">Deshacer</button><button id="redo" type="button">Rehacer</button><button id="reset" type="button">Restablecer</button></div><h3>Portada y tema</h3><div id="theme"></div><h3>Secciones</h3><div id="blocks"></div><label>Nuevo bloque<select id="addType"></select></label><button id="add" type="button">Agregar sección</button><p id="status" role="status" class="lab-note"></p></aside><div class="workspace"><div class="toolbar"><div><strong id="currentName"></strong><div class="lab-note" id="currentFamily"></div></div><div class="tools"><button id="mobile" type="button" aria-pressed="false">Móvil</button><button id="desktop" type="button" aria-pressed="true">Escritorio</button><button id="cardMode" type="button" aria-pressed="false">Tarjeta</button><button id="botanicalCanvasMode" type="button" aria-pressed="false">Mover ornamentos</button><button id="canvasSnap" type="button" aria-pressed="true" disabled>Guías magnéticas</button><!-- Independent art prototype; does not publish or mutate editor state. --><a href="demos/herbario-de-amor.html" target="_blank" rel="noopener noreferrer">Demo Herbario</a><button id="export" type="button">Exportar JSON</button></div></div><div id="canvasNudge" class="canvas-nudge" role="group" aria-label="Mover objeto seleccionado con teclado" hidden><span id="nudgeSelection" aria-live="polite"></span><div class="tools"><button type="button" data-nudge="-1,0" aria-label="Mover a la izquierda">←</button><button type="button" data-nudge="0,-1" aria-label="Mover hacia arriba">↑</button><button type="button" data-nudge="0,1" aria-label="Mover hacia abajo">↓</button><button type="button" data-nudge="1,0" aria-label="Mover a la derecha">→</button><label><input id="nudgeLarge" type="checkbox"> Paso de 10 unidades</label></div><p class="lab-note">Flechas con foco en un botón de movimiento; Shift multiplica el paso normal por diez. Movimiento libre, sin ajuste magnético.</p></div><details id="canvasLayers" class="canvas-layers" hidden><summary>Capas y selección múltiple</summary><p class="lab-note">Marcá los objetos visibles para moverlos juntos con las flechas. El clic directo o el inspector vuelven a la selección individual.</p><div class="tools"><button type="button" id="layersAll">Seleccionar visibles</button><button type="button" id="layersClear">Limpiar selección múltiple</button><span id="layersCount" aria-live="polite"></span></div><div class="tools"><button type="button" id="layersGroup">Agrupar selección</button><button type="button" id="layersLock">Bloquear transformación de selección</button><button type="button" id="layersUnlock">Desbloquear todas del estilo</button></div><div id="layerGroupsList" class="layer-groups" aria-label="Grupos guardados"></div><div id="layersList" class="layers-list" role="group" aria-label="Objetos visibles de la composición"></div></details><div id="canvas" class="canvas desktop"><article id="preview" class="page" aria-label="Vista previa de invitación"></article></div></div></main>
 <script>
 'use strict';
 // Each pilot has its own visual composition, art direction and fictional event copy.
@@ -245,7 +246,7 @@ function loadFont(key){if(!key.startsWith('lib:'))return;const id=key.slice(4);i
 
 const by=id=>document.getElementById(id), el=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e;};
 const clone=x=>JSON.parse(JSON.stringify(x));let state,history=[],future=[],serial=0,showCard=false;
-function fresh(d){const [id,name,family,style,bg,ink,accent,paper,font,mark,kicker,title,intro,date,place,order]=d;return {schemaVersion:1,id,name,family,style,bg,ink,accent,paper,font,bodyFont:'sans',titleWeight:'auto',titleStyle:'auto',titleScale:'100',textScale:'100',titleTracking:'auto',textLeading:'auto',titleAlign:'auto',mark,kicker,title,intro,date,place,space:24,radius:10,ornament:'on',artSize:'100',artOpacity:'100',leafColor:'#819173',flowerColor:'#E1C9B2',sparkColor:'#A88A54',leafLayer:'on',flowerLayer:'on',sparkLayer:'on',botanicalObjects:{},plateObjects:{},density:'intermediate',motion:'on',scrollEffects:'on',cardPhoto:'on',photoShape:'auto',photoFit:'cover',photoX:'50',photoY:'50',image:'',blocks:order.split(',').map(type=>({id:'b'+(++serial),type,title:blockTypes[type][0],body:type==='details'?date+'\n'+place:blockTypes[type][1],image:''}))};}
+function fresh(d){const [id,name,family,style,bg,ink,accent,paper,font,mark,kicker,title,intro,date,place,order]=d;return {schemaVersion:1,id,name,family,style,bg,ink,accent,paper,font,bodyFont:'sans',titleWeight:'auto',titleStyle:'auto',titleScale:'100',textScale:'100',titleTracking:'auto',textLeading:'auto',titleAlign:'auto',mark,kicker,title,intro,date,place,space:24,radius:10,ornament:'on',artSize:'100',artOpacity:'100',leafColor:'#819173',flowerColor:'#E1C9B2',sparkColor:'#A88A54',leafLayer:'on',flowerLayer:'on',sparkLayer:'on',botanicalObjects:{},plateObjects:{},layerLocks:{},layerGroups:{},density:'intermediate',motion:'on',scrollEffects:'on',cardPhoto:'on',photoShape:'auto',photoFit:'cover',photoX:'50',photoY:'50',image:'',blocks:order.split(',').map(type=>({id:'b'+(++serial),type,title:blockTypes[type][0],body:type==='details'?date+'\n'+place:blockTypes[type][1],image:''}))};}
 function change(fn,rebuild=false){history.push(clone(state));if(history.length>16)history.shift();future=[];fn(state);render();if(rebuild)editor();}
 function choose(){canvasLayerSelection.clear();botanicalCanvasMode=false;selectedPlateObject='';selectedBotanicalObject='left-leaf-0';showCard=false;state=fresh(designs.find(d=>d[0]===by('template').value));history=[];future=[];render();editor();}
 // Shared RGB history: explicit user selections only, normalized and deduplicated.
@@ -336,7 +337,7 @@ const objectDefaults=Object.freeze({x:0,y:0,scale:100,rotation:0,opacity:100,ord
 const objectBounds=Object.freeze({x:[-120,120],y:[-240,240],scale:[25,200],rotation:[-180,180],opacity:[0,100],order:[-30,30]});
 function boundedObjectNumber(value,key){const [min,max]=objectBounds[key];return Number.isFinite(value)?Math.round(Math.max(min,Math.min(max,value))):objectDefaults[key];}
 function botanicalOverride(id){const raw=state.botanicalObjects?.[id]||{},out={...objectDefaults};for(const key of Object.keys(objectBounds))out[key]=boundedObjectNumber(raw[key],key);out.visible=raw.visible==='off'?'off':'on';out.motion=['auto','off','grow','glimmer'].includes(raw.motion)?raw.motion:'auto';out.color=normalizeColor(raw.color);return out;}
-function setBotanicalOverride(id,key,value){if(!botanicalObjects.some(o=>o.id===id)||!Object.hasOwn(objectDefaults,key))return;change(s=>{const next={...botanicalOverride(id),[key]:value};s.botanicalObjects={...s.botanicalObjects,[id]:next};});}
+function setBotanicalOverride(id,key,value){if(!botanicalObjects.some(o=>o.id===id)||!Object.hasOwn(objectDefaults,key)||layerIsLocked(id)&&lockedGeometryKeys.has(key))return;change(s=>{const next={...botanicalOverride(id),[key]:value};s.botanicalObjects={...s.botanicalObjects,[id]:next};});}
 function appendBotanicalInspector(parent){
  const panel=el('details');panel.className='editor-block';panel.id='botanicalInspector';panel.open=botanicalCanvasMode;panel.append(el('summary','Objetos individuales · Herbario'));
  const select=el('select');select.setAttribute('aria-label','Objeto botánico');
@@ -346,7 +347,7 @@ function appendBotanicalInspector(parent){
  function inspect(){colorWidgets=colorWidgets.filter(w=>!w.root||!fields.contains(w.root));fields.replaceChildren();const obj=botanicalObjects.find(o=>o.id===select.value);if(!obj)return;selectedBotanicalObject=obj.id;const v=botanicalOverride(obj.id);
  const description=el('p',obj.advanced?'Este objeto aparece sólo en la versión avanzada.':'Este objeto aparece en las versiones intermedia y avanzada.');description.className='lab-note';fields.append(description);
  for(const [key,label] of [['x','Desplazamiento X'],['y','Desplazamiento Y'],['scale','Escala del objeto (%)'],['rotation','Rotación del objeto (°)'],['opacity','Opacidad del objeto (%)'],['order','Orden del objeto (relativo)']]){
-  const l=el('label',label),input=el('input');input.type='number';input.min=objectBounds[key][0];input.max=objectBounds[key][1];input.step=1;input.value=v[key];input.setAttribute('aria-label',label);input.onchange=()=>{const n=boundedObjectNumber(input.value.trim()===''?NaN:Number(input.value),key);input.value=n;setBotanicalOverride(obj.id,key,n);};l.append(input);fields.append(l);
+  const l=el('label',label),input=el('input');input.type='number';input.min=objectBounds[key][0];input.max=objectBounds[key][1];input.step=1;input.value=v[key];input.disabled=layerIsLocked(obj.id)&&lockedGeometryKeys.has(key);input.setAttribute('aria-label',label);input.onchange=()=>{const n=boundedObjectNumber(input.value.trim()===''?NaN:Number(input.value),key);input.value=n;setBotanicalOverride(obj.id,key,n);};l.append(input);fields.append(l);
  }
  field(fields,'Visibilidad del objeto',v.visible,'select',n=>setBotanicalOverride(obj.id,'visible',n),[['on','Visible'],['off','Oculto']]);
  field(fields,'Animación del objeto',v.motion,'select',n=>setBotanicalOverride(obj.id,'motion',n),[['auto','Del diseño'],['off','Sin movimiento'],['grow','Crecimiento'],['glimmer','Destello']]);
@@ -355,7 +356,7 @@ function appendBotanicalInspector(parent){
  // Keep inherited sample consistent when the layer color is updated; no extra history entry.
  const colorWidget=colorWidgets[colorWidgets.length-1];colorWidget.inheritedObject={id:obj.id,key:colorKey};
  const inherit=el('button','Heredar color de capa');inherit.type='button';inherit.onclick=()=>{setBotanicalOverride(obj.id,'color',null);inspect();};
- const reset=el('button','Restablecer objeto');reset.type='button';reset.onclick=()=>{change(s=>{const next={...s.botanicalObjects};delete next[obj.id];s.botanicalObjects=next;});inspect();};
+ const reset=el('button','Restablecer objeto');reset.type='button';reset.disabled=layerIsLocked(obj.id);reset.onclick=()=>{if(layerIsLocked(obj.id))return;change(s=>{const next={...s.botanicalObjects};delete next[obj.id];s.botanicalObjects=next;});inspect();};
  fields.append(inherit,reset);
  }
  select.onchange=()=>{canvasLayerSelection.clear();inspect();if(botanicalCanvasMode){paintBotanicalSelection();updateCanvasNudge();}};parent.append(panel);inspect();
@@ -457,18 +458,58 @@ function nudgeValue(start,dx,dy,plate,mirrored=false){
 }
 // Resolve the currently rendered objects, not the whole inventory. Hidden and density-filtered
 // objects cannot be accidentally included in a batch action.
+// Locks protect geometry, not color, opacity, visibility or animation. Groups are saved
+// selections scoped to the composition; they never replace the authored SVG structure.
+const lockedGeometryKeys=new Set(['x','y','scale','rotation','order']);
+function layerIsLocked(id,style=state.style){return (state.layerLocks?.[style]||[]).includes(id);}
+function groupMembers(groups,ids,limit=54){
+ const occupied=new Set(groups.flatMap(g=>g.ids));
+ return [...new Set(ids)].filter(id=>!occupied.has(id)).slice(0,limit);
+}
+function makeLayerGroup(groups,ids){
+ const members=groupMembers(groups,ids);if(members.length<2||groups.length>=27)return null;
+ let n=1;while(groups.some(g=>g.id==='group-'+n))n++;
+ return {id:'group-'+n,name:'Grupo '+n,ids:members};
+}
+function updateLayerLocks(ids,locked){
+ const previous=state.layerLocks[state.style]||[],next=locked?[...new Set([...previous,...ids])]:previous.filter(id=>!ids.includes(id));
+ if(JSON.stringify(previous)===JSON.stringify(next))return;
+ cancelBotanicalGesture();cancelPlateGesture();
+ change(s=>{s.layerLocks={...s.layerLocks,[s.style]:next};},true);
+}
+function addSelectedGroup(){
+ const ids=canvasVisibleObjects().filter(o=>canvasLayerSelection.has(o.id)&&!o.locked).map(o=>o.id),groups=state.layerGroups[state.style]||[],group=makeLayerGroup(groups,ids);
+ if(!group){by('status').textContent='Seleccioná al menos dos objetos sin grupo ni bloqueo.';return;}
+ change(s=>{s.layerGroups={...s.layerGroups,[s.style]:[...groups,group]};},true);
+}
+function renderSavedGroups(objects){
+ const list=by('layerGroupsList'),groups=state.layerGroups[state.style]||[];list.replaceChildren();
+ for(const group of groups){
+  const row=el('div');row.className='tools';const available=objects.filter(o=>!o.locked&&group.ids.includes(o.id));
+  const select=el('button',group.name+' · '+available.length+'/'+group.ids.length);select.type='button';select.disabled=!available.length;
+  select.setAttribute('aria-label','Seleccionar '+group.name);select.onclick=()=>{canvasLayerSelection.clear();for(const o of available)canvasLayerSelection.add(o.id);updateCanvasNudge();};
+  const remove=el('button','Desagrupar');remove.type='button';remove.setAttribute('aria-label','Desagrupar '+group.name);
+  remove.onclick=()=>change(s=>{s.layerGroups={...s.layerGroups,[s.style]:groups.filter(g=>g.id!==group.id)};},true);
+  row.append(select,remove);list.append(row);
+ }
+ const candidates=objects.filter(o=>!o.locked&&canvasLayerSelection.has(o.id)).map(o=>o.id);
+ by('layersGroup').disabled=!makeLayerGroup(groups,candidates);
+ by('layersLock').disabled=!candidates.length;
+ by('layersUnlock').disabled=!(state.layerLocks[state.style]||[]).length;
+}
+
 function canvasVisibleObjects(){
  if(!botanicalCanvasMode)return [];
  const plate=state.style!=='botanical',attr=plate?'data-art-object':'data-object-id';
  return Array.from(by('preview').querySelectorAll(plate?'.invitation-plate [data-art-object]':'.botanical-atlas [data-object-id]')).flatMap(group=>{
   const id=group.getAttribute(attr),start=plate?plateObjectValue(state.plateObjects[id]):botanicalOverride(id);
   if(start.visible==='off'||getComputedStyle(group).display==='none')return [];
-  return [{id,plate,mirrored:!plate&&id.startsWith('right-'),start,group}];
+  return [{id,plate,locked:layerIsLocked(id),mirrored:!plate&&id.startsWith('right-'),start,group}];
  });
 }
 function selectedCanvasObject(){
  const id=state.style==='botanical'?selectedBotanicalObject:selectedPlateObject;
- return canvasVisibleObjects().find(o=>o.id===id)||null;
+ return canvasVisibleObjects().find(o=>o.id===id&&!o.locked)||null;
 }
 // Common translation is clamped against ALL members before applying offsets.
 // Right-side atlas coordinates are mirrored, so a visual rightward step subtracts local X.
@@ -498,18 +539,18 @@ function paintCanvasLayerSelection(objects){
 function updateCanvasLayers(objects){
  const panel=by('canvasLayers'),list=by('layersList');panel.hidden=!botanicalCanvasMode;
  if(!botanicalCanvasMode||canvasLayerStyle!==state.style){canvasLayerSelection.clear();canvasLayerStyle=state.style;}
- const ids=new Set(objects.map(o=>o.id));for(const id of canvasLayerSelection)if(!ids.has(id))canvasLayerSelection.delete(id);
+ const ids=new Set(objects.filter(o=>!o.locked).map(o=>o.id));for(const id of canvasLayerSelection)if(!ids.has(id))canvasLayerSelection.delete(id);
  const focus=list.contains(document.activeElement)?document.activeElement.dataset.layerId:null,scroll=list.scrollTop;
  list.replaceChildren();
  for(const o of objects){
-  const label=el('label'),input=el('input');input.type='checkbox';input.dataset.layerId=o.id;input.checked=canvasLayerSelection.has(o.id);
+  const label=el('label'),input=el('input');input.type='checkbox';input.dataset.layerId=o.id;input.checked=canvasLayerSelection.has(o.id);input.disabled=o.locked;
   const name=o.plate?'Objeto '+(Number(o.id.split(':').pop())+1)+' · '+(o.group.getAttribute('data-art-kind')||'vector'):o.id;
   input.setAttribute('aria-label','Seleccionar capa '+name);input.onchange=()=>{if(input.checked)canvasLayerSelection.add(o.id);else canvasLayerSelection.delete(o.id);updateCanvasNudge();};
-  label.append(input,el('span',name));list.append(label);if(focus===o.id)input.focus({preventScroll:true});
+  label.append(input,el('span',name+(o.locked?' · bloqueado':'')));const lock=el('button',o.locked?'Desbloquear':'Bloquear');lock.type='button';lock.setAttribute('aria-label',(o.locked?'Desbloquear ':'Bloquear ')+name);lock.onclick=()=>updateLayerLocks([o.id],!o.locked);const row=el('div');row.className='layer-row';row.append(label,lock);list.append(row);if(focus===o.id)input.focus({preventScroll:true});
  }
  list.scrollTop=scroll;by('layersCount').textContent=canvasLayerSelection.size+' de '+objects.length+' marcados';
- by('layersAll').disabled=!objects.length;by('layersClear').disabled=!canvasLayerSelection.size;
- paintCanvasLayerSelection(objects);
+ by('layersAll').disabled=!objects.some(o=>!o.locked);by('layersClear').disabled=!canvasLayerSelection.size;
+ paintCanvasLayerSelection(objects);renderSavedGroups(objects);
 }
 function updateCanvasNudge(){
  const panel=by('canvasNudge');panel.hidden=!botanicalCanvasMode;
@@ -520,7 +561,7 @@ function updateCanvasNudge(){
 }
 function nudgeCanvas(dx,dy,large=false){
  cancelBotanicalGesture();cancelPlateGesture();
- const objects=canvasLayerSelection.size?canvasVisibleObjects().filter(o=>canvasLayerSelection.has(o.id)):[selectedCanvasObject()].filter(Boolean);
+ const objects=canvasLayerSelection.size?canvasVisibleObjects().filter(o=>!o.locked&&canvasLayerSelection.has(o.id)):[selectedCanvasObject()].filter(Boolean);
  if(!objects.length)return;
  const step=large||by('nudgeLarge').checked?10:1,result=commonNudge(objects,dx*step,dy*step);
  if(!result.dx&&!result.dy)return;
@@ -533,7 +574,7 @@ function paintBotanicalSelection(){
  const preview=by('preview');for(const frame of preview.querySelectorAll('.botanical-selection'))frame.remove();
  if(!botanicalCanvasMode||state.style!=='botanical')return;
  const group=Array.from(preview.querySelectorAll('.botanical-atlas [data-object-id]')).find(g=>g.getAttribute('data-object-id')===selectedBotanicalObject);
- if(!group)return;
+ if(!group||layerIsLocked(selectedBotanicalObject))return;
  try{const b=group.getBBox();if(![b.x,b.y,b.width,b.height].every(Number.isFinite))return;
  const ns='http://www.w3.org/2000/svg',overlay=document.createElementNS(ns,'g');overlay.setAttribute('class','botanical-selection');overlay.setAttribute('aria-hidden','true');
  const add=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));overlay.append(n);return n;};
@@ -562,7 +603,7 @@ function updateBotanicalMode(){
  for(const svg of p.querySelectorAll('.botanical-atlas')){
   svg.addEventListener('pointerdown',e=>{
    if(botanicalGesture||e.button!==0)return;const group=e.target.closest('[data-object-id]');if(!group||!svg.contains(group))return;
-   const kind=e.target.getAttribute('data-botanical-handle')||'move';const id=group.getAttribute('data-object-id'),point=localBotanicalPoint(svg,e);if(!point||!botanicalObjects.some(o=>o.id===id))return;
+   const kind=e.target.getAttribute('data-botanical-handle')||'move';const id=group.getAttribute('data-object-id'),point=localBotanicalPoint(svg,e);if(!point||!botanicalObjects.some(o=>o.id===id)||layerIsLocked(id))return;
    e.preventDefault();canvasLayerSelection.clear();selectedBotanicalObject=id;const select=document.querySelector('#botanicalInspector select');if(select){select.value=id;select.dispatchEvent(new Event('change'));by('botanicalInspector').open=true;}else paintBotanicalSelection();
    const start=botanicalOverride(id),geometry=botanicalGeometry(id),pivot={x:geometry[0]+start.x,y:geometry[1]+start.y};botanicalGesture={svg,group,id,kind,pivot,pointer:e.pointerId,point,start,draft:start,clientX:e.clientX,clientY:e.clientY,moved:false,alignment:kind==='move'?captureAlignment(svg,group,false):null};
    try{svg.setPointerCapture(e.pointerId);}catch{cancelBotanicalGesture();}
@@ -800,7 +841,7 @@ function paintPlateSelection(){
  const preview=by('preview');for(const e of preview.querySelectorAll('.plate-selection'))e.remove();
  if(!botanicalCanvasMode||!plateStyles.includes(state.style))return;
  const svg=preview.querySelector('.invitation-plate'),group=svg&&Array.from(svg.querySelectorAll('[data-art-object]')).find(g=>g.getAttribute('data-art-object')===selectedPlateObject);
- if(!group||plateObjectValue(state.plateObjects[selectedPlateObject]).visible==='off')return;
+ if(!group||layerIsLocked(selectedPlateObject)||plateObjectValue(state.plateObjects[selectedPlateObject]).visible==='off')return;
  const geometry=plateSelectionGeometry(svg,group);if(!geometry)return;
  const ns='http://www.w3.org/2000/svg',overlay=document.createElementNS(ns,'g');overlay.setAttribute('class','plate-selection');overlay.setAttribute('aria-hidden','true');
  const add=(tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));overlay.append(e);return e;};
@@ -823,7 +864,7 @@ function updatePlateCanvas(){
  svg.addEventListener('pointerdown',e=>{
   if(plateGesture||botanicalGesture||e.button!==0)return;
   const handle=e.target.closest('[data-plate-handle]'),hit=e.target.closest('[data-art-object]'),id=handle?handle.getAttribute('data-plate-target'):hit?.getAttribute('data-art-object');
-  const group=groups.find(g=>g.getAttribute('data-art-object')===id),point=localBotanicalPoint(svg,e);if(!group||!point)return;
+  const group=groups.find(g=>g.getAttribute('data-art-object')===id),point=localBotanicalPoint(svg,e);if(!group||!point||layerIsLocked(id))return;
   const start=plateObjectValue(state.plateObjects[id]),geometry=plateSelectionGeometry(svg,group);if(!geometry||start.visible==='off')return;
   e.preventDefault();canvasLayerSelection.clear();selectedPlateObject=id;const select=document.querySelector('#plateInspector select');if(select&&Array.from(select.options).some(o=>o.value===id)){select.value=id;select.dispatchEvent(new Event('change'));by('plateInspector').open=true;}else paintPlateSelection();
   plateGesture={svg,group,id,kind:handle?handle.getAttribute('data-plate-handle'):'move',pivot:geometry.center,point,pointer:e.pointerId,start,draft:start,clientX:e.clientX,clientY:e.clientY,moved:false,alignment:handle?null:captureAlignment(svg,group,true)};
@@ -850,15 +891,15 @@ function appendPlateInspector(parent){
   colorWidgets=colorWidgets.filter(w=>!w.root||!fields.contains(w.root));fields.replaceChildren();
   const id=select.value;if(!objects.some(o=>o.id===id))return;selectedPlateObject=id;
   const v=plateObjectValue(state.plateObjects[id]);
-  const set=(key,value)=>{if(!Object.hasOwn(plateObjectDefaults,key))return;change(s=>{const next=plateObjectValue({...plateObjectValue(s.plateObjects[id]),[key]:value});s.plateObjects={...s.plateObjects,[id]:next};});};
+  const set=(key,value)=>{if(!Object.hasOwn(plateObjectDefaults,key)||layerIsLocked(id)&&lockedGeometryKeys.has(key))return;change(s=>{const next=plateObjectValue({...plateObjectValue(s.plateObjects[id]),[key]:value});s.plateObjects={...s.plateObjects,[id]:next};});};
   for(const [key,label] of [['x','Posición X de ilustración'],['y','Posición Y de ilustración'],['scale','Escala de objeto de ilustración (%)'],['rotation','Rotación de ilustración (°)'],['opacity','Opacidad de objeto de ilustración (%)'],['order','Orden de ilustración (relativo)']]){
-   const l=el('label',label),input=el('input');input.type='number';input.min=plateObjectBounds[key][0];input.max=plateObjectBounds[key][1];input.step=1;input.value=v[key];input.setAttribute('aria-label',label);input.onchange=()=>{const n=plateObjectValue({[key]:input.value.trim()===''?NaN:Number(input.value)})[key];input.value=n;set(key,n);};l.append(input);fields.append(l);
+   const l=el('label',label),input=el('input');input.type='number';input.min=plateObjectBounds[key][0];input.max=plateObjectBounds[key][1];input.step=1;input.value=v[key];input.disabled=layerIsLocked(id)&&lockedGeometryKeys.has(key);input.setAttribute('aria-label',label);input.onchange=()=>{const n=plateObjectValue({[key]:input.value.trim()===''?NaN:Number(input.value)})[key];input.value=n;set(key,n);};l.append(input);fields.append(l);
   }
   field(fields,'Visibilidad de objeto de ilustración',v.visible,'select',n=>set('visible',n),[['on','Visible'],['off','Oculto']]);
   field(fields,'Color de objeto de ilustración',v.color||state.accent,'color',n=>set('color',n));
   const widget=colorWidgets[colorWidgets.length-1];widget.inheritedPlate=id;
   const inherit=el('button','Heredar color de acento');inherit.type='button';inherit.onclick=()=>{set('color',null);inspect();};
-  const reset=el('button','Restablecer objeto de ilustración');reset.type='button';reset.onclick=()=>{change(s=>{const next={...s.plateObjects};delete next[id];s.plateObjects=next;});inspect();};
+  const reset=el('button','Restablecer objeto de ilustración');reset.type='button';reset.disabled=layerIsLocked(id);reset.onclick=()=>{if(layerIsLocked(id))return;change(s=>{const next={...s.plateObjects};delete next[id];s.plateObjects=next;});inspect();};
   fields.append(inherit,reset);
  }
  select.onchange=()=>{canvasLayerSelection.clear();inspect();if(botanicalCanvasMode){paintPlateSelection();updateCanvasNudge();}};parent.append(panel);inspect();if(botanicalCanvasMode){paintPlateSelection();updateCanvasNudge();}
@@ -871,5 +912,5 @@ function watchSections(sections){if(state.motion!=='on'||state.scrollEffects!=='
 // Only explicit overrides replace artistic defaults; render creates fresh nodes, so scales never accumulate.
 function applyTypography(p){for(const e of p.querySelectorAll('h1,h2')){if(state.titleWeight!=='auto')e.style.fontWeight=state.titleWeight;if(state.titleStyle!=='auto')e.style.fontStyle=state.titleStyle;if(state.titleTracking!=='auto')e.style.letterSpacing=state.titleTracking;if(state.titleAlign!=='auto'){e.style.textAlign=state.titleAlign;e.style.width='100%';}if(state.titleScale!=='100')e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*Number(state.titleScale)/100)+'px';}for(const e of p.querySelectorAll('p')){if(state.textLeading!=='auto')e.style.lineHeight=state.textLeading;if(state.textScale!=='100')e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*Number(state.textScale)/100)+'px';}}
 function render(){cancelBotanicalGesture();cancelPlateGesture();loadFont(state.font);loadFont(state.bodyFont);if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}const p=by('preview');p.className='page '+state.style+' density-'+state.density+' motion-'+state.motion;p.replaceChildren();for(const [k,v] of Object.entries({bg:state.bg,ink:state.ink,accent:state.accent,paper:state.paper,head:fonts[state.font],body:fonts[state.bodyFont],space:state.space+'px',radius:state.radius+'px'}))p.style.setProperty('--'+k,v);by('cardMode').setAttribute('aria-pressed',String(showCard));if(showCard){p.append(cardPreview());applyTypography(p);updateBotanicalMode();by('currentName').textContent=state.name;by('currentFamily').textContent=state.family;by('undo').disabled=!history.length;by('redo').disabled=!future.length;by('add').disabled=state.blocks.length>=16;return;}const hero=el('div');hero.className='hero';if(state.style==='botanical')addBotanicalArt(hero);if(state.ornament==='on'&&state.style==='floral'){const art=ornament(state.style),mirror=art.cloneNode(true);mirror.classList.add('mirror');hero.append(art,mirror);}if(state.ornament==='on'&&state.density==='advanced'&&state.style!=='botanical')hero.append(detailLayer(state.style));const mark=el('span',state.mark);mark.className='mark';mark.setAttribute('aria-hidden','true');const eyebrow=el('span',state.kicker);eyebrow.className='eyebrow';appendInvitationPlate(hero);hero.append(mark,eyebrow,el('h1',state.title),el('p',state.intro),el('p',state.date+' · '+state.place));if(state.image)hero.append(invitationPhoto());p.append(hero);const sections=el('div');sections.className='sections';for(const block of state.blocks){const s=el('section');s.className='section';s.dataset.type=block.type;s.dataset.id=block.id;s.append(el('h2',block.title),el('p',block.body));if(block.image){const img=el('img');img.src=block.image;img.alt='Imagen de sección de demostración';s.append(img);}if(block.type==='rsvp'||block.type==='wishes'){const b=el('button',block.type==='rsvp'?'Confirmar (demo)':'Enviar deseo (demo)');b.type='button';b.className='demo';b.onclick=()=>by('status').textContent='Demostración: no se guardó ni envió ninguna respuesta.';s.append(b);}sections.append(s);}p.append(sections,el('footer','Celebritte · Invitación ficticia de laboratorio'));applyTypography(p);updateBotanicalMode();watchSections(sections);by('currentName').textContent=state.name;by('currentFamily').textContent=state.family;by('undo').disabled=!history.length;by('redo').disabled=!future.length;by('add').disabled=state.blocks.length>=16;}
-for(const d of designs){const o=el('option',d[1]+' — '+d[2]);o.value=d[0];by('template').append(o);}for(const [key,b] of Object.entries(blockTypes)){const o=el('option',b[0]);o.value=key;by('addType').append(o);}by('template').onchange=choose;by('reset').onclick=choose;by('undo').onclick=()=>{if(history.length){future.push(clone(state));state=history.pop();render();editor();}};by('redo').onclick=()=>{if(future.length){history.push(clone(state));state=future.pop();render();editor();}};by('add').onclick=()=>{if(state.blocks.length>=16)return;const type=by('addType').value;change(s=>s.blocks.push({id:'b'+(++serial),type,title:blockTypes[type][0],body:blockTypes[type][1],image:''}),true);};for(const mode of ['mobile','desktop'])by(mode).onclick=()=>{cancelBotanicalGesture();cancelPlateGesture();by('canvas').className='canvas '+mode;by('mobile').setAttribute('aria-pressed',String(mode==='mobile'));by('desktop').setAttribute('aria-pressed',String(mode==='desktop'));if(botanicalCanvasMode){paintBotanicalSelection();paintPlateSelection();updateCanvasNudge();}};by('cardMode').onclick=()=>{showCard=!showCard;render();};by('botanicalCanvasMode').onclick=()=>{botanicalCanvasMode=!botanicalCanvasMode;render();const panel=by('botanicalInspector')||by('plateInspector');if(panel&&botanicalCanvasMode)panel.open=true;};by('layersAll').onclick=()=>{cancelBotanicalGesture();cancelPlateGesture();for(const o of canvasVisibleObjects())canvasLayerSelection.add(o.id);updateCanvasNudge();};by('layersClear').onclick=()=>{canvasLayerSelection.clear();updateCanvasNudge();};for(const b of by('canvasNudge').querySelectorAll('[data-nudge]')){b.onclick=()=>{const [dx,dy]=b.dataset.nudge.split(',').map(Number);nudgeCanvas(dx,dy);};b.onkeydown=e=>{const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!dir)return;e.preventDefault();nudgeCanvas(...dir,e.shiftKey);};}by('canvasSnap').onclick=()=>{cancelBotanicalGesture();cancelPlateGesture();canvasSnap=!canvasSnap;by('canvasSnap').setAttribute('aria-pressed',String(canvasSnap));};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(botanicalGesture||plateGesture)){e.preventDefault();cancelBotanicalGesture();cancelPlateGesture();}});by('export').onclick=()=>{const a=el('a');const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=url;a.download=state.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};choose();
+for(const d of designs){const o=el('option',d[1]+' — '+d[2]);o.value=d[0];by('template').append(o);}for(const [key,b] of Object.entries(blockTypes)){const o=el('option',b[0]);o.value=key;by('addType').append(o);}by('template').onchange=choose;by('reset').onclick=choose;by('undo').onclick=()=>{if(history.length){future.push(clone(state));state=history.pop();render();editor();}};by('redo').onclick=()=>{if(future.length){history.push(clone(state));state=future.pop();render();editor();}};by('add').onclick=()=>{if(state.blocks.length>=16)return;const type=by('addType').value;change(s=>s.blocks.push({id:'b'+(++serial),type,title:blockTypes[type][0],body:blockTypes[type][1],image:''}),true);};for(const mode of ['mobile','desktop'])by(mode).onclick=()=>{cancelBotanicalGesture();cancelPlateGesture();by('canvas').className='canvas '+mode;by('mobile').setAttribute('aria-pressed',String(mode==='mobile'));by('desktop').setAttribute('aria-pressed',String(mode==='desktop'));if(botanicalCanvasMode){paintBotanicalSelection();paintPlateSelection();updateCanvasNudge();}};by('cardMode').onclick=()=>{showCard=!showCard;render();};by('botanicalCanvasMode').onclick=()=>{botanicalCanvasMode=!botanicalCanvasMode;render();const panel=by('botanicalInspector')||by('plateInspector');if(panel&&botanicalCanvasMode)panel.open=true;};by('layersAll').onclick=()=>{cancelBotanicalGesture();cancelPlateGesture();for(const o of canvasVisibleObjects())if(!o.locked)canvasLayerSelection.add(o.id);updateCanvasNudge();};by('layersClear').onclick=()=>{canvasLayerSelection.clear();updateCanvasNudge();};by('layersGroup').onclick=addSelectedGroup;by('layersLock').onclick=()=>updateLayerLocks(canvasVisibleObjects().filter(o=>canvasLayerSelection.has(o.id)&&!o.locked).map(o=>o.id),true);by('layersUnlock').onclick=()=>updateLayerLocks(state.layerLocks[state.style]||[],false);for(const b of by('canvasNudge').querySelectorAll('[data-nudge]')){b.onclick=()=>{const [dx,dy]=b.dataset.nudge.split(',').map(Number);nudgeCanvas(dx,dy);};b.onkeydown=e=>{const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!dir)return;e.preventDefault();nudgeCanvas(...dir,e.shiftKey);};}by('canvasSnap').onclick=()=>{cancelBotanicalGesture();cancelPlateGesture();canvasSnap=!canvasSnap;by('canvasSnap').setAttribute('aria-pressed',String(canvasSnap));};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(botanicalGesture||plateGesture)){e.preventDefault();cancelBotanicalGesture();cancelPlateGesture();}});by('export').onclick=()=>{const a=el('a');const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=url;a.download=state.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};choose();
 </script></body></html>

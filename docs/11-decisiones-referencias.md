@@ -184,3 +184,7 @@ Umbral de tres píxeles CSS, paso local 1/10; imán omitido por teclado. Ver 60.
 
 ## Actualización 0.54.0
 Se incorpora panel plano de capas visibles; agrupación persistente pendiente. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.55.0
+Grupos planos y bloqueo geométrico, no bloqueo total ni jerarquía. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.

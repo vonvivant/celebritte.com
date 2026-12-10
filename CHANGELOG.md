@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.55.0 — 2026-12-10
+- Grupos guardados y bloqueo de transformaciones en el panel de los doce pilotos, con historial y exportación local.
+- Sintaxis y seis casos de lógica comprobados; navegador integral pendiente. Sin nuevas bases ni aprobación comercial.
+
+
 ## 0.54.0 — 2026-12-10
 - Panel de capas visibles y selección múltiple con desplazamiento conjunto acotado, historial atómico y paridad tarjeta/portada.
 - Sintaxis y seis casos lógicos comprobados; Playwright pendiente. Sin nuevas bases ni aprobación comercial.

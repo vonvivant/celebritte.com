@@ -186,3 +186,7 @@ Selección sin salto y desplazamiento accesible en doce pilotos. Ver 60. Sin nue
 
 ## Actualización 0.54.0
 Selección múltiple por casillas y movimiento conjunto en doce pilotos. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.55.0
+Grupos reutilizables y bloqueo geométrico en doce pilotos. Ver 62. Sin nueva ejecución Chromium/PHP. NO-GO.
