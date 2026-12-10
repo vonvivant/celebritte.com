@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.58.0 — 2026-12-10. Fundaciones parciales. No desplegable.**
+**Versión 0.59.0 — 2026-12-10. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -72,6 +72,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Arrastre múltiple](docs/63-arrastre-multiple.md)
 - [Duplicación de objetos](docs/64-duplicacion-objetos.md)
 - [Eliminación de copias](docs/65-eliminacion-copias.md)
+- [Escala grupal](docs/66-escala-grupal.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -276,3 +277,7 @@ Copias de SVG propio con IDs y overrides independientes, desplazamiento acotado,
 
 ## Actualización 0.58.0 — eliminación de copias
 Elimina únicamente copias visibles desbloqueadas seleccionadas; conserva originales, limpia overrides y referencias a grupos, disuelve grupos de menos de dos miembros y registra una operación de historial. Sin eliminación de originales ni copias ocultas desde capas. Prueba lógica preparada; ejecución y navegador pendientes. NO-GO.
+
+
+## Actualización 0.59.0 — escala grupal experimental
+Botones ±10% sobre selección visible desbloqueada dentro de un único SVG. Escala uniforme y desplazamiento de pivotes alrededor de su media; se rechaza toda operación fuera de límites, con redondeo entero. Una entrada de historial. No cruza atlas, no hay tiradores grupales ni rotación grupal. Prueba lógica preparada, ejecución y QA navegador pendientes. NO-GO.
