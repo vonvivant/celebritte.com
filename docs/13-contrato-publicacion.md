@@ -177,3 +177,7 @@ JSON local contiene grupos y locks; importación/publicación pendiente. Ver 62.
 
 ## Actualización 0.56.0
 Exportación incluye offsets confirmados, no borradores. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Estado transversal 0.58.0
+Duplicación y eliminación experimental de copias de ornamentos; ver [64](64-duplicacion-objetos.md) y [65](65-eliminacion-copias.md). Sin cambios en el contrato de este documento ni nueva validación de producción. NO-GO.
