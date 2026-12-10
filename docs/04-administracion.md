@@ -193,3 +193,7 @@ Sin cambio administrativo. Ver 63. Sin nueva ejecución Chromium/PHP. NO-GO.
 
 ## Estado transversal 0.58.0
 Duplicación y eliminación experimental de copias de ornamentos; ver [64](64-duplicacion-objetos.md) y [65](65-eliminacion-copias.md). Sin cambios en el contrato de este documento ni nueva validación de producción. NO-GO.
+
+
+## Estado transversal 0.61.0
+Escala, rotación, alineación y distribución experimental por pivotes en Studio; ver documentos 66–68. Sin cambios al contrato de este documento. QA integral, 38 bases y aprobación artística pendientes. NO-GO.
