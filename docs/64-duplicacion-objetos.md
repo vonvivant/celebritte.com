@@ -5,3 +5,7 @@
 Copias de SVG propio con IDs y overrides independientes, desplazamiento acotado, máximo 54 copias por estilo, historial atómico y estado compartido tarjeta/micrositio. Excluye bloqueados. No clona grupos como entidad ni permite eliminar copias individualmente aún. Prueba lógica preparada; ejecución, integración y QA real pendientes. Sin nuevas plantillas ni aprobaciones. NO-GO.
 
 Pendientes: eliminación, render, undo/redo, exportación, tacto. No aceptar SVG arbitrario ni IDs ajenos al catálogo.
+
+
+## Estado transversal 0.58.0
+Duplicación y eliminación experimental de copias de ornamentos; ver [65](65-eliminacion-copias.md). Sin nueva validación de producción. NO-GO.
