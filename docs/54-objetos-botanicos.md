@@ -18,3 +18,7 @@ Modo Mover ornamentos de Herbario: contorno de selección, tirador cuadrado de e
 
 ## Actualización 0.51.0
 Se conserva el comportamiento previo; se amplía el modo de edición directa a las otras once láminas. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.52.0
+Herbario ajusta objetos dentro de cada SVG lateral, no entre lados. Ver 59. Sin nueva prueba Chromium/PHP. NO-GO.

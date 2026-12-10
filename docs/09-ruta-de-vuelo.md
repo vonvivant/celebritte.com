@@ -179,3 +179,7 @@ Validar tiradores, tacto y accesibilidad, extender a otros estilos. Ver 57. Sin 
 
 ## Actualización 0.51.0
 Validar gestos, hit testing y táctil en doce estilos antes de ampliar catálogo. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.52.0
+Validar gestos, precisión y rendimiento antes de ampliar catálogo. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.

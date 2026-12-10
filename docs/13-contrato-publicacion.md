@@ -157,3 +157,7 @@ Exportación conserva transformación, no marcas de edición. Ver 57. Sin nueva 
 
 ## Actualización 0.51.0
 Exportación incluye overrides, no tiradores ni selección. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.52.0
+Exportación conserva offsets, no guías ni modo. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.

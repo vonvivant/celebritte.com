@@ -61,3 +61,7 @@ Las transformaciones de Herbario se comparten entre tarjeta y portada; los contr
 
 ## Actualización 0.51.0
 Las once láminas comparten las transformaciones de objetos entre tarjeta y portada; los tiradores son exclusivamente de edición. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.52.0
+Las guías de edición no aparecen en el diseño final; offsets compartidos por tarjeta y portada. Ver 59. Sin nueva prueba Chromium/PHP. NO-GO.

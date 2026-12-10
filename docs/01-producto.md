@@ -174,3 +174,7 @@ Herbario incorpora escala y rotación directas; no aumenta catálogo. Ver 57. Si
 
 ## Actualización 0.51.0
 Edición directa disponible en los doce pilotos; no añade bases al catálogo. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.52.0
+Guías magnéticas para doce pilotos, con Alt y toggle. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.

@@ -183,3 +183,7 @@ Sin nueva red ni cambios de autorización. Ver 57. Sin nueva ejecución Chromium
 
 ## Actualización 0.51.0
 No cambia autorización, CSP ni contratos de servidor. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.52.0
+No cambia CSP, autorización ni contratos. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.

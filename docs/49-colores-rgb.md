@@ -41,3 +41,7 @@ Se conserva el comportamiento previo de este subsistema; los tiradores se limita
 
 ## Actualización 0.51.0
 Se conserva rueda RGB y 30 recientes; los gestos geométricos no modifican colores. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.52.0
+Se conserva rueda cromática y 30 recientes; la alineación no modifica el historial de color. Ver 59. Sin nueva prueba Chromium/PHP. NO-GO.

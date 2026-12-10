@@ -40,3 +40,7 @@ Se conserva el comportamiento previo de este subsistema; los tiradores se limita
 
 ## Actualización 0.51.0
 Las once láminas reciben selección, arrastre y tiradores; se conserva la geometría original. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.52.0
+Las once láminas incorporan guías por bordes y centros del mismo SVG. Ver 59. Sin nueva prueba Chromium/PHP. NO-GO.

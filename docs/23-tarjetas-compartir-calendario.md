@@ -143,3 +143,7 @@ Escala y rotación directa modifican el mismo objeto en tarjeta y micrositio; lo
 
 ## Actualización 0.51.0
 Las transformaciones de láminas se comparten entre tarjeta y micrositio; selección y tiradores no se exportan. Ver 58. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.52.0
+Las guías ajustan offsets compartidos por tarjeta y micrositio; no se exportan las guías ni su modo. Ver 59. Sin nueva prueba Chromium/PHP. NO-GO.

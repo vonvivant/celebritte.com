@@ -151,3 +151,7 @@ Transformaciones numéricas acotadas; sin datos arbitrarios. Ver 57. Sin nueva e
 
 ## Actualización 0.51.0
 Transformaciones acotadas y SVG local; no añade red ni markup arbitrario. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.52.0
+Guías locales efímeras, no se acepta markup ni se agrega red. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.52.0 — 2026-12-09
+- Guías magnéticas por eje para los doce pilotos, con tolerancia de seis píxeles, toggle y Alt para movimiento libre.
+- Sintaxis y ocho casos matemáticos comprobados; Playwright pendiente. Sin nuevas bases ni aprobación comercial.
+
+
 ## 0.51.0 — 2026-12-09
 - Extiende selección, arrastre y tiradores a once láminas; mantiene Herbario, inspector y rueda RGB.
 - Sintaxis y seis casos matemáticos comprobados; Playwright pendiente. Sin nuevas bases ni aprobación comercial.

@@ -179,3 +179,7 @@ Borrador DOM con pivote SVG local y estado confirmado una vez por gesto. Ver 57.
 
 ## Actualización 0.51.0
 Overlays hermanos del objeto, pivote CSS y overrides compartidos; estado confirmado por gesto. Ver 58. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.52.0
+Proyección SVG local y candidatos congelados por gesto; guías fuera del estado exportable. Ver 59. Sin nueva ejecución Chromium/PHP. NO-GO.
