@@ -38,3 +38,7 @@ Panel de capas de los doce pilotos: grupos guardados por composición con IDs/no
 
 ## Actualización 0.56.0
 Arrastre conjunto con límites comunes y reflejo derecho. Ver 63. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Estado transversal 0.58.0
+Duplicación y eliminación experimental de copias de ornamentos; ver [64](64-duplicacion-objetos.md) y [65](65-eliminacion-copias.md). Sin cambios en este contrato ni nueva validación de producción. NO-GO.

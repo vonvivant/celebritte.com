@@ -23,3 +23,7 @@ El bloqueo impide arrastre y tiradores de objetos bloqueados; grupos guardados s
 
 ## Actualización 0.56.0
 Las once láminas conservan la selección marcada al arrastrar un miembro desbloqueado. Ver 63. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Estado transversal 0.58.0
+Duplicación y eliminación experimental de copias de ornamentos; ver [64](64-duplicacion-objetos.md) y [65](65-eliminacion-copias.md). Sin cambios en este contrato ni nueva validación de producción. NO-GO.
