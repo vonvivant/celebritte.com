@@ -19,3 +19,7 @@ Modo de edición de los doce pilotos con guías de alineación a bordes/centros 
 
 ## Actualización 0.53.0 — precisión de selección y movimiento accesible
 Umbral de tres píxeles CSS antes de aplicar arrastre/ajuste magnético: clic sin movimiento sólo selecciona. Controles de desplazamiento por botones y teclado, pasos de 1/10 unidades, límites del inspector y sentido visual correcto en atlas derecho reflejado. Movimiento libre sin imán, historial por acción y estado común tarjeta/portada; controles no exportables. Conserva doce pilotos y 273 objetos. Sintaxis y ocho casos lógicos ejecutados; prueba Playwright preparada, no ejecutada. La demostración en línea anterior falló en el cliente de chat, no demuestra un fallo del Studio; sustitución de la vista ilustrativa independiente. Pendiente QA real de gestos, foco, táctil, selección múltiple y panel de capas. 50 bases objetivo, cero aprobadas. Ver 60. NO-GO.
+
+
+## Actualización 0.54.0
+El modo de edición admite selección múltiple mediante panel plano de capas visibles y desplazamiento conjunto con flechas, limitado por todos los objetos y sin ajuste magnético. El clic directo conserva selección y arrastre individuales; la selección múltiple no se exporta. Ver 61. Sin nueva ejecución Chromium/PHP. NO-GO.
