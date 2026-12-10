@@ -114,3 +114,7 @@ Sin cambio funcional en este subsistema; grupos y bloqueo limitados al Studio lo
 
 ## Actualización 0.56.0
 Sin cambio funcional en este subsistema; arrastre múltiple limitado al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 63. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Estado transversal 0.58.0
+Duplicación y eliminación experimental de copias de ornamentos; ver [64](64-duplicacion-objetos.md) y [65](65-eliminacion-copias.md). Sin cambios en este contrato ni nueva validación de producción. NO-GO.
