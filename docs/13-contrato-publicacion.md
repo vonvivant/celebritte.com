@@ -149,3 +149,7 @@ Cambio limitado al inspector vectorial del Studio local; sin cambios funcionales
 
 ## Actualización 0.49.0
 Exportación de offsets existentes; selección y gesto no se exportan. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.50.0
+Exportación conserva transformación, no marcas de edición. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.

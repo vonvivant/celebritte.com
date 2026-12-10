@@ -197,7 +197,10 @@
 .botanical-canvas-mode .botanical-atlas [data-object-id]{pointer-events:visiblePainted;cursor:grab;touch-action:none}
 .botanical-canvas-mode .botanical-atlas [data-object-id]:active{cursor:grabbing}
 .botanical-canvas-mode .botanical-atlas .atlas-unfurl,.botanical-canvas-mode .botanical-atlas .atlas-spark{animation:none!important;transform:none!important}
-.botanical-selection{fill:none;stroke:#2467d1;stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.botanical-selection{pointer-events:none}
+.botanical-selection-outline{fill:none;stroke:#2467d1;stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.botanical-canvas-mode .botanical-atlas .botanical-handle{fill:#fff;stroke:#2467d1;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:all;touch-action:none;cursor:nwse-resize}
+.botanical-canvas-mode .botanical-atlas .botanical-handle[data-botanical-handle=rotate]{cursor:crosshair}
 </style>
 </head><body>
 <header><strong>Celebritte<span style="color:#d7b78b">.</span> Studio</strong><small>Laboratorio privado · 12 pilotos / 50 conceptos · no publica ni envía mensajes</small></header>
@@ -347,12 +350,32 @@ function appendBotanicalInspector(parent){
 }
 // Edit-only gestures. Convert viewport coordinates into the local SVG system (including mirroring).
 // Draft transforms affect only the displayed group. One completed gesture creates one undo entry.
-function botanicalTransform(id,v){
+function botanicalGeometry(id){
  const o=botanicalObjects.find(obj=>obj.id===id);if(!o)return null;const i=o.index;
- const [x,y,a,z]=o.kind==='leaf'?BOTANICAL_LEAVES[i]:o.kind==='flower'?[...BOTANICAL_FLOWERS[i].slice(0,2),0,1]:[18+(i*47)%174,24+(i*67)%672,0,1];
+ return o.kind==='leaf'?BOTANICAL_LEAVES[i]:o.kind==='flower'?[...BOTANICAL_FLOWERS[i].slice(0,2),0,1]:[18+(i*47)%174,24+(i*67)%672,0,1];
+}
+function botanicalTransform(id,v){
+ const geometry=botanicalGeometry(id);if(!geometry)return null;const [x,y,a,z]=geometry;
  return 'translate('+(x+v.x)+' '+(y+v.y)+') rotate('+(a+v.rotation)+') scale('+(z*v.scale/100)+')';
 }
 function botanicalDraft(start,dx,dy){return {...start,x:boundedObjectNumber(start.x+dx,'x'),y:boundedObjectNumber(start.y+dy,'y')};}
+// Uniform scale and rotation operate around the same local SVG origin as the inspector.
+// A single drag uses the immutable starting transform, not accumulated pointer deltas.
+function botanicalHandleDraft(kind,start,pivot,first,point,snap=false){
+ if(kind==='move')return botanicalDraft(start,point.x-first.x,point.y-first.y);
+ const ax=first.x-pivot.x,ay=first.y-pivot.y,bx=point.x-pivot.x,by=point.y-pivot.y;
+ const radius=Math.hypot(ax,ay),nextRadius=Math.hypot(bx,by);
+ if(!Number.isFinite(radius)||!Number.isFinite(nextRadius)||radius<.001)return {...start};
+ if(kind==='scale')return {...start,scale:boundedObjectNumber(start.scale*nextRadius/radius,'scale')};
+ if(kind==='rotate'){
+  if(nextRadius<.001)return {...start};
+  const delta=Math.atan2(ax*by-ay*bx,ax*bx+ay*by)*180/Math.PI;
+  let angle=start.rotation+delta;if(snap)angle=Math.round(angle/15)*15;
+  angle=((angle+180)%360+360)%360-180;
+  return {...start,rotation:boundedObjectNumber(angle,'rotation')};
+ }
+ return {...start};
+}
 function localBotanicalPoint(svg,e){try{const matrix=svg.getScreenCTM();if(!matrix)return null;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());return Number.isFinite(p.x)&&Number.isFinite(p.y)?p:null;}catch{return null;}}
 function paintBotanicalSelection(){
  const preview=by('preview');for(const frame of preview.querySelectorAll('.botanical-selection'))frame.remove();
@@ -360,7 +383,18 @@ function paintBotanicalSelection(){
  const group=Array.from(preview.querySelectorAll('.botanical-atlas [data-object-id]')).find(g=>g.getAttribute('data-object-id')===selectedBotanicalObject);
  if(!group)return;
  try{const b=group.getBBox();if(![b.x,b.y,b.width,b.height].every(Number.isFinite))return;
- const frame=document.createElementNS('http://www.w3.org/2000/svg','rect');for(const [k,v] of Object.entries({class:'botanical-selection',x:b.x-4,y:b.y-4,width:Math.max(8,b.width+8),height:Math.max(8,b.height+8),'aria-hidden':'true'}))frame.setAttribute(k,String(v));group.append(frame);}catch{/* The inspector remains usable when SVG measurement is unavailable. */}
+ const ns='http://www.w3.org/2000/svg',overlay=document.createElementNS(ns,'g');overlay.setAttribute('class','botanical-selection');overlay.setAttribute('aria-hidden','true');
+ const add=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));overlay.append(n);return n;};
+ const left=b.x-4,top=b.y-4,w=Math.max(8,b.width+8),h=Math.max(8,b.height+8);
+ add('rect',{class:'botanical-selection-outline',x:left,y:top,width:w,height:h});
+ // Keep handles usable in the current viewport, regardless of object scale or SVG letterboxing.
+ const m=group.getScreenCTM();if(!m)return;const unit=Math.max(.001,Math.min(Math.hypot(m.a,m.b),Math.hypot(m.c,m.d))),r=7/unit,gap=22/unit;
+ const corners=[[left,top],[left+w,top],[left,top+h],[left+w,top+h]].sort((a,b)=>Math.hypot(b[0],b[1])-Math.hypot(a[0],a[1]));
+ const [sx,sy]=corners[0],rx=left+w/2,ry=top-gap;
+ add('line',{class:'botanical-selection-outline',x1:rx,y1:top,x2:rx,y2:ry});
+ add('rect',{class:'botanical-handle','data-botanical-handle':'scale',x:sx-r,y:sy-r,width:2*r,height:2*r,rx:1});
+ add('circle',{class:'botanical-handle','data-botanical-handle':'rotate',cx:rx,cy:ry,r});
+ group.append(overlay);}catch{/* The inspector remains usable when SVG measurement is unavailable. */}
 }
 function cancelBotanicalGesture(){
  const g=botanicalGesture;if(!g)return;botanicalGesture=null;
@@ -375,14 +409,14 @@ function updateBotanicalMode(){
  for(const svg of p.querySelectorAll('.botanical-atlas')){
   svg.addEventListener('pointerdown',e=>{
    if(botanicalGesture||e.button!==0)return;const group=e.target.closest('[data-object-id]');if(!group||!svg.contains(group))return;
-   const id=group.getAttribute('data-object-id'),point=localBotanicalPoint(svg,e);if(!point||!botanicalObjects.some(o=>o.id===id))return;
+   const kind=e.target.getAttribute('data-botanical-handle')||'move';const id=group.getAttribute('data-object-id'),point=localBotanicalPoint(svg,e);if(!point||!botanicalObjects.some(o=>o.id===id))return;
    e.preventDefault();selectedBotanicalObject=id;const select=document.querySelector('#botanicalInspector select');if(select){select.value=id;select.dispatchEvent(new Event('change'));by('botanicalInspector').open=true;}else paintBotanicalSelection();
-   const start=botanicalOverride(id);botanicalGesture={svg,group,id,pointer:e.pointerId,point,start,draft:start};
+   const start=botanicalOverride(id),geometry=botanicalGeometry(id),pivot={x:geometry[0]+start.x,y:geometry[1]+start.y};botanicalGesture={svg,group,id,kind,pivot,pointer:e.pointerId,point,start,draft:start};
    try{svg.setPointerCapture(e.pointerId);}catch{cancelBotanicalGesture();}
   });
-  const move=e=>{const g=botanicalGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;const point=localBotanicalPoint(svg,e);if(!point)return;g.draft=botanicalDraft(g.start,point.x-g.point.x,point.y-g.point.y);g.group.setAttribute('transform',botanicalTransform(g.id,g.draft));};
+  const move=e=>{const g=botanicalGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;const point=localBotanicalPoint(svg,e);if(!point)return;g.draft=botanicalHandleDraft(g.kind,g.start,g.pivot,g.point,point,e.shiftKey);g.group.setAttribute('transform',botanicalTransform(g.id,g.draft));};
   svg.addEventListener('pointermove',move);
-  svg.addEventListener('pointerup',e=>{const g=botanicalGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;move(e);const next=g.draft;cancelBotanicalGesture();if(next.x!==g.start.x||next.y!==g.start.y){change(s=>{s.botanicalObjects={...s.botanicalObjects,[g.id]:next};},true);by('status').textContent='Posición del ornamento actualizada.';}});
+  svg.addEventListener('pointerup',e=>{const g=botanicalGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;move(e);const next=g.draft;cancelBotanicalGesture();if(['x','y','scale','rotation'].some(key=>next[key]!==g.start[key])){change(s=>{s.botanicalObjects={...s.botanicalObjects,[g.id]:next};},true);by('status').textContent='Transformación del ornamento actualizada.';}});
   const cancel=e=>{if(botanicalGesture?.svg===svg&&botanicalGesture.pointer===e.pointerId)cancelBotanicalGesture();};
   svg.addEventListener('pointercancel',cancel);svg.addEventListener('lostpointercapture',cancel);
  }
@@ -398,7 +432,6 @@ function botanicalAtlas(side){
  const visible=botanicalObjects.filter(o=>o.side===which&&(!o.advanced||advanced)&&state[o.kind+'Layer']==='on').map(o=>({...o,override:botanicalOverride(o.id)})).filter(o=>o.override.visible==='on').sort((a,b)=>(a.order+a.override.order)-(b.order+b.override.order)||a.order-b.order);
  for(const o of visible){
   const v=o.override,i=o.index,color=v.color||palette[o.kind],kindClass={leaf:'atlas-leaves',flower:'atlas-flowers',spark:'atlas-spark-object'}[o.kind];
-  const [x,y,angle,scale]=o.kind==='leaf'?BOTANICAL_LEAVES[i]:o.kind==='flower'?[...BOTANICAL_FLOWERS[i].slice(0,2),0,1]:[18+(i*47)%174,24+(i*67)%672,0,1];
   const g=add(svg,'g',{class:kindClass,'data-object-id':o.id,opacity:v.opacity/100,transform:botanicalTransform(o.id,v)});
   const motion=v.motion==='auto'?(o.kind==='spark'?'glimmer':'grow'):v.motion;
   const b=add(g,'g',{class:motion==='grow'?'atlas-unfurl':motion==='glimmer'?'atlas-spark':'atlas-static',style:'--delay:'+(i*(o.kind==='spark'?45:85))+'ms'});

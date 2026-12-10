@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.50.0 — 2026-12-09
+- Tiradores de escala uniforme y rotación directa en Herbario, con origen local, Shift a 15°, historial y cancelación.
+- Sintaxis y nueve casos matemáticos comprobados; Playwright pendiente. Sin nuevas bases ni aprobación comercial.
+
+
 ## 0.49.0 — 2026-12-09
 - Modo de selección y arrastre directo de objetos botánicos con coordenadas SVG, cancelación y undo por gesto.
 - Conserva 273 objetos editables por inspector; sintaxis y matemática comprobadas; Playwright pendiente.

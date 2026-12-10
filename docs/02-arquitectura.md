@@ -171,3 +171,7 @@ Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 ba
 
 ## Actualización 0.49.0
 Borrador de gesto en DOM, estado confirmado una vez por gesto, selección efímera. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.50.0
+Borrador DOM con pivote SVG local y estado confirmado una vez por gesto. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.

@@ -109,3 +109,7 @@ Cambio limitado al inspector vectorial del Studio local; sin cambios funcionales
 
 ## Actualización 0.49.0
 Sin cambio funcional en este subsistema; edición directa limitada al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 56. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.50.0
+Sin cambio funcional en este subsistema; tiradores limitados al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.

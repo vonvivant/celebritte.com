@@ -164,3 +164,7 @@ Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 ba
 
 ## Actualización 0.49.0
 Decisión: modo explícito de edición, conserva rueda y tres niveles. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.50.0
+Escala uniforme y giro con Shift a 15°; inspector numérico alternativo. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.

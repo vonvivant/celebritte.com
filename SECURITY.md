@@ -143,3 +143,7 @@ Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 ba
 
 ## Actualización 0.49.0
 Modo de edición local y offsets acotados; sin nuevos datos arbitrarios. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.50.0
+Transformaciones numéricas acotadas; sin datos arbitrarios. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.

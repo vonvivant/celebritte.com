@@ -13,3 +13,7 @@ Sintaxis JavaScript compilada. Se ejecutaron las once fábricas con DOM simulado
 
 ## Actualización 0.49.0 — edición directa en lienzo
 Herbario incorpora modo explícito Mover ornamentos, selección en el SVG y arrastre de ramas/flores/destellos visibles, indicador de selección y sincronización del inspector. Coordenadas locales por matriz inversa (incluido lado derecho reflejado), límites existentes, borrador visual y un commit de undo por gesto completado; Escape/cancelación revierte, edición no exporta selección. El modo suspende animación del atlas y no afecta apertura ni foto; se desactiva en minimalista o sin ornamento. Se conserva el inspector de 219 objetos de once láminas y 54 botánicos (273 total). Arrastre sólo botánico; tiradores de escala/rotación, teclado directo y otros estilos pendientes. Sintaxis y matemática comprobadas; nueva prueba Playwright preparada, no ejecutada. 50 bases objetivo, 12 pilotos, 38 pendientes, cero aprobadas. Ver 56. NO-GO.
+
+
+## Actualización 0.50.0
+Se conservan los 219 objetos de las otras once láminas; sus tiradores siguen pendientes. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.

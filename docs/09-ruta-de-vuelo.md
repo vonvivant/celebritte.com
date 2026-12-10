@@ -171,3 +171,7 @@ Studio local: 219 objetos vectoriales adicionales y 54 botánicos previos; 50 ba
 
 ## Actualización 0.49.0
 Validar arrastre, tacto, foco, cancelación y ampliar a otros estilos. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.50.0
+Validar tiradores, tacto y accesibilidad, extender a otros estilos. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.

@@ -155,3 +155,7 @@ Cambio limitado al inspector vectorial del Studio local; sin cambios funcionales
 
 ## Actualización 0.49.0
 Sin despliegue ni cambio de hosting. Ver 56. Sin nueva ejecución Chromium/PHP. NO-GO.
+
+
+## Actualización 0.50.0
+Sin despliegue ni cambio de hosting. Ver 57. Sin nueva ejecución Chromium/PHP. NO-GO.

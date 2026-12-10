@@ -23,3 +23,7 @@ Once láminas disponen de inspector de 219 objetos raíz editables, compartidos 
 
 ## Actualización 0.49.0
 Sin cambio funcional en este subsistema; edición directa limitada al Studio local. Se mantienen bloqueantes y evidencias previas. Ver 56. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.50.0
+Se conserva el comportamiento previo de este subsistema; los tiradores se limitan al modo de edición de Herbario. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.

@@ -20,3 +20,7 @@ Se conserva el inspector de 54 objetos botánicos; el inspector vectorial adicio
 
 ## Actualización 0.49.0
 El atlas admite arrastre local acotado en modo explícito; se conservan capas y colores. Ver 56. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.50.0
+Herbario incorpora escala uniforme y rotación por tiradores en modo explícito; capas y geometría se conservan. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.

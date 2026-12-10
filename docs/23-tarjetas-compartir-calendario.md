@@ -135,3 +135,7 @@ Tarjetas y portadas comparten overrides de 219 objetos de once ilustraciones; no
 
 ## Actualización 0.49.0
 El arrastre actualiza offsets compartidos por tarjeta y micrositio; selección y modo de edición no se exportan. Ver 56. Sin nueva prueba Chromium/PHP. NO-GO.
+
+
+## Actualización 0.50.0
+Escala y rotación directa modifican el mismo objeto en tarjeta y micrositio; los tiradores no se exportan. Ver 57. Sin nueva prueba Chromium/PHP. NO-GO.
