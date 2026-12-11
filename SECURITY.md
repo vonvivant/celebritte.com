@@ -251,3 +251,8 @@ DatabaseConfig exige archivo regular de ruta absoluta canónica, fuera de raíce
 ## Backup de artefactos offline
 
 BackupEnvelope autentica antes de restaurar y publica archivos privados sin sobreescritura; no incorpora claves al respaldo. Directorios/ACL confiables y origen quiescente son requisitos. Límite 16 MiB, no snapshot SQL, no durabilidad de directorio demostrada ni política de rotación/retención completa. Ver [71](docs/71-backup-artefactos.md). DT-008 abierto.
+
+
+## Preferencias del organizador
+
+La mutación de preferencias exige sesión y OWNER revalidados bajo lock de evento, CSRF de contenido y CAS. Identificador de recurso igual al evento de la ruta. No admite eliminación ni concede autorización a invitados por activar `shareWishes`. La aceptación de concurrencia y grants en MariaDB real sigue pendiente.

@@ -154,3 +154,6 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+
+El ejercicio desechable del organizador incorpora casos de creación/actualización de settings, proyección y conflictos de versión sobre la tabla ya prevista por 002; no se alteró el borrador SQL. Casos preparados, no ejecutados por ausencia de PHP 8.5 y MariaDB/PDO MySQL.

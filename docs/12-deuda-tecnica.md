@@ -455,10 +455,13 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-016 | Legal, retención, incidentes y borrado comprobado pendientes. |
 | DT-018 | ES/EN/PT integral pendiente. |
 | DT-021 | Marca/dominio/TLS y registro comprobados pendientes. |
-| DT-057,058,059 | CRUD owner de agenda/wishlist, moderación, invitaciones/cupos y RSVP integrados en API/UI de laboratorio. 340 checks PHP y recorrido Chromium/loopback. Outbox claim/fencing/cuarentena preparado. Faltan metas/settings, alta de eventos, permisos colaboradores/invitados, worker/SMTP/preferencias, SQL real y concurrencia. |
+| DT-057,058,059 | CRUD owner de agenda/wishlist, moderación, invitaciones/cupos y RSVP integrados en API/UI de laboratorio. 340 checks PHP y recorrido Chromium/loopback. Outbox claim/fencing/cuarentena preparado. Meta de asistencia y preferencia de deseos integradas con PDO/API/UI; 191 checks de regresión afectados. Faltan metas monetarias, alta de eventos, permisos colaboradores/invitados, worker/SMTP/preferencias de notificación, SQL real y concurrencia. |
 
 La tabla cubre 001–061. No se agrega ni cierra un ID por duplicar tareas; el estado detallado de evidencia está en [70](70-estado-vigente.md).
 
 ### Evidencia y cobertura actuales
 
 Ver [70](70-estado-vigente.md) y [10](10-qa-operaciones.md): 340 checks del organizador y 11 de configuración privada reejecutados en PHP 8.4.24, más recorrido HTTP/Chromium sintético. No aceptación PHP 8.5 ni motor MariaDB. Los 61 ítems siguen abiertos; se avanzaron subtareas pero no se cierra un gate por una implementación parcial.
+
+
+Incremento de preferencias: PHP 8.4.24: 191 comprobaciones ejecutadas sobre los blobs exactos de las cinco suites afectadas (settings 41, lectura 23, router contenido 50, dashboard 31, escritor contenido 46); 50 adicionales del backup offline, total 241 de esta intervención. No sumar a las 340 históricas como una única corrida. Sintaxis JS del panel verificada en V8; regresión Chromium ampliada y casos MariaDB preparados, no ejecutados. Sin aceptación PHP 8.5 ni SQL real. DT-057/058/059 y restantes gates siguen abiertos; 61 ítems abiertos.

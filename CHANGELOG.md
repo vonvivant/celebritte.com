@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.62.0 — incremento de preferencias del organizador
+
+- Meta de asistencia y preferencia de deseos aprobados: validador, escritor PDO transaccional, lectura, API privada y panel de laboratorio integrados.
+- Pruebas de contrato, CAS, autorización y valores límite; casos de navegador y MariaDB ampliados. PHP 8.4.24: 191 comprobaciones ejecutadas sobre los blobs exactos de las cinco suites afectadas (settings 41, lectura 23, router contenido 50, dashboard 31, escritor contenido 46); 50 adicionales del backup offline, total 241 de esta intervención. No sumar a las 340 históricas como una única corrida. Sintaxis JS del panel verificada en V8; regresión Chromium ampliada y casos MariaDB preparados, no ejecutados. Sin aceptación PHP 8.5 ni SQL real.
+- Sin cambio de DDL, publicación ni estado de lanzamiento.
+
+
 ## 0.62.0 — 2026-12-11, backup offline de artefactos
 - Cifrado autenticado Sodium, clave independiente, verificación y restauración sin sobreescritura, CLI privado y 50 comprobaciones sintéticas aprobadas en PHP 8.4.24.
 - Integración del test en runner, contrato operativo [71](docs/71-backup-artefactos.md). DT-008 abierto: falta backup consistente, restore SQL real y aceptación PHP 8.5; NO-GO.

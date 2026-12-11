@@ -351,3 +351,8 @@ API privada y UI con RSVP, CRUD agenda/wishlist, moderación/lectura/archivo, al
 ### Backup offline de artefactos (DT-008 parcial)
 
 Herramienta CLI de cifrado, autenticación y restauración a archivo nuevo, hasta 16 MiB. 50 comprobaciones sintéticas en PHP 8.4.24; no prueba restore de MariaDB ni aceptación 8.5. [Operación y límites](docs/71-backup-artefactos.md).
+
+
+### Preferencias privadas del organizador
+
+La meta de asistencia y la preferencia de compartir deseos aprobados se editan en el panel de laboratorio, con persistencia PDO preparada, CAS y CSRF de contenido. No conceden acceso público. Ver [contrato del organizador](docs/31-panel-organizador.md) y [evidencia vigente](docs/70-estado-vigente.md). La meta monetaria sigue pendiente.

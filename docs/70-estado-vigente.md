@@ -25,7 +25,7 @@ Evidencia previa separada: dos nuevos pilotos, 32/23 wrappers SVG, cuatro combin
 | F0 infraestructura y marca | PHP 8.5 CLI/FPM/cron, extensiones, MariaDB aislada, permisos, TLS/DNS, registro de marca/dominio, rama protegida, backup y restore real (cifrado offline parcial, ver [71](71-backup-artefactos.md)) |
 | F1 identidad | Alta/verify/reset y sesiones persistentes, revocación, MFA, Google/Microsoft OIDC, permisos y pruebas A/B/concurrencia |
 | F2 Studio | 36 bases restantes; 50 aprobadas por revisión humana; QA 14 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
-| F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, CRUD eventos y metas/settings, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
+| F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, CRUD eventos, metas monetarias y preferencias restantes, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
 | F4 billing/admin | Sandbox Mercado Pago, precios/versiones, derechos gratuitos, expiración, conciliación, reembolso, roles y auditoría |
 | F5 integraciones | Validación SQL real de leases y fencing del outbox, worker y preferencias, SMTP, Remember, calendario/QR/PDF, mapas, música/LookBook, CMS/SEO, ES/EN/PT |
 | F6 lanzamiento | Todos los gates, QA integral, restore, rollback, seguridad y 50 aprobadas |
@@ -40,3 +40,10 @@ Un repositorio relevante identificado (celebritte.com), diez ramas comparadas: l
 ## Incremento: backup offline de artefactos
 
 DT-008: herramienta CLI con Sodium y límite de 16 MiB, verificación y restore sin reemplazo, 50 comprobaciones sintéticas aprobadas bajo PHP 8.4.24, lint de dos PHP. Runner integral actualizado; no ejecutado en PHP 8.5. No captura DB, no aplica SQL, no sustituye restore completo. [Runbook y límites](71-backup-artefactos.md). Los 61 ítems de deuda siguen abiertos.
+
+
+## Incremento: preferencias privadas del organizador
+
+GET devuelve `settings` con `guestTarget` (null o entero 1–1000000), `shareWishes` (booleano) y `version` decimal como cadena; sin fila, null/false/"0". POST `/organizer/{workspace}/{event}/settings/{event}` exige el mismo ID de evento en ambos segmentos, `csrf` de contenido, `op=create|update`, `version` decimal (0 para crear, positiva para actualizar, máximo reservado), `guestTarget` vacío o entero positivo, `shareWishes=0|1`. No admite delete. Revalida sesión y membresía OWNER dentro de transacción, serializa mediante lock de evento y CAS; 409 ante conflicto. La preferencia de compartir deseos aprobados no concede acceso a invitados ni publica contenido.
+
+PHP 8.4.24: 191 comprobaciones ejecutadas sobre los blobs exactos de las cinco suites afectadas (settings 41, lectura 23, router contenido 50, dashboard 31, escritor contenido 46); 50 adicionales del backup offline, total 241 de esta intervención. No sumar a las 340 históricas como una única corrida. Sintaxis JS del panel verificada en V8; regresión Chromium ampliada y casos MariaDB preparados, no ejecutados. Sin aceptación PHP 8.5 ni SQL real. La suite de laboratorio DB incorpora los nuevos casos sin ejecutar DDL. Catálogo sin cambios: 14/50 pilotos, 36 pendientes, cero aprobados. Los 61 ítems de deuda siguen abiertos. Producción NO-GO.

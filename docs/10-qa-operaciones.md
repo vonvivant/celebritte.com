@@ -261,3 +261,8 @@ Evidencia Studio anterior preservada en [70](70-estado-vigente.md). Para DB, seg
 ## Backup de artefactos: evidencia parcial
 
 PHP 8.4.24 con Sodium, lint de dos archivos PHP y 50 comprobaciones de CLI sobre datos temporales sintéticos. `tests/backup_artifact.py` añadido al runner integral. Restauración byte a byte a archivo nuevo, no restore SQL ni prueba RPO/RTO; ver [71](71-backup-artefactos.md). DT-008 abierto.
+
+
+## Regresión de preferencias del organizador
+
+PHP 8.4.24: 191 comprobaciones ejecutadas sobre los blobs exactos de las cinco suites afectadas (settings 41, lectura 23, router contenido 50, dashboard 31, escritor contenido 46); 50 adicionales del backup offline, total 241 de esta intervención. No sumar a las 340 históricas como una única corrida. Sintaxis JS del panel verificada en V8; regresión Chromium ampliada y casos MariaDB preparados, no ejecutados. Sin aceptación PHP 8.5 ni SQL real. Los scripts de prueba incluyen la ruta de settings y preservan el gate de PHP 8.5 en el runner integral. No equivale a una prueba completa de aceptación ni a restore SQL.
