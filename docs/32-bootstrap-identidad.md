@@ -1,5 +1,8 @@
 # 32 — Configuración privada y ensamblado de identidad
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.20.0: IdentityConfig implementado y probado con archivos temporales; IdentityBootstrap definido y validado sintácticamente, aún no ejecutado. No hay entrypoint ni despliegue.
 
 ## Layout y aprovisionamiento

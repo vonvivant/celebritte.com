@@ -1,5 +1,8 @@
 # 35 — Aprovisionamiento offline de identidad
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.23.0: instalador create-only implementado y probado localmente. No activa runtime ni ejecuta SQL. No desplegar.
 
 ## Procedimiento

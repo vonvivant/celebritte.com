@@ -1,5 +1,8 @@
 # 36 — Punto de entrada bloqueado y verificación del release
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.24.0: primer punto de entrada público, bloqueado incondicionalmente. No desplegar ni activar autenticación.
 
 ## Contrato de bloqueo

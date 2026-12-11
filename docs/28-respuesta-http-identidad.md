@@ -1,5 +1,8 @@
 # 28 — Composición de entrada y respuesta HTTP de identidad
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.16.0: adaptador interno probado con streams de memoria y stores simulados. Sin front controller público, emisión SAPI, navegador o despliegue.
 
 ## Entrada y dispatch

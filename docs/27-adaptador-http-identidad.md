@@ -1,5 +1,8 @@
 # 27 — Adaptador de entrada HTTP de identidad
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.15.0: parser estricto y contrato de dispatch. No hay front controller, rutas públicas activas, emisión de respuesta HTTP ni despliegue.
 
 ## Contexto y rutas

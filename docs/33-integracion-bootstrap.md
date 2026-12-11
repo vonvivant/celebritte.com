@@ -1,5 +1,8 @@
 # 33 — Carga reproducible e integración del bootstrap
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.21.0: carga fija y composición de identidad ejecutada en CLI. Sin front controller, HTTP de red nuevo, persistencia de sesiones real ni despliegue.
 
 ## Carga de declaraciones

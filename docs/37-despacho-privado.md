@@ -1,5 +1,8 @@
 # 37 — Frontera privada de despacho
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.25.0: gate previo al factory de identidad. No conectado al punto de entrada público, no desplegable.
 
 IdentityEntry::dispatch recibe decisión booleana de activación confiable, contexto de servidor, stream, locale, reloj y factory por solicitud. rejectStatus devuelve 503 si está cerrado. En modo habilitado exige HTTPS=on, host exacto celebritte.com, rutas exactas /auth/login y /auth/logout, métodos GET/POST, peer válido y ausencia de variables de forwarding, override y encoding no admitidas. Stream inválido, locale fuera de es/en/pt o reloj no positivo producen 503. Ninguno de esos rechazos invoca factory. El factory debe devolver IdentityRouter; excepción o retorno incorrecto produce 503, sin retry ni fallback. El router real debe seguir aplicando parser, CSRF, cuota, autenticación y controles de respuesta. La frontera no lee superglobales ni emite cabeceras. No usar booleanos de cliente para activar, ni fabricar TLS; verificar framing, headers duplicados, límites y confianza del servidor antes de usar.
