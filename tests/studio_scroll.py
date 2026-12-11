@@ -13,7 +13,7 @@ with sync_playwright() as p:
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.set_content(HTML)
         ids = page.locator('#template option').evaluate_all('(nodes) => nodes.map(n => n.value)')
-        assert len(ids) == 12
+        assert len(ids) == 14
         for id_ in ids:
             page.select_option('#template', id_)
             page.get_by_label('Nivel de detalle', exact=True).select_option('advanced')

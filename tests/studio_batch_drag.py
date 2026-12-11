@@ -43,6 +43,6 @@ with sync_playwright() as p:
         assert page.evaluate("()=>canvasVisibleObjects().filter(o=>canvasLayerSelection.has(o.id)).every(o=>o.start.x===0&&o.start.y===0)")
         page.click("#redo")
         page.click("#botanicalCanvasMode")
-    assert len(ids)==12 and not errors,errors
+    assert len(ids)==14 and not errors,errors
     browser.close()
 print("PASS: group pointer dispatch, cancellation and atomic undo/redo")

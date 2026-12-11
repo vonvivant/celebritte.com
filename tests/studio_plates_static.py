@@ -6,13 +6,18 @@ root = Path(__file__).resolve().parents[1]
 html = (root/'studio/pilot.html').read_text(encoding='utf-8')
 start = html.index('const plateObjectDefaults=')
 end = html.index('let selectedPlateObject',start)
-factory = html[start:end]
+copy_start = html.index('const COPY_LIMIT=')
+copy_end = html.index('function botanicalInventory(', copy_start)
+transform_start = html.index('function plateCanvasTransform(')
+transform_end = html.index('function plateHandleDraft(', transform_start)
+# The factory references both helpers; extract the real declarations, not stubs.
+factory = html[copy_start:copy_end] + html[start:end] + html[transform_start:transform_end]
 script = r"""
 const assert = require('node:assert/strict');
 const document={createElementNS:(ns,tag)=>({tag,attrs:{},children:[],style:{setProperty(k,v){this[k]=v}},setAttribute(k,v){this.attrs[k]=v},append(n){this.children.push(n)}})};
 """ + factory + r"""
 const count=n=>1+n.children.reduce((s,c)=>s+count(c),0);
-assert.equal(plateStyles.length,11);
+assert.equal(plateStyles.length,13);
 const signatures = new Set();
 for(const style of plateStyles){
  const p=invitationPlate(style,'125','70');
@@ -34,7 +39,7 @@ for(const style of plateStyles){
  validate(p);
  console.log(style,count(p));
 }
-assert.equal(signatures.size,11);
+assert.equal(signatures.size,13);
 for(const style of plateStyles){
  const base=invitationPlate(style,'100','100');
  const id=base.children[0].attrs['data-art-object'];
@@ -50,6 +55,6 @@ for(const style of plateStyles){
 console.log('PASS: object overrides isolated, bounded and ordered');
 assert.equal(invitationPlate('botanical','100','100'),null);
 assert.equal(invitationPlate('unknown','100','100'),null);
-console.log('PASS: 11 deterministic distinct SVG plates; bounded nodes and fixed DOM');
+console.log('PASS: 13 deterministic distinct SVG plates; bounded nodes and fixed DOM');
 """
 subprocess.run(['node','-e',script],check=True)

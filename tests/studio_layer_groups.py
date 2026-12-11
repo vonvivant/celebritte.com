@@ -42,6 +42,6 @@ with sync_playwright() as p:
         page.get_by_role("button",name="Desagrupar Grupo 1",exact=True).click()
         assert page.evaluate("()=>state.layerGroups[state.style].length")==0
         page.click("#botanicalCanvasMode")
-    assert len(ids)==12 and not errors,errors
+    assert len(ids)==14 and not errors,errors
     browser.close()
 print("PASS: group membership, locks, history and card parity in twelve pilots")

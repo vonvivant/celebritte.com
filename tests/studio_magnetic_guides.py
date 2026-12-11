@@ -38,4 +38,4 @@ with sync_playwright() as p:
         page.click("#botanicalCanvasMode")
         assert page.locator(".canvas-magnetic-guides").count()==0
     browser.close()
-print("PASS: 12 rendered styles, guide projection, free move and toggle")
+print("PASS: 14 rendered styles, guide projection, free move and toggle")
