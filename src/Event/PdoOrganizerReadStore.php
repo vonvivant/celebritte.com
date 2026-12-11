@@ -15,10 +15,11 @@ final class PdoOrganizerReadStore
         }
     }
 
-    /** Actor ID must originate from a trusted session. Read authorization and rows in one snapshot. */
-    public function load(string $actorId,string $workspaceId,string $eventId): ?array
+    /** Binary session digest comes from trusted cookie transport; revalidate session and event in one snapshot. */
+    public function load(#[\SensitiveParameter] string $sessionDigest,string $workspaceId,string $eventId): ?array
     {
-        foreach ([$actorId,$workspaceId,$eventId] as $id) {
+        if (strlen($sessionDigest)!==32) return null;
+        foreach ([$workspaceId,$eventId] as $id) {
             if (preg_match('/\A[0-9a-f]{32}\z/D',$id)!==1) return null;
         }
         if ($this->pdo->inTransaction()) throw new \LogicException('Independent read transaction required');
@@ -28,12 +29,12 @@ final class PdoOrganizerReadStore
             if ($this->pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')===false
                 || !$this->pdo->beginTransaction()) throw new \RuntimeException('Read transaction unavailable');
             // No event data is loaded unless the owner/account/membership predicate matches.
-            $owner=$this->rows("SELECT LOWER(HEX(e.owner_user_id)) AS ownerId,e.lifecycle FROM events e JOIN users u ON u.id=e.owner_user_id JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND e.owner_user_id=? AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.state='ACTIVE' AND m.role='OWNER' AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') LIMIT 1",[...$scope,hex2bin($actorId)]);
+            $owner=$this->rows("SELECT LOWER(HEX(e.owner_user_id)) AS ownerId,e.lifecycle FROM events e JOIN users u ON u.id=e.owner_user_id JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=u.id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.state='ACTIVE' AND m.role='OWNER' AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') LIMIT 1",[...$scope,$sessionDigest]);
             if (!$owner) {
                 if (!$this->pdo->commit()) throw new \RuntimeException('Read completion unconfirmed');
                 return null;
             }
-            $access=new OrganizerAccess($actorId,$workspaceId,$owner[0]['ownerId'],$workspaceId,$eventId,true,true,true,true,$owner[0]['lifecycle']);
+            $access=new OrganizerAccess($owner[0]['ownerId'],$workspaceId,$owner[0]['ownerId'],$workspaceId,$eventId,true,true,true,true,$owner[0]['lifecycle']);
             if (!$access->allows($workspaceId,$eventId)) throw new \RuntimeException('Inconsistent owner snapshot');
             $settings=$this->rows('SELECT guest_target AS guestTarget FROM organizer_settings WHERE workspace_id=? AND event_id=? LIMIT 1',$scope);
             $target=$settings[0]['guestTarget']??null;
@@ -71,7 +72,7 @@ final class PdoOrganizerReadStore
         }
     }
 
-    private function rows(string $sql,array $params): array
+    private function rows(string $sql,#[\SensitiveParameter] array $params): array
     {
         $stmt=$this->pdo->prepare($sql);
         if (!$stmt->execute($params)) throw new \RuntimeException('Read failed');
@@ -79,7 +80,7 @@ final class PdoOrganizerReadStore
     }
 
     /** Explicitly fail instead of returning silently truncated counts. */
-    private function bounded(string $sql,array $params,int $max): array
+    private function bounded(string $sql,#[\SensitiveParameter] array $params,int $max): array
     {
         $rows=$this->rows($sql,$params);
         if (count($rows)>$max) throw new \RuntimeException('Snapshot exceeds read limit');

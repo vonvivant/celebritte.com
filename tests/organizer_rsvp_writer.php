@@ -35,10 +35,10 @@ final class MutationPdo extends PDO
 $n=0;
 function check(bool $ok): void { global $n; if (!$ok) throw new RuntimeException('Assertion failed'); ++$n; }
 function expectParams(array $expected): Closure { return static function($p) use ($expected) { if ($p!==$expected) throw new RuntimeException('Wrong parameters'); }; }
-$a=str_repeat('a',32); $w=str_repeat('b',32); $e=str_repeat('c',32); $i=str_repeat('d',32);
+$a=str_repeat('a',32); $digest=hash('sha256','synthetic-session',true); $w=str_repeat('b',32); $e=str_repeat('c',32); $i=str_repeat('d',32);
 $scope=[hex2bin($w),hex2bin($e)]; $keys=[...$scope,hex2bin($i)];
-$args=[$a,$w,$e,$i,1,'confirmed',2];
-$owner=['FROM events e',['locale'=>'es'],expectParams([...$scope,hex2bin($a)]),0];
+$args=[$digest,$w,$e,$i,1,'confirmed',2];
+$owner=['FROM events e',['locale'=>'es','actorId'=>$a],expectParams([...$scope,$digest]),0];
 $old=['FROM organizer_invitations',['capacity'=>'3','confirmed'=>0,'status'=>'pending','version'=>'1'],expectParams($keys),0];
 $update=['UPDATE organizer_invitations',false,expectParams(['confirmed',2,...$keys,1]),1];
 $insert=['INSERT INTO organizer_outbox',false,static function($p) use ($scope,$a,$w,$e) {
@@ -51,9 +51,13 @@ $db=new MutationPdo($full);
 check((new PdoOrganizerRsvpWriter($db))->update(...$args)==='UPDATED');
 check($db->queue===[] && end($db->log)==='commit' && !$db->active);
 check(str_contains($db->log[2],'FOR UPDATE') && str_contains($db->log[3],'FOR UPDATE'));
+check(str_contains($db->log[2],'JOIN sessions s ON s.user_id=u.id') && str_contains($db->log[2],'s.token_digest=?') && str_contains($db->log[2],'s.revoked_at IS NULL') && str_contains($db->log[2],'s.expires_at>UTC_TIMESTAMP(6)'));
 $denied=$owner; $denied[1]=false;
 $db=new MutationPdo([$denied]); check((new PdoOrganizerRsvpWriter($db))->update(...$args)==='DENIED');
 check(count($db->log)===4);
+$badOwner=$owner; $badOwner[1]['actorId']='bad'; $db=new MutationPdo([$badOwner]);
+try { (new PdoOrganizerRsvpWriter($db))->update(...$args); throw new LogicException('Expected rejection'); }
+catch (RuntimeException $ex) { check(end($db->log)==='rollback'); }
 $missing=$old; $missing[1]=false;
 $db=new MutationPdo([$owner,$missing]); check((new PdoOrganizerRsvpWriter($db))->update(...$args)==='DENIED');
 $stale=$old; $stale[1]['version']=2;

@@ -15,10 +15,11 @@ final class PdoOrganizerRsvpWriter
         }
     }
 
-    /** Actor comes from the authenticated session, never from a request body. Version is a CAS token. */
-    public function update(string $actorId,string $workspaceId,string $eventId,string $invitationId,int $expectedVersion,string $status,int $confirmed): string
+    /** Revalidate and lock the session in the mutation; digest comes from trusted cookie transport. Version is a CAS token. */
+    public function update(#[\SensitiveParameter] string $sessionDigest,string $workspaceId,string $eventId,string $invitationId,int $expectedVersion,string $status,int $confirmed): string
     {
-        foreach ([$actorId,$workspaceId,$eventId,$invitationId] as $id) {
+        if (strlen($sessionDigest)!==32) throw new \InvalidArgumentException('Invalid session digest');
+        foreach ([$workspaceId,$eventId,$invitationId] as $id) {
             if (preg_match('/\A[0-9a-f]{32}\z/D',$id)!==1) throw new \InvalidArgumentException('Invalid RSVP scope');
         }
         if ($expectedVersion<1 || $expectedVersion>=PHP_INT_MAX || !self::validResponse(1000000,$status,$confirmed)) {
@@ -30,9 +31,11 @@ final class PdoOrganizerRsvpWriter
             if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || !$this->pdo->beginTransaction()) {
                 throw new \RuntimeException('Write transaction unavailable');
             }
-            // Lock the current owner, account, membership and event rows before any mutation.
-            $owner=$this->statement("SELECT u.locale FROM events e JOIN users u ON u.id=e.owner_user_id JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND e.owner_user_id=? AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.state='ACTIVE' AND m.role='OWNER' AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') FOR UPDATE",[...$scope,hex2bin($actorId)])->fetch(\PDO::FETCH_ASSOC);
+            // Lock the current owner, account, membership, event and session rows before any mutation.
+            $owner=$this->statement("SELECT u.locale,LOWER(HEX(u.id)) AS actorId FROM events e JOIN users u ON u.id=e.owner_user_id JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=u.id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.state='ACTIVE' AND m.role='OWNER' AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') FOR UPDATE",[...$scope,$sessionDigest])->fetch(\PDO::FETCH_ASSOC);
             if ($owner===false) return $this->complete('DENIED');
+            $actorId=$owner['actorId']??null;
+            if (!is_string($actorId) || preg_match('/\A[0-9a-f]{32}\z/D',$actorId)!==1) throw new \RuntimeException('Invalid owner snapshot');
             $keys=[...$scope,hex2bin($invitationId)];
             $old=$this->statement('SELECT capacity,confirmed,status,version FROM organizer_invitations WHERE workspace_id=? AND event_id=? AND id=? FOR UPDATE',$keys)->fetch(\PDO::FETCH_ASSOC);
             if ($old===false) return $this->complete('DENIED');
@@ -70,7 +73,7 @@ final class PdoOrganizerRsvpWriter
         throw new \RuntimeException('Invalid integer from database');
     }
 
-    private function statement(string $sql,array $params): \PDOStatement
+    private function statement(string $sql,#[\SensitiveParameter] array $params): \PDOStatement
     {
         $stmt=$this->pdo->prepare($sql);
         if (!$stmt->execute($params)) throw new \RuntimeException('Statement failed');
