@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 // Loopback-only synthetic fixture. Never install this under a public document root.
-use Celebritte\Event\{OrganizerAccess,OrganizerBackend,OrganizerDashboard};
+use Celebritte\Event\{OrganizerAccess,OrganizerBackend,OrganizerContentBackend,OrganizerDashboard,PdoOrganizerContentWriter};
 use Celebritte\Http\{OrganizerEmitter,OrganizerResponse,OrganizerRouter};
 use Celebritte\Security\{OrganizerThrottle,RateLimitStore,SessionTransport};
 $root=getenv('CELEBRITTE_ORGANIZER_LAB');
@@ -9,14 +9,14 @@ if (PHP_SAPI!=='cli-server' || $root===false || realpath($root)!==$root || !is_d
     || ($_SERVER['REMOTE_ADDR']??'')!=='127.0.0.1' || ($_SERVER['DOCUMENT_ROOT']??'')!==$root.'/web') exit(1);
 $host='127.0.0.1:'.($_SERVER['SERVER_PORT']??'');
 if (($_SERVER['HTTP_HOST']??'')!==$host) { http_response_code(403); exit; }
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerAccess','Event/RsvpSummary','Event/GoalProgress','Event/EventSchedule','Event/Wishlist','Event/GuestInbox','Event/OrganizerDashboard','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require_once __DIR__.'/../../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerAccess','Event/RsvpSummary','Event/GoalProgress','Event/EventSchedule','Event/Wishlist','Event/GuestInbox','Event/OrganizerDashboard','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require_once __DIR__.'/../../src/'.$file.'.php';
 
 final class LabQuota implements RateLimitStore
 {
     public function consume(array $rules): bool { return count($rules)===3; }
 }
 // Deliberately synthetic sequential file-backed data, not a replacement for MariaDB.
-final class LabOrganizer implements OrganizerBackend
+final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend
 {
     public function __construct(private readonly string $root) {}
     private function scope(string $digest,string $workspaceId,string $eventId): bool
@@ -28,10 +28,8 @@ final class LabOrganizer implements OrganizerBackend
         if (!$this->scope($digest,$workspaceId,$eventId)) return null;
         $a=str_repeat('a',32); $scope=['workspaceId'=>$workspaceId,'eventId'=>$eventId];
         $row=json_decode(file_get_contents($this->root.'/state.json'),true,8,JSON_THROW_ON_ERROR);
-        $snapshot=$scope+['guestTarget'=>5,'invitations'=>[$scope+$row],
-            'schedule'=>[$scope+['id'=>'schedule','title'=>'Recepción','start'=>'2027-01-01T18:00:00Z','end'=>'2027-01-01T19:00:00Z','visibility'=>'private','version'=>1]],
-            'wishlist'=>[$scope+['id'=>'gift','title'=>'Libro','description'=>'Regalo de prueba','quantity'=>1,'priority'=>3,'status'=>'desired','version'=>1]],
-            'inbox'=>[$scope+['id'=>'message','kind'=>'message','body'=>'<script>literal</script>','moderation'=>'pending','read'=>false,'archived'=>false,'createdAt'=>1,'version'=>1]]];
+        $snapshot=$scope+['guestTarget'=>5,'invitations'=>[$scope+$row]];
+        foreach ($this->content() as $kind=>$rows) $snapshot[$kind]=array_map(static fn($item)=>$scope+$item,$rows);
         return OrganizerDashboard::build(new OrganizerAccess($a,$workspaceId,$a,$workspaceId,$eventId,true,true,true,true,'DRAFT'),$workspaceId,$eventId,$snapshot);
     }
     public function rsvp(string $digest,string $workspaceId,string $eventId,string $invitationId,int $version,string $status,int $confirmed): string
@@ -46,6 +44,30 @@ final class LabOrganizer implements OrganizerBackend
         $json=json_encode($row,JSON_THROW_ON_ERROR);
         if (file_put_contents($path,$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
         return 'UPDATED';
+    }
+    private function content(): array
+    {
+        return json_decode(file_get_contents($this->root.'/content.json'),true,16,JSON_THROW_ON_ERROR);
+    }
+    public function editContent(string $digest,string $workspaceId,string $eventId,string $id,string $kind,string $operation,int $version,array $fields): string
+    {
+        if (!$this->scope($digest,$workspaceId,$eventId)) return 'DENIED';
+        PdoOrganizerContentWriter::values($kind,$id,$operation,$fields);
+        $data=$this->content(); $index=null;
+        foreach ($data[$kind] as $i=>$row) if ($row['id']===$id) { $index=$i; break; }
+        if ($operation==='create') {
+            if ($index!==null) return 'CONFLICT';
+            $data[$kind][]=['id'=>$id,'version'=>1]+$fields;
+            $result='CREATED';
+        } else {
+            if ($index===null) return 'DENIED';
+            if ($data[$kind][$index]['version']!==$version) return 'CONFLICT';
+            if ($operation==='delete') { array_splice($data[$kind],$index,1); $result='DELETED'; }
+            else { $data[$kind][$index]=array_replace($data[$kind][$index],$fields,['version'=>$version+1]); $result='UPDATED'; }
+        }
+        $json=json_encode($data,JSON_THROW_ON_ERROR);
+        if (file_put_contents($this->root.'/content.json',$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
+        return $result;
     }
 }
 $path=$_SERVER['REQUEST_URI']??'';

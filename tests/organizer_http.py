@@ -23,6 +23,8 @@ with tempfile.TemporaryDirectory() as directory:
         (root/name).write_text(secrets.token_hex(32))
     state={'id':'d'*32,'capacity':3,'confirmed':0,'status':'pending','version':9007199254740993}
     (root/'state.json').write_text(json.dumps(state))
+    content={'schedule':[{'id':'1'*32,'title':'Recepción','start':'2027-01-01T18:00:00Z','end':'2027-01-01T19:00:00Z','visibility':'private','version':1}], 'wishlist':[{'id':'2'*32,'title':'Libro','description':'Regalo de prueba','quantity':1,'priority':3,'status':'desired','visibility':'private','link':None,'version':1}], 'inbox':[{'id':'3'*32,'kind':'message','body':'<script>literal</script>','moderation':'pending','read':False,'archived':False,'createdAt':1,'version':1}]}
+    (root/'content.json').write_text(json.dumps(content))
     with socket.socket() as sock:
         sock.bind(('127.0.0.1',0)); port=sock.getsockname()[1]
     origin=f'http://127.0.0.1:{port}'
@@ -63,22 +65,46 @@ with tempfile.TemporaryDirectory() as directory:
                 assert page.locator('#inbox script').count()==0
                 assert page.locator('#schedule').get_by_text('Recepción').is_visible()
                 assert page.locator('#wishlist').get_by_text('Libro').is_visible()
-                page.locator('#invitations select').select_option('confirmed'); page.locator('#invitations input').fill('2'); page.get_by_role('button',name='Guardar').click()
+                page.locator('#invitations select').select_option('confirmed'); page.locator('#invitations input').fill('2'); page.get_by_role('button',name='Guardar',exact=True).click()
                 page.get_by_text('Asistencia guardada.',exact=True).wait_for()
                 assert page.locator('#metrics strong').all_text_contents()==['3','2','0','1']
                 saved=json.loads((root/'state.json').read_text()); assert saved['version']==9007199254740994 and saved['confirmed']==2
                 # A separate synthetic update makes the current UI stale; it must reload on 409 without overwriting.
                 saved['version']+=1; (root/'state.json').write_text(json.dumps(saved))
-                page.locator('#invitations select').select_option('declined'); page.get_by_role('button',name='Guardar').click()
+                page.locator('#invitations select').select_option('declined'); page.get_by_role('button',name='Guardar',exact=True).click()
                 page.get_by_text('Los datos cambiaron. Se recargaron; revisá antes de guardar.',exact=True).wait_for()
                 assert json.loads((root/'state.json').read_text())['confirmed']==2
+                # Create/update/delete schedule and gift; moderate inbox through the same HTTP router.
+                new=page.locator('#schedule .content-form').last
+                new.get_by_label('Título actividad').fill('Cena')
+                new.get_by_label('Inicio UTC (AAAA-MM-DDTHH:MM:SSZ)').fill('2027-01-01T19:00:00Z')
+                new.get_by_label('Fin UTC (AAAA-MM-DDTHH:MM:SSZ)').fill('2027-01-01T20:00:00Z')
+                new.get_by_role('button',name='Crear actividad').click()
+                page.get_by_text('Contenido guardado.',exact=True).wait_for()
+                assert len(json.loads((root/'content.json').read_text())['schedule'])==2
+                first=page.locator('#schedule .content-form').first
+                first.get_by_label('Título actividad').fill('Bienvenida')
+                first.get_by_role('button',name='Guardar actividad').click();page.get_by_text('Contenido guardado.',exact=True).wait_for()
+                assert json.loads((root/'content.json').read_text())['schedule'][0]['title']=='Bienvenida'
+                first=page.locator('#schedule .content-form').first
+                first.get_by_role('button',name='Eliminar actividad').click();first.get_by_role('button',name='Confirmar eliminación actividad').click()
+                page.get_by_text('Contenido guardado.',exact=True).wait_for()
+                assert len(json.loads((root/'content.json').read_text())['schedule'])==1
+                new=page.locator('#wishlist .content-form').last;new.get_by_label('Título regalo').fill('Flores');new.get_by_role('button',name='Crear regalo').click()
+                page.get_by_text('Contenido guardado.',exact=True).wait_for();assert len(json.loads((root/'content.json').read_text())['wishlist'])==2
+                first=page.locator('#wishlist .content-form').first;first.get_by_label('Estado regalo').select_option('received');first.get_by_role('button',name='Guardar regalo').click()
+                page.get_by_text('Contenido guardado.',exact=True).wait_for();assert any(x['status']=='received' for x in json.loads((root/'content.json').read_text())['wishlist'])
+                first=page.locator('#wishlist .content-form').first;first.get_by_role('button',name='Eliminar regalo').click();first.get_by_role('button',name='Confirmar eliminación regalo').click()
+                page.get_by_text('Contenido guardado.',exact=True).wait_for();assert len(json.loads((root/'content.json').read_text())['wishlist'])==1
+                page.locator('#inbox').get_by_label('Leído',exact=True).select_option('1');page.get_by_role('button',name='Guardar mensaje').click()
+                page.get_by_text('Contenido guardado.',exact=True).wait_for();assert json.loads((root/'content.json').read_text())['inbox'][0]['read'] is True
                 page.set_viewport_size({'width':320,'height':800}); assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                 # Revoke the synthetic digest and confirm the UI hides the private dashboard.
                 (root/'session.digest').write_text(''); page.get_by_role('button',name='Actualizar datos').click()
-                page.get_by_text('Acceso o servicio no disponible (404).',exact=True).wait_for(); assert page.locator('#content').is_hidden()
+                page.get_by_text('Acceso o servicio no disponible (404).',exact=True).wait_for(); assert page.locator('#content').is_hidden() and page.locator('#inbox').inner_text()==''
                 assert not errors and not external,(errors,external)
                 browser.close()
-            print('OK: loopback organizer GET/RSVP, exact version, stale conflict, text safety, revocation and mobile layout')
+            print('OK: loopback organizer GET/RSVP, exact version, stale conflict, content CRUD/moderation, text safety, revocation and mobile layout')
         finally:
             server.terminate()
             try: server.wait(timeout=5)
