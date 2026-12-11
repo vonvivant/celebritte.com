@@ -11,6 +11,10 @@ El código confiable puede cargar src/identity-runtime.php mediante require_once
 
 IdentityBootstrap::assemble recibe IdentityConfig y PasswordSessionStore explícito; utiliza SessionTransport, AuthThrottle, FileRateLimitStore, PasswordSession, IdentityGateway, IdentityHttp e IdentityRouter reales. En runtime sólo production() debe crear el store PDO dedicado a partir de DatabaseConfig; no adoptar la inyección de un doble ni fallback cuando falte el driver o falle conexión. El futuro entrypoint debe manejar errores de arranque sin secretos y sin reintentos ciegos.
 
+## Carga privada del organizador
+
+src/organizer-runtime.php declara de forma fija el grafo de identidad y organizador. OrganizerBootstrap::production compone adaptadores PDO, router, transporte y cuota con configuración explícita; sin dispatch automático ni montaje en public/index.php. No confundir método de composición con aprobación de producción. El ejercicio de [42](42-laboratorio-mariadb.md) usa las declaraciones y adaptadores en DB aislada, aún sin ejecución SQL.
+
 ## Protección de depuración
 
 IdentityRouter añade __debugInfo redactado y __serialize que rechaza serialización. Su grafo incluye claves HMAC, hash señuelo, configuración y stores; nunca volcarlo en logs o soporte. El control no acredita que todas las dependencias sean seguras si se inspeccionan directamente y no protege reflexión, var_export o memoria. Mantener DT-046 abierta, revisar objetos sensibles de forma independiente y argumentos de excepciones, display_errors, logs y telemetría. El comentario de PdoPasswordSessionStore distingue persistencia de transporte HTTP ya preparado. No se cambió su SQL.

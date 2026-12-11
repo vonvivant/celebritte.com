@@ -6,13 +6,14 @@
 Estado 0.5.0: componentes de infraestructura, no aplicación desplegable. No hay driver PDO MySQL en el laboratorio; no se ha verificado MariaDB real. No ejecutar DDL de producción.
 
 ## Archivo privado
+La conexión PDO requiere PHP 8.5.x de 64 bits mediante PhpRuntime; no admite fallback.
 Crear manualmente en ubicación autorizada fuera del directorio web y del repositorio, con permisos 0600 y propietario del proceso autorizado. Ejemplo ilustrativo (no es credencial real ni archivo para commitear):
 
 ~~~json
 {"host":"localhost","port":3306,"database":"NOMBRE_DB","user":"USUARIO_DB","password":"REEMPLAZAR_EN_ARCHIVO_PRIVADO"}
 ~~~
 
-Campos exactos, tamaño máximo 16 KiB, archivo regular, sin symlink final, no permisos de grupo/otros. El loader verifica realpath fuera de raíces suministradas; estas deben ser correctas y confiables. Evitar enlaces en padres, verificar propiedad, ACL, hardlinks y permisos de directorios; no compartir cuenta del proceso con otros sitios no confiables. No permitir path controlado por HTTP, ni archivos alternativos en webroot. Mantener secretos fuera de backups públicos y rotarlos. No imprimir el JSON, objetos ni variables; var_dump redacta algunos campos y serialize se rechaza, pero reflection, var_export y trazas pueden exponer información. Configurar display_errors=Off y zend.exception_ignore_args=On en producción. No se implementó secret vault.
+Campos exactos, tamaño máximo 16 KiB, ruta absoluta canónica idéntica a realpath, archivo regular de modo exacto 0400/0600 y nlink=1. El loader coteja dev/ino/uid de lstat y fstat y exige ubicación fuera de raíces suministradas; estas deben ser correctas y confiables. Verificar propiedad, ACL y permisos de directorios padres; no compartir cuenta del proceso con otros sitios no confiables. No permitir path controlado por HTTP, ni archivos alternativos en webroot. Mantener secretos fuera de backups públicos y rotarlos. No imprimir el JSON, objetos ni variables; var_dump redacta algunos campos y serialize se rechaza, pero reflection, var_export y trazas pueden exponer información. Configurar display_errors=Off y zend.exception_ignore_args=On en producción. No se implementó secret vault.
 
 ## PDO
 Sólo localhost/127.0.0.1 en esta versión, port entero y nombres permitidos ASCII alfanumérico/underscore. No permitir host remoto sin ADR y TLS validado (CA, hostname, verificación). localhost puede usar socket del driver; comprobar ubicación y propietario. UTF8MB4, native prepares, exceptions, no persistent connection, no multi-statements, session UTC, modo estricto requerido. No interpretar éxito como validación del schema. Separar usuarios DML de runtime y DDL del migrador, no root ni grants globales. No se ha probado opción de driver con PHP 8.5. No exponer errores PDO ni reintentar escrituras automáticamente.

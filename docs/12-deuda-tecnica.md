@@ -442,9 +442,9 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | IDs | Estado vigente y siguiente evidencia |
 |---|---|
 | DT-001 | Remoto actualizado sin force; verificar política de protección, integración y revisión. |
-| DT-002,017,027 | PHP 8.5 obligatorio; runner estricto E_ALL y constante Pdo\\Mysql incorporados, siete checks shell. Faltan intérprete/extensiones, ejecución integral, FPM/cron, MariaDB y hosting. |
+| DT-002,017,027 | PHP 8.5 obligatorio, incluido DatabaseConfig::connect; runner estricto y configuración canónica con identidad de archivo. 11 checks de seguridad. Faltan intérprete/extensiones, ejecución integral, FPM/cron, MariaDB y hosting. |
 | DT-003,019,024–026,031,033–039,043–056,060–061 | Identidad parcial; completar login/alta/verify/reset, cuotas, MFA/OIDC, sesiones, HTTP, secretos, revocación y pruebas reales. |
-| DT-004,023,028–030,032 | Borrador 002, lectura/escritura con sesión activa revalidada en SQL; pruebas PDO simuladas. 001 no modificado. Aceptar migraciones, permisos, scope, locks y concurrencia reales. |
+| DT-004,023,028–030,032 | Borrador 002, bootstrap PDO y ejercicio DB desechable preparado; sesión revalidada en SQL y CAS. 001 no modificado. Ejecutar ejercicio real y aceptar migraciones, roles, permisos, aislamiento, locks y concurrencia. |
 | DT-005,006,040 | Grants invitados, HTTP/media y metadata: pruebas A/B, cache/revocation y SSR pendientes. |
 | DT-007,009,020,022 | Billing/admin, mercados, precios, vigencias, derechos y sandbox pendientes. |
 | DT-008 | Backup y restore real pendientes. |
@@ -455,14 +455,10 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-016 | Legal, retención, incidentes y borrado comprobado pendientes. |
 | DT-018 | ES/EN/PT integral pendiente. |
 | DT-021 | Marca/dominio/TLS y registro comprobados pendientes. |
-| DT-057,058,059 | API/GUI RSVP de laboratorio con sesión, CSRF, cuota y versión; outbox claim/fencing/cuarentena implementados. 250 checks PHP y recorrido loopback con Chromium sin red. Faltan MariaDB real, ensamblado de producción, CRUD agenda/wishlist/bandeja, permisos colaboradores/invitados, worker/SMTP, preferencias y aislamiento/concurrencia. |
+| DT-057,058,059 | CRUD owner de agenda/wishlist, moderación, invitaciones/cupos y RSVP integrados en API/UI de laboratorio. 340 checks PHP y recorrido Chromium/loopback. Outbox claim/fencing/cuarentena preparado. Faltan metas/settings, alta de eventos, permisos colaboradores/invitados, worker/SMTP/preferencias, SQL real y concurrencia. |
 
 La tabla cubre 001–061. No se agrega ni cierra un ID por duplicar tareas; el estado detallado de evidencia está en [70](70-estado-vigente.md).
 
 ### Evidencia y cobertura actuales
 
-PHP CLI 8.4.24, E_ALL y rechazo de diagnósticos: 12 suites del organizador, 250 comprobaciones aprobadas: agenda 14, bandeja 18, intención 15, acceso 18, dashboard 23, RSVP 15, wishlist 20, lectura PDO 17, escritura RSVP 19, política de outbox 18, adaptador de outbox 28 y router 45. Siete checks shell del runner estricto; lint PHP de las copias locales. 35 blobs de código/pruebas/runner/UI idénticos a 6f65dc8. Loopback PHP + http.client y Chromium sin red con puente de pruebas: GET, RSVP, versión decimal >2^53, conflicto 409 sin sobreescritura, texto literal, revocación sintética, agenda/wishlist, 320px, sin peticiones externas. El entorno impide navegación directa Chromium; no equivale a navegador real conectado por TLS ni a MariaDB. Studio: compilación del script completo en V8; 49 comprobaciones de seis suites lógicas con funciones y aserciones extraídas (15/10/7/6/7/4); 13 láminas pasaron la fábrica SVG estática con DOM simulado corregido. Sin ejecución integral de scripts/test-all.sh bajo PHP 8.5.
-
-Barrido acumulado: inventario de 159 archivos de código/scripts (152 del barrido precedente más siete nuevos; se revisaron los 14 archivos de código modificados/añadidos desde bcdb24e). Se inspeccionaron tamaño, referencias al estado central y encabezados de los 73 Markdown vigentes; los contratos afectados se actualizaron específicamente, sin reescribir hitos históricos. No equivale a una auditoría semántica exhaustiva de cada comentario ni de cada párrafo.
-
-Los 61 ítems siguen abiertos; no se cierra un gate por una implementación parcial o una prueba con dobles.
+Ver [70](70-estado-vigente.md) y [10](10-qa-operaciones.md): 340 checks del organizador y 11 de configuración privada reejecutados en PHP 8.4.24, más recorrido HTTP/Chromium sintético. No aceptación PHP 8.5 ni motor MariaDB. Los 61 ítems siguen abiertos; se avanzaron subtareas pero no se cierra un gate por una implementación parcial.

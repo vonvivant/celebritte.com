@@ -210,4 +210,4 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 
 ## Runner PHP 8.5
-Confirmar binario CLI real y versión FPM/cron del plan; `PHP_BIN=/ruta/al/php85 bash scripts/test-all.sh` en laboratorio, no en datos reales. No asumir nombre de binario ni acceso; ejecutar preflight y validar extensiones. El laboratorio actual carece de PHP 8.5 y PDO MySQL. No aplicar 002, no abrir public/index.php. Ver 70.
+Confirmar binario CLI real y versión FPM/cron del plan; `PHP_BIN=/ruta/al/php85 bash scripts/test-all.sh` en laboratorio, no en datos reales. No asumir nombre de binario ni acceso; ejecutar preflight y validar extensiones. El laboratorio actual carece de PHP 8.5 y PDO MySQL. DatabaseConfig::connect también exige PHP 8.5.x. Configurar rutas absolutas canónicas privadas, modos 0400/0600, nlink=1, padres/ACL confiables. El ejercicio 002 sólo puede correrse en MariaDB aislada desechable ([42](42-laboratorio-mariadb.md)), nunca en Hostinger compartido. No abrir public/index.php. [Estado vigente](70-estado-vigente.md).
