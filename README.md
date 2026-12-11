@@ -49,7 +49,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Integridad de esquema y ledger](docs/40-integridad-esquema.md)
 - [Auditoría de seguridad del esquema](docs/41-seguridad-esquema.md)
 - [Laboratorio MariaDB](docs/42-laboratorio-mariadb.md)
-- [Studio y 12 pilotos](docs/43-studio-pilotos.md)
+- [Studio piloto e inventario](docs/43-studio-pilotos.md)
 - [Dirección artística](docs/44-direccion-artistica.md)
 - [Colección premium de 50](docs/45-coleccion-premium.md)
 - [Tarjeta y apertura](docs/46-tarjeta-apertura.md)
@@ -76,6 +76,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 - [Rotación grupal](docs/67-rotacion-grupal.md)
 - [Alineación y distribución](docs/68-alineacion-distribucion.md)
 - [Imán grupal y QA](docs/69-iman-grupal-qa.md)
+- [Estado vigente y gates](docs/70-estado-vigente.md)
 - [Seguridad](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Invariantes
@@ -338,3 +339,7 @@ PHP CLI 8.4.24: lint de ocho componentes y siete suites; 120 comprobaciones ejec
 
 ## Migración obligatoria a PHP 8.5 — v0.62.0
 Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Política PhpRuntime central, check CLI y preflight coherentes; runner usa PHP_BIN (un único ejecutable, por defecto php) y aborta antes de lint/pruebas si no cumple. PHP 8.6+ requiere revisión explícita. Evidencia local PHP 8.4.24: lint de tres archivos nuevos, 10 comprobaciones de política y rechazo real exit 1. Esto NO acredita compatibilidad ni ejecución bajo 8.5. Pendientes instalación PHP 8.5, revisión de API/deprecaciones, extensiones, regresiones, SAPI/FPM, cron, MariaDB y Hostinger. DT-002/017/027 y demás bloqueantes abiertos. NO-GO.
+
+
+## Estado actual y ejecución
+[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 14/50 pilotos, 36 pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. El SQL del organizador es sólo borrador en database/drafts. Producción NO-GO.

@@ -262,3 +262,7 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+
+## Inventario vigente — 14 pilotos
+Villa Limone (Mediterránea, 32 wrappers SVG) y Atelier marfil (Editorial alta costura, 23) agregados a studio/catalog-plan.json y studio/pilot.html. 14/50 pilotos, 36 por crear, 42 variantes piloto codificadas, 328 objetos raíz estimados por inventario previo+55 nuevos, cero aprobadas. Tarjeta y micrositio comparten cada arte; tres niveles, paletas y animación diferenciados. QA aislado de arte a 320/1100 px; integración completa y revisión artística pendientes. Duplicación usa traslación visual común; 15 checks de lógica. Ver 70.

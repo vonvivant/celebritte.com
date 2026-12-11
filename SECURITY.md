@@ -237,3 +237,7 @@ PHP CLI 8.4.24: lint de ocho componentes y siete suites; 120 comprobaciones ejec
 
 ## Migración obligatoria a PHP 8.5 — v0.62.0
 Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Política PhpRuntime central, check CLI y preflight coherentes; runner usa PHP_BIN (un único ejecutable, por defecto php) y aborta antes de lint/pruebas si no cumple. PHP 8.6+ requiere revisión explícita. Evidencia local PHP 8.4.24: lint de tres archivos nuevos, 10 comprobaciones de política y rechazo real exit 1. Esto NO acredita compatibilidad ni ejecución bajo 8.5. Pendientes instalación PHP 8.5, revisión de API/deprecaciones, extensiones, regresiones, SAPI/FPM, cron, MariaDB y Hostinger. DT-002/017/027 y demás bloqueantes abiertos. NO-GO.
+
+
+## Actualización de fronteras experimentales
+Lectura PDO del organizador con propietario activo y scope workspace/evento, snapshot repeatable-read read-only y límite de filas; escritura RSVP con autorización bajo lock y CAS de versión, outbox en la misma transacción. Las pruebas con dobles no acreditan SQL, permisos ni aislamiento real. No usar borrador 002 ni adaptadores en producción. Fallos SMTP ambiguos/lease vencido requieren revisión, no reenvío ciego. Mantener entrada pública bloqueada y secreto fuera de webroot. [Estado vigente](docs/70-estado-vigente.md).

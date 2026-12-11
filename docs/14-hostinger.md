@@ -207,3 +207,7 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Migración obligatoria a PHP 8.5 — v0.62.0
 Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Política PhpRuntime central, check CLI y preflight coherentes; runner usa PHP_BIN (un único ejecutable, por defecto php) y aborta antes de lint/pruebas si no cumple. PHP 8.6+ requiere revisión explícita. Evidencia local PHP 8.4.24: lint de tres archivos nuevos, 10 comprobaciones de política y rechazo real exit 1. Esto NO acredita compatibilidad ni ejecución bajo 8.5. Pendientes instalación PHP 8.5, revisión de API/deprecaciones, extensiones, regresiones, SAPI/FPM, cron, MariaDB y Hostinger. DT-002/017/027 y demás bloqueantes abiertos. NO-GO.
+
+
+## Runner PHP 8.5
+Confirmar binario CLI real y versión FPM/cron del plan; `PHP_BIN=/ruta/al/php85 bash scripts/test-all.sh` en laboratorio, no en datos reales. No asumir nombre de binario ni acceso; ejecutar preflight y validar extensiones. El laboratorio actual carece de PHP 8.5 y PDO MySQL. No aplicar 002, no abrir public/index.php. Ver 70.

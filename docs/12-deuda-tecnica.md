@@ -434,3 +434,27 @@ PHP CLI 8.4.24: lint de ocho componentes y siete suites; 120 comprobaciones ejec
 
 ## Migración obligatoria a PHP 8.5 — v0.62.0
 Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Política PhpRuntime central, check CLI y preflight coherentes; runner usa PHP_BIN (un único ejecutable, por defecto php) y aborta antes de lint/pruebas si no cumple. PHP 8.6+ requiere revisión explícita. Evidencia local PHP 8.4.24: lint de tres archivos nuevos, 10 comprobaciones de política y rechazo real exit 1. Esto NO acredita compatibilidad ni ejecución bajo 8.5. Pendientes instalación PHP 8.5, revisión de API/deprecaciones, extensiones, regresiones, SAPI/FPM, cron, MariaDB y Hostinger. DT-002/017/027 y demás bloqueantes abiertos. NO-GO.
+
+
+## Revisión transversal de los 61 ítems — 2026-12-10
+Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requisitos individuales anteriores.
+
+| IDs | Estado vigente y siguiente evidencia |
+|---|---|
+| DT-001 | Remoto actualizado sin force; verificar política de protección, integración y revisión. |
+| DT-002,017,027 | PHP 8.5 obligatorio; runner integral listo, falta intérprete/extensiones, FPM/cron, MariaDB y hosting. |
+| DT-003,019,024–026,031,033–039,043–056,060–061 | Identidad parcial; completar login/alta/verify/reset, cuotas, MFA/OIDC, sesiones, HTTP, secretos, revocación y pruebas reales. |
+| DT-004,023,028–030,032 | Borrador 002, read/write adaptadores experimentales; 001 no modificado. Aceptar migraciones, permisos, scope, locks y concurrencia reales. |
+| DT-005,006,040 | Grants invitados, HTTP/media y metadata: pruebas A/B, cache/revocation y SSR pendientes. |
+| DT-007,009,020,022 | Billing/admin, mercados, precios, vigencias, derechos y sandbox pendientes. |
+| DT-008 | Backup y restore real pendientes. |
+| DT-010,013,014,041 | Studio: 14 pilotos, 36 por implementar, cero aprobadas; 55 objetos nuevos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
+| DT-011,042 | Remember, outbox de invitaciones, SMTP/ICS y consentimiento pendientes. |
+| DT-012 | SEO/GEO y CMS, privados excluidos, contenidos y auditoría pendientes. |
+| DT-015 | Mapas/música/LookBook/calendario integrados y licencias pendientes. |
+| DT-016 | Legal, retención, incidentes y borrado comprobado pendientes. |
+| DT-018 | ES/EN/PT integral pendiente. |
+| DT-021 | Marca/dominio/TLS y registro comprobados pendientes. |
+| DT-057,058,059 | Nuevos borrador 002, lectura PDO, escritura RSVP/outbox y política reintento: 50 checks PHP con dobles/puro. Falta MariaDB real, CRUD, concurrencia, permisos de colaboradores/invitados, leases/fencing, SMTP/UI. |
+
+La tabla cubre 001–061. No se agrega ni cierra un ID por duplicar tareas; el estado detallado de evidencia está en [70](70-estado-vigente.md).

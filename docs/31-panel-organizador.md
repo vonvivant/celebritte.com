@@ -1,6 +1,6 @@
 # 31 — Panel privado del organizador
 
-Estado 0.19.0: requisito de producto y contrato de implementación; núcleo GoalProgress implementado y probado. No existe aún UI, persistencia del panel, SMTP ni rutas activas. No desplegar.
+Estado histórico 0.19.0: núcleo GoalProgress. Estado vigente: modelos y adaptadores PDO experimentales, borrador SQL 002 sin aplicar; sin UI, SMTP ni rutas activas. Ver actualización final y 70. No desplegar.
 
 ## Acceso y navegación
 
@@ -201,3 +201,7 @@ PHP CLI 8.4.24: lint de ocho componentes y siete suites; 120 comprobaciones ejec
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+
+## Persistencia experimental y política de entrega
+Borrador 002 fuera de migraciones activas: settings/invitaciones/agenda/wishlist/inbox/outbox con scope compuesto, versión y unique de intención. Lectura PDO: propietario activo/verificado y membresía OWNER, snapshot read-only repeatable-read, límites 5000 invitaciones, 500 agenda/wishlist, 1000 inbox; error en exceso, nunca truncamiento silencioso. Escritura RSVP owner-only: lock de cuenta/membresía/evento/invitación, CAS, valida capacidad, UNCHANGED sin outbox, actualización e intención atómicas. Actor viene de sesión, nunca request. No blind retry tras commit ambiguo. No invitado/colaborador aún. OutboxPolicy: cinco esperas (60,300,1800,7200,21600 s), máximo seis intentos, AMBIGUOUS para SMTP incierto; lease vencido requiere cuarentena, no reenvío automático. Falta worker persistente con fencing, autorización de destino y SMTP, schema/grants reales, CRUD restante y UI. 50 checks PHP con 8.4 (18+15+17); sin motor real ni PHP 8.5. Ver 70.
