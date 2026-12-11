@@ -1,0 +1,77 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/../src/Event/OrganizerAccess.php';
+require __DIR__.'/../src/Event/PdoOrganizerReadStore.php';
+use Celebritte\Event\PdoOrganizerReadStore;
+
+// Scripted PDO doubles exercise transaction sequencing and parameters, not MariaDB semantics.
+final class ScriptedStatement extends PDOStatement
+{
+    public function __construct(private array $rows, private array $expected=[]) {}
+    public function execute(?array $params=null): bool {
+        if ($params!==$this->expected) throw new RuntimeException('Unexpected parameters');
+        return true;
+    }
+    public function fetchAll(int $mode=PDO::FETCH_DEFAULT,mixed ...$args): array { return $this->rows; }
+    public function fetchColumn(int $column=0): mixed { return $this->rows[0][$column]??false; }
+}
+final class ScriptedPdo extends PDO
+{
+    public bool $active=false;
+    public array $log=[];
+    public function __construct(public array $queue, public bool $autocommit=true) {}
+    public function getAttribute(int $attribute): mixed {
+        return match($attribute) { PDO::ATTR_DRIVER_NAME=>'mysql',PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,default=>false };
+    }
+    public function inTransaction(): bool { return $this->active; }
+    public function query(string $query,?int $fetchMode=null,mixed ...$fetchModeArgs): PDOStatement|false {
+        $this->log[]=$query; return new ScriptedStatement([[$this->autocommit?1:0]]);
+    }
+    public function exec(string $statement): int|false { $this->log[]=$statement; return 0; }
+    public function beginTransaction(): bool { $this->active=true; $this->log[]='begin'; return true; }
+    public function commit(): bool { $this->active=false; $this->log[]='commit'; return true; }
+    public function rollBack(): bool { $this->active=false; $this->log[]='rollback'; return true; }
+    public function prepare(string $query,array $options=[]): PDOStatement|false {
+        $this->log[]=$query;
+        if (!$this->active || !$this->queue) throw new RuntimeException('Unexpected query');
+        [$fragment,$rows,$params]=array_shift($this->queue);
+        if (!str_contains($query,$fragment)) throw new RuntimeException('Unexpected SQL');
+        return new ScriptedStatement($rows,$params);
+    }
+}
+$n=0;
+function check(bool $ok): void { global $n; if (!$ok) throw new RuntimeException('Assertion failed'); ++$n; }
+$a=str_repeat('a',32); $w=str_repeat('b',32); $e=str_repeat('c',32);
+$p=[hex2bin($w),hex2bin($e)]; $scope=['workspaceId'=>$w,'eventId'=>$e,'id'=>$e];
+$owner=['FROM events e',[['ownerId'=>$a,'lifecycle'=>'DRAFT']],[...$p,hex2bin($a)]];
+$queue=[$owner,['FROM organizer_settings',[['guestTarget'=>'5']],$p],
+    ['FROM organizer_invitations',[$scope+['capacity'=>'3','confirmed'=>2,'status'=>'confirmed']],$p],
+    ['FROM organizer_schedule',[],$p],['FROM organizer_wishlist',[],$p],
+    ['FROM organizer_inbox',[$scope+['kind'=>'wish','body'=>'Hola','moderation'=>'pending','read'=>'0','archived'=>1,'createdAt'=>'1']],$p]];
+$db=new ScriptedPdo($queue); $result=(new PdoOrganizerReadStore($db))->load($a,$w,$e);
+check($result['access']->allows($w,$e));
+check($result['snapshot']['guestTarget']===5);
+check($result['snapshot']['invitations'][0]['capacity']===3);
+check($result['snapshot']['inbox'][0]['read']===false && $result['snapshot']['inbox'][0]['archived']===true);
+check($result['snapshot']['inbox'][0]['createdAt']===1);
+check($db->queue===[] && end($db->log)==='commit' && !$db->active);
+check($db->log[1]==='SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
+$db=new ScriptedPdo([['FROM events e',[],[...$p,hex2bin($a)]]]);
+check((new PdoOrganizerReadStore($db))->load($a,$w,$e)===null);
+check(count($db->log)===5 && end($db->log)==='commit');
+$db=new ScriptedPdo([]);
+check((new PdoOrganizerReadStore($db))->load('invalid',$w,$e)===null && $db->log===[]);
+foreach ([array_replace($queue,[2=>['FROM organizer_invitations',array_fill(0,5001,$scope),$p]]),
+    array_replace($queue,[2=>['FROM organizer_invitations',[array_replace($scope,['eventId'=>$a])+['capacity'=>3,'confirmed'=>2]],$p]]),
+    array_replace($queue,[5=>['FROM organizer_inbox',[$scope+['read'=>2,'archived'=>0,'createdAt'=>1]],$p]])] as $bad) {
+    $db=new ScriptedPdo($bad);
+    try { (new PdoOrganizerReadStore($db))->load($a,$w,$e); throw new LogicException('Expected rejection'); }
+    catch (RuntimeException $ex) { check($ex->getMessage()==='Organizer snapshot unavailable' && end($db->log)==='rollback'); }
+}
+$db=new ScriptedPdo([],false);
+try { (new PdoOrganizerReadStore($db))->load($a,$w,$e); throw new LogicException('Expected rejection'); }
+catch (RuntimeException $ex) { check($db->log===['SELECT @@autocommit']); }
+$db=new ScriptedPdo([]); $db->active=true;
+try { (new PdoOrganizerReadStore($db))->load($a,$w,$e); throw new RuntimeException('Expected rejection'); }
+catch (LogicException $ex) { check($db->log===[]); }
+echo "$n scripted organizer read checks passed\n";

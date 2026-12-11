@@ -1,0 +1,95 @@
+<?php
+declare(strict_types=1);
+namespace Celebritte\Event;
+
+/** Experimental read-only adapter for the organizer schema draft; never dispatch HTTP here. */
+final class PdoOrganizerReadStore
+{
+    public function __construct(private readonly \PDO $pdo)
+    {
+        if ($pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql'
+            || $pdo->getAttribute(\PDO::ATTR_ERRMODE)!==\PDO::ERRMODE_EXCEPTION
+            || $pdo->getAttribute(\PDO::ATTR_EMULATE_PREPARES)
+            || $pdo->getAttribute(\PDO::ATTR_PERSISTENT)) {
+            throw new \RuntimeException('Dedicated native MySQL PDO connection required');
+        }
+    }
+
+    /** Actor ID must originate from a trusted session. Read authorization and rows in one snapshot. */
+    public function load(string $actorId,string $workspaceId,string $eventId): ?array
+    {
+        foreach ([$actorId,$workspaceId,$eventId] as $id) {
+            if (preg_match('/\A[0-9a-f]{32}\z/D',$id)!==1) return null;
+        }
+        if ($this->pdo->inTransaction()) throw new \LogicException('Independent read transaction required');
+        $scope=[hex2bin($workspaceId),hex2bin($eventId)];
+        try {
+            if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1) throw new \RuntimeException('Autocommit required');
+            if ($this->pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')===false
+                || !$this->pdo->beginTransaction()) throw new \RuntimeException('Read transaction unavailable');
+            // No event data is loaded unless the owner/account/membership predicate matches.
+            $owner=$this->rows("SELECT LOWER(HEX(e.owner_user_id)) AS ownerId,e.lifecycle FROM events e JOIN users u ON u.id=e.owner_user_id JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND e.owner_user_id=? AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.state='ACTIVE' AND m.role='OWNER' AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') LIMIT 1",[...$scope,hex2bin($actorId)]);
+            if (!$owner) {
+                if (!$this->pdo->commit()) throw new \RuntimeException('Read completion unconfirmed');
+                return null;
+            }
+            $access=new OrganizerAccess($actorId,$workspaceId,$owner[0]['ownerId'],$workspaceId,$eventId,true,true,true,true,$owner[0]['lifecycle']);
+            if (!$access->allows($workspaceId,$eventId)) throw new \RuntimeException('Inconsistent owner snapshot');
+            $settings=$this->rows('SELECT guest_target AS guestTarget FROM organizer_settings WHERE workspace_id=? AND event_id=? LIMIT 1',$scope);
+            $target=$settings[0]['guestTarget']??null;
+            $prefix='SELECT LOWER(HEX(workspace_id)) AS workspaceId,LOWER(HEX(event_id)) AS eventId,LOWER(HEX(id)) AS id,';
+            $suffix=' WHERE workspace_id=? AND event_id=? ORDER BY id LIMIT ';
+            $invitations=$this->bounded($prefix.'capacity,confirmed,status FROM organizer_invitations'.$suffix.'5001',$scope,5000);
+            $schedule=$this->bounded($prefix."title,DATE_FORMAT(starts_at,'%Y-%m-%dT%H:%i:%sZ') AS `start`,DATE_FORMAT(ends_at,'%Y-%m-%dT%H:%i:%sZ') AS `end`,visibility FROM organizer_schedule".$suffix.'501',$scope,500);
+            $wishlist=$this->bounded($prefix.'title,description,quantity,priority,status,visibility,link FROM organizer_wishlist'.$suffix.'501',$scope,500);
+            $inbox=$this->bounded($prefix.'kind,body,moderation,is_read AS `read`,archived,created_at AS createdAt FROM organizer_inbox'.$suffix.'1001',$scope,1000);
+            foreach ($invitations as &$row) { $row['capacity']=self::number($row['capacity']); $row['confirmed']=self::number($row['confirmed']); } unset($row);
+            foreach ($wishlist as &$row) { $row['quantity']=self::number($row['quantity']); $row['priority']=self::number($row['priority']); } unset($row);
+            foreach ($inbox as &$row) {
+                $row['createdAt']=self::number($row['createdAt']);
+                foreach (['read','archived'] as $key) {
+                    $value=self::number($row[$key]);
+                    if ($value>1) throw new \RuntimeException('Invalid boolean from database');
+                    $row[$key]=$value===1;
+                }
+            } unset($row);
+            foreach ([$invitations,$schedule,$wishlist,$inbox] as $rows) {
+                foreach ($rows as $row) {
+                    if (($row['workspaceId']??null)!==$workspaceId || ($row['eventId']??null)!==$eventId) {
+                        throw new \RuntimeException('Inconsistent row scope');
+                    }
+                }
+            }
+            $snapshot=['workspaceId'=>$workspaceId,'eventId'=>$eventId,'guestTarget'=>$target===null?null:self::number($target),
+                'invitations'=>$invitations,'schedule'=>$schedule,'wishlist'=>$wishlist,'inbox'=>$inbox];
+            if (!$this->pdo->commit()) throw new \RuntimeException('Read completion unconfirmed');
+            return ['access'=>$access,'snapshot'=>$snapshot];
+        } catch (\Throwable) {
+            try { if ($this->pdo->inTransaction()) $this->pdo->rollBack(); } catch (\Throwable) {}
+            // Never leak SQL, private rows or connection metadata. Discard the connection on failure.
+            throw new \RuntimeException('Organizer snapshot unavailable');
+        }
+    }
+
+    private function rows(string $sql,array $params): array
+    {
+        $stmt=$this->pdo->prepare($sql);
+        if (!$stmt->execute($params)) throw new \RuntimeException('Read failed');
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    /** Explicitly fail instead of returning silently truncated counts. */
+    private function bounded(string $sql,array $params,int $max): array
+    {
+        $rows=$this->rows($sql,$params);
+        if (count($rows)>$max) throw new \RuntimeException('Snapshot exceeds read limit');
+        return $rows;
+    }
+
+    private static function number(mixed $value): int
+    {
+        if (is_int($value) && $value>=0) return $value;
+        if (is_string($value) && preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',$value)) return (int)$value;
+        throw new \RuntimeException('Invalid integer from database');
+    }
+}
