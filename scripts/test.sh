@@ -2,45 +2,46 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # One runtime for the gate, lint and every PHP suite.
-PHP_BIN="${PHP_BIN:-php}"
-"$PHP_BIN" scripts/check-php.php
-"$PHP_BIN" tests/php_runtime.php
-find src tests scripts public -type f -name '*.php' -print0 | xargs -0 -r -n1 "$PHP_BIN" -l
-"$PHP_BIN" tests/publication_policy.php
-"$PHP_BIN" tests/identity.php
-"$PHP_BIN" tests/infrastructure.php
-"$PHP_BIN" tests/migration_runner.php
-"$PHP_BIN" tests/registration.php
-"$PHP_BIN" tests/email_verification.php
-"$PHP_BIN" tests/password_session.php
-"$PHP_BIN" tests/password_reset.php
-"$PHP_BIN" tests/sharing.php
-"$PHP_BIN" tests/rate_limit.php
-"$PHP_BIN" tests/session_transport.php
-"$PHP_BIN" tests/identity_gateway.php
-"$PHP_BIN" tests/identity_post.php
-"$PHP_BIN" tests/identity_http.php
-"$PHP_BIN" tests/identity_form.php
-"$PHP_BIN" tests/identity_router.php
-"$PHP_BIN" tests/goal_progress.php
-"$PHP_BIN" tests/rsvp_summary.php
-"$PHP_BIN" tests/event_schedule.php
-"$PHP_BIN" tests/wishlist.php
-"$PHP_BIN" tests/guest_inbox.php
-"$PHP_BIN" tests/notification_intent.php
-"$PHP_BIN" tests/outbox_policy.php
-"$PHP_BIN" tests/organizer_access.php
-"$PHP_BIN" tests/organizer_dashboard.php
-"$PHP_BIN" tests/organizer_read_store.php
-"$PHP_BIN" tests/organizer_rsvp_writer.php
-"$PHP_BIN" tests/identity_config.php
-"$PHP_BIN" tests/identity_bootstrap.php
-"$PHP_BIN" tests/identity_provision.php
-"$PHP_BIN" tests/release_layout.php
-"$PHP_BIN" tests/identity_entry.php
-"$PHP_BIN" tests/schema_topology.php
-"$PHP_BIN" tests/schema_columns.php
-"$PHP_BIN" tests/schema_integrity.php
-"$PHP_BIN" tests/schema_security.php
-"$PHP_BIN" tests/mariadb_lab_guard.php
-"$PHP_BIN" scripts/migration-plan.php
+export PHP_BIN="${PHP_BIN:-php}"
+bash tests/php_strict_runner.sh
+bash scripts/php-strict.sh scripts/check-php.php
+bash scripts/php-strict.sh tests/php_runtime.php
+find src tests scripts public -type f -name '*.php' -print0 | xargs -0 -r -n1 bash scripts/php-strict.sh -l
+bash scripts/php-strict.sh tests/publication_policy.php
+bash scripts/php-strict.sh tests/identity.php
+bash scripts/php-strict.sh tests/infrastructure.php
+bash scripts/php-strict.sh tests/migration_runner.php
+bash scripts/php-strict.sh tests/registration.php
+bash scripts/php-strict.sh tests/email_verification.php
+bash scripts/php-strict.sh tests/password_session.php
+bash scripts/php-strict.sh tests/password_reset.php
+bash scripts/php-strict.sh tests/sharing.php
+bash scripts/php-strict.sh tests/rate_limit.php
+bash scripts/php-strict.sh tests/session_transport.php
+bash scripts/php-strict.sh tests/identity_gateway.php
+bash scripts/php-strict.sh tests/identity_post.php
+bash scripts/php-strict.sh tests/identity_http.php
+bash scripts/php-strict.sh tests/identity_form.php
+bash scripts/php-strict.sh tests/identity_router.php
+bash scripts/php-strict.sh tests/goal_progress.php
+bash scripts/php-strict.sh tests/rsvp_summary.php
+bash scripts/php-strict.sh tests/event_schedule.php
+bash scripts/php-strict.sh tests/wishlist.php
+bash scripts/php-strict.sh tests/guest_inbox.php
+bash scripts/php-strict.sh tests/notification_intent.php
+bash scripts/php-strict.sh tests/outbox_policy.php
+bash scripts/php-strict.sh tests/organizer_access.php
+bash scripts/php-strict.sh tests/organizer_dashboard.php
+bash scripts/php-strict.sh tests/organizer_read_store.php
+bash scripts/php-strict.sh tests/organizer_rsvp_writer.php
+bash scripts/php-strict.sh tests/identity_config.php
+bash scripts/php-strict.sh tests/identity_bootstrap.php
+bash scripts/php-strict.sh tests/identity_provision.php
+bash scripts/php-strict.sh tests/release_layout.php
+bash scripts/php-strict.sh tests/identity_entry.php
+bash scripts/php-strict.sh tests/schema_topology.php
+bash scripts/php-strict.sh tests/schema_columns.php
+bash scripts/php-strict.sh tests/schema_integrity.php
+bash scripts/php-strict.sh tests/schema_security.php
+bash scripts/php-strict.sh tests/mariadb_lab_guard.php
+bash scripts/php-strict.sh scripts/migration-plan.php

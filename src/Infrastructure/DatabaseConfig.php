@@ -62,7 +62,8 @@ final readonly class DatabaseConfig
     {
         if (!in_array('mysql', \PDO::getAvailableDrivers(), true)) { throw new \RuntimeException('PDO MySQL unavailable'); }
         $dsn = "mysql:host={$this->host};port={$this->port};dbname={$this->database};charset=utf8mb4";
-        $multi = defined('Pdo\\Mysql::ATTR_MULTI_STATEMENTS') ? constant('Pdo\\Mysql::ATTR_MULTI_STATEMENTS') : constant('PDO::MYSQL_ATTR_MULTI_STATEMENTS');
+        // PHP 8.5: driver-specific constants live on Pdo\\Mysql, not PDO.
+        $multi = \Pdo\Mysql::ATTR_MULTI_STATEMENTS;
         try {
             $pdo = new \PDO($dsn, $this->user, $this->password, [
                 \PDO::ATTR_ERRMODE=>\PDO::ERRMODE_EXCEPTION, \PDO::ATTR_EMULATE_PREPARES=>false,

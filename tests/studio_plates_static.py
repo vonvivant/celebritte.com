@@ -14,7 +14,17 @@ transform_end = html.index('function plateHandleDraft(', transform_start)
 factory = html[copy_start:copy_end] + html[start:end] + html[transform_start:transform_end]
 script = r"""
 const assert = require('node:assert/strict');
-const document={createElementNS:(ns,tag)=>({tag,attrs:{},children:[],style:{setProperty(k,v){this[k]=v}},setAttribute(k,v){this.attrs[k]=v},append(n){this.children.push(n)}})};
+// DOM append moves an existing child; methods share a prototype for deep equality.
+const parents=new WeakMap();
+class MockStyle {setProperty(k,v){this[k]=v}}
+class MockNode{
+ constructor(tag){this.tag=tag;this.attrs={};this.children=[];this.style=new MockStyle()}
+ setAttribute(k,v){this.attrs[k]=v}
+ getAttribute(k){return this.attrs[k]??null}
+ append(n){const prior=parents.get(n);if(prior){const index=prior.children.indexOf(n);if(index>=0)prior.children.splice(index,1)}this.children.push(n);parents.set(n,this)}
+ cloneNode(deep=false){const n=new MockNode(this.tag);n.attrs={...this.attrs};Object.assign(n.style,this.style);if(deep)this.children.forEach(c=>n.append(c.cloneNode(true)));return n}
+}
+const document={createElementNS:(ns,tag)=>new MockNode(tag)};
 """ + factory + r"""
 const count=n=>1+n.children.reduce((s,c)=>s+count(c),0);
 assert.equal(plateStyles.length,13);
