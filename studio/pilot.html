@@ -633,13 +633,22 @@ function updateCanvasLayers(objects){
 // Copy a visible, unlocked selection atomically; do not clone group membership.
 function planLayerCopies(records,objects){
  const existing=Array.isArray(records)?records:[],next=existing.slice(),values=[];
- if(!objects.length||existing.length+objects.length>COPY_LIMIT)return null;
+ if(!objects.length||existing.length+objects.length>COPY_LIMIT||objects.some(o=>o.locked||!Number.isInteger(o.start?.x)||!Number.isInteger(o.start?.y)))return null;
+ // Choose one legal visual translation for the entire selection, including mirrored members.
+ let loX=-Infinity,hiX=Infinity,loY=-Infinity,hiY=Infinity;
+ for(const o of objects){
+  const b=o.plate?plateObjectBounds:objectBounds,{x,y}=o.start;
+  loX=Math.max(loX,o.mirrored?x-b.x[1]:b.x[0]-x);hiX=Math.min(hiX,o.mirrored?x-b.x[0]:b.x[1]-x);
+  loY=Math.max(loY,b.y[0]-y);hiY=Math.min(hiY,b.y[1]-y);
+ }
+ if(loX>0||hiX<0||loY>0||hiY<0)return null;
+ const step=(lo,hi)=>hi>=8?8:lo<=-8?-8:Math.abs(hi)>=Math.abs(lo)?hi:lo;
+ const dx=step(loX,hiX),dy=step(loY,hiY);
  for(const o of objects){
   const source=existing.find(c=>c.id===o.id)?.source||o.id;
   let n=1;while(next.some(c=>c.id===source+'-copy-'+n))n++;
-  const id=source+'-copy-'+n,b=o.plate?plateObjectBounds:objectBounds;
-  const shift=(v,range,d)=>v+d<=range[1]&&v+d>=range[0]?v+d:Math.max(range[0],Math.min(range[1],v-d));
-  next.push({id,source});values.push({id,value:{...o.start,x:shift(o.start.x,b.x,o.mirrored?-8:8),y:shift(o.start.y,b.y,8)}});
+  const id=source+'-copy-'+n;
+  next.push({id,source});values.push({id,value:{...o.start,x:o.start.x+(o.mirrored?-dx:dx),y:o.start.y+dy}});
  }
  return {records:next,values};
 }
