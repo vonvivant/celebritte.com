@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+
+// Fixed declaration inventory. Loading this file must never read secrets, connect or dispatch.
+require_once __DIR__.'/identity-runtime.php';
+foreach ([
+    'Event/OrganizerAccess.php','Event/GoalProgress.php','Event/RsvpSummary.php',
+    'Event/EventSchedule.php','Event/Wishlist.php','Event/GuestInbox.php','Event/OrganizerDashboard.php',
+    'Event/NotificationIntent.php','Event/OutboxPolicy.php','Event/PdoOrganizerReadStore.php',
+    'Event/PdoOrganizerRsvpWriter.php','Event/PdoOrganizerContentWriter.php','Event/PdoOrganizerOutbox.php',
+    'Event/OrganizerBackend.php','Security/OrganizerThrottle.php','Http/OrganizerRouter.php',
+    'Infrastructure/OrganizerBootstrap.php',
+] as $organizerDeclaration) require_once __DIR__.'/'.$organizerDeclaration;
+unset($organizerDeclaration);

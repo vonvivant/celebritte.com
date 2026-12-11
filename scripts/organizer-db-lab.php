@@ -1,0 +1,75 @@
+<?php
+declare(strict_types=1);
+// MUTATING disposable exercise; never use on shared hosting or production. No cleanup or retry.
+if (PHP_SAPI!=='cli') { http_response_code(404); exit(1); }
+ini_set('display_errors','0'); ini_set('zend.exception_ignore_args','1');
+if ($argc!==4 || ($argv[1]??'')!=='--disposable') { fwrite(STDERR,"Usage: organizer-db-lab.php --disposable DB_CONFIG WEB_ROOT\n"); exit(2); }
+use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab,MigrationPlan,PdoSchemaTopology,PdoSchemaColumns,PdoSchemaIntegrity,PdoSchemaSecurity};
+use Celebritte\Event\{PdoOrganizerBackend,PdoOrganizerReadStore,PdoOrganizerRsvpWriter,PdoOrganizerContentWriter,PdoOrganizerOutbox};
+$stage='load'; $db=null; $lock=null; $held=false;
+function expect(bool $value): void { if (!$value) throw new RuntimeException('Lab assertion failed'); }
+function run(PDO $db,string $sql,array $params): void { $stmt=$db->prepare($sql); expect($stmt->execute($params) && $stmt->rowCount()===1); }
+try {
+    $root=dirname(__DIR__);
+    require_once $root.'/src/organizer-runtime.php';
+    foreach (['MariaDbLab','MigrationPlan','SchemaTopology','PdoSchemaTopology','SchemaColumns','PdoSchemaColumns','SchemaIntegrity','PdoSchemaIntegrity','SchemaSecurity','PdoSchemaSecurity'] as $class) require_once $root.'/src/Infrastructure/'.$class.'.php';
+    $config=DatabaseConfig::load($argv[2],$argv[3],$root); MariaDbLab::target($config->database);
+    $stage='connect'; $db=$config->connect();
+    expect($db->query('SELECT DATABASE()')->fetchColumn()===$config->database && str_contains((string)$db->query('SELECT VERSION()')->fetchColumn(),'MariaDB'));
+    $stage='lock'; $lock='cele:'.substr(hash('sha256',$config->database),0,58);
+    $stmt=$db->prepare('SELECT GET_LOCK(?,0)'); $stmt->execute([$lock]); expect((int)$stmt->fetchColumn()===1); $held=true;
+    $stage='base-audit'; PdoSchemaSecurity::objects($db); PdoSchemaTopology::verify($db); PdoSchemaColumns::verify($db);
+    PdoSchemaIntegrity::verify($db,MigrationPlan::inventory($root.'/database/migrations'));
+    $counts=[]; foreach (MariaDbLab::TABLES as $table) $counts[$table]=$db->query('SELECT COUNT(*) FROM '.$table)->fetchColumn();
+    MariaDbLab::emptyApplication($counts);
+    $stage='draft-source'; $sql=file_get_contents($root.'/database/drafts/002_organizer.sql');
+    // Pin the Git blob of the lab draft; this is not an approved migration or schema acceptance.
+    expect(is_string($sql) && sha1('blob '.strlen($sql)."\0".$sql)==='f981299ced7096161ad4b7f9d17fa1d488607cd3');
+    $tables=['organizer_settings','organizer_invitations','organizer_schedule','organizer_wishlist','organizer_inbox','organizer_outbox'];
+    $statements=array_map('trim',explode(';',(string)preg_replace('/^--[^\r\n]*(?:\r?\n|$)/m','',$sql)));
+    expect(array_pop($statements)==='' && count($statements)===count($tables));
+    foreach ($statements as $i=>$statement) expect(str_starts_with($statement,'CREATE TABLE '.$tables[$i].' ('));
+    $stage='draft-ddl'; foreach ($statements as $statement) expect($db->exec($statement)!==false);
+    $stage='fixtures'; $accounts=[];
+    foreach (['a','b'] as $name) {
+        [$u,$w,$e]=[random_bytes(16),random_bytes(16),random_bytes(16)]; $digest=random_bytes(32);
+        run($db,"INSERT INTO users (id,email_key,email_verified_at,state,locale,created_at) VALUES (?,?,UTC_TIMESTAMP(6),'ACTIVE','es',UTC_TIMESTAMP(6))",[$u,'lab-'.bin2hex($u).'@example.invalid']);
+        run($db,'INSERT INTO workspaces (id,created_at) VALUES (?,UTC_TIMESTAMP(6))',[$w]);
+        run($db,"INSERT INTO memberships (workspace_id,user_id,role,state,created_at) VALUES (?,?,'OWNER','ACTIVE',UTC_TIMESTAMP(6))",[$w,$u]);
+        run($db,"INSERT INTO events (id,workspace_id,owner_user_id,slug,title,created_at) VALUES (?,?,?,'lab','Evento sintético',UTC_TIMESTAMP(6))",[$e,$w,$u]);
+        run($db,'INSERT INTO sessions (token_digest,user_id,created_at,expires_at) VALUES (?,?,UTC_TIMESTAMP(6),UTC_TIMESTAMP(6)+INTERVAL 1 HOUR)',[$digest,$u]);
+        $accounts[$name]=[$digest,bin2hex($w),bin2hex($e)];
+    }
+    $stage='second-connection'; $second=$config->connect();
+    expect($db->query('SELECT CONNECTION_ID()')->fetchColumn()!==$second->query('SELECT CONNECTION_ID()')->fetchColumn());
+    $backend=static fn(PDO $p)=>new PdoOrganizerBackend(new PdoOrganizerReadStore($p),new PdoOrganizerRsvpWriter($p),new PdoOrganizerContentWriter($p));
+    $a=$backend($db); $b=$backend($second); $scope=$accounts['a']; $other=$accounts['b'];
+    $i=bin2hex(random_bytes(16)); $s=bin2hex(random_bytes(16)); $g=bin2hex(random_bytes(16));
+    $stage='owner-crud';
+    expect($a->editContent(...[...$scope,$i,'invitation','create',0,['capacity'=>3]])==='CREATED');
+    expect($b->editContent(...[...$other,$i,'invitation','update',1,['capacity'=>2]])==='DENIED');
+    expect($b->dashboard($other[0],$scope[1],$scope[2])===null);
+    expect($a->editContent(...[...$scope,$s,'schedule','create',0,['title'=>'Recepción','start'=>'2027-01-01T18:00:00Z','end'=>'2027-01-01T19:00:00Z','visibility'=>'private']])==='CREATED');
+    expect($a->editContent(...[...$scope,$g,'wishlist','create',0,['title'=>'Libro','description'=>'','quantity'=>1,'priority'=>3,'status'=>'desired','visibility'=>'private','link'=>null]])==='CREATED');
+    expect($a->rsvp(...[...$scope,$i,1,'confirmed',2])==='UPDATED');
+    expect($b->rsvp(...[...$scope,$i,1,'declined',0])==='CONFLICT');
+    expect($b->editContent(...[...$scope,$i,'invitation','update',2,['capacity'=>1]])==='LIMIT');
+    $dashboard=$a->dashboard(...$scope); expect($dashboard!==null && $dashboard['rsvp']['confirmed']===2 && $dashboard['invitations'][0]['version']==='2');
+    expect(count($dashboard['schedule']['items'])===1 && count($dashboard['wishlist'])===1);
+    $stage='constraints';
+    MariaDbLab::expectError(fn()=>run($db,'INSERT INTO organizer_invitations (workspace_id,event_id,id,capacity) VALUES (?,?,?,?)',[hex2bin($other[1]),hex2bin($scope[2]),random_bytes(16),1]),1452);
+    $stage='outbox'; $out=new PdoOrganizerOutbox($db); $out2=new PdoOrganizerOutbox($second);
+    $lease=$out->claim(); expect($lease!==null && $lease['eventId']===$scope[2] && $lease['attempt']===1);
+    expect($out2->claim()===null && $out2->eligible($lease['key'],$lease['generation'],$lease['attempt']));
+    // Synthetic acceptance only: no SMTP provider is contacted.
+    expect($out->complete($lease['key'],$lease['generation'],$lease['attempt'],'accepted'));
+    expect(!$out2->complete($lease['key'],$lease['generation'],$lease['attempt'],'accepted'));
+    $stage='revocation'; run($db,'UPDATE sessions SET revoked_at=UTC_TIMESTAMP(6) WHERE token_digest=?',[$scope[0]]);
+    expect($b->dashboard(...$scope)===null && $b->rsvp(...[...$scope,$i,2,'declined',0])==='DENIED');
+    expect($b->editContent(...[...$scope,$s,'schedule','delete',1,[]])==='DENIED');
+    $stage='unlock'; $stmt=$db->prepare('SELECT RELEASE_LOCK(?)'); $stmt->execute([$lock]); expect((int)$stmt->fetchColumn()===1); $held=false;
+    echo "ORGANIZER_DB_LAB_OK; synthetic fixtures retained; no production approval\n";
+} catch (Throwable) {
+    if ($held && $db instanceof PDO) { try { $stmt=$db->prepare('SELECT RELEASE_LOCK(?)'); $stmt->execute([$lock]); } catch (Throwable) {} }
+    fwrite(STDERR,"Organizer DB lab not confirmed at ".$stage."; inspect disposable schema offline, do not retry or deploy\n"); exit(1);
+}
