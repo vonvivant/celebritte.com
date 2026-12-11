@@ -47,6 +47,12 @@ check(end($backend->calls)===[$digest,$w,$e,$i,'inbox','update',9007199254740993
 $delete=['csrf'=>$csrf,'op'=>'delete','version'=>'1'];
 check(post($r,$base,'schedule',$i,$delete)->status===200 && end($backend->calls)[7]===[]);
 foreach (['CREATED'=>200,'UPDATED'=>200,'DELETED'=>200,'DENIED'=>404,'CONFLICT'=>409,'LIMIT'=>409,'unexpected'=>503] as $result=>$status) { $backend->result=$result; check(post($r,$base,'wishlist',$i,$delete)->status===$status); }
+$backend->result='CREATED';
+check(post($r,$base,'invitation',$i,$create+['capacity'=>'10'])->status===200);
+check(end($backend->calls)===[$digest,$w,$e,$i,'invitation','create',0,['capacity'=>10]]);
+check(post($r,$base,'invitation',$i,$create+['capacity'=>'1000001'])->status===400);
+check(post($r,$base,'invitation',$i,$create+['capacity'=>'0'])->status===400);
+check(post($r,$base,'invitation',$i,$create+['capacity'=>'01'])->status===400);
 $before=count($backend->calls);
 foreach ([array_replace($create,['csrf'=>$payload['csrf']])+$schedule,array_replace($create,['csrf'=>'bad'])+$schedule] as $bad) check(post($r,$base,'schedule',$i,$bad)->status===403);
 check(post($r,$base,'schedule',$i,$create+$schedule,1600)->status===403);

@@ -73,4 +73,19 @@ foreach ([[[$owner,$old,$failed],true],[[$owner,$old,$update],false]] as [$queue
     try { (new PdoOrganizerContentWriter($db))->edit(...[...$args,'update',1,$fields]); throw new LogicException('Expected rejection'); }
     catch (RuntimeException $ex) { check($ex->getMessage()==='Content mutation not confirmed; reload before retry' && end($db->log)==='rollback'); }
 }
+$inv=['SELECT version,capacity,confirmed,status FROM organizer_invitations',false,expectParams($keys),0];
+$invOld=$inv; $invOld[1]=['version'=>1,'capacity'=>3,'confirmed'=>0,'status'=>'pending'];
+$final=$invOld; $final[1]['confirmed']=2; $final[1]['status']='confirmed';
+$icount=['SELECT COUNT(*) FROM organizer_invitations',10,expectParams($scope),0];
+$total=['SELECT COALESCE(SUM(capacity),0)',999995,expectParams($scope),0];
+$insert=['INSERT INTO organizer_invitations',false,expectParams([...$keys,5]),1];
+$update=['UPDATE organizer_invitations',false,expectParams([5,...$keys,1]),1];
+$delete=['DELETE FROM organizer_invitations',false,expectParams([...$keys,1]),1];
+foreach ([['create',0,['capacity'=>5],[$owner,$inv,$icount,$total,$insert],'CREATED'],['create',0,['capacity'=>6],[$owner,$inv,$icount,$total],'LIMIT'],['update',1,['capacity'=>5],[$owner,$invOld,$total,$update],'UPDATED'],['update',1,['capacity'=>1],[$owner,$final],'LIMIT'],['delete',1,[],[$owner,$final],'CONFLICT'],['delete',1,[],[$owner,$invOld,$delete],'DELETED'],['update',2,['capacity'=>5],[$owner,$invOld],'CONFLICT']] as [$op,$ver,$f,$queue,$expected]) {
+    $db=new MutationPdo($queue); check((new PdoOrganizerContentWriter($db))->edit($d,$w,$e,$i,'invitation',$op,$ver,$f)===$expected && $db->queue===[]);
+}
+foreach ([0,1000001,'1'] as $bad) {
+    try { PdoOrganizerContentWriter::values('invitation',$i,'create',['capacity'=>$bad]); throw new LogicException('Expected rejection'); }
+    catch (InvalidArgumentException $ex) { check(true); }
+}
 echo "$n organizer content writer checks passed\n";

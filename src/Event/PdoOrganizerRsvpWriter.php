@@ -22,7 +22,7 @@ final class PdoOrganizerRsvpWriter
         foreach ([$workspaceId,$eventId,$invitationId] as $id) {
             if (preg_match('/\A[0-9a-f]{32}\z/D',$id)!==1) throw new \InvalidArgumentException('Invalid RSVP scope');
         }
-        if ($expectedVersion<1 || $expectedVersion>=PHP_INT_MAX || !self::validResponse(1000000,$status,$confirmed)) {
+        if ($expectedVersion<1 || $expectedVersion>=999999999999999999 || !self::validResponse(1000000,$status,$confirmed)) {
             throw new \InvalidArgumentException('Invalid RSVP update');
         }
         if ($this->pdo->inTransaction()) throw new \LogicException('Independent write transaction required');

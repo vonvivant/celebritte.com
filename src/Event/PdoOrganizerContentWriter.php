@@ -17,7 +17,7 @@ final class PdoOrganizerContentWriter
     /** Validate explicit fields and reuse the same domain rules as the dashboard. */
     public static function values(string $kind,string $id,string $operation,array $fields): array
     {
-        if (!in_array($kind,['schedule','wishlist','inbox'],true) || !in_array($operation,['create','update','delete'],true)
+        if (!in_array($kind,['schedule','wishlist','inbox','invitation'],true) || !in_array($operation,['create','update','delete'],true)
             || ($kind==='inbox' && $operation!=='update')) throw new \InvalidArgumentException('Unsupported content mutation');
         if ($operation==='delete') {
             if ($fields!==[]) throw new \InvalidArgumentException('Unexpected delete fields');
@@ -27,8 +27,13 @@ final class PdoOrganizerContentWriter
             'schedule'=>['title','start','end','visibility'],
             'wishlist'=>['title','description','quantity','priority','status','visibility','link'],
             'inbox'=>['moderation','read','archived'],
+            'invitation'=>['capacity'],
         };
         if (count($fields)!==count($expected) || array_diff($expected,array_keys($fields))) throw new \InvalidArgumentException('Unexpected content fields');
+        if ($kind==='invitation') {
+            if (!is_int($fields['capacity']) || $fields['capacity']<1 || $fields['capacity']>1000000) throw new \InvalidArgumentException('Invalid invitation capacity');
+            return [$fields['capacity']];
+        }
         if ($kind==='schedule') {
             $row=EventSchedule::inspect([['id'=>$id]+$fields])['items'][0];
             // MariaDB DATETIME starts at year 1000. Values are already canonical UTC.
@@ -55,6 +60,7 @@ final class PdoOrganizerContentWriter
             'schedule'=>['organizer_schedule','title,starts_at,ends_at,visibility','title=?,starts_at=?,ends_at=?,visibility=?'],
             'wishlist'=>['organizer_wishlist','title,description,quantity,priority,status,visibility,link','title=?,description=?,quantity=?,priority=?,status=?,visibility=?,link=?'],
             'inbox'=>['organizer_inbox','moderation,is_read,archived','moderation=?,is_read=?,archived=?'],
+            'invitation'=>['organizer_invitations','capacity','capacity=?'],
         };
         if ($this->pdo->inTransaction()) throw new \LogicException('Independent mutation transaction required');
         $scope=[hex2bin($workspace),hex2bin($event)]; $keys=[...$scope,hex2bin($id)];
@@ -63,20 +69,34 @@ final class PdoOrganizerContentWriter
             // Serialize owner mutations on the event and recheck the session under the same locks.
             $authorized=$this->statement("SELECT 1 FROM events e JOIN users u ON u.id=e.owner_user_id JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=u.id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.state='ACTIVE' AND m.role='OWNER' AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') FOR UPDATE",[...$scope,$digest])->fetchColumn();
             if ($authorized!==1 && $authorized!=='1') return $this->finish('DENIED');
-            $old=$this->statement("SELECT version FROM $table WHERE workspace_id=? AND event_id=? AND id=? FOR UPDATE",$keys)->fetchColumn();
+            if ($kind==='invitation') {
+                $stored=$this->statement('SELECT version,capacity,confirmed,status FROM organizer_invitations WHERE workspace_id=? AND event_id=? AND id=? FOR UPDATE',$keys)->fetch(\PDO::FETCH_ASSOC);
+                $old=$stored===false?false:$stored['version'];
+                if ($stored!==false) {
+                    $capacity=self::integer($stored['capacity'],1000000); $confirmed=self::integer($stored['confirmed'],1000000);
+                    if ($capacity<1 || $confirmed>$capacity || !in_array($stored['status'],['pending','confirmed','declined'],true)
+                        || ($stored['status']==='confirmed'?$confirmed===0:$confirmed!==0)) throw new \RuntimeException('Invalid invitation state');
+                }
+            } else $old=$this->statement("SELECT version FROM $table WHERE workspace_id=? AND event_id=? AND id=? FOR UPDATE",$keys)->fetchColumn();
             if ($operation==='create') {
                 if ($old!==false) return $this->finish('CONFLICT');
                 // The event lock serializes supported creators; external writers must obey the same contract.
                 $count=$this->statement("SELECT COUNT(*) FROM $table WHERE workspace_id=? AND event_id=?",$scope)->fetchColumn();
                 if (!is_int($count) && !(is_string($count) && preg_match('/\A[0-9]{1,10}\z/D',$count))) throw new \RuntimeException('Invalid count');
                 if ((int)$count<0) throw new \RuntimeException('Invalid count');
-                if ((int)$count>=500) return $this->finish('LIMIT');
+                if ((int)$count>=($kind==='invitation'?5000:500)) return $this->finish('LIMIT');
+                if ($kind==='invitation' && !$this->fits($scope,$values[0])) return $this->finish('LIMIT');
                 $marks=implode(',',array_fill(0,count($values), '?'));
                 $result=$this->statement("INSERT INTO $table (workspace_id,event_id,id,$columns,version) VALUES (?,?,?,$marks,1)",[...$keys,...$values]);
             } else {
                 if ($old===false) return $this->finish('DENIED');
                 if ((!is_int($old) && !is_string($old)) || !preg_match('/\A[1-9][0-9]{0,17}\z/D',(string)$old)) throw new \RuntimeException('Invalid stored version');
                 if ((string)$old!==(string)$version) return $this->finish('CONFLICT');
+                if ($kind==='invitation') {
+                    // Keep finalized responses; no silent deletion or reduction of confirmed seats.
+                    if ($operation==='delete' && $stored['status']!=='pending') return $this->finish('CONFLICT');
+                    if ($operation==='update' && ($values[0]<$confirmed || !$this->fits($scope,$values[0]-$capacity))) return $this->finish('LIMIT');
+                }
                 $result=$operation==='delete'
                     ?$this->statement("DELETE FROM $table WHERE workspace_id=? AND event_id=? AND id=? AND version=?",[...$keys,$version])
                     :$this->statement("UPDATE $table SET $assignments,version=version+1 WHERE workspace_id=? AND event_id=? AND id=? AND version=?",[...$values,...$keys,$version]);
@@ -88,6 +108,18 @@ final class PdoOrganizerContentWriter
             // A lost commit reply is ambiguous. Reload instead of blindly retrying the mutation.
             throw new \RuntimeException('Content mutation not confirmed; reload before retry');
         }
+    }
+    /** The event row lock serializes capacity changes; total seats match RsvpSummary limits. */
+    private function fits(array $scope,int $delta): bool
+    {
+        $total=self::integer($this->statement('SELECT COALESCE(SUM(capacity),0) FROM organizer_invitations WHERE workspace_id=? AND event_id=?',$scope)->fetchColumn(),1000000);
+        return $total+$delta>=0 && $total+$delta<=1000000;
+    }
+    private static function integer(mixed $value,int $max): int
+    {
+        if (!is_int($value) && !(is_string($value) && preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D',$value))) throw new \RuntimeException('Invalid stored integer');
+        if ((int)$value<0 || (int)$value>$max) throw new \RuntimeException('Invalid stored integer');
+        return (int)$value;
     }
     private function statement(string $sql,#[\SensitiveParameter] array $parameters): \PDOStatement
     {
