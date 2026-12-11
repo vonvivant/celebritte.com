@@ -7,3 +7,7 @@ QA: sintaxis y simulación con los helpers reales (traslado de lámina, espejo, 
 
 ## Estado transversal 0.58.0
 Duplicación y eliminación experimental de copias de ornamentos; ver [65](65-eliminacion-copias.md). Sin nueva validación de producción. NO-GO.
+
+
+## Estado transversal 0.62.0
+Studio experimental: transformaciones, distribución de pivotes, imán grupal y runner; ver 66–69. Sin cambios en el contrato de este documento; QA integral, 38 bases, aprobación artística y gates de lanzamiento pendientes. NO-GO.
