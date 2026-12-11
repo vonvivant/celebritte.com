@@ -1,5 +1,8 @@
 # 57 — Tiradores de transformación
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Herbario, modo explícito Mover ornamentos: selección SVG con contorno, tirador cuadrado para escala uniforme (25–200%) y circular para rotación (±180° normalizada). Shift aproxima la rotación a pasos de 15°. El pivote es el origen de transformación del objeto, no necesariamente el centro geométrico. Se reutiliza conversión inversa de pantalla a SVG, límites del inspector y borrador visual; un gesto confirmado genera una entrada de historial. Cancelación/Escape restaura estado previo. Los tiradores son efímeros y no forman parte de la exportación. El inspector numérico es la alternativa de teclado. No hay escala no uniforme, selección múltiple ni arrastre de otras láminas.
 
 QA ejecutado: sintaxis JS y nueve casos de matemática de escala, límites, rotación positiva/negativa, vuelta angular, Shift, radio nulo y desplazamiento. `tests/studio_botanical_handles.py` preparado, no ejecutado. Verificar recorte de tiradores, gestos reales, espejo derecho, tamaño de objetivo táctil, cancelación, foco y paridad tarjeta/micrositio. No se ejecutó PHP ni QA integrado; no hay aprobación comercial. NO-GO.

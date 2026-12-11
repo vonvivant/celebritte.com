@@ -1,5 +1,8 @@
 # 52 — Ilustraciones vectoriales originales
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Versión 0.45.0. Cuatro estudios gráficos originales creados mediante geometría fija SVG DOM en studio/pilot.html. Pétalos de seda: cuatro rosas, pétalos de cuatro capas y trazos finos. Noir doré: abanico, rayos escalonados y rombo. Luna de cristal: creciente, constelación y prismas facetados. Pasaporte al sí: atlas ficticio, curvas, ruta y rosa de los vientos. Se conserva el atlas botánico 0.44 con sus capas y colores, sin superponerle una segunda lámina; otros siete pilotos mantienen sus motivos anteriores.
 
 ## Edición
@@ -71,3 +74,7 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+
+## Nuevas láminas
+Grabado costero de Villa Limone y encaje/pliegues de Atelier marfil: originales, 55 wrappers nuevos, reutilizados por el renderer. Prueba aislada de SVG, no certificación de diseño premium.

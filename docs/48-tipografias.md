@@ -1,5 +1,8 @@
 # 48 — Catálogo tipográfico
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Objetivo ampliado por pedido del usuario: todas las familias abiertas publicadas en el inventario Fontsource, no fuentes comerciales sin autorización. Snapshot 2.192 IDs, blob `cf0aec32ece39c5120f0755f08a16669aaa7058f`, 2.183 estáticas y nueve sólo variables. No equivale a 2.192 fuentes instaladas o revisadas. Incluye escrituras no latinas; cobertura y disponibilidad por idioma se deben comprobar. Las 16 pilas locales no garantizan una cara instalada. No distribuir fuentes propietarias.
 
 ## Provisionamiento de laboratorio

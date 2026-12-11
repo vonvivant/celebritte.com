@@ -1,5 +1,8 @@
 # 55 — Inspector individual de objetos vectoriales
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Versión 0.48.0. Once láminas comparten un inspector de objetos raíz, con identificadores deterministas estilo:índice. Inventario: floral 10, noir 25, fairytale 25, travel 25, editorial 22, postal 2, cinema 18, kids 14, gaming 5, grace 11, forum 62; total 219. Se preservan 54 objetos botánicos de 0.47. Total 273 unidades seleccionables, no 273 nodos internos. Un objeto puede ser una agrupación completa, p. ej. una rosa o una postal. El orden de las llamadas de dibujo define el ID; cambios futuros de geometría requieren preservar o migrar IDs. No hay importación de borradores ni persistencia productiva.
 
 ## Edición
@@ -61,3 +64,7 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+
+## Inventario vigente
+A los 219 wrappers de once láminas y 54 botánicos del inventario anterior se añaden 55 nuevos: 274 vectoriales y 328 totales estimados. 13 láminas y atlas; no se cuentan copias ni nodos internos. QA integrado pendiente.

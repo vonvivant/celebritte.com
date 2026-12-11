@@ -1,5 +1,8 @@
 # 50 — Fotografía y encuadre
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Versión 0.42.0. Los 12 pilotos reutilizan la misma foto local de portada en micrositio y tarjeta. Se puede ocultar exclusivamente en tarjeta, elegir marco automático por composición, arco, óvalo, rectangular o circular, ajuste recortar/completa y posición horizontal y vertical en cinco pasos por eje. Los cinco campos nuevos forman parte del estado local y exportación JSON existente; el historial de edición conserva estos valores. No se cambia el esquema de producción ni se implementa importación.
 
 ## Seguridad y alcance

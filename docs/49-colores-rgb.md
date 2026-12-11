@@ -1,5 +1,8 @@
 # 49 — Paleta RGB y colores recientes
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Regla de producto: todos los controles de color del editor deben reutilizar el mismo selector RGB/HEX/nativo y sugerir los últimos 30 colores elegidos. En el Studio actual cubre fondo, texto, acento y tarjetas, para los 12 pilotos y tres niveles. Los valores se normalizan a #RRGGBB, los duplicados pasan al primer lugar y el 31.º desplaza el más antiguo. Sólo elecciones explícitas; no registrar defaults, render, undo/redo ni cambios de plantilla. Borrar historial no cambia el diseño.
 
 Persistencia: localStorage por origen/perfil de navegador, clave versionada `celebritte.studio.colors.v1`; lista de valores exclusivamente, sin datos de evento. Ante acceso bloqueado, cuota o JSON inválido se usa memoria de sesión. No se garantiza persistencia en file://, navegación privada ni entre dispositivos. Futuro editor autenticado: aislar por cuenta y definir sincronización y borrado; el historial no se exporta con el evento. El picker no acepta CSS arbitrario.

@@ -1,4 +1,7 @@
-# 53 — Colección vectorial de doce pilotos
+# 53 — Colección vectorial de pilotos
+
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
 
 Versión 0.46.0. Siete estudios gráficos originales adicionales, mediante DOM SVG fijo:
 
@@ -80,3 +83,7 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+
+## Incremento vigente: 14 pilotos
+Villa Limone y Atelier marfil añaden dos láminas originales (32 y 23 objetos raíz) a las once anteriores; total 13 láminas más atlas botánico. Prueba Chromium aislada a 320/1100px, sin QA integrado. Ver 70.
