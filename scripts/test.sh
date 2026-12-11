@@ -19,6 +19,7 @@ php tests/identity_http.php
 php tests/identity_form.php
 php tests/identity_router.php
 php tests/goal_progress.php
+php tests/rsvp_summary.php
 php tests/identity_config.php
 php tests/identity_bootstrap.php
 php tests/identity_provision.php
