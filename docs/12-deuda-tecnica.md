@@ -448,7 +448,7 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-005,006,040 | Grants invitados, HTTP/media y metadata: pruebas A/B, cache/revocation y SSR pendientes. |
 | DT-007,009,020,022 | Billing/admin, mercados, precios, vigencias, derechos y sandbox pendientes. |
 | DT-008 | BackupEnvelope/CLI V1 y V2 streaming hasta 1 GiB con restore a archivo nuevo, 240 checks sintéticos reejecutados; faltan snapshot integral, almacenamiento externo, retención, restore MariaDB real, RPO/RTO y aceptación PHP 8.5. [71](71-backup-artefactos.md). |
-| DT-010,013,014,041 | Studio: 16 pilotos, 34 por implementar, cero aprobadas; 325 wrappers vectoriales recontados y 54 botánicos históricos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
+| DT-010,013,014,041 | Studio: 18 pilotos, 32 por implementar, cero aprobadas; 388 wrappers vectoriales recontados y 54 botánicos históricos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
 | DT-011,042 | Remember, outbox de invitaciones, SMTP/ICS y consentimiento pendientes. |
 | DT-012 | SEO/GEO y CMS, privados excluidos, contenidos y auditoría pendientes. |
 | DT-015 | Mapas/música/LookBook/calendario integrados y licencias pendientes. |
@@ -484,3 +484,5 @@ DT-058: borrador 003 y adaptador PDO con opt-in, vínculo a verificación actual
 
 
 DT-058: ensamblaje CLI, configuración privada, deshabilitación explícita, mutex y cuota durable previa a claim implementados. 51 comprobaciones PHP 8.4.24 de configuración, permisos/enlaces, exclusión mutua, redacción, cuota previa a claim y persistencia de presupuesto en archivos reales; blobs nuevos y dependencias FixedWindow/FileRateLimitStore cotejados. Lint de los tres PHP y rechazo CLI sin argumentos exit 2. No ejecución del worker contra DB o SMTP externo, ni aceptación 8.5. Faltan aceptación de DB/SMTP, grants, carga, retención y alertas, cron e invalidación transaccional de identidad/propiedad. [75](75-worker-cli.md).
+
+DT-010/013/014/041: Carta de obsidiana (20 wrappers) y Meridiano (43) incorporan arte original, perfiles, paletas, composición y movimientos propios, compartidos por tarjeta/micrositio. Los fragmentos exactos se verificaron en Chromium aislado a 320/1100 px (cuatro casos); la factory de 17 láminas pasó 10.115 aserciones estructurales en V8 con DOM simulado, 388 wrappers recontados. JavaScript completo compilado. 18 pilotos, 32 por implementar, cero aprobados. Gate artístico, contraste, licencias y QA integral pendientes. Duplicar una sección ahora revalida el presupuesto agregado de imágenes antes de modificar historial, IDs o estado. Ocho casos en V8 con cabeceras PNG sintéticas (límite, referencia extraña, sección sin imagen, datos inválidos y ausencia de mutación). Regresión Chromium con PNG reales preparada, no ejecutada en esta intervención. No cerrar registros.

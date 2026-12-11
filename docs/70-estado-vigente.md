@@ -4,7 +4,7 @@
 
 ## Inventario y entrega
 
-- Catálogo: 50 conceptos, 16 pilotos codificados, 34 por implementar, 0 aprobaciones comerciales. 48 presentaciones objetivo de piloto (tres niveles por base, no 48 bases). 325 objetos raíz vectoriales recontados en V8 con DOM simulado y 54 botánicos históricos, total estimado 379; 51 nuevos verificados en Chromium aislado.
+- Catálogo: 50 conceptos, 18 pilotos codificados, 32 por implementar, 0 aprobaciones comerciales. 54 presentaciones objetivo de piloto (tres niveles por base, no 54 bases). 388 objetos raíz vectoriales recontados en V8 con DOM simulado y 54 botánicos históricos, total estimado 442; 63 nuevos verificados en Chromium aislado.
 - Villa Limone (32 objetos): grabado costero, postigos, villas, cítricos y mayólica. Atelier marfil (23): pliegues de seda, encaje, medallón y ornamento de cinta; no edición de nodos internos ni iniciales textuales personalizadas. Dos perfiles de CSS, tipografía, tarjeta/micrositio y movimiento, con ocho bloques demo cada uno. Sin licencia externa añadida. Revisión humana, contraste, integración, recursos finales y gate 27/30 pendientes.
 - Studio: duplicación aplica traslación común ±8 o máximo legal menor, reflejo visual correcto, sin deformar selección por clamping individual. Puede coincidir un eje si no existe desplazamiento común. Rechaza bloqueados/offset inválido. Copias, borrado, escala, giro, alineación y guías experimentales; importación JSON local v1 implementada; tiradores grupales, jerarquía, persistencia, exportación final y QA integral pendientes.
 - Organizador: CRUD privado de agenda/wishlist, moderación de bandeja, invitaciones/cupos y RSVP, con sesión revalidada, lock, CAS y CSRF separado; UI de laboratorio integrada. Bootstrap PDO preparado; ejercicio DB aislado sin ejecutar. Outbox con fencing, cuarentena y orquestador de lotes; resolver PDO de consentimiento y transporte SMTP TLS de laboratorio; CLI explícito con cuota global y lock, sin aceptación 003, credenciales externas ni cron. [Contrato API](31-panel-organizador.md). 002 sigue borrador, 001 intacto, índice público cerrado.
@@ -24,7 +24,7 @@ Evidencia previa separada: dos nuevos pilotos, 32/23 wrappers SVG, cuatro combin
 |---|---|
 | F0 infraestructura y marca | PHP 8.5 CLI/FPM/cron, extensiones, MariaDB aislada, permisos, TLS/DNS, registro de marca/dominio, rama protegida, backup y restore real (cifrado offline parcial, ver [71](71-backup-artefactos.md)) |
 | F1 identidad | Alta/verify/reset y sesiones persistentes, revocación, MFA, Google/Microsoft OIDC, permisos y pruebas A/B/concurrencia |
-| F2 Studio | 34 bases restantes; 50 aprobadas por revisión humana; QA 16 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
+| F2 Studio | 32 bases restantes; 50 aprobadas por revisión humana; QA 18 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
 | F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, CRUD eventos, metas monetarias y preferencias restantes, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
 | F4 billing/admin | Sandbox Mercado Pago, precios/versiones, derechos gratuitos, expiración, conciliación, reembolso, roles y auditoría |
 | F5 integraciones | Validación SQL real de leases y fencing del outbox, worker, consentimiento 003 y transporte SMTP de proveedor, Remember, calendario/QR/PDF, mapas, música/LookBook, CMS/SEO, ES/EN/PT |
@@ -82,3 +82,11 @@ Borrador 003 separado, opt-in explícito vinculado a propietario/correo verifica
 ## Incremento: ensamblaje CLI del worker
 
 51 comprobaciones PHP 8.4.24 de configuración, permisos/enlaces, exclusión mutua, redacción, cuota previa a claim y persistencia de presupuesto en archivos reales; blobs nuevos y dependencias FixedWindow/FileRateLimitStore cotejados. Lint de los tres PHP y rechazo CLI sin argumentos exit 2. No ejecución del worker contra DB o SMTP externo, ni aceptación 8.5. DT-058 abierto. [75](75-worker-cli.md).
+
+## Incremento: Studio
+
+Carta de obsidiana (20 wrappers) y Meridiano (43) incorporan arte original, perfiles, paletas, composición y movimientos propios, compartidos por tarjeta/micrositio. Los fragmentos exactos se verificaron en Chromium aislado a 320/1100 px (cuatro casos); la factory de 17 láminas pasó 10.115 aserciones estructurales en V8 con DOM simulado, 388 wrappers recontados. JavaScript completo compilado. 18 pilotos, 32 por implementar, cero aprobados. Gate artístico, contraste, licencias y QA integral pendientes.
+
+Duplicar una sección ahora revalida el presupuesto agregado de imágenes antes de modificar historial, IDs o estado. Ocho casos en V8 con cabeceras PNG sintéticas (límite, referencia extraña, sección sin imagen, datos inválidos y ausencia de mutación). Regresión Chromium con PNG reales preparada, no ejecutada en esta intervención.
+
+Producción NO-GO. Inventario exhaustivo semántico y aceptación integral todavía pendientes.

@@ -164,4 +164,4 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 
 ## Inventario vigente
-16 pilotos de 50: Grulla de papel y Estancia del sur se suman a los 14 anteriores; 34 pendientes, cero aprobados. El JSON y [70](70-estado-vigente.md) prevalecen. Pruebas aisladas de arte y factory, no QA integral.
+18 pilotos de 50: Carta de obsidiana y Meridiano se suman a los 16 anteriores; 32 pendientes, cero aprobados. El JSON y [70](70-estado-vigente.md) prevalecen. Pruebas aisladas de arte y factory, no QA integral.

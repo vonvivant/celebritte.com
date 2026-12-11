@@ -89,6 +89,10 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 Villa Limone y Atelier marfil añaden dos láminas originales (32 y 23 objetos raíz) a las once anteriores; total 13 láminas más atlas botánico. Prueba Chromium aislada a 320/1100px, sin QA integrado. Ver 70.
 
 
-## Incremento vigente: 16 pilotos
+## Incremento anterior: 16 pilotos
 
 Grulla de papel (origami, 22) y Estancia del sur (estancia, 29). Quince láminas y atlas botánico, cada lámina original compartida por tarjeta/micrositio. 325 wrappers vectoriales recontados en la factory V8 y 51 nuevos probados en Chromium aislado. Sin aceptación integral.
+
+## Incremento vigente: 18 pilotos
+
+Carta de obsidiana (20 wrappers) y Meridiano (43) incorporan arte original, perfiles, paletas, composición y movimientos propios, compartidos por tarjeta/micrositio. Los fragmentos exactos se verificaron en Chromium aislado a 320/1100 px (cuatro casos); la factory de 17 láminas pasó 10.115 aserciones estructurales en V8 con DOM simulado, 388 wrappers recontados. JavaScript completo compilado. 18 pilotos, 32 por implementar, cero aprobados. Gate artístico, contraste, licencias y QA integral pendientes.

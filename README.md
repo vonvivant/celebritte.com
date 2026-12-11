@@ -342,7 +342,7 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 
 ## Estado actual y ejecución
-[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 16/50 pilotos, 34 pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. El SQL del organizador es sólo borrador en database/drafts. Producción NO-GO.
+[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 18/50 pilotos, 32 pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. El SQL del organizador es sólo borrador en database/drafts. Producción NO-GO.
 
 ### Organizador: laboratorio integrado
 

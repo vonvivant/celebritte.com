@@ -22,3 +22,7 @@ La selección temporal, modo tarjeta y gestos no forman parte del documento. El 
 62 comprobaciones del esquema ejecutadas en V8 con factories reales y DOM simulado (16 round-trips base, capas y rechazos); 12 comprobaciones de imágenes y ocho de transacción asíncrona en Chromium aislado con adaptador simulado para la UI. JavaScript completo compilado. Regresión de navegador integral preparada, no ejecutada. No aceptación del esquema de servidor ni persistencia.
 
 Ejecutar lógica con `python3 tests/studio_import.py`, navegador aislado con `python3 tests/studio_import_isolated.py` (Pillow y Playwright) e integración con `python3 tests/studio_import_browser.py`. Runner `bash scripts/test-studio.sh --browser`. Usar Chrome/Chromium local. Gates restantes en [70](70-estado-vigente.md); deuda [12](12-deuda-tecnica.md).
+
+## Duplicación de bloques
+
+Duplicar una sección ahora revalida el presupuesto agregado de imágenes antes de modificar historial, IDs o estado. Ocho casos en V8 con cabeceras PNG sintéticas (límite, referencia extraña, sección sin imagen, datos inválidos y ausencia de mutación). Regresión Chromium con PNG reales preparada, no ejecutada en esta intervención.

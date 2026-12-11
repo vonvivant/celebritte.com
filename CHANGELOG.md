@@ -401,3 +401,8 @@ Añadidos OutboxPolicy, borrador SQL 002, lectura PDO y escritura RSVP atómica 
 - Revalidación de sesión dentro de lectura y escritura SQL; versiones decimales sin pérdida de precisión.
 - API privada, CSRF, cuotas y emisión HTTP; dashboard de laboratorio y edición RSVP con conflicto y revocación.
 - Regresión consolidada: 250 checks PHP 8.4.24, siete shell, 49 lógicos Studio, 13 láminas estáticas y recorrido loopback con Chromium sin red. Sin certificación PHP 8.5, DB real, SMTP ni producción. [Evidencia y pendientes](docs/70-estado-vigente.md).
+
+### Studio: catálogo y cuota de duplicación
+
+- Carta de obsidiana (20 wrappers) y Meridiano (43) incorporan arte original, perfiles, paletas, composición y movimientos propios, compartidos por tarjeta/micrositio. Los fragmentos exactos se verificaron en Chromium aislado a 320/1100 px (cuatro casos); la factory de 17 láminas pasó 10.115 aserciones estructurales en V8 con DOM simulado, 388 wrappers recontados. JavaScript completo compilado. 18 pilotos, 32 por implementar, cero aprobados. Gate artístico, contraste, licencias y QA integral pendientes.
+- Duplicar una sección ahora revalida el presupuesto agregado de imágenes antes de modificar historial, IDs o estado. Ocho casos en V8 con cabeceras PNG sintéticas (límite, referencia extraña, sección sin imagen, datos inválidos y ausencia de mutación). Regresión Chromium con PNG reales preparada, no ejecutada en esta intervención.

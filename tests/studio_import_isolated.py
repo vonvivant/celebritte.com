@@ -36,6 +36,10 @@ with sync_playwright() as p:
     assert page.evaluate('v=>{try{projectImages({image:v,blocks:[{image:v},{image:v}]});return false}catch{return true}}',image('PNG',(4000,3000)))
     count+=1
     assert count==12
+    # Duplication is rejected before edit history or serial counters can change.
+    page.add_script_tag(content="let state;")
+    result=page.evaluate("""v=>{let checks=0;const check=x=>{if(!x)throw Error('duplication '+checks);checks++},block={image:v.big};state={image:v.big,blocks:[block]};const before=JSON.stringify(state);check(!canDuplicateBlock(block));check(JSON.stringify(state)===before);state.image='';check(canDuplicateBlock(block));state.image=v.small;check(canDuplicateBlock(block));check(!canDuplicateBlock({image:v.big}));state.blocks=Array.from({length:16},()=>({image:''}));check(!canDuplicateBlock(state.blocks[0]));state={image:'',blocks:[{image:'invalid'}]};check(!canDuplicateBlock(state.blocks[0]));state={image:'',blocks:[{image:''}]};check(canDuplicateBlock(state.blocks[0]));return checks}""",{'big':image('PNG',(4000,3000)),'small':image('PNG',(2000,2000))})
+    assert result==8
     page.close()
     page=b.new_page()
     page.set_content('<body></body>')
@@ -44,4 +48,4 @@ with sync_playwright() as p:
     result=page.evaluate("""async()=>{let checks=0;const check=x=>{if(!x)throw Error('check '+checks);checks++},file=id=>new File([JSON.stringify({id})],'project.json');await importProject(file('after'));check(state.id==='after');check(history.length===1&&history[0].id==='before');check(serial===9);await importProject(new File(['{}'],'bad.json'));check(state.id==='after'&&history.length===1);await importProject(new File(['{'],'bad.json'));check(state.id==='after');failRender=true;await importProject(file('rollback'));check(state.id==='after'&&history.length===1);let resolve;const pending=importProject({size:10,arrayBuffer:()=>new Promise(r=>resolve=r)});projectRevision++;resolve(await file('stale').arrayBuffer());await pending;check(state.id==='after');let release;const first=importProject({size:10,arrayBuffer:()=>new Promise(r=>release=r)});await importProject(file('newest'));release(await file('older').arrayBuffer());await first;check(state.id==='newest');return checks}""")
     assert result==8
     b.close()
-print('Chromium isolated import: 12 image + 8 transaction assertions passed')
+print('Chromium isolated import: 12 image + 8 duplication + 8 transaction assertions passed')
