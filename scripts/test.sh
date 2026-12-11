@@ -32,6 +32,7 @@ find src tests scripts public -type f -name '*.php' -print0 | xargs -0 -r -n1 "$
 "$PHP_BIN" tests/organizer_access.php
 "$PHP_BIN" tests/organizer_dashboard.php
 "$PHP_BIN" tests/organizer_read_store.php
+"$PHP_BIN" tests/organizer_rsvp_writer.php
 "$PHP_BIN" tests/identity_config.php
 "$PHP_BIN" tests/identity_bootstrap.php
 "$PHP_BIN" tests/identity_provision.php
