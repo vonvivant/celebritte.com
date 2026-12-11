@@ -442,9 +442,9 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | IDs | Estado vigente y siguiente evidencia |
 |---|---|
 | DT-001 | Remoto actualizado sin force; verificar política de protección, integración y revisión. |
-| DT-002,017,027 | PHP 8.5 obligatorio; runner integral listo, falta intérprete/extensiones, FPM/cron, MariaDB y hosting. |
+| DT-002,017,027 | PHP 8.5 obligatorio; runner estricto E_ALL y constante Pdo\\Mysql incorporados, siete checks shell. Faltan intérprete/extensiones, ejecución integral, FPM/cron, MariaDB y hosting. |
 | DT-003,019,024–026,031,033–039,043–056,060–061 | Identidad parcial; completar login/alta/verify/reset, cuotas, MFA/OIDC, sesiones, HTTP, secretos, revocación y pruebas reales. |
-| DT-004,023,028–030,032 | Borrador 002, read/write adaptadores experimentales; 001 no modificado. Aceptar migraciones, permisos, scope, locks y concurrencia reales. |
+| DT-004,023,028–030,032 | Borrador 002, lectura/escritura con sesión activa revalidada en SQL; pruebas PDO simuladas. 001 no modificado. Aceptar migraciones, permisos, scope, locks y concurrencia reales. |
 | DT-005,006,040 | Grants invitados, HTTP/media y metadata: pruebas A/B, cache/revocation y SSR pendientes. |
 | DT-007,009,020,022 | Billing/admin, mercados, precios, vigencias, derechos y sandbox pendientes. |
 | DT-008 | Backup y restore real pendientes. |
@@ -455,16 +455,14 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-016 | Legal, retención, incidentes y borrado comprobado pendientes. |
 | DT-018 | ES/EN/PT integral pendiente. |
 | DT-021 | Marca/dominio/TLS y registro comprobados pendientes. |
-| DT-057,058,059 | Nuevos borrador 002, lectura PDO, escritura RSVP/outbox y política reintento: 50 checks PHP con dobles/puro. Falta MariaDB real, CRUD, concurrencia, permisos de colaboradores/invitados, leases/fencing, SMTP/UI. |
+| DT-057,058,059 | API/GUI RSVP de laboratorio con sesión, CSRF, cuota y versión; outbox claim/fencing/cuarentena implementados. 250 checks PHP y recorrido loopback con Chromium sin red. Faltan MariaDB real, ensamblado de producción, CRUD agenda/wishlist/bandeja, permisos colaboradores/invitados, worker/SMTP, preferencias y aislamiento/concurrencia. |
 
 La tabla cubre 001–061. No se agrega ni cierra un ID por duplicar tareas; el estado detallado de evidencia está en [70](70-estado-vigente.md).
 
-### Cierre de sincronización — 2026-12-10
+### Evidencia y cobertura actuales
 
-Se preservaron los tres commits concurrentes posteriores a `0c1e89f`: runner PHP estricto (E_ALL y rechazo de diagnósticos), constante de driver `Pdo\\Mysql`, adaptador experimental de outbox con lease/generación, confirmación y cuarentena, y revalidación de sesión activa dentro de las transacciones de lectura y RSVP. El borrador 002 sigue fuera de migraciones activas. Las pruebas anteriores de lectura/RSVP corresponden a las versiones previas a estos cambios; las nuevas revisiones requieren reejecución. No se certificó PHP 8.5 ni MariaDB ni envío SMTP. NO-GO.
+PHP CLI 8.4.24, E_ALL y rechazo de diagnósticos: 12 suites del organizador, 250 comprobaciones aprobadas: agenda 14, bandeja 18, intención 15, acceso 18, dashboard 23, RSVP 15, wishlist 20, lectura PDO 17, escritura RSVP 19, política de outbox 18, adaptador de outbox 28 y router 45. Siete checks shell del runner estricto; lint PHP de las copias locales. 35 blobs de código/pruebas/runner/UI idénticos a 6f65dc8. Loopback PHP + http.client y Chromium sin red con puente de pruebas: GET, RSVP, versión decimal >2^53, conflicto 409 sin sobreescritura, texto literal, revocación sintética, agenda/wishlist, 320px, sin peticiones externas. El entorno impide navegación directa Chromium; no equivale a navegador real conectado por TLS ni a MariaDB. Studio: compilación del script completo en V8; 49 comprobaciones de seis suites lógicas con funciones y aserciones extraídas (15/10/7/6/7/4); 13 láminas pasaron la fábrica SVG estática con DOM simulado corregido. Sin ejecución integral de scripts/test-all.sh bajo PHP 8.5.
 
+Barrido acumulado: inventario de 159 archivos de código/scripts (152 del barrido precedente más siete nuevos; se revisaron los 14 archivos de código modificados/añadidos desde bcdb24e). Se inspeccionaron tamaño, referencias al estado central y encabezados de los 73 Markdown vigentes; los contratos afectados se actualizaron específicamente, sin reescribir hitos históricos. No equivale a una auditoría semántica exhaustiva de cada comentario ni de cada párrafo.
 
-### Barrido de comentarios y referencias
-
-Se recuperaron los 148 archivos de código y scripts del árbol `0c1e89f` (PHP, Python, shell, HTML, SQL y .htaccess) y se revisaron los 12 archivos cambiados en los tres commits concurrentes hasta `bcdb24e`. Cobertura del inventario: 152 archivos distintos vigentes. Búsqueda textual de TODO/FIXME/XXX/HACK, PHP 8.4, PHP_VERSION_ID y referencias obsoletas a 12 pilotos, 11 láminas, 310 diseños y 38 pendientes. Tres coincidencias legítimas de PHP_VERSION_ID en preflight, PhpRuntime y su test; ninguna coincidencia nueva en los 12 archivos. No constituye una revisión semántica manual de cada comentario ni una prueba funcional. Mantener los 61 ítems de deuda abiertos hasta evidencia de cierre.
-
+Los 61 ítems siguen abiertos; no se cierra un gate por una implementación parcial o una prueba con dobles.

@@ -344,7 +344,6 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 ## Estado actual y ejecución
 [Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 14/50 pilotos, 36 pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. El SQL del organizador es sólo borrador en database/drafts. Producción NO-GO.
 
-### Cierre de sincronización — 2026-12-10
+### Organizador: laboratorio integrado
 
-Se preservaron los tres commits concurrentes posteriores a `0c1e89f`: runner PHP estricto (E_ALL y rechazo de diagnósticos), constante de driver `Pdo\\Mysql`, adaptador experimental de outbox con lease/generación, confirmación y cuarentena, y revalidación de sesión activa dentro de las transacciones de lectura y RSVP. El borrador 002 sigue fuera de migraciones activas. Las pruebas anteriores de lectura/RSVP corresponden a las versiones previas a estos cambios; las nuevas revisiones requieren reejecución. No se certificó PHP 8.5 ni MariaDB ni envío SMTP. NO-GO.
-
+La API privada GET/POST y `studio/organizer.html` permiten consultar métricas, agenda, regalos y mensajes y cambiar RSVP en datos sintéticos. Se prueban CSRF, sesión, versión exacta, cuotas, conflicto y revocación. El adaptador de outbox usa lease/fencing y cuarentena; sin SMTP ni MariaDB real. 250 checks PHP y siete checks del runner estricto, además del recorrido loopback y 49 comprobaciones lógicas Studio. PHP 8.5 obligatorio, evidencia local únicamente bajo 8.4.24. Consulte [contrato](docs/31-panel-organizador.md) y [gates](docs/70-estado-vigente.md). No desplegar.
