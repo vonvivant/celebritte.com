@@ -4,7 +4,7 @@
 
 ## Inventario y entrega
 
-- Catálogo: 50 conceptos, 14 pilotos codificados, 36 por implementar, 0 aprobaciones comerciales. 42 presentaciones objetivo de piloto (tres niveles por base, no 42 bases). 328 objetos raíz originales seleccionables: 54 botánicos y 274 vectoriales; las 55 unidades nuevas se contaron en Chromium aislado. El total restante de 273 es evidencia de inventario anterior, no recontado en este incremento.
+- Catálogo: 50 conceptos, 16 pilotos codificados, 34 por implementar, 0 aprobaciones comerciales. 48 presentaciones objetivo de piloto (tres niveles por base, no 48 bases). 325 objetos raíz vectoriales recontados en V8 con DOM simulado y 54 botánicos históricos, total estimado 379; 51 nuevos verificados en Chromium aislado.
 - Villa Limone (32 objetos): grabado costero, postigos, villas, cítricos y mayólica. Atelier marfil (23): pliegues de seda, encaje, medallón y ornamento de cinta; no edición de nodos internos ni iniciales textuales personalizadas. Dos perfiles de CSS, tipografía, tarjeta/micrositio y movimiento, con ocho bloques demo cada uno. Sin licencia externa añadida. Revisión humana, contraste, integración, recursos finales y gate 27/30 pendientes.
 - Studio: duplicación aplica traslación común ±8 o máximo legal menor, reflejo visual correcto, sin deformar selección por clamping individual. Puede coincidir un eje si no existe desplazamiento común. Rechaza bloqueados/offset inválido. Copias, borrado, escala, giro, alineación y guías experimentales; tiradores grupales, jerarquía, importación/persistencia, exportación y QA integral pendientes.
 - Organizador: CRUD privado de agenda/wishlist, moderación de bandeja, invitaciones/cupos y RSVP, con sesión revalidada, lock, CAS y CSRF separado; UI de laboratorio integrada. Bootstrap PDO preparado; ejercicio DB aislado sin ejecutar. Outbox con fencing y cuarentena; sin worker/SMTP. [Contrato API](31-panel-organizador.md). 002 sigue borrador, 001 intacto, índice público cerrado.
@@ -24,7 +24,7 @@ Evidencia previa separada: dos nuevos pilotos, 32/23 wrappers SVG, cuatro combin
 |---|---|
 | F0 infraestructura y marca | PHP 8.5 CLI/FPM/cron, extensiones, MariaDB aislada, permisos, TLS/DNS, registro de marca/dominio, rama protegida, backup y restore real (cifrado offline parcial, ver [71](71-backup-artefactos.md)) |
 | F1 identidad | Alta/verify/reset y sesiones persistentes, revocación, MFA, Google/Microsoft OIDC, permisos y pruebas A/B/concurrencia |
-| F2 Studio | 36 bases restantes; 50 aprobadas por revisión humana; QA 14 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
+| F2 Studio | 34 bases restantes; 50 aprobadas por revisión humana; QA 16 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
 | F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, CRUD eventos, metas monetarias y preferencias restantes, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
 | F4 billing/admin | Sandbox Mercado Pago, precios/versiones, derechos gratuitos, expiración, conciliación, reembolso, roles y auditoría |
 | F5 integraciones | Validación SQL real de leases y fencing del outbox, worker y preferencias, SMTP, Remember, calendario/QR/PDF, mapas, música/LookBook, CMS/SEO, ES/EN/PT |
@@ -46,8 +46,15 @@ DT-008: herramienta CLI con Sodium y límite de 16 MiB, verificación y restore 
 
 GET devuelve `settings` con `guestTarget` (null o entero 1–1000000), `shareWishes` (booleano) y `version` decimal como cadena; sin fila, null/false/"0". POST `/organizer/{workspace}/{event}/settings/{event}` exige el mismo ID de evento en ambos segmentos, `csrf` de contenido, `op=create|update`, `version` decimal (0 para crear, positiva para actualizar, máximo reservado), `guestTarget` vacío o entero positivo, `shareWishes=0|1`. No admite delete. Revalida sesión y membresía OWNER dentro de transacción, serializa mediante lock de evento y CAS; 409 ante conflicto. La preferencia de compartir deseos aprobados no concede acceso a invitados ni publica contenido.
 
-PHP 8.4.24: 191 comprobaciones ejecutadas sobre los blobs exactos de las cinco suites afectadas (settings 41, lectura 23, router contenido 50, dashboard 31, escritor contenido 46); 50 adicionales del backup offline, total 241 de esta intervención. No sumar a las 340 históricas como una única corrida. Sintaxis JS del panel verificada en V8; regresión Chromium ampliada y casos MariaDB preparados, no ejecutados. Sin aceptación PHP 8.5 ni SQL real. La suite de laboratorio DB incorpora los nuevos casos sin ejecutar DDL. Catálogo sin cambios: 14/50 pilotos, 36 pendientes, cero aprobados. Los 61 ítems de deuda siguen abiertos. Producción NO-GO.
+PHP 8.4.24: 191 comprobaciones ejecutadas sobre los blobs exactos de las cinco suites afectadas (settings 41, lectura 23, router contenido 50, dashboard 31, escritor contenido 46); 50 adicionales del backup offline, total 241 de esta intervención. No sumar a las 340 históricas como una única corrida. Sintaxis JS del panel verificada en V8; regresión Chromium ampliada y casos MariaDB preparados, no ejecutados. Sin aceptación PHP 8.5 ni SQL real. La suite de laboratorio DB incorpora los nuevos casos sin ejecutar DDL. En aquel incremento, catálogo sin cambios: 14/50 pilotos, 36 pendientes, cero aprobados. Los 61 ítems de deuda siguen abiertos. Producción NO-GO.
 
 ## Incremento: orquestación del outbox
 
 OrganizerOutboxWorker integra el contrato de leases de PdoOrganizerOutbox con resolución de destinatario/consentimiento y transporte explícitos. Lote 1–100, cuarentena previa, doble control de elegibilidad, cuatro resultados de transporte, supresión, detención ante completion incierto y contadores sin PII. Mensajes mínimos ES/EN/PT para cuatro tipos. 81 comprobaciones ejecutadas en PHP 8.4.24 con dobles y blobs cotejados; sin SMTP, resolver persistente, cron, MariaDB ni aceptación 8.5. No activar envío; DT-058 abierto. [Contrato](72-worker-outbox.md).
+
+
+## Incremento: Grulla de papel y Estancia del sur
+
+Grulla de papel (22 wrappers SVG) y Estancia del sur (29): fragmentos exactos cotejados, Chromium aislado a 320/1100 px, límites geométricos y unicidad de IDs. Factory real de 15 láminas ejecutada en V8 con DOM simulado: 7076 aserciones de estructura/atributos/transformación/determinismo, 325 wrappers vectoriales recontados; 54 botánicos son evidencia histórica (379 total estimado). JavaScript completo compilado; inventario de 50 conceptos, 16 estilos/perfiles y órdenes de ocho bloques únicos, 34 pendientes y 0 aprobados. Regresiones de navegador ampliadas por inventario compartido, no ejecutadas integralmente. Sin gate artístico, contraste integral ni aprobación comercial.
+
+DT-010/013/014/041 siguen abiertos. Producción NO-GO.

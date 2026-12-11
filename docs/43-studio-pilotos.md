@@ -164,4 +164,4 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 
 ## Inventario vigente
-14 pilotos de 50: incorporar Villa Limone y Atelier marfil a los doce anteriores; 36 pendientes, cero aprobados. El catálogo JSON y 70 prevalecen sobre cifras históricas de esta página. Los dos SVG se probaron aislados, no el editor completo.
+16 pilotos de 50: Grulla de papel y Estancia del sur se suman a los 14 anteriores; 34 pendientes, cero aprobados. El JSON y [70](70-estado-vigente.md) prevalecen. Pruebas aisladas de arte y factory, no QA integral.

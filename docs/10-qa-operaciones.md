@@ -269,3 +269,8 @@ PHP 8.4.24: 191 comprobaciones ejecutadas sobre los blobs exactos de las cinco s
 
 
 Worker del outbox: 81 comprobaciones con dobles PHP 8.4.24, incluyendo los 12 pares de locale/tipo, supresión, fallas previas, transporte incierto, fencing y límites. Runner incorpora la suite. Sin prueba de entrega real, simultaneidad o aceptación PHP 8.5. [72](72-worker-outbox.md).
+
+
+## Incremento de catálogo Studio
+
+Grulla de papel (22 wrappers SVG) y Estancia del sur (29): fragmentos exactos cotejados, Chromium aislado a 320/1100 px, límites geométricos y unicidad de IDs. Factory real de 15 láminas ejecutada en V8 con DOM simulado: 7076 aserciones de estructura/atributos/transformación/determinismo, 325 wrappers vectoriales recontados; 54 botánicos son evidencia histórica (379 total estimado). JavaScript completo compilado; inventario de 50 conceptos, 16 estilos/perfiles y órdenes de ocho bloques únicos, 34 pendientes y 0 aprobados. Regresiones de navegador ampliadas por inventario compartido, no ejecutadas integralmente. Sin gate artístico, contraste integral ni aprobación comercial.

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.62.0 — incremento Studio de dos pilotos
+- Grulla de papel y Estancia del sur: arte vectorial, estilos, tarjeta/micrositio, motivos y movimiento propios; 16/50 pilotos, 34 pendientes, 0 aprobados.
+- Inventario compartido para las regresiones Studio y factory estática revalidada. Grulla de papel (22 wrappers SVG) y Estancia del sur (29): fragmentos exactos cotejados, Chromium aislado a 320/1100 px, límites geométricos y unicidad de IDs. Factory real de 15 láminas ejecutada en V8 con DOM simulado: 7076 aserciones de estructura/atributos/transformación/determinismo, 325 wrappers vectoriales recontados; 54 botánicos son evidencia histórica (379 total estimado). JavaScript completo compilado; inventario de 50 conceptos, 16 estilos/perfiles y órdenes de ocho bloques únicos, 34 pendientes y 0 aprobados. Regresiones de navegador ampliadas por inventario compartido, no ejecutadas integralmente. Sin gate artístico, contraste integral ni aprobación comercial.
+
 ## v0.62.0 — orquestación del outbox
 - Worker acotado, contratos de store/resolver/transporte, mensajes ES/EN/PT, doble elegibilidad y manejo conservador de envío incierto. 81 comprobaciones con dobles en PHP 8.4.24. Sin SMTP ni cron activos; DT-058 abierto.
 

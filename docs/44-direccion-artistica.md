@@ -137,4 +137,7 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 
 ## Revisión del incremento
-Villa Limone y Atelier marfil: ilustraciones originales verificadas aisladamente a 320/1100px. No afirmar superioridad comercial, 27/30, contraste o equivalencia con referencias sin revisión humana y micrositio completo. Inventario 14 pilotos, 36 por crear, 0 aprobaciones.
+Villa Limone y Atelier marfil: ilustraciones originales verificadas aisladamente a 320/1100px. No afirmar superioridad comercial, 27/30, contraste o equivalencia con referencias sin revisión humana y micrositio completo. Inventario de aquel incremento: 14 pilotos, 36 por crear, 0 aprobaciones.
+
+
+Grulla de papel: composición diagonal, grullas de geometría plegada, sol y tiras de papel; Estancia del sur: paisaje pampeano, galería rural, ombúes y pastos grabados. Estilos, fuentes locales alternativas y paletas distintos; ilustraciones originales verificadas aisladamente, no equivalencia comercial ni gate 27/30. Inventario vigente: 16 pilotos, 34 pendientes, 0 aprobados.

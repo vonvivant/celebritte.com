@@ -85,5 +85,10 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
 
 
-## Incremento vigente: 14 pilotos
+## Incremento histórico: 14 pilotos
 Villa Limone y Atelier marfil añaden dos láminas originales (32 y 23 objetos raíz) a las once anteriores; total 13 láminas más atlas botánico. Prueba Chromium aislada a 320/1100px, sin QA integrado. Ver 70.
+
+
+## Incremento vigente: 16 pilotos
+
+Grulla de papel (origami, 22) y Estancia del sur (estancia, 29). Quince láminas y atlas botánico, cada lámina original compartida por tarjeta/micrositio. 325 wrappers vectoriales recontados en la factory V8 y 51 nuevos probados en Chromium aislado. Sin aceptación integral.

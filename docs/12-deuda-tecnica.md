@@ -448,7 +448,7 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-005,006,040 | Grants invitados, HTTP/media y metadata: pruebas A/B, cache/revocation y SSR pendientes. |
 | DT-007,009,020,022 | Billing/admin, mercados, precios, vigencias, derechos y sandbox pendientes. |
 | DT-008 | BackupEnvelope/CLI con cifrado autenticado y restore a archivo nuevo implementados, 50 checks sintéticos aprobados; faltan snapshot integral, almacenamiento externo, retención, restore MariaDB real, RPO/RTO y aceptación PHP 8.5. [71](71-backup-artefactos.md). |
-| DT-010,013,014,041 | Studio: 14 pilotos, 36 por implementar, cero aprobadas; 55 objetos nuevos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
+| DT-010,013,014,041 | Studio: 16 pilotos, 34 por implementar, cero aprobadas; 325 wrappers vectoriales recontados y 54 botánicos históricos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
 | DT-011,042 | Remember, outbox de invitaciones, SMTP/ICS y consentimiento pendientes. |
 | DT-012 | SEO/GEO y CMS, privados excluidos, contenidos y auditoría pendientes. |
 | DT-015 | Mapas/música/LookBook/calendario integrados y licencias pendientes. |
@@ -468,3 +468,6 @@ Incremento de preferencias: PHP 8.4.24: 191 comprobaciones ejecutadas sobre los 
 
 
 DT-058: orquestador de lotes, contrato de transporte y resolución de consentimiento, mensajes mínimos ES/EN/PT, doble elegibilidad y fencing integrados. 81 checks con dobles ejecutados en PHP 8.4.24. Faltan resolución real y preferencias persistentes, SMTP, cron, límites temporales, MariaDB y pruebas de revocación concurrente. [72](72-worker-outbox.md). Sigue abierto.
+
+
+Grulla de papel (22 wrappers SVG) y Estancia del sur (29): fragmentos exactos cotejados, Chromium aislado a 320/1100 px, límites geométricos y unicidad de IDs. Factory real de 15 láminas ejecutada en V8 con DOM simulado: 7076 aserciones de estructura/atributos/transformación/determinismo, 325 wrappers vectoriales recontados; 54 botánicos son evidencia histórica (379 total estimado). JavaScript completo compilado; inventario de 50 conceptos, 16 estilos/perfiles y órdenes de ocho bloques únicos, 34 pendientes y 0 aprobados. Regresiones de navegador ampliadas por inventario compartido, no ejecutadas integralmente. Sin gate artístico, contraste integral ni aprobación comercial. DT-010/013/014/041 abiertos.

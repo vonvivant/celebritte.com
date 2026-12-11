@@ -342,7 +342,7 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 
 ## Estado actual y ejecución
-[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 14/50 pilotos, 36 pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. El SQL del organizador es sólo borrador en database/drafts. Producción NO-GO.
+[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 16/50 pilotos, 34 pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. El SQL del organizador es sólo borrador en database/drafts. Producción NO-GO.
 
 ### Organizador: laboratorio integrado
 
@@ -361,3 +361,6 @@ La meta de asistencia y la preferencia de compartir deseos aprobados se editan e
 ### Orquestación de notificaciones
 
 Worker de lotes con leases, revalidación, supresión, resultados ambiguos y contenido mínimo ES/EN/PT. Sin envío real ni resolución persistente habilitados. [Contrato](docs/72-worker-outbox.md).
+
+
+Grulla de papel y Estancia del sur incorporan ilustraciones SVG originales (22 y 29 objetos raíz), composiciones propias y tarjeta coordinada. [Evidencia y límites](docs/70-estado-vigente.md).
