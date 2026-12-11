@@ -7,7 +7,7 @@
 - Catálogo: 50 conceptos, 16 pilotos codificados, 34 por implementar, 0 aprobaciones comerciales. 48 presentaciones objetivo de piloto (tres niveles por base, no 48 bases). 325 objetos raíz vectoriales recontados en V8 con DOM simulado y 54 botánicos históricos, total estimado 379; 51 nuevos verificados en Chromium aislado.
 - Villa Limone (32 objetos): grabado costero, postigos, villas, cítricos y mayólica. Atelier marfil (23): pliegues de seda, encaje, medallón y ornamento de cinta; no edición de nodos internos ni iniciales textuales personalizadas. Dos perfiles de CSS, tipografía, tarjeta/micrositio y movimiento, con ocho bloques demo cada uno. Sin licencia externa añadida. Revisión humana, contraste, integración, recursos finales y gate 27/30 pendientes.
 - Studio: duplicación aplica traslación común ±8 o máximo legal menor, reflejo visual correcto, sin deformar selección por clamping individual. Puede coincidir un eje si no existe desplazamiento común. Rechaza bloqueados/offset inválido. Copias, borrado, escala, giro, alineación y guías experimentales; importación JSON local v1 implementada; tiradores grupales, jerarquía, persistencia, exportación final y QA integral pendientes.
-- Organizador: CRUD privado de agenda/wishlist, moderación de bandeja, invitaciones/cupos y RSVP, con sesión revalidada, lock, CAS y CSRF separado; UI de laboratorio integrada. Bootstrap PDO preparado; ejercicio DB aislado sin ejecutar. Outbox con fencing, cuarentena y orquestador de lotes; sin resolver persistente ni SMTP externo habilitado. [Contrato API](31-panel-organizador.md). 002 sigue borrador, 001 intacto, índice público cerrado.
+- Organizador: CRUD privado de agenda/wishlist, moderación de bandeja, invitaciones/cupos y RSVP, con sesión revalidada, lock, CAS y CSRF separado; UI de laboratorio integrada. Bootstrap PDO preparado; ejercicio DB aislado sin ejecutar. Outbox con fencing, cuarentena y orquestador de lotes; resolver PDO de consentimiento y transporte SMTP TLS de laboratorio; sin aceptación 003, credenciales externas ni cron. [Contrato API](31-panel-organizador.md). 002 sigue borrador, 001 intacto, índice público cerrado.
 - Runtime: PHP 8.5.x 64 bits obligatorio en runner, preflight y DatabaseConfig::connect. Configuración con ruta canónica, modo 0400/0600, nlink=1 y cotejo de identidad. Sólo PHP 8.4.24 disponible; sin PDO MySQL/MariaDB ni DNS GitHub directo; conector Git operativo.
 
 ## Evidencia ejecutada y límites
@@ -27,7 +27,7 @@ Evidencia previa separada: dos nuevos pilotos, 32/23 wrappers SVG, cuatro combin
 | F2 Studio | 34 bases restantes; 50 aprobadas por revisión humana; QA 16 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
 | F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, CRUD eventos, metas monetarias y preferencias restantes, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
 | F4 billing/admin | Sandbox Mercado Pago, precios/versiones, derechos gratuitos, expiración, conciliación, reembolso, roles y auditoría |
-| F5 integraciones | Validación SQL real de leases y fencing del outbox, worker y preferencias, SMTP, Remember, calendario/QR/PDF, mapas, música/LookBook, CMS/SEO, ES/EN/PT |
+| F5 integraciones | Validación SQL real de leases y fencing del outbox, worker, consentimiento 003 y transporte SMTP de proveedor, Remember, calendario/QR/PDF, mapas, música/LookBook, CMS/SEO, ES/EN/PT |
 | F6 lanzamiento | Todos los gates, QA integral, restore, rollback, seguridad y 50 aprobadas |
 | F7/F8 expansión | Álbum, SeatMap, gestión avanzada, profesionales, referidos y marketplace; posteriores a gates de lanzamiento |
 
@@ -35,7 +35,7 @@ El registro completo de deuda es [12-deuda-tecnica.md](12-deuda-tecnica.md). Nin
 
 ## Alcance de inventario y auditoría
 
-Un repositorio relevante identificado (celebritte.com), diez ramas comparadas: la rama acumulativa contiene los ancestros históricos, salvo el commit divergente migration/php85-strict-qa, cuyo requisito de diagnóstico estricto y constante Pdo\\Mysql se incorporó sin duplicar políticas. No se fusionó main ni se eliminaron ramas. Inventario: 244 archivos antes de esta revisión, 73 Markdown inspeccionados por encabezados, estado vigente y referencias; 169 archivos de src/scripts/public/database/studio/tests barridos por comentarios iniciales de línea, docstrings y TODO/FIXME/HACK/XXX, más .gitignore y .gitattributes. Sin marcadores detectados en ese barrido. Se corrigieron comentarios desactualizados de integración y pruebas del Studio. No equivale a lectura semántica exhaustiva de todo párrafo ni comentario inline. Se actualizan contratos afectados, no se añade relleno a documentos intactos.
+Inventario anterior: un repositorio relevante identificado (celebritte.com), diez ramas comparadas: la rama acumulativa contiene los ancestros históricos, salvo el commit divergente migration/php85-strict-qa, cuyo requisito de diagnóstico estricto y constante Pdo\\Mysql se incorporó sin duplicar políticas. No se fusionó main ni se eliminaron ramas. Inventario: 244 archivos antes de esta revisión, 73 Markdown inspeccionados por encabezados, estado vigente y referencias; 169 archivos de src/scripts/public/database/studio/tests barridos por comentarios iniciales de línea, docstrings y TODO/FIXME/HACK/XXX, más .gitignore y .gitattributes. Sin marcadores detectados en ese barrido. Se corrigieron comentarios desactualizados de integración y pruebas del Studio. No equivale a lectura semántica exhaustiva de todo párrafo ni comentario inline. Se actualizan contratos afectados, no se añade relleno a documentos intactos.
 
 ## Incremento: backup offline de artefactos
 
@@ -72,3 +72,8 @@ Formato V2 streaming: Sodium secretstream XChaCha20-Poly1305, bloques de 64 KiB,
 ## Incremento: transporte SMTP TLS
 
 Transporte SMTP de TLS implícito (TLS 1.2/1.3, verificación de CA y hostname, AUTH PLAIN sólo dentro de TLS, MIME UTF-8/base64, tiempo acotado de I/O y clasificación de resultado final DATA). 55 comprobaciones ejecutadas en PHP 8.4.24 y servidor TLS sintético loopback; blobs exactos cotejados. No SMTP externo, no credenciales reales, no resolver persistente ni cron. El timeout de DNS del sistema puede exceder el plazo interno; no garantiza exactly-once. DT-058 sigue abierto.
+
+
+## Incremento: consentimiento de avisos
+
+Borrador 003 separado, opt-in explícito vinculado a propietario/correo verificado, sin backlog; CAS, lectura en snapshot autorizado, API y panel opcionales; resolución final con fence y margen de lease. 35 comprobaciones de consentimiento y resolución con PDO simulado; 93 del worker actualizado y 55 del transporte TLS (reejecutadas) en PHP 8.4.24. Blobs de esas suites cotejados, sintaxis JS del panel compilada. Regresiones de router/read store/dashboard y laboratorio MariaDB ampliadas, no ejecutadas. Sin aceptación PHP 8.5, motor, concurrencia, SMTP externo o cron. DT-058 abierto. [74](74-consentimiento-avisos.md).

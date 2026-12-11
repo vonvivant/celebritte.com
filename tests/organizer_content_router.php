@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/EventSchedule','Event/Wishlist','Event/OrganizerSettings','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/EventSchedule','Event/Wishlist','Event/OrganizerSettings','Event/OrganizerOutboxWorker','Event/PdoOrganizerNotificationConsent','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
 use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend};
 use Celebritte\Http\OrganizerRouter;
 use Celebritte\Identity\Credentials;
@@ -61,7 +61,15 @@ $beforeSettings=count($backend->calls);
 foreach ([['guestTarget'=>'0','shareWishes'=>'1'],['guestTarget'=>'1000001','shareWishes'=>'0'],['guestTarget'=>'01','shareWishes'=>'1'],['guestTarget'=>'1','shareWishes'=>'2']] as $badSettings) check(post($r,$base,'settings',$e,$update+$badSettings)->status===400);
 check(post($r,$base,'settings',$i,$update+['guestTarget'=>'1','shareWishes'=>'0'])->status===404);
 check(post($r,$base,'settings',$e,$delete)->status===400 && count($backend->calls)===$beforeSettings);
+check(post($r,$base,'notifications',$e,$create+['enabled'=>'1'])->status===200);
+check(end($backend->calls)===[$digest,$w,$e,$e,'notifications','create',0,['enabled'=>true]]);
+check(post($r,$base,'notifications',$e,$update+['enabled'=>'0'])->status===200);
+check(end($backend->calls)===[$digest,$w,$e,$e,'notifications','update',9007199254740993,['enabled'=>false]]);
 $before=count($backend->calls);
+foreach ([$create+['enabled'=>'2'],$create+['enabled'=>'true'],$create+['enabled'=>'1','email'=>'attacker@example.invalid'],$create,$delete] as $bad) check(post($r,$base,'notifications',$e,$bad)->status===400);
+check(post($r,$base,'notifications',$i,$create+['enabled'=>'1'])->status===404);
+check(post($r,$base,'notifications',$e,array_replace($create,['csrf'=>$payload['csrf']])+['enabled'=>'1'])->status===403);
+check(count($backend->calls)===$before);
 foreach ([array_replace($create,['csrf'=>$payload['csrf']])+$schedule,array_replace($create,['csrf'=>'bad'])+$schedule] as $bad) check(post($r,$base,'schedule',$i,$bad)->status===403);
 check(post($r,$base,'schedule',$i,$create+$schedule,1600)->status===403);
 foreach ([array_replace($create,['version'=>'1'])+$schedule,array_replace($update,['version'=>'0'])+$schedule,array_replace($update,['version'=>'999999999999999999'])+$schedule,$create+array_replace($schedule,['end'=>$schedule['start']]),$create+$schedule+['actorId'=>$i],$delete+$schedule,$create+array_diff_key($schedule,['title'=>true]),http_build_query($create+$schedule).'&title=duplicate',http_build_query($create+$schedule).'&title=%ZZ'] as $bad) check(post($r,$base,'schedule',$i,$bad)->status===400);

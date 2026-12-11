@@ -2,6 +2,8 @@
 declare(strict_types=1);
 require __DIR__.'/../src/Event/OrganizerAccess.php';
 require __DIR__.'/../src/Event/OrganizerSettings.php';
+require __DIR__.'/../src/Event/OrganizerOutboxWorker.php';
+require __DIR__.'/../src/Event/PdoOrganizerNotificationConsent.php';
 require __DIR__.'/../src/Event/PdoOrganizerReadStore.php';
 use Celebritte\Event\PdoOrganizerReadStore;
 
@@ -14,6 +16,7 @@ final class ScriptedStatement extends PDOStatement
         return true;
     }
     public function fetchAll(int $mode=PDO::FETCH_DEFAULT,mixed ...$args): array { return $this->rows; }
+    public function fetch(int $mode=PDO::FETCH_DEFAULT,int $cursorOrientation=PDO::FETCH_ORI_NEXT,int $cursorOffset=0): mixed { return $this->rows[0]??false; }
     public function fetchColumn(int $column=0): mixed { return $this->rows[0][$column]??false; }
 }
 final class ScriptedPdo extends PDO
@@ -61,6 +64,12 @@ check($result['snapshot']['inbox'][0]['version']===2);
 check($db->queue===[] && end($db->log)==='commit' && !$db->active);
 check($db->log[1]==='SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
 check(str_contains($db->log[3],'JOIN sessions s ON s.user_id=u.id') && str_contains($db->log[3],'s.token_digest=?') && str_contains($db->log[3],'s.revoked_at IS NULL') && str_contains($db->log[3],'s.expires_at>UTC_TIMESTAMP(6)'));
+check(!array_key_exists('notifications',$result['snapshot']));
+$notificationQuery=['FROM organizer_notification_consent',[['enabled'=>'1','version'=>'9007199254740993']],[...$p,hex2bin($a)]];
+$db=new ScriptedPdo([...$queue,$notificationQuery]);
+check((new PdoOrganizerReadStore($db,true))->load($digest,$w,$e)['snapshot']['notifications']===['enabled'=>true,'version'=>'9007199254740993'] && $db->queue===[] && end($db->log)==='commit');
+$notificationQuery[1]=[];$db=new ScriptedPdo([...$queue,$notificationQuery]);
+check((new PdoOrganizerReadStore($db,true))->load($digest,$w,$e)['snapshot']['notifications']===['enabled'=>false,'version'=>'0']);
 $noSettings=array_replace($queue,[1=>['FROM organizer_settings',[],$p]]);
 $db=new ScriptedPdo($noSettings);
 check((new PdoOrganizerReadStore($db))->load($digest,$w,$e)['snapshot']['settings']===['guestTarget'=>null,'shareWishes'=>false,'version'=>0]);

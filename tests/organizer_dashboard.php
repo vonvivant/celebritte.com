@@ -26,7 +26,11 @@ check(OrganizerDashboard::build($access,$w,$other,[])===null);
 check(OrganizerDashboard::build($access,$other,$e,[])===null);
 $blocked=new OrganizerAccess($a,$w,$a,$w,$e,false,true,true,true,'DRAFT');
 check(OrganizerDashboard::build($blocked,$w,$e,[])===null);
-$bad=[array_replace($s,['settings'=>null]),array_replace($s,['settings'=>['guestTarget'=>6,'shareWishes'=>true,'version'=>1]]),
+check(!array_key_exists('notifications',$r));
+foreach ([['enabled'=>false,'version'=>'0'],['enabled'=>true,'version'=>'9007199254740993']] as $nchoice) {
+    check(OrganizerDashboard::build($access,$w,$e,$s+['notifications'=>$nchoice])['notifications']===$nchoice);
+}
+$bad=[...array_map(fn($n)=>$s+['notifications'=>$n],[null,['enabled'=>true,'version'=>'0'],['enabled'=>1,'version'=>'1'],['enabled'=>true,'version'=>1],['enabled'=>false,'version'=>'1','email'=>'secret']]),array_replace($s,['settings'=>null]),array_replace($s,['settings'=>['guestTarget'=>6,'shareWishes'=>true,'version'=>1]]),
     array_replace($s,['settings'=>['guestTarget'=>5,'shareWishes'=>true,'version'=>'1']]),
     array_replace($s,['eventId'=>$other]),array_replace($s,['guestTarget'=>'5']),array_replace($s,['inbox'=>null])];
 foreach (['invitations','schedule','wishlist','inbox'] as $key) {

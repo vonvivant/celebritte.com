@@ -5,7 +5,7 @@ if (PHP_SAPI!=='cli') { http_response_code(404); exit(1); }
 ini_set('display_errors','0'); ini_set('zend.exception_ignore_args','1');
 if ($argc!==4 || ($argv[1]??'')!=='--disposable') { fwrite(STDERR,"Usage: organizer-db-lab.php --disposable DB_CONFIG WEB_ROOT\n"); exit(2); }
 use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab,MigrationPlan,PdoSchemaTopology,PdoSchemaColumns,PdoSchemaIntegrity,PdoSchemaSecurity};
-use Celebritte\Event\{PdoOrganizerBackend,PdoOrganizerReadStore,PdoOrganizerRsvpWriter,PdoOrganizerContentWriter,PdoOrganizerOutbox};
+use Celebritte\Event\{PdoOrganizerBackend,PdoOrganizerReadStore,PdoOrganizerRsvpWriter,PdoOrganizerContentWriter,PdoOrganizerOutbox,PdoOrganizerNotificationConsent};
 $stage='load'; $db=null; $lock=null; $held=false;
 function expect(bool $value): void { if (!$value) throw new RuntimeException('Lab assertion failed'); }
 function run(PDO $db,string $sql,array $params): void { $stmt=$db->prepare($sql); expect($stmt->execute($params) && $stmt->rowCount()===1); }
@@ -30,6 +30,11 @@ try {
     expect(array_pop($statements)==='' && count($statements)===count($tables));
     foreach ($statements as $i=>$statement) expect(str_starts_with($statement,'CREATE TABLE '.$tables[$i].' ('));
     $stage='draft-ddl'; foreach ($statements as $statement) expect($db->exec($statement)!==false);
+    $stage='consent-draft'; $consentSql=file_get_contents($root.'/database/drafts/003_organizer_notification_consent.sql');
+    expect(is_string($consentSql) && sha1('blob '.strlen($consentSql)."\0".$consentSql)==='9ee1d349e4cf7488862c6b8a438ff82be3d3113c');
+    $consentStatements=array_map('trim',explode(';',(string)preg_replace('/^--[^\r\n]*(?:\r?\n|$)/m','',$consentSql)));
+    expect(array_pop($consentStatements)==='' && count($consentStatements)===1 && str_starts_with($consentStatements[0],'CREATE TABLE organizer_notification_consent ('));
+    expect($db->exec($consentStatements[0])!==false);
     $stage='fixtures'; $accounts=[];
     foreach (['a','b'] as $name) {
         [$u,$w,$e]=[random_bytes(16),random_bytes(16),random_bytes(16)]; $digest=random_bytes(32);
@@ -42,7 +47,7 @@ try {
     }
     $stage='second-connection'; $second=$config->connect();
     expect($db->query('SELECT CONNECTION_ID()')->fetchColumn()!==$second->query('SELECT CONNECTION_ID()')->fetchColumn());
-    $backend=static fn(PDO $p)=>new PdoOrganizerBackend(new PdoOrganizerReadStore($p),new PdoOrganizerRsvpWriter($p),new PdoOrganizerContentWriter($p));
+    $backend=static fn(PDO $p)=>new PdoOrganizerBackend(new PdoOrganizerReadStore($p,true),new PdoOrganizerRsvpWriter($p),new PdoOrganizerContentWriter($p,true));
     $a=$backend($db); $b=$backend($second); $scope=$accounts['a']; $other=$accounts['b'];
     $i=bin2hex(random_bytes(16)); $s=bin2hex(random_bytes(16)); $g=bin2hex(random_bytes(16));
     $stage='owner-crud';
@@ -69,6 +74,29 @@ try {
     // Synthetic acceptance only: no SMTP provider is contacted.
     expect($out->complete($lease['key'],$lease['generation'],$lease['attempt'],'accepted'));
     expect(!$out2->complete($lease['key'],$lease['generation'],$lease['attempt'],'accepted'));
+    $stage='consent'; $resolver=new PdoOrganizerNotificationConsent($second);
+    expect($a->dashboard(...$scope)['notifications']===['enabled'=>false,'version'=>'0']);
+    expect($b->editContent($other[0],$scope[1],$scope[2],$scope[2],'notifications','create',0,['enabled'=>true])==='DENIED');
+    expect($a->rsvp(...[...$scope,$i,2,'declined',0])==='UPDATED');
+    $beforeOptIn=$out->claim(); expect($beforeOptIn!==null && $resolver->resolve($beforeOptIn)===null);
+    expect($a->editContent(...[...$scope,$scope[2],'notifications','create',0,['enabled'=>true]])==='CREATED');
+    expect($b->editContent(...[...$scope,$scope[2],'notifications','create',0,['enabled'=>true]])==='CONFLICT');
+    expect($resolver->resolve($beforeOptIn)===null);
+    expect($out->complete($beforeOptIn['key'],$beforeOptIn['generation'],$beforeOptIn['attempt'],'suppressed'));
+    expect($a->dashboard(...$scope)['notifications']===['enabled'=>true,'version'=>'1']);
+    usleep(2000);
+    expect($a->rsvp(...[...$scope,$i,3,'confirmed',1])==='UPDATED');
+    $afterOptIn=$out->claim(); expect($afterOptIn!==null && str_ends_with($resolver->resolve($afterOptIn)??'','@example.invalid'));
+    expect($b->editContent(...[...$scope,$scope[2],'notifications','update',1,['enabled'=>false]])==='UPDATED');
+    expect($resolver->resolve($afterOptIn)===null);
+    expect($out->complete($afterOptIn['key'],$afterOptIn['generation'],$afterOptIn['attempt'],'suppressed'));
+    expect($a->editContent(...[...$scope,$scope[2],'notifications','update',2,['enabled'=>true]])==='UPDATED');
+    usleep(2000);
+    expect($a->rsvp(...[...$scope,$i,4,'confirmed',2])==='UPDATED');
+    $changed=$out->claim(); expect($changed!==null && $resolver->resolve($changed)!==null);
+    run($db,'UPDATE users SET email_verified_at=UTC_TIMESTAMP(6) WHERE id=?',[hex2bin($changed['recipientId'])]);
+    expect($resolver->resolve($changed)===null && $a->dashboard(...$scope)['notifications']===['enabled'=>false,'version'=>'3']);
+    expect($out->complete($changed['key'],$changed['generation'],$changed['attempt'],'suppressed'));
     $stage='revocation'; run($db,'UPDATE sessions SET revoked_at=UTC_TIMESTAMP(6) WHERE token_digest=?',[$scope[0]]);
     expect($b->dashboard(...$scope)===null && $b->rsvp(...[...$scope,$i,2,'declined',0])==='DENIED');
     expect($b->editContent(...[...$scope,$s,'schedule','delete',1,[]])==='DENIED');

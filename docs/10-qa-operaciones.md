@@ -285,3 +285,8 @@ Formato V2 streaming: Sodium secretstream XChaCha20-Poly1305, bloques de 64 KiB,
 62 comprobaciones del esquema ejecutadas en V8 con factories reales y DOM simulado (16 round-trips base, capas y rechazos); 12 comprobaciones de imágenes y ocho de transacción asíncrona en Chromium aislado con adaptador simulado para la UI. JavaScript completo compilado. Regresión de navegador integral preparada, no ejecutada. No aceptación del esquema de servidor ni persistencia. Runner lógico incorpora tests/studio_import.py; suite Chromium completa incluye tests/studio_import_browser.py y pruebas aisladas tests/studio_import_isolated.py (requiere Pillow para fixtures).
 
 Transporte SMTP de TLS implícito (TLS 1.2/1.3, verificación de CA y hostname, AUTH PLAIN sólo dentro de TLS, MIME UTF-8/base64, tiempo acotado de I/O y clasificación de resultado final DATA). 55 comprobaciones ejecutadas en PHP 8.4.24 y servidor TLS sintético loopback; blobs exactos cotejados. No SMTP externo, no credenciales reales, no resolver persistente ni cron. El timeout de DNS del sistema puede exceder el plazo interno; no garantiza exactly-once. Ver [contrato](72-worker-outbox.md). DT-058 abierto.
+
+
+## Avisos: consentimiento y transporte
+
+35 comprobaciones de consentimiento y resolución con PDO simulado; 93 del worker actualizado y 55 del transporte TLS (reejecutadas) en PHP 8.4.24. Blobs de esas suites cotejados, sintaxis JS del panel compilada. Regresiones de router/read store/dashboard y laboratorio MariaDB ampliadas, no ejecutadas. Sin aceptación PHP 8.5, motor, concurrencia, SMTP externo o cron. El laboratorio MariaDB verifica 003 sólo en esquema desechable, nunca en producción. [74](74-consentimiento-avisos.md).

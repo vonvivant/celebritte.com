@@ -277,3 +277,6 @@ F5: orquestador de lotes del outbox incorporado; completar resolver persistente,
 F2: importación local v1 incorporada; completar persistencia CAS, migraciones de esquema, exportación final, pruebas de UI y aceptación visual. [Contrato de importación local](73-importacion-studio.md).
 
 F5: Transporte SMTP de TLS implícito (TLS 1.2/1.3, verificación de CA y hostname, AUTH PLAIN sólo dentro de TLS, MIME UTF-8/base64, tiempo acotado de I/O y clasificación de resultado final DATA). 55 comprobaciones ejecutadas en PHP 8.4.24 y servidor TLS sintético loopback; blobs exactos cotejados. No SMTP externo, no credenciales reales, no resolver persistente ni cron. El timeout de DNS del sistema puede exceder el plazo interno; no garantiza exactly-once. Ver [contrato](72-worker-outbox.md). DT-058 abierto.
+
+
+F5: consentimiento de avisos 003 y SMTP TLS implementados para laboratorio; falta aceptación SQL, credenciales, cuotas, cron, invalidación transaccional de cambios de identidad/propiedad y entrega real. [74](74-consentimiento-avisos.md).

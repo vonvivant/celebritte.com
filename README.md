@@ -370,3 +370,8 @@ Grulla de papel y Estancia del sur incorporan ilustraciones SVG originales (22 y
 Importar JSON local v1 restaura composición, textos, bloques, capas, copias, grupos, bloqueos y fotos validadas. Undo conserva la edición previa; se rechazan archivos inválidos y lecturas obsoletas. Sin autosave ni persistencia de servidor. [Contrato](docs/73-importacion-studio.md).
 
 Transporte SMTP de TLS implícito (TLS 1.2/1.3, verificación de CA y hostname, AUTH PLAIN sólo dentro de TLS, MIME UTF-8/base64, tiempo acotado de I/O y clasificación de resultado final DATA). 55 comprobaciones ejecutadas en PHP 8.4.24 y servidor TLS sintético loopback; blobs exactos cotejados. No SMTP externo, no credenciales reales, no resolver persistente ni cron. El timeout de DNS del sistema puede exceder el plazo interno; no garantiza exactly-once. Ver [contrato](docs/72-worker-outbox.md). DT-058 abierto.
+
+
+### Preferencia de avisos y SMTP
+
+Opt-in explícito por evento, vinculado al correo verificado y con supresión de backlog. Borrador 003, adaptador PDO y panel de laboratorio opcionales; SMTP TLS probado sólo por loopback. No activar cron ni envío externo. [Contrato](docs/74-consentimiento-avisos.md).

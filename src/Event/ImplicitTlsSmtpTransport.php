@@ -18,6 +18,9 @@ final class ImplicitTlsSmtpTransport implements OrganizerMailTransport
         }
     }
 
+    public function __debugInfo(): array { return ['transport'=>'implicit TLS','configuration'=>'[redacted]']; }
+    public function __serialize(): array { throw new \LogicException('SMTP transport cannot be serialized'); }
+
     /** Only a final positive DATA reply constitutes acceptance. After DATA starts, unknown results are ambiguous. */
     public function send(#[\SensitiveParameter] string $address,string $subject,string $body): string
     {

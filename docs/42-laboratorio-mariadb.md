@@ -27,7 +27,7 @@ Preparar una base desechable independiente con `php8.5 scripts/mariadb-lab.php p
 php8.5 scripts/organizer-db-lab.php --disposable /ruta/privada/migration-db.json /ruta/webroot
 ```
 
-El script es MUTANTE: toma lock, audita 001 y ledger, verifica el blob exacto de 002, crea sus seis tablas fuera del ledger de migraciones, inserta dos tenants sintéticos y prueba adaptadores reales con dos conexiones secuenciales (no concurrencia simultánea). Incluye CRUD, aislamiento negativo, versión obsoleta, FK, fencing y revocación. No prueba grants mínimos con cuentas separadas; no hay envío. No repetir tras fallo, no limpia ni revierte DDL; desechar entorno por operación autorizada. Sólo lint y rechazo de argumentos incorrectos ejecutados; no se dispone de PHP 8.5 ni MariaDB real. No aprobar 002 por existencia del script.
+El script es MUTANTE: toma lock, audita 001 y ledger, verifica los blobs exactos de 002 y 003, crea siete tablas borrador fuera del ledger de migraciones, inserta dos tenants sintéticos y prueba adaptadores reales con dos conexiones secuenciales (no concurrencia simultánea). Incluye CRUD, aislamiento negativo, versión obsoleta, FK, fencing y revocación. No prueba grants mínimos con cuentas separadas; no hay envío. No repetir tras fallo, no limpia ni revierte DDL; desechar entorno por operación autorizada. Sólo lint y rechazo de argumentos incorrectos ejecutados; no se dispone de PHP 8.5 ni MariaDB real. No aprobar 002 por existencia del script.
 
 ## Fase exercise
 
@@ -157,3 +157,8 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 
 El ejercicio desechable del organizador incorpora casos de creación/actualización de settings, proyección y conflictos de versión sobre la tabla ya prevista por 002; no se alteró el borrador SQL. Casos preparados, no ejecutados por ausencia de PHP 8.5 y MariaDB/PDO MySQL.
+
+
+## Ampliación 003
+
+El ejercicio incluye opt-in por evento, ausencia de consentimiento, aislamiento de otro propietario, CAS, rechazo de backlog previo, resolución de destinatario posterior, baja y cambio de timestamp de verificación. Sólo direcciones sintéticas, sin SMTP. 001/002 no se alteran. Casos SQL preparados, no ejecutados. [74](74-consentimiento-avisos.md).
