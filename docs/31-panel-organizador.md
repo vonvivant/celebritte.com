@@ -224,3 +224,5 @@ Faltan metas monetarias, alta de eventos, invitados y colaboradores, envío y ac
 ## Procesamiento del outbox
 
 El worker aplica cuarentena, reclama hasta 100 intenciones, revalida elegibilidad antes y después de resolver el destinatario autorizado, genera contenido mínimo localizado y completa con fencing. Sólo las fallas inequívocas antes del envío o resultados explícitamente seguros pueden reintentarse; excepción de transporte se trata como ambigua. No hay resolver persistente, SMTP ni cron habilitados. [72](72-worker-outbox.md).
+
+Transporte SMTP de TLS implícito (TLS 1.2/1.3, verificación de CA y hostname, AUTH PLAIN sólo dentro de TLS, MIME UTF-8/base64, tiempo acotado de I/O y clasificación de resultado final DATA). 55 comprobaciones ejecutadas en PHP 8.4.24 y servidor TLS sintético loopback; blobs exactos cotejados. No SMTP externo, no credenciales reales, no resolver persistente ni cron. El timeout de DNS del sistema puede exceder el plazo interno; no garantiza exactly-once. Ver [contrato](72-worker-outbox.md). DT-058 abierto.

@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.62.0 — transporte SMTP de laboratorio
+- Transporte SMTP de TLS implícito (TLS 1.2/1.3, verificación de CA y hostname, AUTH PLAIN sólo dentro de TLS, MIME UTF-8/base64, tiempo acotado de I/O y clasificación de resultado final DATA). 55 comprobaciones ejecutadas en PHP 8.4.24 y servidor TLS sintético loopback; blobs exactos cotejados. No SMTP externo, no credenciales reales, no resolver persistente ni cron. El timeout de DNS del sistema puede exceder el plazo interno; no garantiza exactly-once.
+
 ## v0.62.0 — recuperación de proyectos Studio
 - Importación JSON local v1, validación estricta de inventario, límites y referencias; reemplazo reversible y protección de lecturas obsoletas. Fotos comparten el control de formato, dimensiones y decodificación. 62 comprobaciones del esquema ejecutadas en V8 con factories reales y DOM simulado (16 round-trips base, capas y rechazos); 12 comprobaciones de imágenes y ocho de transacción asíncrona en Chromium aislado con adaptador simulado para la UI. JavaScript completo compilado. Regresión de navegador integral preparada, no ejecutada. No aceptación del esquema de servidor ni persistencia.
 
