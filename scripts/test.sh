@@ -34,6 +34,7 @@ bash scripts/php-strict.sh tests/outbox_policy.php
 bash scripts/php-strict.sh tests/organizer_outbox.php
 bash scripts/php-strict.sh tests/organizer_worker.php
 bash scripts/php-strict.sh tests/organizer_notification_consent.php
+bash scripts/php-strict.sh tests/smtp_worker_config.php
 bash scripts/php-strict.sh tests/organizer_access.php
 bash scripts/php-strict.sh tests/organizer_dashboard.php
 bash scripts/php-strict.sh tests/organizer_read_store.php

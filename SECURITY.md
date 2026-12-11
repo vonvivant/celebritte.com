@@ -269,3 +269,6 @@ Transporte SMTP de TLS implícito (TLS 1.2/1.3, verificación de CA y hostname, 
 
 
 Avisos 003: consentimiento explícito y vínculo de correo verificado, sin enviar backlog; resolución final exige fence y margen de lease. No garantiza atomicidad DB/SMTP. `ImplicitTlsSmtpTransport` redacta var_dump y bloquea serialización (no protege reflection/var_export). Mantener fuera de HTTP y sin habilitar entrega hasta validar cambios de propietario/membresía, permisos, credenciales y tiempos. [74](docs/74-consentimiento-avisos.md).
+
+
+Worker CLI: sólo ejecución explícita con configuración habilitada; no secretos en argumentos, no carga por HTTP, CA del sistema, directorio/archivos privados, mutex local y cuota persistente antes de claim. No protege contra procesos con permisos sobre directorio ni garantiza cuota multi-host; no activar cron hasta aceptar proveedor y DB. [75](docs/75-worker-cli.md).

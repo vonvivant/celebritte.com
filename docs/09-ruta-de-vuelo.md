@@ -280,3 +280,6 @@ F5: Transporte SMTP de TLS implícito (TLS 1.2/1.3, verificación de CA y hostna
 
 
 F5: consentimiento de avisos 003 y SMTP TLS implementados para laboratorio; falta aceptación SQL, credenciales, cuotas, cron, invalidación transaccional de cambios de identidad/propiedad y entrega real. [74](74-consentimiento-avisos.md).
+
+
+F5: ensamblaje y configuración privada del worker disponibles; falta aceptación de esquema/roles, proveedor real, métricas, supervisión, cron y prueba de revocación concurrente. [75](75-worker-cli.md).

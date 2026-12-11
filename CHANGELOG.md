@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.62.0 — ensamblaje operativo de avisos
+- Worker CLI con configuración privada, opt-in de ejecución, mutex y cuota global antes de reclamar. 51 comprobaciones PHP 8.4.24 de configuración, permisos/enlaces, exclusión mutua, redacción, cuota previa a claim y persistencia de presupuesto en archivos reales; blobs nuevos y dependencias FixedWindow/FileRateLimitStore cotejados. Lint de los tres PHP y rechazo CLI sin argumentos exit 2. No ejecución del worker contra DB o SMTP externo, ni aceptación 8.5.
+
 ## v0.62.0 — consentimiento y destino de avisos
 - Borrador 003 separado, consentimiento por evento vinculado al propietario/correo verificado, CAS, lectura/proyección y panel opt-in, resolución final con fence y supresión de backlog. 35 comprobaciones de consentimiento y resolución con PDO simulado; 93 del worker actualizado y 55 del transporte TLS (reejecutadas) en PHP 8.4.24. Blobs de esas suites cotejados, sintaxis JS del panel compilada. Regresiones de router/read store/dashboard y laboratorio MariaDB ampliadas, no ejecutadas. Sin aceptación PHP 8.5, motor, concurrencia, SMTP externo o cron.
 

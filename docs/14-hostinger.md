@@ -218,3 +218,6 @@ Validar Sodium, memoria, permisos, hard links y fsync del plan antes de consider
 
 
 Backup V2 streaming con límite de 1 GiB; 32 MiB + 19 bytes probados con memory_limit=12M en laboratorio local. Verificar cuota de almacenamiento temporal, duración CLI/cron, Sodium, permisos/links y recuperación de temporales tras interrupción; sin prueba en hosting. [71](71-backup-artefactos.md).
+
+
+Worker SMTP: CLI explícito, PHP 8.5 y layout privado fuera de webroot/app, CA del sistema, permisos, lock estable y presupuesto por minuto/15 min. Probar permisos, FS, reloj, TLS, límite de ejecución y proveedor antes de autorizar. No instalar cron por esta evidencia. [75](75-worker-cli.md).

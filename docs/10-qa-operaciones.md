@@ -290,3 +290,8 @@ Transporte SMTP de TLS implícito (TLS 1.2/1.3, verificación de CA y hostname, 
 ## Avisos: consentimiento y transporte
 
 35 comprobaciones de consentimiento y resolución con PDO simulado; 93 del worker actualizado y 55 del transporte TLS (reejecutadas) en PHP 8.4.24. Blobs de esas suites cotejados, sintaxis JS del panel compilada. Regresiones de router/read store/dashboard y laboratorio MariaDB ampliadas, no ejecutadas. Sin aceptación PHP 8.5, motor, concurrencia, SMTP externo o cron. El laboratorio MariaDB verifica 003 sólo en esquema desechable, nunca en producción. [74](74-consentimiento-avisos.md).
+
+
+## Worker CLI: operación y cuota
+
+51 comprobaciones PHP 8.4.24 de configuración, permisos/enlaces, exclusión mutua, redacción, cuota previa a claim y persistencia de presupuesto en archivos reales; blobs nuevos y dependencias FixedWindow/FileRateLimitStore cotejados. Lint de los tres PHP y rechazo CLI sin argumentos exit 2. No ejecución del worker contra DB o SMTP externo, ni aceptación 8.5. [75](75-worker-cli.md).

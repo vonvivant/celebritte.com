@@ -1,0 +1,41 @@
+<?php
+declare(strict_types=1);
+
+// Explicit offline CLI entry. Never install under webroot or enable automatically.
+if (PHP_SAPI!=='cli') { http_response_code(404); exit(1); }
+ini_set('display_errors','0'); ini_set('log_errors','0'); ini_set('zend.exception_ignore_args','1');
+if ($argc!==5 || !in_array($argv[1]??'',['--check-config','--send-authorized'],true)) {
+    fwrite(STDERR,"Usage: organizer-worker.php --check-config|--send-authorized DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT\n"); exit(2);
+}
+use Celebritte\Event\{PdoOrganizerOutbox,PdoOrganizerNotificationConsent,QuotaLimitedOrganizerOutbox,OrganizerOutboxWorker};
+use Celebritte\Infrastructure\{DatabaseConfig,PhpRuntime,SmtpWorkerConfig};
+use Celebritte\Security\FileRateLimitStore;
+try {
+    $root=dirname(__DIR__);
+    require_once $root.'/src/organizer-runtime.php';
+    require_once $root.'/src/Infrastructure/PhpRuntime.php';
+    require_once $root.'/src/Infrastructure/SmtpWorkerConfig.php';
+    require_once $root.'/src/Event/QuotaLimitedOrganizerOutbox.php';
+    PhpRuntime::assertSupported();
+    $database=DatabaseConfig::load($argv[2],$argv[4],$root);
+    $config=SmtpWorkerConfig::load($argv[3],$argv[4],$root);
+    if ($argv[1]==='--check-config') { echo "WORKER_CONFIG_OK; no connection or send performed\n"; exit(0); }
+    $result=$config->exclusively(static function() use ($database,$config): array {
+        $pdo=$database->connect();
+        if ($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database->database || !str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB')) throw new RuntimeException('Unexpected worker database');
+        // Verify availability of the required draft columns before any claim/quarantine. Not a schema/grant audit.
+        foreach ([
+            'SELECT dedupe_key,workspace_id,event_id,occurrence_id,recipient_id,kind,locale,state,attempts,lease_generation,lease_until,available_at,created_at FROM organizer_outbox LIMIT 0',
+            'SELECT workspace_id,event_id,recipient_id,email_digest,verified_at,enabled,enabled_at,version FROM organizer_notification_consent LIMIT 0',
+            'SELECT id,email_key,email_verified_at,state FROM users LIMIT 0',
+            'SELECT id,workspace_id,owner_user_id,lifecycle FROM events LIMIT 0',
+            'SELECT workspace_id,user_id,role,state FROM memberships LIMIT 0',
+        ] as $sql) if ($pdo->query($sql)===false) throw new RuntimeException('Worker schema unavailable');
+        $store=new QuotaLimitedOrganizerOutbox(new PdoOrganizerOutbox($pdo),new FileRateLimitStore($config->quotaDirectory()),$config->perMinute,$config->perQuarterHour);
+        $worker=new OrganizerOutboxWorker($store,new PdoOrganizerNotificationConsent($pdo),$config->transport());
+        return $worker->run($config->batchLimit)+['quotaLimited'=>$store->limited()];
+    });
+    echo json_encode($result,JSON_THROW_ON_ERROR)."\n";
+} catch (Throwable) {
+    fwrite(STDERR,"Worker operation not confirmed; inspect private state before retry. No blind resend.\n"); exit(1);
+}

@@ -375,3 +375,8 @@ Transporte SMTP de TLS implícito (TLS 1.2/1.3, verificación de CA y hostname, 
 ### Preferencia de avisos y SMTP
 
 Opt-in explícito por evento, vinculado al correo verificado y con supresión de backlog. Borrador 003, adaptador PDO y panel de laboratorio opcionales; SMTP TLS probado sólo por loopback. No activar cron ni envío externo. [Contrato](docs/74-consentimiento-avisos.md).
+
+
+### Worker CLI de avisos
+
+Configuración privada validable sin red, ejecución sólo con flag explícito y enabled=true, mutex local y cuota durable previa a lease. El runbook [75](docs/75-worker-cli.md) mantiene producción y cron deshabilitados.
