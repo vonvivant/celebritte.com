@@ -233,3 +233,5 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 
 Preferencias del organizador: sesión y membresía OWNER revalidadas en la transacción, lock de evento, CAS y CSRF de contenido. `shareWishes` es una preferencia, no una autorización de invitado. Aceptación SQL real pendiente; mantener el índice público cerrado.
+
+El límite local de importación es 13 MiB por JSON, 512 KiB por imagen, 4096 px por lado, 16 millones de píxeles por imagen y 32 millones por proyecto. Sólo PNG/JPEG/WebP estáticos, Base64 canónico y decodificación previa. Sin URLs remotas ni SVG arbitrario. No sustituye cuarentena, recodificación ni controles de servidor. [Contrato de importación local](73-importacion-studio.md).

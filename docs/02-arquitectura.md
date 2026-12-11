@@ -276,3 +276,5 @@ OrganizerBootstrap y src/organizer-runtime.php ensamblan Router, Backend y adapt
 
 
 OrganizerOutboxWorker depende de OrganizerOutboxStore (implementado por PdoOrganizerOutbox), OrganizerRecipientResolver y OrganizerMailTransport. No compone ni inicia por sí mismo un proceso de envío; la resolución persistente y transporte autorizado deben ensamblarse separadamente. [72](72-worker-outbox.md).
+
+El importador de Studio opera en memoria sobre el JSON v1 de laboratorio; valida estructura completa y referencias de arte por factory, no ejecuta contenido importado ni conecta servicios. Aceptación previa a mutación y recuperación por undo. Persistencia CAS y schema de servidor siguen pendientes. [Contrato de importación local](73-importacion-studio.md).

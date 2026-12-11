@@ -364,3 +364,7 @@ Worker de lotes con leases, revalidación, supresión, resultados ambiguos y con
 
 
 Grulla de papel y Estancia del sur incorporan ilustraciones SVG originales (22 y 29 objetos raíz), composiciones propias y tarjeta coordinada. [Evidencia y límites](docs/70-estado-vigente.md).
+
+### Recuperación de proyectos Studio
+
+Importar JSON local v1 restaura composición, textos, bloques, capas, copias, grupos, bloqueos y fotos validadas. Undo conserva la edición previa; se rechazan archivos inválidos y lecturas obsoletas. Sin autosave ni persistencia de servidor. [Contrato](docs/73-importacion-studio.md).

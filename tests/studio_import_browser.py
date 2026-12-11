@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 import os
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
@@ -12,7 +12,6 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('request', lambda r: external.append(r.url) if r.url.startswith(('http:', 'https:')) else None)
     page.set_content((ROOT/'studio/pilot.html').read_text(encoding='utf-8'))
-    original = page.evaluate('JSON.stringify(state)')
     title = page.locator('#preview h1')
     page.locator('#template').select_option('grulla-de-papel')
     page.get_by_label('Título principal', exact=True).fill('Proyecto recuperado')
@@ -25,7 +24,7 @@ with sync_playwright() as p:
     def upload(value):
         page.locator('#importFile').set_input_files({'name':'project.json','mimeType':'application/json','buffer':json.dumps(value).encode()})
     upload(exported)
-    page.locator('#status').get_by_text('Proyecto importado.', exact=False).wait_for()
+    expect(page.locator('#status')).to_contain_text('Proyecto importado.')
     assert title.inner_text() == 'Proyecto recuperado'
     assert page.locator('#template').input_value() == exported['id']
     assert page.evaluate('JSON.stringify(state)') == json.dumps(exported, ensure_ascii=False, separators=(',',':'))
@@ -36,7 +35,7 @@ with sync_playwright() as p:
     recovered = page.evaluate('JSON.stringify(state)')
     invalid = {**exported, 'image':'https://example.invalid/x.png'}
     upload(invalid)
-    page.locator('#status').get_by_text('No se pudo importar.', exact=False).wait_for()
+    expect(page.locator('#status')).to_contain_text('No se pudo importar.')
     assert page.evaluate('JSON.stringify(state)') == recovered
     assert not errors and not external, (errors, external)
     browser.close()

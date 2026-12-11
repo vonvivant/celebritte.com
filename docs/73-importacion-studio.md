@@ -1,0 +1,24 @@
+# 73 — Importación local de proyectos Studio (v1)
+
+Estado: código funcional de laboratorio. Sin aceptación comercial, API ni persistencia.
+
+## Uso
+
+1. Editar cualquier piloto y seleccionar Exportar JSON. Conservar el archivo en un sitio privado.
+2. Seleccionar Importar JSON y elegir el archivo. Sólo se admite el esquema v1 actual: no se migran versiones previas ni documentos arbitrarios.
+3. Si pasa todas las comprobaciones, se restaura el diseño y se puede deshacer para recuperar la edición anterior. Un archivo inválido no reemplaza el proyecto. La lectura se invalida si se edita o se inicia otra importación antes de terminar.
+
+La selección temporal, modo tarjeta y gestos no forman parte del documento. El contador de bloques avanza más allá de los IDs importados. Las fuentes del catálogo no instaladas usan fallback local; su apariencia puede diferir. Cambiar de plantilla mediante el selector conserva el comportamiento anterior (descarta la edición); guardar/exportar antes. El JSON no tiene cifrado, puede incluir fotos y textos privados.
+
+## Contrato y límites
+
+- Objeto plano con campos conocidos, versión 1, identidad/nombre/familia de catálogo y estilos permitidos. Colores HEX, tipografía y opciones enumeradas; texto literal, nunca HTML/JS/CSS ejecutable.
+- Hasta 16 bloques con IDs únicos y tipos conocidos; posición, opacidad, escala, giro y orden acotados. Copias referencian originales autorizados; máximo 54 por estilo. Grupos disjuntos de dos o más referencias conocidas, máximo 27. Locks y overrides no huérfanos; no se crea SVG arbitrario.
+- Hasta 13 MiB por archivo JSON UTF-8. PNG/JPEG/WebP estáticos embebidos como data URL Base64 canónica, 512 KiB por imagen, lado máximo 4096 px, 16 MP por imagen y 32 MP por proyecto. Se cotejan cabeceras y dimensiones con la decodificación del navegador. El selector de foto aplica los mismos límites. No se solicita ninguna URL externa desde el importador. Los formatos anteriores con fotos incompatibles pueden ser rechazados.
+- Validación previa al reemplazo, historial de hasta 16 estados, revisión local/ticket para no aplicar lecturas viejas, rollback de estado si falla el render. No es autosave, merge ni CAS distribuido; no se garantiza recuperación tras cierre o fallo del proceso. No se sanitiza EXIF ni se recodifica la foto para producción; no es una barrera de seguridad de servidor.
+
+## Evidencia
+
+62 comprobaciones del esquema ejecutadas en V8 con factories reales y DOM simulado (16 round-trips base, capas y rechazos); 12 comprobaciones de imágenes y ocho de transacción asíncrona en Chromium aislado con adaptador simulado para la UI. JavaScript completo compilado. Regresión de navegador integral preparada, no ejecutada. No aceptación del esquema de servidor ni persistencia.
+
+Ejecutar lógica con `python3 tests/studio_import.py`, navegador aislado con `python3 tests/studio_import_isolated.py` (Pillow y Playwright) e integración con `python3 tests/studio_import_browser.py`. Runner `bash scripts/test-studio.sh --browser`. Usar Chrome/Chromium local. Gates restantes en [70](70-estado-vigente.md); deuda [12](12-deuda-tecnica.md).

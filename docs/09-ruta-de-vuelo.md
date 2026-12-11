@@ -273,3 +273,5 @@ F0: PHP 8.5 y MariaDB reales, permisos/TLS/restore; F1: identidad/tenancy; F2: Q
 
 
 F5: orquestador de lotes del outbox incorporado; completar resolver persistente, consentimiento, transporte SMTP y cron con pruebas reales antes de cerrar DT-058. [72](72-worker-outbox.md).
+
+F2: importación local v1 incorporada; completar persistencia CAS, migraciones de esquema, exportación final, pruebas de UI y aceptación visual. [Contrato de importación local](73-importacion-studio.md).

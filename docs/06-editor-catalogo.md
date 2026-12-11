@@ -271,3 +271,7 @@ Villa Limone (Mediterránea, 32 wrappers SVG) y Atelier marfil (Editorial alta c
 ## Inventario vigente — 16 pilotos
 
 Grulla de papel (22 wrappers SVG) y Estancia del sur (29): fragmentos exactos cotejados, Chromium aislado a 320/1100 px, límites geométricos y unicidad de IDs. Factory real de 15 láminas ejecutada en V8 con DOM simulado: 7076 aserciones de estructura/atributos/transformación/determinismo, 325 wrappers vectoriales recontados; 54 botánicos son evidencia histórica (379 total estimado). JavaScript completo compilado; inventario de 50 conceptos, 16 estilos/perfiles y órdenes de ocho bloques únicos, 34 pendientes y 0 aprobados. Regresiones de navegador ampliadas por inventario compartido, no ejecutadas integralmente. Sin gate artístico, contraste integral ni aprobación comercial. [Colección](45-coleccion-premium.md) y [gates](70-estado-vigente.md).
+
+## Importación y recuperación local
+
+Recuperación v1 de exportaciones actuales mediante selector JSON. Se conserva el estado previo en historial de undo y se revalida el catálogo, referencias y fotos antes de reemplazar. [Contrato de importación local](73-importacion-studio.md). Persistencia, migración de versiones anteriores, exportación final y aceptación completa pendientes.

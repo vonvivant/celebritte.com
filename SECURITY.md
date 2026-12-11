@@ -262,3 +262,5 @@ El worker de notificaciones exige resolución de consentimiento/destino explíci
 
 
 V2 autentica secuencia y final con Sodium secretstream; falla cerrada, sin reemplazar destino ni publicar salida parcial. Un corte puede dejar plaintext temporal en directorio privado; requiere operación segura, no limpieza destructiva automática. [71](docs/71-backup-artefactos.md).
+
+Importación Studio v1: esquema de campos permitido, catálogo y referencias de capas comprobados; rechaza formatos activos y URLs de foto, limita tamaño y píxeles, decodifica antes de reemplazar, evita lecturas obsoletas. Archivos locales pueden contener fotos privadas: no subir a repositorio ni compartir sin autorización. No equivale a validación de servidor ni saneamiento EXIF de producción. [73](docs/73-importacion-studio.md).
