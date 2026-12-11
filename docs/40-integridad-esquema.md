@@ -1,5 +1,8 @@
 # 40 — Integridad de CHECK y ledger de migraciones
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.28.0, 2026-12-08: contrato y pruebas sintéticas aprobados; adaptador PDO no ejecutado contra MariaDB real. No desplegar.
 
 ## Alcance

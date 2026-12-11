@@ -1,5 +1,8 @@
 # 44 — Dirección artística y gate de calidad del catálogo
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.32.0, 2026-12-09. Por pedido explícito del usuario, la calidad visual prevalece sobre la velocidad de producir 310 bases. Objetivo: igualar o superar el acabado de las referencias comerciales originales; no copiar sus recursos, marcas, textos, layouts exactos o código.
 
 ## Benchmark
@@ -131,3 +134,7 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+
+## Revisión del incremento
+Villa Limone y Atelier marfil: ilustraciones originales verificadas aisladamente a 320/1100px. No afirmar superioridad comercial, 27/30, contraste o equivalencia con referencias sin revisión humana y micrositio completo. Inventario 14 pilotos, 36 por crear, 0 aprobaciones.

@@ -1,6 +1,9 @@
 # 45 — Colección curada de 50 invitaciones
 
-Vigente desde 0.33.0; reemplaza la meta histórica de 310. 50 conceptos, 12 pilotos, 38 pendientes de implementación, 0 aprobados. Distribución editorial propuesta, no validada por el usuario individualmente. El inventario ejecutable es studio/catalog-plan.json. No contabilizar briefs como diseños terminados.
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
+Vigente desde 0.33.0; reemplaza la meta histórica de 310. 50 conceptos, 14 pilotos, 36 pendientes de implementación, 0 aprobados. Villa Limone y Atelier marfil son pilotos experimentales incorporados con 55 nuevos objetos raíz; falta QA integral y gate artístico. Distribución editorial propuesta, no validada por el usuario individualmente. El inventario ejecutable es studio/catalog-plan.json. No contabilizar briefs como diseños terminados.
 
 | Nombre | Evento | Concepto | Composición | Recurso artístico | Movimiento propuesto |
 |---|---|---|---|---|---|

@@ -1,5 +1,8 @@
 # 42 — Laboratorio desechable de MariaDB
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.30.0, 2026-12-08: orquestador preparado y barreras probadas sin motor; ejecución real pendiente. No desplegar.
 
 ## Condiciones obligatorias

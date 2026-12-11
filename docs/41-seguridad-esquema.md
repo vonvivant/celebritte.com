@@ -1,5 +1,8 @@
 # 41 — Auditoría de seguridad del esquema y grants de login/logout
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.29.0, 2026-12-08: contratos puros probados con fixtures; adaptador PDO pendiente de validación real en MariaDB. Entrada pública bloqueada. No desplegar.
 
 ## Inventario y controles de sesión

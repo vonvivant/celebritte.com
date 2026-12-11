@@ -1,5 +1,8 @@
 # 46 — Tarjeta y apertura experimental
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Versión 0.37.0. El botón Tarjeta alterna una vista previa local; Abrir invitación devuelve al micrositio y mueve el foco al título. La tarjeta comparte título, antetítulo, introducción, fecha, lugar, paleta y tipografía. Doce estilos CSS y motivos SVG fijos; tres niveles de detalle, con ornamentos opcionales y reducción de movimiento. No se añade una base al catálogo por cada presentación.
 
 ## Límites

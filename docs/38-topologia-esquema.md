@@ -1,5 +1,8 @@
 # 38 — Auditoría parcial de topología de esquema
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.26.0: contrato puro probado con metadatos sintéticos; adaptador PDO preparado, aún no validado contra motor real. No desplegar.
 
 ## Alcance

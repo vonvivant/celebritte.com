@@ -1,5 +1,8 @@
 # 39 — Auditoría de columnas e índices secundarios
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.27.0, 2026-12-08: implementación probada con metadatos sintéticos; no validada en MariaDB real. No desplegar.
 
 ## Alcance

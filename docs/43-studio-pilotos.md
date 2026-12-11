@@ -1,8 +1,11 @@
-# 43 — Studio piloto y catálogo de 310 diseños
+# 43 — Studio piloto e inventario histórico
 
-Estado 0.31.0 — 2026-12-08. Primer hito interno: 12 diseños piloto con edición funcional de laboratorio. No son 12 diseños comercialmente aprobados ni un editor completo. No desplegar.
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
-## Inventario
+
+Estado histórico 0.31.0 — 2026-12-08. Primer hito interno: 12 diseños piloto con edición funcional de laboratorio. No son 12 diseños comercialmente aprobados ni un editor completo. No desplegar.
+
+## Inventario histórico 0.31.0
 
 studio/catalog-plan.json es el inventario de metas por familia; sus 35 filas suman 310 diseños base. Distinguir objetivo, piloto implementado y aprobado. Estado: 12 pilotos, 298 por crear, 0 aprobados comercialmente (310 pendientes de aprobación). Hitos acumulativos 12/40/100/210/310. No contar variantes de color, idiomas, tarjetas, bloques o copias como diseños base.
 
@@ -158,3 +161,7 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+
+## Inventario vigente
+14 pilotos de 50: incorporar Villa Limone y Atelier marfil a los doce anteriores; 36 pendientes, cero aprobados. El catálogo JSON y 70 prevalecen sobre cifras históricas de esta página. Los dos SVG se probaron aislados, no el editor completo.
