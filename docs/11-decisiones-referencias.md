@@ -212,3 +212,7 @@ RSVP, cronograma y wishlist: núcleos PHP aislados, 49 comprobaciones aprobadas 
 
 ## Estado vigente del organizador — v0.62.0
 Autorización de propietario y composición interna del dashboard; 120 comprobaciones PHP aisladas aprobadas. Consultar el estado vigente y sus límites en [31-panel-organizador.md](31-panel-organizador.md), [10-qa-operaciones.md](10-qa-operaciones.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). Los contratos de este documento se conservan. No se habilitan rutas, DB ni SMTP. NO-GO.
+
+
+## Migración obligatoria a PHP 8.5.x — 2026-12-10
+PHP 8.5.x de 64 bits es la rama de aceptación y producción; no se admite 8.4 ni 8.6 sin nueva decisión. RuntimePolicy, require-php85.php, preflight y runner comparten la barrera. El runner rechaza diagnósticos visibles de deprecación/warning/notice de sus suites directas; no sustituye una auditoría de subprocesses ni PHP-FPM. DatabaseConfig usa Pdo\\Mysql::ATTR_MULTI_STATEMENTS en lugar del alias obsoleto de PDO. Evidencia local: PHP 8.4.24, lint de cuatro archivos nuevos/modificados del gate, nueve casos sintéticos de versión, bash -n y rechazo real de 8.4 por gate, preflight y runner (exit 1). Faltan pdo_mysql, mbstring, intl y curl en laboratorio. NO se ha ejecutado la suite en PHP 8.5 ni se ha cambiado Hostinger; QA histórico 8.4 no acredita aceptación 8.5. Mantener entrada pública bloqueada y DT-002/017/027/030 abiertas. Guía oficial: https://www.php.net/manual/es/migration85.php.
