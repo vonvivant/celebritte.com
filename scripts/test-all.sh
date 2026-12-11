@@ -9,5 +9,6 @@ bash scripts/test.sh
 bash tests/identity_router_http.sh
 python3 tests/identity_bootstrap_http.py
 python3 tests/locked_entry_http.py
+python3 tests/organizer_http.py
 bash scripts/test-studio.sh --browser
 echo 'Local PHP and Studio regressions completed; MariaDB, FPM, hosting and launch gates remain separate.'

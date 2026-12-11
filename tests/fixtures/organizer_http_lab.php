@@ -1,0 +1,65 @@
+<?php
+declare(strict_types=1);
+// Loopback-only synthetic fixture. Never install this under a public document root.
+use Celebritte\Event\{OrganizerAccess,OrganizerBackend,OrganizerDashboard};
+use Celebritte\Http\{OrganizerEmitter,OrganizerResponse,OrganizerRouter};
+use Celebritte\Security\{OrganizerThrottle,RateLimitStore,SessionTransport};
+$root=getenv('CELEBRITTE_ORGANIZER_LAB');
+if (PHP_SAPI!=='cli-server' || $root===false || realpath($root)!==$root || !is_dir($root) || (fileperms($root)&0777)!==0700
+    || ($_SERVER['REMOTE_ADDR']??'')!=='127.0.0.1' || ($_SERVER['DOCUMENT_ROOT']??'')!==$root.'/web') exit(1);
+$host='127.0.0.1:'.($_SERVER['SERVER_PORT']??'');
+if (($_SERVER['HTTP_HOST']??'')!==$host) { http_response_code(403); exit; }
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerAccess','Event/RsvpSummary','Event/GoalProgress','Event/EventSchedule','Event/Wishlist','Event/GuestInbox','Event/OrganizerDashboard','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require_once __DIR__.'/../../src/'.$file.'.php';
+
+final class LabQuota implements RateLimitStore
+{
+    public function consume(array $rules): bool { return count($rules)===3; }
+}
+// Deliberately synthetic sequential file-backed data, not a replacement for MariaDB.
+final class LabOrganizer implements OrganizerBackend
+{
+    public function __construct(private readonly string $root) {}
+    private function scope(string $digest,string $workspaceId,string $eventId): bool
+    {
+        return hash_equals(file_get_contents($this->root.'/session.digest'),bin2hex($digest)) && $workspaceId===str_repeat('b',32) && $eventId===str_repeat('c',32);
+    }
+    public function dashboard(string $digest,string $workspaceId,string $eventId): ?array
+    {
+        if (!$this->scope($digest,$workspaceId,$eventId)) return null;
+        $a=str_repeat('a',32); $scope=['workspaceId'=>$workspaceId,'eventId'=>$eventId];
+        $row=json_decode(file_get_contents($this->root.'/state.json'),true,8,JSON_THROW_ON_ERROR);
+        $snapshot=$scope+['guestTarget'=>5,'invitations'=>[$scope+$row],
+            'schedule'=>[$scope+['id'=>'schedule','title'=>'Recepción','start'=>'2027-01-01T18:00:00Z','end'=>'2027-01-01T19:00:00Z','visibility'=>'private']],
+            'wishlist'=>[$scope+['id'=>'gift','title'=>'Libro','description'=>'Regalo de prueba','quantity'=>1,'priority'=>3,'status'=>'desired']],
+            'inbox'=>[$scope+['id'=>'message','kind'=>'message','body'=>'<script>literal</script>','moderation'=>'pending','read'=>false,'archived'=>false,'createdAt'=>1]]];
+        return OrganizerDashboard::build(new OrganizerAccess($a,$workspaceId,$a,$workspaceId,$eventId,true,true,true,true,'DRAFT'),$workspaceId,$eventId,$snapshot);
+    }
+    public function rsvp(string $digest,string $workspaceId,string $eventId,string $invitationId,int $version,string $status,int $confirmed): string
+    {
+        if (!$this->scope($digest,$workspaceId,$eventId)) return 'DENIED';
+        $path=$this->root.'/state.json'; $row=json_decode(file_get_contents($path),true,8,JSON_THROW_ON_ERROR);
+        if ($row['id']!==$invitationId) return 'DENIED';
+        if ($row['version']!==$version) return 'CONFLICT';
+        if ($confirmed>$row['capacity']) return 'INVALID_CAPACITY';
+        if ($row['status']===$status && $row['confirmed']===$confirmed) return 'UNCHANGED';
+        $row['status']=$status; $row['confirmed']=$confirmed; ++$row['version'];
+        $json=json_encode($row,JSON_THROW_ON_ERROR);
+        if (file_put_contents($path,$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
+        return 'UPDATED';
+    }
+}
+$path=$_SERVER['REQUEST_URI']??'';
+if (preg_match('~\A/organizer-lab/[0-9a-f]{32}/[0-9a-f]{32}\z~D',$path) && ($_SERVER['REQUEST_METHOD']??'')==='GET') {
+    header('Content-Type: text/html; charset=UTF-8'); header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow'); header('Referrer-Policy: no-referrer');
+    $html=file_get_contents(__DIR__.'/../../studio/organizer.html');
+    echo str_replace('data-lab-path=""','data-lab-path="'.htmlspecialchars($path,ENT_QUOTES,'UTF-8').'"',$html); exit;
+}
+try {
+    $router=new OrganizerRouter(new LabOrganizer($root),new SessionTransport(hex2bin(trim(file_get_contents($root.'/csrf.hex')))),new OrganizerThrottle(new LabQuota(),hex2bin(trim(file_get_contents($root.'/quota.hex')))));
+    // Translate only the exact loopback fixture origin/host; no TLS or production proxy claims.
+    $server=$_SERVER; $server['HTTPS']='on'; $server['HTTP_HOST']='celebritte.com';
+    if (($server['HTTP_ORIGIN']??null)==='http://'.$host) $server['HTTP_ORIGIN']='https://celebritte.com';
+    $input=fopen('php://input','rb');
+    try { $response=$router->route($server,$input,time()); } finally { fclose($input); }
+} catch (Throwable) { $response=OrganizerResponse::error(503); }
+OrganizerEmitter::emit($response);

@@ -112,3 +112,24 @@ final class OrganizerRouter
         return $fields;
     }
 }
+
+/** Terminal SAPI adapter for trusted dispatch only; never mount the laboratory route in public/index.php. */
+final class OrganizerEmitter
+{
+    public static function emit(OrganizerResponse $response): void
+    {
+        if (headers_sent() || headers_list()!==[] || ob_get_level()!==0) throw new \RuntimeException('Clean response context required');
+        if (!in_array($response->status,[200,400,403,404,405,409,411,413,415,429,503],true)) throw new \RuntimeException('Invalid response status');
+        $headers=$response->headers(); $lengths=[];
+        foreach ($headers as [$name,$value]) {
+            if (!in_array($name,['Cache-Control','X-Robots-Tag','Referrer-Policy','X-Content-Type-Options','Content-Security-Policy','Content-Type','Content-Length','Allow'],true)
+                || !is_string($value) || preg_match('/[\x00-\x1f\x7f]/',$value)) throw new \RuntimeException('Invalid response header');
+            if ($name==='Content-Length') $lengths[]=$value;
+            if ($name==='Allow' && !in_array($value,['GET','POST'],true)) throw new \RuntimeException('Invalid method header');
+        }
+        if ($lengths!==[(string)strlen($response->body())] || ($response->status!==200 && $response->body()!=='')) throw new \RuntimeException('Invalid response body');
+        http_response_code($response->status);
+        foreach ($headers as [$name,$value]) header($name.': '.$value);
+        echo $response->body();
+    }
+}
