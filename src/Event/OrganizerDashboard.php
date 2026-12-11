@@ -24,7 +24,13 @@ final class OrganizerDashboard
         $target=$snapshot['guestTarget']??null;
         if ($target!==null && !is_int($target)) throw new \InvalidArgumentException('Invalid guest target');
         $rsvp=RsvpSummary::summarize($snapshot['invitations']);
-        return ['rsvp'=>$rsvp,'guestGoal'=>GoalProgress::guests($target,$rsvp['confirmed']),
+        // Explicit owner projection; versions travel as decimal strings to avoid JavaScript precision loss.
+        $invitations=[];
+        foreach ($snapshot['invitations'] as $row) {
+            if (!is_int($row['version']??null) || $row['version']<1 || $row['version']>=PHP_INT_MAX) throw new \InvalidArgumentException('Invalid invitation version');
+            $invitations[]=['id'=>$row['id'],'capacity'=>$row['capacity'],'confirmed'=>$row['confirmed'],'status'=>$row['status'],'version'=>(string)$row['version']];
+        }
+        return ['rsvp'=>$rsvp,'invitations'=>$invitations,'guestGoal'=>GoalProgress::guests($target,$rsvp['confirmed']),
             'schedule'=>EventSchedule::inspect($snapshot['schedule']),
             'wishlist'=>Wishlist::inspect($snapshot['wishlist']),
             'inbox'=>GuestInbox::inspect($snapshot['inbox'])];

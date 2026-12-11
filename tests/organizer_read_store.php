@@ -45,13 +45,14 @@ $a=str_repeat('a',32); $digest=hash('sha256','synthetic-session',true); $w=str_r
 $p=[hex2bin($w),hex2bin($e)]; $scope=['workspaceId'=>$w,'eventId'=>$e,'id'=>$e];
 $owner=['FROM events e',[['ownerId'=>$a,'lifecycle'=>'DRAFT']],[...$p,$digest]];
 $queue=[$owner,['FROM organizer_settings',[['guestTarget'=>'5']],$p],
-    ['FROM organizer_invitations',[$scope+['capacity'=>'3','confirmed'=>2,'status'=>'confirmed']],$p],
+    ['FROM organizer_invitations',[$scope+['capacity'=>'3','confirmed'=>2,'status'=>'confirmed','version'=>'1']],$p],
     ['FROM organizer_schedule',[],$p],['FROM organizer_wishlist',[],$p],
     ['FROM organizer_inbox',[$scope+['kind'=>'wish','body'=>'Hola','moderation'=>'pending','read'=>'0','archived'=>1,'createdAt'=>'1']],$p]];
 $db=new ScriptedPdo($queue); $result=(new PdoOrganizerReadStore($db))->load($digest,$w,$e);
 check($result['access']->allows($w,$e));
 check($result['snapshot']['guestTarget']===5);
 check($result['snapshot']['invitations'][0]['capacity']===3);
+check($result['snapshot']['invitations'][0]['version']===1);
 check($result['snapshot']['inbox'][0]['read']===false && $result['snapshot']['inbox'][0]['archived']===true);
 check($result['snapshot']['inbox'][0]['createdAt']===1);
 check($db->queue===[] && end($db->log)==='commit' && !$db->active);
@@ -63,7 +64,7 @@ check(count($db->log)===5 && end($db->log)==='commit');
 $db=new ScriptedPdo([]);
 check((new PdoOrganizerReadStore($db))->load('invalid',$w,$e)===null && $db->log===[]);
 foreach ([array_replace($queue,[2=>['FROM organizer_invitations',array_fill(0,5001,$scope),$p]]),
-    array_replace($queue,[2=>['FROM organizer_invitations',[array_replace($scope,['eventId'=>$a])+['capacity'=>3,'confirmed'=>2]],$p]]),
+    array_replace($queue,[2=>['FROM organizer_invitations',[array_replace($scope,['eventId'=>$a])+['capacity'=>3,'confirmed'=>2,'version'=>1]],$p]]),
     array_replace($queue,[5=>['FROM organizer_inbox',[$scope+['read'=>2,'archived'=>0,'createdAt'=>1]],$p]])] as $bad) {
     $db=new ScriptedPdo($bad);
     try { (new PdoOrganizerReadStore($db))->load($digest,$w,$e); throw new LogicException('Expected rejection'); }
