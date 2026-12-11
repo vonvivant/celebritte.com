@@ -109,7 +109,9 @@
     [
       "Rococó y barroco",
       2,
-      []
+      [
+        "carta-de-obsidiana"
+      ]
     ],
     [
       "Acuarelas artísticas",
@@ -126,7 +128,9 @@
     [
       "Astrología y zodíaco",
       1,
-      []
+      [
+        "meridiano"
+      ]
     ],
     [
       "Argentina y tradiciones regionales",
@@ -356,7 +360,7 @@
       "composition": "Medallón oval en altar pictórico",
       "art": "Óleo de dalias oscuras y marco tallado",
       "motion": "Aparición desde claroscuro",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "marea-de-perlas",
@@ -400,7 +404,7 @@
       "composition": "Carta astronómica circular",
       "art": "Estrellas grabadas y coordenadas",
       "motion": "Giro de planisferio",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "estancia-del-sur",

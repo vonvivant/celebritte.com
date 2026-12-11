@@ -1,4 +1,4 @@
-"""Chromium smoke of four exact authored art branches; not the complete Studio renderer."""
+"""Chromium smoke of six exact authored art branches; not the complete Studio renderer."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -25,7 +25,7 @@ with sync_playwright() as p:
     page.on('request', lambda request: external.append(request.url) if request.url.startswith(('http:', 'https:')) else None)
     page.set_content('<style>body{margin:0;background:#fff9e9;color:#9f6526;--paper:#fffefb}svg{display:block;width:min(100%,620px);height:auto;margin:auto}</style>')
     page.evaluate('()=>{' + factory + ';window.draw=draw;}')
-    for style, count in [('limone', 32), ('atelier', 23), ('origami', 22), ('estancia', 29)]:
+    for style, count in [('limone', 32), ('atelier', 23), ('origami', 22), ('estancia', 29), ('obsidian', 20), ('meridian', 43)]:
         assert page.evaluate('(style)=>draw(style)', style) == count
         for width in (320, 1100):
             page.set_viewport_size({'width': width, 'height': 650})
