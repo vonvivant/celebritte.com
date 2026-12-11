@@ -14,7 +14,7 @@ with sync_playwright() as p:
     page.on('request', lambda request: external.append(request.url) if request.url.startswith(('http:', 'https:')) else None)
     page.set_content((ROOT/'studio/pilot.html').read_text(encoding='utf-8'))
     options = page.locator('#template option').evaluate_all('(opts) => opts.map(o => o.value)')
-    assert len(options) == len(set(options)) == 12
+    assert len(options) == len(set(options)) == 14
     compositions, titles, orders = set(), set(), set()
     for option in options:
         page.locator('#template').select_option(option)
@@ -26,7 +26,7 @@ with sync_playwright() as p:
             page.locator('#'+mode).click()
             assert page.locator('#preview').evaluate('(e) => e.scrollWidth <= e.clientWidth+1')
             assert page.locator('#preview h1').is_visible()
-    assert len(compositions) == len(titles) == len(orders) == 12
+    assert len(compositions) == len(titles) == len(orders) == 14
     page.locator('#template').select_option(options[0])
     title = page.get_by_label('Título principal', exact=True)
     title.fill('<script>literal</script>'); title.blur()
@@ -66,4 +66,4 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     assert not errors and not external, (errors, external)
     browser.close()
-print('OK: 12 distinct pilot compositions, 24 preview checks, editing, reorder, duplicate/delete, undo/redo, image restrictions, JSON export, isolation and 320px viewport')
+print('OK: 14 distinct pilot compositions, 28 preview checks, editing, reorder, duplicate/delete, undo/redo, image restrictions, JSON export, isolation and 320px viewport')

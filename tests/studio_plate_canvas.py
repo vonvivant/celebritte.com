@@ -49,7 +49,7 @@ with sync_playwright() as p:
         page.get_by_label("Nivel de detalle",exact=True).select_option("minimal")
         assert page.locator("#botanicalCanvasMode").is_disabled()
         count+=1
-    assert count==11
+    assert count==13
     assert not errors,errors
     browser.close()
 print("PASS: eleven plates, handles, undo/redo and card parity")

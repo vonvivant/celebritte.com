@@ -45,6 +45,6 @@ with sync_playwright() as p:
         assert page.locator("#canvasLayers").is_hidden()
         # Close the details panel for the next template.
         page.evaluate("()=>document.getElementById('canvasLayers').open=false")
-    assert len(ids)==12 and not errors,errors
+    assert len(ids)==14 and not errors,errors
     browser.close()
 print("PASS: multi-selection, shared bounded translation, undo/redo and card parity")

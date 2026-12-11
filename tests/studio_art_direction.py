@@ -13,7 +13,7 @@ with sync_playwright() as p:
     page.on('request', lambda request: external.append(request.url) if request.url.startswith(('http:', 'https:')) else None)
     page.set_content((ROOT/'studio/pilot.html').read_text(encoding='utf-8'))
     ids = page.locator('#template option').evaluate_all('(nodes) => nodes.map(e => e.value)')
-    assert len(ids) == len(set(ids)) == 12
+    assert len(ids) == len(set(ids)) == 14
     for id_ in ids:
         page.select_option('#template', id_)
         for mode in ('desktop', 'mobile'):
@@ -40,4 +40,4 @@ with sync_playwright() as p:
     assert page.locator('.art-ornament').count() == 0
     assert not errors and not external, (errors, external)
     browser.close()
-print('OK: 12 pilots, 24 preview checks, editable title and ornaments, undo, 320px and isolation')
+print('OK: 14 pilots, 28 preview checks, editable title and ornaments, undo, 320px and isolation')
