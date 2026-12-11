@@ -24,6 +24,7 @@ php tests/event_schedule.php
 php tests/wishlist.php
 php tests/guest_inbox.php
 php tests/notification_intent.php
+php tests/organizer_access.php
 php tests/identity_config.php
 php tests/identity_bootstrap.php
 php tests/identity_provision.php
