@@ -1,5 +1,8 @@
 # 60 — Movimiento accesible y selección precisa
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Modo de edición: el arrastre sólo comienza tras tres píxeles CSS de movimiento. Antes de ese umbral, seleccionar no altera offsets ni historial; se mantienen cancelación y ajuste magnético previo. Panel de flechas con paso 1 o 10 unidades locales; teclado cuando el foco está en un botón de desplazamiento, Shift usa paso 10. No intercepta campos de texto. X se invierte para atlas derecho, por lo que derecha/izquierda corresponden al sentido visual. Usa límites existentes, sin ajuste magnético, sin modificar colores y sin exportar controles. Una acción efectiva crea una entrada de historial; posición compartida en tarjeta y micrositio. Disponible para objetos visibles de los doce pilotos en modo de edición.
 
 QA ejecutado: sintaxis JS y ocho casos lógicos de umbral, persistencia del gesto, espejo y límites. Prueba `tests/studio_canvas_nudge.py` preparada para doce pilotos, no ejecutada. Pendiente validación de clic real, foco, tacto, accesibilidad integral, rendimiento, regresión PHP y evaluación humana. El error de una visualización ilustrativa del chat no se atribuye al renderer sin evidencia; no se dispone del runtime original de esa vista. NO-GO.

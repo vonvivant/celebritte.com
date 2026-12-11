@@ -1,5 +1,8 @@
 # 59 — Guías magnéticas
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 El modo Mover ornamentos de los doce pilotos incluye guías magnéticas activadas inicialmente y un botón para deshabilitarlas. Alt omite ajuste durante el arrastre; Shift mantiene ajuste angular. Se proyectan los límites de geometría SVG al sistema local, incluidos los reflejos; se comparan bordes y centros del objeto con los del viewBox y objetos visibles del mismo SVG. Tolerancia de seis píxeles CSS, eje X/Y independiente, elección del candidato más cercano y offsets enteros dentro de límites. El redondeo puede dejar una diferencia inferior a una unidad local. Las guías son líneas magenta efímeras, no interceptan puntero ni se exportan. Se congelan los candidatos al iniciar el gesto y se eliminan al confirmar/cancelar. No hay ajuste entre lados de Herbario, texto, fotografía ni distribución. El historial conserva un único cambio por gesto.
 
 QA: sintaxis JS y ocho casos de matemática ejecutados (distancia, escala, límites, empate/cercanía, offset previo, factor inválido y redondeo). `tests/studio_magnetic_guides.py` preparado para doce SVG renderizados, no ejecutado. Falta validar gestos reales, zoom, reflejos, recorte, táctil, foco y rendimiento. Sin QA PHP ni aprobación visual. NO-GO.

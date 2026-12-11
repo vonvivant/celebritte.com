@@ -1,5 +1,8 @@
 # 63 — Arrastre múltiple
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 En modo de edición, marcar dos o más objetos visibles desbloqueados (o recuperar un grupo) y arrastrar uno de ellos. Se mantiene la selección, se congelan los offsets y se aplica un desplazamiento común dentro de la intersección de límites. El sentido X del atlas derecho se invierte. Los cambios provisionales afectan sólo al DOM; los contornos se actualizan y la cancelación restaura todos los objetos. Una operación efectiva genera una sola entrada en historial. La selección no se exporta; los offsets sí. El arrastre múltiple no utiliza guías magnéticas, ni escala/giro conjunto; no hay grupos anidados. Conserva bloqueos geométricos y controles individuales.
 
 QA: sintaxis y simulación con los helpers reales (traslado de lámina, espejo, límite común y restauración) ejecutadas. Prueba tests/studio_batch_drag.py preparada para doce pilotos, con dispatch de eventos y captura simulada; no ejecutada. Falta Chromium integral, hit-testing nativo, tacto, PHP y evaluación artística. NO-GO.
