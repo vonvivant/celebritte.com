@@ -205,3 +205,8 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 ## Persistencia experimental y política de entrega
 Borrador 002 fuera de migraciones activas: settings/invitaciones/agenda/wishlist/inbox/outbox con scope compuesto, versión y unique de intención. Lectura PDO: propietario activo/verificado y membresía OWNER, snapshot read-only repeatable-read, límites 5000 invitaciones, 500 agenda/wishlist, 1000 inbox; error en exceso, nunca truncamiento silencioso. Escritura RSVP owner-only: lock de cuenta/membresía/evento/invitación, CAS, valida capacidad, UNCHANGED sin outbox, actualización e intención atómicas. Actor viene de sesión, nunca request. No blind retry tras commit ambiguo. No invitado/colaborador aún. OutboxPolicy: cinco esperas (60,300,1800,7200,21600 s), máximo seis intentos, AMBIGUOUS para SMTP incierto; lease vencido requiere cuarentena, no reenvío automático. Falta worker persistente con fencing, autorización de destino y SMTP, schema/grants reales, CRUD restante y UI. 50 checks PHP con 8.4 (18+15+17); sin motor real ni PHP 8.5. Ver 70.
+
+### Cierre de sincronización — 2026-12-10
+
+Se preservaron los tres commits concurrentes posteriores a `0c1e89f`: runner PHP estricto (E_ALL y rechazo de diagnósticos), constante de driver `Pdo\\Mysql`, adaptador experimental de outbox con lease/generación, confirmación y cuarentena, y revalidación de sesión activa dentro de las transacciones de lectura y RSVP. El borrador 002 sigue fuera de migraciones activas. Las pruebas anteriores de lectura/RSVP corresponden a las versiones previas a estos cambios; las nuevas revisiones requieren reejecución. No se certificó PHP 8.5 ni MariaDB ni envío SMTP. NO-GO.
+

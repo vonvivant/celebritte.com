@@ -458,3 +458,13 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-057,058,059 | Nuevos borrador 002, lectura PDO, escritura RSVP/outbox y política reintento: 50 checks PHP con dobles/puro. Falta MariaDB real, CRUD, concurrencia, permisos de colaboradores/invitados, leases/fencing, SMTP/UI. |
 
 La tabla cubre 001–061. No se agrega ni cierra un ID por duplicar tareas; el estado detallado de evidencia está en [70](70-estado-vigente.md).
+
+### Cierre de sincronización — 2026-12-10
+
+Se preservaron los tres commits concurrentes posteriores a `0c1e89f`: runner PHP estricto (E_ALL y rechazo de diagnósticos), constante de driver `Pdo\\Mysql`, adaptador experimental de outbox con lease/generación, confirmación y cuarentena, y revalidación de sesión activa dentro de las transacciones de lectura y RSVP. El borrador 002 sigue fuera de migraciones activas. Las pruebas anteriores de lectura/RSVP corresponden a las versiones previas a estos cambios; las nuevas revisiones requieren reejecución. No se certificó PHP 8.5 ni MariaDB ni envío SMTP. NO-GO.
+
+
+### Barrido de comentarios y referencias
+
+Se recuperaron los 148 archivos de código y scripts del árbol `0c1e89f` (PHP, Python, shell, HTML, SQL y .htaccess) y se revisaron los 12 archivos cambiados en los tres commits concurrentes hasta `bcdb24e`. Cobertura del inventario: 152 archivos distintos vigentes. Búsqueda textual de TODO/FIXME/XXX/HACK, PHP 8.4, PHP_VERSION_ID y referencias obsoletas a 12 pilotos, 11 láminas, 310 diseños y 38 pendientes. Tres coincidencias legítimas de PHP_VERSION_ID en preflight, PhpRuntime y su test; ninguna coincidencia nueva en los 12 archivos. No constituye una revisión semántica manual de cada comentario ni una prueba funcional. Mantener los 61 ítems de deuda abiertos hasta evidencia de cierre.
+

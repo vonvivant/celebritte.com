@@ -241,3 +241,8 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 ## Actualización de fronteras experimentales
 Lectura PDO del organizador con propietario activo y scope workspace/evento, snapshot repeatable-read read-only y límite de filas; escritura RSVP con autorización bajo lock y CAS de versión, outbox en la misma transacción. Las pruebas con dobles no acreditan SQL, permisos ni aislamiento real. No usar borrador 002 ni adaptadores en producción. Fallos SMTP ambiguos/lease vencido requieren revisión, no reenvío ciego. Mantener entrada pública bloqueada y secreto fuera de webroot. [Estado vigente](docs/70-estado-vigente.md).
+
+### Cierre de sincronización — 2026-12-10
+
+Se preservaron los tres commits concurrentes posteriores a `0c1e89f`: runner PHP estricto (E_ALL y rechazo de diagnósticos), constante de driver `Pdo\\Mysql`, adaptador experimental de outbox con lease/generación, confirmación y cuarentena, y revalidación de sesión activa dentro de las transacciones de lectura y RSVP. El borrador 002 sigue fuera de migraciones activas. Las pruebas anteriores de lectura/RSVP corresponden a las versiones previas a estos cambios; las nuevas revisiones requieren reejecución. No se certificó PHP 8.5 ni MariaDB ni envío SMTP. NO-GO.
+

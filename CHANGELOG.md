@@ -354,3 +354,8 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 ## 0.62.0 — incremento de persistencia y catálogo
 Añadidos OutboxPolicy, borrador SQL 002, lectura PDO y escritura RSVP atómica con outbox. Corrección de duplicación grupal; dos pilotos Villa Limone y Atelier marfil; 55 objetos nuevos. Runner unificado PHP 8.5/HTTP/Studio y ajuste de regresiones. Ejecutadas 50 comprobaciones PHP (18+15+17), 15 Node de extractos, cuatro combinaciones Chromium de arte aislado y rechazo de runner PHP 8.4. No MariaDB/8.5/QA integral; 14 pilotos, 36 por crear, 0 aprobados. Ver [estado vigente](docs/70-estado-vigente.md).
+
+### Cierre de sincronización — 2026-12-10
+
+Se preservaron los tres commits concurrentes posteriores a `0c1e89f`: runner PHP estricto (E_ALL y rechazo de diagnósticos), constante de driver `Pdo\\Mysql`, adaptador experimental de outbox con lease/generación, confirmación y cuarentena, y revalidación de sesión activa dentro de las transacciones de lectura y RSVP. El borrador 002 sigue fuera de migraciones activas. Las pruebas anteriores de lectura/RSVP corresponden a las versiones previas a estos cambios; las nuevas revisiones requieren reejecución. No se certificó PHP 8.5 ni MariaDB ni envío SMTP. NO-GO.
+

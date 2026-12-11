@@ -269,3 +269,8 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 ## Prioridades vigentes tras incremento
 F0: PHP 8.5 y MariaDB reales, F1: completar identidad; F2: QA 14 pilotos y 36 nuevas bases; F3: revisar y aceptar borrador 002, probar lectura/RSVP/outbox con dos conexiones, grants y rutas autorizadas; F4: billing y admin; F5: correo/Remember/integraciones/i18n; F6: gates íntegros. No cerrar fases por dobles ni arte aislado. Ver [70](70-estado-vigente.md).
+
+### Cierre de sincronización — 2026-12-10
+
+Se preservaron los tres commits concurrentes posteriores a `0c1e89f`: runner PHP estricto (E_ALL y rechazo de diagnósticos), constante de driver `Pdo\\Mysql`, adaptador experimental de outbox con lease/generación, confirmación y cuarentena, y revalidación de sesión activa dentro de las transacciones de lectura y RSVP. El borrador 002 sigue fuera de migraciones activas. Las pruebas anteriores de lectura/RSVP corresponden a las versiones previas a estos cambios; las nuevas revisiones requieren reejecución. No se certificó PHP 8.5 ni MariaDB ni envío SMTP. NO-GO.
+

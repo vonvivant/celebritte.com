@@ -31,4 +31,4 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 
 ## Corrección vigente
-La copia de varios objetos aplica una única traslación visual acotada por todos los miembros; prefiere +8, luego -8, o el máximo legal de menor magnitud. Respeta atlas reflejado, evita deformación por clamping individual y rechaza offsets inválidos/bloqueados. Puede coincidir un eje si no admite movimiento común. 15 checks Node sobre extractos, sin navegador integrado.
+La copia de varios objetos aplica una única traslación visual acotada por todos los miembros; prefiere +8, luego -8, o el desplazamiento legal de mayor magnitud inferior a ocho. Respeta atlas reflejado, evita deformación por clamping individual y rechaza offsets inválidos/bloqueados. Puede coincidir un eje si no admite movimiento común. 15 checks Node sobre extractos, sin navegador integrado.

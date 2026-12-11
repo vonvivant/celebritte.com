@@ -252,3 +252,13 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 ## Ejecutor integral y evidencia actual
 `PHP_BIN=php8.5 bash scripts/test-all.sh` ejecuta gate, preflight, suites PHP, tres suites HTTP loopback y Studio con navegador. bash -n y rechazo PHP 8.4 exit 1 comprobados. PHP 8.4.24: OutboxPolicy 18, lectura PDO 15, escritura RSVP 17 checks; seis archivos lint, blobs cotejados. Node 15 checks de duplicación sobre funciones extraídas. Chromium aislado 4 combinaciones de arte (32/23 wrappers, 320/1100px), sin errores/red; no QA integral. Adaptación de tests a 14 pilotos y 13 láminas, static factory incluye dependencias copyRecords y plateCanvasTransform. Runner completo no ejecutado por runtime ausente; SQL/DDL no ejecutado. Ver 70.
+
+### Cierre de sincronización — 2026-12-10
+
+Se preservaron los tres commits concurrentes posteriores a `0c1e89f`: runner PHP estricto (E_ALL y rechazo de diagnósticos), constante de driver `Pdo\\Mysql`, adaptador experimental de outbox con lease/generación, confirmación y cuarentena, y revalidación de sesión activa dentro de las transacciones de lectura y RSVP. El borrador 002 sigue fuera de migraciones activas. Las pruebas anteriores de lectura/RSVP corresponden a las versiones previas a estos cambios; las nuevas revisiones requieren reejecución. No se certificó PHP 8.5 ni MariaDB ni envío SMTP. NO-GO.
+
+
+### Barrido de comentarios y referencias
+
+Se recuperaron los 148 archivos de código y scripts del árbol `0c1e89f` (PHP, Python, shell, HTML, SQL y .htaccess) y se revisaron los 12 archivos cambiados en los tres commits concurrentes hasta `bcdb24e`. Cobertura del inventario: 152 archivos distintos vigentes. Búsqueda textual de TODO/FIXME/XXX/HACK, PHP 8.4, PHP_VERSION_ID y referencias obsoletas a 12 pilotos, 11 láminas, 310 diseños y 38 pendientes. Tres coincidencias legítimas de PHP_VERSION_ID en preflight, PhpRuntime y su test; ninguna coincidencia nueva en los 12 archivos. No constituye una revisión semántica manual de cada comentario ni una prueba funcional. Mantener los 61 ítems de deuda abiertos hasta evidencia de cierre.
+
