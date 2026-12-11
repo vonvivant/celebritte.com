@@ -4,7 +4,7 @@ namespace Celebritte\Http;
 
 use Celebritte\Security\{IdentityGateway, IdentityResult, SessionTransport};
 
-/** Response descriptor only. The future SAPI adapter must preserve repeated headers. */
+/** Response descriptor only. IdentityEmitter preserves repeated headers at the SAPI boundary. */
 final readonly class IdentityResponse
 {
     private const STATUSES = [204,400,401,403,404,405,411,413,415,429,503];

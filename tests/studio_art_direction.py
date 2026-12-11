@@ -1,4 +1,4 @@
-"""Preview and ornament regression for four refined pilots; not artistic approval."""
+"""Preview and ornament regression for all fourteen pilots; not artistic approval."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright

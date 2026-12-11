@@ -4,7 +4,7 @@ namespace Celebritte\Security;
 
 use Celebritte\Identity\PasswordSession;
 
-/** Internal response contract. A real HTTP adapter must emit each cookie separately. */
+/** Internal response contract. IdentityResponse and IdentityEmitter preserve separate cookies. */
 final readonly class IdentityResult
 {
     public function __construct(public int $status, #[\SensitiveParameter] private array $cookies = []) {}

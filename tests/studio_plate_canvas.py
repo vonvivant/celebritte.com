@@ -1,4 +1,4 @@
-"""Direct plate editing: browser regression across all eleven non-botanical pilots."""
+"""Direct plate editing: browser regression across all thirteen non-botanical pilots."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -52,4 +52,4 @@ with sync_playwright() as p:
     assert count==13
     assert not errors,errors
     browser.close()
-print("PASS: eleven plates, handles, undo/redo and card parity")
+print("PASS: thirteen plates, handles, undo/redo and card parity")

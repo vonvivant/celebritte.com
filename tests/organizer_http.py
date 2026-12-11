@@ -108,7 +108,7 @@ with tempfile.TemporaryDirectory() as directory:
                 page.locator('#inbox').get_by_label('Leído',exact=True).select_option('1');page.get_by_role('button',name='Guardar mensaje').click()
                 page.get_by_text('Contenido guardado.',exact=True).wait_for();assert json.loads((root/'content.json').read_text())['inbox'][0]['read'] is True
                 page.set_viewport_size({'width':320,'height':800}); assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
-                # Revoke the synthetic digest and confirm the UI hides the private dashboard.
+                # Revoke the synthetic digest and confirm the UI clears the private dashboard DOM.
                 (root/'session.digest').write_text(''); page.get_by_role('button',name='Actualizar datos').click()
                 page.get_by_text('Acceso o servicio no disponible (404).',exact=True).wait_for(); assert page.locator('#content').is_hidden() and page.locator('#inbox').inner_text()==''
                 assert not errors and not external,(errors,external)

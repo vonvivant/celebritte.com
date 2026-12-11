@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Event;
 
-/** Experimental owner-only RSVP mutation for draft schema 002. No guest token or HTTP integration. */
+/** Owner-only RSVP mutation for draft schema 002; integrated with the private lab API, no guest token. */
 final class PdoOrganizerRsvpWriter
 {
     public function __construct(private readonly \PDO $pdo)
