@@ -27,21 +27,23 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend
     {
         if (!$this->scope($digest,$workspaceId,$eventId)) return null;
         $a=str_repeat('a',32); $scope=['workspaceId'=>$workspaceId,'eventId'=>$eventId];
-        $row=json_decode(file_get_contents($this->root.'/state.json'),true,8,JSON_THROW_ON_ERROR);
-        $snapshot=$scope+['guestTarget'=>5,'invitations'=>[$scope+$row]];
+        $rows=json_decode(file_get_contents($this->root.'/state.json'),true,8,JSON_THROW_ON_ERROR);
+        $snapshot=$scope+['guestTarget'=>5,'invitations'=>array_map(static fn($row)=>$scope+$row,$rows)];
         foreach ($this->content() as $kind=>$rows) $snapshot[$kind]=array_map(static fn($item)=>$scope+$item,$rows);
         return OrganizerDashboard::build(new OrganizerAccess($a,$workspaceId,$a,$workspaceId,$eventId,true,true,true,true,'DRAFT'),$workspaceId,$eventId,$snapshot);
     }
     public function rsvp(string $digest,string $workspaceId,string $eventId,string $invitationId,int $version,string $status,int $confirmed): string
     {
         if (!$this->scope($digest,$workspaceId,$eventId)) return 'DENIED';
-        $path=$this->root.'/state.json'; $row=json_decode(file_get_contents($path),true,8,JSON_THROW_ON_ERROR);
-        if ($row['id']!==$invitationId) return 'DENIED';
+        $path=$this->root.'/state.json'; $rows=json_decode(file_get_contents($path),true,8,JSON_THROW_ON_ERROR); $index=null;
+        foreach ($rows as $i=>$row) if ($row['id']===$invitationId) { $index=$i; break; }
+        if ($index===null) return 'DENIED';
+        $row=$rows[$index];
         if ($row['version']!==$version) return 'CONFLICT';
         if ($confirmed>$row['capacity']) return 'INVALID_CAPACITY';
         if ($row['status']===$status && $row['confirmed']===$confirmed) return 'UNCHANGED';
-        $row['status']=$status; $row['confirmed']=$confirmed; ++$row['version'];
-        $json=json_encode($row,JSON_THROW_ON_ERROR);
+        $row['status']=$status; $row['confirmed']=$confirmed; ++$row['version']; $rows[$index]=$row;
+        $json=json_encode($rows,JSON_THROW_ON_ERROR);
         if (file_put_contents($path,$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
         return 'UPDATED';
     }
@@ -53,20 +55,22 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend
     {
         if (!$this->scope($digest,$workspaceId,$eventId)) return 'DENIED';
         PdoOrganizerContentWriter::values($kind,$id,$operation,$fields);
-        $data=$this->content(); $index=null;
+        $data=$kind==='invitation'?['invitation'=>json_decode(file_get_contents($this->root.'/state.json'),true,8,JSON_THROW_ON_ERROR)]:$this->content(); $index=null;
         foreach ($data[$kind] as $i=>$row) if ($row['id']===$id) { $index=$i; break; }
         if ($operation==='create') {
             if ($index!==null) return 'CONFLICT';
-            $data[$kind][]=['id'=>$id,'version'=>1]+$fields;
+            $data[$kind][]=['id'=>$id,'version'=>1]+$fields+($kind==='invitation'?['confirmed'=>0,'status'=>'pending']:[]);
             $result='CREATED';
         } else {
             if ($index===null) return 'DENIED';
             if ($data[$kind][$index]['version']!==$version) return 'CONFLICT';
+            if ($kind==='invitation' && $operation==='delete' && $data[$kind][$index]['status']!=='pending') return 'CONFLICT';
+            if ($kind==='invitation' && $operation==='update' && $fields['capacity']<$data[$kind][$index]['confirmed']) return 'LIMIT';
             if ($operation==='delete') { array_splice($data[$kind],$index,1); $result='DELETED'; }
             else { $data[$kind][$index]=array_replace($data[$kind][$index],$fields,['version'=>$version+1]); $result='UPDATED'; }
         }
-        $json=json_encode($data,JSON_THROW_ON_ERROR);
-        if (file_put_contents($this->root.'/content.json',$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
+        $json=json_encode($kind==='invitation'?$data[$kind]:$data,JSON_THROW_ON_ERROR);
+        if (file_put_contents($this->root.($kind==='invitation'?'/state.json':'/content.json'),$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
         return $result;
     }
 }
