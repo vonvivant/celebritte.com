@@ -94,6 +94,7 @@ CREATE TABLE organizer_outbox (
     created_at DATETIME(6) NOT NULL,
     UNIQUE KEY organizer_intent_scope (workspace_id,event_id,occurrence_id,recipient_id,kind),
     INDEX organizer_due (state,available_at),
+    INDEX organizer_expired_lease (state,lease_until),
     FOREIGN KEY (workspace_id,event_id) REFERENCES events(workspace_id,id),
     FOREIGN KEY (workspace_id,recipient_id) REFERENCES memberships(workspace_id,user_id),
     CHECK (attempts <= 6),
