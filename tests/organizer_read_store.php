@@ -47,7 +47,7 @@ $owner=['FROM events e',[['ownerId'=>$a,'lifecycle'=>'DRAFT']],[...$p,$digest]];
 $queue=[$owner,['FROM organizer_settings',[['guestTarget'=>'5']],$p],
     ['FROM organizer_invitations',[$scope+['capacity'=>'3','confirmed'=>2,'status'=>'confirmed','version'=>'1']],$p],
     ['FROM organizer_schedule',[],$p],['FROM organizer_wishlist',[],$p],
-    ['FROM organizer_inbox',[$scope+['kind'=>'wish','body'=>'Hola','moderation'=>'pending','read'=>'0','archived'=>1,'createdAt'=>'1']],$p]];
+    ['FROM organizer_inbox',[$scope+['kind'=>'wish','body'=>'Hola','moderation'=>'pending','read'=>'0','archived'=>1,'createdAt'=>'1','version'=>'2']],$p]];
 $db=new ScriptedPdo($queue); $result=(new PdoOrganizerReadStore($db))->load($digest,$w,$e);
 check($result['access']->allows($w,$e));
 check($result['snapshot']['guestTarget']===5);
@@ -55,6 +55,7 @@ check($result['snapshot']['invitations'][0]['capacity']===3);
 check($result['snapshot']['invitations'][0]['version']===1);
 check($result['snapshot']['inbox'][0]['read']===false && $result['snapshot']['inbox'][0]['archived']===true);
 check($result['snapshot']['inbox'][0]['createdAt']===1);
+check($result['snapshot']['inbox'][0]['version']===2);
 check($db->queue===[] && end($db->log)==='commit' && !$db->active);
 check($db->log[1]==='SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
 check(str_contains($db->log[3],'JOIN sessions s ON s.user_id=u.id') && str_contains($db->log[3],'s.token_digest=?') && str_contains($db->log[3],'s.revoked_at IS NULL') && str_contains($db->log[3],'s.expires_at>UTC_TIMESTAMP(6)'));
@@ -65,7 +66,7 @@ $db=new ScriptedPdo([]);
 check((new PdoOrganizerReadStore($db))->load('invalid',$w,$e)===null && $db->log===[]);
 foreach ([array_replace($queue,[2=>['FROM organizer_invitations',array_fill(0,5001,$scope),$p]]),
     array_replace($queue,[2=>['FROM organizer_invitations',[array_replace($scope,['eventId'=>$a])+['capacity'=>3,'confirmed'=>2,'version'=>1]],$p]]),
-    array_replace($queue,[5=>['FROM organizer_inbox',[$scope+['read'=>2,'archived'=>0,'createdAt'=>1]],$p]])] as $bad) {
+    array_replace($queue,[5=>['FROM organizer_inbox',[$scope+['read'=>2,'archived'=>0,'createdAt'=>1,'version'=>1]],$p]])] as $bad) {
     $db=new ScriptedPdo($bad);
     try { (new PdoOrganizerReadStore($db))->load($digest,$w,$e); throw new LogicException('Expected rejection'); }
     catch (RuntimeException $ex) { check($ex->getMessage()==='Organizer snapshot unavailable' && end($db->log)==='rollback'); }

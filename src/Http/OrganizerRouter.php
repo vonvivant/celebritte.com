@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Event\OrganizerBackend;
+use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter};
 use Celebritte\Identity\Credentials;
 use Celebritte\Security\{OrganizerThrottle,SessionTransport};
 
@@ -35,6 +35,7 @@ final class OrganizerBadRequest extends \RuntimeException {}
 final class OrganizerRouter
 {
     private const ACTION='organizer_rsvp_update';
+    private const CONTENT_ACTION='organizer_content_update';
     public function __construct(private readonly OrganizerBackend $backend,private readonly SessionTransport $transport,private readonly OrganizerThrottle $throttle) {}
 
     /** Server context and blocking input stream must be provided by trusted deployment code. */
@@ -46,8 +47,8 @@ final class OrganizerRouter
                 if (is_string($name) && (str_starts_with($name,'HTTP_X_FORWARDED_') || in_array($name,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return OrganizerResponse::error(400);
             }
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri) || !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/rsvp/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
-            $mutation=isset($path[3]); $method=$mutation?'POST':'GET';
+            if (!is_string($uri) || !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
+            $mutation=isset($path[4]); $content=$mutation && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
             if (($server['REQUEST_METHOD']??null)!==$method) return OrganizerResponse::error(405,$method);
             $peer=$server['REMOTE_ADDR']??null;
             if (!is_string($peer) || @inet_pton($peer)===false) return OrganizerResponse::error(400);
@@ -63,11 +64,26 @@ final class OrganizerRouter
                 $length=$server['CONTENT_LENGTH']??null;
                 if ($length===null) return OrganizerResponse::error(411);
                 if (!is_string($length) || !preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D',$length)) return OrganizerResponse::error(400);
-                if ((int)$length>2048) return OrganizerResponse::error(413);
-                $body=@stream_get_contents($input,2049);
+                $max=$content?20000:2048;
+                if ((int)$length>$max) return OrganizerResponse::error(413);
+                $body=@stream_get_contents($input,$max+1);
                 if ($body===false) return OrganizerResponse::error(503);
-                if (strlen($body)>2048) return OrganizerResponse::error(413);
+                if (strlen($body)>$max) return OrganizerResponse::error(413);
                 if ((int)$length!==strlen($body)) return OrganizerResponse::error(400);
+                if ($content) {
+                    if (!$this->backend instanceof OrganizerContentBackend) return OrganizerResponse::error(503);
+                    [$fields,$operation,$version,$csrf]=self::contentFields($path[3],$body);
+                    if (!$this->transport->permits('POST',$origin,$site,SessionTransport::SESSION,$token,self::CONTENT_ACTION,$csrf,$now)) return OrganizerResponse::error(403);
+                    try { PdoOrganizerContentWriter::values($path[3],$path[4],$operation,$fields); }
+                    catch (\InvalidArgumentException) { return OrganizerResponse::error(400); }
+                    if (!$this->throttle->allow('POST',$peer,$digest)) return OrganizerResponse::error(429);
+                    return match($this->backend->editContent($digest,$path[1],$path[2],$path[4],$path[3],$operation,$version,$fields)) {
+                        'CREATED'=>OrganizerResponse::json(['result'=>'CREATED']),
+                        'UPDATED'=>OrganizerResponse::json(['result'=>'UPDATED']),
+                        'DELETED'=>OrganizerResponse::json(['result'=>'DELETED']),
+                        'DENIED'=>OrganizerResponse::error(404), 'CONFLICT','LIMIT'=>OrganizerResponse::error(409),default=>OrganizerResponse::error(503),
+                    };
+                }
                 $fields=self::fields($body);
                 if (!$this->transport->permits('POST',$origin,$site,SessionTransport::SESSION,$token,self::ACTION,$fields['csrf'],$now)) return OrganizerResponse::error(403);
                 if (!preg_match('/\A[1-9][0-9]{0,17}\z/D',$fields['version']) || !preg_match('/\A(?:0|[1-9][0-9]{0,6})\z/D',$fields['confirmed'])
@@ -75,7 +91,7 @@ final class OrganizerRouter
                 $confirmed=(int)$fields['confirmed'];
                 if ($confirmed>1000000 || ($fields['status']==='confirmed'?$confirmed<1:$confirmed!==0)) return OrganizerResponse::error(400);
                 if (!$this->throttle->allow('POST',$peer,$digest)) return OrganizerResponse::error(429);
-                $result=$this->backend->rsvp($digest,$path[1],$path[2],$path[3],(int)$fields['version'],$fields['status'],$confirmed);
+                $result=$this->backend->rsvp($digest,$path[1],$path[2],$path[4],(int)$fields['version'],$fields['status'],$confirmed);
                 return match($result) {
                     'UPDATED','UNCHANGED'=>OrganizerResponse::json(['result'=>$result]),
                     'DENIED'=>OrganizerResponse::error(404), 'CONFLICT'=>OrganizerResponse::error(409),
@@ -87,7 +103,10 @@ final class OrganizerRouter
             if ($byte!=='' || !in_array($server['CONTENT_LENGTH']??'0',['','0'],true)) return OrganizerResponse::error(400);
             if (!$this->throttle->allow('GET',$peer,$digest)) return OrganizerResponse::error(429);
             $dashboard=$this->backend->dashboard($digest,$path[1],$path[2]);
-            return $dashboard===null?OrganizerResponse::error(404):OrganizerResponse::json(['dashboard'=>$dashboard,'csrf'=>$this->transport->csrf(SessionTransport::SESSION,$token,self::ACTION,$now)]);
+            if ($dashboard===null) return OrganizerResponse::error(404);
+            $response=['dashboard'=>$dashboard,'csrf'=>$this->transport->csrf(SessionTransport::SESSION,$token,self::ACTION,$now)];
+            if ($this->backend instanceof OrganizerContentBackend) $response['contentCsrf']=$this->transport->csrf(SessionTransport::SESSION,$token,self::CONTENT_ACTION,$now);
+            return OrganizerResponse::json($response);
         } catch (OrganizerBadRequest) { return OrganizerResponse::error(400); }
         catch (\Throwable) { return OrganizerResponse::error(503); }
     }
@@ -98,9 +117,9 @@ final class OrganizerRouter
         if (!is_string($v) || strlen($v)>$max || preg_match('/[\x00-\x1f\x7f,]/',$v)) throw new OrganizerBadRequest('Invalid header');
         return $v;
     }
-    private static function fields(#[\SensitiveParameter] string $body): array
+    private static function fields(#[\SensitiveParameter] string $body,array $limits=['csrf'=>85,'version'=>18,'status'=>16,'confirmed'=>7],bool $exact=true): array
     {
-        $limits=['csrf'=>85,'version'=>18,'status'=>16,'confirmed'=>7]; $fields=[];
+        $fields=[];
         foreach (explode('&',$body) as $part) {
             $pair=explode('=',$part,2);
             if (count($pair)!==2 || !isset($limits[$pair[0]]) || array_key_exists($pair[0],$fields) || preg_match('/%(?![0-9a-fA-F]{2})/',$pair[1])) throw new OrganizerBadRequest('Invalid fields');
@@ -108,8 +127,36 @@ final class OrganizerRouter
             if (strlen($v)>$limits[$pair[0]] || str_contains($v,"\0")) throw new OrganizerBadRequest('Invalid value');
             $fields[$pair[0]]=$v;
         }
-        if (count($fields)!==count($limits)) throw new OrganizerBadRequest('Missing fields');
+        if ($exact && count($fields)!==count($limits)) throw new OrganizerBadRequest('Missing fields');
         return $fields;
+    }
+
+    /** Reject missing, duplicate or extra form fields before dispatch; never coerce arbitrary values. */
+    private static function contentFields(string $kind,#[\SensitiveParameter] string $body): array
+    {
+        $base=['csrf'=>85,'version'=>18,'op'=>6];
+        $extra=match($kind) {
+            'schedule'=>['title'=>400,'start'=>20,'end'=>20,'visibility'=>7],
+            'wishlist'=>['title'=>400,'description'=>2000,'quantity'=>5,'priority'=>1,'status'=>8,'visibility'=>7,'link'=>2048],
+            'inbox'=>['moderation'=>8,'read'=>1,'archived'=>1],
+        };
+        $fields=self::fields($body,$base+$extra,false);
+        $op=$fields['op']??''; $version=$fields['version']??''; $csrf=$fields['csrf']??null;
+        if ($csrf===null || !in_array($op,['create','update','delete'],true) || ($kind==='inbox' && $op!=='update')
+            || !preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',$version) || (int)$version>=999999999999999999
+            || ($op==='create'?$version!=='0':$version==='0')) throw new OrganizerBadRequest('Invalid mutation');
+        unset($fields['csrf'],$fields['op'],$fields['version']);
+        $expected=$op==='delete'?[]:$extra;
+        if (count($fields)!==count($expected) || array_diff(array_keys($expected),array_keys($fields))) throw new OrganizerBadRequest('Invalid content fields');
+        if ($op!=='delete' && $kind==='wishlist') {
+            if (!preg_match('/\A[1-9][0-9]{0,4}\z/D',$fields['quantity']) || !preg_match('/\A[1-5]\z/D',$fields['priority'])) throw new OrganizerBadRequest('Invalid gift number');
+            $fields['quantity']=(int)$fields['quantity']; $fields['priority']=(int)$fields['priority']; $fields['link']=$fields['link']===''?null:$fields['link'];
+        }
+        if ($kind==='inbox') foreach (['read','archived'] as $key) {
+            if (!in_array($fields[$key],['0','1'],true)) throw new OrganizerBadRequest('Invalid flag');
+            $fields[$key]=$fields[$key]==='1';
+        }
+        return [$fields,$op,(int)$version,$csrf];
     }
 }
 

@@ -9,9 +9,9 @@ $a=str_repeat('a',32); $w=str_repeat('b',32); $e=str_repeat('c',32); $other=str_
 $access=new OrganizerAccess($a,$w,$a,$w,$e,true,true,true,true,'DRAFT');
 $scope=['workspaceId'=>$w,'eventId'=>$e];
 $s=$scope+['guestTarget'=>5,'invitations'=>[$scope+['id'=>'i','capacity'=>3,'confirmed'=>2,'status'=>'confirmed','version'=>9007199254740993,'internal'=>'private']],
-    'schedule'=>[$scope+['id'=>'s','title'=>'Recepción','start'=>'2026-12-10T22:00:00Z','end'=>'2026-12-10T23:00:00Z','visibility'=>'private']],
-    'wishlist'=>[$scope+['id'=>'g','title'=>'Regalo','quantity'=>1,'priority'=>3,'status'=>'desired']],
-    'inbox'=>[$scope+['id'=>'m','kind'=>'message','body'=>'Hola','moderation'=>'pending','read'=>false,'archived'=>false,'createdAt'=>1,'sender'=>'secret']]];
+    'schedule'=>[$scope+['id'=>'s','title'=>'Recepción','start'=>'2026-12-10T22:00:00Z','end'=>'2026-12-10T23:00:00Z','visibility'=>'private','version'=>3]],
+    'wishlist'=>[$scope+['id'=>'g','title'=>'Regalo','quantity'=>1,'priority'=>3,'status'=>'desired','version'=>4]],
+    'inbox'=>[$scope+['id'=>'m','kind'=>'message','body'=>'Hola','moderation'=>'pending','read'=>false,'archived'=>false,'createdAt'=>1,'version'=>5,'sender'=>'secret']]];
 $r=OrganizerDashboard::build($access,$w,$e,$s);
 check($r['rsvp']['confirmed']===2);
 check($r['invitations'] === [['id'=>'i','capacity'=>3,'confirmed'=>2,'status'=>'confirmed','version'=>'9007199254740993']]);
@@ -19,6 +19,7 @@ check($r['guestGoal']['basisPoints']===4000);
 check($r['schedule']['items'][0]['title']==='Recepción');
 check($r['wishlist'][0]['visibility']==='private');
 check($r['inbox']['unread']===1);
+check($r['schedule']['items'][0]['version']==='3' && $r['wishlist'][0]['version']==='4' && $r['inbox']['items'][0]['version']==='5');
 check(!isset($r['inbox']['items'][0]['sender'],$r['inbox']['items'][0]['workspaceId']));
 check(OrganizerDashboard::build($access,$w,$other,[])===null);
 check(OrganizerDashboard::build($access,$other,$e,[])===null);
@@ -31,6 +32,7 @@ foreach (['invitations','schedule','wishlist','inbox'] as $key) {
 }
 $x=$s; unset($x['invitations'][0]['version']); $bad[]=$x;
 $x=$s; $x['invitations'][0]['version']=0; $bad[]=$x;
+foreach (['schedule','wishlist','inbox'] as $key) { $x=$s; unset($x[$key][0]['version']); $bad[]=$x; }
 foreach ($bad as $x) {
     try { OrganizerDashboard::build($access,$w,$e,$x); throw new RuntimeException('Expected rejection'); }
     catch (InvalidArgumentException $ex) { check(true); }

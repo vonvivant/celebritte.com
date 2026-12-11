@@ -9,7 +9,7 @@ final class SessionTransport
     public const SESSION = '__Host-celebritte_session';
     public const PREAUTH = '__Host-celebritte_preauth';
     private const PREAUTH_ACTIONS = ['login','register','verify_issue','verify_consume','reset_request','reset_consume'];
-    private const SESSION_ACTIONS = ['logout','organizer_rsvp_update'];
+    private const SESSION_ACTIONS = ['logout','organizer_rsvp_update','organizer_content_update'];
     private const CSRF_TTL = 600;
 
     public function __construct(#[\SensitiveParameter] private readonly string $key)

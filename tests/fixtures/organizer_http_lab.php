@@ -29,9 +29,9 @@ final class LabOrganizer implements OrganizerBackend
         $a=str_repeat('a',32); $scope=['workspaceId'=>$workspaceId,'eventId'=>$eventId];
         $row=json_decode(file_get_contents($this->root.'/state.json'),true,8,JSON_THROW_ON_ERROR);
         $snapshot=$scope+['guestTarget'=>5,'invitations'=>[$scope+$row],
-            'schedule'=>[$scope+['id'=>'schedule','title'=>'Recepción','start'=>'2027-01-01T18:00:00Z','end'=>'2027-01-01T19:00:00Z','visibility'=>'private']],
-            'wishlist'=>[$scope+['id'=>'gift','title'=>'Libro','description'=>'Regalo de prueba','quantity'=>1,'priority'=>3,'status'=>'desired']],
-            'inbox'=>[$scope+['id'=>'message','kind'=>'message','body'=>'<script>literal</script>','moderation'=>'pending','read'=>false,'archived'=>false,'createdAt'=>1]]];
+            'schedule'=>[$scope+['id'=>'schedule','title'=>'Recepción','start'=>'2027-01-01T18:00:00Z','end'=>'2027-01-01T19:00:00Z','visibility'=>'private','version'=>1]],
+            'wishlist'=>[$scope+['id'=>'gift','title'=>'Libro','description'=>'Regalo de prueba','quantity'=>1,'priority'=>3,'status'=>'desired','version'=>1]],
+            'inbox'=>[$scope+['id'=>'message','kind'=>'message','body'=>'<script>literal</script>','moderation'=>'pending','read'=>false,'archived'=>false,'createdAt'=>1,'version'=>1]]];
         return OrganizerDashboard::build(new OrganizerAccess($a,$workspaceId,$a,$workspaceId,$eventId,true,true,true,true,'DRAFT'),$workspaceId,$eventId,$snapshot);
     }
     public function rsvp(string $digest,string $workspaceId,string $eventId,string $invitationId,int $version,string $status,int $confirmed): string

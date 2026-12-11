@@ -41,13 +41,14 @@ final class PdoOrganizerReadStore
             $prefix='SELECT LOWER(HEX(workspace_id)) AS workspaceId,LOWER(HEX(event_id)) AS eventId,LOWER(HEX(id)) AS id,';
             $suffix=' WHERE workspace_id=? AND event_id=? ORDER BY id LIMIT ';
             $invitations=$this->bounded($prefix.'capacity,confirmed,status,version FROM organizer_invitations'.$suffix.'5001',$scope,5000);
-            $schedule=$this->bounded($prefix."title,DATE_FORMAT(starts_at,'%Y-%m-%dT%H:%i:%sZ') AS `start`,DATE_FORMAT(ends_at,'%Y-%m-%dT%H:%i:%sZ') AS `end`,visibility FROM organizer_schedule".$suffix.'501',$scope,500);
-            $wishlist=$this->bounded($prefix.'title,description,quantity,priority,status,visibility,link FROM organizer_wishlist'.$suffix.'501',$scope,500);
-            $inbox=$this->bounded($prefix.'kind,body,moderation,is_read AS `read`,archived,created_at AS createdAt FROM organizer_inbox'.$suffix.'1001',$scope,1000);
+            $schedule=$this->bounded($prefix."title,DATE_FORMAT(starts_at,'%Y-%m-%dT%H:%i:%sZ') AS `start`,DATE_FORMAT(ends_at,'%Y-%m-%dT%H:%i:%sZ') AS `end`,visibility,version FROM organizer_schedule".$suffix.'501',$scope,500);
+            $wishlist=$this->bounded($prefix.'title,description,quantity,priority,status,visibility,link,version FROM organizer_wishlist'.$suffix.'501',$scope,500);
+            $inbox=$this->bounded($prefix.'kind,body,moderation,is_read AS `read`,archived,created_at AS createdAt,version FROM organizer_inbox'.$suffix.'1001',$scope,1000);
             foreach ($invitations as &$row) { $row['capacity']=self::number($row['capacity']); $row['confirmed']=self::number($row['confirmed']); $row['version']=self::number($row['version']); } unset($row);
-            foreach ($wishlist as &$row) { $row['quantity']=self::number($row['quantity']); $row['priority']=self::number($row['priority']); } unset($row);
+            foreach ($schedule as &$row) { $row['version']=self::number($row['version']); } unset($row);
+            foreach ($wishlist as &$row) { $row['quantity']=self::number($row['quantity']); $row['priority']=self::number($row['priority']); $row['version']=self::number($row['version']); } unset($row);
             foreach ($inbox as &$row) {
-                $row['createdAt']=self::number($row['createdAt']);
+                $row['createdAt']=self::number($row['createdAt']); $row['version']=self::number($row['version']);
                 foreach (['read','archived'] as $key) {
                     $value=self::number($row[$key]);
                     if ($value>1) throw new \RuntimeException('Invalid boolean from database');

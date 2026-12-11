@@ -27,12 +27,29 @@ final class OrganizerDashboard
         // Explicit owner projection; versions travel as decimal strings to avoid JavaScript precision loss.
         $invitations=[];
         foreach ($snapshot['invitations'] as $row) {
-            if (!is_int($row['version']??null) || $row['version']<1 || $row['version']>=PHP_INT_MAX) throw new \InvalidArgumentException('Invalid invitation version');
+            if (!is_int($row['version']??null) || $row['version']<1 || $row['version']>999999999999999999) throw new \InvalidArgumentException('Invalid invitation version');
             $invitations[]=['id'=>$row['id'],'capacity'=>$row['capacity'],'confirmed'=>$row['confirmed'],'status'=>$row['status'],'version'=>(string)$row['version']];
         }
+        $schedule=EventSchedule::inspect($snapshot['schedule']);
+        $inbox=GuestInbox::inspect($snapshot['inbox']);
+        $schedule['items']=self::versions($schedule['items'],$snapshot['schedule']);
+        $inbox['items']=self::versions($inbox['items'],$snapshot['inbox']);
         return ['rsvp'=>$rsvp,'invitations'=>$invitations,'guestGoal'=>GoalProgress::guests($target,$rsvp['confirmed']),
-            'schedule'=>EventSchedule::inspect($snapshot['schedule']),
-            'wishlist'=>Wishlist::inspect($snapshot['wishlist']),
-            'inbox'=>GuestInbox::inspect($snapshot['inbox'])];
+             'schedule'=>$schedule,
+            'wishlist'=>self::versions(Wishlist::inspect($snapshot['wishlist']),$snapshot['wishlist']),
+            'inbox'=>$inbox];
+    }
+
+    /** Attach versions only to the authorized owner projection; guest views stay unchanged. */
+    private static function versions(array $items,array $rows): array
+    {
+        $versions=[];
+        foreach ($rows as $row) {
+            if (!is_int($row['version']??null) || $row['version']<1 || $row['version']>999999999999999999) throw new \InvalidArgumentException('Invalid content version');
+            $versions['id:'.$row['id']]=(string)$row['version'];
+        }
+        foreach ($items as &$item) $item['version']=$versions['id:'.$item['id']];
+        unset($item);
+        return $items;
     }
 }
