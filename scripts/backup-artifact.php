@@ -13,6 +13,9 @@ try {
     elseif ($op==='backup' && $argc===5) BackupEnvelope::backup($argv[2],$argv[3],$argv[4]);
     elseif ($op==='verify' && $argc===4) BackupEnvelope::verify($argv[2],$argv[3]);
     elseif ($op==='restore' && $argc===5) BackupEnvelope::restore($argv[2],$argv[3],$argv[4]);
-    else { fwrite(STDERR,"Usage: backup-artifact.php keygen KEY | backup KEY SOURCE NEW_FILE | verify KEY BACKUP | restore KEY BACKUP NEW_FILE\n"); exit(2); }
+    elseif ($op==='backup-stream' && $argc===5) BackupEnvelope::backupStream($argv[2],$argv[3],$argv[4]);
+    elseif ($op==='verify-stream' && $argc===4) BackupEnvelope::verifyStream($argv[2],$argv[3]);
+    elseif ($op==='restore-stream' && $argc===5) BackupEnvelope::restoreStream($argv[2],$argv[3],$argv[4]);
+    else { fwrite(STDERR,"Usage: backup-artifact.php keygen KEY | backup KEY SOURCE NEW_FILE | verify KEY BACKUP | restore KEY BACKUP NEW_FILE | backup-stream KEY SOURCE NEW_FILE | verify-stream KEY BACKUP | restore-stream KEY BACKUP NEW_FILE\n"); exit(2); }
     echo "BACKUP_ARTIFACT_OK\n";
 } catch (Throwable) { fwrite(STDERR,"Backup artifact operation failed; inspect private paths and state before retry.\n"); exit(1); }

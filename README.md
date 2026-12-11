@@ -350,7 +350,7 @@ API privada y UI con RSVP, CRUD agenda/wishlist, moderación/lectura/archivo, al
 
 ### Backup offline de artefactos (DT-008 parcial)
 
-Herramienta CLI de cifrado, autenticación y restauración a archivo nuevo, hasta 16 MiB. 50 comprobaciones sintéticas en PHP 8.4.24; no prueba restore de MariaDB ni aceptación 8.5. [Operación y límites](docs/71-backup-artefactos.md).
+Herramienta CLI de cifrado, autenticación y restauración a archivo nuevo: V1 hasta 16 MiB; V2 streaming hasta 1 GiB por artefacto, probado con 32 MiB + 19 bytes bajo límite de memoria de 12 MiB. 190 checks V2 y 50 V1 en PHP 8.4.24; no prueba restore de MariaDB ni aceptación 8.5. [Operación y límites](docs/71-backup-artefactos.md).
 
 
 ### Preferencias privadas del organizador

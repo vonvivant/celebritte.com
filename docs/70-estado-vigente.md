@@ -39,7 +39,7 @@ Un repositorio relevante identificado (celebritte.com), diez ramas comparadas: l
 
 ## Incremento: backup offline de artefactos
 
-DT-008: herramienta CLI con Sodium y límite de 16 MiB, verificación y restore sin reemplazo, 50 comprobaciones sintéticas aprobadas bajo PHP 8.4.24, lint de dos PHP. Runner integral actualizado; no ejecutado en PHP 8.5. No captura DB, no aplica SQL, no sustituye restore completo. [Runbook y límites](71-backup-artefactos.md). Los 61 ítems de deuda siguen abiertos.
+DT-008: herramienta CLI V1 con Sodium y límite de 16 MiB, verificación y restore sin reemplazo, 50 comprobaciones sintéticas aprobadas bajo PHP 8.4.24, lint de dos PHP. Runner integral actualizado; no ejecutado en PHP 8.5. No captura DB, no aplica SQL, no sustituye restore completo. [Runbook y límites](71-backup-artefactos.md). Los 61 ítems de deuda siguen abiertos.
 
 
 ## Incremento: preferencias privadas del organizador
@@ -58,3 +58,8 @@ OrganizerOutboxWorker integra el contrato de leases de PdoOrganizerOutbox con re
 Grulla de papel (22 wrappers SVG) y Estancia del sur (29): fragmentos exactos cotejados, Chromium aislado a 320/1100 px, límites geométricos y unicidad de IDs. Factory real de 15 láminas ejecutada en V8 con DOM simulado: 7076 aserciones de estructura/atributos/transformación/determinismo, 325 wrappers vectoriales recontados; 54 botánicos son evidencia histórica (379 total estimado). JavaScript completo compilado; inventario de 50 conceptos, 16 estilos/perfiles y órdenes de ocho bloques únicos, 34 pendientes y 0 aprobados. Regresiones de navegador ampliadas por inventario compartido, no ejecutadas integralmente. Sin gate artístico, contraste integral ni aprobación comercial.
 
 DT-010/013/014/041 siguen abiertos. Producción NO-GO.
+
+
+## Incremento: backup streaming V2
+
+Formato V2 streaming: Sodium secretstream XChaCha20-Poly1305, bloques de 64 KiB, registro final obligatorio incluso para múltiplos exactos, máximo 1 GiB por artefacto. Verificación sin salida, restauración privada sin publicación hasta autenticar todo y cotejar EOF/identidad. V1 y sus comandos se conservan. PHP 8.4.24: lint de los dos PHP, 190 comprobaciones V2 y 50 V1 aprobadas, incluyendo 32 MiB + 19 bytes bajo memory_limit=12M, alteración/reordenamiento/truncamiento, clave errónea, formatos cruzados, permisos y limpieza. No se probó copia de 1 GiB completa ni SQL real; DT-008 abierto. Los 61 ítems de deuda permanecen abiertos; no aplicar SQL ni habilitar producción.

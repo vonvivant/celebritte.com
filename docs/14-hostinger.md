@@ -215,3 +215,6 @@ Confirmar binario CLI real y versión FPM/cron del plan; `PHP_BIN=/ruta/al/php85
 ## Respaldo offline parcial
 
 Validar Sodium, memoria, permisos, hard links y fsync del plan antes de considerar el CLI de [71](71-backup-artefactos.md); no ejecutarlo sobre datos reales por la prueba local. No almacenar claves/copia bajo webroot. Falta restore integral en entorno aislado y política operativa.
+
+
+Backup V2 streaming con límite de 1 GiB; 32 MiB + 19 bytes probados con memory_limit=12M en laboratorio local. Verificar cuota de almacenamiento temporal, duración CLI/cron, Sodium, permisos/links y recuperación de temporales tras interrupción; sin prueba en hosting. [71](71-backup-artefactos.md).

@@ -250,7 +250,7 @@ DatabaseConfig exige archivo regular de ruta absoluta canónica, fuera de raíce
 
 ## Backup de artefactos offline
 
-BackupEnvelope autentica antes de restaurar y publica archivos privados sin sobreescritura; no incorpora claves al respaldo. Directorios/ACL confiables y origen quiescente son requisitos. Límite 16 MiB, no snapshot SQL, no durabilidad de directorio demostrada ni política de rotación/retención completa. Ver [71](docs/71-backup-artefactos.md). DT-008 abierto.
+BackupEnvelope autentica antes de restaurar y publica archivos privados sin sobreescritura; no incorpora claves al respaldo. Directorios/ACL confiables y origen quiescente son requisitos. V1 límite 16 MiB; V2 streaming hasta 1 GiB y temporal plaintext privado hasta validar el registro final, no snapshot SQL, no durabilidad de directorio demostrada ni política de rotación/retención completa. Ver [71](docs/71-backup-artefactos.md). DT-008 abierto.
 
 
 ## Preferencias del organizador
@@ -259,3 +259,6 @@ La mutación de preferencias exige sesión y OWNER revalidados bajo lock de even
 
 
 El worker de notificaciones exige resolución de consentimiento/destino explícita, revalida lease y propietario antes del transporte, no incluye IDs ni contenido privado en el correo, y no reenvía automáticamente tras resultado ambiguo. Revocación entre última comprobación y entrega aún posible; no activar hasta validar límites temporales, preferencias, SMTP y DB. [72](docs/72-worker-outbox.md).
+
+
+V2 autentica secuencia y final con Sodium secretstream; falla cerrada, sin reemplazar destino ni publicar salida parcial. Un corte puede dejar plaintext temporal en directorio privado; requiere operación segura, no limpieza destructiva automática. [71](docs/71-backup-artefactos.md).
