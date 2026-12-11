@@ -95,12 +95,16 @@
     [
       "Mediterránea",
       2,
-      []
+      [
+        "villa-limone"
+      ]
     ],
     [
       "Editorial de alta costura",
       3,
-      []
+      [
+        "atelier-marfil"
+      ]
     ],
     [
       "Rococó y barroco",
@@ -326,7 +330,7 @@
       "composition": "Ventana panorámica con azulejos",
       "art": "Acuarela de limones y arquitectura",
       "motion": "Apertura de postigos",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "atelier-marfil",
@@ -337,7 +341,7 @@
       "composition": "Pliegues diagonales de papel",
       "art": "Relieve de encaje y monograma",
       "motion": "Despliegue de pliegues",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "carta-de-obsidiana",
