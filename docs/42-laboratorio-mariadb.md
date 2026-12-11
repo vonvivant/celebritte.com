@@ -136,4 +136,4 @@ RSVP, cronograma y wishlist: núcleos PHP aislados, 49 comprobaciones aprobadas 
 
 
 ## Estado vigente del organizador — v0.62.0
-Bandeja privada y deseos moderados, intención de notificación con clave idempotente; 33 comprobaciones nuevas ejecutadas y cotejadas. Estado consolidado y límites en [31-panel-organizador.md](31-panel-organizador.md); bloqueantes y evidencias en [12-deuda-tecnica.md](12-deuda-tecnica.md). Este documento conserva su contrato; no se habilitan rutas, DB ni SMTP. NO-GO.
+Autorización de propietario y composición interna del dashboard; 120 comprobaciones PHP aisladas aprobadas. Consultar el estado vigente y sus límites en [31-panel-organizador.md](31-panel-organizador.md), [10-qa-operaciones.md](10-qa-operaciones.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). Los contratos de este documento se conservan. No se habilitan rutas, DB ni SMTP. NO-GO.
