@@ -23,6 +23,7 @@ function render(data){
  for(const [key,label] of [['invited','Personas invitadas'],['confirmed','Confirmadas'],['pending','Pendientes'],['declined','Rechazadas']]){const m=make('div');m.className='metric';m.append(make('span',label),make('strong',d.rsvp[key]));by('metrics').append(m)}
  const g=d.guestGoal;by('goal').replaceChildren();if(g&&Number.isFinite(g.basisPoints)){const progress=make('progress');progress.max=10000;progress.value=g.basisPoints;progress.setAttribute('aria-label','Progreso de asistencia');by('goal').append(make('p',(g.basisPoints/100).toFixed(1)+'% de la meta'),progress)}else by('goal').append(make('p','Sin meta definida'));
  renderSettings(by('goal'),d.settings);
+ renderNotificationConsent(by('goal'),d.notifications);
  const list=by('invitations');list.replaceChildren();if(!d.invitations.length)empty('invitations','No hay invitaciones.');
  for(const invite of d.invitations){
   if(!/^[0-9a-f]{32}$/.test(invite.id)||typeof invite.version!=='string'||!/^[1-9][0-9]{0,17}$/.test(invite.version))continue;
@@ -49,6 +50,17 @@ function renderSettings(parent,settings){
  const note=make('p','Preferencia privada: no habilita por sí sola el acceso de invitados.');note.className='muted';
  const save=make('button','Guardar preferencias');save.type='button';save.onclick=()=>{if(target.value!==''&&!target.checkValidity()){status('Revisá la meta.');return}editContent('settings',path[2],settings.version==='0'?'create':'update',settings.version,{guestTarget:target.value,shareWishes:share.value})};
  wrap.append(targetLabel,shareLabel,note,save);parent.append(wrap);
+}
+// Optional draft 003 projection. Never display or accept an email address in this form.
+function renderNotificationConsent(parent,choice){
+ if(!contentCsrf||!choice||typeof choice.enabled!=='boolean'||typeof choice.version!=='string'||!/^(0|[1-9][0-9]{0,17})$/.test(choice.version)||!path)return;
+ const wrap=make('div');wrap.className='item content-form';
+ const select=make('select');select.setAttribute('aria-label','Avisos por correo');
+ for(const [v,t] of [['0','Desactivados'],['1','Activados']]){const option=make('option',t);option.value=v;select.append(option)}select.value=choice.enabled?'1':'0';
+ const label=make('label','Avisos por correo');label.append(select);
+ const note=make('p','Sólo novedades posteriores a tu autorización, al correo verificado de tu cuenta. Podés desactivarlos cuando quieras.');note.className='muted';
+ const save=make('button','Guardar avisos por correo');save.type='button';save.onclick=()=>editContent('notifications',path[2],choice.version==='0'?'create':'update',choice.version,{enabled:select.value});
+ wrap.append(label,note,save);parent.append(wrap);
 }
 // Explicit fields per resource. All text is rendered literally; links are never navigated by this editor.
 function contentForm(parent,kind,row=null){

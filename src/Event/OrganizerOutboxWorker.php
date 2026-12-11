@@ -11,10 +11,10 @@ interface OrganizerOutboxStore
     public function quarantineExpired(): int;
 }
 
-/** Resolve current verified owner address and consent for this exact scoped intent; null denies. */
+/** Resolve current verified owner address and consent for the exact fenced lease; null denies. */
 interface OrganizerRecipientResolver
 {
-    public function resolve(array $intent): ?string;
+    public function resolve(array $lease): ?string;
 }
 
 /** Return accepted/transient_failure/permanent_failure/uncertain; throw only on unknown outcome. */
@@ -55,12 +55,12 @@ final class OrganizerOutboxWorker
     {
         try {
             if (!$this->store->eligible(...$fence)) return 'suppressed';
-            $address=$this->recipients->resolve($intent);
+            [$subject,$body]=self::message($intent['kind'],$intent['locale']);
+            if (!$this->store->eligible(...$fence)) return 'suppressed';
+            // Last database operation rechecks both the consent/address binding and the exact fence.
+            $address=$this->recipients->resolve($intent+['generation'=>$fence[1],'attempt'=>$fence[2]]);
             if ($address===null) return 'suppressed';
             if (!self::address($address)) return 'permanent_failure';
-            [$subject,$body]=self::message($intent['kind'],$intent['locale']);
-            // Reduce the revocation race: recheck lease/owner after resolving address and consent.
-            if (!$this->store->eligible(...$fence)) return 'suppressed';
         } catch (\Throwable) { return 'transient_failure'; }
         try {
             $result=$this->mail->send($address,$subject,$body);

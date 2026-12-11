@@ -29,7 +29,8 @@ function actions(WorkerFixture $f): array { return array_column($f->log,0); }
 foreach (['es','en','pt'] as $locale) foreach (['rsvp.confirmed','rsvp.changed','message.received','wish.received'] as $kind) {
     $f=fixture($kind,$locale); $lease=$f->queue[0]; $r=run($f);
     check($r['accepted']===1 && $r['claimed']===1 && $r['quarantined']===2);
-    check(actions($f)===['quarantine','claim','eligible','resolve','eligible','send','complete']);
+    check(actions($f)===['quarantine','claim','eligible','eligible','resolve','send','complete']);
+    check($f->log[4]===['resolve',$lease]);
     check(end($f->log)===['complete',$lease['key'],3,2,'accepted']);
     $message=implode(' ',array_slice($f->log[5],2));
     check(str_contains($message,'https://celebritte.com/') && !str_contains($message,$lease['eventId']) && !str_contains($message,$lease['key']));

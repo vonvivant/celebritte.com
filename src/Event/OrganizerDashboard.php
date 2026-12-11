@@ -45,6 +45,12 @@ final class OrganizerDashboard
                 || $settings['guestTarget']!==$target) throw new \InvalidArgumentException('Invalid settings snapshot');
             $dashboard['settings']=OrganizerSettings::projection(['guestTarget'=>$target,'shareWishes'=>$settings['shareWishes']],$settings['version']);
         }
+        if (array_key_exists('notifications',$snapshot)) {
+            $n=$snapshot['notifications'];
+            if (!is_array($n) || count($n)!==2 || !is_bool($n['enabled']??null) || !is_string($n['version']??null)
+                || !preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',$n['version']) || ($n['version']==='0' && $n['enabled'])) throw new \InvalidArgumentException('Invalid notification snapshot');
+            $dashboard['notifications']=['enabled'=>$n['enabled'],'version'=>$n['version']];
+        }
         return $dashboard;
     }
 

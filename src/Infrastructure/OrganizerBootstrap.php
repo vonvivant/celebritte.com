@@ -15,9 +15,9 @@ final class OrganizerBootstrap
         return self::assemble($pdo,new SessionTransport($identity->csrfKey()),new OrganizerThrottle(new FileRateLimitStore($identity->quotaDirectory()),$identity->quotaKey()));
     }
 
-    /** One router handles one request/operation; discard this connection after an uncertain outcome. */
-    public static function assemble(\PDO $pdo,SessionTransport $transport,OrganizerThrottle $throttle): OrganizerRouter
+    /** One request/operation; discard after uncertainty. Opt in to draft 003 only in an explicitly prepared lab. */
+    public static function assemble(\PDO $pdo,SessionTransport $transport,OrganizerThrottle $throttle,bool $notifications=false): OrganizerRouter
     {
-        return new OrganizerRouter(new PdoOrganizerBackend(new PdoOrganizerReadStore($pdo),new PdoOrganizerRsvpWriter($pdo),new PdoOrganizerContentWriter($pdo)),$transport,$throttle);
+        return new OrganizerRouter(new PdoOrganizerBackend(new PdoOrganizerReadStore($pdo,$notifications),new PdoOrganizerRsvpWriter($pdo),new PdoOrganizerContentWriter($pdo,$notifications)),$transport,$throttle);
     }
 }

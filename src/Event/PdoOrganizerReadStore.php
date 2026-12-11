@@ -5,7 +5,7 @@ namespace Celebritte\Event;
 /** Experimental read-only adapter for the organizer schema draft; never dispatch HTTP here. */
 final class PdoOrganizerReadStore
 {
-    public function __construct(private readonly \PDO $pdo)
+    public function __construct(private readonly \PDO $pdo,private readonly bool $notifications=false)
     {
         if ($pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql'
             || $pdo->getAttribute(\PDO::ATTR_ERRMODE)!==\PDO::ERRMODE_EXCEPTION
@@ -74,6 +74,7 @@ final class PdoOrganizerReadStore
             }
             $snapshot=['workspaceId'=>$workspaceId,'eventId'=>$eventId,'guestTarget'=>$settingsState['guestTarget'],'settings'=>$settingsState,
                 'invitations'=>$invitations,'schedule'=>$schedule,'wishlist'=>$wishlist,'inbox'=>$inbox];
+            if ($this->notifications) $snapshot['notifications']=(new PdoOrganizerNotificationConsent($this->pdo))->snapshot($workspaceId,$eventId,$owner[0]['ownerId']);
             if (!$this->pdo->commit()) throw new \RuntimeException('Read completion unconfirmed');
             return ['access'=>$access,'snapshot'=>$snapshot];
         } catch (\Throwable) {
