@@ -447,7 +447,7 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-004,023,028–030,032 | Borrador 002, bootstrap PDO y ejercicio DB desechable preparado; sesión revalidada en SQL y CAS. 001 no modificado. Ejecutar ejercicio real y aceptar migraciones, roles, permisos, aislamiento, locks y concurrencia. |
 | DT-005,006,040 | Grants invitados, HTTP/media y metadata: pruebas A/B, cache/revocation y SSR pendientes. |
 | DT-007,009,020,022 | Billing/admin, mercados, precios, vigencias, derechos y sandbox pendientes. |
-| DT-008 | Backup y restore real pendientes. |
+| DT-008 | BackupEnvelope/CLI con cifrado autenticado y restore a archivo nuevo implementados, 50 checks sintéticos aprobados; faltan snapshot integral, almacenamiento externo, retención, restore MariaDB real, RPO/RTO y aceptación PHP 8.5. [71](71-backup-artefactos.md). |
 | DT-010,013,014,041 | Studio: 14 pilotos, 36 por implementar, cero aprobadas; 55 objetos nuevos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
 | DT-011,042 | Remember, outbox de invitaciones, SMTP/ICS y consentimiento pendientes. |
 | DT-012 | SEO/GEO y CMS, privados excluidos, contenidos y auditoría pendientes. |

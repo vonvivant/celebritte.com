@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.62.0 — 2026-12-11, backup offline de artefactos
+- Cifrado autenticado Sodium, clave independiente, verificación y restauración sin sobreescritura, CLI privado y 50 comprobaciones sintéticas aprobadas en PHP 8.4.24.
+- Integración del test en runner, contrato operativo [71](docs/71-backup-artefactos.md). DT-008 abierto: falta backup consistente, restore SQL real y aceptación PHP 8.5; NO-GO.
+
 ## 0.62.0 — 2026-12-11, incremento funcional del organizador
 - CRUD agenda/wishlist, moderación de bandeja y gestión de invitaciones/cupos mediante API privada y UI; control de versión, sesión, CSRF y límites.
 - Bootstrap PDO y ejercicio MariaDB aislado preparado; configuración privada con ruta canónica, permisos exactos, identidad de archivo y gate PHP 8.5 al conectar.

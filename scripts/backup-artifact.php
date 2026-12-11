@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+// Offline only: use trusted, quiescent inputs in private directories; never from HTTP.
+if (PHP_SAPI!=='cli') { http_response_code(404); exit(1); }
+ini_set('display_errors','0');
+ini_set('zend.exception_ignore_args','1');
+require_once __DIR__.'/../src/Infrastructure/BackupEnvelope.php';
+use Celebritte\Infrastructure\BackupEnvelope;
+try {
+    if (!extension_loaded('sodium') || PHP_INT_SIZE!==8) throw new RuntimeException('Runtime unavailable');
+    $op=$argv[1]??'';
+    if ($op==='keygen' && $argc===3) BackupEnvelope::keygen($argv[2]);
+    elseif ($op==='backup' && $argc===5) BackupEnvelope::backup($argv[2],$argv[3],$argv[4]);
+    elseif ($op==='verify' && $argc===4) BackupEnvelope::verify($argv[2],$argv[3]);
+    elseif ($op==='restore' && $argc===5) BackupEnvelope::restore($argv[2],$argv[3],$argv[4]);
+    else { fwrite(STDERR,"Usage: backup-artifact.php keygen KEY | backup KEY SOURCE NEW_FILE | verify KEY BACKUP | restore KEY BACKUP NEW_FILE\n"); exit(2); }
+    echo "BACKUP_ARTIFACT_OK\n";
+} catch (Throwable) { fwrite(STDERR,"Backup artifact operation failed; inspect private paths and state before retry.\n"); exit(1); }

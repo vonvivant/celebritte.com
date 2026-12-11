@@ -22,7 +22,7 @@ Evidencia previa separada: dos nuevos pilotos, 32/23 wrappers SVG, cuatro combin
 
 | Frente | Próxima evidencia obligatoria |
 |---|---|
-| F0 infraestructura y marca | PHP 8.5 CLI/FPM/cron, extensiones, MariaDB aislada, permisos, TLS/DNS, registro de marca/dominio, rama protegida, restore real |
+| F0 infraestructura y marca | PHP 8.5 CLI/FPM/cron, extensiones, MariaDB aislada, permisos, TLS/DNS, registro de marca/dominio, rama protegida, backup y restore real (cifrado offline parcial, ver [71](71-backup-artefactos.md)) |
 | F1 identidad | Alta/verify/reset y sesiones persistentes, revocación, MFA, Google/Microsoft OIDC, permisos y pruebas A/B/concurrencia |
 | F2 Studio | 36 bases restantes; 50 aprobadas por revisión humana; QA 14 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
 | F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, CRUD eventos y metas/settings, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
@@ -36,3 +36,7 @@ El registro completo de deuda es [12-deuda-tecnica.md](12-deuda-tecnica.md). Nin
 ## Alcance de inventario y auditoría
 
 Un repositorio relevante identificado (celebritte.com), diez ramas comparadas: la rama acumulativa contiene los ancestros históricos, salvo el commit divergente migration/php85-strict-qa, cuyo requisito de diagnóstico estricto y constante Pdo\\Mysql se incorporó sin duplicar políticas. No se fusionó main ni se eliminaron ramas. Inventario: 244 archivos antes de esta revisión, 73 Markdown inspeccionados por encabezados, estado vigente y referencias; 169 archivos de src/scripts/public/database/studio/tests barridos por comentarios iniciales de línea, docstrings y TODO/FIXME/HACK/XXX, más .gitignore y .gitattributes. Sin marcadores detectados en ese barrido. Se corrigieron comentarios desactualizados de integración y pruebas del Studio. No equivale a lectura semántica exhaustiva de todo párrafo ni comentario inline. Se actualizan contratos afectados, no se añade relleno a documentos intactos.
+
+## Incremento: backup offline de artefactos
+
+DT-008: herramienta CLI con Sodium y límite de 16 MiB, verificación y restore sin reemplazo, 50 comprobaciones sintéticas aprobadas bajo PHP 8.4.24, lint de dos PHP. Runner integral actualizado; no ejecutado en PHP 8.5. No captura DB, no aplica SQL, no sustituye restore completo. [Runbook y límites](71-backup-artefactos.md). Los 61 ítems de deuda siguen abiertos.

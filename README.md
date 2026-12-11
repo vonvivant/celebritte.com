@@ -347,3 +347,7 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 ### Organizador: laboratorio integrado
 
 API privada y UI con RSVP, CRUD agenda/wishlist, moderación/lectura/archivo, alta y cambios de cupos y eliminación de invitaciones pendientes. CAS, CSRF separados, sesión revalidada y límites. Bootstrap PDO y ejercicio MariaDB desechable preparados; no se activó producción. 340 comprobaciones del organizador y 11 de configuración privada aprobadas en PHP 8.4.24, recorrido Chromium/loopback verificado. PHP 8.5 obligatorio; faltan DB real, envío, invitados y aceptación integral. Consulte [contrato](docs/31-panel-organizador.md) y [gates](docs/70-estado-vigente.md).
+
+### Backup offline de artefactos (DT-008 parcial)
+
+Herramienta CLI de cifrado, autenticación y restauración a archivo nuevo, hasta 16 MiB. 50 comprobaciones sintéticas en PHP 8.4.24; no prueba restore de MariaDB ni aceptación 8.5. [Operación y límites](docs/71-backup-artefactos.md).

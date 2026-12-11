@@ -247,3 +247,7 @@ Lectura PDO del organizador con propietario activo y scope workspace/evento, sna
 Las mutaciones de propietario (RSVP, agenda, wishlist, bandeja e invitaciones) revalidan sesión y membresía en la transacción, bloquean el evento y aplican CAS. CSRF independiente para contenido; límites de cuerpo 2048/20000 bytes, cuotas, ámbitos compuestos, rechazo de campos extra, texto literal y limpieza DOM al perder acceso. No se habilitan rutas públicas ni permisos de invitados/colaboradores. [Contrato](docs/31-panel-organizador.md).
 
 DatabaseConfig exige archivo regular de ruta absoluta canónica, fuera de raíces, modo 0400/0600, nlink=1, cotejo lstat/fstat de dev/ino/uid; padres y ACL siguen siendo frontera confiable. connect exige PHP 8.5.x 64 bits. Ejercicio DB desechable no ejecutado; sin prueba de aislamiento/concurrencia SQL ni aceptación del esquema 002. Outbox: lease, fencing, elegibilidad y cuarentena; nunca reenvío ciego ante SMTP ambiguo. [Gates](docs/70-estado-vigente.md).
+
+## Backup de artefactos offline
+
+BackupEnvelope autentica antes de restaurar y publica archivos privados sin sobreescritura; no incorpora claves al respaldo. Directorios/ACL confiables y origen quiescente son requisitos. Límite 16 MiB, no snapshot SQL, no durabilidad de directorio demostrada ni política de rotación/retención completa. Ver [71](docs/71-backup-artefactos.md). DT-008 abierto.
