@@ -2,8 +2,9 @@
 declare(strict_types=1);
 // CLI only. Deliberately does not print environment variables, paths, credentials or phpinfo.
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit(1); }
+require_once __DIR__.'/../src/Infrastructure/PhpRuntime.php';
 $checks = [
-    'PHP >= 8.5' => PHP_VERSION_ID >= 80500,
+    'PHP 8.5.x 64-bit' => \Celebritte\Infrastructure\PhpRuntime::supports(PHP_VERSION_ID, PHP_INT_SIZE),
     'Argon2id' => in_array('argon2id', password_algos(), true),
 ];
 foreach (['pdo_mysql','mbstring','intl','openssl','curl','fileinfo','sodium'] as $extension) {
