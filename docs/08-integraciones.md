@@ -1,5 +1,8 @@
 # 08 — Remember, música, mapas y calendario
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 ## Remember
 Reglas por evento, fecha absoluta o relativa, tz IANA, recurrencias mensual/semanal/diaria/personalizada, calendario y segmentos (confirmó, pendiente, declinó, habilitados). Borrador sólo simulación. Presets 365,180,120,100,90,60,45,30,21,15,14,7,3,1 días, 6h, día del evento, +1,+7,+30 y aniversario. No todos automáticos: anfitrión selecciona frecuencia/plantilla/destinatarios; anti-fatiga, quiet hours y máximos. Cambio fecha recalcula, cancelación revoca pendientes, auditoría. LookBook, música, RSVP, lugar, parking, horarios, agradecimiento y álbum. Emails y plantillas editables ES/EN/PT.
 SMTP central configurable, SPF/DKIM/DMARC, Reply-To validado, HTML seguro y texto plano, baja de opcionales, supresión bounce/queja, límites por plan/dominio, privacidad y no adjuntos masivos. Cola durable, lease, retry exponencial+jitter, dead-letter, dedupe única evento/regla/ocurrencia/destinatario/versión. Revalidar derecho, consentimiento, cancelación, permiso y versión al enviar. SMTP no garantiza entrega exactamente una vez ante timeout ambiguo; estado incierto, idempotencia si proveedor permite, no retry ciego. Accepted SMTP no es delivered; métricas honestas; tracking opcional informado, individual deshabilitado por defecto. Cron lock/watchdog y alertas.

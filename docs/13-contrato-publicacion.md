@@ -1,5 +1,8 @@
 # 13 — Contrato de publicación y autorización
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Policy::isLive exige PUBLISHED, entitlement activo y revisión publicada. guestMayRead admite anónimo sólo si live + PUBLIC. PRIVATE/INVITE_ONLY exigen grant server-side con eventId, scope compatible, no revocado y expiración estrictamente posterior al reloj. mayIndex añade opt-in y política.
 Grant es una decisión verificada, no parser de token. La política no autoriza edición, administración ni mutaciones. Dueños acceden a borradores por flujo autenticado aparte.
 

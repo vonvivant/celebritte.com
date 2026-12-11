@@ -1,5 +1,8 @@
 # 07 — SEO/GEO, CMS y meta tags
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 GEO es visibilidad en resultados generativos de buscadores, no incorporación de IA a Celebritte. Contenido original, revisión humana, fuentes verificables, estructura semántica y enlaces naturales; sin prometer rankings. Meta 1.000 páginas útiles; no páginas delgadas. Mercado LATAM, ES/EN/PT obligatorios al lanzamiento; la cifra de 1.000 es objetivo editorial, no 3.000 páginas por simple traducción.
 
 | Grupo | Objetivo |

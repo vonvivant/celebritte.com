@@ -1,5 +1,8 @@
 # 01 — Producto y reglas comerciales
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 ## Actores
 Visitante: catálogo, SEO, demos y editor de prueba con fixtures y cuotas. Cliente: cuenta verificada, perfil, múltiples eventos/borradores, compras, configuración y publicación. Colaborador: permiso explícito por evento y capacidad (diseño, invitados, agenda, check-in), sin billing/publicación salvo concesión. Invitado: acceso público o concesión; RSVP, agenda, sugerencias musicales y álbum según módulos, sin cuenta global obligatoria. Admin: roles separados de soporte, catálogo, SEO, finanzas, seguridad y superadmin.
 

@@ -1,5 +1,8 @@
 # 11 — Decisiones y referencias
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 ## Confirmadas — 2026-12-05
 Marca Celebritte, celebritte.com; repositorio https://github.com/vonvivant/celebritte.com.git; reemplaza nombres anteriores. Hosting Hostinger compartido. Mercado LATAM. Cobro por evento + adicionales. Duración configurable desde admin. Publicaciones reales gratuitas configurables desde admin. Registro email, Google y Microsoft. Idiomas español, inglés, portugués. 50 plantillas totalmente editables desde el primer lanzamiento comercial. Alto SEO/GEO y meta tags, sin IA, Mercado Pago, Google Maps, calendarios, Remember mensual/semanal/personalizado, canciones, LookBook, admin precios/usuarios, /miusuario, múltiples eventos y privacidad pública/privada/por invitación, demo y edición gratuitas, seguridad máxima.
 

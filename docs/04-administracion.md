@@ -1,5 +1,8 @@
 # 04 — Administración y precios
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Panel /admin separado de /app, MFA obligatorio, RBAC granular, CSRF, expiración, auditoría y step-up; la ruta no es una protección. Cliente: eventos, editor, invitados, privacidad, facturación, exportación.
 
 | Módulo | Capacidades |

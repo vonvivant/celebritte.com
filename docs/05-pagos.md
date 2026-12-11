@@ -1,5 +1,8 @@
 # 05 — Mercado Pago y publicación
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Checkout Pro hospedado propuesto; comprobar contrato y disponibilidad por país/cuenta (Orders o Preferences, no mezclarlos), monedas, impuestos, comisiones y métodos. Separar sandbox/prod. No almacenar tarjetas ni CVV. LATAM no implica una única cuenta que cobre legalmente en todos los mercados; habilitar país/moneda sólo tras verificación.
 
 1. Cliente autenticado elige evento propio, plan y extras; permiso, quote server-side, price_version, cupón, moneda y cupos. Orden snapshot única; lock para evitar doble compra accidental.
