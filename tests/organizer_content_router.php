@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/EventSchedule','Event/Wishlist','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/EventSchedule','Event/Wishlist','Event/OrganizerSettings','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
 use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend};
 use Celebritte\Http\OrganizerRouter;
 use Celebritte\Identity\Credentials;
@@ -53,6 +53,14 @@ check(end($backend->calls)===[$digest,$w,$e,$i,'invitation','create',0,['capacit
 check(post($r,$base,'invitation',$i,$create+['capacity'=>'1000001'])->status===400);
 check(post($r,$base,'invitation',$i,$create+['capacity'=>'0'])->status===400);
 check(post($r,$base,'invitation',$i,$create+['capacity'=>'01'])->status===400);
+check(post($r,$base,'settings',$e,$create+['guestTarget'=>'','shareWishes'=>'0'])->status===200);
+check(end($backend->calls)===[$digest,$w,$e,$e,'settings','create',0,['guestTarget'=>null,'shareWishes'=>false]]);
+check(post($r,$base,'settings',$e,$update+['guestTarget'=>'1000000','shareWishes'=>'1'])->status===200);
+check(end($backend->calls)===[$digest,$w,$e,$e,'settings','update',9007199254740993,['guestTarget'=>1000000,'shareWishes'=>true]]);
+$beforeSettings=count($backend->calls);
+foreach ([['guestTarget'=>'0','shareWishes'=>'1'],['guestTarget'=>'1000001','shareWishes'=>'0'],['guestTarget'=>'01','shareWishes'=>'1'],['guestTarget'=>'1','shareWishes'=>'2']] as $badSettings) check(post($r,$base,'settings',$e,$update+$badSettings)->status===400);
+check(post($r,$base,'settings',$i,$update+['guestTarget'=>'1','shareWishes'=>'0'])->status===404);
+check(post($r,$base,'settings',$e,$delete)->status===400 && count($backend->calls)===$beforeSettings);
 $before=count($backend->calls);
 foreach ([array_replace($create,['csrf'=>$payload['csrf']])+$schedule,array_replace($create,['csrf'=>'bad'])+$schedule] as $bad) check(post($r,$base,'schedule',$i,$bad)->status===403);
 check(post($r,$base,'schedule',$i,$create+$schedule,1600)->status===403);

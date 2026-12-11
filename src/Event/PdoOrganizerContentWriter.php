@@ -17,6 +17,10 @@ final class PdoOrganizerContentWriter
     /** Validate explicit fields and reuse the same domain rules as the dashboard. */
     public static function values(string $kind,string $id,string $operation,array $fields): array
     {
+        if ($kind==='settings') {
+            if (!in_array($operation,['create','update'],true)) throw new \InvalidArgumentException('Unsupported settings mutation');
+            return OrganizerSettings::values($fields);
+        }
         if (!in_array($kind,['schedule','wishlist','inbox','invitation'],true) || !in_array($operation,['create','update','delete'],true)
             || ($kind==='inbox' && $operation!=='update')) throw new \InvalidArgumentException('Unsupported content mutation');
         if ($operation==='delete') {
@@ -51,6 +55,7 @@ final class PdoOrganizerContentWriter
     /** Version zero is create-only; every other mutation uses a bounded compare-and-swap. */
     public function edit(#[\SensitiveParameter] string $digest,string $workspace,string $event,string $id,string $kind,string $operation,int $version,array $fields): string
     {
+        if ($kind==='settings') return (new PdoOrganizerSettingsWriter($this->pdo))->edit($digest,$workspace,$event,$id,$operation,$version,$fields);
         if (strlen($digest)!==32) throw new \InvalidArgumentException('Invalid session digest');
         foreach ([$workspace,$event,$id] as $value) if (!preg_match('/\A[0-9a-f]{32}\z/D',$value)) throw new \InvalidArgumentException('Invalid content scope');
         if ($version<0 || $version>=self::MAX_VERSION || ($operation==='create' ? $version!==0 : $version===0)) throw new \InvalidArgumentException('Invalid content version');

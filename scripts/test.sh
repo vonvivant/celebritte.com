@@ -37,6 +37,7 @@ bash scripts/php-strict.sh tests/organizer_dashboard.php
 bash scripts/php-strict.sh tests/organizer_read_store.php
 bash scripts/php-strict.sh tests/organizer_rsvp_writer.php
 bash scripts/php-strict.sh tests/organizer_content_writer.php
+bash scripts/php-strict.sh tests/organizer_settings.php
 bash scripts/php-strict.sh tests/organizer_content_router.php
 bash scripts/php-strict.sh tests/organizer_router.php
 bash scripts/php-strict.sh tests/identity_config.php

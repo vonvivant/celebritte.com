@@ -47,7 +47,8 @@ final class OrganizerRouter
                 if (is_string($name) && (str_starts_with($name,'HTTP_X_FORWARDED_') || in_array($name,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return OrganizerResponse::error(400);
             }
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri) || !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
+            if (!is_string($uri) || !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
+            if (($path[3]??null)==='settings' && $path[4]!==$path[2]) return OrganizerResponse::error(404);
             $mutation=isset($path[4]); $content=$mutation && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
             if (($server['REQUEST_METHOD']??null)!==$method) return OrganizerResponse::error(405,$method);
             $peer=$server['REMOTE_ADDR']??null;
@@ -140,10 +141,11 @@ final class OrganizerRouter
             'wishlist'=>['title'=>400,'description'=>2000,'quantity'=>5,'priority'=>1,'status'=>8,'visibility'=>7,'link'=>2048],
             'inbox'=>['moderation'=>8,'read'=>1,'archived'=>1],
             'invitation'=>['capacity'=>7],
+            'settings'=>['guestTarget'=>7,'shareWishes'=>1],
         };
         $fields=self::fields($body,$base+$extra,false);
         $op=$fields['op']??''; $version=$fields['version']??''; $csrf=$fields['csrf']??null;
-        if ($csrf===null || !in_array($op,['create','update','delete'],true) || ($kind==='inbox' && $op!=='update')
+        if ($csrf===null || !in_array($op,['create','update','delete'],true) || ($kind==='inbox' && $op!=='update') || ($kind==='settings' && $op==='delete')
             || !preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',$version) || (int)$version>=999999999999999999
             || ($op==='create'?$version!=='0':$version==='0')) throw new OrganizerBadRequest('Invalid mutation');
         unset($fields['csrf'],$fields['op'],$fields['version']);
@@ -156,6 +158,11 @@ final class OrganizerRouter
         if ($op!=='delete' && $kind==='invitation') {
             if (!preg_match('/\A[1-9][0-9]{0,6}\z/D',$fields['capacity'])) throw new OrganizerBadRequest('Invalid capacity');
             $fields['capacity']=(int)$fields['capacity'];
+        }
+        if ($kind==='settings') {
+            if (($fields['guestTarget']!=='' && !preg_match('/\A[1-9][0-9]{0,6}\z/D',$fields['guestTarget'])) || !in_array($fields['shareWishes'],['0','1'],true)) throw new OrganizerBadRequest('Invalid settings');
+            $fields['guestTarget']=$fields['guestTarget']===''?null:(int)$fields['guestTarget'];
+            $fields['shareWishes']=$fields['shareWishes']==='1';
         }
         if ($kind==='inbox') foreach (['read','archived'] as $key) {
             if (!in_array($fields[$key],['0','1'],true)) throw new OrganizerBadRequest('Invalid flag');

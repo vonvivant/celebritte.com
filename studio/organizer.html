@@ -22,6 +22,7 @@ function render(data){
  const d=data.dashboard;csrf=data.csrf;contentCsrf=data.contentCsrf||null;by('content').hidden=false;by('metrics').replaceChildren();
  for(const [key,label] of [['invited','Personas invitadas'],['confirmed','Confirmadas'],['pending','Pendientes'],['declined','Rechazadas']]){const m=make('div');m.className='metric';m.append(make('span',label),make('strong',d.rsvp[key]));by('metrics').append(m)}
  const g=d.guestGoal;by('goal').replaceChildren();if(g&&Number.isFinite(g.basisPoints)){const progress=make('progress');progress.max=10000;progress.value=g.basisPoints;progress.setAttribute('aria-label','Progreso de asistencia');by('goal').append(make('p',(g.basisPoints/100).toFixed(1)+'% de la meta'),progress)}else by('goal').append(make('p','Sin meta definida'));
+ renderSettings(by('goal'),d.settings);
  const list=by('invitations');list.replaceChildren();if(!d.invitations.length)empty('invitations','No hay invitaciones.');
  for(const invite of d.invitations){
   if(!/^[0-9a-f]{32}$/.test(invite.id)||typeof invite.version!=='string'||!/^[1-9][0-9]{0,17}$/.test(invite.version))continue;
@@ -35,6 +36,19 @@ function render(data){
  const s=by('schedule');s.replaceChildren();if(!d.schedule.items.length)empty('schedule','Sin actividades.');for(const x of d.schedule.items){item(s,x.title,x.start+' → '+x.end+' · '+(x.visibility==='private'?'Privado':'Invitados'));contentForm(s,'schedule',x)}if(contentCsrf)contentForm(s,'schedule');
  const w=by('wishlist');w.replaceChildren();if(!d.wishlist.length)empty('wishlist','Sin regalos.');for(const x of d.wishlist){item(w,x.title,x.quantity+' unidades · '+x.status+'\n'+x.description);contentForm(w,'wishlist',x)}if(contentCsrf)contentForm(w,'wishlist');
  const inbox=by('inbox');inbox.replaceChildren();inbox.append(make('p',d.inbox.unread+' sin leer'));for(const x of d.inbox.items){item(inbox,x.kind==='wish'?'Deseo':'Mensaje',x.body);contentForm(inbox,'inbox',x)}
+}
+// The settings resource has the event ID, not a random item ID. Version zero means absent.
+function renderSettings(parent,settings){
+ if(!contentCsrf||!settings||typeof settings.version!=='string'||!/^(0|[1-9][0-9]{0,17})$/.test(settings.version)||!path)return;
+ const wrap=make('div');wrap.className='item content-form';
+ const target=make('input');target.type='number';target.min='1';target.max='1000000';target.step='1';target.value=String(settings.guestTarget??'');target.setAttribute('aria-label','Meta de personas');
+ const targetLabel=make('label','Meta de personas (vacío: sin meta)');targetLabel.append(target);
+ const share=make('select');share.setAttribute('aria-label','Compartir deseos aprobados');
+ for(const [v,t] of [['0','No'],['1','Sí']]){const option=make('option',t);option.value=v;share.append(option)}share.value=settings.shareWishes?'1':'0';
+ const shareLabel=make('label','Compartir deseos aprobados');shareLabel.append(share);
+ const note=make('p','Preferencia privada: no habilita por sí sola el acceso de invitados.');note.className='muted';
+ const save=make('button','Guardar preferencias');save.type='button';save.onclick=()=>{if(target.value!==''&&!target.checkValidity()){status('Revisá la meta.');return}editContent('settings',path[2],settings.version==='0'?'create':'update',settings.version,{guestTarget:target.value,shareWishes:share.value})};
+ wrap.append(targetLabel,shareLabel,note,save);parent.append(wrap);
 }
 // Explicit fields per resource. All text is rendered literally; links are never navigated by this editor.
 function contentForm(parent,kind,row=null){

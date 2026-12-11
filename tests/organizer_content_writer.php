@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['EventSchedule','Wishlist','PdoOrganizerContentWriter'] as $class) require __DIR__.'/../src/Event/'.$class.'.php';
+foreach (['EventSchedule','Wishlist','OrganizerSettings','PdoOrganizerSettingsWriter','PdoOrganizerContentWriter'] as $class) require __DIR__.'/../src/Event/'.$class.'.php';
 use Celebritte\Event\PdoOrganizerContentWriter;
 
 // Reuse the scripted transaction harness; no database engine is simulated.
@@ -46,6 +46,8 @@ $insert=['INSERT INTO organizer_schedule',false,expectParams([...$keys,...$v]),1
 $update=['UPDATE organizer_schedule',false,expectParams([...$v,...$keys,1]),1];
 $delete=['DELETE FROM organizer_schedule',false,expectParams([...$keys,1]),1];
 $args=[$d,$w,$e,$i,'schedule'];
+$settingsDb=new MutationPdo([$owner,['SELECT version FROM organizer_settings',false,expectParams($scope),0],['INSERT INTO organizer_settings',false,expectParams([...$scope,5,0]),1]]);
+check((new PdoOrganizerContentWriter($settingsDb))->edit($d,$w,$e,$e,'settings','create',0,['guestTarget'=>5,'shareWishes'=>false])==='CREATED');
 foreach ([['create',0,$fields,[$owner,$absent,$count,$insert],'CREATED'],['update',1,$fields,[$owner,$old,$update],'UPDATED'],['delete',1,[],[$owner,$old,$delete],'DELETED'],['create',0,$fields,[$owner,$old],'CONFLICT'],['update',2,$fields,[$owner,$old],'CONFLICT'],['delete',1,[],[$owner,$absent],'DENIED']] as [$op,$ver,$f,$queue,$expected]) {
     $db=new MutationPdo($queue); check((new PdoOrganizerContentWriter($db))->edit(...[...$args,$op,$ver,$f])===$expected);
     check($db->queue===[] && end($db->log)==='commit' && !$db->active);

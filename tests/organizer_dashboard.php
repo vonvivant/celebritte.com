@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['OrganizerAccess','RsvpSummary','GoalProgress','EventSchedule','Wishlist','GuestInbox','OrganizerDashboard'] as $class) require __DIR__.'/../src/Event/'.$class.'.php';
+foreach (['OrganizerAccess','RsvpSummary','GoalProgress','EventSchedule','Wishlist','GuestInbox','OrganizerSettings','OrganizerDashboard'] as $class) require __DIR__.'/../src/Event/'.$class.'.php';
 use Celebritte\Event\OrganizerAccess;
 use Celebritte\Event\OrganizerDashboard;
 $n=0;
@@ -8,7 +8,7 @@ function check(bool $ok): void { global $n; if (!$ok) throw new RuntimeException
 $a=str_repeat('a',32); $w=str_repeat('b',32); $e=str_repeat('c',32); $other=str_repeat('d',32);
 $access=new OrganizerAccess($a,$w,$a,$w,$e,true,true,true,true,'DRAFT');
 $scope=['workspaceId'=>$w,'eventId'=>$e];
-$s=$scope+['guestTarget'=>5,'invitations'=>[$scope+['id'=>'i','capacity'=>3,'confirmed'=>2,'status'=>'confirmed','version'=>9007199254740993,'internal'=>'private']],
+$s=$scope+['guestTarget'=>5,'settings'=>['guestTarget'=>5,'shareWishes'=>true,'version'=>9007199254740993],'invitations'=>[$scope+['id'=>'i','capacity'=>3,'confirmed'=>2,'status'=>'confirmed','version'=>9007199254740993,'internal'=>'private']],
     'schedule'=>[$scope+['id'=>'s','title'=>'Recepción','start'=>'2026-12-10T22:00:00Z','end'=>'2026-12-10T23:00:00Z','visibility'=>'private','version'=>3]],
     'wishlist'=>[$scope+['id'=>'g','title'=>'Regalo','quantity'=>1,'priority'=>3,'status'=>'desired','version'=>4]],
     'inbox'=>[$scope+['id'=>'m','kind'=>'message','body'=>'Hola','moderation'=>'pending','read'=>false,'archived'=>false,'createdAt'=>1,'version'=>5,'sender'=>'secret']]];
@@ -16,6 +16,7 @@ $r=OrganizerDashboard::build($access,$w,$e,$s);
 check($r['rsvp']['confirmed']===2);
 check($r['invitations'] === [['id'=>'i','capacity'=>3,'confirmed'=>2,'status'=>'confirmed','version'=>'9007199254740993']]);
 check($r['guestGoal']['basisPoints']===4000);
+check($r['settings']===['guestTarget'=>5,'shareWishes'=>true,'version'=>'9007199254740993']);
 check($r['schedule']['items'][0]['title']==='Recepción');
 check($r['wishlist'][0]['visibility']==='private');
 check($r['inbox']['unread']===1);
@@ -25,7 +26,9 @@ check(OrganizerDashboard::build($access,$w,$other,[])===null);
 check(OrganizerDashboard::build($access,$other,$e,[])===null);
 $blocked=new OrganizerAccess($a,$w,$a,$w,$e,false,true,true,true,'DRAFT');
 check(OrganizerDashboard::build($blocked,$w,$e,[])===null);
-$bad=[array_replace($s,['eventId'=>$other]),array_replace($s,['guestTarget'=>'5']),array_replace($s,['inbox'=>null])];
+$bad=[array_replace($s,['settings'=>null]),array_replace($s,['settings'=>['guestTarget'=>6,'shareWishes'=>true,'version'=>1]]),
+    array_replace($s,['settings'=>['guestTarget'=>5,'shareWishes'=>true,'version'=>'1']]),
+    array_replace($s,['eventId'=>$other]),array_replace($s,['guestTarget'=>'5']),array_replace($s,['inbox'=>null])];
 foreach (['invitations','schedule','wishlist','inbox'] as $key) {
     $x=$s; $x[$key][0]['eventId']=$other; $bad[]=$x;
     $x=$s; unset($x[$key][0]['workspaceId']); $bad[]=$x;

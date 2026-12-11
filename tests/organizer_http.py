@@ -74,6 +74,18 @@ with tempfile.TemporaryDirectory() as directory:
                 page.locator('#invitations .invite select').select_option('declined'); page.get_by_role('button',name='Guardar',exact=True).click()
                 page.get_by_text('Los datos cambiaron. Se recargaron; revisá antes de guardar.',exact=True).wait_for()
                 assert json.loads((root/'state.json').read_text())[0]['confirmed']==2
+                # Persist private owner settings, reload and clear the goal without exposing guest data.
+                page.get_by_label('Meta de personas').fill('5')
+                page.get_by_label('Compartir deseos aprobados').select_option('1')
+                page.get_by_role('button',name='Guardar preferencias').click()
+                page.get_by_text('Contenido guardado.',exact=True).wait_for()
+                assert json.loads((root/'settings.json').read_text())=={'guestTarget':5,'shareWishes':True,'version':1}
+                assert page.locator('#goal progress').get_attribute('value')=='4000'
+                page.get_by_label('Meta de personas').fill('')
+                page.get_by_role('button',name='Guardar preferencias').click()
+                page.get_by_text('Contenido guardado.',exact=True).wait_for()
+                assert json.loads((root/'settings.json').read_text())=={'guestTarget':None,'shareWishes':True,'version':2}
+                assert page.get_by_text('Sin meta definida',exact=True).is_visible()
                 # Create a new pending invitation, edit capacity, then remove it without touching finalized RSVP.
                 new=page.locator('#invitations .content-form').last
                 new.get_by_label('Cupos invitación').fill('4');new.get_by_role('button',name='Crear invitación').click()

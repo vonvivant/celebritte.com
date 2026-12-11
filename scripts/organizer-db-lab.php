@@ -46,6 +46,10 @@ try {
     $a=$backend($db); $b=$backend($second); $scope=$accounts['a']; $other=$accounts['b'];
     $i=bin2hex(random_bytes(16)); $s=bin2hex(random_bytes(16)); $g=bin2hex(random_bytes(16));
     $stage='owner-crud';
+    expect($a->editContent(...[...$scope,$scope[2],'settings','create',0,['guestTarget'=>5,'shareWishes'=>false]])==='CREATED');
+    expect($b->editContent(...[...$scope,$scope[2],'settings','create',0,['guestTarget'=>6,'shareWishes'=>true]])==='CONFLICT');
+    expect($b->editContent($other[0],$scope[1],$scope[2],$scope[2],'settings','update',1,['guestTarget'=>6,'shareWishes'=>true])==='DENIED');
+    expect($a->editContent(...[...$scope,$scope[2],'settings','update',1,['guestTarget'=>5,'shareWishes'=>true]])==='UPDATED');
     expect($a->editContent(...[...$scope,$i,'invitation','create',0,['capacity'=>3]])==='CREATED');
     expect($b->editContent(...[...$other,$i,'invitation','update',1,['capacity'=>2]])==='DENIED');
     expect($b->dashboard($other[0],$scope[1],$scope[2])===null);
@@ -55,6 +59,7 @@ try {
     expect($b->rsvp(...[...$scope,$i,1,'declined',0])==='CONFLICT');
     expect($b->editContent(...[...$scope,$i,'invitation','update',2,['capacity'=>1]])==='LIMIT');
     $dashboard=$a->dashboard(...$scope); expect($dashboard!==null && $dashboard['rsvp']['confirmed']===2 && $dashboard['invitations'][0]['version']==='2');
+    expect($dashboard['settings']===['guestTarget'=>5,'shareWishes'=>true,'version'=>'2'] && $dashboard['guestGoal']['basisPoints']===4000);
     expect(count($dashboard['schedule']['items'])===1 && count($dashboard['wishlist'])===1);
     $stage='constraints';
     MariaDbLab::expectError(fn()=>run($db,'INSERT INTO organizer_invitations (workspace_id,event_id,id,capacity) VALUES (?,?,?,?)',[hex2bin($other[1]),hex2bin($scope[2]),random_bytes(16),1]),1452);

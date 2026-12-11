@@ -36,8 +36,18 @@ final class PdoOrganizerReadStore
             }
             $access=new OrganizerAccess($owner[0]['ownerId'],$workspaceId,$owner[0]['ownerId'],$workspaceId,$eventId,true,true,true,true,$owner[0]['lifecycle']);
             if (!$access->allows($workspaceId,$eventId)) throw new \RuntimeException('Inconsistent owner snapshot');
-            $settings=$this->rows('SELECT guest_target AS guestTarget FROM organizer_settings WHERE workspace_id=? AND event_id=? LIMIT 1',$scope);
-            $target=$settings[0]['guestTarget']??null;
+            $settings=$this->rows('SELECT guest_target AS guestTarget,share_wishes AS shareWishes,version FROM organizer_settings WHERE workspace_id=? AND event_id=? LIMIT 1',$scope);
+            // An absent settings row is not a persisted row at version zero.
+            $settingsState=['guestTarget'=>null,'shareWishes'=>false,'version'=>0];
+            if ($settings!==[]) {
+                $row=$settings[0];
+                if (!array_key_exists('guestTarget',$row) || !isset($row['shareWishes'],$row['version'])) throw new \RuntimeException('Incomplete settings row');
+                $share=self::number($row['shareWishes']); $version=self::number($row['version']);
+                if ($share>1 || $version<1) throw new \RuntimeException('Invalid stored settings');
+                $target=$row['guestTarget']===null?null:self::number($row['guestTarget']);
+                OrganizerSettings::projection(['guestTarget'=>$target,'shareWishes'=>$share===1],$version);
+                $settingsState=['guestTarget'=>$target,'shareWishes'=>$share===1,'version'=>$version];
+            }
             $prefix='SELECT LOWER(HEX(workspace_id)) AS workspaceId,LOWER(HEX(event_id)) AS eventId,LOWER(HEX(id)) AS id,';
             $suffix=' WHERE workspace_id=? AND event_id=? ORDER BY id LIMIT ';
             $invitations=$this->bounded($prefix.'capacity,confirmed,status,version FROM organizer_invitations'.$suffix.'5001',$scope,5000);
@@ -62,7 +72,7 @@ final class PdoOrganizerReadStore
                     }
                 }
             }
-            $snapshot=['workspaceId'=>$workspaceId,'eventId'=>$eventId,'guestTarget'=>$target===null?null:self::number($target),
+            $snapshot=['workspaceId'=>$workspaceId,'eventId'=>$eventId,'guestTarget'=>$settingsState['guestTarget'],'settings'=>$settingsState,
                 'invitations'=>$invitations,'schedule'=>$schedule,'wishlist'=>$wishlist,'inbox'=>$inbox];
             if (!$this->pdo->commit()) throw new \RuntimeException('Read completion unconfirmed');
             return ['access'=>$access,'snapshot'=>$snapshot];

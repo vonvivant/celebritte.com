@@ -34,10 +34,18 @@ final class OrganizerDashboard
         $inbox=GuestInbox::inspect($snapshot['inbox']);
         $schedule['items']=self::versions($schedule['items'],$snapshot['schedule']);
         $inbox['items']=self::versions($inbox['items'],$snapshot['inbox']);
-        return ['rsvp'=>$rsvp,'invitations'=>$invitations,'guestGoal'=>GoalProgress::guests($target,$rsvp['confirmed']),
+        $dashboard=['rsvp'=>$rsvp,'invitations'=>$invitations,'guestGoal'=>GoalProgress::guests($target,$rsvp['confirmed']),
              'schedule'=>$schedule,
             'wishlist'=>self::versions(Wishlist::inspect($snapshot['wishlist']),$snapshot['wishlist']),
             'inbox'=>$inbox];
+        if (array_key_exists('settings',$snapshot)) {
+            $settings=$snapshot['settings'];
+            if (!is_array($settings) || count($settings)!==3 || !array_key_exists('guestTarget',$settings)
+                || !array_key_exists('shareWishes',$settings) || !is_int($settings['version']??null)
+                || $settings['guestTarget']!==$target) throw new \InvalidArgumentException('Invalid settings snapshot');
+            $dashboard['settings']=OrganizerSettings::projection(['guestTarget'=>$target,'shareWishes'=>$settings['shareWishes']],$settings['version']);
+        }
+        return $dashboard;
     }
 
     /** Attach versions only to the authorized owner projection; guest views stay unchanged. */
