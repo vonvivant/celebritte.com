@@ -542,11 +542,44 @@ function commonNudge(objects,dx,dy){
 function captureBatchDrag(id,kind){
  if(kind!=='move'||!canvasLayerSelection.has(id)||canvasLayerSelection.size<2)return null;
  const objects=canvasVisibleObjects().filter(o=>!o.locked&&canvasLayerSelection.has(o.id));
- return objects.length>1?{objects,result:null}:null;
+ if(objects.length<2)return null;
+ // Only same-SVG groups share a magnetic coordinate space. Cross-atlas dragging remains free.
+ return {objects,result:null,alignment:captureBatchAlignment(objects)};
 }
-function applyBatchDraft(g,point){
+function captureBatchAlignment(objects){
+ const svg=objects[0].group.ownerSVGElement;
+ if(!svg||objects.some(o=>o.group.ownerSVGElement!==svg))return null;
+ try{
+  const vb=svg.viewBox.baseVal,m=svg.getScreenCTM();if(!m||vb.width<=0||vb.height<=0)return null;
+  const measure=o=>alignmentBounds(svg,o.plate?o.group:o.group.firstElementChild);
+  const boxes=objects.map(measure);if(boxes.some(b=>!b))return null;
+  const union=axis=>{const lo=Math.min(...boxes.map(b=>b[axis][0])),hi=Math.max(...boxes.map(b=>b[axis][2]));return [lo,(lo+hi)/2,hi];};
+  const targets={x:[vb.x,vb.x+vb.width/2,vb.x+vb.width],y:[vb.y,vb.y+vb.height/2,vb.y+vb.height]};
+  const selected=new Set(objects.map(o=>o.group));
+  for(const peer of svg.querySelectorAll(objects[0].plate?'[data-art-object]':'[data-object-id]')){
+   if(selected.has(peer)||getComputedStyle(peer).display==='none'||Number(getComputedStyle(peer).opacity)===0)continue;
+   const b=alignmentBounds(svg,objects[0].plate?peer:peer.firstElementChild);if(b){targets.x.push(...b.x);targets.y.push(...b.y);}
+  }
+  return {moving:{x:union('x'),y:union('y')},targets,units:{x:Math.hypot(m.a,m.b),y:Math.hypot(m.c,m.d)},view:{x:vb.x,y:vb.y,width:vb.width,height:vb.height}};
+ }catch{return null;}
+}
+// Snap only to offsets legal for every selected member, in local SVG coordinates.
+function batchSnapOffsets(a,dx,dy,limits,direction){
+ const x=alignmentAxis(a.moving.x,a.targets.x,0,dx*direction,limits.x,a.units.x);
+ const y=alignmentAxis(a.moving.y,a.targets.y,0,dy,limits.y,a.units.y);
+ return {dx:x.offset*direction,dy:y.offset,x:x.guide,y:y.guide};
+}
+function applyBatchDraft(g,point,free=false){
  const direction=g.batch.objects.find(o=>o.id===g.id)?.mirrored?-1:1;
- const result=commonNudge(g.batch.objects,Math.round((point.x-g.point.x)*direction),Math.round(point.y-g.point.y));
+ let result=commonNudge(g.batch.objects,Math.round((point.x-g.point.x)*direction),Math.round(point.y-g.point.y));
+ const a=g.batch.alignment;
+ if(canvasSnap&&!free&&a){
+  const low=commonNudge(g.batch.objects,-100000,-100000),high=commonNudge(g.batch.objects,100000,100000);
+  const limits={x:[Math.min(low.dx*direction,high.dx*direction),Math.max(low.dx*direction,high.dx*direction)],y:[low.dy,high.dy]};
+  const snap=batchSnapOffsets(a,result.dx,result.dy,limits,direction);
+  result=commonNudge(g.batch.objects,snap.dx,snap.dy);
+  showCanvasGuides(g.svg,a.view,snap.x,snap.y);
+ }else clearCanvasGuides(g.svg);
  g.batch.result=result;
  for(const entry of result.values){
   const o=g.batch.objects.find(o=>o.id===entry.id);
@@ -556,6 +589,7 @@ function applyBatchDraft(g,point){
 }
 function restoreBatchDraft(g){
  if(!g.batch)return false;
+ clearCanvasGuides(g.svg);
  for(const o of g.batch.objects)if(o.group.isConnected){
   if(o.plate)plateCanvasTransform(o.group,o.start);else o.group.setAttribute('transform',botanicalTransform(o.id,o.start));
  }
@@ -776,7 +810,7 @@ function updateBotanicalMode(){
    const start=botanicalOverride(id),geometry=botanicalGeometry(id),pivot={x:geometry[0]+start.x,y:geometry[1]+start.y};botanicalGesture={svg,group,id,kind,pivot,pointer:e.pointerId,point,start,draft:start,clientX:e.clientX,clientY:e.clientY,moved:false,batch,alignment:kind==='move'&&!batch?captureAlignment(svg,group,false):null};
    try{svg.setPointerCapture(e.pointerId);}catch{cancelBotanicalGesture();}
   });
-  const move=e=>{const g=botanicalGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;if(!gestureHasMoved(g,e))return;const point=localBotanicalPoint(svg,e);if(!point)return;if(g.batch){applyBatchDraft(g,point);return;}g.draft=magneticDraft(g,botanicalHandleDraft(g.kind,g.start,g.pivot,g.point,point,e.shiftKey),e.altKey);g.group.setAttribute('transform',botanicalTransform(g.id,g.draft));};
+  const move=e=>{const g=botanicalGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;if(!gestureHasMoved(g,e))return;const point=localBotanicalPoint(svg,e);if(!point)return;if(g.batch){applyBatchDraft(g,point,e.altKey);return;}g.draft=magneticDraft(g,botanicalHandleDraft(g.kind,g.start,g.pivot,g.point,point,e.shiftKey),e.altKey);g.group.setAttribute('transform',botanicalTransform(g.id,g.draft));};
   svg.addEventListener('pointermove',move);
   svg.addEventListener('pointerup',e=>{const g=botanicalGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;move(e);const next=g.draft;cancelBotanicalGesture();if(g.batch){commitBatchDraft(g);return;}if(['x','y','scale','rotation'].some(key=>next[key]!==g.start[key])){change(s=>{s.botanicalObjects={...s.botanicalObjects,[g.id]:next};},true);by('status').textContent='Transformación del ornamento actualizada.';}});
   const cancel=e=>{if(botanicalGesture?.svg===svg&&botanicalGesture.pointer===e.pointerId)cancelBotanicalGesture();};
@@ -1043,7 +1077,7 @@ function updatePlateCanvas(){
   plateGesture={svg,group,id,kind:handle?handle.getAttribute('data-plate-handle'):'move',pivot:geometry.center,point,pointer:e.pointerId,start,draft:start,clientX:e.clientX,clientY:e.clientY,moved:false,batch,alignment:handle||batch?null:captureAlignment(svg,group,true)};
   try{svg.setPointerCapture(e.pointerId);}catch{cancelPlateGesture();}
  });
- const move=e=>{const g=plateGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;if(!gestureHasMoved(g,e))return;const point=localBotanicalPoint(svg,e);if(!point)return;if(g.batch){applyBatchDraft(g,point);return;}g.draft=magneticDraft(g,plateHandleDraft(g.kind,g.start,g.pivot,g.point,point,e.shiftKey),e.altKey);plateCanvasTransform(g.group,g.draft);paintPlateSelection();};
+ const move=e=>{const g=plateGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;if(!gestureHasMoved(g,e))return;const point=localBotanicalPoint(svg,e);if(!point)return;if(g.batch){applyBatchDraft(g,point,e.altKey);return;}g.draft=magneticDraft(g,plateHandleDraft(g.kind,g.start,g.pivot,g.point,point,e.shiftKey),e.altKey);plateCanvasTransform(g.group,g.draft);paintPlateSelection();};
  svg.addEventListener('pointermove',move);
  svg.addEventListener('pointerup',e=>{const g=plateGesture;if(!g||g.svg!==svg||g.pointer!==e.pointerId)return;move(e);const next=g.draft;cancelPlateGesture();if(g.batch){commitBatchDraft(g);return;}if(['x','y','scale','rotation'].some(k=>next[k]!==g.start[k])){change(s=>{s.plateObjects={...s.plateObjects,[g.id]:next};},true);by('status').textContent='Transformación de la ilustración actualizada.';}});
  const cancel=e=>{if(plateGesture?.svg===svg&&plateGesture.pointer===e.pointerId)cancelPlateGesture();};
