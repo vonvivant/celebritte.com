@@ -13,11 +13,11 @@ final readonly class DatabaseConfig
 
     public static function load(string $path, string $webRoot, string $appRoot): self
     {
+        clearstatcache();
         $file = realpath($path);
         $web = realpath($webRoot);
         $app = realpath($appRoot);
-        if ($file === false || $web === false || $app === false || !is_dir($web) || !is_dir($app)
-            || is_link($path) || !is_file($file)) {
+        if ($file === false || $file !== $path || $web === false || $app === false || !is_dir($web) || !is_dir($app)) {
             throw new \RuntimeException('Invalid private configuration location');
         }
         foreach ([$web, $app] as $root) {
@@ -26,12 +26,19 @@ final readonly class DatabaseConfig
             }
         }
         // Parent directories must be trusted; the hosting preflight must verify their ownership/ACLs.
+        // Require a single-link private regular file and compare its opened identity to lstat.
+        $before = @lstat($file);
+        if ($before === false || ($before['mode'] & 0170000) !== 0100000 || $before['nlink'] !== 1
+            || !in_array($before['mode'] & 07777, [0400,0600], true) || $before['size'] > 16384) {
+            throw new \RuntimeException('Unsafe configuration metadata');
+        }
         $handle = @fopen($file, 'rb');
         if ($handle === false) { throw new \RuntimeException('Cannot read private configuration'); }
         try {
             $stat = fstat($handle);
-            if ($stat === false || ($stat['mode'] & 0170000) !== 0100000
-                || ($stat['mode'] & 0077) !== 0 || $stat['size'] > 16384) {
+            if ($stat === false || $stat['dev'] !== $before['dev'] || $stat['ino'] !== $before['ino']
+                || $stat['uid'] !== $before['uid'] || ($stat['mode'] & 0170000) !== 0100000 || $stat['nlink'] !== 1
+                || !in_array($stat['mode'] & 07777, [0400,0600], true) || $stat['size'] > 16384) {
                 throw new \RuntimeException('Unsafe configuration permissions or size');
             }
             $raw = stream_get_contents($handle, 16385);
@@ -60,9 +67,12 @@ final readonly class DatabaseConfig
 
     public function connect(): \PDO
     {
+        // Every connection path, including FPM and standalone CLI tools, uses the same PHP gate.
+        require_once __DIR__.'/PhpRuntime.php';
+        PhpRuntime::assertSupported();
         if (!in_array('mysql', \PDO::getAvailableDrivers(), true)) { throw new \RuntimeException('PDO MySQL unavailable'); }
         $dsn = "mysql:host={$this->host};port={$this->port};dbname={$this->database};charset=utf8mb4";
-        // PHP 8.5: driver-specific constants live on Pdo\\Mysql, not PDO.
+        // PHP 8.5: use the driver class, not a deprecated PDO driver-specific constant.
         $multi = \Pdo\Mysql::ATTR_MULTI_STATEMENTS;
         try {
             $pdo = new \PDO($dsn, $this->user, $this->password, [

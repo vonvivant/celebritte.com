@@ -10,6 +10,7 @@ find src tests scripts public -type f -name '*.php' -print0 | xargs -0 -r -n1 ba
 bash scripts/php-strict.sh tests/publication_policy.php
 bash scripts/php-strict.sh tests/identity.php
 bash scripts/php-strict.sh tests/infrastructure.php
+bash scripts/php-strict.sh tests/database_config_security.php
 bash scripts/php-strict.sh tests/migration_runner.php
 bash scripts/php-strict.sh tests/registration.php
 bash scripts/php-strict.sh tests/email_verification.php
