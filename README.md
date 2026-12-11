@@ -356,3 +356,8 @@ Herramienta CLI de cifrado, autenticación y restauración a archivo nuevo, hast
 ### Preferencias privadas del organizador
 
 La meta de asistencia y la preferencia de compartir deseos aprobados se editan en el panel de laboratorio, con persistencia PDO preparada, CAS y CSRF de contenido. No conceden acceso público. Ver [contrato del organizador](docs/31-panel-organizador.md) y [evidencia vigente](docs/70-estado-vigente.md). La meta monetaria sigue pendiente.
+
+
+### Orquestación de notificaciones
+
+Worker de lotes con leases, revalidación, supresión, resultados ambiguos y contenido mínimo ES/EN/PT. Sin envío real ni resolución persistente habilitados. [Contrato](docs/72-worker-outbox.md).

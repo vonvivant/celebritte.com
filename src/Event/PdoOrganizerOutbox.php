@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace Celebritte\Event;
 
 /** Experimental dedicated worker adapter for schema draft 002. Does not send mail. */
-final class PdoOrganizerOutbox
+final class PdoOrganizerOutbox implements OrganizerOutboxStore
 {
     public function __construct(private readonly \PDO $pdo)
     {

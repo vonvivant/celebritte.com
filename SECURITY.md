@@ -256,3 +256,6 @@ BackupEnvelope autentica antes de restaurar y publica archivos privados sin sobr
 ## Preferencias del organizador
 
 La mutación de preferencias exige sesión y OWNER revalidados bajo lock de evento, CSRF de contenido y CAS. Identificador de recurso igual al evento de la ruta. No admite eliminación ni concede autorización a invitados por activar `shareWishes`. La aceptación de concurrencia y grants en MariaDB real sigue pendiente.
+
+
+El worker de notificaciones exige resolución de consentimiento/destino explícita, revalida lease y propietario antes del transporte, no incluye IDs ni contenido privado en el correo, y no reenvía automáticamente tras resultado ambiguo. Revocación entre última comprobación y entrega aún posible; no activar hasta validar límites temporales, preferencias, SMTP y DB. [72](docs/72-worker-outbox.md).

@@ -219,3 +219,8 @@ GET devuelve `settings` con `guestTarget` (null o entero 1–1000000), `shareWis
 El panel permite guardar y actualizar ambos valores, refresca el progreso a partir del snapshot y mantiene la versión en cadena. No se modifica 002. PHP 8.4.24: 191 comprobaciones ejecutadas sobre los blobs exactos de las cinco suites afectadas (settings 41, lectura 23, router contenido 50, dashboard 31, escritor contenido 46); 50 adicionales del backup offline, total 241 de esta intervención. No sumar a las 340 históricas como una única corrida. Sintaxis JS del panel verificada en V8; regresión Chromium ampliada y casos MariaDB preparados, no ejecutados. Sin aceptación PHP 8.5 ni SQL real.
 
 Faltan metas monetarias, alta de eventos, invitados y colaboradores, envío y aceptación SQL real. [Estado vigente](70-estado-vigente.md).
+
+
+## Procesamiento del outbox
+
+El worker aplica cuarentena, reclama hasta 100 intenciones, revalida elegibilidad antes y después de resolver el destinatario autorizado, genera contenido mínimo localizado y completa con fencing. Sólo las fallas inequívocas antes del envío o resultados explícitamente seguros pueden reintentarse; excepción de transporte se trata como ambigua. No hay resolver persistente, SMTP ni cron habilitados. [72](72-worker-outbox.md).

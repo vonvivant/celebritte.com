@@ -465,3 +465,6 @@ Ver [70](70-estado-vigente.md) y [10](10-qa-operaciones.md): 340 checks del orga
 
 
 Incremento de preferencias: PHP 8.4.24: 191 comprobaciones ejecutadas sobre los blobs exactos de las cinco suites afectadas (settings 41, lectura 23, router contenido 50, dashboard 31, escritor contenido 46); 50 adicionales del backup offline, total 241 de esta intervención. No sumar a las 340 históricas como una única corrida. Sintaxis JS del panel verificada en V8; regresión Chromium ampliada y casos MariaDB preparados, no ejecutados. Sin aceptación PHP 8.5 ni SQL real. DT-057/058/059 y restantes gates siguen abiertos; 61 ítems abiertos.
+
+
+DT-058: orquestador de lotes, contrato de transporte y resolución de consentimiento, mensajes mínimos ES/EN/PT, doble elegibilidad y fencing integrados. 81 checks con dobles ejecutados en PHP 8.4.24. Faltan resolución real y preferencias persistentes, SMTP, cron, límites temporales, MariaDB y pruebas de revocación concurrente. [72](72-worker-outbox.md). Sigue abierto.

@@ -266,3 +266,6 @@ PHP 8.4.24 con Sodium, lint de dos archivos PHP y 50 comprobaciones de CLI sobre
 ## Regresión de preferencias del organizador
 
 PHP 8.4.24: 191 comprobaciones ejecutadas sobre los blobs exactos de las cinco suites afectadas (settings 41, lectura 23, router contenido 50, dashboard 31, escritor contenido 46); 50 adicionales del backup offline, total 241 de esta intervención. No sumar a las 340 históricas como una única corrida. Sintaxis JS del panel verificada en V8; regresión Chromium ampliada y casos MariaDB preparados, no ejecutados. Sin aceptación PHP 8.5 ni SQL real. Los scripts de prueba incluyen la ruta de settings y preservan el gate de PHP 8.5 en el runner integral. No equivale a una prueba completa de aceptación ni a restore SQL.
+
+
+Worker del outbox: 81 comprobaciones con dobles PHP 8.4.24, incluyendo los 12 pares de locale/tipo, supresión, fallas previas, transporte incierto, fencing y límites. Runner incorpora la suite. Sin prueba de entrega real, simultaneidad o aceptación PHP 8.5. [72](72-worker-outbox.md).

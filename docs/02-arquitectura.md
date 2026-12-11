@@ -273,3 +273,6 @@ Seis tablas propuestas en database/drafts/002_organizer.sql, PK/FK compuestas po
 ## Integración del organizador
 
 OrganizerBootstrap y src/organizer-runtime.php ensamblan Router, Backend y adaptadores PDO de lectura, RSVP, contenido y outbox, con configuración privada. PdoOrganizerContentWriter realiza CRUD de agenda/wishlist, moderación y gestión de cupos bajo sesión revalidada, lock y CAS. Delega preferencias en PdoOrganizerSettingsWriter, con identidad de recurso igual al evento y create/update versionados; OrganizerSettings valida y OrganizerDashboard proyecta el snapshot privado. Se reutiliza la tabla del borrador 002 sin modificar DDL. El dashboard proyecta versiones como cadenas decimales. UI usa el mismo contrato en laboratorio; no se monta en índice público. [API](31-panel-organizador.md). Borrador 002 no aplicado, 001 intacto; ejercicio aislado preparado en [42](42-laboratorio-mariadb.md), sin aceptación real de SQL, roles, grants o concurrencia.
+
+
+OrganizerOutboxWorker depende de OrganizerOutboxStore (implementado por PdoOrganizerOutbox), OrganizerRecipientResolver y OrganizerMailTransport. No compone ni inicia por sí mismo un proceso de envío; la resolución persistente y transporte autorizado deben ensamblarse separadamente. [72](72-worker-outbox.md).

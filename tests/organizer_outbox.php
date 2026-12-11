@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['NotificationIntent','OutboxPolicy','PdoOrganizerOutbox'] as $class) require __DIR__.'/../src/Event/'.$class.'.php';
+foreach (['NotificationIntent','OutboxPolicy','OrganizerOutboxWorker','PdoOrganizerOutbox'] as $class) require __DIR__.'/../src/Event/'.$class.'.php';
 use Celebritte\Event\{NotificationIntent,PdoOrganizerOutbox};
 
 // Scripted PDO tests: assert query scope, fencing, commit and errors, not engine semantics.

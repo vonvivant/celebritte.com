@@ -32,6 +32,7 @@ bash scripts/php-strict.sh tests/guest_inbox.php
 bash scripts/php-strict.sh tests/notification_intent.php
 bash scripts/php-strict.sh tests/outbox_policy.php
 bash scripts/php-strict.sh tests/organizer_outbox.php
+bash scripts/php-strict.sh tests/organizer_worker.php
 bash scripts/php-strict.sh tests/organizer_access.php
 bash scripts/php-strict.sh tests/organizer_dashboard.php
 bash scripts/php-strict.sh tests/organizer_read_store.php

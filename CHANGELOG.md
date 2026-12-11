@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.62.0 — orquestación del outbox
+- Worker acotado, contratos de store/resolver/transporte, mensajes ES/EN/PT, doble elegibilidad y manejo conservador de envío incierto. 81 comprobaciones con dobles en PHP 8.4.24. Sin SMTP ni cron activos; DT-058 abierto.
+
 ## v0.62.0 — incremento de preferencias del organizador
 
 - Meta de asistencia y preferencia de deseos aprobados: validador, escritor PDO transaccional, lectura, API privada y panel de laboratorio integrados.
