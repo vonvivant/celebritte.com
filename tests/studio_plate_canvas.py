@@ -1,7 +1,9 @@
-"""Direct plate editing: browser regression across all thirteen non-botanical pilots."""
+"""Direct plate editing: browser regression across all catalogued pilots."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from catalog_fixture import PLATE_COUNT
+
 HTML=(Path(__file__).resolve().parents[1]/"studio/pilot.html").read_text(encoding="utf-8")
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH","/usr/bin/chromium"),args=["--no-sandbox"])
@@ -49,7 +51,7 @@ with sync_playwright() as p:
         page.get_by_label("Nivel de detalle",exact=True).select_option("minimal")
         assert page.locator("#botanicalCanvasMode").is_disabled()
         count+=1
-    assert count==13
+    assert count==PLATE_COUNT
     assert not errors,errors
     browser.close()
-print("PASS: thirteen plates, handles, undo/redo and card parity")
+print(f"PASS: {PLATE_COUNT} plates, handles, undo/redo and card parity")

@@ -119,7 +119,9 @@
     [
       "Japonesa y oriental",
       1,
-      []
+      [
+        "grulla-de-papel"
+      ]
     ],
     [
       "Astrología y zodíaco",
@@ -129,7 +131,9 @@
     [
       "Argentina y tradiciones regionales",
       1,
-      []
+      [
+        "estancia-del-sur"
+      ]
     ],
     [
       "Provenza francesa",
@@ -374,7 +378,7 @@
       "composition": "Composición diagonal de origami",
       "art": "Papel washi y grullas",
       "motion": "Plegado de papel",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "olivos-y-piedra",
@@ -407,7 +411,7 @@
       "composition": "Franja panorámica y escudo",
       "art": "Ilustración de pastizal y horizonte",
       "motion": "Movimiento de pastos",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "la-casa-de-las-rosas",

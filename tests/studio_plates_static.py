@@ -1,5 +1,6 @@
 """Execute the exact SVG factory in Node with a minimal DOM, no browser dependency."""
 import subprocess
+from catalog_fixture import PLATE_COUNT
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -27,7 +28,7 @@ class MockNode{
 const document={createElementNS:(ns,tag)=>new MockNode(tag)};
 """ + factory + r"""
 const count=n=>1+n.children.reduce((s,c)=>s+count(c),0);
-assert.equal(plateStyles.length,13);
+assert.equal(plateStyles.length,Number(process.argv[1]));
 const signatures = new Set();
 for(const style of plateStyles){
  const p=invitationPlate(style,'125','70');
@@ -49,7 +50,7 @@ for(const style of plateStyles){
  validate(p);
  console.log(style,count(p));
 }
-assert.equal(signatures.size,13);
+assert.equal(signatures.size,Number(process.argv[1]));
 for(const style of plateStyles){
  const base=invitationPlate(style,'100','100');
  const id=base.children[0].attrs['data-art-object'];
@@ -65,6 +66,6 @@ for(const style of plateStyles){
 console.log('PASS: object overrides isolated, bounded and ordered');
 assert.equal(invitationPlate('botanical','100','100'),null);
 assert.equal(invitationPlate('unknown','100','100'),null);
-console.log('PASS: 13 deterministic distinct SVG plates; bounded nodes and fixed DOM');
+console.log('PASS: '+plateStyles.length+' deterministic distinct SVG plates; bounded nodes and fixed DOM');
 """
-subprocess.run(['node','-e',script],check=True)
+subprocess.run(['node','-e',script,str(PLATE_COUNT)],check=True)

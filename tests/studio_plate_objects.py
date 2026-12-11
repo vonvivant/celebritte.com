@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 HTML=(ROOT/'studio/pilot.html').read_text(encoding='utf-8')
-PILOTS=['petalos-de-seda','noir-dore','luna-de-cristal','pasaporte-al-si','blanco-editorial','postal-del-ayer','la-gran-funcion','orbita-de-colores','nivel-siguiente','luz-de-gracia','foro-horizonte','villa-limone','atelier-marfil']
+from catalog_fixture import PLATE_PILOTS as PILOTS, PLATE_COUNT
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
     page=browser.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce')
@@ -38,4 +38,4 @@ with sync_playwright() as p:
     assert page.locator('.botanical-atlas').count()==2
     assert not errors,errors
     browser.close()
-print('PASS: eleven illustration inspectors, bounded transform, card parity, undo, density, botanical preservation')
+print(f'PASS: {PLATE_COUNT} illustration inspectors, bounded transform, card parity, undo, density, botanical preservation')

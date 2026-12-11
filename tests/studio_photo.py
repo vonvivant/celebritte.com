@@ -4,6 +4,8 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+from catalog_fixture import PILOT_COUNT
+
 ROOT = Path(__file__).resolve().parents[1]
 PNG = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/n0cAAAAASUVORK5CYII=')
 with sync_playwright() as p:
@@ -14,7 +16,7 @@ with sync_playwright() as p:
     page.on('request', lambda r: external.append(r.url) if r.url.startswith(('http:', 'https:')) else None)
     page.set_content((ROOT/'studio/pilot.html').read_text(encoding='utf-8'))
     ids = page.locator('#template option').evaluate_all('(nodes) => nodes.map(n => n.value)')
-    assert len(ids) == len(set(ids)) == 14
+    assert len(ids) == len(set(ids)) == PILOT_COUNT
     for id_ in ids:
         page.select_option('#template', id_)
         page.get_by_label('Foto de portada (opcional)', exact=True).set_input_files({'name':'sample.png','mimeType':'image/png','buffer':PNG})
@@ -42,4 +44,4 @@ with sync_playwright() as p:
         assert page.locator('.hero img').count() == 0
     assert not errors and not external, (errors, external)
     browser.close()
-print('OK: 28 card/hero photo checks, framing, crop, visibility, undo, isolation')
+print(f'OK: {PILOT_COUNT * 2} card/hero photo checks, framing, crop, visibility, undo, isolation')

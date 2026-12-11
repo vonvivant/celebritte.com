@@ -1,7 +1,9 @@
-"""Selection without movement and accessible nudge controls across 14 pilots."""
+"""Selection without movement and accessible nudge controls all catalogued pilots."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from catalog_fixture import PILOT_COUNT
+
 HTML=(Path(__file__).resolve().parents[1]/"studio/pilot.html").read_text(encoding="utf-8")
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH","/usr/bin/chromium"),args=["--no-sandbox"])
@@ -29,6 +31,6 @@ with sync_playwright() as p:
         assert page.evaluate("()=>selectedCanvasObject().start.x")==before+1
         page.click("#botanicalCanvasMode")
         assert page.locator("#canvasNudge").is_hidden()
-    assert len(ids)==14 and not errors,errors
+    assert len(ids)==PILOT_COUNT and not errors,errors
     browser.close()
 print("PASS: nudge controls, keyboard, undo and card parity in twelve pilots")

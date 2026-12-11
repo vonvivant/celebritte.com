@@ -1,7 +1,9 @@
-"""Layer selection and atomic multi-object nudges in all fourteen pilots."""
+"""Layer selection and atomic multi-object nudges in all catalogued pilots."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+
+from catalog_fixture import PILOT_COUNT
 
 HTML=(Path(__file__).resolve().parents[1]/"studio/pilot.html").read_text(encoding="utf-8")
 with sync_playwright() as p:
@@ -45,6 +47,6 @@ with sync_playwright() as p:
         assert page.locator("#canvasLayers").is_hidden()
         # Close the details panel for the next template.
         page.evaluate("()=>document.getElementById('canvasLayers').open=false")
-    assert len(ids)==14 and not errors,errors
+    assert len(ids)==PILOT_COUNT and not errors,errors
     browser.close()
 print("PASS: multi-selection, shared bounded translation, undo/redo and card parity")

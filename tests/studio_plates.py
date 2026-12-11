@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PILOTS = {'petalos-de-seda':'floral','noir-dore':'noir','luna-de-cristal':'fairytale','pasaporte-al-si':'travel','blanco-editorial':'editorial','postal-del-ayer':'postal','la-gran-funcion':'cinema','orbita-de-colores':'kids','nivel-siguiente':'gaming','luz-de-gracia':'grace','foro-horizonte':'forum','villa-limone':'limone','atelier-marfil':'atelier'}
+from catalog_fixture import PLATE_PILOTS as PILOTS, PLATE_COUNT
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'), args=['--no-sandbox'])
     page = browser.new_page(viewport={'width':1440,'height':900}, reduced_motion='reduce')
@@ -45,4 +45,4 @@ with sync_playwright() as p:
     assert page.locator('.invitation-plate').count() == 0
     assert not errors and not external, (errors,external)
     browser.close()
-print('OK: eleven plates, shared geometry, editing, density, views and isolation')
+print(f'OK: {PLATE_COUNT} plates, shared geometry, editing, density, views and isolation')

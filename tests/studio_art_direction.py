@@ -1,7 +1,9 @@
-"""Preview and ornament regression for all fourteen pilots; not artistic approval."""
+"""Preview and ornament regression for all catalogued pilots; not artistic approval."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+
+from catalog_fixture import PILOT_COUNT
 
 ROOT = Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
@@ -13,7 +15,7 @@ with sync_playwright() as p:
     page.on('request', lambda request: external.append(request.url) if request.url.startswith(('http:', 'https:')) else None)
     page.set_content((ROOT/'studio/pilot.html').read_text(encoding='utf-8'))
     ids = page.locator('#template option').evaluate_all('(nodes) => nodes.map(e => e.value)')
-    assert len(ids) == len(set(ids)) == 14
+    assert len(ids) == len(set(ids)) == PILOT_COUNT
     for id_ in ids:
         page.select_option('#template', id_)
         for mode in ('desktop', 'mobile'):
@@ -40,4 +42,4 @@ with sync_playwright() as p:
     assert page.locator('.art-ornament').count() == 0
     assert not errors and not external, (errors, external)
     browser.close()
-print('OK: 14 pilots, 28 preview checks, editable title and ornaments, undo, 320px and isolation')
+print(f'OK: {PILOT_COUNT} pilots, {PILOT_COUNT * 2} preview checks, editable title and ornaments, undo, 320px and isolation')

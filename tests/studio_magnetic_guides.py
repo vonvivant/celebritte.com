@@ -2,6 +2,8 @@
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from catalog_fixture import PILOT_COUNT
+
 HTML=(Path(__file__).resolve().parents[1]/"studio/pilot.html").read_text(encoding="utf-8")
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH","/usr/bin/chromium"),args=["--no-sandbox"])
@@ -38,4 +40,4 @@ with sync_playwright() as p:
         page.click("#botanicalCanvasMode")
         assert page.locator(".canvas-magnetic-guides").count()==0
     browser.close()
-print("PASS: 14 rendered styles, guide projection, free move and toggle")
+print(f"PASS: {PILOT_COUNT} rendered styles, guide projection, free move and toggle")

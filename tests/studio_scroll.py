@@ -3,6 +3,8 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+from catalog_fixture import PILOT_COUNT
+
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / 'studio/pilot.html').read_text(encoding='utf-8')
 with sync_playwright() as p:
@@ -13,7 +15,7 @@ with sync_playwright() as p:
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.set_content(HTML)
         ids = page.locator('#template option').evaluate_all('(nodes) => nodes.map(n => n.value)')
-        assert len(ids) == 14
+        assert len(ids) == PILOT_COUNT
         for id_ in ids:
             page.select_option('#template', id_)
             page.get_by_label('Nivel de detalle', exact=True).select_option('advanced')

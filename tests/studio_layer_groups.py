@@ -3,6 +3,8 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+from catalog_fixture import PILOT_COUNT
+
 HTML=(Path(__file__).resolve().parents[1]/"studio/pilot.html").read_text(encoding="utf-8")
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH","/usr/bin/chromium"),args=["--no-sandbox"])
@@ -42,6 +44,6 @@ with sync_playwright() as p:
         page.get_by_role("button",name="Desagrupar Grupo 1",exact=True).click()
         assert page.evaluate("()=>state.layerGroups[state.style].length")==0
         page.click("#botanicalCanvasMode")
-    assert len(ids)==14 and not errors,errors
+    assert len(ids)==PILOT_COUNT and not errors,errors
     browser.close()
 print("PASS: group membership, locks, history and card parity in twelve pilots")

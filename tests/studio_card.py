@@ -3,6 +3,8 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+from catalog_fixture import PILOT_COUNT
+
 ROOT = Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH', '/usr/bin/chromium'), args=['--no-sandbox'])
@@ -12,7 +14,7 @@ with sync_playwright() as p:
     page.on('request', lambda r: external.append(r.url) if r.url.startswith(('http:', 'https:')) else None)
     page.set_content((ROOT/'studio/pilot.html').read_text(encoding='utf-8'))
     ids = page.locator('#template option').evaluate_all('(nodes) => nodes.map(n => n.value)')
-    assert len(ids) == len(set(ids)) == 14
+    assert len(ids) == len(set(ids)) == PILOT_COUNT
     for id_ in ids:
         page.select_option('#template', id_)
         for density in ('minimal', 'intermediate', 'advanced'):
