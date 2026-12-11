@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.62.0 — 2026-12-11, incremento funcional del organizador
+- CRUD agenda/wishlist, moderación de bandeja y gestión de invitaciones/cupos mediante API privada y UI; control de versión, sesión, CSRF y límites.
+- Bootstrap PDO y ejercicio MariaDB aislado preparado; configuración privada con ruta canónica, permisos exactos, identidad de archivo y gate PHP 8.5 al conectar.
+- PHP CLI 8.4.24, E_ALL y rechazo de diagnósticos: 14 suites del organizador reejecutadas, 340 comprobaciones aprobadas (acceso 18, router contenido 40, escritor contenido 45, dashboard 27, outbox 28, lectura 18, router RSVP 45, escritor RSVP 19, política outbox 18, agenda 14, wishlist 20, bandeja 18, resumen RSVP 15, intención 15). Configuración privada: 11 comprobaciones adicionales. Chromium sin red con puente HTTP a PHP loopback: CRUD de agenda y wishlist, moderación, lectura, cupos, RSVP, versión >2^53, conflicto, revocación, texto literal y 320px. Sin servidor MariaDB ni TLS real; el ejercicio desechable de DB pasó lint y rechazo de argumentos incorrectos, no ejecución SQL. No aceptación PHP 8.5 ni release integral.
+- Auditoría documental y corrección de comentarios; sin cambios al catálogo ni cierre de gates.
+
 ## 0.56.0 — 2026-12-10
 - Arrastre directo de varios objetos seleccionados, con límites conjuntos, restauración y undo atómico.
 - Sintaxis y simulación comprobadas; prueba Chromium preparada no ejecutada. Sin nuevas bases ni aprobación comercial.

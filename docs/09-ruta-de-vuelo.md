@@ -268,6 +268,5 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 
 ## Prioridades vigentes tras incremento
-F0: PHP 8.5 y MariaDB reales, F1: completar identidad; F2: QA 14 pilotos y 36 nuevas bases; F3: revisar y aceptar borrador 002, probar lectura/RSVP/outbox con dos conexiones, grants, ensamblado privado y autorización de rutas existentes de laboratorio; completar CRUD y UI restantes; F4: billing y admin; F5: correo/Remember/integraciones/i18n; F6: gates íntegros. No cerrar fases por dobles ni arte aislado. Ver [70](70-estado-vigente.md).
 
-El incremento implementó la API y la UI de laboratorio de RSVP y los leases del outbox. La secuencia de aceptación sigue siendo infraestructura real → identidad y tenancy → migraciones/roles → integración pública controlada. Studio y diseño avanzan en paralelo; el catálogo requiere 36 bases más y aprobación humana de las 50. Ningún gate de lanzamiento cerrado.
+F0: PHP 8.5 y MariaDB reales, permisos/TLS/restore; F1: identidad/tenancy; F2: QA 14 pilotos, 36 nuevas bases y aprobación humana; F3: aceptar 002, ejecutar laboratorio DB, roles/grants, creación de eventos y metas/settings, invitaciones públicas y colaboradores; CRUD privado de agenda/wishlist/bandeja/cupos y bootstrap ya implementados, UI verificada con sintéticos; F4: billing/admin; F5: worker/outbox/SMTP/Remember/integraciones/i18n; F6: aceptación integral; F7/F8: expansión posterior. No cerrar fases por dobles o arte aislado. [Estado y gates](70-estado-vigente.md).

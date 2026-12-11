@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.62.0 — 2026-12-10. Fundaciones parciales. No desplegable.**
+**Versión 0.62.0 — 2026-12-11. Fundaciones parciales. No desplegable.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -346,4 +346,4 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 ### Organizador: laboratorio integrado
 
-La API privada GET/POST y `studio/organizer.html` permiten consultar métricas, agenda, regalos y mensajes y cambiar RSVP en datos sintéticos. Se prueban CSRF, sesión, versión exacta, cuotas, conflicto y revocación. El adaptador de outbox usa lease/fencing y cuarentena; sin SMTP ni MariaDB real. 250 checks PHP y siete checks del runner estricto, además del recorrido loopback y 49 comprobaciones lógicas Studio. PHP 8.5 obligatorio, evidencia local únicamente bajo 8.4.24. Consulte [contrato](docs/31-panel-organizador.md) y [gates](docs/70-estado-vigente.md). No desplegar.
+API privada y UI con RSVP, CRUD agenda/wishlist, moderación/lectura/archivo, alta y cambios de cupos y eliminación de invitaciones pendientes. CAS, CSRF separados, sesión revalidada y límites. Bootstrap PDO y ejercicio MariaDB desechable preparados; no se activó producción. 340 comprobaciones del organizador y 11 de configuración privada aprobadas en PHP 8.4.24, recorrido Chromium/loopback verificado. PHP 8.5 obligatorio; faltan DB real, envío, invitados y aceptación integral. Consulte [contrato](docs/31-panel-organizador.md) y [gates](docs/70-estado-vigente.md).
