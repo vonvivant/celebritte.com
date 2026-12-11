@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 port=${CELEBRITTE_TEST_PORT:-18765}
 [[ "$port" =~ ^[1-9][0-9]{3,4}$ ]] && (( port <= 65535 ))
 work=$(mktemp -d)
-php -d expose_php=0 -d output_buffering=0 -S "127.0.0.1:$port" tests/identity_router.php >"$work/server.log" 2>&1 &
+"${PHP_BIN:-php}" -d expose_php=0 -d output_buffering=0 -S "127.0.0.1:$port" tests/identity_router.php >"$work/server.log" 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; rm -rf "$work"' EXIT
 url="http://127.0.0.1:$port"

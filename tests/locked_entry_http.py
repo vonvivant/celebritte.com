@@ -24,7 +24,7 @@ def main():
         # Deliberate fake enable flags: there must be no runtime unlock path.
         env = dict(os.environ, CELEBRITTE_ENABLED='1', CELEBRITTE_HTTP_LAB='1')
         process = subprocess.Popen(
-            ['php', '-d', 'expose_php=0', '-d', 'display_errors=0', '-S',
+            [os.environ.get('PHP_BIN', 'php'), '-d', 'expose_php=0', '-d', 'display_errors=0', '-S',
              f'127.0.0.1:{port}', '-t', str(public), str(public / 'index.php')],
             stdout=log, stderr=log, env=env,
         )

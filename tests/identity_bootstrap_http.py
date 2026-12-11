@@ -21,12 +21,12 @@ SESSION = '__Host-celebritte_session'
 def run(root):
     env = dict(os.environ, CELEBRITTE_HTTP_LAB=str(root))
     env.pop('PHP_CLI_SERVER_WORKERS', None)
-    subprocess.run(['php', str(FIXTURE), 'init'], env=env, check=True, timeout=20)
+    subprocess.run([os.environ.get('PHP_BIN', 'php'), str(FIXTURE), 'init'], env=env, check=True, timeout=20)
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
         port = sock.getsockname()[1]
     with (root / 'server.log').open('wb') as log:
-        server = subprocess.Popen(['php', '-d', 'display_errors=0', '-d', 'expose_php=0', '-d', 'output_buffering=0', '-S', f'127.0.0.1:{port}', '-t', str(root / 'web'), str(FIXTURE)], env=env, stdout=log, stderr=log)
+        server = subprocess.Popen([os.environ.get('PHP_BIN', 'php'), '-d', 'display_errors=0', '-d', 'expose_php=0', '-d', 'output_buffering=0', '-S', f'127.0.0.1:{port}', '-t', str(root / 'web'), str(FIXTURE)], env=env, stdout=log, stderr=log)
         try:
             for _ in range(50):
                 if server.poll() is not None:
