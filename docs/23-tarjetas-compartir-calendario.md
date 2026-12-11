@@ -1,5 +1,8 @@
 # 23 — Tarjetas, vistas previas al compartir y calendarios
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.11.0: núcleo HTML/ICS y puerto QR; sin endpoints, editor visual, exportación PDF final ni envío SMTP. No desplegar.
 
 ## Requisitos de producto

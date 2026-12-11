@@ -1,5 +1,8 @@
 # 19 — Registro interno y autorización inicial de borradores
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.7.0: componentes internos, adaptador experimental y política pura. No hay endpoints, sesiones, correo, OAuth ni repositorio de eventos. No desplegar.
 
 ## Contrato de alta

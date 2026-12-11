@@ -1,5 +1,8 @@
 # 24 — Rate limiting de identidad
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.12.0: componente interno y almacén de servidor único probado en filesystem local. Sin endpoints ni integración efectiva con servicios de identidad. No desplegar.
 
 ## Contrato y valores provisionales

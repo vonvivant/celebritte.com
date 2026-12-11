@@ -1,5 +1,8 @@
 # 21 — Autenticación por contraseña y sesiones
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.9.0: servicio interno y adaptador PDO experimental. No desplegable ni endpoint público. Sin autenticación administrativa, OAuth, recuperación o transporte HTTP.
 
 ## Contrato y ciclo de sesión

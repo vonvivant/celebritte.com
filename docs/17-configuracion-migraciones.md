@@ -1,5 +1,8 @@
 # 17 — Configuración privada, conexión y planificación de migraciones
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.5.0: componentes de infraestructura, no aplicación desplegable. No hay driver PDO MySQL en el laboratorio; no se ha verificado MariaDB real. No ejecutar DDL de producción.
 
 ## Archivo privado

@@ -1,5 +1,8 @@
 # 22 — Recuperación de contraseñas y revocación global
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.10.0: servicio interno y adaptador PDO experimental. Sin entrega, HTTP ni prueba real de MariaDB. No desplegar.
 
 ## Contrato

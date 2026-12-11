@@ -1,5 +1,8 @@
 # 25 — Transporte de sesiones y CSRF
 
+> **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
+
+
 Estado 0.13.0: helper puro y tests unitarios. No emite respuestas ni autentica; sin endpoints HTTP, navegador real ni despliegue.
 
 ## Cookies
