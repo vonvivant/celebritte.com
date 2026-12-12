@@ -145,3 +145,6 @@ Grulla de papel: composición diagonal, grullas de geometría plegada, sol y tir
 Carta de obsidiana: marco oval grabado, dalias y volutas, fondo oscuro y composición simétrica. Meridiano: planisferio, constelaciones estilizadas, fases lunares y secciones alternadas. 18 pilotos, 32 pendientes, cero aprobados; falta evaluación humana.
 
 Marea de perlas: horizontes acuosos, nácar, conchas y ondas. Vinilo privado: funda de disco, trompeta, surcos y tickets. Bosque de bolsillo: diorama de fieltro con conejo, zorro y búho. Primera lluvia: móvil cerámico suspendido con gotas y cuentas. Perfiles de composición y entrada diferenciados, no gate artístico aprobado.
+
+
+Club terracota: galería de arquitectura escalonada, arco, relieves y tonos cálidos. Circo de papel: carpa, banderines, focas malabaristas y boleto recortado. Dos composiciones diferenciadas, 24 pilotos, 26 restantes, cero aprobados.
