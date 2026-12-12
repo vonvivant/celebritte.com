@@ -3,7 +3,7 @@
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 
-Vigente desde 0.33.0; reemplaza la meta histórica de 310. 50 conceptos, 33 pilotos, 17 pendientes de implementación, 0 aprobados. Olivos y piedra, Crown Nocturne, Agua y paloma y Álbum de una vida agregan 81 objetos raíz; falta QA integral y gate artístico. Distribución editorial propuesta, no validada por el usuario individualmente. El inventario ejecutable es studio/catalog-plan.json. No contabilizar briefs como diseños terminados.
+Vigente desde 0.33.0; reemplaza la meta histórica de 310. 50 conceptos, 38 pilotos, 12 pendientes de implementación, 0 aprobados. Olivos y piedra, Crown Nocturne, Agua y paloma y Álbum de una vida agregan 81 objetos raíz; falta QA integral y gate artístico. Distribución editorial propuesta, no validada por el usuario individualmente. El inventario ejecutable es studio/catalog-plan.json. No contabilizar briefs como diseños terminados.
 
 | Nombre | Evento | Concepto | Composición | Recurso artístico | Movimiento propuesto |
 |---|---|---|---|---|---|
@@ -179,3 +179,8 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 ## Incremento: cuatro nuevas composiciones
 
 Jardín secreto (21 wrappers), Opalina (25), Huellas gigantes (25) y Trazo futuro (32): 103 objetos raíz SVG originales, paletas, composiciones y movimiento propios; edición de objetos y vistas compartidas tarjeta/micrositio. 33 pilotos, 17 por implementar, cero aprobados. Fragmento exacto e8d608f49c38cc90801d3dcfc36aa0f9b84cd578: ocho comprobaciones geométricas Chromium aislado 320/1100 px, tras corregir ancho de selección de trazos verticales. JS completo compilado en V8, 33739 aserciones de factory con DOM simulado, 730 wrappers vectoriales recontados, 3337 nodos comprobados contra la lista de atributos de exportación; 96 aserciones de importación. QA integral del Studio y gate artístico 27/30 pendientes; no son aprobaciones comerciales.
+
+
+## Incremento: cinco nuevas composiciones
+
+La casa de las rosas (20 wrappers), Ballet de nubes (21 wrappers), Tren de caramelo (31 wrappers), Nido de lino (25 wrappers), Pan y espiga (28 wrappers): 125 objetos raíz SVG originales, composiciones, paletas y perfiles de movimiento propios. 38 pilotos, 12 por implementar, cero aprobados. JS completo compilado; 40673 aserciones de factory en V8 con DOM simulado, 855 wrappers recontados en 37 láminas, 4029 nodos validados contra atributos de exportación y 106 aserciones de importación. Se amplió la prueba geométrica Chromium, no ejecutada para estas cinco bases; aceptación artística y QA integral pendientes.

@@ -448,7 +448,7 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-005,006,040 | Grants invitados, HTTP/media y metadata: pruebas A/B, cache/revocation y SSR pendientes. |
 | DT-007,009,020,022 | Billing/admin, mercados, precios, vigencias, derechos y sandbox pendientes. |
 | DT-008 | BackupEnvelope/CLI V1 y V2 streaming hasta 1 GiB con restore a archivo nuevo, 240 checks sintéticos reejecutados; faltan snapshot integral, almacenamiento externo, retención, restore MariaDB real, RPO/RTO y aceptación PHP 8.5. [71](71-backup-artefactos.md). |
-| DT-010,013,014,041 | Studio: 33 pilotos, 17 por implementar, cero aprobadas; 730 wrappers vectoriales recontados y 54 botánicos históricos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
+| DT-010,013,014,041 | Studio: 38 pilotos, 12 por implementar, cero aprobadas; 855 wrappers vectoriales recontados y 54 botánicos históricos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
 | DT-011,042 | Remember, outbox de invitaciones, SMTP/ICS y consentimiento pendientes. |
 | DT-012 | SEO/GEO y CMS, privados excluidos, contenidos y auditoría pendientes. |
 | DT-015 | Mapas/música/LookBook/calendario integrados y licencias pendientes. |
@@ -534,3 +534,8 @@ Jardín secreto (21 wrappers), Opalina (25), Huellas gigantes (25) y Trazo futur
 ## Incremento: búsqueda y filtros de asistencia/bandeja
 
 Panel propietario: búsqueda de invitaciones por ID y filtro RSVP; búsqueda textual de mensajes insensible a mayúsculas/acentos y filtros combinables por tipo, moderación, lectura y archivo. Fecha UTC y estado visibles, contador accesible y limpieza. Sólo snapshot privado cargado; no persistencia, solicitudes adicionales ni markup de usuario. Ocultar conserva formularios sin guardar; recarga limpia la vista antes de revalidar sesión y reconstruir datos. Fragmento 9cbd83671a09059a6a4793b470b844e44cbf21f7: 18 comprobaciones Chromium aislado (incluida edición conservada, cero coincidencias y texto literal) y JS completo compilado V8. Suite HTTP/browser integrada ampliada, no ejecutada; DT-057 abierto por aceptación de DB, permisos A/B reales y flujo de invitados.
+
+
+## Incremento: cinco nuevas composiciones
+
+La casa de las rosas (20 wrappers), Ballet de nubes (21 wrappers), Tren de caramelo (31 wrappers), Nido de lino (25 wrappers), Pan y espiga (28 wrappers): 125 objetos raíz SVG originales, composiciones, paletas y perfiles de movimiento propios. 38 pilotos, 12 por implementar, cero aprobados. JS completo compilado; 40673 aserciones de factory en V8 con DOM simulado, 855 wrappers recontados en 37 láminas, 4029 nodos validados contra atributos de exportación y 106 aserciones de importación. Se amplió la prueba geométrica Chromium, no ejecutada para estas cinco bases; aceptación artística y QA integral pendientes.

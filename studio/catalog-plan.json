@@ -13,7 +13,8 @@
       3,
       [
         "herbario-de-amor",
-        "jardin-secreto"
+        "jardin-secreto",
+        "nido-de-lino"
       ]
     ],
     [
@@ -64,7 +65,8 @@
       "Fantasía y cuentos",
       2,
       [
-        "luna-de-cristal"
+        "luna-de-cristal",
+        "ballet-de-nubes"
       ]
     ],
     [
@@ -74,7 +76,8 @@
         "orbita-de-colores",
         "bosque-de-bolsillo",
         "arrecife-feliz",
-        "huellas-gigantes"
+        "huellas-gigantes",
+        "tren-de-caramelo"
       ]
     ],
     [
@@ -89,7 +92,8 @@
       5,
       [
         "luz-de-gracia",
-        "agua-y-paloma"
+        "agua-y-paloma",
+        "pan-y-espiga"
       ]
     ],
     [
@@ -153,7 +157,9 @@
     [
       "Provenza francesa",
       1,
-      []
+      [
+        "la-casa-de-las-rosas"
+      ]
     ],
     [
       "Old Money",
@@ -446,7 +452,7 @@
       "composition": "Tríptico de ventanas",
       "art": "Rosas antiguas y persianas",
       "motion": "Apertura de tríptico",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "crown-nocturne",
@@ -468,7 +474,7 @@
       "composition": "Escenario de capas textiles",
       "art": "Tul y cintas ilustradas",
       "motion": "Elevación de tul",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "opalina",
@@ -589,7 +595,7 @@
       "composition": "Viñeta horizontal por vagones",
       "art": "Locomotora y paisaje de madera",
       "motion": "Viaje de tren",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "nido-de-lino",
@@ -600,7 +606,7 @@
       "composition": "Nido circular tejido",
       "art": "Bordado de ramitas",
       "motion": "Apertura de manta",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "cuento-de-liebres",
@@ -666,7 +672,7 @@
       "composition": "Friso horizontal sacramental",
       "art": "Espigas y cáliz ilustrados",
       "motion": "Crecimiento de espigas",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "jardin-de-fe",
