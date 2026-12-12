@@ -244,3 +244,5 @@ Metas monetarias privadas: validación de moneda y límites enteros, CAS bajo lo
 
 
 Eventos propios: no aceptar campos de lifecycle/visibilidad/indexación, actor o derechos del cliente. Alta privada, CAS sobre policy_version, lock de workspace y revalidación de sesión/membresía. No borrar eventos ni liberar el slug por archivo. [77](77-eventos-propios.md).
+
+ICS del propietario: reautoriza la sesión y el ámbito en lectura, sin token en URI, cuota GET, attachment con nombre constante, no-store y noindex. CLASS:PRIVATE es una indicación del formato y no una barrera de acceso en el cliente. El archivo contiene información privada; no compartirlo ni prometer revocación de archivos ya descargados. [79](79-cronograma-ics.md).

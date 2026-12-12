@@ -280,3 +280,5 @@ Metas monetarias: sólo propietario activo verificado, sesión vigente y lock de
 Eventos propios: revalidación de propietario/cuenta verificada/membresía/sesión bajo lock; creación fuerza DRAFT/PRIVATE/noindex; edición y archivo sólo de borradores privados. No admite actor, visibilidad o publicación desde formulario. Las rutas nuevas se reservan para altas de perfiles; auditar colisiones existentes antes de activar. [77](docs/77-eventos-propios.md).
 
 Autoguardado Studio: copia local sin cifrado, opt-in por pestaña, tokens aleatorios y CAS transaccional entre escritores del mismo origen; al eliminar se conserva tombstone sin contenido. No equivale a aislamiento frente a scripts del mismo origen, dispositivos compartidos ni borrado forense. [78](docs/78-autoguardado-studio.md).
+
+ICS del propietario: reautoriza la sesión y el ámbito en lectura, sin token en URI, cuota GET, attachment con nombre constante, no-store y noindex. CLASS:PRIVATE es una indicación del formato y no una barrera de acceso en el cliente. El archivo contiene información privada; no compartirlo ni prometer revocación de archivos ya descargados. [79](docs/79-cronograma-ics.md).

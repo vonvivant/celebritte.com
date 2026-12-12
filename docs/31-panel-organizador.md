@@ -241,3 +241,7 @@ GET agrega `moneyGoals` sólo cuando el ensamblaje lo habilita. POST `/organizer
 ## Listado y gestión de eventos propios
 
 La capacidad opcional de eventos usa `/owner-events/{workspace}` (GET/POST) y `/owner-events/{workspace}/{event}` (POST). El panel de evento permanece separado. Crear/editar/archivar borradores no publica ni genera pagos. [77](77-eventos-propios.md).
+
+## Descarga del cronograma
+
+En el panel de laboratorio, con actividades disponibles, aparece Descargar cronograma (.ics). Incluye las actividades privadas y de invitados visibles al propietario; la autorización se verifica nuevamente en el GET. No incluye invitados, inbox, metas o enlaces. [79](79-cronograma-ics.md).

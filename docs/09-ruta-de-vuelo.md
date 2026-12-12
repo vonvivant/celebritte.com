@@ -288,3 +288,5 @@ F5: ensamblaje y configuración privada del worker disponibles; falta aceptació
 F3: gestión de borradores, listado, edición y archivo en laboratorio. Aceptación DB, dispatcher, navegación multievento, roles y publicación pendientes. [77](77-eventos-propios.md).
 
 F2: autoguardado local opt-in con CAS entre pestañas implementado; faltan aceptación real IndexedDB, proyectos múltiples, persistencia de servidor y QA completa. [78](78-autoguardado-studio.md).
+
+F5: descarga de cronograma privado de propietario implementada; falta aceptación integral, calendario público/invitados, zonas, actualizaciones/cancelaciones y Remember. [79](79-cronograma-ics.md).
