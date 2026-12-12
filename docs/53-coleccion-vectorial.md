@@ -93,6 +93,10 @@ Villa Limone y Atelier marfil añaden dos láminas originales (32 y 23 objetos r
 
 Grulla de papel (origami, 22) y Estancia del sur (estancia, 29). Quince láminas y atlas botánico, cada lámina original compartida por tarjeta/micrositio. 325 wrappers vectoriales recontados en la factory V8 y 51 nuevos probados en Chromium aislado. Sin aceptación integral.
 
-## Incremento vigente: 18 pilotos
+## Incremento histórico: 18 pilotos
 
 Carta de obsidiana (20 wrappers) y Meridiano (43) incorporan arte original, perfiles, paletas, composición y movimientos propios, compartidos por tarjeta/micrositio. Los fragmentos exactos se verificaron en Chromium aislado a 320/1100 px (cuatro casos); la factory de 17 láminas pasó 10.115 aserciones estructurales en V8 con DOM simulado, 388 wrappers recontados. JavaScript completo compilado. 18 pilotos, 32 por implementar, cero aprobados. Gate artístico, contraste, licencias y QA integral pendientes.
+
+## Incremento vigente: 22 pilotos
+
+Marea de perlas (28), Vinilo privado (27), Bosque de bolsillo (22) y Primera lluvia (18): cuatro composiciones, paletas y perfiles de movimiento propios con 95 nuevos wrappers originales. Fragmentos SVG exactos verificados en Chromium aislado a 320/1100 px (ocho casos); 12.257 aserciones de factory V8 con DOM simulado sobre 21 láminas, 483 wrappers recontados; JavaScript completo compilado. 22 pilotos, 28 por implementar, cero aprobados. No acredita QA integral ni aprobación artística.

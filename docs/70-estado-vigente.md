@@ -4,7 +4,7 @@
 
 ## Inventario y entrega
 
-- Catálogo: 50 conceptos, 18 pilotos codificados, 32 por implementar, 0 aprobaciones comerciales. 54 presentaciones objetivo de piloto (tres niveles por base, no 54 bases). 388 objetos raíz vectoriales recontados en V8 con DOM simulado y 54 botánicos históricos, total estimado 442; 63 nuevos verificados en Chromium aislado.
+- Catálogo: 50 conceptos, 22 pilotos codificados, 28 por implementar, 0 aprobaciones comerciales. 66 presentaciones objetivo de piloto (tres niveles por base, no 66 bases). 483 objetos raíz vectoriales recontados en V8 con DOM simulado y 54 botánicos históricos, total estimado 537; 95 nuevos verificados en Chromium aislado.
 - Villa Limone (32 objetos): grabado costero, postigos, villas, cítricos y mayólica. Atelier marfil (23): pliegues de seda, encaje, medallón y ornamento de cinta; no edición de nodos internos ni iniciales textuales personalizadas. Dos perfiles de CSS, tipografía, tarjeta/micrositio y movimiento, con ocho bloques demo cada uno. Sin licencia externa añadida. Revisión humana, contraste, integración, recursos finales y gate 27/30 pendientes.
 - Studio: duplicación aplica traslación común ±8 o máximo legal menor, reflejo visual correcto, sin deformar selección por clamping individual. Puede coincidir un eje si no existe desplazamiento común. Rechaza bloqueados/offset inválido. Copias, borrado, escala, giro, alineación y guías experimentales; importación JSON local v1 implementada; tiradores grupales, jerarquía, persistencia, exportación final y QA integral pendientes.
 - Organizador: CRUD privado de agenda/wishlist, moderación de bandeja, invitaciones/cupos y RSVP, con sesión revalidada, lock, CAS y CSRF separado; UI de laboratorio integrada. Bootstrap PDO preparado; ejercicio DB aislado sin ejecutar. Outbox con fencing, cuarentena y orquestador de lotes; resolver PDO de consentimiento y transporte SMTP TLS de laboratorio; CLI explícito con cuota global y lock, sin aceptación 003, credenciales externas ni cron. [Contrato API](31-panel-organizador.md). 002/003/004 siguen borradores, 001 intacto, índice público cerrado.
@@ -24,7 +24,7 @@ Evidencia previa separada: dos nuevos pilotos, 32/23 wrappers SVG, cuatro combin
 |---|---|
 | F0 infraestructura y marca | PHP 8.5 CLI/FPM/cron, extensiones, MariaDB aislada, permisos, TLS/DNS, registro de marca/dominio, rama protegida, backup y restore real (cifrado offline parcial, ver [71](71-backup-artefactos.md)) |
 | F1 identidad | Alta/verify/reset y sesiones persistentes, revocación, MFA, Google/Microsoft OIDC, permisos y pruebas A/B/concurrencia |
-| F2 Studio | 32 bases restantes; 50 aprobadas por revisión humana; QA 18 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
+| F2 Studio | 28 bases restantes; 50 aprobadas por revisión humana; QA 22 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
 | F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, aceptación de gestión de eventos propios, metas monetarias 004 y preferencias restantes, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
 | F4 billing/admin | Sandbox Mercado Pago, precios/versiones, derechos gratuitos, expiración, conciliación, reembolso, roles y auditoría |
 | F5 integraciones | Validación SQL real de leases y fencing del outbox, worker, consentimiento 003 y transporte SMTP de proveedor, Remember, calendario/QR/PDF, mapas, música/LookBook, CMS/SEO, ES/EN/PT |
@@ -100,3 +100,7 @@ Borrador 004, revisiones append-only, cálculo exacto, CAS y UI opcional. 65 com
 ## Incremento: gestión de eventos propios
 
 Backend PDO sobre 001, API con CSRF separado, pantalla responsive de laboratorio; alta/listado/edición/archivo, CAS y aislamiento. 48 comprobaciones PHP de dominio/PDO simulado y 27 de router real con backend sintético, PHP 8.4.24 E_ALL, hashes Git de código, suites y dependencias cotejados. Smoke Chromium sobre HTML exacto y fetch simulado: crear, editar, conflicto, archivo confirmado, texto literal, móvil 320px y revocación. Regresiones de identidad/CSRF, PHP loopback con navegador y ejercicio SQL ampliadas, no ejecutadas todavía; sin aceptación PHP 8.5/MariaDB. DT-025/032/057/061 abiertos. [77](77-eventos-propios.md).
+
+## Incremento: cuatro composiciones
+
+Marea de perlas (28), Vinilo privado (27), Bosque de bolsillo (22) y Primera lluvia (18): cuatro composiciones, paletas y perfiles de movimiento propios con 95 nuevos wrappers originales. Fragmentos SVG exactos verificados en Chromium aislado a 320/1100 px (ocho casos); 12.257 aserciones de factory V8 con DOM simulado sobre 21 láminas, 483 wrappers recontados; JavaScript completo compilado. 22 pilotos, 28 por implementar, cero aprobados. No acredita QA integral ni aprobación artística.

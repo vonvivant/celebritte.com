@@ -163,5 +163,8 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
 
 
-## Inventario vigente
+## Incremento histórico
 18 pilotos de 50: Carta de obsidiana y Meridiano se suman a los 16 anteriores; 32 pendientes, cero aprobados. El JSON y [70](70-estado-vigente.md) prevalecen. Pruebas aisladas de arte y factory, no QA integral.
+
+## Inventario vigente
+22 pilotos de 50; 28 pendientes; cero aprobados. Ver JSON y [70](70-estado-vigente.md).

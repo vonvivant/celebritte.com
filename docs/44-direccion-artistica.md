@@ -143,3 +143,5 @@ Villa Limone y Atelier marfil: ilustraciones originales verificadas aisladamente
 Grulla de papel: composición diagonal, grullas de geometría plegada, sol y tiras de papel; Estancia del sur: paisaje pampeano, galería rural, ombúes y pastos grabados. Estilos, fuentes locales alternativas y paletas distintos; ilustraciones originales verificadas aisladamente, no equivalencia comercial ni gate 27/30. Inventario de aquel incremento: 16 pilotos, 34 pendientes, 0 aprobados.
 
 Carta de obsidiana: marco oval grabado, dalias y volutas, fondo oscuro y composición simétrica. Meridiano: planisferio, constelaciones estilizadas, fases lunares y secciones alternadas. 18 pilotos, 32 pendientes, cero aprobados; falta evaluación humana.
+
+Marea de perlas: horizontes acuosos, nácar, conchas y ondas. Vinilo privado: funda de disco, trompeta, surcos y tickets. Bosque de bolsillo: diorama de fieltro con conejo, zorro y búho. Primera lluvia: móvil cerámico suspendido con gotas y cuentas. Perfiles de composición y entrada diferenciados, no gate artístico aprobado.
