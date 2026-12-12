@@ -27,10 +27,12 @@ final readonly class EventState {
         public bool $hasPublishedRevision,
         public bool $indexOptIn = false,
         public bool $indexPolicyAllows = false,
+        public ?int $policyVersion = null,
     ) {
         if (trim($id) === '') {
             throw new \InvalidArgumentException('Event identifier required');
         }
+        Policy::validateVersion($policyVersion);
     }
 }
 
@@ -41,16 +43,30 @@ final readonly class GuestGrant {
         public Visibility $scope,
         public \DateTimeImmutable $expiresAt,
         public bool $revoked = false,
-    ) {}
+        public ?int $policyVersion = null,
+    ) {
+        Policy::validateVersion($policyVersion);
+    }
 
     public function permits(EventState $event, \DateTimeImmutable $now): bool {
         return !$this->revoked && $this->eventId === $event->id
-            && $this->scope === $event->visibility && $this->expiresAt > $now;
+            && $this->scope === $event->visibility && $this->expiresAt > $now
+            && $this->policyVersion !== null && $event->policyVersion !== null
+            && $this->policyVersion === $event->policyVersion;
     }
 }
 
 /** Pure policy: persistence, identity, payment reconciliation and HTTP enforcement are separate. */
 final class Policy {
+    public const MAX_POLICY_VERSION = 999999999999999999;
+
+    /** Null is a legacy/incomplete snapshot: public policy still works, private access fails closed. */
+    public static function validateVersion(?int $version): void {
+        if ($version !== null && ($version < 1 || $version > self::MAX_POLICY_VERSION)) {
+            throw new \InvalidArgumentException('Invalid policy version');
+        }
+    }
+
     public static function isLive(EventState $event): bool {
         return $event->lifecycle === Lifecycle::Published
             && $event->entitlementActive && $event->hasPublishedRevision;
