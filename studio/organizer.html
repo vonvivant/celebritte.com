@@ -4,6 +4,7 @@
 <title>Celebritte · Organizador de laboratorio</title>
 <style>
 :root{color-scheme:light;--ink:#293630;--muted:#59645e;--paper:#fffdf8;--line:#e3e4db;--accent:#416c59;--bg:#f2f3ed}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 system-ui,sans-serif}header{background:#243e34;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(16px,5vw,64px);flex-wrap:wrap}header strong{font:26px Georgia,serif}header small{color:#e2eae1}main{max-width:1180px;margin:auto;padding:clamp(16px,4vw,42px)}h1{font:36px/1.2 Georgia,serif;margin:0 0 8px}h2{font-size:20px;margin:0 0 16px}.lead{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.muted{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.metric,.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}.metric strong{display:block;font:34px Georgia,serif;color:var(--accent)}.panel{margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid .panel{margin:0}.item{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.item p{white-space:pre-wrap;margin:5px 0}.invite{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,1fr) minmax(85px,.6fr) auto;gap:12px;align-items:end}.invite strong{overflow-wrap:anywhere}label{display:block;font-size:12px;font-weight:650;color:var(--muted)}button,select,input{font:inherit;border:1px solid #b8c2b9;border-radius:8px;min-height:42px;padding:8px 10px;background:#fff;color:var(--ink);max-width:100%}button{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent);font-weight:650}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #9b6f45;outline-offset:2px}select,input{width:100%}.content-form{display:grid;gap:8px}.content-form button{width:100%}#status{min-height:24px;color:var(--muted)}progress{width:100%;accent-color:var(--accent)}[hidden]{display:none!important}@media(max-width:700px){.metrics,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.invite{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.panel{padding:15px}}@media(max-width:360px){.metric{padding:12px}.metric strong{font-size:25px}h1{font-size:29px}}
+ .local-schedule{min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:8px}.local-schedule summary{cursor:pointer;font-weight:650}.local-schedule label,.local-schedule button{margin-top:8px}.local-schedule input{min-width:0}
 </style></head><body><header><strong>Celebritte.</strong><small>Organizador · laboratorio privado</small></header><main>
 <div class="lead"><div><h1>Tu evento, en orden.</h1><div class="muted">Asistencia, agenda, regalos y mensajes · datos sintéticos</div></div><button id="reload" type="button">Actualizar datos</button></div><p id="status" role="status" aria-live="polite"></p>
 <section id="content" hidden><div class="metrics" id="metrics"></div><section class="panel"><h2>Meta de asistencia</h2><div id="goal"></div></section><section class="panel"><h2>Invitaciones</h2><div id="invitations"></div></section><div class="grid"><section class="panel"><h2>Cronograma</h2><div id="schedule"></div></section><section class="panel"><h2>Lista de deseos</h2><div id="wishlist"></div></section><section class="panel"><h2>Mensajes y deseos</h2><div id="inbox"></div></section></div></section></main>
@@ -112,6 +113,84 @@ function renderMoneyGoals(parent,goals){
  wrap.append(save);parent.append(wrap);
 }
 // Explicit fields per resource. All text is rendered literally; links are never navigated by this editor.
+// Optional local-time editor. The persisted API contract remains exact UTC instants.
+// The supported 2000–2100 window uses modern IANA offsets, integral minutes within ±14h.
+const LOCAL_TIME_ERROR={format:'Fecha local inválida (años 2000 a 2100).',zone:'Zona horaria IANA no reconocida.',gap:'Esa hora local no existe en la zona elegida.',fold:'Esa hora local ocurre más de una vez. Elegí primera o última ocurrencia.',order:'El fin debe ser posterior al inicio.'};
+function localTimeFail(kind){throw Error(LOCAL_TIME_ERROR[kind]);}
+function localTimeParse(raw){
+ if(typeof raw!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(raw))localTimeFail('format');
+ const text=raw.length===16?raw+':00':raw,year=Number(text.slice(0,4));
+ const ms=Date.parse(text+'Z');
+ if(year<2000||year>2100||!Number.isFinite(ms)||new Date(ms).toISOString().slice(0,19)!==text)localTimeFail('format');
+ return {text,ms};
+}
+function localTimeFormatter(zone){
+ if(typeof zone!=='string'||zone.length>80||!(/^(?:UTC|[A-Za-z][A-Za-z0-9_+.-]*(?:\/[A-Za-z0-9_+.-]+)+)$/.test(zone)))localTimeFail('zone');
+ try{return new Intl.DateTimeFormat('en-US-u-ca-gregory-nu-latn',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});}catch{localTimeFail('zone');}
+}
+function localTimeParts(formatter,ms){
+ const p=Object.fromEntries(formatter.formatToParts(new Date(ms)).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+ return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute+':'+p.second;
+}
+// Enumerate all admissible minute offsets rather than guessing one offset around a DST change.
+function localTimeCandidates(raw,zone){
+ const {text,ms}=localTimeParse(raw),fmt=localTimeFormatter(zone),result=[];
+ for(let offset=840;offset>=-840;offset--){
+  const candidate=ms-offset*60000;
+  if(localTimeParts(fmt,candidate)===text)result.push(new Date(candidate).toISOString().slice(0,19)+'Z');
+ }
+ return result;
+}
+function localTimeResolve(raw,zone,fold='reject'){
+ if(!['reject','earlier','later'].includes(fold))localTimeFail('fold');
+ const choices=localTimeCandidates(raw,zone);
+ if(!choices.length)localTimeFail('gap');
+ if(choices.length>1&&fold==='reject')localTimeFail('fold');
+ return fold==='later'?choices.at(-1):choices[0];
+}
+function localScheduleInterval(start,end,zone,startFold,endFold){
+ const a=localTimeResolve(start,zone,startFold),b=localTimeResolve(end,zone,endFold);
+ if(b<=a)localTimeFail('order');return {start:a,end:b};
+}
+function localTimeFromUtc(raw,zone){
+ if(typeof raw!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(raw))localTimeFail('format');
+ const ms=Date.parse(raw);
+ if(!Number.isFinite(ms)||new Date(ms).toISOString().slice(0,19)+'Z'!==raw)localTimeFail('format');
+ const text=localTimeParts(localTimeFormatter(zone),ms),choices=localTimeCandidates(text,zone);
+ if(!choices.includes(raw))localTimeFail('format');
+ if(choices.length>2&&raw!==choices[0]&&raw!==choices.at(-1))localTimeFail('fold');
+ return {text,fold:choices.length===1?'reject':raw===choices[0]?'earlier':'later'};
+}
+function localTimeDatalist(){
+ if(by('schedule-zones'))return;
+ const list=make('datalist');list.id='schedule-zones';
+ const common=['UTC','America/Argentina/Buenos_Aires','America/Sao_Paulo','America/Santiago','America/Montevideo','America/Lima','America/Bogota','America/Mexico_City','America/New_York','Europe/Madrid','Europe/Lisbon','Europe/Paris'];
+ let zones=common;try{if(typeof Intl.supportedValuesOf==='function')zones=[...new Set([...common,...Intl.supportedValuesOf('timeZone')])];}catch{}
+ for(const zone of zones){const option=make('option');option.value=zone;list.append(option);}
+ document.body.append(list);
+}
+function appendScheduleLocalEditor(parent,startUtc,endUtc){
+ localTimeDatalist();
+ const box=make('details');box.className='local-schedule';box.append(make('summary','Convertir horario local'));
+ const hint=make('p','Elegí zona IANA y fecha local (2000–2100). La zona sólo sirve para convertir; el evento conserva UTC. Aplicar no guarda la actividad.');hint.className='muted';box.append(hint);
+ const input=(title,type)=>{const l=make('label',title),e=make('input');e.type=type;e.setAttribute('aria-label',title);l.append(e);box.append(l);return e;};
+ const zone=input('Zona horaria IANA','text');zone.setAttribute('list','schedule-zones');zone.maxLength=80;
+ try{const guess=Intl.DateTimeFormat().resolvedOptions().timeZone;localTimeFormatter(guess);zone.value=guess;}catch{zone.value='UTC';}
+ const a=input('Inicio local','datetime-local'),b=input('Fin local','datetime-local');a.step=b.step='1';
+ const fold=label=>{const l=make('label',label),s=make('select');s.setAttribute('aria-label',label);for(const [v,t] of [['reject','Pedir elección si se repite'],['earlier','Primera ocurrencia'],['later','Última ocurrencia']]){const o=make('option',t);o.value=v;s.append(o);}l.append(s);box.append(l);return s;};
+ const af=fold('Inicio local repetido'),bf=fold('Fin local repetido');
+ const message=make('p');message.setAttribute('role','status');message.className='muted';
+ const load=make('button','Cargar campos UTC en zona local');load.type='button';load.onclick=()=>{
+  try{const z=zone.value.trim(),x=localTimeFromUtc(startUtc.value,z),y=localTimeFromUtc(endUtc.value,z);a.value=x.text;b.value=y.text;af.value=x.fold;bf.value=y.fold;message.textContent='Horas locales cargadas. Cambiar la zona reinterpretará estas horas.';}
+  catch(e){message.textContent=e.message||'No se pudo convertir.';}
+ };
+ const apply=make('button','Aplicar horario local a UTC');apply.type='button';apply.onclick=()=>{
+  try{const result=localScheduleInterval(a.value,b.value,zone.value.trim(),af.value,bf.value);startUtc.value=result.start;endUtc.value=result.end;message.textContent='UTC aplicado: '+result.start+' → '+result.end+'. Guardá la actividad para confirmar.';}
+  catch(e){message.textContent=e.message||'No se pudo convertir.';}
+ };
+ box.append(load,apply,message);parent.append(box);
+}
+
 function contentForm(parent,kind,row=null){
  if(!contentCsrf||(row&&(!/^[0-9a-f]{32}$/.test(row.id)||!(/^[1-9][0-9]{0,17}$/.test(row.version))||typeof row.version!=='string')))return;
  const wrap=make('div');wrap.className='item content-form';const label=kind==='schedule'?'actividad':kind==='wishlist'?'regalo':kind==='invitation'?'invitación':'mensaje';
@@ -121,7 +200,7 @@ function contentForm(parent,kind,row=null){
   el.value=String(value??'');el.setAttribute('aria-label',title);inputs[key]=el;l.append(el);wrap.append(l);
  }
  const visibility=[['private','Privado'],['guests','Invitados']];
- if(kind==='schedule'){field('title','Título actividad',row?.title);field('start','Inicio UTC (AAAA-MM-DDTHH:MM:SSZ)',row?.start);field('end','Fin UTC (AAAA-MM-DDTHH:MM:SSZ)',row?.end);field('visibility','Visibilidad actividad',row?.visibility||'private',visibility)}
+ if(kind==='schedule'){field('title','Título actividad',row?.title);field('start','Inicio UTC (AAAA-MM-DDTHH:MM:SSZ)',row?.start);field('end','Fin UTC (AAAA-MM-DDTHH:MM:SSZ)',row?.end);field('visibility','Visibilidad actividad',row?.visibility||'private',visibility);appendScheduleLocalEditor(wrap,inputs.start,inputs.end)}
  if(kind==='wishlist'){field('title','Título regalo',row?.title);field('description','Descripción regalo',row?.description);field('quantity','Cantidad regalo',row?.quantity||1,null,'number');field('priority','Prioridad regalo',row?.priority||3,[1,2,3,4,5].map(n=>[String(n),String(n)]));field('status','Estado regalo',row?.status||'desired',[['desired','Deseado'],['reserved','Reservado'],['received','Recibido']]);field('visibility','Visibilidad regalo',row?.visibility||'private',visibility);field('link','Enlace HTTPS regalo',row?.link)}
  if(kind==='invitation')field('capacity','Cupos invitación',row?.capacity||1,null,'number');
  if(kind==='inbox'){field('moderation','Moderación mensaje',row.moderation,[['pending','Pendiente'],['approved','Aprobado'],['rejected','Rechazado']]);field('read','Leído',row.read?'1':'0',[['0','No'],['1','Sí']]);field('archived','Archivado',row.archived?'1':'0',[['0','No'],['1','Sí']])}
