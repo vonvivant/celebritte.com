@@ -63,6 +63,19 @@ with tempfile.TemporaryDirectory() as directory:
                 assert page.locator('#metrics strong').all_text_contents()==['3','0','3','0']
                 assert page.locator('#inbox').get_by_text('<script>literal</script>',exact=True).count()==1
                 assert page.locator('#inbox script').count()==0
+                page.get_by_role('searchbox',name='Buscar en mensajes').fill('NO-COINCIDE')
+                assert page.locator('#inbox .organizer-record').filter(visible=True).count()==0
+                page.locator('#inbox').get_by_role('button',name='Limpiar filtros').click()
+                assert page.locator('#inbox').get_by_text('<script>literal</script>',exact=True).is_visible()
+                page.locator('#invitations').get_by_label('Estado de asistencia').select_option('confirmed')
+                assert page.locator('#invitations .invite').filter(visible=True).count()==0
+                page.locator('#invitations').get_by_role('button',name='Limpiar filtros').click()
+                assert page.locator('#invitations .invite').filter(visible=True).count()==1
+                csv=exchange('/organizer/'+'b'*32+'/'+'c'*32+'/rsvp.csv')
+                assert csv['status']==200 and csv['headers']['Cache-Control']=='no-store'
+                assert csv['headers']['Content-Type']=='text/csv; charset=UTF-8'
+                assert csv['body'].startswith('invitation_id,status,capacity,confirmed,declined,pending')
+                assert page.get_by_role('link',name='Descargar asistencia (.csv)').get_attribute('href').endswith('/rsvp.csv')
                 assert page.locator('#schedule').get_by_text('Recepción').is_visible()
                 assert page.locator('#wishlist').get_by_text('Libro').is_visible()
                 page.locator('#invitations .invite select').select_option('confirmed'); page.locator('#invitations .invite input').fill('2'); page.get_by_role('button',name='Guardar',exact=True).click()
