@@ -15,7 +15,7 @@ La selección temporal, modo tarjeta y gestos no forman parte del documento. El 
 - Objeto plano con campos conocidos, versión 1, identidad/nombre/familia de catálogo y estilos permitidos. Colores HEX, tipografía y opciones enumeradas; texto literal, nunca HTML/JS/CSS ejecutable.
 - Hasta 16 bloques con IDs únicos y tipos conocidos; posición, opacidad, escala, giro y orden acotados. Copias referencian originales autorizados; máximo 54 por estilo. Grupos disjuntos de dos o más referencias conocidas, máximo 27. Locks y overrides no huérfanos; no se crea SVG arbitrario.
 - Hasta 13 MiB por archivo JSON UTF-8. PNG/JPEG/WebP estáticos embebidos como data URL Base64 canónica, 512 KiB por imagen, lado máximo 4096 px, 16 MP por imagen y 32 MP por proyecto. Se cotejan cabeceras y dimensiones con la decodificación del navegador. El selector de foto aplica los mismos límites. No se solicita ninguna URL externa desde el importador. Los formatos anteriores con fotos incompatibles pueden ser rechazados.
-- Validación previa al reemplazo, historial de hasta 16 estados, revisión local/ticket para no aplicar lecturas viejas, rollback de estado si falla el render. No es autosave, merge ni CAS distribuido; no se garantiza recuperación tras cierre o fallo del proceso. No se sanitiza EXIF ni se recodifica la foto para producción; no es una barrera de seguridad de servidor.
+- Validación previa al reemplazo, historial de hasta 16 estados, revisión local/ticket para no aplicar lecturas viejas, rollback de estado si falla el render. La importación por sí sola no es autosave, merge ni CAS distribuido; no se garantiza recuperación tras cierre o fallo del proceso. No se sanitiza EXIF ni se recodifica la foto para producción; no es una barrera de seguridad de servidor.
 
 ## Evidencia
 
@@ -29,6 +29,11 @@ Duplicar una sección ahora revalida el presupuesto agregado de imágenes antes 
 
 ## Copia de recuperación local
 
-Copia de recuperación local explícita de una sola ranura mediante IndexedDB, con guardar/reemplazar, recuperar y eliminar. No autoguardado, sincronización, cifrado ni recuperación automática; no se modifica edición al borrar. Revalida esquema y presupuesto de imágenes, espera confirmación de transacción y protege contra restauración obsoleta. 12 escenarios aislados en Chromium con IndexedDB/editor/importador simulados; JS completo compilado. Prueba integral con almacenamiento real preparada pero no ejecutada: navegación HTTP/file bloqueada en este entorno. No equivale a persistencia de servidor.
+Copia de recuperación local explícita de una sola ranura mediante IndexedDB, con guardar/reemplazar, recuperar y eliminar. La copia manual no es autoguardado; no tiene sincronización, cifrado ni recuperación automática; no se modifica edición al borrar. Revalida esquema y presupuesto de imágenes, espera confirmación de transacción y protege contra restauración obsoleta. 12 escenarios aislados en Chromium con IndexedDB/editor/importador simulados; JS completo compilado. Prueba integral con almacenamiento real preparada pero no ejecutada: navegación HTTP/file bloqueada en este entorno. No equivale a persistencia de servidor.
 
 Un único registro por origen/navegador; guardar reemplaza la copia anterior y recuperar utiliza importación v1 con deshacer. No usar en dispositivos compartidos; eliminar al terminar. El navegador puede denegar almacenamiento o borrarlo, incluso en modo privado. Varias pestañas comparten la ranura (última escritura confirmada gana); no hay CAS entre pestañas. Exportación JSON sigue disponible. Ejecutar `python3 tests/studio_recovery_isolated.py` y `python3 tests/studio_recovery_browser.py`.
+
+
+## Autoguardado separado
+
+Autoguardado local voluntario, desactivado al abrir, ranura independiente de la copia manual, debounce 1,5 s después de edición/undo/redo, validación de esquema y fotos, confirmación de transacción, CAS por token, tombstone al eliminar y detención ante conflicto. No restaura automáticamente; exige recuperar/eliminar una copia de otra sesión antes de activar. Cambio/restablecimiento de plantilla e importación desactivan el autoguardado. [78](78-autoguardado-studio.md).
