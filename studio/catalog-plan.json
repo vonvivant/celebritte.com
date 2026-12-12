@@ -70,7 +70,8 @@
       5,
       [
         "orbita-de-colores",
-        "bosque-de-bolsillo"
+        "bosque-de-bolsillo",
+        "arrecife-feliz"
       ]
     ],
     [
@@ -557,7 +558,7 @@
       "composition": "Mirilla submarina",
       "art": "Corales y peces originales",
       "motion": "Burbujas ascendentes",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "huellas-gigantes",
