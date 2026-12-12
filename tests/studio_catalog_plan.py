@@ -22,12 +22,12 @@ for family, target, ids in families:
     assert len(members) == target
     assert sorted(ids) == sorted(c['id'] for c in members if c['status'] == 'pilot')
 pilots = [(id_, family) for family, _, ids in families for id_ in ids]
-assert len(pilots) == len({id_ for id_, _ in pilots}) == 38
+assert len(pilots) == len({id_ for id_, _ in pilots}) == 50
 rendered = re.findall(r"^ \['([^']+)','[^']+','([^']+)',", html, re.M)
 assert sorted(rendered) == sorted(pilots)
-assert sum(c['status'] == 'planned' for c in concepts) == 12
+assert sum(c['status'] == 'planned' for c in concepts) == 0
 assert plan['approved'] == []
-print('OK: 50 distinct briefs, 38 matching pilots, 12 planned, 0 approved')
+print('OK: 50 distinct briefs, 50 matching pilots, 0 planned, 0 approved')
 
 # Current documentation must match inventory rather than historical quotas.
 doc = (root / 'docs/06-editor-catalogo.md').read_text(encoding='utf-8')
@@ -48,13 +48,13 @@ print('OK: preset wiring present; browser behavior not established')
 
 # Each pilot composition must have a distinct fixed vector profile and entry keyframe.
 profiles = json.loads(re.search(r'const artProfiles=Object.freeze\((\{[^\n]+\})\);', html).group(1))
-assert len(profiles) == 38
-assert len({p['path'] for p in profiles.values()}) == 38
-assert len({p['name'] for p in profiles.values()}) == 38
+assert len(profiles) == 50
+assert len({p['path'] for p in profiles.values()}) == 50
+assert len({p['name'] for p in profiles.values()}) == 50
 for style, profile in profiles.items():
     assert '@keyframes motif-' + profile['name'] in html
     assert '.motion-on.density-advanced.' + style + ' .theme-motif' in html
-print('OK: 38 distinct thematic vector and motion definitions (static only)')
+print('OK: 50 distinct thematic vector and motion definitions (static only)')
 
 # Scroll enhancement and card opening preserve readable content without observation.
 assert "scrollEffects:'on'" in html and 'Transiciones de secciones' in html

@@ -28,7 +28,8 @@
       "Lujo y elegancia",
       2,
       [
-        "noir-dore"
+        "noir-dore",
+        "dos-anillos"
       ]
     ],
     [
@@ -93,14 +94,17 @@
       [
         "luz-de-gracia",
         "agua-y-paloma",
-        "pan-y-espiga"
+        "pan-y-espiga",
+        "capilla-de-lino",
+        "jardin-de-fe"
       ]
     ],
     [
       "Corporativas",
       2,
       [
-        "foro-horizonte"
+        "foro-horizonte",
+        "materia"
       ]
     ],
     [
@@ -116,21 +120,25 @@
       3,
       [
         "atelier-marfil",
-        "opalina"
+        "opalina",
+        "ultima-pagina"
       ]
     ],
     [
       "Rococó y barroco",
       2,
       [
-        "carta-de-obsidiana"
+        "carta-de-obsidiana",
+        "mascara-de-venecia"
       ]
     ],
     [
       "Acuarelas artísticas",
       3,
       [
-        "marea-de-perlas"
+        "marea-de-perlas",
+        "suenos-de-tinta",
+        "cuento-de-liebres"
       ]
     ],
     [
@@ -171,12 +179,16 @@
     [
       "Disco y años 80",
       1,
-      []
+      [
+        "satin-electrico"
+      ]
     ],
     [
       "Medieval y reinos",
       1,
-      []
+      [
+        "aurora-real"
+      ]
     ],
     [
       "Rock, jazz y blues",
@@ -203,12 +215,16 @@
     [
       "Tropical y caribeña",
       1,
-      []
+      [
+        "pequeno-sol"
+      ]
     ],
     [
       "Estacionales y festivas",
       1,
-      []
+      [
+        "solsticio"
+      ]
     ]
   ],
   "concepts": [
@@ -496,7 +512,7 @@
       "composition": "Página de cuento con márgenes vivos",
       "art": "Mariposas y tinta lavada",
       "motion": "Expansión de tinta",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "satin-electrico",
@@ -507,7 +523,7 @@
       "composition": "Escenario diagonal reflectante",
       "art": "Bola disco y satín ilustrado",
       "motion": "Reflejos lentos",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "aurora-real",
@@ -518,7 +534,7 @@
       "composition": "Portal gótico luminoso",
       "art": "Tapiz y almenas fantásticas",
       "motion": "Apertura de portal",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "vinilo-privado",
@@ -617,7 +633,7 @@
       "composition": "Doble página con viñetas",
       "art": "Liebres y pradera en acuarela",
       "motion": "Vuelta de hoja",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "primera-lluvia",
@@ -639,7 +655,7 @@
       "composition": "Horizonte semicircular",
       "art": "Palmas y sol en gouache",
       "motion": "Salida del sol",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "agua-y-paloma",
@@ -661,7 +677,7 @@
       "composition": "Fachada bordada",
       "art": "Campanario y ramitas de lino",
       "motion": "Apertura de puerta",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "pan-y-espiga",
@@ -683,7 +699,7 @@
       "composition": "Patio cuadrangular",
       "art": "Mosaico y flores blancas",
       "motion": "Recorrido de claustro",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "dos-anillos",
@@ -694,7 +710,7 @@
       "composition": "Dos círculos entrelazados",
       "art": "Metal trabajado y grabados",
       "motion": "Entrelazado de anillos",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "album-de-una-vida",
@@ -716,7 +732,7 @@
       "composition": "Cubierta con lomo tipográfico",
       "art": "Ex libris y cintas",
       "motion": "Apertura de libro",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "trazo-futuro",
@@ -738,7 +754,7 @@
       "composition": "Muestrario de superficies",
       "art": "Texturas de piedra y metal",
       "motion": "Deslizamiento de muestras",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "solsticio",
@@ -749,7 +765,7 @@
       "composition": "Reloj solar de sombras",
       "art": "Paisaje estacional ilustrado",
       "motion": "Avance de sombra",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "mascara-de-venecia",
@@ -760,7 +776,7 @@
       "composition": "Máscara en proscenio",
       "art": "Filigrana veneciana original",
       "motion": "Revelación de máscara",
-      "status": "planned"
+      "status": "pilot"
     }
   ],
   "approved": []

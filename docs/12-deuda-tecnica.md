@@ -448,7 +448,7 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-005,006,040 | Grants invitados, HTTP/media y metadata: pruebas A/B, cache/revocation y SSR pendientes. |
 | DT-007,009,020,022 | Billing/admin, mercados, precios, vigencias, derechos y sandbox pendientes. |
 | DT-008 | BackupEnvelope/CLI V1 y V2 streaming hasta 1 GiB con restore a archivo nuevo, 240 checks sintéticos reejecutados; faltan snapshot integral, almacenamiento externo, retención, restore MariaDB real, RPO/RTO y aceptación PHP 8.5. [71](71-backup-artefactos.md). |
-| DT-010,013,014,041 | Studio: 38 pilotos, 12 por implementar, cero aprobadas; 855 wrappers vectoriales recontados y 54 botánicos históricos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
+| DT-010,013,014,041 | Studio: 50 pilotos, 0 bases por implementar, cero aprobadas; 1152 wrappers vectoriales recontados y 54 botánicos históricos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
 | DT-011,042 | Remember, outbox de invitaciones, SMTP/ICS y consentimiento pendientes. |
 | DT-012 | SEO/GEO y CMS, privados excluidos, contenidos y auditoría pendientes. |
 | DT-015 | Mapas/música/LookBook/calendario integrados y licencias pendientes. |
@@ -539,3 +539,8 @@ Panel propietario: búsqueda de invitaciones por ID y filtro RSVP; búsqueda tex
 ## Incremento: cinco nuevas composiciones
 
 La casa de las rosas (20 wrappers), Ballet de nubes (21 wrappers), Tren de caramelo (31 wrappers), Nido de lino (25 wrappers), Pan y espiga (28 wrappers): 125 objetos raíz SVG originales, composiciones, paletas y perfiles de movimiento propios. 38 pilotos, 12 por implementar, cero aprobados. JS completo compilado; 40673 aserciones de factory en V8 con DOM simulado, 855 wrappers recontados en 37 láminas, 4029 nodos validados contra atributos de exportación y 106 aserciones de importación. Se amplió la prueba geométrica Chromium, no ejecutada para estas cinco bases; aceptación artística y QA integral pendientes.
+
+
+## Incremento: hito 50 bases piloto
+
+Sueños de tinta (28 wrappers), Satín eléctrico (29 wrappers), Aurora real (25 wrappers), Cuento de liebres (22 wrappers), Pequeño sol (27 wrappers), Capilla de lino (26 wrappers), Jardín de fe (25 wrappers), Dos anillos (18 wrappers), Última página (28 wrappers), Materia (21 wrappers), Solsticio (23 wrappers), Máscara de Venecia (25 wrappers): 297 objetos raíz SVG originales, composiciones, paletas y perfiles de movimiento propios. 50 pilotos codificados, 0 por implementar como base, cero aprobados comercialmente. JS completo compilado; 52675 aserciones de factory en V8 con DOM simulado, 1152 wrappers recontados en 49 láminas, 5299 nodos validados contra atributos de exportación y 130 aserciones de importación. Se amplió la prueba geométrica Chromium, no ejecutada para estas doce bases; aceptación artística y QA integral pendientes. Los tres niveles son perfiles de las bases, no 150 plantillas aprobadas.

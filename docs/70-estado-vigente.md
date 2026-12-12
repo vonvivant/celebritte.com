@@ -4,7 +4,7 @@
 
 ## Inventario y entrega
 
-- Catálogo: 50 conceptos, 38 pilotos codificados, 12 por implementar, 0 aprobaciones comerciales. 114 presentaciones objetivo (tres niveles por base). 855 objetos raíz vectoriales recontados y 54 botánicos históricos, total estimado 909. Cinco nuevas ilustraciones con comprobación estructural; geometría real y aceptación integral pendientes.
+- Catálogo: 50 conceptos, 50 pilotos codificados, 0 bases por implementar, 0 aprobaciones comerciales. 150 presentaciones objetivo (tres niveles por base). 1152 objetos raíz vectoriales recontados y 54 botánicos históricos, total estimado 1206. Doce nuevas ilustraciones con comprobación estructural; geometría real y aceptación integral pendientes.
 - Villa Limone (32 objetos): grabado costero, postigos, villas, cítricos y mayólica. Atelier marfil (23): pliegues de seda, encaje, medallón y ornamento de cinta; no edición de nodos internos ni iniciales textuales personalizadas. Dos perfiles de CSS, tipografía, tarjeta/micrositio y movimiento, con ocho bloques demo cada uno. Sin licencia externa añadida. Revisión humana, contraste, integración, recursos finales y gate 27/30 pendientes.
 - Studio: duplicación aplica traslación común ±8 o máximo legal menor, reflejo visual correcto, sin deformar selección por clamping individual. Puede coincidir un eje si no existe desplazamiento común. Rechaza bloqueados/offset inválido. Copias, borrado, escala, giro, alineación y guías experimentales; importación JSON local v1 implementada; tiradores grupales, jerarquía, persistencia, exportación final y QA integral pendientes.
 - Organizador: CRUD privado de agenda/wishlist, moderación de bandeja, invitaciones/cupos y RSVP, con sesión revalidada, lock, CAS y CSRF separado; UI de laboratorio integrada. Bootstrap PDO preparado; ejercicio DB aislado sin ejecutar. Outbox con fencing, cuarentena y orquestador de lotes; resolver PDO de consentimiento y transporte SMTP TLS de laboratorio; CLI explícito con cuota global y lock, sin aceptación 003, credenciales externas ni cron. [Contrato API](31-panel-organizador.md). 002/003/004 siguen borradores, 001 intacto, índice público cerrado.
@@ -24,7 +24,7 @@ Evidencia previa separada: dos nuevos pilotos, 32/23 wrappers SVG, cuatro combin
 |---|---|
 | F0 infraestructura y marca | PHP 8.5 CLI/FPM/cron, extensiones, MariaDB aislada, permisos, TLS/DNS, registro de marca/dominio, rama protegida, backup y restore real (cifrado offline parcial, ver [71](71-backup-artefactos.md)) |
 | F1 identidad | Alta/verify/reset y sesiones persistentes, revocación, MFA, Google/Microsoft OIDC, permisos y pruebas A/B/concurrencia |
-| F2 Studio | 12 bases restantes; 50 aprobadas por revisión humana; QA 38 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
+| F2 Studio | 50 aprobadas por revisión humana; QA 50 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
 | F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, aceptación de gestión de eventos propios, metas monetarias 004 y preferencias restantes, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
 | F4 billing/admin | Sandbox Mercado Pago, precios/versiones, derechos gratuitos, expiración, conciliación, reembolso, roles y auditoría |
 | F5 integraciones | Validación SQL real de leases y fencing del outbox, worker, consentimiento 003 y transporte SMTP de proveedor, Remember, calendario/QR/PDF, mapas, música/LookBook, CMS/SEO, ES/EN/PT |
@@ -169,3 +169,8 @@ Panel propietario: búsqueda de invitaciones por ID y filtro RSVP; búsqueda tex
 ## Incremento: cinco nuevas composiciones
 
 La casa de las rosas (20 wrappers), Ballet de nubes (21 wrappers), Tren de caramelo (31 wrappers), Nido de lino (25 wrappers), Pan y espiga (28 wrappers): 125 objetos raíz SVG originales, composiciones, paletas y perfiles de movimiento propios. 38 pilotos, 12 por implementar, cero aprobados. JS completo compilado; 40673 aserciones de factory en V8 con DOM simulado, 855 wrappers recontados en 37 láminas, 4029 nodos validados contra atributos de exportación y 106 aserciones de importación. Se amplió la prueba geométrica Chromium, no ejecutada para estas cinco bases; aceptación artística y QA integral pendientes.
+
+
+## Incremento: hito 50 bases piloto
+
+Sueños de tinta (28 wrappers), Satín eléctrico (29 wrappers), Aurora real (25 wrappers), Cuento de liebres (22 wrappers), Pequeño sol (27 wrappers), Capilla de lino (26 wrappers), Jardín de fe (25 wrappers), Dos anillos (18 wrappers), Última página (28 wrappers), Materia (21 wrappers), Solsticio (23 wrappers), Máscara de Venecia (25 wrappers): 297 objetos raíz SVG originales, composiciones, paletas y perfiles de movimiento propios. 50 pilotos codificados, 0 por implementar como base, cero aprobados comercialmente. JS completo compilado; 52675 aserciones de factory en V8 con DOM simulado, 1152 wrappers recontados en 49 láminas, 5299 nodos validados contra atributos de exportación y 130 aserciones de importación. Se amplió la prueba geométrica Chromium, no ejecutada para estas doce bases; aceptación artística y QA integral pendientes. Los tres niveles son perfiles de las bases, no 150 plantillas aprobadas.
