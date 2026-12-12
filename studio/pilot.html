@@ -888,14 +888,33 @@ function nudgeValue(start,dx,dy,plate,mirrored=false){
 // selections scoped to the composition; they never replace the authored SVG structure.
 const lockedGeometryKeys=new Set(['x','y','scale','rotation','order']);
 function layerIsLocked(id,style=state.style){return (state.layerLocks?.[style]||[]).includes(id);}
-function groupMembers(groups,ids,limit=54){
- const occupied=new Set(groups.flatMap(g=>g.ids));
- return [...new Set(ids)].filter(id=>!occupied.has(id)).slice(0,limit);
+// A selection is never silently truncated or split across saved groups.
+const GROUP_MEMBER_LIMIT=54;
+function groupMembers(groups,ids,limit=GROUP_MEMBER_LIMIT){
+ const members=[...new Set(ids)],occupied=new Set(groups.flatMap(g=>g.ids));
+ return members.length<=limit&&!members.some(id=>occupied.has(id))?members:[];
 }
 function makeLayerGroup(groups,ids){
  const members=groupMembers(groups,ids);if(members.length<2||groups.length>=27)return null;
  let n=1;while(groups.some(g=>g.id==='group-'+n))n++;
  return {id:'group-'+n,name:'Grupo '+n,ids:members};
+}
+// Pure membership edit. Existing groups are disjoint; never steal from another group.
+// Removing the final pair dissolves the group, without deleting or unlocking any object.
+function planGroupMembership(groups,groupId,ids,operation){
+ const group=groups.find(g=>g.id===groupId),selected=[...new Set(ids)];
+ if(!group||!selected.length||!['add','remove'].includes(operation))return null;
+ let next;
+ if(operation==='add'){
+  const additions=selected.filter(id=>!group.ids.includes(id));
+  if(!additions.length||group.ids.length+additions.length>GROUP_MEMBER_LIMIT||
+     groups.some(g=>g.id!==groupId&&additions.some(id=>g.ids.includes(id))))return null;
+  next=[...group.ids,...additions];
+ }else{
+  if(selected.some(id=>!group.ids.includes(id)))return null;
+  next=group.ids.filter(id=>!selected.includes(id));
+ }
+ return groups.flatMap(g=>g.id!==groupId?[g]:next.length>=2?[{...g,ids:next}]:[]);
 }
 function updateLayerLocks(ids,locked){
  const previous=state.layerLocks[state.style]||[],next=locked?[...new Set([...previous,...ids])]:previous.filter(id=>!ids.includes(id));
@@ -905,20 +924,30 @@ function updateLayerLocks(ids,locked){
 }
 function addSelectedGroup(){
  const ids=canvasVisibleObjects().filter(o=>canvasLayerSelection.has(o.id)&&!o.locked).map(o=>o.id),groups=state.layerGroups[state.style]||[],group=makeLayerGroup(groups,ids);
- if(!group){by('status').textContent='Seleccioná al menos dos objetos sin grupo ni bloqueo.';return;}
+ if(!group){by('status').textContent='Seleccioná entre 2 y 54 objetos libres, sin grupos ni bloqueos (máximo 27 grupos).';return;}
  change(s=>{s.layerGroups={...s.layerGroups,[s.style]:[...groups,group]};},true);
+}
+function editSavedGroup(groupId,operation){
+ const groups=state.layerGroups[state.style]||[],ids=canvasVisibleObjects().filter(o=>!o.locked&&canvasLayerSelection.has(o.id)).map(o=>o.id);
+ const next=planGroupMembership(groups,groupId,ids,operation);
+ if(!next){by('status').textContent='La selección no es compatible con este grupo.';return;}
+ cancelBotanicalGesture();cancelPlateGesture();
+ change(s=>{s.layerGroups={...s.layerGroups,[s.style]:next};},true);
+ by('status').textContent=next.some(g=>g.id===groupId)?'Miembros del grupo actualizados.':'Grupo disuelto. Sus objetos se conservaron.';
 }
 function renderSavedGroups(objects){
  const list=by('layerGroupsList'),groups=state.layerGroups[state.style]||[];list.replaceChildren();
+ const candidates=objects.filter(o=>!o.locked&&canvasLayerSelection.has(o.id)).map(o=>o.id);
  for(const group of groups){
   const row=el('div');row.className='tools';const available=objects.filter(o=>!o.locked&&group.ids.includes(o.id));
   const select=el('button',group.name+' · '+available.length+'/'+group.ids.length);select.type='button';select.disabled=!available.length;
   select.setAttribute('aria-label','Seleccionar '+group.name);select.onclick=()=>{canvasLayerSelection.clear();for(const o of available)canvasLayerSelection.add(o.id);updateCanvasNudge();};
   const remove=el('button','Desagrupar');remove.type='button';remove.setAttribute('aria-label','Desagrupar '+group.name);
   remove.onclick=()=>change(s=>{s.layerGroups={...s.layerGroups,[s.style]:groups.filter(g=>g.id!==group.id)};},true);
-  row.append(select,remove);list.append(row);
+  const add=el('button','Añadir selección'),detach=el('button','Quitar selección');
+  for(const [button,operation,label] of [[add,'add','Añadir selección a '],[detach,'remove','Quitar selección de ']]){button.type='button';button.setAttribute('aria-label',label+group.name);button.disabled=!planGroupMembership(groups,group.id,candidates,operation);button.onclick=()=>editSavedGroup(group.id,operation);}
+  row.append(select,add,detach,remove);list.append(row);
  }
- const candidates=objects.filter(o=>!o.locked&&canvasLayerSelection.has(o.id)).map(o=>o.id);
  by('layersGroup').disabled=!makeLayerGroup(groups,candidates);
  by('layersLock').disabled=!candidates.length;
  by('layersUnlock').disabled=!(state.layerLocks[state.style]||[]).length;

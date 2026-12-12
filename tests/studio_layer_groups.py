@@ -28,6 +28,18 @@ with sync_playwright() as p:
         page.click("#layersClear")
         page.get_by_role("button",name="Seleccionar Grupo 1",exact=True).click()
         assert page.evaluate("()=>canvasLayerSelection.size")==2
+        rows.nth(2).check()
+        page.get_by_role("button",name="Añadir selección a Grupo 1",exact=True).click()
+        assert page.evaluate("()=>state.layerGroups[state.style][0].ids.length")==3
+        page.click("#undo")
+        assert page.evaluate("()=>state.layerGroups[state.style][0].ids.length")==2
+        page.click("#redo")
+        page.click("#layersClear")
+        rows.nth(2).check()
+        page.get_by_role("button",name="Quitar selección de Grupo 1",exact=True).click()
+        assert page.evaluate("()=>state.layerGroups[state.style][0].ids.length")==2
+        page.click("#layersClear")
+        page.get_by_role("button",name="Seleccionar Grupo 1",exact=True).click()
         page.click("#layersLock")
         assert page.evaluate("()=>state.layerLocks[state.style].length")==2
         assert page.evaluate("()=>canvasLayerSelection.size")==0
@@ -46,4 +58,4 @@ with sync_playwright() as p:
         page.click("#botanicalCanvasMode")
     assert len(ids)==PILOT_COUNT and not errors,errors
     browser.close()
-print("PASS: group membership, locks, history and card parity in twelve pilots")
+print("PASS: group membership, locks, history and card parity in all current pilots")
