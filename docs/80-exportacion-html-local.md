@@ -1,0 +1,19 @@
+# 80 — Exportación local de tarjeta y micrositio
+
+Estado: laboratorio, no publicación. DT-010/041 abiertos.
+
+## Uso
+
+Elegir tarjeta o micrositio y pulsar Descargar HTML de la vista. Se genera un archivo HTML local con extensión -tarjeta.html o -invitacion.html; abrirlo en un navegador e imprimir si se desea. Los textos y fotografías permanecen en el archivo, sin cifrado. No utilizar como mecanismo de acceso a una invitación privada. No envía ni registra RSVP o deseos. La exportación JSON sigue siendo el formato editable; HTML no es importable.
+
+Exportación local de la vista actual (tarjeta o micrositio) como HTML autónomo, desde el Studio. Conserva textos, colores, ilustraciones SVG, transformaciones y fotos locales; elimina botones, guías, IDs y metadatos de edición, fuerza movimiento desactivado, verifica el esquema y decodifica imágenes, rechaza cambios de revisión/modo durante la validación. CSP sin scripts ni red, lista positiva de elementos/atributos, CSS fijo, hasta 16 MiB; impresión desde navegador (sin formato físico certificado). No publica, no concede acceso, no ejecuta RSVP, no incluye QR ni enlaces activos; fuentes de biblioteca no embebidas, posible fallback, tamaños tipográficos explícitos se conservan desde el preview. JSON compacto ahora valida esquema y límite de 13 MiB antes de descargar.
+
+## Implementación y seguridad
+
+Clona la vista renderizada una vez verificado el proyecto y cancelados los gestos no comprometidos. No muta el estado, historial ni persistencia. Quita controles, overlays, guías y clases de selección; conserva únicamente data-type para estilos de sección. Rechaza etiquetas/atributos fuera de lista, valores de atributos activos y fotos externas. Usa exclusivamente CSS inline de autor y un bloque de impresión fijo, no CSS suministrado por el usuario. Construye documento mediante DOM e importa nodos; no concatena texto de usuario como HTML. Meta CSP prohíbe scripts, conexiones, formularios, objetos, frames, fuentes externas y recursos no expresamente admitidos. No se incrustan fuentes con licencias pendientes. No garantiza que un destinatario no copie contenido o cambie manualmente el archivo.
+
+## QA
+
+32 aserciones V8 del límite de contenido con DOM simulado, inventario de atributos de 2.435 nodos SVG de las 24 láminas, 25 aserciones Chromium sobre fragmento exacto (hash Git e147d3f8d84014653901b77b32f98d6fa0e8aec7), DOM/validador de foto/CSS sintéticos: texto literal, foto PNG, transformación, exclusión de controles, CSP, 320/1100 px, impresión CSS. JS completo compilado. Suite integral card/site para las 25 bases preparada, no ejecutada.
+
+`python3 tests/studio_static_export_logic.py` y `python3 tests/studio_static_export.py`. Gates restantes: todas las plantillas/densidades con fotos reales, descarga real, compatibilidad navegadores, tipografías y responsive, impresión nominal/bleed, raster/PDF y QR, vínculo público/privado con autorización. Producción NO-GO.

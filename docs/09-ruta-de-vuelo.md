@@ -290,4 +290,5 @@ F3: gestión de borradores, listado, edición y archivo en laboratorio. Aceptaci
 F2: autoguardado local opt-in con CAS entre pestañas implementado; faltan aceptación real IndexedDB, proyectos múltiples, persistencia de servidor y QA completa. [78](78-autoguardado-studio.md).
 
 F5: descarga de cronograma privado de propietario implementada; falta aceptación integral, calendario público/invitados, zonas, actualizaciones/cancelaciones y Remember. [79](79-cronograma-ics.md).
- 
+
+F2/F5: descarga HTML local de tarjeta/micrositio implementada; faltan aceptación real, formatos físicos/PDF/raster, QR y vinculación a publicación autorizada. [80](80-exportacion-html-local.md).

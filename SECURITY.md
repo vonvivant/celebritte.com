@@ -282,3 +282,5 @@ Eventos propios: revalidación de propietario/cuenta verificada/membresía/sesi�
 Autoguardado Studio: copia local sin cifrado, opt-in por pestaña, tokens aleatorios y CAS transaccional entre escritores del mismo origen; al eliminar se conserva tombstone sin contenido. No equivale a aislamiento frente a scripts del mismo origen, dispositivos compartidos ni borrado forense. [78](docs/78-autoguardado-studio.md).
 
 ICS del propietario: reautoriza la sesión y el ámbito en lectura, sin token en URI, cuota GET, attachment con nombre constante, no-store y noindex. CLASS:PRIVATE es una indicación del formato y no una barrera de acceso en el cliente. El archivo contiene información privada; no compartirlo ni prometer revocación de archivos ya descargados. [79](docs/79-cronograma-ics.md).
+
+HTML local Studio: exportación estática sin scripts, rutas ni credenciales; CSP con recursos locales data: para fotos, no conexión externa. No es autorización, cifrado ni borrado remoto; contiene datos del proyecto y no debe compartirse si son privados. [80](docs/80-exportacion-html-local.md).
