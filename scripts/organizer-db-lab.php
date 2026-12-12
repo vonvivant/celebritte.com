@@ -5,7 +5,7 @@ if (PHP_SAPI!=='cli') { http_response_code(404); exit(1); }
 ini_set('display_errors','0'); ini_set('zend.exception_ignore_args','1');
 if ($argc!==4 || ($argv[1]??'')!=='--disposable') { fwrite(STDERR,"Usage: organizer-db-lab.php --disposable DB_CONFIG WEB_ROOT\n"); exit(2); }
 use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab,MigrationPlan,PdoSchemaTopology,PdoSchemaColumns,PdoSchemaIntegrity,PdoSchemaSecurity};
-use Celebritte\Event\{PdoOrganizerBackend,PdoOrganizerReadStore,PdoOrganizerRsvpWriter,PdoOrganizerContentWriter,PdoOrganizerOutbox,PdoOrganizerNotificationConsent};
+use Celebritte\Event\{PdoOrganizerBackend,PdoOrganizerReadStore,PdoOrganizerRsvpWriter,PdoOrganizerContentWriter,PdoOrganizerOutbox,PdoOrganizerNotificationConsent,PdoOwnerEvents};
 $stage='load'; $db=null; $lock=null; $held=false;
 function expect(bool $value): void { if (!$value) throw new RuntimeException('Lab assertion failed'); }
 function run(PDO $db,string $sql,array $params): void { $stmt=$db->prepare($sql); expect($stmt->execute($params) && $stmt->rowCount()===1); }
@@ -55,6 +55,20 @@ try {
     $backend=static fn(PDO $p)=>new PdoOrganizerBackend(new PdoOrganizerReadStore($p,true,true),new PdoOrganizerRsvpWriter($p),new PdoOrganizerContentWriter($p,true,true));
     $a=$backend($db); $b=$backend($second); $scope=$accounts['a']; $other=$accounts['b'];
     $i=bin2hex(random_bytes(16)); $s=bin2hex(random_bytes(16)); $g=bin2hex(random_bytes(16));
+    $stage='event-management';
+    $events=new PdoOwnerEvents($db); $events2=new PdoOwnerEvents($second);
+    $created=$events->createEvent($scope[0],$scope[1],'segundo','Segundo evento');
+    expect($created['result']==='CREATED' && $created['version']==='1');
+    $createdId=$created['id'];
+    expect(count($events2->listEvents($scope[0],$scope[1]))===2 && $events2->listEvents($other[0],$scope[1])===null);
+    expect($events2->createEvent($scope[0],$scope[1],'segundo','Otro')['result']==='CONFLICT');
+    expect($events2->editDraft($other[0],$scope[1],$createdId,'archive',1,[])==='DENIED');
+    expect($events2->editDraft($scope[0],$scope[1],$createdId,'update',1,['slug'=>'segundo-editado','title'=>'Segundo editado'])==='UPDATED');
+    expect($events->editDraft($scope[0],$scope[1],$createdId,'archive',1,[])==='CONFLICT');
+    expect($events->editDraft($scope[0],$scope[1],$createdId,'archive',2,[])==='ARCHIVED');
+    expect($events2->editDraft($scope[0],$scope[1],$createdId,'update',3,['slug'=>'otro','title'=>'Otro'])==='DENIED');
+    $archived=array_values(array_filter($events2->listEvents($scope[0],$scope[1]),static fn($row)=>$row['id']===$createdId));
+    expect(count($archived)===1 && $archived[0]['lifecycle']==='ARCHIVED' && $archived[0]['visibility']==='PRIVATE' && $archived[0]['version']==='3');
     $stage='owner-crud';
     expect($a->editContent(...[...$scope,$scope[2],'settings','create',0,['guestTarget'=>5,'shareWishes'=>false]])==='CREATED');
     expect($b->editContent(...[...$scope,$scope[2],'settings','create',0,['guestTarget'=>6,'shareWishes'=>true]])==='CONFLICT');

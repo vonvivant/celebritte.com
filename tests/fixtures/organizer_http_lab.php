@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 // Loopback-only synthetic fixture. Never install this under a public document root.
-use Celebritte\Event\{OrganizerAccess,OrganizerBackend,OrganizerContentBackend,OrganizerDashboard,PdoOrganizerContentWriter};
+use Celebritte\Event\{OrganizerAccess,OrganizerBackend,OrganizerContentBackend,OrganizerDashboard,PdoOrganizerContentWriter,OwnerEventBackend,OwnerEvents};
 use Celebritte\Http\{OrganizerEmitter,OrganizerResponse,OrganizerRouter};
 use Celebritte\Security\{OrganizerThrottle,RateLimitStore,SessionTransport};
 $root=getenv('CELEBRITTE_ORGANIZER_LAB');
@@ -9,19 +9,48 @@ if (PHP_SAPI!=='cli-server' || $root===false || realpath($root)!==$root || !is_d
     || ($_SERVER['REMOTE_ADDR']??'')!=='127.0.0.1' || ($_SERVER['DOCUMENT_ROOT']??'')!==$root.'/web') exit(1);
 $host='127.0.0.1:'.($_SERVER['SERVER_PORT']??'');
 if (($_SERVER['HTTP_HOST']??'')!==$host) { http_response_code(403); exit; }
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerAccess','Event/RsvpSummary','Event/GoalProgress','Event/EventSchedule','Event/Wishlist','Event/GuestInbox','Event/OrganizerSettings','Event/OrganizerDashboard','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require_once __DIR__.'/../../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerAccess','Event/RsvpSummary','Event/GoalProgress','Event/OrganizerMoneyGoals','Event/OwnerEvents','Event/EventSchedule','Event/Wishlist','Event/GuestInbox','Event/OrganizerSettings','Event/OrganizerDashboard','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require_once __DIR__.'/../../src/'.$file.'.php';
 
 final class LabQuota implements RateLimitStore
 {
     public function consume(array $rules): bool { return count($rules)===3; }
 }
 // Deliberately synthetic sequential file-backed data, not a replacement for MariaDB.
-final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend
+final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend, OwnerEventBackend
 {
     public function __construct(private readonly string $root) {}
     private function scope(string $digest,string $workspaceId,string $eventId): bool
     {
         return hash_equals(file_get_contents($this->root.'/session.digest'),bin2hex($digest)) && $workspaceId===str_repeat('b',32) && $eventId===str_repeat('c',32);
+    }
+    private function ownsWorkspace(string $digest,string $workspace): bool
+    { return hash_equals(file_get_contents($this->root.'/session.digest'),bin2hex($digest)) && $workspace===str_repeat('b',32); }
+    private function events(): array
+    { $path=$this->root.'/events.json'; return is_file($path)?json_decode(file_get_contents($path),true,8,JSON_THROW_ON_ERROR):[]; }
+    private function saveEvents(array $rows): void
+    { $json=json_encode($rows,JSON_THROW_ON_ERROR);if (file_put_contents($this->root.'/events.json',$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed'); }
+    public function listEvents(string $digest,string $workspace): ?array
+    { return $this->ownsWorkspace($digest,$workspace)?$this->events():null; }
+    public function createEvent(string $digest,string $workspace,string $slug,string $title): array
+    {
+        if (!$this->ownsWorkspace($digest,$workspace)) return ['result'=>'DENIED'];
+        OwnerEvents::values(['slug'=>$slug,'title'=>$title]);$rows=$this->events();
+        foreach ($rows as $row) if ($row['slug']===$slug) return ['result'=>'CONFLICT'];
+        $id=bin2hex(random_bytes(16));$rows[]=['id'=>$id,'slug'=>$slug,'title'=>$title,'version'=>'1','lifecycle'=>'DRAFT','visibility'=>'PRIVATE'];$this->saveEvents($rows);
+        return ['result'=>'CREATED','id'=>$id,'version'=>'1'];
+    }
+    public function editDraft(string $digest,string $workspace,string $event,string $op,int $version,array $fields): string
+    {
+        if (!$this->ownsWorkspace($digest,$workspace)) return 'DENIED';
+        $rows=$this->events();foreach ($rows as &$row) {
+            if ($row['id']!==$event) continue;
+            if ($row['lifecycle']!=='DRAFT') return 'DENIED';
+            if ((int)$row['version']!==$version) return 'CONFLICT';
+            if ($op==='update') {OwnerEvents::values($fields);foreach ($rows as $other) if ($other['id']!==$event && $other['slug']===$fields['slug']) return 'CONFLICT';$row=array_replace($row,$fields);}
+            else $row['lifecycle']='ARCHIVED';
+            $row['version']=(string)($version+1);unset($row);$this->saveEvents($rows);return $op==='archive'?'ARCHIVED':'UPDATED';
+        }
+        unset($row);return 'DENIED';
     }
     public function dashboard(string $digest,string $workspaceId,string $eventId): ?array
     {
@@ -104,13 +133,19 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend
     }
 }
 $path=$_SERVER['REQUEST_URI']??'';
+if (preg_match('~\A/owner-events-lab/[0-9a-f]{32}\z~D',$path) && ($_SERVER['REQUEST_METHOD']??'')==='GET') {
+    header('Content-Type: text/html; charset=UTF-8'); header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow'); header('Referrer-Policy: no-referrer');
+    $html=file_get_contents(__DIR__.'/../../studio/owner-events.html');
+    echo str_replace('data-lab-path=""','data-lab-path="'.htmlspecialchars($path,ENT_QUOTES,'UTF-8').'"',$html); exit;
+}
 if (preg_match('~\A/organizer-lab/[0-9a-f]{32}/[0-9a-f]{32}\z~D',$path) && ($_SERVER['REQUEST_METHOD']??'')==='GET') {
     header('Content-Type: text/html; charset=UTF-8'); header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow'); header('Referrer-Policy: no-referrer');
     $html=file_get_contents(__DIR__.'/../../studio/organizer.html');
     echo str_replace('data-lab-path=""','data-lab-path="'.htmlspecialchars($path,ENT_QUOTES,'UTF-8').'"',$html); exit;
 }
 try {
-    $router=new OrganizerRouter(new LabOrganizer($root),new SessionTransport(hex2bin(trim(file_get_contents($root.'/csrf.hex')))),new OrganizerThrottle(new LabQuota(),hex2bin(trim(file_get_contents($root.'/quota.hex')))));
+    $backend=new LabOrganizer($root);
+    $router=new OrganizerRouter($backend,new SessionTransport(hex2bin(trim(file_get_contents($root.'/csrf.hex')))),new OrganizerThrottle(new LabQuota(),hex2bin(trim(file_get_contents($root.'/quota.hex')))),$backend);
     // Translate only the exact loopback fixture origin/host; no TLS or production proxy claims.
     $server=$_SERVER; $server['HTTPS']='on'; $server['HTTP_HOST']='celebritte.com';
     if (($server['HTTP_ORIGIN']??null)==='http://'.$host) $server['HTTP_ORIGIN']='https://celebritte.com';

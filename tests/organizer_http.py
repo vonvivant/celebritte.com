@@ -46,7 +46,7 @@ with tempfile.TemporaryDirectory() as directory:
                 page.on('request',lambda r:external.append(r.url))
                 # Browser network is deliberately unused. HTTP goes to the local fixture via http.client.
                 def exchange(path, method='GET', body=None):
-                    assert path.startswith('/organizer/') or path.startswith('/organizer-lab/')
+                    assert path.startswith(('/organizer/','/organizer-lab/','/owner-events/','/owner-events-lab/'))
                     headers={'Host':f'127.0.0.1:{port}','Cookie':'__Host-celebritte_session='+token,'Sec-Fetch-Site':'same-origin'}
                     if method=='POST': headers.update({'Origin':origin,'Content-Type':'application/x-www-form-urlencoded'})
                     connection=http.client.HTTPConnection('127.0.0.1',port,timeout=5)
@@ -137,6 +137,21 @@ with tempfile.TemporaryDirectory() as directory:
                 page.locator('#inbox').get_by_label('Leído',exact=True).select_option('1');page.get_by_role('button',name='Guardar mensaje').click()
                 page.get_by_text('Contenido guardado.',exact=True).wait_for();assert json.loads((root/'content.json').read_text())['inbox'][0]['read'] is True
                 page.set_viewport_size({'width':320,'height':800}); assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                # Real PHP router, separate browser document and synthetic sequential fixture.
+                owner=browser.new_page(viewport={'width':320,'height':800});owner.set_default_timeout(5000)
+                owner.on('pageerror',lambda e:errors.append(str(e)));owner.on('request',lambda r:external.append(r.url))
+                owner.expose_function('labExchange',exchange)
+                owner.evaluate("""()=>{window.fetch=async(url,options={})=>{const result=await window.labExchange(url,options.method||'GET',options.body?.toString()||null);return new Response(result.body,{status:result.status,headers:result.headers});};}""")
+                ui=exchange('/owner-events-lab/'+'b'*32);assert ui['status']==200
+                owner.set_content(ui['body']);owner.get_by_text('Eventos actualizados.',exact=True).wait_for()
+                owner.get_by_label('Nombre del evento').fill('Fiesta privada');owner.get_by_label('Identificador de URL').fill('fiesta-privada')
+                owner.get_by_role('button',name='Crear borrador').click();owner.get_by_text('Borrador guardado.',exact=True).wait_for()
+                assert json.loads((root/'events.json').read_text())[0]['lifecycle']=='DRAFT'
+                owner.get_by_role('button',name='Archivar borrador').click();owner.get_by_role('button',name='Confirmar archivo').click()
+                owner.get_by_text('Borrador archivado.',exact=True).wait_for()
+                assert json.loads((root/'events.json').read_text())[0]['lifecycle']=='ARCHIVED'
+                assert owner.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                owner.close()
                 # Revoke the synthetic digest and confirm the UI clears the private dashboard DOM.
                 (root/'session.digest').write_text(''); page.get_by_role('button',name='Actualizar datos').click()
                 page.get_by_text('Acceso o servicio no disponible (404).',exact=True).wait_for(); assert page.locator('#content').is_hidden() and page.locator('#inbox').inner_text()==''

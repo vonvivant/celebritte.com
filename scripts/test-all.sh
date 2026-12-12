@@ -10,6 +10,7 @@ bash tests/identity_router_http.sh
 python3 tests/identity_bootstrap_http.py
 python3 tests/locked_entry_http.py
 python3 tests/organizer_http.py
+python3 tests/owner_events_browser.py
 python3 tests/backup_artifact.py
 python3 tests/backup_stream.py
 python3 tests/smtp_transport.py

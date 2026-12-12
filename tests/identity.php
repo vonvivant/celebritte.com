@@ -41,7 +41,7 @@ foreach (['', 'abc', str_repeat('G', 64), str_repeat('a', 65), str_repeat('a', 6
 foreach (['ana','valentina','mi-evento','123',str_repeat('a',30)] as $slug) {
     checkIdentity(ProfileSlug::validate($slug) === $slug, 'valid slug');
 }
-foreach (['a','ab','admin','api','app','login','eventos','plantillas','robots','sitemap','webhooks','es','en','pt','Ana','mañana','a--b','-ana','ana-','a/b','a%2fb','a.b',' a ',str_repeat('a',31),"ana\n"] as $slug) {
+foreach (['a','ab','admin','api','app','login','eventos','plantillas','robots','sitemap','webhooks','organizer','organizer-lab','owner-events','owner-events-lab','es','en','pt','Ana','mañana','a--b','-ana','ana-','a/b','a%2fb','a.b',' a ',str_repeat('a',31),"ana\n"] as $slug) {
     rejectsIdentity(fn() => ProfileSlug::validate($slug), 'invalid slug');
 }
 echo "OK: $checks identity assertions\n";

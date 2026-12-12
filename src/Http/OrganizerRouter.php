@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter};
+use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter,OwnerEventBackend,OwnerEvents};
 use Celebritte\Identity\Credentials;
 use Celebritte\Security\{OrganizerThrottle,SessionTransport};
 
@@ -36,7 +36,8 @@ final class OrganizerRouter
 {
     private const ACTION='organizer_rsvp_update';
     private const CONTENT_ACTION='organizer_content_update';
-    public function __construct(private readonly OrganizerBackend $backend,private readonly SessionTransport $transport,private readonly OrganizerThrottle $throttle) {}
+    private const EVENT_ACTION='owner_event_mutation';
+    public function __construct(private readonly OrganizerBackend $backend,private readonly SessionTransport $transport,private readonly OrganizerThrottle $throttle,private readonly ?OwnerEventBackend $events=null) {}
 
     /** Server context and blocking input stream must be provided by trusted deployment code. */
     public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now): OrganizerResponse
@@ -47,10 +48,19 @@ final class OrganizerRouter
                 if (is_string($name) && (str_starts_with($name,'HTTP_X_FORWARDED_') || in_array($name,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return OrganizerResponse::error(400);
             }
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri) || !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
-            if (in_array($path[3]??null,['settings','notifications','money-goals'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
-            $mutation=isset($path[4]); $content=$mutation && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
-            if (($server['REQUEST_METHOD']??null)!==$method) return OrganizerResponse::error(405,$method);
+            if (!is_string($uri)) return OrganizerResponse::error(404);
+            $ownerRoute=preg_match('~\A/owner-events/([0-9a-f]{32})(?:/([0-9a-f]{32}))?\z~D',$uri,$path)===1;
+            if ($ownerRoute) {
+                if ($this->events===null) return OrganizerResponse::error(404);
+                $method=$server['REQUEST_METHOD']??null;
+                if (!in_array($method,isset($path[2])?['POST']:['GET','POST'],true)) return OrganizerResponse::error(405,isset($path[2])?'POST':'GET, POST');
+                $mutation=$method==='POST'; $content=false;
+            } else {
+                if (!preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
+                if (in_array($path[3]??null,['settings','notifications','money-goals'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
+                $mutation=isset($path[4]); $content=$mutation && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
+                if (($server['REQUEST_METHOD']??null)!==$method) return OrganizerResponse::error(405,$method);
+            }
             $peer=$server['REMOTE_ADDR']??null;
             if (!is_string($peer) || @inet_pton($peer)===false) return OrganizerResponse::error(400);
             $cookie=self::header($server,'HTTP_COOKIE',8192)??'';
@@ -65,12 +75,13 @@ final class OrganizerRouter
                 $length=$server['CONTENT_LENGTH']??null;
                 if ($length===null) return OrganizerResponse::error(411);
                 if (!is_string($length) || !preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D',$length)) return OrganizerResponse::error(400);
-                $max=$content?20000:2048;
+                $max=$ownerRoute?4096:($content?20000:2048);
                 if ((int)$length>$max) return OrganizerResponse::error(413);
                 $body=@stream_get_contents($input,$max+1);
                 if ($body===false) return OrganizerResponse::error(503);
                 if (strlen($body)>$max) return OrganizerResponse::error(413);
                 if ((int)$length!==strlen($body)) return OrganizerResponse::error(400);
+                if ($ownerRoute) return $this->ownerMutation($path,$body,$origin,$site,$token,$digest,$peer,$now);
                 if ($content) {
                     if (!$this->backend instanceof OrganizerContentBackend) return OrganizerResponse::error(503);
                     [$fields,$operation,$version,$csrf]=self::contentFields($path[3],$body);
@@ -103,6 +114,11 @@ final class OrganizerRouter
             if ($byte===false || ($byte==='' && !feof($input))) return OrganizerResponse::error(503);
             if ($byte!=='' || !in_array($server['CONTENT_LENGTH']??'0',['','0'],true)) return OrganizerResponse::error(400);
             if (!$this->throttle->allow('GET',$peer,$digest)) return OrganizerResponse::error(429);
+            if ($ownerRoute) {
+                $events=$this->events->listEvents($digest,$path[1]);
+                if ($events===null) return OrganizerResponse::error(404);
+                return OrganizerResponse::json(['events'=>$events,'eventCsrf'=>$this->transport->csrf(SessionTransport::SESSION,$token,self::EVENT_ACTION,$now)]);
+            }
             $dashboard=$this->backend->dashboard($digest,$path[1],$path[2]);
             if ($dashboard===null) return OrganizerResponse::error(404);
             $response=['dashboard'=>$dashboard,'csrf'=>$this->transport->csrf(SessionTransport::SESSION,$token,self::ACTION,$now)];
@@ -110,6 +126,30 @@ final class OrganizerRouter
             return OrganizerResponse::json($response);
         } catch (OrganizerBadRequest) { return OrganizerResponse::error(400); }
         catch (\Throwable) { return OrganizerResponse::error(503); }
+    }
+    /** No public state or actor fields are accepted. All mutations revalidate in the backend. */
+    private function ownerMutation(array $path,#[\SensitiveParameter] string $body,?string $origin,?string $site,#[\SensitiveParameter] string $token,#[\SensitiveParameter] string $digest,string $peer,int $now): OrganizerResponse
+    {
+        $fields=self::fields($body,['csrf'=>85,'op'=>7,'version'=>18,'slug'=>80,'title'=>800],false);
+        $op=$fields['op']??''; $version=$fields['version']??''; $csrf=$fields['csrf']??null;
+        $create=!isset($path[2]);
+        if ($csrf===null || ($create?($op!=='create'||$version!=='0'):(!in_array($op,['update','archive'],true)||!preg_match('/\A[1-9][0-9]{0,17}\z/D',$version)||(int)$version>=OwnerEvents::MAX_VERSION))) return OrganizerResponse::error(400);
+        unset($fields['csrf'],$fields['op'],$fields['version']);
+        if (!$this->transport->permits('POST',$origin,$site,SessionTransport::SESSION,$token,self::EVENT_ACTION,$csrf,$now)) return OrganizerResponse::error(403);
+        try {
+            if ($op==='archive') {if ($fields!==[]) return OrganizerResponse::error(400);}
+            else [$slug,$title]=OwnerEvents::values($fields);
+        } catch (\InvalidArgumentException) {return OrganizerResponse::error(400);}
+        if (!$this->throttle->allow('POST',$peer,$digest)) return OrganizerResponse::error(429);
+        if ($create) {
+            $result=$this->events->createEvent($digest,$path[1],$slug,$title);
+            if (($result['result']??null)==='CREATED' && is_string($result['id']??null) && preg_match('/\A[0-9a-f]{32}\z/D',$result['id']) && ($result['version']??null)==='1') return OrganizerResponse::json(['result'=>'CREATED','id'=>$result['id'],'version'=>'1']);
+            $outcome=$result['result']??null;
+        } else $outcome=$this->events->editDraft($digest,$path[1],$path[2],$op,(int)$version,$fields);
+        return match($outcome) {
+            'UPDATED','ARCHIVED'=>$create?OrganizerResponse::error(503):OrganizerResponse::json(['result'=>$outcome]),
+            'DENIED'=>OrganizerResponse::error(404),'CONFLICT','LIMIT'=>OrganizerResponse::error(409),default=>OrganizerResponse::error(503),
+        };
     }
     private static function header(#[\SensitiveParameter] array $server,string $name,int $max): ?string
     {
@@ -198,7 +238,7 @@ final class OrganizerEmitter
             if (!in_array($name,['Cache-Control','X-Robots-Tag','Referrer-Policy','X-Content-Type-Options','Content-Security-Policy','Content-Type','Content-Length','Allow'],true)
                 || !is_string($value) || preg_match('/[\x00-\x1f\x7f]/',$value)) throw new \RuntimeException('Invalid response header');
             if ($name==='Content-Length') $lengths[]=$value;
-            if ($name==='Allow' && !in_array($value,['GET','POST'],true)) throw new \RuntimeException('Invalid method header');
+            if ($name==='Allow' && !in_array($value,['GET','POST','GET, POST'],true)) throw new \RuntimeException('Invalid method header');
         }
         if ($lengths!==[(string)strlen($response->body())] || ($response->status!==200 && $response->body()!=='')) throw new \RuntimeException('Invalid response body');
         http_response_code($response->status);

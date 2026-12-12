@@ -6,7 +6,7 @@ namespace Celebritte\Identity;
 /** Canonical ASCII route segment; database uniqueness and reservations are also required. */
 final class ProfileSlug
 {
-    private const RESERVED = ['admin','api','app','assets','auth','blog','callback','contacto','demo','en','es','eventos','favicon','funciones','guias','health','i','index','legal','login','logout','media','oauth','password','plantillas','precios','privacy','pt','register','robots','security','sitemap','static','support','terms','uploads','webhooks','www'];
+    private const RESERVED = ['admin','api','app','assets','auth','blog','callback','contacto','demo','en','es','eventos','favicon','funciones','guias','health','i','index','legal','login','logout','media','oauth','organizer','organizer-lab','owner-events','owner-events-lab','password','plantillas','precios','privacy','pt','register','robots','security','sitemap','static','support','terms','uploads','webhooks','www'];
 
     public static function validate(string $slug): string
     {

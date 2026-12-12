@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Infrastructure;
 
-use Celebritte\Event\{PdoOrganizerBackend,PdoOrganizerReadStore,PdoOrganizerRsvpWriter,PdoOrganizerContentWriter};
+use Celebritte\Event\{PdoOrganizerBackend,PdoOrganizerReadStore,PdoOrganizerRsvpWriter,PdoOrganizerContentWriter,PdoOwnerEvents};
 use Celebritte\Http\OrganizerRouter;
 use Celebritte\Security\{FileRateLimitStore,OrganizerThrottle,SessionTransport};
 
@@ -16,8 +16,8 @@ final class OrganizerBootstrap
     }
 
     /** One request/operation; discard after uncertainty. Opt in to drafts 003/004 independently only in an explicitly prepared lab. */
-    public static function assemble(\PDO $pdo,SessionTransport $transport,OrganizerThrottle $throttle,bool $notifications=false,bool $moneyGoals=false): OrganizerRouter
+    public static function assemble(\PDO $pdo,SessionTransport $transport,OrganizerThrottle $throttle,bool $notifications=false,bool $moneyGoals=false,bool $ownerEvents=false): OrganizerRouter
     {
-        return new OrganizerRouter(new PdoOrganizerBackend(new PdoOrganizerReadStore($pdo,$notifications,$moneyGoals),new PdoOrganizerRsvpWriter($pdo),new PdoOrganizerContentWriter($pdo,$notifications,$moneyGoals)),$transport,$throttle);
+        return new OrganizerRouter(new PdoOrganizerBackend(new PdoOrganizerReadStore($pdo,$notifications,$moneyGoals),new PdoOrganizerRsvpWriter($pdo),new PdoOrganizerContentWriter($pdo,$notifications,$moneyGoals)),$transport,$throttle,$ownerEvents?new PdoOwnerEvents($pdo):null);
     }
 }

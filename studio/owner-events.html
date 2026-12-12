@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Celebritte | Mis eventos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ee;color:#29262b;font:15px/1.5 system-ui,sans-serif}header{background:#302932;color:#fff;padding:20px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header strong{font:28px Georgia,serif}header span{font-size:12px;color:#e3d1c2}main{max-width:1080px;margin:auto;padding:32px 20px}h1{font:36px Georgia,serif;margin:0 0 8px}h2{font:24px Georgia,serif;margin:0 0 12px}p{margin:0 0 14px}.muted{color:#6c626a;font-size:13px}.panel{background:white;border:1px solid #dfd7d0;border-radius:12px;padding:20px;margin:16px 0}fieldset{border:0;padding:0;margin:0;min-width:0}label{display:block;font-size:13px;font-weight:600;margin:8px 0}input{display:block;width:100%;min-width:0;margin-top:4px;padding:10px;border:1px solid #cfc5c0;border-radius:6px;background:#fff;color:#29262b;font:inherit}button{font:inherit;border:1px solid #bcb0b8;border-radius:6px;padding:8px 12px;background:white;color:#302932;cursor:pointer}button.primary{background:#554154;color:white;border-color:#554154}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #94748e;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.event{background:#fff;border:1px solid #dfd7d0;border-radius:10px;padding:16px;overflow-wrap:anywhere}.event h3{font:22px Georgia,serif;margin:4px 0 10px}.tag{display:inline-block;background:#f1ebe5;color:#51444a;padding:3px 8px;border-radius:4px;font-size:12px}#status{min-height:1.5em;margin:12px 0;color:#554154}[hidden]{display:none!important}@media(max-width:640px){main{padding:20px 12px}.row,.cards{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}.panel{padding:14px}}
+</style>
+</head>
+<body data-lab-path="">
+<header><strong>Celebritte.</strong><span>Laboratorio privado · sin publicación</span></header>
+<main><h1>Mis eventos</h1><p class="muted">Creá y organizá borradores. Ningún cambio de esta pantalla publica una invitación ni genera un cobro.</p>
+<button id="reload" type="button">Actualizar eventos</button><p id="status" role="status" aria-live="polite"></p>
+<fieldset id="content" hidden><section class="panel"><h2>Nuevo evento</h2><div class="row"><label>Nombre del evento<input id="new-title" maxlength="200" autocomplete="off"></label><label>Identificador de URL<input id="new-slug" maxlength="80" autocomplete="off" spellcheck="false"></label></div><p class="muted">Minúsculas, números y guiones simples. El borrador se crea privado.</p><button id="create" type="button" class="primary">Crear borrador</button></section><h2>Tu catálogo de eventos</h2><div class="cards" id="events"></div></fieldset>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), make=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el;};
+const route=/^\/owner-events-lab\/([0-9a-f]{32})$/.exec(document.body.dataset.labPath||'');
+const endpoint=route?'/owner-events/'+route[1]:null;
+let csrf=null,busy=false;
+function status(text){by('status').textContent=text;}
+function setBusy(value){busy=value;by('reload').disabled=value||!endpoint;by('content').disabled=value||!csrf;}
+function clearPrivate(){csrf=null;by('content').hidden=true;by('events').replaceChildren();by('new-title').value='';by('new-slug').value='';}
+function validVersion(v){return typeof v==='string'&&/^[1-9][0-9]{0,17}$/.test(v)&&BigInt(v)<999999999999999999n;}
+function values(title,slug){if(!title.trim()||[...title].length>200||/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(title)||!/^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/.test(slug)||slug.includes('--'))throw Error('Revisá el nombre y el identificador.');return {title,slug};}
+const labels={DRAFT:'Borrador',PUBLISHED:'Publicado',UNPUBLISHED:'Despublicado',ARCHIVED:'Archivado',SUSPENDED:'Suspendido'};
+function render(data){
+ if(!Array.isArray(data.events)||typeof data.eventCsrf!=='string')throw Error('Respuesta inválida.');
+ const list=by('events');list.replaceChildren();csrf=data.eventCsrf;
+ if(data.events.length===0)list.append(make('p','Todavía no tenés eventos.'));
+ for(const row of data.events){
+  if(typeof row.id!=='string'||!/^[0-9a-f]{32}$/.test(row.id)||typeof row.title!=='string'||typeof row.slug!=='string'||!Object.hasOwn(labels,row.lifecycle))throw Error('Evento inválido.');
+  const card=make('article');card.className='event';const tag=make('span',labels[row.lifecycle]);tag.className='tag';card.append(tag,make('h3',row.title));const detail=make('p','Identificador: '+row.slug);detail.className='muted';card.append(detail);
+  if(row.lifecycle==='DRAFT'&&row.visibility==='PRIVATE'&&validVersion(row.version)){
+   const title=make('input'),slug=make('input');title.value=row.title;title.maxLength=200;slug.value=row.slug;slug.maxLength=80;slug.spellcheck=false;const tl=make('label','Nombre del borrador'),sl=make('label','Identificador del borrador');tl.append(title);sl.append(slug);card.append(tl,sl);
+   const actions=make('div');actions.className='actions';const save=make('button','Guardar borrador');save.type='button';save.className='primary';save.onclick=()=>{try{mutate(row.id,'update',row.version,values(title.value,slug.value));}catch(e){status(e.message);}};
+   const archive=make('button','Archivar borrador');archive.type='button';archive.onclick=()=>{archive.hidden=true;confirm.hidden=false;cancel.hidden=false;};const confirm=make('button','Confirmar archivo');confirm.type='button';confirm.hidden=true;confirm.onclick=()=>mutate(row.id,'archive',row.version,{});const cancel=make('button','Cancelar');cancel.type='button';cancel.hidden=true;cancel.onclick=()=>{archive.hidden=false;confirm.hidden=true;cancel.hidden=true;};actions.append(save,archive,confirm,cancel);card.append(actions);
+  }
+  list.append(card);
+ }
+ by('content').hidden=false;
+}
+async function load(message='Eventos actualizados.'){
+ if(!endpoint||busy)return;setBusy(true);status('Cargando…');try{const r=await fetch(endpoint,{credentials:'same-origin',cache:'no-store',redirect:'error'});if(!r.ok)throw Error('Acceso o servicio no disponible ('+r.status+').');render(await r.json());status(message);}catch(e){clearPrivate();status(e.message);}finally{setBusy(false);}
+}
+async function mutate(id,op,version,fields){
+ if(!endpoint||!csrf||busy)return;setBusy(true);status('Guardando…');let message=null;try{
+  const r=await fetch(endpoint+(id?'/'+id:''),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf,op,version,...fields}),credentials:'same-origin',cache:'no-store',redirect:'error'});
+  if(r.status===409)message='Los datos cambiaron o se alcanzó un límite. Revisá los eventos actualizados.';
+  else if(r.status===400){status('Revisá los campos.');return;}
+  else if(!r.ok)throw Error('Cambio no confirmado ('+r.status+'). Actualizá antes de reintentar.');
+  else {const data=await r.json();if(data.result!==({create:'CREATED',update:'UPDATED',archive:'ARCHIVED'})[op])throw Error('Cambio no confirmado. Actualizá antes de reintentar.');message=op==='archive'?'Borrador archivado.':'Borrador guardado.';if(op==='create'){by('new-title').value='';by('new-slug').value='';}}
+ }catch(e){clearPrivate();status(e.message);}finally{setBusy(false);}if(message)await load(message);
+}
+by('create').onclick=()=>{try{mutate(null,'create','0',values(by('new-title').value,by('new-slug').value));}catch(e){status(e.message);}};
+by('reload').onclick=()=>load();if(endpoint)load();else{setBusy(false);status('Esta pantalla necesita un contexto de laboratorio autorizado.');}
+</script>
+</body></html>

@@ -21,7 +21,7 @@ foreach ([T::SESSION=>43200,T::PREAUTH=>600] as $name=>$limit) {
     foreach (['',$name,$name.'='.$a.'; '.$name.'='.$b,$name.'='.$a.'; '.$name,$name.' ='.$a,$name.'='.$a.'%00',$name.'='.str_repeat('A',64),$name.'='.$a."\r\n",str_repeat('x',8193)] as $bad) { transportCheck(T::readCookie($bad,$name)===null); }
 }
 transportReject(fn()=>T::cookie('session',$a,10)); transportReject(fn()=>T::clear('session')); transportReject(fn()=>T::readCookie('','session'));
-foreach ([T::PREAUTH=>['login','register','verify_issue','verify_consume','reset_request','reset_consume'],T::SESSION=>['logout']] as $name=>$actions) {
+foreach ([T::PREAUTH=>['login','register','verify_issue','verify_consume','reset_request','reset_consume'],T::SESSION=>['logout','organizer_rsvp_update','organizer_content_update','owner_event_mutation']] as $name=>$actions) {
     foreach ($actions as $action) {
         $token=$t->csrf($name,$a,$action,$now);
         $ok=fn(string $method='POST',?string $origin='https://celebritte.com',?string $site='same-origin',?string $cookie=null,?string $csrf=null,?int $time=null)=>$t->permits($method,$origin,$site,$name,$cookie??$a,$action,$csrf??$token,$time??$now);
