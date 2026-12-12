@@ -3,7 +3,7 @@
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 
-Policy::isLive exige PUBLISHED, entitlement activo y revisión publicada. guestMayRead admite anónimo sólo si live + PUBLIC. PRIVATE/INVITE_ONLY exigen grant server-side con eventId, scope compatible, no revocado y expiración estrictamente posterior al reloj. mayIndex añade opt-in y política.
+Policy::isLive exige PUBLISHED, entitlement activo y revisión publicada. guestMayRead admite anónimo sólo si live + PUBLIC. PRIVATE/INVITE_ONLY exigen grant server-side con eventId, scope compatible, no revocado, expiración estrictamente posterior al reloj y policyVersion presente e idéntico al snapshot de evento. mayIndex añade opt-in y política.
 Grant es una decisión verificada, no parser de token. La política no autoriza edición, administración ni mutaciones. Dueños acceden a borradores por flujo autenticado aparte.
 
 ## Integración obligatoria
@@ -14,7 +14,7 @@ Grant es una decisión verificada, no parser de token. La política no autoriza 
 5. Media privada autorizada por petición y no-store; sin URLs originales o tokens; 404 genérico si revelar existencia es sensible.
 6. Transiciones transaccionales/CAS; revalidación de jobs, invalidar cachés. robots.txt no es control de acceso.
 
-Matriz: 5 lifecycle × 3 visibility × 2 derecho × 2 revisión × 2 opt-in × 2 política = 240 combinaciones; 8 aserciones = 1.920. Reloj fijo, expiración exacta, otro evento, scope incorrecto, revocación. Prueba pura, no criptografía/DB/concurrencia/HTTP.
+Matriz: 5 lifecycle × 3 visibility × 2 derecho × 2 revisión × 2 opt-in × 2 política = 240 combinaciones; 11 aserciones = 2.640 + 13 casos de versión = 2.653. Reloj fijo, expiración exacta, otro evento, scope incorrecto, revocación, versiones ausentes/obsoletas/futuras y cambio de privacidad de ida/vuelta. Prueba pura, no criptografía/DB/concurrencia/HTTP.
 
 ## Actualización 0.4.0
 DDL events permite modelar estados y policy_version; no contiene derechos de publicación ni revisión publicada. No construir EventState a partir de un campo lifecycle aislado, ni exponer rutas antes de implementar persistencia completa, autorización y contrato de revocación. Política pura no modificada.
@@ -209,3 +209,8 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 ## Gestión de borradores propios
 
 Alta siempre DRAFT/PRIVATE, index_opt_in=0, policy_version=1. Edición o archivo de DRAFT privado con CAS incrementa policy_version; no hay transición a PUBLISHED ni derecho/revisión/grant. Archivo conserva datos relacionados y slug. [77](77-eventos-propios.md).
+
+
+## Fence de versión vigente
+
+Policy::guestMayRead para PRIVATE/INVITE_ONLY exige coincidencia exacta de policyVersion entre snapshot confiable y grant, adicional a live, eventId, scope, expiración y no revocado. Versiones enteras 1..999999999999999999; null de snapshot incompleto deniega acceso privado, incluso si ambos faltan. PUBLIC y reglas de indexación conservan contrato. Volver a una visibilidad anterior no revalida un grant de versión vieja si persistencia incrementa la versión en cada transición. 2.653 aserciones de política pura ejecutadas en PHP 8.4.24 E_ALL: matriz 240 × 11 + 13 casos de versiones, cambios ida/vuelta, ausencia y extremos. Lint y blobs exactos cotejados. Falta resolver versiones/derechos/revisiones/grants mediante persistencia transaccional, emisión/canje/TTL/revocación y autorización HTTP; no se habilitan rutas ni se aplica SQL.
