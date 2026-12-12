@@ -17,3 +17,5 @@ El debounce espera 1,5 s; edición durante validación invalida el snapshot. Una
 ## QA
 
 `python3 tests/studio_autosave.py` ejecuta casos con adaptador simulado; `python3 tests/studio_autosave_browser.py` requiere Playwright, Chromium y HTTP loopback para probar dos páginas, conflictos reales, recarga y aislamiento de copia manual. Gate pendiente: aceptación IndexedDB real, suspensión/recarga/cierre, cuota y dispositivos objetivo. DT-010/041 abiertos.
+
+Historial undo/redo: máximo 16 estados y presupuesto estimado de 32 MiB de payload UTF-16 serializado por pila (hasta 64 MiB entre ambas; no es límite de heap). Cada snapshot se clona y su tamaño se cachea mientras permanece inmutable. Se descartan los más antiguos; un estado individual que excede el presupuesto vacía la pila destino para no conservar una secuencia discontinua. Al restaurar se invalida el tamaño cacheado. No afecta la copia manual ni el autoguardado. 12 comprobaciones V8 de límites, evicción, independencia y undo/redo; JS completo compilado. Integración de navegador pendiente. Ver [73](73-importacion-studio.md).

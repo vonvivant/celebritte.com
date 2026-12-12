@@ -15,7 +15,7 @@ La selección temporal, modo tarjeta y gestos no forman parte del documento. El 
 - Objeto plano con campos conocidos, versión 1, identidad/nombre/familia de catálogo y estilos permitidos. Colores HEX, tipografía y opciones enumeradas; texto literal, nunca HTML/JS/CSS ejecutable.
 - Hasta 16 bloques con IDs únicos y tipos conocidos; posición, opacidad, escala, giro y orden acotados. Copias referencian originales autorizados; máximo 54 por estilo. Grupos disjuntos de dos o más referencias conocidas, máximo 27. Locks y overrides no huérfanos; no se crea SVG arbitrario.
 - Hasta 13 MiB por archivo JSON UTF-8. PNG/JPEG/WebP estáticos embebidos como data URL Base64 canónica, 512 KiB por imagen, lado máximo 4096 px, 16 MP por imagen y 32 MP por proyecto. Se cotejan cabeceras y dimensiones con la decodificación del navegador. El selector de foto aplica los mismos límites. No se solicita ninguna URL externa desde el importador. Los formatos anteriores con fotos incompatibles pueden ser rechazados.
-- Validación previa al reemplazo, historial de hasta 16 estados, revisión local/ticket para no aplicar lecturas viejas, rollback de estado si falla el render. La importación por sí sola no es autosave, merge ni CAS distribuido; no se garantiza recuperación tras cierre o fallo del proceso. No se sanitiza EXIF ni se recodifica la foto para producción; no es una barrera de seguridad de servidor.
+- Validación previa al reemplazo, historial de hasta 16 estados por pila sujeto al presupuesto de payload, revisión local/ticket para no aplicar lecturas viejas, rollback de estado si falla el render. La importación por sí sola no es autosave, merge ni CAS distribuido; no se garantiza recuperación tras cierre o fallo del proceso. No se sanitiza EXIF ni se recodifica la foto para producción; no es una barrera de seguridad de servidor.
 
 ## Evidencia
 
@@ -37,3 +37,8 @@ Un único registro por origen/navegador; guardar reemplaza la copia anterior y r
 ## Autoguardado separado
 
 Autoguardado local voluntario, desactivado al abrir, ranura independiente de la copia manual, debounce 1,5 s después de edición/undo/redo, validación de esquema y fotos, confirmación de transacción, CAS por token, tombstone al eliminar y detención ante conflicto. No restaura automáticamente; exige recuperar/eliminar una copia de otra sesión antes de activar. Cambio/restablecimiento de plantilla e importación desactivan el autoguardado. [78](78-autoguardado-studio.md).
+
+
+## Presupuesto de historial
+
+Historial undo/redo: máximo 16 estados y presupuesto estimado de 32 MiB de payload UTF-16 serializado por pila (hasta 64 MiB entre ambas; no es límite de heap). Cada snapshot se clona y su tamaño se cachea mientras permanece inmutable. Se descartan los más antiguos; un estado individual que excede el presupuesto vacía la pila destino para no conservar una secuencia discontinua. Al restaurar se invalida el tamaño cacheado. No afecta la copia manual ni el autoguardado. 12 comprobaciones V8 de límites, evicción, independencia y undo/redo; JS completo compilado. Integración de navegador pendiente.
