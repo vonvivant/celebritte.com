@@ -30,6 +30,7 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend
         $rows=json_decode(file_get_contents($this->root.'/state.json'),true,8,JSON_THROW_ON_ERROR);
         $settings=$this->settings();
         $snapshot=$scope+['guestTarget'=>$settings['guestTarget'],'settings'=>$settings,'invitations'=>array_map(static fn($row)=>$scope+$row,$rows)];
+        $snapshot['moneyGoals']=$this->moneyGoals();
         foreach ($this->content() as $kind=>$rows) $snapshot[$kind]=array_map(static fn($item)=>$scope+$item,$rows);
         return OrganizerDashboard::build(new OrganizerAccess($a,$workspaceId,$a,$workspaceId,$eventId,true,true,true,true,'DRAFT'),$workspaceId,$eventId,$snapshot);
     }
@@ -48,6 +49,11 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend
         if (file_put_contents($path,$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
         return 'UPDATED';
     }
+    private function moneyGoals(): array
+    {
+        $path=$this->root.'/money-goals.json';
+        return is_file($path)?json_decode(file_get_contents($path),true,8,JSON_THROW_ON_ERROR):['version'=>'0','fields'=>null];
+    }
     private function settings(): array
     {
         $path=$this->root.'/settings.json';
@@ -61,6 +67,15 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend
     {
         if (!$this->scope($digest,$workspaceId,$eventId)) return 'DENIED';
         PdoOrganizerContentWriter::values($kind,$id,$operation,$fields);
+        if ($kind==='money-goals') {
+            if ($id!==$eventId) return 'DENIED';
+            $current=$this->moneyGoals();
+            if ((int)$current['version']!==$version || ($current['fields']!==null && $current['fields']['currency']!==$fields['currency'])) return 'CONFLICT';
+            if ($version>=10000) return 'LIMIT';
+            $json=json_encode(['fields'=>$fields,'version'=>(string)($version+1)],JSON_THROW_ON_ERROR);
+            if (file_put_contents($this->root.'/money-goals.json',$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
+            return $operation==='create'?'CREATED':'UPDATED';
+        }
         if ($kind==='settings') {
             if ($id!==$eventId) return 'DENIED';
             $current=$this->settings();

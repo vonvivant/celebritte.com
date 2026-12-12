@@ -86,6 +86,23 @@ with tempfile.TemporaryDirectory() as directory:
                 page.get_by_text('Contenido guardado.',exact=True).wait_for()
                 assert json.loads((root/'settings.json').read_text())=={'guestTarget':None,'shareWishes':True,'version':2}
                 assert page.get_by_text('Sin meta definida',exact=True).is_visible()
+                # Manual money goals: exact cents, no payment, immutable currency after save.
+                page.get_by_label('Meta de recaudación (vacío: sin meta)').fill('1000,00')
+                page.get_by_label('Importe declarado',exact=True).fill('250,25')
+                page.get_by_label('Valor de referencia por unidad').fill('20,00')
+                page.get_by_label('Cantidad de unidades').fill('10')
+                page.get_by_label('Importe cubierto declarado').fill('300')
+                page.get_by_role('button',name='Guardar metas monetarias').click()
+                page.get_by_text('Contenido guardado.',exact=True).wait_for()
+                goals=json.loads((root/'money-goals.json').read_text())
+                assert goals['version']=='1' and goals['fields']['fundDeclared']==25025
+                assert page.get_by_label('Moneda de las metas').is_disabled()
+                assert page.get_by_role('progressbar',name='Recaudación declarada').get_attribute('value')=='2502'
+                assert page.get_by_role('progressbar',name='Referencia de tarjetas').get_attribute('value')=='10000'
+                page.get_by_label('Importe declarado',exact=True).fill('500,00')
+                page.get_by_role('button',name='Guardar metas monetarias').click()
+                page.get_by_text('Contenido guardado.',exact=True).wait_for()
+                assert json.loads((root/'money-goals.json').read_text())['version']=='2'
                 # Create a new pending invitation, edit capacity, then remove it without touching finalized RSVP.
                 new=page.locator('#invitations .content-form').last
                 new.get_by_label('Cupos invitación').fill('4');new.get_by_role('button',name='Crear invitación').click()

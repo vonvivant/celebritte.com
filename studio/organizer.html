@@ -15,7 +15,7 @@ const endpoint=path?'/organizer/'+path[1]+'/'+path[2]:null;
 const by=id=>document.getElementById(id),make=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);return e};
 let csrf=null,contentCsrf=null,busy=false;
 const status=text=>{by('status').textContent=text};
-function setBusy(value){busy=value;by('reload').disabled=value;for(const el of by('content').querySelectorAll('button,select,input,textarea'))el.disabled=value||csrf===null}
+function setBusy(value){busy=value;by('reload').disabled=value;for(const el of by('content').querySelectorAll('button,select,input,textarea'))el.disabled=value||csrf===null||el.dataset.fixedDisabled==='1'}
 function empty(id,text){by(id).replaceChildren(make('p',text))}
 function item(parent,title,body){const e=make('div');e.className='item';e.append(make('strong',title),make('p',body));parent.append(e)}
 function render(data){
@@ -91,7 +91,7 @@ function renderMoneyGoals(parent,goals){
   input.value=String(value);input.setAttribute('aria-label',title);inputs[key]=input;label.append(input);wrap.append(label);
  }
  field('currency','Moneda de las metas',f.currency,['ARS','BRL','CLP','COP','MXN','PEN','PYG','USD','UYU'].map(c=>[c,c]));
- inputs.currency.disabled=goals.version!=='0';
+ inputs.currency.disabled=goals.version!=='0';if(inputs.currency.disabled)inputs.currency.dataset.fixedDisabled='1';
  field('fundTarget','Meta de recaudación (vacío: sin meta)',goalAmount(f.fundTarget,f.currency));
  field('fundDeclared','Importe declarado',goalAmount(f.fundDeclared,f.currency));
  field('cardUnit','Valor de referencia por unidad',goalAmount(f.cardUnit,f.currency));
@@ -103,7 +103,7 @@ function renderMoneyGoals(parent,goals){
   const summary=make('p',label+': '+f.currency+' '+goalAmount(g.actual,f.currency)+(g.target===null?' · Sin meta':' / '+goalAmount(g.target,f.currency)+' · Faltante: '+goalAmount(g.remaining,f.currency)+' · Excedente: '+goalAmount(g.surplus,f.currency)));
   wrap.append(summary);if(g.basisPoints!==null){const bar=make('progress');bar.max=10000;bar.value=g.basisPoints;bar.setAttribute('aria-label',label);wrap.append(bar);}
  }
- const save=make('button','Guardar metas monetarias');save.type='button';save.disabled=Number(goals.version)>=10000;
+ const save=make('button','Guardar metas monetarias');save.type='button';save.disabled=Number(goals.version)>=10000;if(save.disabled)save.dataset.fixedDisabled='1';
  save.onclick=()=>{try{const currency=inputs.currency.value,quantity=inputs.cardQuantity.value;if(!/^(0|[1-9][0-9]{0,6})$/.test(quantity)||Number(quantity)>1000000)throw Error('Cantidad inválida.');
  const data={currency,fundTarget:goalMinor(inputs.fundTarget.value,currency,true),fundDeclared:goalMinor(inputs.fundDeclared.value,currency),cardUnit:goalMinor(inputs.cardUnit.value,currency),cardQuantity:quantity,cardDeclared:goalMinor(inputs.cardDeclared.value,currency),cardBasis:inputs.cardBasis.value};
  if(data.fundTarget==='0'||BigInt(data.cardUnit)*BigInt(quantity)>1000000000000n)throw Error('Meta fuera de límite.');

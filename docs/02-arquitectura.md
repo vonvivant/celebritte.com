@@ -281,3 +281,6 @@ El importador de Studio opera en memoria sobre el JSON v1 de laboratorio; valida
 
 
 El adaptador `PdoOrganizerNotificationConsent` añade un almacenamiento opcional 003, separado de 002. La composición con `assemble(..., true)` debe reservarse para un laboratorio con ambos borradores; por defecto no se consulta esa tabla. La última consulta del worker une intención, fence, dueño, membresía, verificación y consentimiento. [74](74-consentimiento-avisos.md).
+
+
+El borrador 004 almacena metas monetarias en una única tabla de revisiones; la última fila es estado vigente, el INSERT atómico conserva auditoría. Se ensambla opcionalmente con `OrganizerBootstrap::assemble(..., notifications: true, moneyGoals: true)` en laboratorio preparado. Flags independientes, false por defecto. [76](76-metas-monetarias.md).

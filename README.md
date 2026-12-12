@@ -380,3 +380,6 @@ Opt-in explícito por evento, vinculado al correo verificado y con supresión de
 ### Worker CLI de avisos
 
 Configuración privada validable sin red, ejecución sólo con flag explícito y enabled=true, mutex local y cuota durable previa a lease. El runbook [75](docs/75-worker-cli.md) mantiene producción y cron deshabilitados.
+
+
+Metas monetarias privadas: revisiones append-only con actor/fecha, moneda fija y cálculo en unidades menores. API y panel opcionales de laboratorio 004, sin pagos. [Contrato](docs/76-metas-monetarias.md).

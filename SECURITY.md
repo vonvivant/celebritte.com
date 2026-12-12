@@ -272,3 +272,6 @@ Avisos 003: consentimiento explícito y vínculo de correo verificado, sin envia
 
 
 Worker CLI: sólo ejecución explícita con configuración habilitada; no secretos en argumentos, no carga por HTTP, CA del sistema, directorio/archivos privados, mutex local y cuota persistente antes de claim. No protege contra procesos con permisos sobre directorio ni garantiza cuota multi-host; no activar cron hasta aceptar proveedor y DB. [75](docs/75-worker-cli.md).
+
+
+Metas monetarias: sólo propietario activo verificado, sesión vigente y lock de evento, revisión append-only con actor de servidor, sin datos de pago ni rutas públicas. No autorizar UPDATE/DELETE del historial al proceso de edición; retención y eliminación legal por proceso separado pendientes. [76](docs/76-metas-monetarias.md).

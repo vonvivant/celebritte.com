@@ -231,3 +231,8 @@ Transporte SMTP de TLS implícito (TLS 1.2/1.3, verificación de CA y hostname, 
 ## Preferencia de avisos por correo
 
 El ensamblaje explícito de laboratorio 003 proyecta `notifications:{enabled,version}`; versión decimal como cadena. POST `/organizer/{workspace}/{event}/notifications/{event}` con CSRF de contenido, op=create/update, version y enabled=0|1. No acepta email, no delete, no habilitación por defecto. La UI sólo aparece si hay proyección. [74](74-consentimiento-avisos.md).
+
+
+## Metas monetarias privadas — 004
+
+GET agrega `moneyGoals` sólo cuando el ensamblaje lo habilita. POST `/organizer/{workspace}/{event}/money-goals/{event}` usa CSRF de contenido, op=create|update, version y siete campos exactos: currency, fundTarget (vacío=null), fundDeclared, cardUnit, cardQuantity, cardDeclared, cardBasis. Importes en unidades menores, sin floats; moneda fija desde creación. Revisión auditada con actor y timestamp de DB. No pagos. [76](76-metas-monetarias.md).

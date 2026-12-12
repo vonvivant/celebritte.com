@@ -7,7 +7,7 @@
 - Catálogo: 50 conceptos, 18 pilotos codificados, 32 por implementar, 0 aprobaciones comerciales. 54 presentaciones objetivo de piloto (tres niveles por base, no 54 bases). 388 objetos raíz vectoriales recontados en V8 con DOM simulado y 54 botánicos históricos, total estimado 442; 63 nuevos verificados en Chromium aislado.
 - Villa Limone (32 objetos): grabado costero, postigos, villas, cítricos y mayólica. Atelier marfil (23): pliegues de seda, encaje, medallón y ornamento de cinta; no edición de nodos internos ni iniciales textuales personalizadas. Dos perfiles de CSS, tipografía, tarjeta/micrositio y movimiento, con ocho bloques demo cada uno. Sin licencia externa añadida. Revisión humana, contraste, integración, recursos finales y gate 27/30 pendientes.
 - Studio: duplicación aplica traslación común ±8 o máximo legal menor, reflejo visual correcto, sin deformar selección por clamping individual. Puede coincidir un eje si no existe desplazamiento común. Rechaza bloqueados/offset inválido. Copias, borrado, escala, giro, alineación y guías experimentales; importación JSON local v1 implementada; tiradores grupales, jerarquía, persistencia, exportación final y QA integral pendientes.
-- Organizador: CRUD privado de agenda/wishlist, moderación de bandeja, invitaciones/cupos y RSVP, con sesión revalidada, lock, CAS y CSRF separado; UI de laboratorio integrada. Bootstrap PDO preparado; ejercicio DB aislado sin ejecutar. Outbox con fencing, cuarentena y orquestador de lotes; resolver PDO de consentimiento y transporte SMTP TLS de laboratorio; CLI explícito con cuota global y lock, sin aceptación 003, credenciales externas ni cron. [Contrato API](31-panel-organizador.md). 002 sigue borrador, 001 intacto, índice público cerrado.
+- Organizador: CRUD privado de agenda/wishlist, moderación de bandeja, invitaciones/cupos y RSVP, con sesión revalidada, lock, CAS y CSRF separado; UI de laboratorio integrada. Bootstrap PDO preparado; ejercicio DB aislado sin ejecutar. Outbox con fencing, cuarentena y orquestador de lotes; resolver PDO de consentimiento y transporte SMTP TLS de laboratorio; CLI explícito con cuota global y lock, sin aceptación 003, credenciales externas ni cron. [Contrato API](31-panel-organizador.md). 002/003/004 siguen borradores, 001 intacto, índice público cerrado.
 - Runtime: PHP 8.5.x 64 bits obligatorio en runner, preflight y DatabaseConfig::connect. Configuración con ruta canónica, modo 0400/0600, nlink=1 y cotejo de identidad. Sólo PHP 8.4.24 disponible; sin PDO MySQL/MariaDB ni DNS GitHub directo; conector Git operativo.
 
 ## Evidencia ejecutada y límites
@@ -25,7 +25,7 @@ Evidencia previa separada: dos nuevos pilotos, 32/23 wrappers SVG, cuatro combin
 | F0 infraestructura y marca | PHP 8.5 CLI/FPM/cron, extensiones, MariaDB aislada, permisos, TLS/DNS, registro de marca/dominio, rama protegida, backup y restore real (cifrado offline parcial, ver [71](71-backup-artefactos.md)) |
 | F1 identidad | Alta/verify/reset y sesiones persistentes, revocación, MFA, Google/Microsoft OIDC, permisos y pruebas A/B/concurrencia |
 | F2 Studio | 32 bases restantes; 50 aprobadas por revisión humana; QA 18 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
-| F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, CRUD eventos, metas monetarias y preferencias restantes, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
+| F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, CRUD eventos, aceptación de metas monetarias 004 y preferencias restantes, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
 | F4 billing/admin | Sandbox Mercado Pago, precios/versiones, derechos gratuitos, expiración, conciliación, reembolso, roles y auditoría |
 | F5 integraciones | Validación SQL real de leases y fencing del outbox, worker, consentimiento 003 y transporte SMTP de proveedor, Remember, calendario/QR/PDF, mapas, música/LookBook, CMS/SEO, ES/EN/PT |
 | F6 lanzamiento | Todos los gates, QA integral, restore, rollback, seguridad y 50 aprobadas |
@@ -90,3 +90,8 @@ Carta de obsidiana (20 wrappers) y Meridiano (43) incorporan arte original, perf
 Duplicar una sección ahora revalida el presupuesto agregado de imágenes antes de modificar historial, IDs o estado. Ocho casos en V8 con cabeceras PNG sintéticas (límite, referencia extraña, sección sin imagen, datos inválidos y ausencia de mutación). Regresión Chromium con PNG reales preparada, no ejecutada en esta intervención.
 
 Producción NO-GO. Inventario exhaustivo semántico y aceptación integral todavía pendientes.
+
+
+## Incremento: metas monetarias privadas
+
+Borrador 004, revisiones append-only, cálculo exacto, CAS y UI opcional. 65 comprobaciones PHP 8.4.24 con E_ALL y PDO simulado, blobs de código/prueba y dependencia GoalProgress cotejados; 14 aserciones V8 de conversión exacta de importes y compilación JS completa. Pruebas de router, lectura, dashboard, navegador loopback y laboratorio MariaDB extendidas, no ejecutadas. No aceptación PHP 8.5 ni motor. DT-059 abierto. [76](76-metas-monetarias.md).

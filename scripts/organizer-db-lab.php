@@ -35,6 +35,11 @@ try {
     $consentStatements=array_map('trim',explode(';',(string)preg_replace('/^--[^\r\n]*(?:\r?\n|$)/m','',$consentSql)));
     expect(array_pop($consentStatements)==='' && count($consentStatements)===1 && str_starts_with($consentStatements[0],'CREATE TABLE organizer_notification_consent ('));
     expect($db->exec($consentStatements[0])!==false);
+    $stage='money-draft'; $moneySql=file_get_contents($root.'/database/drafts/004_organizer_money_goals.sql');
+    expect(is_string($moneySql) && sha1('blob '.strlen($moneySql)."\0".$moneySql)==='0cd19f30c4e46fd080cd085d1c4e269fbcaad7b4');
+    $moneyStatements=array_map('trim',explode(';',(string)preg_replace('/^--[^\r\n]*(?:\r?\n|$)/m','',$moneySql)));
+    expect(array_pop($moneyStatements)==='' && count($moneyStatements)===1 && str_starts_with($moneyStatements[0],'CREATE TABLE organizer_money_goal_revisions ('));
+    expect($db->exec($moneyStatements[0])!==false);
     $stage='fixtures'; $accounts=[];
     foreach (['a','b'] as $name) {
         [$u,$w,$e]=[random_bytes(16),random_bytes(16),random_bytes(16)]; $digest=random_bytes(32);
@@ -47,7 +52,7 @@ try {
     }
     $stage='second-connection'; $second=$config->connect();
     expect($db->query('SELECT CONNECTION_ID()')->fetchColumn()!==$second->query('SELECT CONNECTION_ID()')->fetchColumn());
-    $backend=static fn(PDO $p)=>new PdoOrganizerBackend(new PdoOrganizerReadStore($p,true),new PdoOrganizerRsvpWriter($p),new PdoOrganizerContentWriter($p,true));
+    $backend=static fn(PDO $p)=>new PdoOrganizerBackend(new PdoOrganizerReadStore($p,true,true),new PdoOrganizerRsvpWriter($p),new PdoOrganizerContentWriter($p,true,true));
     $a=$backend($db); $b=$backend($second); $scope=$accounts['a']; $other=$accounts['b'];
     $i=bin2hex(random_bytes(16)); $s=bin2hex(random_bytes(16)); $g=bin2hex(random_bytes(16));
     $stage='owner-crud';
@@ -97,8 +102,22 @@ try {
     run($db,'UPDATE users SET email_verified_at=UTC_TIMESTAMP(6) WHERE id=?',[hex2bin($changed['recipientId'])]);
     expect($resolver->resolve($changed)===null && $a->dashboard(...$scope)['notifications']===['enabled'=>false,'version'=>'3']);
     expect($out->complete($changed['key'],$changed['generation'],$changed['attempt'],'suppressed'));
+    $stage='money-goals';
+    $money=['currency'=>'ARS','fundTarget'=>100000,'fundDeclared'=>25000,'cardUnit'=>2000,'cardQuantity'=>100,'cardDeclared'=>210000,'cardBasis'=>'family'];
+    expect($a->dashboard(...$scope)['moneyGoals']['version']==='0');
+    expect($a->editContent(...[...$scope,$scope[2],'money-goals','create',0,$money])==='CREATED');
+    expect($b->editContent($other[0],$scope[1],$scope[2],$scope[2],'money-goals','update',1,$money)==='DENIED');
+    expect($b->editContent(...[...$scope,$scope[2],'money-goals','create',0,$money])==='CONFLICT');
+    expect($b->editContent(...[...$scope,$scope[2],'money-goals','update',1,array_replace($money,['currency'=>'USD'])])==='CONFLICT');
+    expect($b->editContent(...[...$scope,$scope[2],'money-goals','update',1,array_replace($money,['fundDeclared'=>50000])])==='UPDATED');
+    $moneyView=$a->dashboard(...$scope)['moneyGoals'];
+    expect($moneyView['version']==='2' && $moneyView['fundraising']['basisPoints']===5000 && $moneyView['cards']['surplus']===10000);
+    expect($b->dashboard(...$other)['moneyGoals']['version']==='0');
+    $audit=$db->prepare('SELECT version, fund_declared, actor_id, created_at FROM organizer_money_goal_revisions WHERE workspace_id=? AND event_id=? ORDER BY version');
+    $audit->execute([hex2bin($scope[1]),hex2bin($scope[2])]); $rows=$audit->fetchAll(PDO::FETCH_ASSOC);
+    expect(count($rows)===2 && (int)$rows[0]['fund_declared']===25000 && (int)$rows[1]['fund_declared']===50000 && $rows[0]['actor_id']===$rows[1]['actor_id']);
     $stage='revocation'; run($db,'UPDATE sessions SET revoked_at=UTC_TIMESTAMP(6) WHERE token_digest=?',[$scope[0]]);
-    expect($b->dashboard(...$scope)===null && $b->rsvp(...[...$scope,$i,2,'declined',0])==='DENIED');
+    expect($b->dashboard(...$scope)===null && $b->rsvp(...[...$scope,$i,2,'declined',0])==='DENIED' && $b->editContent(...[...$scope,$scope[2],'money-goals','update',2,$money])==='DENIED');
     expect($b->editContent(...[...$scope,$s,'schedule','delete',1,[]])==='DENIED');
     $stage='unlock'; $stmt=$db->prepare('SELECT RELEASE_LOCK(?)'); $stmt->execute([$lock]); expect((int)$stmt->fetchColumn()===1); $held=false;
     echo "ORGANIZER_DB_LAB_OK; synthetic fixtures retained; no production approval\n";

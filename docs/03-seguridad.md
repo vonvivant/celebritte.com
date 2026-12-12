@@ -238,3 +238,6 @@ El límite local de importación es 13 MiB por JSON, 512 KiB por imagen, 4096 px
 
 
 Avisos de organizador: opt-in explícito, vinculado a destinatario y generación del correo verificado, no autoriza backlog; baja por CAS y resolución final con fence. Persisten carrera después de consulta, invalidación obligatoria al transferir propietario o revocar/reactivar membresía y aceptación real de grants. No habilitar envío. [74](74-consentimiento-avisos.md).
+
+
+Metas monetarias privadas: validación de moneda y límites enteros, CAS bajo lock, actor derivado de sesión, FK compuesta, historial sin actualización/borrado por API, no flujos de dinero. La cuota de 10.000 revisiones evita crecimiento ilimitado por evento; falta retención y auditoría de grants reales. [76](76-metas-monetarias.md).
