@@ -67,4 +67,4 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 
 ## Inventario vigente
-483 wrappers vectoriales de 21 láminas recontados en V8: 388 previos + 28 pearlsea + 27 vinyl + 22 pocketwoods + 18 firstdrop. Atlas botánico 54 según evidencia histórica; total estimado 537. No se cuentan copias ni nodos internos. Identificadores deterministas y editor por wrapper; QA integral pendiente.
+523 wrappers vectoriales de 23 láminas recontados en V8: 483 previos + 22 terracotta + 18 papercircus. Atlas botánico 54 según evidencia histórica; total estimado 577. No se cuentan copias ni nodos internos. Identificadores deterministas y editor por wrapper; QA integral pendiente.
