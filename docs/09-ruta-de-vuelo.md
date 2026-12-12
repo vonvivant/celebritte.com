@@ -269,7 +269,7 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 ## Prioridades vigentes tras incremento
 
-F0: PHP 8.5 y MariaDB reales, permisos/TLS/restore; F1: identidad/tenancy; F2: QA 24 pilotos, 26 nuevas bases y aprobación humana; F3: aceptar 002/003, ejecutar laboratorio DB, roles/grants, aceptación de gestión de eventos propios sobre 001, aceptación de metas monetarias 004 y demás preferencias, invitaciones públicas y colaboradores; CRUD privado de agenda/wishlist/bandeja/cupos y bootstrap ya implementados, UI verificada con sintéticos; meta de asistencia y preferencia de deseos integradas, nueva regresión visual preparada; F4: billing/admin; F5: worker/outbox/SMTP/Remember/integraciones/i18n; F6: aceptación integral; F7/F8: expansión posterior. No cerrar fases por dobles o arte aislado. [Estado y gates](70-estado-vigente.md).
+F0: PHP 8.5 y MariaDB reales, permisos/TLS/restore; F1: identidad/tenancy; F2: QA 25 pilotos, 25 nuevas bases y aprobación humana; F3: aceptar 002/003, ejecutar laboratorio DB, roles/grants, aceptación de gestión de eventos propios sobre 001, aceptación de metas monetarias 004 y demás preferencias, invitaciones públicas y colaboradores; CRUD privado de agenda/wishlist/bandeja/cupos y bootstrap ya implementados, UI verificada con sintéticos; meta de asistencia y preferencia de deseos integradas, nueva regresión visual preparada; F4: billing/admin; F5: worker/outbox/SMTP/Remember/integraciones/i18n; F6: aceptación integral; F7/F8: expansión posterior. No cerrar fases por dobles o arte aislado. [Estado y gates](70-estado-vigente.md).
 
 
 F5: orquestador de lotes del outbox incorporado; completar resolver persistente, consentimiento, transporte SMTP y cron con pruebas reales antes de cerrar DT-058. [72](72-worker-outbox.md).
@@ -290,3 +290,4 @@ F3: gestión de borradores, listado, edición y archivo en laboratorio. Aceptaci
 F2: autoguardado local opt-in con CAS entre pestañas implementado; faltan aceptación real IndexedDB, proyectos múltiples, persistencia de servidor y QA completa. [78](78-autoguardado-studio.md).
 
 F5: descarga de cronograma privado de propietario implementada; falta aceptación integral, calendario público/invitados, zonas, actualizaciones/cancelaciones y Remember. [79](79-cronograma-ics.md).
+ 

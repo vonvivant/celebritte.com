@@ -148,3 +148,5 @@ Marea de perlas: horizontes acuosos, nácar, conchas y ondas. Vinilo privado: fu
 
 
 Club terracota: galería de arquitectura escalonada, arco, relieves y tonos cálidos. Circo de papel: carpa, banderines, focas malabaristas y boleto recortado. Dos composiciones diferenciadas, 24 pilotos, 26 restantes, cero aprobados.
+
+Arrecife feliz: mirilla submarina, banco de peces, corales, conchas y burbujas; 23 wrappers editables, composición, paleta y movimiento propios. 25 pilotos, 25 restantes, cero aprobados.

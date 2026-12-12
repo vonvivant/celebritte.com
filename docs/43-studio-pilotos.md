@@ -24,7 +24,7 @@ studio/catalog-plan.json es el inventario de metas por familia; sus 35 filas sum
 | luz-de-gracia | Luz de gracia | Religiosas | Bautismo |
 | foro-horizonte | Foro horizonte | Corporativas | Conferencia |
 
-Cada piloto tiene dirección visual CSS, portada, paleta, nombre, copy ficticio y secuencia propia de ocho secciones. El diseño base puede cambiar de composición, no se considera una nueva plantilla por hacerlo. Faltan 16 bases diferenciadas para llegar a 40, respetando cupos de familias y sin contar variaciones cosméticas.
+Cada piloto tiene dirección visual CSS, portada, paleta, nombre, copy ficticio y secuencia propia de ocho secciones. El diseño base puede cambiar de composición, no se considera una nueva plantilla por hacerlo. Faltan 15 bases diferenciadas para llegar a 40, respetando cupos de familias y sin contar variaciones cosméticas.
 
 ## Uso local
 
@@ -167,4 +167,4 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 18 pilotos de 50: Carta de obsidiana y Meridiano se suman a los 16 anteriores; 32 pendientes, cero aprobados. El JSON y [70](70-estado-vigente.md) prevalecen. Pruebas aisladas de arte y factory, no QA integral.
 
 ## Inventario vigente
-24 pilotos de 50; 26 pendientes; cero aprobados. Ver JSON y [70](70-estado-vigente.md).
+25 pilotos de 50; 25 pendientes; cero aprobados. Ver JSON y [70](70-estado-vigente.md).
