@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['OrganizerAccess','RsvpSummary','GoalProgress','EventSchedule','Wishlist','GuestInbox','OrganizerSettings','OrganizerDashboard'] as $class) require __DIR__.'/../src/Event/'.$class.'.php';
+foreach (['OrganizerAccess','RsvpSummary','GoalProgress','OrganizerMoneyGoals','EventSchedule','Wishlist','GuestInbox','OrganizerSettings','OrganizerDashboard'] as $class) require __DIR__.'/../src/Event/'.$class.'.php';
 use Celebritte\Event\OrganizerAccess;
 use Celebritte\Event\OrganizerDashboard;
 $n=0;
@@ -30,6 +30,9 @@ check(!array_key_exists('notifications',$r));
 foreach ([['enabled'=>false,'version'=>'0'],['enabled'=>true,'version'=>'9007199254740993']] as $nchoice) {
     check(OrganizerDashboard::build($access,$w,$e,$s+['notifications'=>$nchoice])['notifications']===$nchoice);
 }
+$goals=['version'=>'1','fields'=>['currency'=>'ARS','fundTarget'=>100,'fundDeclared'=>30,'cardUnit'=>20,'cardQuantity'=>3,'cardDeclared'=>0,'cardBasis'=>'card'],'fundraising'=>['actual'=>999]];
+check(OrganizerDashboard::build($access,$w,$e,$s+['moneyGoals'=>$goals])['moneyGoals']['fundraising']['actual']===30);
+check(!isset($r['moneyGoals']));
 $bad=[...array_map(fn($n)=>$s+['notifications'=>$n],[null,['enabled'=>true,'version'=>'0'],['enabled'=>1,'version'=>'1'],['enabled'=>true,'version'=>1],['enabled'=>false,'version'=>'1','email'=>'secret']]),array_replace($s,['settings'=>null]),array_replace($s,['settings'=>['guestTarget'=>6,'shareWishes'=>true,'version'=>1]]),
     array_replace($s,['settings'=>['guestTarget'=>5,'shareWishes'=>true,'version'=>'1']]),
     array_replace($s,['eventId'=>$other]),array_replace($s,['guestTarget'=>'5']),array_replace($s,['inbox'=>null])];

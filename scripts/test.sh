@@ -25,6 +25,7 @@ bash scripts/php-strict.sh tests/identity_http.php
 bash scripts/php-strict.sh tests/identity_form.php
 bash scripts/php-strict.sh tests/identity_router.php
 bash scripts/php-strict.sh tests/goal_progress.php
+bash scripts/php-strict.sh tests/organizer_money_goals.php
 bash scripts/php-strict.sh tests/rsvp_summary.php
 bash scripts/php-strict.sh tests/event_schedule.php
 bash scripts/php-strict.sh tests/wishlist.php

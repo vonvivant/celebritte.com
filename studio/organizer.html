@@ -24,6 +24,7 @@ function render(data){
  const g=d.guestGoal;by('goal').replaceChildren();if(g&&Number.isFinite(g.basisPoints)){const progress=make('progress');progress.max=10000;progress.value=g.basisPoints;progress.setAttribute('aria-label','Progreso de asistencia');by('goal').append(make('p',(g.basisPoints/100).toFixed(1)+'% de la meta'),progress)}else by('goal').append(make('p','Sin meta definida'));
  renderSettings(by('goal'),d.settings);
  renderNotificationConsent(by('goal'),d.notifications);
+ renderMoneyGoals(by('goal'),d.moneyGoals);
  const list=by('invitations');list.replaceChildren();if(!d.invitations.length)empty('invitations','No hay invitaciones.');
  for(const invite of d.invitations){
   if(!/^[0-9a-f]{32}$/.test(invite.id)||typeof invite.version!=='string'||!/^[1-9][0-9]{0,17}$/.test(invite.version))continue;
@@ -61,6 +62,54 @@ function renderNotificationConsent(parent,choice){
  const note=make('p','Sólo novedades posteriores a tu autorización, al correo verificado de tu cuenta. Podés desactivarlos cuando quieras.');note.className='muted';
  const save=make('button','Guardar avisos por correo');save.type='button';save.onclick=()=>editContent('notifications',path[2],choice.version==='0'?'create':'update',choice.version,{enabled:select.value});
  wrap.append(label,note,save);parent.append(wrap);
+}
+// Manual goals never initiate a payment. Monetary text converts exactly to minor units.
+function goalMinor(value,currency,nullable=false){
+ if(nullable&&value==='')return '';
+ const exp=['CLP','PYG'].includes(currency)?0:2;
+ const m=/^(0|[1-9][0-9]{0,12})(?:[.,]([0-9]{1,2}))?$/.exec(value);
+ if(!m||(exp===0&&m[2]))throw Error('Importe inválido.');
+ const minor=BigInt(m[1])*10n**BigInt(exp)+BigInt((m[2]||'').padEnd(exp,'0')||'0');
+ if(minor>1000000000000n)throw Error('Importe fuera de límite.');
+ return String(minor);
+}
+function goalAmount(value,currency){
+ if(value===null)return '';
+ const exp=['CLP','PYG'].includes(currency)?0:2;
+ const n=String(value).padStart(exp+1,'0');
+ return exp?n.slice(0,-exp)+','+n.slice(-exp):n;
+}
+function renderMoneyGoals(parent,goals){
+ if(!contentCsrf||!goals||typeof goals.version!=='string'||!/^(0|[1-9][0-9]{0,4})$/.test(goals.version)||!path)return;
+ const f=goals.fields||{currency:'ARS',fundTarget:null,fundDeclared:0,cardUnit:0,cardQuantity:0,cardDeclared:0,cardBasis:'card'};
+ const wrap=make('div');wrap.className='item content-form';wrap.append(make('strong','Metas monetarias privadas'));
+ const note=make('p','Importes declarados manualmente. No son pagos, saldos ni montos verificados por Celebritte.');note.className='muted';wrap.append(note);
+ const inputs={};
+ function field(key,title,value,options=null){
+  const label=make('label',title),input=make(options?'select':'input');
+  if(options){for(const [v,t] of options){const o=make('option',t);o.value=v;input.append(o)}}else{input.type='text';input.inputMode=key==='cardQuantity'?'numeric':'decimal';input.maxLength=16;}
+  input.value=String(value);input.setAttribute('aria-label',title);inputs[key]=input;label.append(input);wrap.append(label);
+ }
+ field('currency','Moneda de las metas',f.currency,['ARS','BRL','CLP','COP','MXN','PEN','PYG','USD','UYU'].map(c=>[c,c]));
+ inputs.currency.disabled=goals.version!=='0';
+ field('fundTarget','Meta de recaudación (vacío: sin meta)',goalAmount(f.fundTarget,f.currency));
+ field('fundDeclared','Importe declarado',goalAmount(f.fundDeclared,f.currency));
+ field('cardUnit','Valor de referencia por unidad',goalAmount(f.cardUnit,f.currency));
+ field('cardQuantity','Cantidad de unidades',f.cardQuantity);
+ field('cardBasis','Unidad de referencia',f.cardBasis,[['person','Persona'],['card','Tarjeta'],['family','Familia']]);
+ field('cardDeclared','Importe cubierto declarado',goalAmount(f.cardDeclared,f.currency));
+ for(const [label,g] of [['Recaudación declarada',goals.fundraising],['Referencia de tarjetas',goals.cards]]){
+  if(!g)continue;
+  const summary=make('p',label+': '+f.currency+' '+goalAmount(g.actual,f.currency)+(g.target===null?' · Sin meta':' / '+goalAmount(g.target,f.currency)+' · Faltante: '+goalAmount(g.remaining,f.currency)+' · Excedente: '+goalAmount(g.surplus,f.currency)));
+  wrap.append(summary);if(g.basisPoints!==null){const bar=make('progress');bar.max=10000;bar.value=g.basisPoints;bar.setAttribute('aria-label',label);wrap.append(bar);}
+ }
+ const save=make('button','Guardar metas monetarias');save.type='button';save.disabled=Number(goals.version)>=10000;
+ save.onclick=()=>{try{const currency=inputs.currency.value,quantity=inputs.cardQuantity.value;if(!/^(0|[1-9][0-9]{0,6})$/.test(quantity)||Number(quantity)>1000000)throw Error('Cantidad inválida.');
+ const data={currency,fundTarget:goalMinor(inputs.fundTarget.value,currency,true),fundDeclared:goalMinor(inputs.fundDeclared.value,currency),cardUnit:goalMinor(inputs.cardUnit.value,currency),cardQuantity:quantity,cardDeclared:goalMinor(inputs.cardDeclared.value,currency),cardBasis:inputs.cardBasis.value};
+ if(data.fundTarget==='0'||BigInt(data.cardUnit)*BigInt(quantity)>1000000000000n)throw Error('Meta fuera de límite.');
+ editContent('money-goals',path[2],goals.version==='0'?'create':'update',goals.version,data);
+ }catch(e){status(e.message||'Revisá los importes.')}};
+ wrap.append(save);parent.append(wrap);
 }
 // Explicit fields per resource. All text is rendered literally; links are never navigated by this editor.
 function contentForm(parent,kind,row=null){

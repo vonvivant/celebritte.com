@@ -4,7 +4,7 @@ declare(strict_types=1);
 // Fixed declaration inventory. Loading this file must never read secrets, connect or dispatch.
 require_once __DIR__.'/identity-runtime.php';
 foreach ([
-    'Event/OrganizerAccess.php','Event/GoalProgress.php','Event/RsvpSummary.php','Event/OrganizerSettings.php',
+    'Event/OrganizerAccess.php','Event/GoalProgress.php','Event/OrganizerMoneyGoals.php','Event/PdoOrganizerMoneyGoals.php','Event/RsvpSummary.php','Event/OrganizerSettings.php',
     'Event/EventSchedule.php','Event/Wishlist.php','Event/GuestInbox.php','Event/OrganizerDashboard.php',
     'Event/NotificationIntent.php','Event/OutboxPolicy.php','Event/OrganizerOutboxWorker.php','Event/ImplicitTlsSmtpTransport.php','Event/PdoOrganizerNotificationConsent.php','Event/PdoOrganizerReadStore.php',
     'Event/PdoOrganizerRsvpWriter.php','Event/PdoOrganizerSettingsWriter.php','Event/PdoOrganizerContentWriter.php','Event/PdoOrganizerOutbox.php',

@@ -6,7 +6,7 @@ namespace Celebritte\Event;
 final class PdoOrganizerContentWriter
 {
     private const MAX_VERSION = 999999999999999999;
-    public function __construct(private readonly \PDO $pdo,private readonly bool $notifications=false)
+    public function __construct(private readonly \PDO $pdo,private readonly bool $notifications=false,private readonly bool $moneyGoals=false)
     {
         if ($pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql'
             || $pdo->getAttribute(\PDO::ATTR_ERRMODE)!==\PDO::ERRMODE_EXCEPTION
@@ -17,6 +17,10 @@ final class PdoOrganizerContentWriter
     /** Validate explicit fields and reuse the same domain rules as the dashboard. */
     public static function values(string $kind,string $id,string $operation,array $fields): array
     {
+        if ($kind==='money-goals') {
+            if (!in_array($operation,['create','update'],true)) throw new \InvalidArgumentException('Unsupported money goal mutation');
+            return OrganizerMoneyGoals::values($fields);
+        }
         if ($kind==='notifications') {
             if (!in_array($operation,['create','update'],true)) throw new \InvalidArgumentException('Unsupported notification mutation');
             return PdoOrganizerNotificationConsent::values($fields);
@@ -59,6 +63,10 @@ final class PdoOrganizerContentWriter
     /** Version zero is create-only; every other mutation uses a bounded compare-and-swap. */
     public function edit(#[\SensitiveParameter] string $digest,string $workspace,string $event,string $id,string $kind,string $operation,int $version,array $fields): string
     {
+        if ($kind==='money-goals') {
+            if (!$this->moneyGoals) throw new \RuntimeException('Money goals unavailable');
+            return (new PdoOrganizerMoneyGoals($this->pdo))->edit($digest,$workspace,$event,$id,$operation,$version,$fields);
+        }
         if ($kind==='notifications') {
             if (!$this->notifications) throw new \RuntimeException('Notification preferences unavailable');
             return (new PdoOrganizerNotificationConsent($this->pdo))->edit($digest,$workspace,$event,$id,$operation,$version,$fields);

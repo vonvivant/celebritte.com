@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/EventSchedule','Event/Wishlist','Event/OrganizerSettings','Event/OrganizerOutboxWorker','Event/PdoOrganizerNotificationConsent','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/GoalProgress','Event/OrganizerMoneyGoals','Event/EventSchedule','Event/Wishlist','Event/OrganizerSettings','Event/OrganizerOutboxWorker','Event/PdoOrganizerNotificationConsent','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
 use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend};
 use Celebritte\Http\OrganizerRouter;
 use Celebritte\Identity\Credentials;
@@ -65,6 +65,12 @@ check(post($r,$base,'notifications',$e,$create+['enabled'=>'1'])->status===200);
 check(end($backend->calls)===[$digest,$w,$e,$e,'notifications','create',0,['enabled'=>true]]);
 check(post($r,$base,'notifications',$e,$update+['enabled'=>'0'])->status===200);
 check(end($backend->calls)===[$digest,$w,$e,$e,'notifications','update',9007199254740993,['enabled'=>false]]);
+$money=['currency'=>'ARS','fundTarget'=>'1000','fundDeclared'=>'250','cardUnit'=>'300','cardQuantity'=>'2','cardDeclared'=>'100','cardBasis'=>'family'];
+check(post($r,$base,'money-goals',$e,$create+$money)->status===200);
+check(end($backend->calls)[7]===array_replace($money,['fundTarget'=>1000,'fundDeclared'=>250,'cardUnit'=>300,'cardQuantity'=>2,'cardDeclared'=>100]));
+check(post($r,$base,'money-goals',$i,$create+$money)->status===404);
+foreach (['currency'=>'ZZZ','fundTarget'=>'0','fundDeclared'=>'1.2','cardUnit'=>'1000000000001','cardQuantity'=>'1000001','cardBasis'=>'guest'] as $key=>$bad) check(post($r,$base,'money-goals',$e,$create+array_replace($money,[$key=>$bad]))->status===400);
+check(post($r,$base,'money-goals',$e,$delete)->status===400);
 $before=count($backend->calls);
 foreach ([$create+['enabled'=>'2'],$create+['enabled'=>'true'],$create+['enabled'=>'1','email'=>'attacker@example.invalid'],$create,$delete] as $bad) check(post($r,$base,'notifications',$e,$bad)->status===400);
 check(post($r,$base,'notifications',$i,$create+['enabled'=>'1'])->status===404);

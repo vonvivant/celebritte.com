@@ -47,8 +47,8 @@ final class OrganizerRouter
                 if (is_string($name) && (str_starts_with($name,'HTTP_X_FORWARDED_') || in_array($name,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return OrganizerResponse::error(400);
             }
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri) || !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
-            if (in_array($path[3]??null,['settings','notifications'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
+            if (!is_string($uri) || !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
+            if (in_array($path[3]??null,['settings','notifications','money-goals'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
             $mutation=isset($path[4]); $content=$mutation && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
             if (($server['REQUEST_METHOD']??null)!==$method) return OrganizerResponse::error(405,$method);
             $peer=$server['REMOTE_ADDR']??null;
@@ -143,10 +143,11 @@ final class OrganizerRouter
             'invitation'=>['capacity'=>7],
             'settings'=>['guestTarget'=>7,'shareWishes'=>1],
             'notifications'=>['enabled'=>1],
+            'money-goals'=>['currency'=>3,'fundTarget'=>13,'fundDeclared'=>13,'cardUnit'=>13,'cardQuantity'=>7,'cardDeclared'=>13,'cardBasis'=>6],
         };
         $fields=self::fields($body,$base+$extra,false);
         $op=$fields['op']??''; $version=$fields['version']??''; $csrf=$fields['csrf']??null;
-        if ($csrf===null || !in_array($op,['create','update','delete'],true) || ($kind==='inbox' && $op!=='update') || (in_array($kind,['settings','notifications'],true) && $op==='delete')
+        if ($csrf===null || !in_array($op,['create','update','delete'],true) || ($kind==='inbox' && $op!=='update') || (in_array($kind,['settings','notifications','money-goals'],true) && $op==='delete')
             || !preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',$version) || (int)$version>=999999999999999999
             || ($op==='create'?$version!=='0':$version==='0')) throw new OrganizerBadRequest('Invalid mutation');
         unset($fields['csrf'],$fields['op'],$fields['version']);
@@ -164,6 +165,14 @@ final class OrganizerRouter
             if (($fields['guestTarget']!=='' && !preg_match('/\A[1-9][0-9]{0,6}\z/D',$fields['guestTarget'])) || !in_array($fields['shareWishes'],['0','1'],true)) throw new OrganizerBadRequest('Invalid settings');
             $fields['guestTarget']=$fields['guestTarget']===''?null:(int)$fields['guestTarget'];
             $fields['shareWishes']=$fields['shareWishes']==='1';
+        }
+        if ($kind==='money-goals') {
+            if ((int)$version>10000) throw new OrganizerBadRequest('Invalid goal version');
+            foreach (['fundTarget','fundDeclared','cardUnit','cardQuantity','cardDeclared'] as $key) {
+                if ($key==='fundTarget' && $fields[$key]==='') {$fields[$key]=null; continue;}
+                if (!preg_match('/\A(?:0|[1-9][0-9]{0,12})\z/D',$fields[$key])) throw new OrganizerBadRequest('Invalid goal amount');
+                $fields[$key]=(int)$fields[$key];
+            }
         }
         if ($kind==='notifications') {
             if (!in_array($fields['enabled'],['0','1'],true)) throw new OrganizerBadRequest('Invalid notification flag');
