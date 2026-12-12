@@ -26,7 +26,7 @@ function render(data){
  renderSettings(by('goal'),d.settings);
  renderNotificationConsent(by('goal'),d.notifications);
  renderMoneyGoals(by('goal'),d.moneyGoals);
- const list=by('invitations');list.replaceChildren();if(!d.invitations.length)empty('invitations','No hay invitaciones.');
+ const list=by('invitations');list.replaceChildren();if(!d.invitations.length)empty('invitations','No hay invitaciones.');if(endpoint){const csv=make('a','Descargar asistencia (.csv)');csv.href=endpoint+'/rsvp.csv';csv.referrerPolicy='no-referrer';const note=make('p','Cupos y asistencia por invitación, sin datos de contacto. Archivo privado.');note.className='muted';list.append(csv,note);}
  for(const invite of d.invitations){
   if(!/^[0-9a-f]{32}$/.test(invite.id)||typeof invite.version!=='string'||!/^[1-9][0-9]{0,17}$/.test(invite.version))continue;
   const row=make('div');row.className='item invite';const info=make('div');info.append(make('strong','Invitación '+invite.id.slice(0,8)),make('div',invite.capacity+' cupos · '+invite.confirmed+' confirmados'));

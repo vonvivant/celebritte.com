@@ -294,3 +294,8 @@ F5: descarga de cronograma privado de propietario implementada; falta aceptació
 F2/F5: descarga HTML local de tarjeta/micrositio implementada; faltan aceptación real, formatos físicos/PDF/raster, QR y vinculación a publicación autorizada. [80](80-exportacion-html-local.md).
 
 F3: conversor de horario local a UTC integrado en cronograma; aceptación UI/DB y persistencia de zona original pendientes. Ver [81](81-horario-local-cronograma.md).
+
+
+## Incremento: CSV privado de asistencia
+
+Exportación privada RSVP CSV desde el panel y GET exacto `/organizer/{workspace}/{event}/rsvp.csv`: sesión, origen, cuota y snapshot autorizado del propietario reutilizados; no-store, attachment fijo, hasta 5.000 filas y 512 KiB. Columnas ASCII fijas, ID prefijado `id:`, status y conteos coherentes con RsvpSummary; sin contactos, texto libre, tokens ni versiones. CSV vacío con encabezado; errores sin attachment. PHP 8.4.24 E_ALL: 20 comprobaciones del renderer y lint de renderer/suite aprobados; pruebas de router ampliadas no ejecutadas aquí. Sin aceptación PHP 8.5, HTTP/browser, MariaDB ni acceso público. DT-057 sigue abierta.
