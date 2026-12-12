@@ -173,12 +173,16 @@
     [
       "Arquitectura y geometría",
       2,
-      []
+      [
+        "club-terracota"
+      ]
     ],
     [
       "Circo y carnaval",
       1,
-      []
+      [
+        "circo-de-papel"
+      ]
     ],
     [
       "Tropical y caribeña",
@@ -520,7 +524,7 @@
       "composition": "Bloques escalonados",
       "art": "Escultura abstracta y sombras",
       "motion": "Desplazamiento de bloques",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "bosque-de-bolsillo",
@@ -542,7 +546,7 @@
       "composition": "Carpa desplegable",
       "art": "Figuras de papel recortado",
       "motion": "Despliegue de carpa",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "arrecife-feliz",
