@@ -1853,7 +1853,7 @@ function invitationPlate(style,size,opacity,overrides={},copies=[]){
    path('M-34 153 H-21 M21 153 H34 M-34 149 H-21 M21 149 H34',{'stroke-width':.7},arch);
    for(const [a,b] of [[-24,-18],[24,18]])path('M'+a+' 100 V142 M'+b+' 100 V142',{'stroke-width':.45},arch);
   }
-  for(const [x,y,angle,s] of [[58,39,-32,1.2],[264,38,31,-1.2],[44,132,-55,.84],[276,132,55,-.84]]){
+  for(const [x,y,angle,s] of [[58,49,-32,1.2],[264,48,31,-1.2],[44,132,-55,.84],[276,132,55,-.84]]){
    const branch=add('g',{transform:'translate('+x+' '+y+') rotate('+angle+') scale('+s+' '+Math.abs(s)+')'});
    path('M0 23 Q12 1 0 -24',{'stroke-width':1},branch);
    for(let j=0;j<6;j++){const yy=18-j*7,dir=j%2?1:-1;path('M0 '+yy+' Q'+(dir*12)+' '+(yy-13)+' '+(dir*20)+' '+(yy-12)+' Q'+(dir*15)+' '+(yy+1)+' 0 '+yy+'Z',{fill:'currentColor','fill-opacity':.16,'stroke-width':.65},branch);}

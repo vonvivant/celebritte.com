@@ -3,7 +3,7 @@
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 
-Vigente desde 0.33.0; reemplaza la meta histórica de 310. 50 conceptos, 25 pilotos, 25 pendientes de implementación, 0 aprobados. Arrecife feliz agrega 23 objetos raíz; falta QA integral y gate artístico. Distribución editorial propuesta, no validada por el usuario individualmente. El inventario ejecutable es studio/catalog-plan.json. No contabilizar briefs como diseños terminados.
+Vigente desde 0.33.0; reemplaza la meta histórica de 310. 50 conceptos, 29 pilotos, 21 pendientes de implementación, 0 aprobados. Olivos y piedra, Crown Nocturne, Agua y paloma y Álbum de una vida agregan 81 objetos raíz; falta QA integral y gate artístico. Distribución editorial propuesta, no validada por el usuario individualmente. El inventario ejecutable es studio/catalog-plan.json. No contabilizar briefs como diseños terminados.
 
 | Nombre | Evento | Concepto | Composición | Recurso artístico | Movimiento propuesto |
 |---|---|---|---|---|---|
