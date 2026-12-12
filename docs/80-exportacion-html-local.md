@@ -19,3 +19,8 @@ Clona la vista renderizada una vez verificado el proyecto y cancelados los gesto
 `python3 tests/studio_static_export_logic.py` y `python3 tests/studio_static_export.py`. Gates restantes: todas las plantillas/densidades con fotos reales, descarga real, compatibilidad navegadores, tipografías y responsive, impresión nominal/bleed, raster/PDF y QR, vínculo público/privado con autorización. Producción NO-GO.
 
 Ampliación del catálogo a 29: los atributos de 28 láminas fueron revalidados contra la lista positiva del exportador. La suite integral recorre el selector dinámico; todavía no ejecutada.
+
+
+## Incremento: cuatro nuevas composiciones
+
+Jardín secreto (21 wrappers), Opalina (25), Huellas gigantes (25) y Trazo futuro (32): 103 objetos raíz SVG originales, paletas, composiciones y movimiento propios; edición de objetos y vistas compartidas tarjeta/micrositio. 33 pilotos, 17 por implementar, cero aprobados. Fragmento exacto e8d608f49c38cc90801d3dcfc36aa0f9b84cd578: ocho comprobaciones geométricas Chromium aislado 320/1100 px, tras corregir ancho de selección de trazos verticales. JS completo compilado en V8, 33739 aserciones de factory con DOM simulado, 730 wrappers vectoriales recontados, 3337 nodos comprobados contra la lista de atributos de exportación; 96 aserciones de importación. QA integral del Studio y gate artístico 27/30 pendientes; no son aprobaciones comerciales.

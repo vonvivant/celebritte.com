@@ -342,7 +342,7 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 
 ## Estado actual y ejecución
-[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 29/50 pilotos, 21 pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. El SQL del organizador es sólo borrador en database/drafts. Producción NO-GO.
+[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 33/50 pilotos, 17 pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. El SQL del organizador es sólo borrador en database/drafts. Producción NO-GO.
 
 ### Organizador: laboratorio integrado
 
@@ -403,3 +403,8 @@ Policy::guestMayRead para PRIVATE/INVITE_ONLY exige coincidencia exacta de polic
 ## Incremento v0.62.0 — CSV privado de RSVP
 
 Exportación privada RSVP CSV desde el panel y GET exacto `/organizer/{workspace}/{event}/rsvp.csv`: sesión, origen, cuota y snapshot autorizado del propietario reutilizados; no-store, attachment fijo, hasta 5.000 filas y 512 KiB. Columnas ASCII fijas, ID prefijado `id:`, status y conteos coherentes con RsvpSummary; sin contactos, texto libre, tokens ni versiones. CSV vacío con encabezado; errores sin attachment. PHP 8.4.24 E_ALL: 20 comprobaciones del renderer y lint de renderer/suite aprobados; pruebas de router ampliadas no ejecutadas aquí. Sin aceptación PHP 8.5, HTTP/browser, MariaDB ni acceso público. DT-057 sigue abierta.
+
+
+## Incremento v0.62.0 — cuatro diseños originales
+
+Jardín secreto (21 wrappers), Opalina (25), Huellas gigantes (25) y Trazo futuro (32): 103 objetos raíz SVG originales, paletas, composiciones y movimiento propios; edición de objetos y vistas compartidas tarjeta/micrositio. 33 pilotos, 17 por implementar, cero aprobados. Fragmento exacto e8d608f49c38cc90801d3dcfc36aa0f9b84cd578: ocho comprobaciones geométricas Chromium aislado 320/1100 px, tras corregir ancho de selección de trazos verticales. JS completo compilado en V8, 33739 aserciones de factory con DOM simulado, 730 wrappers vectoriales recontados, 3337 nodos comprobados contra la lista de atributos de exportación; 96 aserciones de importación. QA integral del Studio y gate artístico 27/30 pendientes; no son aprobaciones comerciales.

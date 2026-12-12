@@ -12,7 +12,8 @@
       "Botánicas y naturales",
       3,
       [
-        "herbario-de-amor"
+        "herbario-de-amor",
+        "jardin-secreto"
       ]
     ],
     [
@@ -72,7 +73,8 @@
       [
         "orbita-de-colores",
         "bosque-de-bolsillo",
-        "arrecife-feliz"
+        "arrecife-feliz",
+        "huellas-gigantes"
       ]
     ],
     [
@@ -109,7 +111,8 @@
       "Editorial de alta costura",
       3,
       [
-        "atelier-marfil"
+        "atelier-marfil",
+        "opalina"
       ]
     ],
     [
@@ -180,7 +183,8 @@
       "Arquitectura y geometría",
       2,
       [
-        "club-terracota"
+        "club-terracota",
+        "trazo-futuro"
       ]
     ],
     [
@@ -343,7 +347,7 @@
       "composition": "Puerta entre enredaderas",
       "art": "Rosas y fauna nocturna pintadas",
       "motion": "Apertura de verja",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "villa-limone",
@@ -475,7 +479,7 @@
       "composition": "Joyero abierto con facetas",
       "art": "Cabujones iridiscentes",
       "motion": "Barrido de luz",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "suenos-de-tinta",
@@ -574,7 +578,7 @@
       "composition": "Mapa de excavación",
       "art": "Fósiles y dinosaurios ilustrados",
       "motion": "Descubrimiento de fósil",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "tren-de-caramelo",
@@ -717,7 +721,7 @@
       "composition": "Plano técnico expandido",
       "art": "Trazos de proyecto y escalas",
       "motion": "Dibujo de plano",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "materia",

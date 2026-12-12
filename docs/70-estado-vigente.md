@@ -4,7 +4,7 @@
 
 ## Inventario y entrega
 
-- Catálogo: 50 conceptos, 29 pilotos codificados, 21 por implementar, 0 aprobaciones comerciales. 87 presentaciones objetivo de piloto (tres niveles por base, no 87 bases). 627 objetos raíz vectoriales recontados en V8 con DOM simulado y 54 botánicos históricos, total estimado 681; 63 de los lotes anteriores aún requieren validación geométrica real y 81 nuevos verificados de forma aislada.
+- Catálogo: 50 conceptos, 33 pilotos codificados, 17 por implementar, 0 aprobaciones comerciales. 99 presentaciones objetivo de piloto (tres niveles por base, no 99 bases). 730 objetos raíz vectoriales recontados en V8 con DOM simulado y 54 botánicos históricos, total estimado 784. Cuatro nuevas ilustraciones verificadas de forma geométrica aislada; no aceptación artística ni del Studio integral.
 - Villa Limone (32 objetos): grabado costero, postigos, villas, cítricos y mayólica. Atelier marfil (23): pliegues de seda, encaje, medallón y ornamento de cinta; no edición de nodos internos ni iniciales textuales personalizadas. Dos perfiles de CSS, tipografía, tarjeta/micrositio y movimiento, con ocho bloques demo cada uno. Sin licencia externa añadida. Revisión humana, contraste, integración, recursos finales y gate 27/30 pendientes.
 - Studio: duplicación aplica traslación común ±8 o máximo legal menor, reflejo visual correcto, sin deformar selección por clamping individual. Puede coincidir un eje si no existe desplazamiento común. Rechaza bloqueados/offset inválido. Copias, borrado, escala, giro, alineación y guías experimentales; importación JSON local v1 implementada; tiradores grupales, jerarquía, persistencia, exportación final y QA integral pendientes.
 - Organizador: CRUD privado de agenda/wishlist, moderación de bandeja, invitaciones/cupos y RSVP, con sesión revalidada, lock, CAS y CSRF separado; UI de laboratorio integrada. Bootstrap PDO preparado; ejercicio DB aislado sin ejecutar. Outbox con fencing, cuarentena y orquestador de lotes; resolver PDO de consentimiento y transporte SMTP TLS de laboratorio; CLI explícito con cuota global y lock, sin aceptación 003, credenciales externas ni cron. [Contrato API](31-panel-organizador.md). 002/003/004 siguen borradores, 001 intacto, índice público cerrado.
@@ -24,7 +24,7 @@ Evidencia previa separada: dos nuevos pilotos, 32/23 wrappers SVG, cuatro combin
 |---|---|
 | F0 infraestructura y marca | PHP 8.5 CLI/FPM/cron, extensiones, MariaDB aislada, permisos, TLS/DNS, registro de marca/dominio, rama protegida, backup y restore real (cifrado offline parcial, ver [71](71-backup-artefactos.md)) |
 | F1 identidad | Alta/verify/reset y sesiones persistentes, revocación, MFA, Google/Microsoft OIDC, permisos y pruebas A/B/concurrencia |
-| F2 Studio | 21 bases restantes; 50 aprobadas por revisión humana; QA 29 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
+| F2 Studio | 17 bases restantes; 50 aprobadas por revisión humana; QA 33 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
 | F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, aceptación de gestión de eventos propios, metas monetarias 004 y preferencias restantes, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
 | F4 billing/admin | Sandbox Mercado Pago, precios/versiones, derechos gratuitos, expiración, conciliación, reembolso, roles y auditoría |
 | F5 integraciones | Validación SQL real de leases y fencing del outbox, worker, consentimiento 003 y transporte SMTP de proveedor, Remember, calendario/QR/PDF, mapas, música/LookBook, CMS/SEO, ES/EN/PT |
@@ -154,3 +154,8 @@ Policy::guestMayRead para PRIVATE/INVITE_ONLY exige coincidencia exacta de polic
 ## Incremento: CSV privado de asistencia
 
 Exportación privada RSVP CSV desde el panel y GET exacto `/organizer/{workspace}/{event}/rsvp.csv`: sesión, origen, cuota y snapshot autorizado del propietario reutilizados; no-store, attachment fijo, hasta 5.000 filas y 512 KiB. Columnas ASCII fijas, ID prefijado `id:`, status y conteos coherentes con RsvpSummary; sin contactos, texto libre, tokens ni versiones. CSV vacío con encabezado; errores sin attachment. PHP 8.4.24 E_ALL: 20 comprobaciones del renderer y lint de renderer/suite aprobados; pruebas de router ampliadas no ejecutadas aquí. Sin aceptación PHP 8.5, HTTP/browser, MariaDB ni acceso público. DT-057 sigue abierta.
+
+
+## Incremento: cuatro nuevas composiciones
+
+Jardín secreto (21 wrappers), Opalina (25), Huellas gigantes (25) y Trazo futuro (32): 103 objetos raíz SVG originales, paletas, composiciones y movimiento propios; edición de objetos y vistas compartidas tarjeta/micrositio. 33 pilotos, 17 por implementar, cero aprobados. Fragmento exacto e8d608f49c38cc90801d3dcfc36aa0f9b84cd578: ocho comprobaciones geométricas Chromium aislado 320/1100 px, tras corregir ancho de selección de trazos verticales. JS completo compilado en V8, 33739 aserciones de factory con DOM simulado, 730 wrappers vectoriales recontados, 3337 nodos comprobados contra la lista de atributos de exportación; 96 aserciones de importación. QA integral del Studio y gate artístico 27/30 pendientes; no son aprobaciones comerciales.
