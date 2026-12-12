@@ -386,3 +386,5 @@ Metas monetarias privadas: revisiones append-only con actor/fecha, moneda fija y
 
 
 Gestión de eventos propios: listado, creación privada, edición y archivo de borradores mediante API y pantalla de laboratorio opcionales. Sin publicación ni cobro. [Contrato](docs/77-eventos-propios.md).
+
+Studio: copia de recuperación local voluntaria (IndexedDB), sin sincronización ni autoguardado. Ver [73](docs/73-importacion-studio.md).

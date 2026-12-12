@@ -26,3 +26,9 @@ Ejecutar lógica con `python3 tests/studio_import.py`, navegador aislado con `py
 ## Duplicación de bloques
 
 Duplicar una sección ahora revalida el presupuesto agregado de imágenes antes de modificar historial, IDs o estado. Ocho casos en V8 con cabeceras PNG sintéticas (límite, referencia extraña, sección sin imagen, datos inválidos y ausencia de mutación). Regresión Chromium con PNG reales preparada, no ejecutada en esta intervención.
+
+## Copia de recuperación local
+
+Copia de recuperación local explícita de una sola ranura mediante IndexedDB, con guardar/reemplazar, recuperar y eliminar. No autoguardado, sincronización, cifrado ni recuperación automática; no se modifica edición al borrar. Revalida esquema y presupuesto de imágenes, espera confirmación de transacción y protege contra restauración obsoleta. 12 escenarios aislados en Chromium con IndexedDB/editor/importador simulados; JS completo compilado. Prueba integral con almacenamiento real preparada pero no ejecutada: navegación HTTP/file bloqueada en este entorno. No equivale a persistencia de servidor.
+
+Un único registro por origen/navegador; guardar reemplaza la copia anterior y recuperar utiliza importación v1 con deshacer. No usar en dispositivos compartidos; eliminar al terminar. El navegador puede denegar almacenamiento o borrarlo, incluso en modo privado. Varias pestañas comparten la ranura (última escritura confirmada gana); no hay CAS entre pestañas. Exportación JSON sigue disponible. Ejecutar `python3 tests/studio_recovery_isolated.py` y `python3 tests/studio_recovery_browser.py`.
