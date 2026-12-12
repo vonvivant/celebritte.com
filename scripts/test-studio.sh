@@ -16,13 +16,13 @@ with tempfile.TemporaryDirectory() as d:
         p.write_text(script)
         subprocess.run(["node","--check",str(p)],check=True)
 PY
-for test in tests/studio_layer_duplicates.py tests/studio_copy_deletion.py tests/studio_group_scale.py tests/studio_group_rotation.py tests/studio_group_layout.py tests/studio_group_snap.py tests/studio_import.py tests/studio_autosave.py; do
+for test in tests/studio_layer_duplicates.py tests/studio_copy_deletion.py tests/studio_group_scale.py tests/studio_group_rotation.py tests/studio_group_layout.py tests/studio_group_snap.py tests/studio_import.py tests/studio_autosave.py tests/studio_history.py; do
   python3 "$test"
 done
 if [[ "${1:-}" == "--browser" ]]; then
   for test in tests/studio_*.py; do
     case "$test" in
-      tests/studio_layer_duplicates.py|tests/studio_copy_deletion.py|tests/studio_group_scale.py|tests/studio_group_rotation.py|tests/studio_group_layout.py|tests/studio_group_snap.py|tests/studio_import.py|tests/studio_autosave.py) continue ;;
+      tests/studio_layer_duplicates.py|tests/studio_copy_deletion.py|tests/studio_group_scale.py|tests/studio_group_rotation.py|tests/studio_group_layout.py|tests/studio_group_snap.py|tests/studio_import.py|tests/studio_autosave.py|tests/studio_history.py) continue ;;
     esac
     python3 "$test"
   done

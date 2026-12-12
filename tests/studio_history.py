@@ -1,0 +1,8 @@
+"""Verify exact snapshot helpers in Node, including count and payload budgets."""
+import json
+import subprocess
+from pathlib import Path
+source=(Path(__file__).resolve().parents[1]/'studio/pilot.html').read_text(encoding='utf-8')
+fragment=source[source.index('// Bound retained snapshot payload'):source.index('function projectFail()')]
+cases="let checks=0;function ck(v,label){if(!v)throw Error(label);checks++}\nconst stack=[];for(let i=0;i<20;i++)pushSnapshot(stack,{title:String(i)});ck(stack.length===16,'count');ck(stack[0].title==='4','oldest');ck(stack.at(-1).title==='19','latest');\nconst source={title:'before',blocks:[{title:'nested'}]};pushSnapshot(stack,source);source.blocks[0].title='mutated';ck(stack.at(-1).blocks[0].title==='nested','independent');\nconst huge='x'.repeat(5*1024*1024);const large=[];for(let i=0;i<6;i++)pushSnapshot(large,{image:huge,id:i});ck(large.length===3,'payload');ck(large[0].id===3&&large.at(-1).id===5,'eviction');ck(large.reduce((a,b)=>a+snapshotSize(b),0)<=HISTORY_BUDGET,'bound');\nconst popped=popSnapshot(large);ck(!historySizes.has(popped),'invalidate');popped.image='';pushSnapshot(large,popped);ck(snapshotSize(large.at(-1))===JSON.stringify(popped).length*2,'recalculate');\nck(!pushSnapshot(large,{image:'x'.repeat(17*1024*1024)})&&large.length===0,'oversize discontinuity');\nlet undo=[],redo=[],state={title:'a'};pushSnapshot(undo,state);state.title='b';pushSnapshot(undo,state);state.title='c';pushSnapshot(redo,state);state=popSnapshot(undo);ck(state.title==='b','undo');pushSnapshot(undo,state);state=popSnapshot(redo);ck(state.title==='c','redo');\nreturn checks;"
+subprocess.run(['node','-e','console.log(new Function('+json.dumps(fragment+cases)+')()+" history checks passed")'],check=True)
