@@ -33,7 +33,8 @@
       "Minimalistas y modernas",
       2,
       [
-        "blanco-editorial"
+        "blanco-editorial",
+        "primera-lluvia"
       ]
     ],
     [
@@ -68,7 +69,8 @@
       "Infantiles",
       5,
       [
-        "orbita-de-colores"
+        "orbita-de-colores",
+        "bosque-de-bolsillo"
       ]
     ],
     [
@@ -116,7 +118,9 @@
     [
       "Acuarelas artísticas",
       3,
-      []
+      [
+        "marea-de-perlas"
+      ]
     ],
     [
       "Japonesa y oriental",
@@ -162,7 +166,9 @@
     [
       "Rock, jazz y blues",
       1,
-      []
+      [
+        "vinilo-privado"
+      ]
     ],
     [
       "Arquitectura y geometría",
@@ -371,7 +377,7 @@
       "composition": "Horizonte acuático abierto",
       "art": "Acuarela marina y conchas",
       "motion": "Ondulación de marea",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "grulla-de-papel",
@@ -503,7 +509,7 @@
       "composition": "Funda de disco desplegable",
       "art": "Surcos y cartel de club",
       "motion": "Giro de vinilo",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "club-terracota",
@@ -525,7 +531,7 @@
       "composition": "Diorama por estratos",
       "art": "Animales de fieltro ilustrados",
       "motion": "Aparición por capas",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "circo-de-papel",
@@ -602,7 +608,7 @@
       "composition": "Composición suspendida",
       "art": "Gotas de cerámica ilustradas",
       "motion": "Balanceo suave",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "pequeno-sol",

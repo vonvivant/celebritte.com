@@ -290,9 +290,55 @@
 @keyframes motif-planisphere{from{opacity:0;transform:rotate(-28deg)}to{opacity:.4;transform:none}}
 .motion-on.density-advanced.obsidian .theme-motif{animation:motif-cartouche 1.5s ease-out both;animation-delay:calc(var(--i)*50ms)}
 .motion-on.density-advanced.meridian .theme-motif{animation:motif-planisphere 1.7s ease-out both;animation-delay:calc(var(--i)*45ms)}
+
+/* Four independent authored compositions: tidal folio, jazz sleeve, woodland and ceramic mobile. */
+.page.pearlsea{--arrival-x:0px;--arrival-y:14px;--arrival-r:0deg}
+.pearlsea .hero{min-height:clamp(410px,67cqw,710px);padding:clamp(30px,7cqw,86px)}
+.pearlsea .hero h1,.pearlsea .invite-card h1{font-weight:400;font-style:italic;letter-spacing:-.035em;max-width:14ch}
+.page.pearlsea:not(.density-minimal) .hero{background:linear-gradient(176deg,var(--paper) 20%,var(--bg) 78%);border-bottom:3px double var(--accent)}
+.page.pearlsea:not(.density-minimal) .hero:before{inset:3%;border-block:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:50% 50% 10% 10%}
+.pearlsea .sections{gap:clamp(14px,4cqw,32px)}
+.page.pearlsea:not(.density-minimal) .section{border:0;border-bottom:1px solid var(--accent);border-radius:0;padding:clamp(24px,6cqw,64px)}
+.page.pearlsea:not(.density-minimal) .section:nth-child(3n+1){grid-column:1/-1;background:var(--paper);text-align:center}
+.page.pearlsea:not(.density-minimal) .invite-card{background:linear-gradient(160deg,var(--paper),var(--bg));border:3px double var(--accent)}
+.page.vinyl{--arrival-x:-16px;--arrival-y:0px;--arrival-r:-1deg}
+.vinyl .hero{min-height:clamp(400px,66cqw,680px);padding:clamp(26px,6cqw,70px)}
+.vinyl .hero h1,.vinyl .invite-card h1{font-weight:700;letter-spacing:-.065em;text-transform:uppercase;max-width:12ch}
+.page.vinyl:not(.density-minimal) .hero{background:linear-gradient(125deg,var(--paper) 50%,var(--bg) 50%);border:2px solid var(--accent)}
+.page.vinyl:not(.density-minimal) .hero:before{inset:8px;border:1px dashed var(--accent)}
+.vinyl .sections{gap:8px;padding:10px}
+.page.vinyl:not(.density-minimal) .section{border:1px dashed var(--accent);border-radius:0;padding:clamp(20px,4cqw,44px)}
+.page.vinyl:not(.density-minimal) .section:nth-child(4n+1){grid-column:1/-1;background:var(--bg)}
+.page.vinyl:not(.density-minimal) .invite-card{border:2px solid var(--accent);background:linear-gradient(125deg,var(--paper) 50%,var(--bg) 50%)}
+.page.pocketwoods{--arrival-x:0px;--arrival-y:18px;--arrival-r:1.5deg}
+.pocketwoods .hero{min-height:clamp(420px,70cqw,720px);padding:clamp(30px,7cqw,80px)}
+.pocketwoods .hero h1,.pocketwoods .invite-card h1{font-weight:750;letter-spacing:-.045em;max-width:12ch}
+.page.pocketwoods:not(.density-minimal) .hero{background:radial-gradient(ellipse at 50% 35%,var(--paper) 30%,var(--bg) 80%);border:2px dashed var(--accent);border-radius:42% 42% 15px 15px}
+.pocketwoods .sections{gap:clamp(12px,3cqw,24px)}
+.page.pocketwoods:not(.density-minimal) .section{border:1px dashed var(--accent);border-radius:24px;padding:clamp(22px,4cqw,46px)}
+.page.pocketwoods:not(.density-minimal) .section:nth-child(4n+1){grid-column:1/-1;border-radius:40px;text-align:center}
+.page.pocketwoods:not(.density-minimal) .invite-card{border:2px dashed var(--accent);border-radius:40% 40% 20px 20px;background:var(--paper)}
+.page.firstdrop{--arrival-x:10px;--arrival-y:12px;--arrival-r:-.7deg}
+.firstdrop .hero{min-height:clamp(420px,69cqw,720px);padding:clamp(28px,7cqw,82px)}
+.firstdrop .hero h1,.firstdrop .invite-card h1{font-weight:400;letter-spacing:-.055em;max-width:13ch}
+.page.firstdrop:not(.density-minimal) .hero{background:linear-gradient(180deg,var(--paper) 65%,var(--bg));border-top:1px solid var(--accent)}
+.page.firstdrop:not(.density-minimal) .hero:before{inset:5%;border-inline:1px dotted var(--accent)}
+.firstdrop .sections{gap:clamp(16px,4cqw,36px)}
+.page.firstdrop:not(.density-minimal) .section{border:0;border-top:1px dotted var(--accent);border-radius:0;padding:clamp(20px,5cqw,54px)}
+.page.firstdrop:not(.density-minimal) .section:nth-child(2n+1){grid-column:1/-1;background:var(--paper);text-align:center}
+.page.firstdrop:not(.density-minimal) .invite-card{border:1px solid var(--accent);background:linear-gradient(180deg,var(--paper),var(--bg))}
+@container(max-width:520px){.pearlsea .hero,.vinyl .hero,.pocketwoods .hero,.firstdrop .hero{padding:28px 20px}.page.pearlsea .section:nth-child(3n+1),.page.vinyl .section:nth-child(4n+1),.page.pocketwoods .section:nth-child(4n+1),.page.firstdrop .section:nth-child(2n+1){grid-column:1}}
+@keyframes motif-tide{from{opacity:0;transform:translate(-12px,5px)}to{opacity:.4;transform:none}}
+@keyframes motif-groove{from{opacity:0;transform:rotate(-100deg) scale(.75)}to{opacity:.4;transform:none}}
+@keyframes motif-pine{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:.4;transform:none}}
+@keyframes motif-ceramic{0%{opacity:0;transform:rotate(-9deg) translateY(-8px)}65%{opacity:.4;transform:rotate(4deg)}100%{opacity:.4;transform:none}}
+.motion-on.density-advanced.pearlsea .theme-motif{animation:motif-tide 1.8s ease-out both;animation-delay:calc(var(--i)*45ms)}
+.motion-on.density-advanced.vinyl .theme-motif{animation:motif-groove 1.4s ease-out both;animation-delay:calc(var(--i)*55ms)}
+.motion-on.density-advanced.pocketwoods .theme-motif{animation:motif-pine 1.5s ease-out both;animation-delay:calc(var(--i)*65ms)}
+.motion-on.density-advanced.firstdrop .theme-motif{animation:motif-ceramic 1.7s ease-out both;animation-delay:calc(var(--i)*60ms)}
 </style>
 </head><body>
-<header><strong>Celebritte<span style="color:#d7b78b">.</span> Studio</strong><small>Laboratorio privado · 18 pilotos / 50 conceptos · no publica ni envía mensajes</small></header>
+<header><strong>Celebritte<span style="color:#d7b78b">.</span> Studio</strong><small>Laboratorio privado · 22 pilotos / 50 conceptos · no publica ni envía mensajes</small></header>
 <main><aside aria-label="Editor de diseño"><h2>Personalizá tu invitación</h2><p class="lab-note">Los cambios son locales y temporales. Cambiar de plantilla descarta la edición actual.</p><label>Plantilla<select id="template"></select></label><div class="tools"><button id="undo" type="button">Deshacer</button><button id="redo" type="button">Rehacer</button><button id="reset" type="button">Restablecer</button></div><h3>Portada y tema</h3><div id="theme"></div><h3>Secciones</h3><div id="blocks"></div><label>Nuevo bloque<select id="addType"></select></label><button id="add" type="button">Agregar sección</button><p id="status" role="status" class="lab-note"></p></aside><div class="workspace"><div class="toolbar"><div><strong id="currentName"></strong><div class="lab-note" id="currentFamily"></div></div><div class="tools"><button id="mobile" type="button" aria-pressed="false">Móvil</button><button id="desktop" type="button" aria-pressed="true">Escritorio</button><button id="cardMode" type="button" aria-pressed="false">Tarjeta</button><button id="botanicalCanvasMode" type="button" aria-pressed="false">Mover ornamentos</button><button id="canvasSnap" type="button" aria-pressed="true" disabled>Guías magnéticas</button><!-- Independent art prototype; does not publish or mutate editor state. --><a href="demos/herbario-de-amor.html" target="_blank" rel="noopener noreferrer">Demo Herbario</a><button id="import" type="button">Importar JSON</button><input id="importFile" type="file" accept=".json,application/json" aria-label="Importar proyecto JSON" hidden><button id="export" type="button">Exportar JSON</button></div></div><div id="canvasNudge" class="canvas-nudge" role="group" aria-label="Mover objeto seleccionado con teclado" hidden><span id="nudgeSelection" aria-live="polite"></span><div class="tools"><button type="button" data-nudge="-1,0" aria-label="Mover a la izquierda">←</button><button type="button" data-nudge="0,-1" aria-label="Mover hacia arriba">↑</button><button type="button" data-nudge="0,1" aria-label="Mover hacia abajo">↓</button><button type="button" data-nudge="1,0" aria-label="Mover a la derecha">→</button><label><input id="nudgeLarge" type="checkbox"> Paso de 10 unidades</label></div><p class="lab-note">Flechas con foco en un botón de movimiento; Shift multiplica el paso normal por diez. Movimiento libre, sin ajuste magnético.</p></div><details id="canvasLayers" class="canvas-layers" hidden><summary>Capas y selección múltiple</summary><p class="lab-note">Marcá objetos visibles o recuperá un grupo. Arrastrá un miembro marcado o usá las flechas para moverlos juntos. Clic en otro objeto o inspector vuelve a selección individual.</p><div class="tools"><button type="button" id="layersAll">Seleccionar visibles</button><button type="button" id="layersClear">Limpiar selección múltiple</button><span id="layersCount" aria-live="polite"></span></div><div class="tools"><button type="button" id="layersDuplicate">Duplicar objetos</button><button type="button" id="layersDeleteCopies">Eliminar copias</button><button type="button" id="layersShrink">Reducir grupo 10%</button><button type="button" id="layersGrow">Ampliar grupo 10%</button><button type="button" id="layersRotateLeft">Girar grupo −15°</button><button type="button" id="layersRotateRight">Girar grupo +15°</button><button type="button" id="layersAlignX">Alinear centros X</button><button type="button" id="layersAlignY">Alinear centros Y</button><button type="button" id="layersDistributeX">Distribuir centros X</button><button type="button" id="layersDistributeY">Distribuir centros Y</button><button type="button" id="layersGroup">Agrupar selección</button><button type="button" id="layersLock">Bloquear transformación de selección</button><button type="button" id="layersUnlock">Desbloquear todas del estilo</button></div><div id="layerGroupsList" class="layer-groups" aria-label="Grupos guardados"></div><div id="layersList" class="layers-list" role="group" aria-label="Objetos visibles de la composición"></div></details><div id="canvas" class="canvas desktop"><article id="preview" class="page" aria-label="Vista previa de invitación"></article></div></div></main>
 <script>
 'use strict';
@@ -315,7 +361,11 @@ const designs=[
  ['grulla-de-papel','Grulla de papel','Japonesa y oriental','origami','#F7F1E6','#352F2C','#8F3633','#FFFDF8','baskerville','◇','Dos caminos, un destino','Akira & Lucía','Como el papel que se transforma, celebramos todo lo que empieza.','12 de septiembre · 17:00','Casa del Agua','gallery,details,rsvp,agenda,wishes,gifts,countdown,dress'],
  ['estancia-del-sur','Estancia del sur','Argentina y tradiciones regionales','estancia','#EDE6D3','#323C2D','#6B5739','#FBF7EA','garamond','✳','Donde el cielo se encuentra con la tierra','Malena & Juan','Nos espera una tarde de campo, música y abrazos.','28 de marzo · 16:30','Estancia Los Ombúes','agenda,gallery,details,dress,countdown,wishes,rsvp,gifts'],
  ['carta-de-obsidiana','Carta de obsidiana','Rococó y barroco','obsidian','#211922','#F4E6D5','#D6AD7C','#302332','garamond','❦','Un pacto entre sombras y luz','Renata & Bruno','Una noche de flores, velas y promesas eternas.','24 de octubre · 20:00','Palacio de las Dalias','dress,details,gallery,agenda,countdown,gifts,rsvp,wishes'],
- ['meridiano','Meridiano','Astrología y zodíaco','meridian','#101F32','#EDF2F5','#B4CBD8','#1D3248','baskerville','✧','Bajo el mismo cielo','Alma & Leo','Encontramos nuestro norte en el mismo universo.','6 de marzo · 19:00','Observatorio del Bosque','countdown,details,gallery,wishes,agenda,rsvp,dress,gifts']
+ ['meridiano','Meridiano','Astrología y zodíaco','meridian','#101F32','#EDF2F5','#B4CBD8','#1D3248','baskerville','✧','Bajo el mismo cielo','Alma & Leo','Encontramos nuestro norte en el mismo universo.','6 de marzo · 19:00','Observatorio del Bosque','countdown,details,gallery,wishes,agenda,rsvp,dress,gifts'],
+ ["marea-de-perlas","Marea de perlas","Acuarelas artísticas","pearlsea","#EDF3F0","#284B52","#48767C","#FBFAF5","palatino","≈","Donde comienza nuestra marea","Marina & Julián","Una celebración entre brisas, conchas y luz de mar.","19 de diciembre · 17:00","Casa de la Costa","gallery,countdown,details,wishes,agenda,dress,rsvp,gifts"],
+ ["vinilo-privado","Vinilo privado","Rock, jazz y blues","vinyl","#222526","#F7E7C7","#DAB16A","#303536","mono","♫","Una noche en el club","40 años de Martín","La mejor selección: amigos, música y una noche sin prisa.","7 de agosto · 21:00","Club del Sur","agenda,dress,details,rsvp,countdown,gallery,gifts,wishes"],
+ ["bosque-de-bolsillo","Bosque de bolsillo","Infantiles","pocketwoods","#E9EEDC","#344632","#6A7644","#FFF8E8","humanist","✳","Una aventura pequeñita","Los 5 de Mila","Conejos, zorros y amigos del bosque te esperan para jugar.","10 de mayo · 15:30","La Casita del Bosque","countdown,details,agenda,gallery,wishes,rsvp,gifts,dress"],
+ ["primera-lluvia","Primera lluvia","Minimalistas y modernas","firstdrop","#F3E8E2","#503D3B","#936759","#FFFAF4","geometric","◌","Una pequeña alegría","Bienvenida, Elena","Celebramos la dulzura de una vida que está por llegar.","15 de junio · 16:00","Casa de Abril","wishes,gallery,details,countdown,gifts,agenda,rsvp,dress"]
 ];
 const blockTypes={details:['Datos del evento','Fecha y lugar de la celebración.'],countdown:['Cuenta regresiva','¡Cada día falta menos!'],agenda:['Cronograma','Recepción · Bienvenida\nActividad principal · Encuentro\nCierre · Despedida'],gallery:['Galería','Un espacio para nuestros recuerdos.'],dress:['Código de vestimenta','Vení con un estilo que te haga sentir bien.'],rsvp:['Confirmación de asistencia','Nos encantaría contar con vos.'],wishes:['Buenos deseos','Dejanos un mensaje para recordar este día.'],gifts:['Lista de deseos','Tu compañía es nuestro mejor regalo.'],text:['Un mensaje especial','Escribí aquí tu propio mensaje.']};
 // Local stacks work offline. Generated preview injects verified installed packages only.
@@ -497,7 +547,7 @@ function editor(){colorWidgets=[];const theme=by('theme');theme.replaceChildren(
 // Fixed original vector ornaments, never user-supplied markup; palette remains editable.
 function ornament(style){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 220 350');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','art-ornament');const add=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);svg.append(n);return n;};const path=(d,fill='none',stroke='currentColor',width='1.2')=>add('path',{d,fill,stroke,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});if(style==='botanical'){path('M35 340 Q72 245 94 174 T175 15');path('M66 272 Q31 209 18 151 M92 190 Q147 169 208 108 M111 145 Q76 98 72 48');for(const d of ['M56 290 Q13 272 14 228 Q62 240 56 290','M75 247 Q107 202 150 211 Q133 259 75 247','M89 208 Q35 184 30 143 Q82 150 89 208','M107 166 Q141 114 189 117 Q175 157 107 166','M124 129 Q77 107 73 64 Q117 77 124 129','M145 91 Q177 47 207 51 Q193 93 145 91','M159 60 Q126 33 140 5 Q172 26 159 60','M35 208 Q3 192 4 160 Q31 169 35 208','M152 165 Q178 132 212 138 Q194 168 152 165'])path(d,'currentColor','none');}else{path('M36 345 Q106 251 105 174 Q110 108 155 53');path('M70 288 Q17 247 22 196 M101 213 Q163 205 202 146 M113 139 Q69 99 65 55');for(const d of ['M68 292 Q19 282 19 234 Q64 247 68 292','M99 235 Q148 193 184 218 Q143 249 99 235','M109 153 Q62 151 55 105 Q105 115 109 153'])path(d,'none','currentColor','1.7');for(const [x,y,r] of [[155,53,24],[22,196,17],[202,146,18],[65,55,14]]){for(let i=0;i<5;i++){const a=i*72;add('ellipse',{cx:x,cy:y-r*.68,rx:r*.52,ry:r*.82,transform:'rotate('+a+' '+x+' '+y+')',fill:'currentColor',opacity:'.25',stroke:'currentColor','stroke-width':'1'});}add('circle',{cx:x,cy:y,r:r*.25,fill:'currentColor'});}}return svg;}
 // Original fixed vector studies; no user SVG or markup. The motif and motion are paired by composition.
-const artProfiles=Object.freeze({"botanical":{"name":"leaf","path":"M0 -14 Q22 -10 0 14 Q-18 4 0 -14Z M0 -14V14"},"floral":{"name":"petal","path":"M0 0 C-30 -22 -10 -30 0 -12 C10 -30 30 -22 0 0Z"},"noir":{"name":"fan","path":"M0 14 L-16 -12 L0 -6 L16 -12 Z M0 14V-6"},"editorial":{"name":"rule","path":"M-18 -8 H18 M-18 0 H8 M-18 8 H14"},"postal":{"name":"stamp","path":"M-13 -13 H13 V13 H-13 Z M-8 5 L8 -5 M-8 0 L8 -10"},"cinema":{"name":"film","path":"M-18 -10 H18 V10 H-18 Z M-12 -10 V10 M12 -10 V10"},"travel":{"name":"route","path":"M-16 10 Q-4 -18 8 0 T18 -8 M-16 6 V14 M-20 10 H-12"},"fairytale":{"name":"prism","path":"M0 -18 L12 0 L0 18 L-12 0Z M-12 0 H12 M0 -18V18"},"kids":{"name":"orbit","path":"M-16 0 A16 6 0 1 0 16 0 A16 6 0 1 0 -16 0 M0 -9 A9 9 0 1 0 0 9 A9 9 0 1 0 0 -9"},"gaming":{"name":"pixel","path":"M-14 -5 H-5 V-14 H5 V-5 H14 V5 H5 V14 H-5 V5 H-14Z"},"grace":{"name":"glass","path":"M0 -18 Q-15 -5 -12 14 H12 Q15 -5 0 -18Z M0 -18V14 M-12 4H12"},"forum":{"name":"network","path":"M-15 -10 L0 12 L15 -10 Z M-15 -10 H15 M0 12 V18"},"limone":{"name":"citrus","path":"M0 -15 C-16 -8 -16 10 -3 15 Q0 20 3 15 C16 10 16 -8 0 -15Z M0 -15 Q8 -24 16 -17"},"atelier":{"name":"silk","path":"M-18 -12 Q-4 -3 0 14 Q4 -3 18 -12 M-12 -14 Q0 -6 12 -14 M0 14V20"},"origami":{"name":"fold","path":"M-19 -9 L-3 -4 L8 13 L3 -3 L19 -6 L8 13 L10 -18 L19 -14"},"estancia":{"name":"pampas","path":"M-15 14 Q-12 -5 -16 -12 M-15 14 Q0 -6 0 -20 M-15 14 Q9 2 17 -12 M-20 14 H20"},"obsidian":{"name":"cartouche","path":"M0 -18 C-22 -18 -22 18 0 18 C22 18 22 -18 0 -18Z M0 -8 Q-16 -4 0 12 Q16 -4 0 -8"},"meridian":{"name":"planisphere","path":"M-16 0 A16 16 0 1 0 16 0 A16 16 0 1 0 -16 0 M0 -16 V16 M-16 0 H16 M-10 -10 L10 10"}}); 
+const artProfiles=Object.freeze({"botanical":{"name":"leaf","path":"M0 -14 Q22 -10 0 14 Q-18 4 0 -14Z M0 -14V14"},"floral":{"name":"petal","path":"M0 0 C-30 -22 -10 -30 0 -12 C10 -30 30 -22 0 0Z"},"noir":{"name":"fan","path":"M0 14 L-16 -12 L0 -6 L16 -12 Z M0 14V-6"},"editorial":{"name":"rule","path":"M-18 -8 H18 M-18 0 H8 M-18 8 H14"},"postal":{"name":"stamp","path":"M-13 -13 H13 V13 H-13 Z M-8 5 L8 -5 M-8 0 L8 -10"},"cinema":{"name":"film","path":"M-18 -10 H18 V10 H-18 Z M-12 -10 V10 M12 -10 V10"},"travel":{"name":"route","path":"M-16 10 Q-4 -18 8 0 T18 -8 M-16 6 V14 M-20 10 H-12"},"fairytale":{"name":"prism","path":"M0 -18 L12 0 L0 18 L-12 0Z M-12 0 H12 M0 -18V18"},"kids":{"name":"orbit","path":"M-16 0 A16 6 0 1 0 16 0 A16 6 0 1 0 -16 0 M0 -9 A9 9 0 1 0 0 9 A9 9 0 1 0 0 -9"},"gaming":{"name":"pixel","path":"M-14 -5 H-5 V-14 H5 V-5 H14 V5 H5 V14 H-5 V5 H-14Z"},"grace":{"name":"glass","path":"M0 -18 Q-15 -5 -12 14 H12 Q15 -5 0 -18Z M0 -18V14 M-12 4H12"},"forum":{"name":"network","path":"M-15 -10 L0 12 L15 -10 Z M-15 -10 H15 M0 12 V18"},"limone":{"name":"citrus","path":"M0 -15 C-16 -8 -16 10 -3 15 Q0 20 3 15 C16 10 16 -8 0 -15Z M0 -15 Q8 -24 16 -17"},"atelier":{"name":"silk","path":"M-18 -12 Q-4 -3 0 14 Q4 -3 18 -12 M-12 -14 Q0 -6 12 -14 M0 14V20"},"origami":{"name":"fold","path":"M-19 -9 L-3 -4 L8 13 L3 -3 L19 -6 L8 13 L10 -18 L19 -14"},"estancia":{"name":"pampas","path":"M-15 14 Q-12 -5 -16 -12 M-15 14 Q0 -6 0 -20 M-15 14 Q9 2 17 -12 M-20 14 H20"},"obsidian":{"name":"cartouche","path":"M0 -18 C-22 -18 -22 18 0 18 C22 18 22 -18 0 -18Z M0 -8 Q-16 -4 0 12 Q16 -4 0 -8"},"meridian":{"name":"planisphere","path":"M-16 0 A16 16 0 1 0 16 0 A16 16 0 1 0 -16 0 M0 -16 V16 M-16 0 H16 M-10 -10 L10 10"},"pearlsea":{"name":"tide","path":"M-18 0 Q-9 -12 0 0 T18 0 M-18 8 Q-9 -4 0 8 T18 8"},"vinyl":{"name":"groove","path":"M-16 0 A16 16 0 1 0 16 0 A16 16 0 1 0 -16 0 M-8 0 A8 8 0 1 0 8 0 A8 8 0 1 0 -8 0 M0 -3 V3"},"pocketwoods":{"name":"pine","path":"M0 -18 L-10 -2 H-5 L-15 12 H15 L5 -2 H10 Z M0 12 V19"},"firstdrop":{"name":"ceramic","path":"M0 -20 V-12 C-7 -2 -14 5 -12 12 Q0 25 12 12 C14 5 7 -2 0 -12Z"}}); 
 function detailLayer(style){const profile=artProfiles[style],layer=el('div');layer.className='detail-layer';layer.setAttribute('aria-hidden','true');if(!profile)return layer;const ns='http://www.w3.org/2000/svg';for(let i=0;i<16;i++){const n=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');n.setAttribute('viewBox','-24 -24 48 48');n.setAttribute('focusable','false');n.setAttribute('class','theme-motif');path.setAttribute('d',profile.path);path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.3');path.setAttribute('stroke-linejoin','round');n.append(path);n.style.setProperty('--i',String(i));n.style.left=(i%2?87+(i%3)*2:3+(i%3)*2)+'%';n.style.top=(5+Math.floor(i/2)*12)+'%';layer.append(n);}return layer;}
 // Card preview is transient UI state, not a published invitation or a second design.
 // All displayed content is shared with the editor; opening is explicit and accessible.
@@ -1062,7 +1112,7 @@ function applyPlateObjects(svg,layers,overrides){
   svg.append(g);
  }
 }
-const plateStyles=Object.freeze(['floral','noir','fairytale','travel','editorial','postal','cinema','kids','gaming','grace','forum','limone','atelier','origami','estancia','obsidian','meridian']);
+const plateStyles=Object.freeze(['floral','noir','fairytale','travel','editorial','postal','cinema','kids','gaming','grace','forum','limone','atelier','origami','estancia','obsidian','meridian','pearlsea','vinyl','pocketwoods','firstdrop']);
 function invitationPlate(style,size,opacity,overrides={},copies=[]){
  if(!plateStyles.includes(style))return null;
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
@@ -1375,6 +1425,86 @@ function invitationPlate(style,size,opacity,overrides={},copies=[]){
    }
    path('M'+(x-19)+' 23 H'+(x+19)+' M'+(x-19)+' 151 H'+(x+19),{'stroke-width':.6});
   }
+ }else if(style==='pearlsea'){
+  // Original watercolor-inspired coastal plate: translucent tidal bands, shell ribs and pearls.
+  for(const [d,opacity] of [['M8 100 Q43 76 79 98 T151 98 T223 95 T312 86 L312 130 Q235 148 154 127 T8 140Z',.065],['M8 113 Q49 90 89 109 T166 112 T235 102 T312 105 L312 143 Q232 155 156 139 T8 152Z',.11],['M8 137 Q48 116 88 130 T168 132 T246 122 T312 123 L312 163 H8Z',.17]])path(d,{fill:'currentColor','fill-opacity':opacity,'stroke-width':.55});
+  circle(160,57,36,{'stroke-width':.7,'fill':'currentColor','fill-opacity':.075});
+  for(let i=0;i<6;i++){const y=87+i*9;path('M16 '+y+' Q52 '+(y-10)+' 96 '+y+' T180 '+y+' T260 '+y+' T304 '+(y-4),{'stroke-width':.5,opacity:.28+i*.06});}
+  for(const [x,y,angle,scale] of [[49,113,-19,1],[103,130,16,.75],[266,116,19,1.05]]){
+   const shell=add('g',{transform:'translate('+x+' '+y+') rotate('+angle+') scale('+scale+')'});
+   path('M0 19 C-10 18 -31 0 -29 -14 C-28 -24 -18 -27 -12 -24 Q-4 -33 4 -27 Q15 -31 21 -23 Q33 -22 30 -10 C27 4 12 18 0 19Z',{fill:'var(--paper)','stroke-width':.9},shell);
+   for(let i=-3;i<=3;i++){const x=i*8;path('M0 17 Q'+(x*.7)+' -4 '+x+' '+(-25+Math.abs(i)*3),{'stroke-width':.66,opacity:.8},shell);}
+   path('M-6 16 L-10 24 Q0 29 10 24 L6 16Z',{fill:'currentColor','fill-opacity':.14,'stroke-width':.7},shell);
+   path('M-22 -12 Q0 -22 23 -13 M-19 -4 Q0 -13 20 -5',{'stroke-width':.5,opacity:.55},shell);
+  }
+  const spiral=add('g',{transform:'translate(216 143) rotate(-15)'});
+  path('M-18 8 C-27 -8 -5 -25 12 -17 C32 -7 25 15 9 19 C-4 23 -16 17 -18 8Z',{fill:'var(--paper)','stroke-width':.85},spiral);
+  path('M-18 8 C-24 -5 -9 -18 5 -15 C21 -11 19 7 7 10 C-4 13 -9 4 -5 -2 C0 -9 10 -4 7 2',{'stroke-width':.9},spiral);
+  for(const [x,y,r] of [[78,155,5],[91,161,3.5],[139,154,5.5],[151,160,3],[182,150,4.5],[196,158,3.5],[289,151,5],[301,158,3]]){
+   const bead=add('g',{});circle(x,y,r,{fill:'var(--paper)','stroke-width':.55},bead);circle(x-r*.24,y-r*.29,r*.3,{fill:'currentColor','fill-opacity':.16,stroke:'none'},bead);
+  }
+  for(const [x,y] of [[25,52],[91,33],[229,42],[298,62],[137,15],[188,21]])path('M'+(x-3)+' '+y+' H'+(x+3)+' M'+x+' '+(y-3)+' V'+(y+3),{'stroke-width':.55,opacity:.65});
+ }else if(style==='vinyl'){
+  // Original jazz-club record sleeve, etched record grooves, ticket stubs and trumpet silhouette.
+  add('rect',{x:14,y:12,width:158,height:154,rx:2,fill:'var(--paper)',stroke:'currentColor','stroke-width':1.2});
+  for(const [x,y,w,h] of [[20,18,146,142],[25,23,136,132]])add('rect',{x,y,width:w,height:h,fill:'none',stroke:'currentColor','stroke-width':.55});
+  for(let i=0;i<7;i++)path('M30 '+(31+i*18)+' H154',{'stroke-width':.55,opacity:.35});
+  for(const [x,y,w,h] of [[33,41,12,80],[49,55,12,66],[65,72,12,49],[81,49,12,72],[97,37,12,84],[113,63,12,58],[129,86,12,35]])add('rect',{x,y,width:w,height:h,fill:'currentColor','fill-opacity':.07+(x%4)*.04,stroke:'currentColor','stroke-width':.65});
+  const horn=add('g',{transform:'translate(91 84) rotate(-23)'});
+  path('M-52 -6 H-35 Q-31 -11 -24 -11 H13 L34 -24 V24 L13 11 H-24 Q-31 11 -35 6 H-52Z',{fill:'var(--paper)','stroke-width':1.3},horn);
+  path('M-35 0 H20 M-22 -11 V-22 H-17 V-11 M-8 -11 V-24 H-3 V-11 M6 -11 V-22 H11 V-11 M-22 11 Q-24 31 -8 31 Q4 31 6 11',{'stroke-width':1.1},horn);
+  const record=add('g',{});circle(234,84,70,{fill:'currentColor','fill-opacity':.11,'stroke-width':1.25},record);circle(234,84,66,{'stroke-width':.9},record);
+  for(let r=28;r<=63;r+=3)circle(234,84,r,{'stroke-width':r%2?.5:.8,opacity:.62},record);
+  circle(234,84,25,{fill:'var(--paper)','stroke-width':1},record);circle(234,84,20,{'stroke-width':.6},record);circle(234,84,3,{fill:'currentColor'},record);
+  for(let k=0;k<6;k++)path('M234 64 V69',{'stroke-width':.6,transform:'rotate('+(k*60)+' 234 84)'},record);
+  for(const [x,y,a] of [[184,146,-8],[252,153,6]]){
+   const stub=add('g',{transform:'translate('+x+' '+y+') rotate('+a+')'});
+   path('M-29 -10 H29 V-4 Q21 0 29 4 V10 H-29 V4 Q-21 0 -29 -4Z',{fill:'var(--paper)','stroke-width':.85},stub);
+   path('M-10 -8 V8 M0 -4 H18 M0 0 H14 M0 4 H19',{'stroke-width':.55,'stroke-dasharray':'2 1'},stub);
+  }
+  for(const [x,y] of [[39,144],[57,144],[75,144],[93,144],[111,144],[129,144]])circle(x,y,1.65,{fill:'currentColor'});
+ }else if(style==='pocketwoods'){
+  // Original layered felt-style woodland diorama with distinct rabbit, fox and owl silhouettes.
+  path('M8 149 Q47 118 84 137 T159 138 T238 130 T312 144 V170 H8Z',{fill:'currentColor','fill-opacity':.08,'stroke-width':.8});
+  path('M8 158 Q65 144 111 155 T207 154 T312 151 V170 H8Z',{fill:'currentColor','fill-opacity':.12,'stroke-width':.65});
+  for(const [x,y,h] of [[28,91,67],[72,81,55],[248,83,58],[290,91,66]]){
+   const tree=add('g',{transform:'translate('+x+' '+y+')'});
+   path('M-3 42 H3 V-12 H-3Z',{fill:'currentColor','fill-opacity':.19,'stroke-width':.7},tree);
+   for(let i=0;i<3;i++){const top=-h+i*18,w=13+i*6;path('M0 '+top+' L'+w+' '+(top+33)+' Q0 '+(top+39)+' '+(-w)+' '+(top+33)+'Z',{fill:'var(--paper)','stroke-width':.85},tree);path('M0 '+(top+7)+' V'+(top+29),{'stroke-width':.5,'stroke-dasharray':'2 2'},tree);}
+  }
+  const moon=add('g',{});circle(161,34,22,{fill:'var(--paper)','stroke-width':.8},moon);path('M151 26 Q144 43 166 48 Q155 48 151 39',{'stroke-width':.6,opacity:.65},moon);
+  const rabbit=add('g',{transform:'translate(95 127)'});
+  add('ellipse',{cx:0,cy:5,rx:21,ry:20,fill:'var(--paper)',stroke:'currentColor','stroke-width':1},rabbit);
+  add('ellipse',{cx:5,cy:-17,rx:16,ry:15,fill:'var(--paper)',stroke:'currentColor','stroke-width':1},rabbit);
+  for(const [x,a] of [[-3,-18],[12,12]]){add('ellipse',{cx:x,cy:-39,rx:5,ry:17,transform:'rotate('+a+' '+x+' -39)',fill:'var(--paper)',stroke:'currentColor','stroke-width':.9},rabbit);path('M'+x+' -49 V-32',{'stroke-width':.7,transform:'rotate('+a+' '+x+' -39)',opacity:.6},rabbit);}
+  circle(-20,8,7,{fill:'var(--paper)','stroke-width':.8},rabbit);circle(11,-19,1.5,{fill:'currentColor'},rabbit);path('M19 -14 l4 1 -3 2 M-10 21 Q4 27 15 21',{'stroke-width':.7},rabbit);
+  const fox=add('g',{transform:'translate(175 128)'});
+  path('M-21 5 Q-36 -20 -52 -11 Q-62 7 -42 17 Q-20 26 -7 15 Q7 30 25 13 Q33 -9 19 -15Z',{fill:'currentColor','fill-opacity':.15,'stroke-width':1.05},fox);
+  path('M-22 -13 L-20 -42 L-2 -29 Q7 -32 19 -27 L35 -40 L33 -10 Q18 7 6 8 Q-11 7 -22 -13Z',{fill:'var(--paper)','stroke-width':1.1},fox);
+  path('M-19 -15 Q-2 -16 6 8 Q15 -15 32 -11 M-16 -33 L-7 -26 M27 -32 L22 -24',{'stroke-width':.8},fox);
+  circle(-7,-17,1.5,{fill:'currentColor'},fox);circle(20,-17,1.5,{fill:'currentColor'},fox);circle(6,5,2,{fill:'currentColor'},fox);
+  const owl=add('g',{transform:'translate(236 62)'});
+  path('M-17 -18 L-11 -12 Q0 -19 11 -12 L17 -18 V-2 Q24 13 12 23 Q0 30 -12 23 Q-24 13 -17 -2Z',{fill:'var(--paper)','stroke-width':1},owl);
+  for(const x of [-8,8]){circle(x,-2,7,{fill:'currentColor','fill-opacity':.08,'stroke-width':.7},owl);circle(x,-2,2,{fill:'currentColor'},owl);}
+  path('M-3 7 L0 11 L3 7Z M-11 14 Q-7 20 -3 14 M3 14 Q7 20 11 14 M-18 28 H18',{'stroke-width':.8},owl);
+  for(const [x,y,r] of [[25,150,5],[53,157,6],[133,158,5],[218,157,5],[271,149,6],[296,158,4]]){
+   const mushroom=add('g',{transform:'translate('+x+' '+y+')'});path('M-2 0 H2 V8 H-2Z M'+(-r)+' 0 Q0 '+(-r*2)+' '+r+' 0Z',{fill:'var(--paper)','stroke-width':.8},mushroom);circle(0,-3,1,{fill:'currentColor'},mushroom);
+  }
+  for(const [x,y] of [[45,28],[116,39],[204,22],[282,21],[121,69],[197,64]])path('M'+(x-2)+' '+y+' H'+(x+2)+' M'+x+' '+(y-2)+' V'+(y+2),{'stroke-width':.7,opacity:.7});
+ }else if(style==='firstdrop'){
+  // Original ceramic hanging mobile: asymmetric suspended forms, braided strings and glaze lines.
+  const bar=add('g',{});path('M55 26 Q160 8 265 26',{'stroke-width':2},bar);path('M160 8 V20 M55 26 Q160 16 265 26',{'stroke-width':.6},bar);
+  for(const [x,y,r,a] of [[67,81,17,-8],[112,121,21,9],[160,67,18,0],[205,126,22,-9],[253,88,18,10]]){
+   path('M'+x+' '+(22+Math.abs(x-160)/22)+' L'+(x+.6)+' '+(y-r-10),{'stroke-width':.7,'stroke-dasharray':'2 1'});
+   const drop=add('g',{transform:'translate('+x+' '+y+') rotate('+a+') scale('+r/20+')'});
+   path('M0 -29 C-5 -17 -21 -4 -21 10 Q-21 31 0 32 Q21 31 21 10 C21 -4 5 -17 0 -29Z',{fill:'var(--paper)','stroke-width':1.1},drop);
+   path('M-16 7 Q-2 15 17 4 M-17 13 Q0 25 17 13 M-12 22 Q0 28 12 22',{'stroke-width':.65,opacity:.7},drop);
+   path('M-7 -13 Q-18 1 -15 7',{'stroke-width':.8,opacity:.5},drop);circle(0,-25,1.8,{fill:'currentColor','stroke-width':.6},drop);
+  }
+  for(const [x,y,r] of [[39,122,4],[88,155,3],[137,101,3],[177,150,4],[235,159,4],[285,130,5]]){
+   const bead=add('g',{});circle(x,y,r,{fill:'currentColor','fill-opacity':.13,'stroke-width':.7},bead);circle(x-r*.2,y-r*.2,r*.3,{fill:'var(--paper)',stroke:'none'},bead);
+  }
+  path('M17 167 Q78 156 135 167 T252 167 T303 166',{'stroke-width':.7,opacity:.55});
  }else if(style==='travel'){
   // Travel atlas: etched contours, compass rose and a dashed fictional route.
   path('M12 90 Q35 36 89 48 L109 32 L143 55 L127 83 L146 107 L111 143 L82 130 L55 152 L18 124Z',{fill:'currentColor','fill-opacity':.09});
