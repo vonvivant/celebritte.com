@@ -245,3 +245,5 @@ La capacidad opcional de eventos usa `/owner-events/{workspace}` (GET/POST) y `/
 ## Descarga del cronograma
 
 En el panel de laboratorio, con actividades disponibles, aparece Descargar cronograma (.ics). Incluye las actividades privadas y de invitados visibles al propietario; la autorización se verifica nuevamente en el GET. No incluye invitados, inbox, metas o enlaces. [79](79-cronograma-ics.md).
+
+El cronograma de propietario incorpora conversor local explícito: zona IANA, fecha 2000–2100, segundos, selección primera/última ocurrencia ante hora repetida y rechazo de horas inexistentes. Enumeración de offsets de minuto en ±14h y verificación de campos mediante Intl/ICU, sin usar la zona implícita del servidor. Carga UTC existente con roundtrip, aplica ambos campos sólo si el intervalo es válido; no guarda hasta pulsar Guardar/Crear. Persiste UTC como antes: la zona elegida no queda guardada ni se reinterpreta automáticamente. No cambia esquema, router, autorización, ni el ICS. Depende de datos IANA del navegador; no certifica reglas futuras ni offsets históricos subminuto. Ver [81](81-horario-local-cronograma.md).

@@ -115,8 +115,19 @@ with tempfile.TemporaryDirectory() as directory:
                 # Create/update/delete schedule and gift; moderate inbox through the same HTTP router.
                 new=page.locator('#schedule .content-form').last
                 new.get_by_label('Título actividad').fill('Cena')
-                new.get_by_label('Inicio UTC (AAAA-MM-DDTHH:MM:SSZ)').fill('2027-01-01T19:00:00Z')
-                new.get_by_label('Fin UTC (AAAA-MM-DDTHH:MM:SSZ)').fill('2027-01-01T20:00:00Z')
+                new.get_by_text('Convertir horario local',exact=True).click()
+                new.get_by_label('Zona horaria IANA',exact=True).fill('America/Argentina/Buenos_Aires')
+                new.get_by_label('Inicio local',exact=True).fill('2027-01-01T16:00')
+                new.get_by_label('Fin local',exact=True).fill('2027-01-01T17:00')
+                new.get_by_role('button',name='Aplicar horario local a UTC').click()
+                assert new.get_by_label('Inicio UTC (AAAA-MM-DDTHH:MM:SSZ)').input_value()=='2027-01-01T19:00:00Z'
+                assert new.get_by_label('Fin UTC (AAAA-MM-DDTHH:MM:SSZ)').input_value()=='2027-01-01T20:00:00Z'
+                assert len(json.loads((root/'content.json').read_text())['schedule'])==1
+                new.get_by_label('Zona horaria IANA',exact=True).fill('America/New_York')
+                new.get_by_label('Inicio local',exact=True).fill('2026-03-08T02:30')
+                new.get_by_role('button',name='Aplicar horario local a UTC').click()
+                assert new.get_by_text('Esa hora local no existe en la zona elegida.').is_visible()
+                assert new.get_by_label('Inicio UTC (AAAA-MM-DDTHH:MM:SSZ)').input_value()=='2027-01-01T19:00:00Z'
                 new.get_by_role('button',name='Crear actividad').click()
                 page.get_by_text('Contenido guardado.',exact=True).wait_for()
                 assert len(json.loads((root/'content.json').read_text())['schedule'])==2

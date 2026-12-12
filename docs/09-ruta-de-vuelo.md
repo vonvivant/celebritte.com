@@ -292,3 +292,5 @@ F2: autoguardado local opt-in con CAS entre pestañas implementado; faltan acept
 F5: descarga de cronograma privado de propietario implementada; falta aceptación integral, calendario público/invitados, zonas, actualizaciones/cancelaciones y Remember. [79](79-cronograma-ics.md).
 
 F2/F5: descarga HTML local de tarjeta/micrositio implementada; faltan aceptación real, formatos físicos/PDF/raster, QR y vinculación a publicación autorizada. [80](80-exportacion-html-local.md).
+
+F3: conversor de horario local a UTC integrado en cronograma; aceptación UI/DB y persistencia de zona original pendientes. Ver [81](81-horario-local-cronograma.md).
