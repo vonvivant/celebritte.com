@@ -236,3 +236,8 @@ El ensamblaje explícito de laboratorio 003 proyecta `notifications:{enabled,ver
 ## Metas monetarias privadas — 004
 
 GET agrega `moneyGoals` sólo cuando el ensamblaje lo habilita. POST `/organizer/{workspace}/{event}/money-goals/{event}` usa CSRF de contenido, op=create|update, version y siete campos exactos: currency, fundTarget (vacío=null), fundDeclared, cardUnit, cardQuantity, cardDeclared, cardBasis. Importes en unidades menores, sin floats; moneda fija desde creación. Revisión auditada con actor y timestamp de DB. No pagos. [76](76-metas-monetarias.md).
+
+
+## Listado y gestión de eventos propios
+
+La capacidad opcional de eventos usa `/owner-events/{workspace}` (GET/POST) y `/owner-events/{workspace}/{event}` (POST). El panel de evento permanece separado. Crear/editar/archivar borradores no publica ni genera pagos. [77](77-eventos-propios.md).

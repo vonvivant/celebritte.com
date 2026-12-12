@@ -204,3 +204,8 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+
+## Gestión de borradores propios
+
+Alta siempre DRAFT/PRIVATE, index_opt_in=0, policy_version=1. Edición o archivo de DRAFT privado con CAS incrementa policy_version; no hay transición a PUBLISHED ni derecho/revisión/grant. Archivo conserva datos relacionados y slug. [77](77-eventos-propios.md).

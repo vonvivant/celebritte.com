@@ -411,3 +411,8 @@ Añadidos OutboxPolicy, borrador SQL 002, lectura PDO y escritura RSVP atómica 
 ### Metas monetarias del organizador
 
 - Borrador 004 y adaptadores, historial de revisiones, CAS, proyección de recaudación y valor de referencia por tarjeta/persona/familia, formulario decimal exacto, sin checkout. 65 comprobaciones PHP 8.4.24 con E_ALL y PDO simulado, blobs de código/prueba y dependencia GoalProgress cotejados; 14 aserciones V8 de conversión exacta de importes y compilación JS completa. Pruebas de router, lectura, dashboard, navegador loopback y laboratorio MariaDB extendidas, no ejecutadas. No aceptación PHP 8.5 ni motor.
+
+
+### Gestión de eventos propios
+
+- Alta/listado/edición/archivo de borradores sobre 001, autorización revalidada, CAS, slug único, límite 500, CSRF separado, panel responsive; nuevas rutas reservadas. 48 comprobaciones PHP de dominio/PDO simulado y 27 de router real con backend sintético, PHP 8.4.24 E_ALL, hashes Git de código, suites y dependencias cotejados. Smoke Chromium sobre HTML exacto y fetch simulado: crear, editar, conflicto, archivo confirmado, texto literal, móvil 320px y revocación. Regresiones de identidad/CSRF, PHP loopback con navegador y ejercicio SQL ampliadas, no ejecutadas todavía; sin aceptación PHP 8.5/MariaDB.

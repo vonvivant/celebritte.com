@@ -275,3 +275,6 @@ Worker CLI: sólo ejecución explícita con configuración habilitada; no secret
 
 
 Metas monetarias: sólo propietario activo verificado, sesión vigente y lock de evento, revisión append-only con actor de servidor, sin datos de pago ni rutas públicas. No autorizar UPDATE/DELETE del historial al proceso de edición; retención y eliminación legal por proceso separado pendientes. [76](docs/76-metas-monetarias.md).
+
+
+Eventos propios: revalidación de propietario/cuenta verificada/membresía/sesión bajo lock; creación fuerza DRAFT/PRIVATE/noindex; edición y archivo sólo de borradores privados. No admite actor, visibilidad o publicación desde formulario. Las rutas nuevas se reservan para altas de perfiles; auditar colisiones existentes antes de activar. [77](docs/77-eventos-propios.md).

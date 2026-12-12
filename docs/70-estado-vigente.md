@@ -25,7 +25,7 @@ Evidencia previa separada: dos nuevos pilotos, 32/23 wrappers SVG, cuatro combin
 | F0 infraestructura y marca | PHP 8.5 CLI/FPM/cron, extensiones, MariaDB aislada, permisos, TLS/DNS, registro de marca/dominio, rama protegida, backup y restore real (cifrado offline parcial, ver [71](71-backup-artefactos.md)) |
 | F1 identidad | Alta/verify/reset y sesiones persistentes, revocación, MFA, Google/Microsoft OIDC, permisos y pruebas A/B/concurrencia |
 | F2 Studio | 32 bases restantes; 50 aprobadas por revisión humana; QA 18 pilotos, editor completo, import/export, assets y licencias, responsive/i18n |
-| F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, CRUD eventos, aceptación de metas monetarias 004 y preferencias restantes, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
+| F3 publicación y organizador | Revisar 002, auditor de schema/grants, SQL real, ejercicio DB preparado no ejecutado, aceptación de gestión de eventos propios, metas monetarias 004 y preferencias restantes, grants invitados, permisos colaboradores, pruebas A/B, carga y concurrencia; UI/API de contenido y RSVP verificadas sólo con sintéticos |
 | F4 billing/admin | Sandbox Mercado Pago, precios/versiones, derechos gratuitos, expiración, conciliación, reembolso, roles y auditoría |
 | F5 integraciones | Validación SQL real de leases y fencing del outbox, worker, consentimiento 003 y transporte SMTP de proveedor, Remember, calendario/QR/PDF, mapas, música/LookBook, CMS/SEO, ES/EN/PT |
 | F6 lanzamiento | Todos los gates, QA integral, restore, rollback, seguridad y 50 aprobadas |
@@ -95,3 +95,8 @@ Producción NO-GO. Inventario exhaustivo semántico y aceptación integral todav
 ## Incremento: metas monetarias privadas
 
 Borrador 004, revisiones append-only, cálculo exacto, CAS y UI opcional. 65 comprobaciones PHP 8.4.24 con E_ALL y PDO simulado, blobs de código/prueba y dependencia GoalProgress cotejados; 14 aserciones V8 de conversión exacta de importes y compilación JS completa. Pruebas de router, lectura, dashboard, navegador loopback y laboratorio MariaDB extendidas, no ejecutadas. No aceptación PHP 8.5 ni motor. DT-059 abierto. [76](76-metas-monetarias.md).
+
+
+## Incremento: gestión de eventos propios
+
+Backend PDO sobre 001, API con CSRF separado, pantalla responsive de laboratorio; alta/listado/edición/archivo, CAS y aislamiento. 48 comprobaciones PHP de dominio/PDO simulado y 27 de router real con backend sintético, PHP 8.4.24 E_ALL, hashes Git de código, suites y dependencias cotejados. Smoke Chromium sobre HTML exacto y fetch simulado: crear, editar, conflicto, archivo confirmado, texto literal, móvil 320px y revocación. Regresiones de identidad/CSRF, PHP loopback con navegador y ejercicio SQL ampliadas, no ejecutadas todavía; sin aceptación PHP 8.5/MariaDB. DT-025/032/057/061 abiertos. [77](77-eventos-propios.md).

@@ -165,3 +165,6 @@ El ejercicio incluye opt-in por evento, ausencia de consentimiento, aislamiento 
 
 
 El ejercicio incluye 004: creación, actualización, CAS, cambio de moneda rechazado, aislamiento A/B, revocación y persistencia de dos revisiones. Preparado, no ejecutado. [76](76-metas-monetarias.md).
+
+
+El ejercicio desechable incluye alta de segundo evento, slug duplicado, listado A/B, edición CAS y archivo sin borrado, con dos conexiones secuenciales. No se altera 001 ni se ejecutó el motor. [77](77-eventos-propios.md).

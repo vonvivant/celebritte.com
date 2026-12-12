@@ -180,3 +180,6 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 
 La ruta privada de settings del organizador utiliza el mismo CSRF de contenido separado de RSVP; exige ID de recurso igual al evento, no acepta delete y conserva el contrato de origen/sesión. No autoriza invitados. Ver [31](31-panel-organizador.md).
+
+
+Acción de sesión adicional `owner_event_mutation`, separada de RSVP, contenido y logout. Token emitido sólo por GET de listado autorizado; POST exacto con Origin canónico, cuota y revalidación de autorización en DB. [77](77-eventos-propios.md).

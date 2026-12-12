@@ -226,3 +226,8 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 ## Preferencias privadas del anfitrión — incremento v0.62.0
 
 La UI de laboratorio permite editar una meta de asistencia opcional y guardar la preferencia de compartir deseos aprobados. La segunda no habilita acceso de invitados ni publicación. Metas monetarias e integraciones públicas pendientes. [Contrato y límites](31-panel-organizador.md).
+
+
+## Gestión multievento (laboratorio)
+
+El propietario puede crear, listar, cambiar nombre/identificador y archivar borradores sin publicar. No elimina información asociada ni concede derechos de publicación. La navegación autenticada final, Studio persistente, colaboradores y publicación siguen pendientes. [77](77-eventos-propios.md).

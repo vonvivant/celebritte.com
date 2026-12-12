@@ -269,7 +269,7 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 ## Prioridades vigentes tras incremento
 
-F0: PHP 8.5 y MariaDB reales, permisos/TLS/restore; F1: identidad/tenancy; F2: QA 18 pilotos, 32 nuevas bases y aprobación humana; F3: aceptar 002/003, ejecutar laboratorio DB, roles/grants, creación de eventos, aceptación de metas monetarias 004 y demás preferencias, invitaciones públicas y colaboradores; CRUD privado de agenda/wishlist/bandeja/cupos y bootstrap ya implementados, UI verificada con sintéticos; meta de asistencia y preferencia de deseos integradas, nueva regresión visual preparada; F4: billing/admin; F5: worker/outbox/SMTP/Remember/integraciones/i18n; F6: aceptación integral; F7/F8: expansión posterior. No cerrar fases por dobles o arte aislado. [Estado y gates](70-estado-vigente.md).
+F0: PHP 8.5 y MariaDB reales, permisos/TLS/restore; F1: identidad/tenancy; F2: QA 18 pilotos, 32 nuevas bases y aprobación humana; F3: aceptar 002/003, ejecutar laboratorio DB, roles/grants, aceptación de gestión de eventos propios sobre 001, aceptación de metas monetarias 004 y demás preferencias, invitaciones públicas y colaboradores; CRUD privado de agenda/wishlist/bandeja/cupos y bootstrap ya implementados, UI verificada con sintéticos; meta de asistencia y preferencia de deseos integradas, nueva regresión visual preparada; F4: billing/admin; F5: worker/outbox/SMTP/Remember/integraciones/i18n; F6: aceptación integral; F7/F8: expansión posterior. No cerrar fases por dobles o arte aislado. [Estado y gates](70-estado-vigente.md).
 
 
 F5: orquestador de lotes del outbox incorporado; completar resolver persistente, consentimiento, transporte SMTP y cron con pruebas reales antes de cerrar DT-058. [72](72-worker-outbox.md).
@@ -283,3 +283,6 @@ F5: consentimiento de avisos 003 y SMTP TLS implementados para laboratorio; falt
 
 
 F5: ensamblaje y configuración privada del worker disponibles; falta aceptación de esquema/roles, proveedor real, métricas, supervisión, cron y prueba de revocación concurrente. [75](75-worker-cli.md).
+
+
+F3: gestión de borradores, listado, edición y archivo en laboratorio. Aceptación DB, dispatcher, navegación multievento, roles y publicación pendientes. [77](77-eventos-propios.md).

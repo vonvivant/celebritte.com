@@ -383,3 +383,6 @@ Configuración privada validable sin red, ejecución sólo con flag explícito y
 
 
 Metas monetarias privadas: revisiones append-only con actor/fecha, moneda fija y cálculo en unidades menores. API y panel opcionales de laboratorio 004, sin pagos. [Contrato](docs/76-metas-monetarias.md).
+
+
+Gestión de eventos propios: listado, creación privada, edición y archivo de borradores mediante API y pantalla de laboratorio opcionales. Sin publicación ni cobro. [Contrato](docs/77-eventos-propios.md).

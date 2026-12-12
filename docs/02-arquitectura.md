@@ -284,3 +284,6 @@ El adaptador `PdoOrganizerNotificationConsent` añade un almacenamiento opcional
 
 
 El borrador 004 almacena metas monetarias en una única tabla de revisiones; la última fila es estado vigente, el INSERT atómico conserva auditoría. Se ensambla opcionalmente con `OrganizerBootstrap::assemble(..., notifications: true, moneyGoals: true)` en laboratorio preparado. Flags independientes, false por defecto. [76](76-metas-monetarias.md).
+
+
+`PdoOwnerEvents` implementa el backend opcional `OwnerEventBackend` sobre 001. El router privado comparte transporte/cuotas y tiene acción CSRF separada. `OrganizerBootstrap::assemble(..., ownerEvents: true)` lo habilita sólo explícitamente en laboratorio. [77](77-eventos-propios.md).

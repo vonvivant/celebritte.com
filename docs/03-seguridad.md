@@ -241,3 +241,6 @@ Avisos de organizador: opt-in explícito, vinculado a destinatario y generación
 
 
 Metas monetarias privadas: validación de moneda y límites enteros, CAS bajo lock, actor derivado de sesión, FK compuesta, historial sin actualización/borrado por API, no flujos de dinero. La cuota de 10.000 revisiones evita crecimiento ilimitado por evento; falta retención y auditoría de grants reales. [76](76-metas-monetarias.md).
+
+
+Eventos propios: no aceptar campos de lifecycle/visibilidad/indexación, actor o derechos del cliente. Alta privada, CAS sobre policy_version, lock de workspace y revalidación de sesión/membresía. No borrar eventos ni liberar el slug por archivo. [77](77-eventos-propios.md).
