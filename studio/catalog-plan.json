@@ -41,7 +41,8 @@
       "Vintage y retro",
       2,
       [
-        "postal-del-ayer"
+        "postal-del-ayer",
+        "album-de-una-vida"
       ]
     ],
     [
@@ -85,7 +86,8 @@
       "Religiosas",
       5,
       [
-        "luz-de-gracia"
+        "luz-de-gracia",
+        "agua-y-paloma"
       ]
     ],
     [
@@ -99,7 +101,8 @@
       "Mediterránea",
       2,
       [
-        "villa-limone"
+        "villa-limone",
+        "olivos-y-piedra"
       ]
     ],
     [
@@ -152,7 +155,9 @@
     [
       "Old Money",
       1,
-      []
+      [
+        "crown-nocturne"
+      ]
     ],
     [
       "Disco y años 80",
@@ -404,7 +409,7 @@
       "composition": "Patio de piedra con inscripción",
       "art": "Grabado de olivos y arcos",
       "motion": "Recorrido de sombra",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "meridiano",
@@ -448,7 +453,7 @@
       "composition": "Marco de retrato elevado",
       "art": "Perlas, brocado y tiara original",
       "motion": "Ascenso de telón",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "ballet-de-nubes",
@@ -635,7 +640,7 @@
       "composition": "Cauce vertical luminoso",
       "art": "Paloma y ondas grabadas",
       "motion": "Ondas concéntricas",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "capilla-de-lino",
@@ -690,7 +695,7 @@
       "composition": "Línea temporal de álbum",
       "art": "Marcos fotográficos y anotaciones",
       "motion": "Despliegue de acordeón",
-      "status": "planned"
+      "status": "pilot"
     },
     {
       "id": "ultima-pagina",

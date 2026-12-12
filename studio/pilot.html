@@ -373,9 +373,57 @@
 @container(max-width:520px){.reef .hero{padding:28px 20px}.page.reef .section:nth-child(3n+2){grid-column:1}}
 @keyframes motif-bubbles{from{opacity:0;transform:translateY(20px) scale(.7)}to{opacity:.4;transform:none}}
 .motion-on.density-advanced.reef .theme-motif{animation:motif-bubbles 1.6s ease-out both;animation-delay:calc(var(--i)*65ms)}
+/* Olive courtyard: ordered masonry and botanical engraving. */
+.page.olivecourt{--arrival-x:12px;--arrival-y:0px;--arrival-r:0deg}
+.olivecourt .hero{min-height:clamp(430px,70cqw,740px);padding:clamp(30px,7cqw,86px)}
+.page.olivecourt:not(.density-minimal) .hero{background:repeating-linear-gradient(0deg,var(--paper) 0 55px,var(--bg) 55px 56px);border-block-end:4px double var(--accent)}
+.page.olivecourt:not(.density-minimal) .hero:before{inset:4%;border:3px double var(--accent);border-radius:44% 44% 0 0}
+.olivecourt .hero h1,.olivecourt .invite-card h1{font-weight:400;letter-spacing:-.045em;font-style:italic;max-width:15ch}
+.olivecourt .sections{gap:clamp(12px,3cqw,26px)}
+.page.olivecourt:not(.density-minimal) .section{border:1px solid var(--accent);border-radius:0;padding:clamp(22px,5cqw,55px)}
+.page.olivecourt:not(.density-minimal) .section:nth-child(3n+1){grid-column:1/-1;background:var(--paper);text-align:center}
+.page.olivecourt:not(.density-minimal) .invite-card{border:4px double var(--accent);border-radius:40% 40% 0 0;background:var(--paper)}
+/* Gala portrait: oval pearl frame, dark textile panels and fine gold lines. */
+.page.crown{--arrival-x:0px;--arrival-y:-20px;--arrival-r:0deg}
+.crown .hero{min-height:clamp(460px,76cqw,790px);padding:clamp(30px,8cqw,92px)}
+.page.crown:not(.density-minimal) .hero{background:radial-gradient(ellipse at 50% 35%,var(--paper),var(--bg) 66%);border:6px double var(--accent)}
+.page.crown:not(.density-minimal) .hero:before{inset:5%;border:1px solid var(--accent);border-radius:49%;box-shadow:inset 0 0 0 5px var(--bg)}
+.crown .hero h1,.crown .invite-card h1{font-weight:400;letter-spacing:.025em;text-transform:uppercase;max-width:13ch}
+.crown .sections{gap:clamp(20px,4cqw,40px)}
+.page.crown:not(.density-minimal) .section{background:var(--paper);border:3px double var(--accent);border-radius:0;padding:clamp(24px,5cqw,55px)}
+.page.crown:not(.density-minimal) .section:nth-child(2n+1){grid-column:1/-1;text-align:center}
+.page.crown:not(.density-minimal) .invite-card{border:6px double var(--accent);background:radial-gradient(ellipse at 50% 36%,var(--paper),var(--bg))}
+ /* Baptism: soft vertical waterway and rounded translucent panels. */
+.page.dovewater{--arrival-x:0px;--arrival-y:16px;--arrival-r:0deg}
+.dovewater .hero{min-height:clamp(420px,70cqw,730px);padding:clamp(30px,7cqw,80px)}
+.page.dovewater:not(.density-minimal) .hero{background:linear-gradient(180deg,var(--paper) 0 35%,var(--bg) 75%);border-block-end:1px solid var(--accent)}
+.page.dovewater:not(.density-minimal) .hero:before{inset:5% 20%;border-inline:1px solid var(--accent);border-radius:50%}
+.dovewater .hero h1,.dovewater .invite-card h1{font-weight:400;font-style:italic;max-width:14ch}
+.dovewater .sections{grid-template-columns:minmax(0,1fr);gap:clamp(14px,3cqw,32px)}
+.page.dovewater:not(.density-minimal) .section{border:0;border-bottom:1px solid var(--accent);border-radius:40px 40px 0 0;padding:clamp(20px,5cqw,54px);text-align:center;background:var(--paper)}
+.page.dovewater:not(.density-minimal) .invite-card{border:1px solid var(--accent);background:linear-gradient(180deg,var(--paper),var(--bg))}
+ /* Memory album: off-center cover, paper folds and stacked snapshot captions. */
+.page.memoryalbum{--arrival-x:-16px;--arrival-y:3px;--arrival-r:-1deg}
+.memoryalbum .hero{min-height:clamp(450px,72cqw,750px);padding:clamp(28px,8cqw,90px);text-align:left;justify-items:start}
+.page.memoryalbum:not(.density-minimal) .hero{background:linear-gradient(90deg,var(--bg) 0 11%,var(--paper) 11% 94%,var(--bg) 94%);border-inline-start:10px double var(--accent)}
+.page.memoryalbum:not(.density-minimal) .hero:before{inset:5% 4% 5% 13%;border:1px dashed var(--accent)}
+.memoryalbum .hero h1,.memoryalbum .invite-card h1{font-weight:400;letter-spacing:-.03em;font-style:italic;max-width:15ch}
+.memoryalbum .sections{gap:clamp(18px,4cqw,35px)}
+.page.memoryalbum:not(.density-minimal) .section{background:var(--paper);border:1px solid var(--accent);border-radius:1px;box-shadow:4px 4px 0 var(--bg);padding:clamp(20px,5cqw,54px)}
+.page.memoryalbum:not(.density-minimal) .section:nth-child(3n+1){grid-column:1/-1}
+.page.memoryalbum:not(.density-minimal) .invite-card{background:linear-gradient(90deg,var(--bg) 0 9%,var(--paper) 9%);border-inline-start:8px double var(--accent)}
+@container(max-width:520px){.olivecourt .hero,.crown .hero,.dovewater .hero,.memoryalbum .hero{padding:28px 20px}.page.olivecourt .section:nth-child(3n+1),.page.crown .section:nth-child(2n+1),.page.memoryalbum .section:nth-child(3n+1){grid-column:1}}
+@keyframes motif-olivearc{from{opacity:0;transform:translateX(18px)}to{opacity:.4;transform:none}}
+@keyframes motif-coronet{from{opacity:0;transform:translateY(-22px) scale(.88)}to{opacity:.4;transform:none}}
+@keyframes motif-ripples{from{opacity:0;transform:scale(.42)}to{opacity:.4;transform:none}}
+@keyframes motif-accordion{0%{opacity:0;transform:scaleX(.15) rotate(-8deg)}75%{opacity:.4;transform:scaleX(1.06)}100%{opacity:.4;transform:none}}
+.motion-on.density-advanced.olivecourt .theme-motif{animation:motif-olivearc 1.7s ease-out both;animation-delay:calc(var(--i)*55ms)}
+.motion-on.density-advanced.crown .theme-motif{animation:motif-coronet 1.6s ease-out both;animation-delay:calc(var(--i)*70ms)}
+.motion-on.density-advanced.dovewater .theme-motif{animation:motif-ripples 1.8s ease-out both;animation-delay:calc(var(--i)*80ms)}
+.motion-on.density-advanced.memoryalbum .theme-motif{animation:motif-accordion 1.5s ease-out both;animation-delay:calc(var(--i)*60ms)}
 </style>
 </head><body>
-<header><strong>Celebritte<span style="color:#d7b78b">.</span> Studio</strong><small>Laboratorio privado · 25 pilotos / 50 conceptos · no publica ni envía mensajes</small></header>
+<header><strong>Celebritte<span style="color:#d7b78b">.</span> Studio</strong><small>Laboratorio privado · 29 pilotos / 50 conceptos · no publica ni envía mensajes</small></header>
 <main><aside aria-label="Editor de diseño"><h2>Personalizá tu invitación</h2><p class="lab-note">Los cambios son temporales salvo que guardes una copia local o exportes JSON. Cambiar de plantilla descarta la edición abierta.</p><label>Plantilla<select id="template"></select></label><div class="tools"><button id="undo" type="button">Deshacer</button><button id="redo" type="button">Rehacer</button><button id="reset" type="button">Restablecer</button></div><h3>Portada y tema</h3><div id="theme"></div><h3>Secciones</h3><div id="blocks"></div><label>Nuevo bloque<select id="addType"></select></label><button id="add" type="button">Agregar sección</button><p id="status" role="status" class="lab-note"></p><h3>Copia local de recuperación</h3><p class="lab-note">Una sola copia por navegador y origen, sin cifrado ni sincronización. Guardar reemplaza la copia anterior; recuperar reemplaza la edición abierta (se puede deshacer). Evitá equipos compartidos y eliminá la copia al terminar.</p><div class="tools"><button id="recoverySave" type="button">Guardar / reemplazar copia</button><button id="recoveryRestore" type="button">Recuperar copia</button><button id="recoveryClear" type="button">Eliminar copia</button></div><p id="recoveryStatus" role="status" class="lab-note">Copia manual independiente.</p><h3>Autoguardado local</h3><p class="lab-note">Opcional en esta pestaña. Conserva una segunda copia sin cifrar; no reemplaza la copia manual. No usar en equipos compartidos. Desactivar antes de cambiar de proyecto.</p><div class="tools"><button id="autoToggle" type="button" aria-pressed="false">Activar autoguardado</button><button id="autoRestore" type="button">Recuperar copia automática</button><button id="autoClear" type="button">Eliminar copia automática</button></div><p id="autoStatus" role="status" class="lab-note">Desactivado.</p></aside><div class="workspace"><div class="toolbar"><div><strong id="currentName"></strong><div class="lab-note" id="currentFamily"></div></div><div class="tools"><button id="mobile" type="button" aria-pressed="false">Móvil</button><button id="desktop" type="button" aria-pressed="true">Escritorio</button><button id="cardMode" type="button" aria-pressed="false">Tarjeta</button><button id="botanicalCanvasMode" type="button" aria-pressed="false">Mover ornamentos</button><button id="canvasSnap" type="button" aria-pressed="true" disabled>Guías magnéticas</button><!-- Independent art prototype; does not publish or mutate editor state. --><a href="demos/herbario-de-amor.html" target="_blank" rel="noopener noreferrer">Demo Herbario</a><button id="import" type="button">Importar JSON</button><input id="importFile" type="file" accept=".json,application/json" aria-label="Importar proyecto JSON" hidden><button id="export" type="button">Exportar JSON</button><button id="exportHtml" type="button" title="Descargar la vista actual como HTML sin conexión">Descargar HTML de la vista</button></div></div><div id="canvasNudge" class="canvas-nudge" role="group" aria-label="Mover objeto seleccionado con teclado" hidden><span id="nudgeSelection" aria-live="polite"></span><div class="tools"><button type="button" data-nudge="-1,0" aria-label="Mover a la izquierda">←</button><button type="button" data-nudge="0,-1" aria-label="Mover hacia arriba">↑</button><button type="button" data-nudge="0,1" aria-label="Mover hacia abajo">↓</button><button type="button" data-nudge="1,0" aria-label="Mover a la derecha">→</button><label><input id="nudgeLarge" type="checkbox"> Paso de 10 unidades</label></div><p class="lab-note">Flechas con foco en un botón de movimiento; Shift multiplica el paso normal por diez. Movimiento libre, sin ajuste magnético.</p></div><details id="canvasLayers" class="canvas-layers" hidden><summary>Capas y selección múltiple</summary><p class="lab-note">Marcá objetos visibles o recuperá un grupo. Arrastrá un miembro marcado o usá las flechas para moverlos juntos. Clic en otro objeto o inspector vuelve a selección individual.</p><div class="tools"><button type="button" id="layersAll">Seleccionar visibles</button><button type="button" id="layersClear">Limpiar selección múltiple</button><span id="layersCount" aria-live="polite"></span></div><div class="tools"><button type="button" id="layersDuplicate">Duplicar objetos</button><button type="button" id="layersDeleteCopies">Eliminar copias</button><button type="button" id="layersShrink">Reducir grupo 10%</button><button type="button" id="layersGrow">Ampliar grupo 10%</button><button type="button" id="layersRotateLeft">Girar grupo −15°</button><button type="button" id="layersRotateRight">Girar grupo +15°</button><button type="button" id="layersAlignX">Alinear centros X</button><button type="button" id="layersAlignY">Alinear centros Y</button><button type="button" id="layersDistributeX">Distribuir centros X</button><button type="button" id="layersDistributeY">Distribuir centros Y</button><button type="button" id="layersGroup">Agrupar selección</button><button type="button" id="layersLock">Bloquear transformación de selección</button><button type="button" id="layersUnlock">Desbloquear todas del estilo</button></div><div id="layerGroupsList" class="layer-groups" aria-label="Grupos guardados"></div><div id="layersList" class="layers-list" role="group" aria-label="Objetos visibles de la composición"></div></details><div id="canvas" class="canvas desktop"><article id="preview" class="page" aria-label="Vista previa de invitación"></article></div></div></main>
 <script>
 'use strict';
@@ -405,7 +453,11 @@ const designs=[
  ['primera-lluvia','Primera lluvia','Minimalistas y modernas','firstdrop','#F3E8E2','#503D3B','#936759','#FFFAF4','geometric','◌','Una pequeña alegría','Bienvenida, Elena','Celebramos la dulzura de una vida que está por llegar.','15 de junio · 16:00','Casa de Abril','wishes,gallery,details,countdown,gifts,agenda,rsvp,dress'],
  ['club-terracota','Club terracota','Arquitectura y geometría','terracotta','#E6C6AE','#432D28','#8E4A35','#F9EBDE','geometric','▰','Una noche entre formas','Club 30 · Martina','Un espacio para encontrarnos entre arte, luces y buenos amigos.','11 de abril · 20:30','Galería Terracota','gallery,agenda,details,dress,rsvp,wishes,countdown,gifts'],
  ['circo-de-papel','Circo de papel','Circo y carnaval','papercircus','#FFF1D9','#452F36','#A53D42','#FFFAEC','trebuchet','★','¡Que comience la función!','Los 6 de Benja','Una tarde de acrobacias imaginarias, música y mucha alegría.','13 de junio · 15:00','Carpa de los Sueños','agenda,countdown,gallery,details,wishes,rsvp,dress,gifts'],
- ['arrecife-feliz','Arrecife feliz','Infantiles','reef','#DAF0EA','#164A52','#167878','#F5FFFA','humanist','≈','¡Una aventura bajo el mar!','Los 7 de Olivia','Sumergite con nosotros entre peces curiosos, corales y burbujas.','24 de octubre · 16:00','Club del Arrecife','gallery,countdown,agenda,details,rsvp,wishes,dress,gifts']
+ ['arrecife-feliz','Arrecife feliz','Infantiles','reef','#DAF0EA','#164A52','#167878','#F5FFFA','humanist','≈','¡Una aventura bajo el mar!','Los 7 de Olivia','Sumergite con nosotros entre peces curiosos, corales y burbujas.','24 de octubre · 16:00','Club del Arrecife','gallery,countdown,agenda,details,rsvp,wishes,dress,gifts'],
+ ['olivos-y-piedra','Olivos y piedra','Mediterránea','olivecourt','#E8E3D2','#343D2E','#687549','#FBF8ED','garamond','❦','Bajo el olivo','Inés & Ramiro','Nos encontramos en un patio de piedra, entre historias y ramas de olivo.','21 de marzo · 18:00','Patio de los Olivos','details,gallery,agenda,dress,countdown,wishes,gifts,rsvp'],
+ ['crown-nocturne','Crown Nocturne','Old Money','crown','#222A2A','#F2E9D4','#C4AE7C','#303A39','didot','✧','Una velada de gala','XV de Amalia','Una noche de terciopelo, luz tenue y recuerdos inolvidables.','12 de septiembre · 21:00','Salón de los Espejos','dress,gallery,details,countdown,agenda,rsvp,wishes,gifts'],
+ ['agua-y-paloma','Agua y paloma','Religiosas','dovewater','#E6EFF0','#3B5459','#6A9394','#FCFDF7','baskerville','✧','Con amor y esperanza','Bautismo de Lucía','Acompañanos en este momento de luz y encuentro familiar.','8 de noviembre · 11:00','Capilla del Encuentro','wishes,details,agenda,gallery,rsvp,dress,gifts,countdown'],
+ ['album-de-una-vida','Álbum de una vida','Vintage y retro','memoryalbum','#EEE1C8','#514233','#977758','#FFF9EA','times','❧','Historias que nos unen','Los 80 de Elena','Ochenta años de recuerdos, amigos y momentos que merecen celebrarse.','18 de julio · 13:00','Casa de la Familia','gallery,wishes,agenda,details,countdown,rsvp,dress,gifts']
 ];
 const blockTypes={details:['Datos del evento','Fecha y lugar de la celebración.'],countdown:['Cuenta regresiva','¡Cada día falta menos!'],agenda:['Cronograma','Recepción · Bienvenida\nActividad principal · Encuentro\nCierre · Despedida'],gallery:['Galería','Un espacio para nuestros recuerdos.'],dress:['Código de vestimenta','Vení con un estilo que te haga sentir bien.'],rsvp:['Confirmación de asistencia','Nos encantaría contar con vos.'],wishes:['Buenos deseos','Dejanos un mensaje para recordar este día.'],gifts:['Lista de deseos','Tu compañía es nuestro mejor regalo.'],text:['Un mensaje especial','Escribí aquí tu propio mensaje.']};
 // Local stacks work offline. Generated preview injects verified installed packages only.
@@ -740,7 +792,7 @@ function editor(){colorWidgets=[];const theme=by('theme');theme.replaceChildren(
 // Fixed original vector ornaments, never user-supplied markup; palette remains editable.
 function ornament(style){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 220 350');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','art-ornament');const add=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);svg.append(n);return n;};const path=(d,fill='none',stroke='currentColor',width='1.2')=>add('path',{d,fill,stroke,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});if(style==='botanical'){path('M35 340 Q72 245 94 174 T175 15');path('M66 272 Q31 209 18 151 M92 190 Q147 169 208 108 M111 145 Q76 98 72 48');for(const d of ['M56 290 Q13 272 14 228 Q62 240 56 290','M75 247 Q107 202 150 211 Q133 259 75 247','M89 208 Q35 184 30 143 Q82 150 89 208','M107 166 Q141 114 189 117 Q175 157 107 166','M124 129 Q77 107 73 64 Q117 77 124 129','M145 91 Q177 47 207 51 Q193 93 145 91','M159 60 Q126 33 140 5 Q172 26 159 60','M35 208 Q3 192 4 160 Q31 169 35 208','M152 165 Q178 132 212 138 Q194 168 152 165'])path(d,'currentColor','none');}else{path('M36 345 Q106 251 105 174 Q110 108 155 53');path('M70 288 Q17 247 22 196 M101 213 Q163 205 202 146 M113 139 Q69 99 65 55');for(const d of ['M68 292 Q19 282 19 234 Q64 247 68 292','M99 235 Q148 193 184 218 Q143 249 99 235','M109 153 Q62 151 55 105 Q105 115 109 153'])path(d,'none','currentColor','1.7');for(const [x,y,r] of [[155,53,24],[22,196,17],[202,146,18],[65,55,14]]){for(let i=0;i<5;i++){const a=i*72;add('ellipse',{cx:x,cy:y-r*.68,rx:r*.52,ry:r*.82,transform:'rotate('+a+' '+x+' '+y+')',fill:'currentColor',opacity:'.25',stroke:'currentColor','stroke-width':'1'});}add('circle',{cx:x,cy:y,r:r*.25,fill:'currentColor'});}}return svg;}
 // Original fixed vector studies; no user SVG or markup. The motif and motion are paired by composition.
-const artProfiles=Object.freeze({"botanical":{"name":"leaf","path":"M0 -14 Q22 -10 0 14 Q-18 4 0 -14Z M0 -14V14"},"floral":{"name":"petal","path":"M0 0 C-30 -22 -10 -30 0 -12 C10 -30 30 -22 0 0Z"},"noir":{"name":"fan","path":"M0 14 L-16 -12 L0 -6 L16 -12 Z M0 14V-6"},"editorial":{"name":"rule","path":"M-18 -8 H18 M-18 0 H8 M-18 8 H14"},"postal":{"name":"stamp","path":"M-13 -13 H13 V13 H-13 Z M-8 5 L8 -5 M-8 0 L8 -10"},"cinema":{"name":"film","path":"M-18 -10 H18 V10 H-18 Z M-12 -10 V10 M12 -10 V10"},"travel":{"name":"route","path":"M-16 10 Q-4 -18 8 0 T18 -8 M-16 6 V14 M-20 10 H-12"},"fairytale":{"name":"prism","path":"M0 -18 L12 0 L0 18 L-12 0Z M-12 0 H12 M0 -18V18"},"kids":{"name":"orbit","path":"M-16 0 A16 6 0 1 0 16 0 A16 6 0 1 0 -16 0 M0 -9 A9 9 0 1 0 0 9 A9 9 0 1 0 0 -9"},"gaming":{"name":"pixel","path":"M-14 -5 H-5 V-14 H5 V-5 H14 V5 H5 V14 H-5 V5 H-14Z"},"grace":{"name":"glass","path":"M0 -18 Q-15 -5 -12 14 H12 Q15 -5 0 -18Z M0 -18V14 M-12 4H12"},"forum":{"name":"network","path":"M-15 -10 L0 12 L15 -10 Z M-15 -10 H15 M0 12 V18"},"limone":{"name":"citrus","path":"M0 -15 C-16 -8 -16 10 -3 15 Q0 20 3 15 C16 10 16 -8 0 -15Z M0 -15 Q8 -24 16 -17"},"atelier":{"name":"silk","path":"M-18 -12 Q-4 -3 0 14 Q4 -3 18 -12 M-12 -14 Q0 -6 12 -14 M0 14V20"},"origami":{"name":"fold","path":"M-19 -9 L-3 -4 L8 13 L3 -3 L19 -6 L8 13 L10 -18 L19 -14"},"estancia":{"name":"pampas","path":"M-15 14 Q-12 -5 -16 -12 M-15 14 Q0 -6 0 -20 M-15 14 Q9 2 17 -12 M-20 14 H20"},"obsidian":{"name":"cartouche","path":"M0 -18 C-22 -18 -22 18 0 18 C22 18 22 -18 0 -18Z M0 -8 Q-16 -4 0 12 Q16 -4 0 -8"},"meridian":{"name":"planisphere","path":"M-16 0 A16 16 0 1 0 16 0 A16 16 0 1 0 -16 0 M0 -16 V16 M-16 0 H16 M-10 -10 L10 10"},"pearlsea":{"name":"tide","path":"M-18 0 Q-9 -12 0 0 T18 0 M-18 8 Q-9 -4 0 8 T18 8"},"vinyl":{"name":"groove","path":"M-16 0 A16 16 0 1 0 16 0 A16 16 0 1 0 -16 0 M-8 0 A8 8 0 1 0 8 0 A8 8 0 1 0 -8 0 M0 -3 V3"},"pocketwoods":{"name":"pine","path":"M0 -18 L-10 -2 H-5 L-15 12 H15 L5 -2 H10 Z M0 12 V19"},"firstdrop":{"name":"ceramic","path":"M0 -20 V-12 C-7 -2 -14 5 -12 12 Q0 25 12 12 C14 5 7 -2 0 -12Z"},"terracotta":{"name":"relief","path":"M-18 14 V-4 H-7 V-15 H7 V-3 H18 V14Z M-7 14 V5 H7 V14"},"papercircus":{"name":"pennant","path":"M-18 -12 H18 L0 16Z M-11 -7 H11 L0 9Z"},"reef":{"name":"bubbles","path":"M-12 7 A7 7 0 1 0 2 7 A7 7 0 1 0 -12 7 M3 -7 A5 5 0 1 0 13 -7 A5 5 0 1 0 3 -7 M-2 -17 A2 2 0 1 0 2 -17 A2 2 0 1 0 -2 -17"}}); 
+const artProfiles=Object.freeze({"botanical":{"name":"leaf","path":"M0 -14 Q22 -10 0 14 Q-18 4 0 -14Z M0 -14V14"},"floral":{"name":"petal","path":"M0 0 C-30 -22 -10 -30 0 -12 C10 -30 30 -22 0 0Z"},"noir":{"name":"fan","path":"M0 14 L-16 -12 L0 -6 L16 -12 Z M0 14V-6"},"editorial":{"name":"rule","path":"M-18 -8 H18 M-18 0 H8 M-18 8 H14"},"postal":{"name":"stamp","path":"M-13 -13 H13 V13 H-13 Z M-8 5 L8 -5 M-8 0 L8 -10"},"cinema":{"name":"film","path":"M-18 -10 H18 V10 H-18 Z M-12 -10 V10 M12 -10 V10"},"travel":{"name":"route","path":"M-16 10 Q-4 -18 8 0 T18 -8 M-16 6 V14 M-20 10 H-12"},"fairytale":{"name":"prism","path":"M0 -18 L12 0 L0 18 L-12 0Z M-12 0 H12 M0 -18V18"},"kids":{"name":"orbit","path":"M-16 0 A16 6 0 1 0 16 0 A16 6 0 1 0 -16 0 M0 -9 A9 9 0 1 0 0 9 A9 9 0 1 0 0 -9"},"gaming":{"name":"pixel","path":"M-14 -5 H-5 V-14 H5 V-5 H14 V5 H5 V14 H-5 V5 H-14Z"},"grace":{"name":"glass","path":"M0 -18 Q-15 -5 -12 14 H12 Q15 -5 0 -18Z M0 -18V14 M-12 4H12"},"forum":{"name":"network","path":"M-15 -10 L0 12 L15 -10 Z M-15 -10 H15 M0 12 V18"},"limone":{"name":"citrus","path":"M0 -15 C-16 -8 -16 10 -3 15 Q0 20 3 15 C16 10 16 -8 0 -15Z M0 -15 Q8 -24 16 -17"},"atelier":{"name":"silk","path":"M-18 -12 Q-4 -3 0 14 Q4 -3 18 -12 M-12 -14 Q0 -6 12 -14 M0 14V20"},"origami":{"name":"fold","path":"M-19 -9 L-3 -4 L8 13 L3 -3 L19 -6 L8 13 L10 -18 L19 -14"},"estancia":{"name":"pampas","path":"M-15 14 Q-12 -5 -16 -12 M-15 14 Q0 -6 0 -20 M-15 14 Q9 2 17 -12 M-20 14 H20"},"obsidian":{"name":"cartouche","path":"M0 -18 C-22 -18 -22 18 0 18 C22 18 22 -18 0 -18Z M0 -8 Q-16 -4 0 12 Q16 -4 0 -8"},"meridian":{"name":"planisphere","path":"M-16 0 A16 16 0 1 0 16 0 A16 16 0 1 0 -16 0 M0 -16 V16 M-16 0 H16 M-10 -10 L10 10"},"pearlsea":{"name":"tide","path":"M-18 0 Q-9 -12 0 0 T18 0 M-18 8 Q-9 -4 0 8 T18 8"},"vinyl":{"name":"groove","path":"M-16 0 A16 16 0 1 0 16 0 A16 16 0 1 0 -16 0 M-8 0 A8 8 0 1 0 8 0 A8 8 0 1 0 -8 0 M0 -3 V3"},"pocketwoods":{"name":"pine","path":"M0 -18 L-10 -2 H-5 L-15 12 H15 L5 -2 H10 Z M0 12 V19"},"firstdrop":{"name":"ceramic","path":"M0 -20 V-12 C-7 -2 -14 5 -12 12 Q0 25 12 12 C14 5 7 -2 0 -12Z"},"terracotta":{"name":"relief","path":"M-18 14 V-4 H-7 V-15 H7 V-3 H18 V14Z M-7 14 V5 H7 V14"},"papercircus":{"name":"pennant","path":"M-18 -12 H18 L0 16Z M-11 -7 H11 L0 9Z"},"reef":{"name":"bubbles","path":"M-12 7 A7 7 0 1 0 2 7 A7 7 0 1 0 -12 7 M3 -7 A5 5 0 1 0 13 -7 A5 5 0 1 0 3 -7 M-2 -17 A2 2 0 1 0 2 -17 A2 2 0 1 0 -2 -17"},"olivecourt":{"name":"olivearc","path":"M-15 16 V-1 A15 15 0 0 1 15 -1 V16 M-10 16 V0 A10 10 0 0 1 10 0 V16"},"crown":{"name":"coronet","path":"M-18 9 L-21 -8 L-10 0 L-6 -13 L0 -3 L6 -13 L10 0 L21 -8 L18 9 Q0 15 -18 9Z"},"dovewater":{"name":"ripples","path":"M-18 6 Q0 -1 18 6 Q0 15 -18 6Z M-11 6 Q0 2 11 6 M0 -3 Q-8 -11 0 -18 Q8 -11 0 -3Z"},"memoryalbum":{"name":"accordion","path":"M-20 -13 L-7 -8 L6 -13 L20 -8 V12 L6 7 L-7 12 L-20 7Z M-7 -8 V12 M6 -13 V7"}}); 
 function detailLayer(style){const profile=artProfiles[style],layer=el('div');layer.className='detail-layer';layer.setAttribute('aria-hidden','true');if(!profile)return layer;const ns='http://www.w3.org/2000/svg';for(let i=0;i<16;i++){const n=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');n.setAttribute('viewBox','-24 -24 48 48');n.setAttribute('focusable','false');n.setAttribute('class','theme-motif');path.setAttribute('d',profile.path);path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.3');path.setAttribute('stroke-linejoin','round');n.append(path);n.style.setProperty('--i',String(i));n.style.left=(i%2?87+(i%3)*2:3+(i%3)*2)+'%';n.style.top=(5+Math.floor(i/2)*12)+'%';layer.append(n);}return layer;}
 // Card preview is transient UI state, not a published invitation or a second design.
 // All displayed content is shared with the editor; opening is explicit and accessible.
@@ -1334,7 +1386,7 @@ function applyPlateObjects(svg,layers,overrides){
   svg.append(g);
  }
 }
-const plateStyles=Object.freeze(['floral','noir','fairytale','travel','editorial','postal','cinema','kids','gaming','grace','forum','limone','atelier','origami','estancia','obsidian','meridian','pearlsea','vinyl','pocketwoods','firstdrop','terracotta','papercircus','reef']);
+const plateStyles=Object.freeze(['floral','noir','fairytale','travel','editorial','postal','cinema','kids','gaming','grace','forum','limone','atelier','origami','estancia','obsidian','meridian','pearlsea','vinyl','pocketwoods','firstdrop','terracotta','papercircus','reef','olivecourt','crown','dovewater','memoryalbum']);
 function invitationPlate(style,size,opacity,overrides={},copies=[]){
  if(!plateStyles.includes(style))return null;
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
@@ -1790,6 +1842,79 @@ function invitationPlate(style,size,opacity,overrides={},copies=[]){
    path('M0 9 L-8 -6 M0 9 L0 -12 M0 9 L8 -6',{'stroke-width':.55},shell);
   }
   path('M20 168 Q66 159 108 168 T204 168 T300 168',{'stroke-width':.7});
+ }else if(style==='olivecourt'){
+  // Courtyard engraving: masonry arcade, tiled fountain and asymmetrical olive branches.
+  for(const [x,y,w,h] of [[26,36,268,128],[35,45,250,119]]){
+   const wall=add('g',{});path('M'+x+' '+(y+h)+' V'+y+' H'+(x+w)+' V'+(y+h),{'stroke-width':1.1},wall);
+   for(let j=0;j<7;j++){const yy=y+8+j*16;path('M'+x+' '+yy+' H'+(x+15)+' M'+(x+w-15)+' '+yy+' H'+(x+w),{'stroke-width':.55,opacity:.6},wall);}
+  }
+  for(const x of [61,160,259]){
+   const arch=add('g',{transform:'translate('+x+' 0)'});path('M-31 153 V89 A31 31 0 0 1 31 89 V153 H24 V89 A24 24 0 0 0 -24 89 V153Z',{fill:'currentColor','fill-opacity':.1,'stroke-width':1},arch);
+   path('M-34 153 H-21 M21 153 H34 M-34 149 H-21 M21 149 H34',{'stroke-width':.7},arch);
+   for(const [a,b] of [[-24,-18],[24,18]])path('M'+a+' 100 V142 M'+b+' 100 V142',{'stroke-width':.45},arch);
+  }
+  for(const [x,y,angle,s] of [[58,39,-32,1.2],[264,38,31,-1.2],[44,132,-55,.84],[276,132,55,-.84]]){
+   const branch=add('g',{transform:'translate('+x+' '+y+') rotate('+angle+') scale('+s+' '+Math.abs(s)+')'});
+   path('M0 23 Q12 1 0 -24',{'stroke-width':1},branch);
+   for(let j=0;j<6;j++){const yy=18-j*7,dir=j%2?1:-1;path('M0 '+yy+' Q'+(dir*12)+' '+(yy-13)+' '+(dir*20)+' '+(yy-12)+' Q'+(dir*15)+' '+(yy+1)+' 0 '+yy+'Z',{fill:'currentColor','fill-opacity':.16,'stroke-width':.65},branch);}
+   for(const [cx,cy] of [[8,-4],[-7,-15]])add('ellipse',{cx,cy,rx:2.5,ry:4.5,fill:'currentColor','fill-opacity':.3,stroke:'none'},branch);
+  }
+  const fountain=add('g',{});path('M127 141 Q160 130 193 141 L187 153 Q160 164 133 153Z',{fill:'var(--paper)','stroke-width':1},fountain);
+  path('M149 140 V126 Q160 118 171 126 V140 M154 126 Q155 112 160 108 Q165 112 166 126 M145 145 Q160 151 175 145',{'stroke-width':.8},fountain);
+  for(let j=0;j<9;j++){const x=40+j*30;path('M'+x+' 164 l9 5 -9 5 -9 -5Z',{fill:'currentColor','fill-opacity':.08,'stroke-width':.6});}
+  path('M89 20 H231 M104 24 H216',{'stroke-width':.75});
+ }else if(style==='crown'){
+  // Couture portrait surround: brocade panels, pearl strings and a non-branded coronet.
+  const frame=add('g',{});path('M160 8 C95 8 71 39 71 90 S95 172 160 172 S249 141 249 90 S225 8 160 8Z',{fill:'var(--paper)','fill-opacity':.2,'stroke-width':1.3},frame);
+  path('M160 14 C101 14 78 44 78 90 S101 166 160 166 S242 136 242 90 S219 14 160 14Z',{'stroke-width':.65},frame);
+  for(const side of [-1,1]){
+   for(let i=0;i<7;i++){const y=26+i*21,x=160+side*(116+10*Math.sin(i*Math.PI/6));
+    const brocade=add('g',{transform:'translate('+x+' '+y+') scale('+side+' 1)'});
+    path('M0 -13 Q-20 -5 0 5 Q20 -5 0 -13Z M0 5 Q-12 11 0 13 Q12 11 0 5Z',{fill:'currentColor','fill-opacity':.1,'stroke-width':.6},brocade);
+    circle(0,0,1.8,{fill:'currentColor',stroke:'none'},brocade);
+   }
+  }
+  const tiara=add('g',{});path('M123 50 Q160 58 197 50 L201 29 L185 39 L177 20 L160 35 L143 20 L135 39 L119 29Z',{fill:'currentColor','fill-opacity':.16,'stroke-width':1.25},tiara);
+  path('M126 46 Q160 53 194 46 M134 42 L143 29 L151 42 M169 42 L177 29 L186 42',{'stroke-width':.75},tiara);
+  for(const [x,y,r] of [[119,27,3],[143,18,3.5],[160,29,3.7],[177,18,3.5],[201,27,3]])circle(x,y,r,{fill:'var(--paper)','stroke-width':.85},tiara);
+  for(let i=0;i<13;i++){const a=Math.PI*(.13+.74*i/12),x=160+75*Math.cos(a),y=83+67*Math.sin(a);const p=add('g',{});circle(x,y,3.4,{fill:'var(--paper)','stroke-width':.65},p);circle(x-.9,y-.9,1,{fill:'currentColor',stroke:'none',opacity:.5},p);}
+  const ribbon=add('g',{});path('M160 153 C130 134 110 141 126 157 Q140 168 160 157 Q180 168 194 157 C210 141 190 134 160 153Z M160 158 L141 172 L151 173 L160 165 L169 173 L179 172Z',{fill:'currentColor','fill-opacity':.12,'stroke-width':1},ribbon);
+  circle(160,155,3.5,{fill:'var(--paper)','stroke-width':.8},ribbon);
+ }else if(style==='dovewater'){
+  // Engraved dove descending over the water; independent wing, olive sprig and ripple layers.
+  const body=add('g',{});path('M150 85 C142 68 151 49 172 46 Q186 46 191 57 L205 60 L192 66 Q185 92 163 103 L145 119 L131 114 L146 100 Q123 103 110 93Z',{fill:'var(--paper)','stroke-width':1.35},body);
+  circle(182,56,1.8,{fill:'currentColor',stroke:'none'},body);
+  const left=add('g',{});path('M154 85 C121 78 91 61 53 17 Q50 52 74 78 Q96 105 145 101Z',{fill:'currentColor','fill-opacity':.1,'stroke-width':1},left);
+  for(let j=0;j<7;j++){const x=57+j*9,y=29+j*7;path('M'+x+' '+y+' Q'+(x+4)+' '+(y+29)+' '+(107+j*4)+' '+(95-j*1.5),{'stroke-width':.6},left);}
+  const right=add('g',{});path('M162 86 C183 69 210 57 254 21 Q251 61 225 86 Q202 107 169 101Z',{fill:'currentColor','fill-opacity':.1,'stroke-width':1},right);
+  for(let j=0;j<7;j++){const x=250-j*9,y=32+j*7;path('M'+x+' '+y+' Q'+(x-7)+' '+(y+24)+' '+(214-j*5)+' '+(97-j*.6),{'stroke-width':.6},right);}
+  const olive=add('g',{transform:'translate(199 66) rotate(-20)'});path('M0 0 Q24 7 44 0',{'stroke-width':.9},olive);
+  for(let j=0;j<5;j++){const x=8+j*7,dir=j%2?1:-1;path('M'+x+' 2 Q'+(x+6)+' '+(dir*10)+' '+(x+12)+' '+(dir*8)+' Q'+(x+9)+' 2 '+x+' 2Z',{fill:'currentColor','fill-opacity':.18,'stroke-width':.6},olive);}
+  for(const [rx,ry,y] of [[38,5,130],[58,8,136],[83,11,142],[110,14,149],[137,16,157]]){
+   const wave=add('g',{});add('ellipse',{cx:160,cy:y,rx,ry,fill:'none','stroke':'currentColor','stroke-width':.8,opacity:.62},wave);
+  }
+  for(const [x,y,r] of [[44,85,3],[276,85,3],[82,121,2],[239,120,2],[160,23,4],[132,19,2],[188,19,2]])circle(x,y,r,{'stroke-width':.65,opacity:.68});
+  path('M28 119 Q52 113 77 119 M243 119 Q268 113 292 119',{'stroke-width':.6});
+ }else if(style==='memoryalbum'){
+  // Accordion family album: four distinct paper frames, corner mounts and handwritten-rule details.
+  path('M20 145 H300 M20 150 H300',{'stroke-width':.75});
+  for(const [i,x,y,a] of [[0,23,46,-8],[1,94,27,5],[2,165,45,-5],[3,236,30,7]]){
+   const frame=add('g',{transform:'translate('+x+' '+y+') rotate('+a+' 30 46)'});
+   add('rect',{x:0,y:0,width:61,height:92,rx:1,fill:'var(--paper)',stroke:'currentColor','stroke-width':.9},frame);
+   add('rect',{x:6,y:7,width:49,height:58,fill:'currentColor','fill-opacity':.05,'stroke':'currentColor','stroke-width':.5},frame);
+   if(i===0){circle(30,25,7,{fill:'currentColor','fill-opacity':.15,'stroke-width':.7},frame);path('M11 58 L22 39 L33 52 L44 33 L50 58Z',{fill:'currentColor','fill-opacity':.1,'stroke-width':.65},frame);}
+   if(i===1){path('M13 56 Q18 25 31 21 Q44 25 48 56Z M31 21 V13 M22 33 L40 33',{'stroke-width':.8},frame);}
+   if(i===2){circle(23,29,8,{'stroke-width':.8},frame);circle(38,29,8,{'stroke-width':.8},frame);path('M12 58 Q12 40 23 40 Q33 40 34 58 M27 58 Q27 40 38 40 Q49 40 49 58',{'stroke-width':.75},frame);}
+   if(i===3){path('M11 56 H51 M16 56 V29 L30 16 L45 29 V56 M26 56 V42 H35 V56 M21 31 H26 V36 H21Z M36 31 H41 V36 H36Z',{'stroke-width':.8},frame);}
+   for(const [xx,yy,dx,dy] of [[6,7,1,1],[55,7,-1,1],[6,65,1,-1],[55,65,-1,-1]])path('M'+xx+' '+yy+' h'+(dx*9)+' l'+(-dx*9)+' '+(dy*9)+'Z',{fill:'currentColor','fill-opacity':.35,'stroke-width':.45},frame);
+   path('M12 73 H49 M16 79 H44 M21 85 H39',{'stroke-width':.55,opacity:.65},frame);
+  }
+  for(const [x,y] of [[32,154],[104,154],[176,154],[248,154]]){
+   const date=add('g',{});circle(x+15,y,2.8,{fill:'var(--paper)','stroke-width':.8},date);path('M'+x+' '+(y+8)+' H'+(x+30),{'stroke-width':.65},date);
+  }
+  for(const [x,y,a] of [[20,19,-12],[153,11,8],[290,15,15],[74,164,-5],[226,164,5]]){
+   const flourish=add('g',{transform:'translate('+x+' '+y+') rotate('+a+')'});path('M-8 0 Q-4 -7 0 0 T8 0 M-4 4 Q0 1 4 4',{'stroke-width':.65},flourish);
+  }
  }else if(style==='travel'){
   // Travel atlas: etched contours, compass rose and a dashed fictional route.
   path('M12 90 Q35 36 89 48 L109 32 L143 55 L127 83 L146 107 L111 143 L82 130 L55 152 L18 124Z',{fill:'currentColor','fill-opacity':.09});
