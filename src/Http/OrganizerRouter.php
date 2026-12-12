@@ -4,12 +4,13 @@ namespace Celebritte\Http;
 
 use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter,OwnerEventBackend,OwnerEvents};
 use Celebritte\Identity\Credentials;
+use Celebritte\Sharing\OrganizerCalendar;
 use Celebritte\Security\{OrganizerThrottle,SessionTransport};
 
 /** Private response descriptor. Never log its body or serialize this object. */
 final readonly class OrganizerResponse
 {
-    private function __construct(public int $status,#[\SensitiveParameter] private string $payload,private string $allow='') {}
+    private function __construct(public int $status,#[\SensitiveParameter] private string $payload,private string $allow='',private bool $calendar=false) {}
     public static function error(int $status,string $allow=''): self { return new self($status,'',$allow); }
     public static function json(#[\SensitiveParameter] array $data): self
     {
@@ -17,10 +18,16 @@ final readonly class OrganizerResponse
         if (strlen($body)>33554432) throw new \RuntimeException('Dashboard response exceeds budget');
         return new self(200,$body);
     }
+    public static function calendar(#[\SensitiveParameter] string $body): self
+    {
+        if ($body==='' || strlen($body)>OrganizerCalendar::MAX_BYTES) throw new \RuntimeException('Calendar response exceeds budget');
+        return new self(200,$body,'',true);
+    }
     public function body(): string { return $this->payload; }
     public function headers(): array
     {
-        $headers=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"],['Content-Type','application/json; charset=UTF-8'],['Content-Length',(string)strlen($this->payload)]];
+        $headers=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"],['Content-Type',$this->calendar?'text/calendar; charset=UTF-8':'application/json; charset=UTF-8'],['Content-Length',(string)strlen($this->payload)]];
+        if ($this->calendar) $headers[]=['Content-Disposition','attachment; filename="celebritte-cronograma.ics"'];
         if ($this->status===405) $headers[]=['Allow',$this->allow];
         return $headers;
     }
@@ -50,13 +57,15 @@ final class OrganizerRouter
             $uri=$server['REQUEST_URI']??null;
             if (!is_string($uri)) return OrganizerResponse::error(404);
             $ownerRoute=preg_match('~\A/owner-events/([0-9a-f]{32})(?:/([0-9a-f]{32}))?\z~D',$uri,$path)===1;
+            $calendarRoute=false;
             if ($ownerRoute) {
                 if ($this->events===null) return OrganizerResponse::error(404);
                 $method=$server['REQUEST_METHOD']??null;
                 if (!in_array($method,isset($path[2])?['POST']:['GET','POST'],true)) return OrganizerResponse::error(405,isset($path[2])?'POST':'GET, POST');
                 $mutation=$method==='POST'; $content=false;
             } else {
-                if (!preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
+                $calendarRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/calendar\.ics\z~D',$uri,$path)===1;
+                if (!$calendarRoute && !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
                 if (in_array($path[3]??null,['settings','notifications','money-goals'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
                 $mutation=isset($path[4]); $content=$mutation && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
                 if (($server['REQUEST_METHOD']??null)!==$method) return OrganizerResponse::error(405,$method);
@@ -121,6 +130,12 @@ final class OrganizerRouter
             }
             $dashboard=$this->backend->dashboard($digest,$path[1],$path[2]);
             if ($dashboard===null) return OrganizerResponse::error(404);
+            if ($calendarRoute) {
+                $rows=$dashboard['schedule']['items']??null;
+                if (!is_array($rows)) return OrganizerResponse::error(503);
+                if ($rows===[]) return OrganizerResponse::error(404);
+                return OrganizerResponse::calendar(OrganizerCalendar::render($path[1],$path[2],$rows,$now));
+            }
             $response=['dashboard'=>$dashboard,'csrf'=>$this->transport->csrf(SessionTransport::SESSION,$token,self::ACTION,$now)];
             if ($this->backend instanceof OrganizerContentBackend) $response['contentCsrf']=$this->transport->csrf(SessionTransport::SESSION,$token,self::CONTENT_ACTION,$now);
             return OrganizerResponse::json($response);
@@ -235,8 +250,9 @@ final class OrganizerEmitter
         if (!in_array($response->status,[200,400,403,404,405,409,411,413,415,429,503],true)) throw new \RuntimeException('Invalid response status');
         $headers=$response->headers(); $lengths=[];
         foreach ($headers as [$name,$value]) {
-            if (!in_array($name,['Cache-Control','X-Robots-Tag','Referrer-Policy','X-Content-Type-Options','Content-Security-Policy','Content-Type','Content-Length','Allow'],true)
+            if (!in_array($name,['Cache-Control','X-Robots-Tag','Referrer-Policy','X-Content-Type-Options','Content-Security-Policy','Content-Type','Content-Length','Content-Disposition','Allow'],true)
                 || !is_string($value) || preg_match('/[\x00-\x1f\x7f]/',$value)) throw new \RuntimeException('Invalid response header');
+            if ($name==='Content-Disposition' && ($response->status!==200 || $value!=='attachment; filename="celebritte-cronograma.ics"')) throw new \RuntimeException('Invalid attachment header');
             if ($name==='Content-Length') $lengths[]=$value;
             if ($name==='Allow' && !in_array($value,['GET','POST','GET, POST'],true)) throw new \RuntimeException('Invalid method header');
         }

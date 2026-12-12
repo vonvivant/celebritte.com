@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerBackend','Event/EventSchedule','Sharing/OrganizerCalendar','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
 use Celebritte\Event\OrganizerBackend;
 use Celebritte\Http\OrganizerRouter;
 use Celebritte\Identity\Credentials;
@@ -56,4 +56,16 @@ check(send($router,array_replace($post,['CONTENT_LENGTH'=>(string)strlen($logout
 check(count($backend->calls)===$before);
 $quota->allow=false; check(send($router,$base)->status===429 && count($backend->calls)===$before);
 $quota->fail=true; check(send($router,$base)->status===503 && count($backend->calls)===$before);
+$quota->allow=true;$quota->fail=false;$backend->snapshot=['schedule'=>['items'=>[['id'=>$i,'title'=>'Actividad privada','start'=>'2027-01-01T18:00:00Z','end'=>'2027-01-01T19:00:00Z','visibility'=>'private']]],'inbox'=>['items'=>[['body'=>'not-for-export']]]];
+$calendar=array_replace($base,['REQUEST_URI'=>$base['REQUEST_URI'].'/calendar.ics']);
+$r=send($router,$calendar);check($r->status===200 && str_contains($r->body(),'SUMMARY:Actividad privada') && !str_contains($r->body(),'not-for-export'));
+check(in_array(['Content-Type','text/calendar; charset=UTF-8'],$r->headers(),true)&&in_array(['Content-Disposition','attachment; filename="celebritte-cronograma.ics"'],$r->headers(),true)&&in_array(['Cache-Control','no-store'],$r->headers(),true));
+check(end($backend->calls)===[$digest,$w,$e]&&!str_contains($r->body(),$token));
+$before=count($backend->calls);
+foreach ([['REQUEST_METHOD'=>'POST',405],['HTTP_COOKIE'=>'',403],['HTTP_SEC_FETCH_SITE'=>'cross-site',403],['REQUEST_URI'=>$calendar['REQUEST_URI'].'?x=1',404],['REQUEST_URI'=>$calendar['REQUEST_URI'].'/extra',404],['HTTP_ORIGIN'=>'https://evil.example',403]] as $case) {$status=array_pop($case);check(send($router,array_replace($calendar,$case))->status===$status);}
+check(send($router,$calendar,'x')->status===400 && count($backend->calls)===$before);
+$quota->allow=false;check(send($router,$calendar)->status===429 && count($backend->calls)===$before);$quota->allow=true;
+$backend->snapshot=null;check(send($router,$calendar)->status===404);
+$backend->snapshot=['schedule'=>['items'=>[]]];check(send($router,$calendar)->status===404);
+$backend->snapshot=['schedule'=>['items'=>[['id'=>$i]]]];$r=send($router,$calendar);check($r->status===503 && $r->body()===''&&!in_array(['Content-Disposition','attachment; filename="celebritte-cronograma.ics"'],$r->headers(),true));
 echo "$n organizer router checks passed\n";

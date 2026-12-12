@@ -30,6 +30,7 @@ bash scripts/php-strict.sh tests/owner_events.php
 bash scripts/php-strict.sh tests/owner_events_router.php
 bash scripts/php-strict.sh tests/rsvp_summary.php
 bash scripts/php-strict.sh tests/event_schedule.php
+bash scripts/php-strict.sh tests/organizer_calendar.php
 bash scripts/php-strict.sh tests/wishlist.php
 bash scripts/php-strict.sh tests/guest_inbox.php
 bash scripts/php-strict.sh tests/notification_intent.php
