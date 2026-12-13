@@ -65,3 +65,15 @@ $db=new SnapshotPdo([$auto,$isolation,$event,$clock,$expired]);ck($details($db)=
 $privateAgenda=$agendaRow;$privateAgenda['visibility']='private';$privateGift=$giftRow;$privateGift['visibility']='private';$privateGift['quantity']=2;$privateGift['priority']=3;
 ck(PdoGuestDetails::project([$privateAgenda],[$privateGift])===['schedule'=>[],'wishlist'=>[]]);
 echo "$n guest details checks passed\n";
+$n=0;
+$agenda=fn(SnapshotPdo $db,?string $token=null)=>(new PdoGuestDetails($db,'merchant','sandbox'))->calendar($w,$e,$token);
+$db=new SnapshotPdo([...$base,$agendaStep]);$ics=$agenda($db);ck(is_string($ics)&&str_contains($ics,'SUMMARY:<b>literal</b>')&&!str_contains($ics,$agendaRow['id'])&&!str_contains($ics,'Regalo'));
+ck(!$db->steps&&!$db->active&&end($db->log)==='commit');
+$db=new SnapshotPdo($privateBase);ck($agenda($db)===null&&!$db->steps);
+$db=new SnapshotPdo([...$privateBase,$stale]);ck($agenda($db,$session)===null&&!$db->steps);
+$db=new SnapshotPdo([...$privateBase,$grant,$agendaStep]);ck($agenda($db,$session)===$ics&&!$db->steps);
+$db=new SnapshotPdo([$auto,$isolation,$event,$clock,$expired]);ck($agenda($db)===null&&!$db->steps);
+$emptyAgenda=$agendaStep;$emptyAgenda[1]=[];$db=new SnapshotPdo([...$base,$emptyAgenda]);ck($agenda($db)===null&&!$db->steps&&!$db->active);
+$hiddenAgenda=$agendaStep;$hiddenAgenda[1]=[$privateAgenda];$db=new SnapshotPdo([...$base,$hiddenAgenda]);ck($agenda($db)===null&&!$db->steps);
+$db=new SnapshotPdo([...$base,$agendaStep],false);try{$agenda($db);ck(false);}catch(RuntimeException){ck(end($db->log)==='rollback'&&!$db->active&&!$db->steps);}
+echo "$n guest agenda store checks passed (PDO double)\n";

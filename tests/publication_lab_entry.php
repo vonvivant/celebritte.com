@@ -44,6 +44,8 @@ ck($send($base,'',true,fn()=>null)->status===503);ck($send($base,'',true,fn()=>t
 $fixture=json_decode(file_get_contents(__DIR__.'/fixtures/studio-server-sample.json'),true,32,JSON_THROW_ON_ERROR);$assembled=PublicationLabBootstrap::assemble(new LabPdo(),new StudioProjectValidator($fixture['manifest']),$transport,$gq,$oq,'merchant');ck($assembled instanceof PublicationLabRoutes&&$assembled->guest instanceof GuestEventRouter&&$assembled->owner instanceof OwnerPublicationRouter);
 ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/details','REQUEST_METHOD'=>'POST']))->status===405);
 ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/details']))->status===404);
+ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/agenda.ics','REQUEST_METHOD'=>'POST']))->status===405);
+ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/agenda.ics']))->status===404);
 $studioPage="/owner-studio-lab/$w/$e";
 ck($send(array_replace($base,['REQUEST_URI'=>$studioPage]))->status===403);
 ck($send(array_replace($base,['REQUEST_URI'=>$studioPage,'REQUEST_METHOD'=>'POST']+$cookie))->status===405);
