@@ -1,0 +1,31 @@
+<?php
+declare(strict_types=1);
+foreach(['Security/AuthThrottle','Security/GuestThrottle','Http/GuestEventRouter'] as $file)require __DIR__.'/../src/'.$file.'.php';
+use Celebritte\Http\{GuestEventBackend,GuestEventRouter,GuestEventResponse};
+use Celebritte\Security\{RateLimitStore,GuestThrottle};
+final class GuestQuotaFixture implements RateLimitStore {
+    public bool $allowed=true,$fail=false;public array $rules=[];
+    public function consume(array $rules):bool{$this->rules[]=$rules;if($this->fail)throw new RuntimeException('private');return $this->allowed;}
+}
+final class GuestBackendFixture implements GuestEventBackend {
+    public array $calls=[];public ?array $redeemed=null,$project=null;public bool $fail=false;
+    public function redeem(string $workspace,string $event,string $token):?array{$this->calls[]=func_get_args();if($this->fail)throw new RuntimeException('private');return $this->redeemed;}
+    public function read(string $workspace,string $event,?string $session):?array{$this->calls[]=func_get_args();if($this->fail)throw new RuntimeException('private');return $this->project;}
+}
+$n=0;function ck(bool $v):void{global $n;if(!$v)throw new RuntimeException('Assertion '.($n+1));++$n;}
+function send(GuestEventRouter $r,array $s,string $body=''):GuestEventResponse{$f=fopen('php://temp','w+b');fwrite($f,$body);rewind($f);try{return $r->route($s,$f,1000);}finally{fclose($f);}}
+$w=str_repeat('a',32);$e=str_repeat('b',32);$token=str_repeat('c',64);$session=str_repeat('d',64);$name='__Host-celebritte_guest_'.$e;$peer='192.0.2.1';$base=['HTTPS'=>'on','HTTP_HOST'=>'celebritte.com','REQUEST_URI'=>"/guest-event-lab/$w/$e",'REQUEST_METHOD'=>'GET','REMOTE_ADDR'=>$peer];$body='token='.$token;$post=array_replace($base,['REQUEST_URI'=>$base['REQUEST_URI'].'/redeem','REQUEST_METHOD'=>'POST','HTTP_ORIGIN'=>'https://celebritte.com','HTTP_SEC_FETCH_SITE'=>'same-origin','CONTENT_TYPE'=>'application/x-www-form-urlencoded','CONTENT_LENGTH'=>'70']);
+$q=new GuestQuotaFixture();$backend=new GuestBackendFixture();$throttle=new GuestThrottle($q,str_repeat('k',32));$router=new GuestEventRouter($backend,$throttle);
+$backend->project=['project'=>['title'=>'<script>literal</script>'],'indexable'=>true,'secret'=>'private'];$r=send($router,$base);ck($r->status===200&&json_decode($r->body(),true)===['project'=>['title'=>'<script>literal</script>'],'indexable'=>true]&&!str_contains($r->body(),'<script>')&&!str_contains($r->body(),'private'));ck($backend->calls===[[$w,$e,null]]);ck(in_array(['Cache-Control','no-store'],$r->headers(),true)&&in_array(['X-Robots-Tag','noindex, nofollow'],$r->headers(),true));
+$backend->redeemed=['session'=>$session,'expiresAt'=>2000];$r=send($router,$post,$body);ck($r->status===204&&$r->body()===''&&end($backend->calls)===[$w,$e,$token]);ck(in_array(['Set-Cookie',$name.'='.$session.'; Max-Age=1000; Path=/; Secure; HttpOnly; SameSite=Strict'],$r->headers(),true));ck(!str_contains(json_encode($r->headers()),$token));
+$r=send($router,$base+['HTTP_COOKIE'=>'__Host-celebritte_session='.$token.'; '.$name.'='.$session]);ck($r->status===200&&end($backend->calls)===[$w,$e,$session]);
+$r=send($router,$base+['HTTP_COOKIE'=>'__Host-celebritte_guest_'.str_repeat('e',32).'='.$session]);ck($r->status===200&&end($backend->calls)===[$w,$e,null]);
+$before=count($backend->calls);$quotaBefore=count($q->rules);
+foreach([[['HTTPS'=>'off'],403],[['HTTP_HOST'=>'evil.invalid'],403],[['HTTP_X_FORWARDED_PROTO'=>'https'],400],[['HTTP_ORIGIN'=>'https://evil.invalid'],403],[['HTTP_SEC_FETCH_SITE'=>'cross-site'],403],[['REQUEST_URI'=>$base['REQUEST_URI'].'?token='.$token],404],[['REQUEST_METHOD'=>'POST'],405],[['REMOTE_ADDR'=>'bad'],400],[['HTTP_COOKIE'=>$name.'='.$session.'; '.$name.'='.$session],400],[['HTTP_COOKIE'=>$name.'=bad'],400],[['HTTP_COOKIE'=>str_repeat('a',8193)],400]] as [$override,$status])ck(send($router,array_replace($base,$override))->status===$status);
+foreach([[['HTTP_ORIGIN'=>null],403],[['HTTP_SEC_FETCH_SITE'=>'same-site'],403],[['CONTENT_TYPE'=>'application/json'],415],[['CONTENT_LENGTH'=>'71'],413],[['CONTENT_LENGTH'=>'070'],400],[['REQUEST_METHOD'=>'GET'],405]] as [$override,$status])ck(send($router,array_replace($post,$override),$body)->status===$status);
+$missing=$post;unset($missing['CONTENT_LENGTH']);ck(send($router,$missing,$body)->status===411);ck(send($router,$post,'token='.str_repeat('C',64))->status===400);ck(send($router,$post,$body.'x')->status===413);ck(send($router,$base,'x')->status===400);ck(count($backend->calls)===$before&&count($q->rules)===$quotaBefore);
+$q->allowed=false;ck(send($router,$post,$body)->status===429&&count($backend->calls)===$before);$q->allowed=true;$q->fail=true;ck(send($router,$base)->status===503&&count($backend->calls)===$before);$q->fail=false;
+$backend->project=null;ck(send($router,$base)->status===404);$backend->redeemed=null;$r=send($router,$post,$body);ck($r->status===404&&!in_array('Set-Cookie',array_column($r->headers(),0),true));
+$backend->redeemed=['session'=>$session,'expiresAt'=>1000];$r=send($router,$post,$body);ck($r->status===503&&!in_array('Set-Cookie',array_column($r->headers(),0),true));$backend->fail=true;ck(send($router,$base)->status===503);$backend->fail=false;
+$throttle->allow('GET',$peer,$e);$rules=end($q->rules);ck(array_map(fn($r)=>array_slice($r,1),$rules)===[[120,60],[30,60],[15,60]]);$throttle->allow('GET','::ffff:192.0.2.1',$e);ck(end($q->rules)===$rules);$throttle->allow('POST',$peer,$e);$postRules=end($q->rules);ck(array_map(fn($r)=>array_slice($r,1),$postRules)===[[30,60],[10,60],[5,60]]&&$rules[0][0]!==$postRules[0][0]);$throttle->allow('GET','2001:db8::1',$e);$ipv6=end($q->rules);$throttle->allow('GET','2001:db8::2',$e);ck(end($q->rules)===$ipv6);ck(!str_contains(json_encode($q->rules),$peer)&&!str_contains(json_encode($q->rules),$session));
+echo "$n guest HTTP router checks passed\n";

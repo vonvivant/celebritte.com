@@ -1,0 +1,92 @@
+<?php
+declare(strict_types=1);
+namespace Celebritte\Http;
+
+use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader};
+use Celebritte\Security\GuestThrottle;
+
+interface GuestEventBackend
+{
+    public function redeem(string $workspace,string $event,#[\SensitiveParameter] string $token): ?array;
+    public function read(string $workspace,string $event,#[\SensitiveParameter] ?string $session): ?array;
+}
+final readonly class PdoGuestEventBackend implements GuestEventBackend
+{
+    public function __construct(private PdoGuestAccess $access,private PdoPublishedEventReader $reader) {}
+    public function redeem(string $workspace,string $event,#[\SensitiveParameter] string $token): ?array {return $this->access->redeem($workspace,$event,$token);}
+    public function read(string $workspace,string $event,#[\SensitiveParameter] ?string $session): ?array {return $this->reader->read($workspace,$event,$session);}
+}
+
+/** JSON-only lab response. Never emit private body or Set-Cookie to diagnostics. */
+final readonly class GuestEventResponse
+{
+    private function __construct(public int $status,#[\SensitiveParameter] private string $payload='',#[\SensitiveParameter] private ?string $cookie=null,private ?string $allow=null) {}
+    public static function error(int $status,?string $allow=null): self {return new self($status,'',null,$allow);}
+    public static function redeemed(#[\SensitiveParameter] string $cookie): self {return new self(204,'',$cookie);}
+    public static function project(#[\SensitiveParameter] array $data): self
+    {
+        $json=json_encode($data,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
+        if (strlen($json)>4194304) throw new \RuntimeException('Published response exceeds budget');
+        return new self(200,$json);
+    }
+    public function body(): string {return $this->payload;}
+    public function headers(): array
+    {
+        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"],['Content-Type','application/json; charset=UTF-8'],['Content-Length',(string)strlen($this->payload)]];
+        if ($this->cookie!==null) $h[]=['Set-Cookie',$this->cookie];if ($this->allow!==null) $h[]=['Allow',$this->allow];return $h;
+    }
+    public function __debugInfo(): array {return ['status'=>$this->status,'response'=>'[redacted]'];}
+    public function __serialize(): array {throw new \LogicException('Response cannot be serialized');}
+}
+
+/** Direct HTTPS laboratory transport; not mounted in public/index.php. No query token or automatic GET redemption. */
+final class GuestEventRouter
+{
+    public function __construct(private readonly GuestEventBackend $backend,private readonly GuestThrottle $quota) {}
+    public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now): GuestEventResponse
+    {
+        try {
+            if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
+            foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
+            $uri=$server['REQUEST_URI']??null;
+            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            $method=isset($p[3])?'POST':'GET';if (($server['REQUEST_METHOD']??null)!==$method) return GuestEventResponse::error(405,$method);
+            $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
+            if (($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com')) return GuestEventResponse::error(403);
+            $peer=$server['REMOTE_ADDR']??null;if (!is_string($peer)||@inet_pton($peer)===false) return GuestEventResponse::error(400);
+            if (!is_resource($input)||get_resource_type($input)!=='stream'||$now<1||$now>253402300799) return GuestEventResponse::error(503);
+            $name='__Host-celebritte_guest_'.$p[2];
+            if ($method==='POST') {
+                if (($server['CONTENT_TYPE']??null)!=='application/x-www-form-urlencoded') return GuestEventResponse::error(415);
+                if (!array_key_exists('CONTENT_LENGTH',$server)) return GuestEventResponse::error(411);
+                if (!is_string($server['CONTENT_LENGTH'])||!preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D',$server['CONTENT_LENGTH'])) return GuestEventResponse::error(400);
+                if ((int)$server['CONTENT_LENGTH']>70) return GuestEventResponse::error(413);
+                $body=@stream_get_contents($input,71);if ($body===false) return GuestEventResponse::error(503);
+                if (strlen($body)>70) return GuestEventResponse::error(413);
+                if ($server['CONTENT_LENGTH']!=='70'||!preg_match('/\Atoken=([0-9a-f]{64})\z/D',$body,$m)) return GuestEventResponse::error(400);
+                if (!$this->quota->allow('POST',$peer,$p[2])) return GuestEventResponse::error(429);
+                $out=$this->backend->redeem($p[1],$p[2],$m[1]);if ($out===null) return GuestEventResponse::error(404);
+                if (!is_string($out['session']??null)||!preg_match('/\A[0-9a-f]{64}\z/D',$out['session'])||!is_int($out['expiresAt']??null)||$out['expiresAt']<=$now) return GuestEventResponse::error(503);
+                $age=min(43200,$out['expiresAt']-$now);
+                return GuestEventResponse::redeemed($name.'='.$out['session'].'; Max-Age='.$age.'; Path=/; Secure; HttpOnly; SameSite=Strict');
+            }
+            $byte=@fread($input,1);if ($byte===false||($byte===''&&!feof($input))) return GuestEventResponse::error(503);
+            if ($byte!==''||!in_array($server['CONTENT_LENGTH']??'0',['','0'],true)) return GuestEventResponse::error(400);
+            $cookie=$server['HTTP_COOKIE']??'';if (!is_string($cookie)) return GuestEventResponse::error(400);
+            try {$session=self::session($cookie,$name);}catch (\InvalidArgumentException){return GuestEventResponse::error(400);}
+            if (!$this->quota->allow('GET',$peer,$p[2])) return GuestEventResponse::error(429);
+            $out=$this->backend->read($p[1],$p[2],$session);if ($out===null) return GuestEventResponse::error(404);
+            if (!is_array($out['project']??null)||!is_bool($out['indexable']??null)) return GuestEventResponse::error(503);
+            return GuestEventResponse::project(['project'=>$out['project'],'indexable'=>$out['indexable']]);
+        } catch (\Throwable) {return GuestEventResponse::error(503);}
+    }
+    private static function session(#[\SensitiveParameter] string $header,string $name): ?string
+    {
+        if (strlen($header)>8192||preg_match('/[\x00-\x1f\x7f]/',$header)) throw new \InvalidArgumentException('Invalid cookie header');
+        $found=null;foreach (explode(';',$header) as $part) {
+            $pair=explode('=',trim($part,' '),2);if (trim($pair[0],' ')!==$name) continue;
+            if ($found!==null||count($pair)!==2||$pair[0]!==$name||!preg_match('/\A[0-9a-f]{64}\z/D',$pair[1])) throw new \InvalidArgumentException('Invalid guest cookie');
+            $found=$pair[1];
+        }return $found;
+    }
+}
