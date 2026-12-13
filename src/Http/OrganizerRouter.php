@@ -272,14 +272,25 @@ final class OrganizerEmitter
     {
         if (headers_sent() || headers_list()!==[] || ob_get_level()!==0) throw new \RuntimeException('Clean response context required');
         if (!in_array($response->status,[200,400,403,404,405,409,411,413,415,429,503],true)) throw new \RuntimeException('Invalid response status');
-        $headers=$response->headers(); $lengths=[];
+        $headers=$response->headers(); $lengths=[];$types=[];$attachments=[];$seen=[];
         foreach ($headers as [$name,$value]) {
             if (!in_array($name,['Cache-Control','X-Robots-Tag','Referrer-Policy','X-Content-Type-Options','Content-Security-Policy','Content-Type','Content-Length','Content-Disposition','Allow'],true)
                 || !is_string($value) || preg_match('/[\x00-\x1f\x7f]/',$value)) throw new \RuntimeException('Invalid response header');
-            if ($name==='Content-Disposition' && ($response->status!==200 || $value!=='attachment; filename="celebritte-cronograma.ics"')) throw new \RuntimeException('Invalid attachment header');
+            if (isset($seen[$name])) throw new \RuntimeException('Duplicate response header');
+            $seen[$name]=true;
+            if ($name==='Content-Disposition') $attachments[]=$value;
+            if ($name==='Content-Type') $types[]=$value;
             if ($name==='Content-Length') $lengths[]=$value;
             if ($name==='Allow' && !in_array($value,['GET','POST','GET, POST'],true)) throw new \RuntimeException('Invalid method header');
         }
+        // The descriptor supports three fixed attachments; preserve the exact MIME/filename pair.
+        $expectedType=match($attachments[0]??null){
+            null=>'application/json; charset=UTF-8',
+            'attachment; filename="celebritte-cronograma.ics"'=>'text/calendar; charset=UTF-8',
+            'attachment; filename="celebritte-rsvp.csv"','attachment; filename="celebritte-wishlist.csv"'=>'text/csv; charset=UTF-8',
+            default=>null,
+        };
+        if ($expectedType===null||$types!==[$expectedType]||count($attachments)>1||($response->status!==200&&$attachments!==[])) throw new \RuntimeException('Invalid attachment response');
         if ($lengths!==[(string)strlen($response->body())] || ($response->status!==200 && $response->body()!=='')) throw new \RuntimeException('Invalid response body');
         http_response_code($response->status);
         foreach ($headers as [$name,$value]) header($name.': '.$value);

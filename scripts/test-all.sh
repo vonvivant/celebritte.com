@@ -16,6 +16,7 @@ python3 tests/identity_bootstrap_http.py
 python3 tests/locked_entry_http.py
 python3 tests/organizer_timezone.py
 python3 tests/organizer_filters.py
+python3 tests/organizer_attachment_http.py
 python3 tests/organizer_http.py
 python3 tests/owner_events_filters.py
 python3 tests/owner_events_browser.py
