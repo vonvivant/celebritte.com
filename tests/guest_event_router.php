@@ -3,6 +3,12 @@ declare(strict_types=1);
 foreach(['Security/AuthThrottle','Security/GuestThrottle','Http/GuestEventRouter'] as $file)require __DIR__.'/../src/'.$file.'.php';
 use Celebritte\Http\{GuestEventBackend,GuestEventRouter,GuestEventResponse};
 use Celebritte\Security\{RateLimitStore,GuestThrottle};
+require __DIR__.'/../src/Event/PdoGuestDetails.php';
+use Celebritte\Event\GuestDetailsBackend;
+final class GuestDetailsFixture implements GuestDetailsBackend {
+ public array $calls=[];public ?array $data=['schedule'=>[],'wishlist'=>[]];
+ public function read(string $workspace,string $event,?string $session):?array{$this->calls[]=func_get_args();return $this->data;}
+}
 final class GuestQuotaFixture implements RateLimitStore {
     public bool $allowed=true,$fail=false;public array $rules=[];
     public function consume(array $rules):bool{$this->rules[]=$rules;if($this->fail)throw new RuntimeException('private');return $this->allowed;}
@@ -34,3 +40,14 @@ $r=send($router,$leave);ck($r->status===204&&end($backend->calls)===[$w,$e,$sess
 $before=count($backend->calls);ck(send($router,array_replace($leave,['HTTP_COOKIE'=>'']))->status===204&&count($backend->calls)===$before);ck(send($router,array_replace($leave,['HTTP_ORIGIN'=>'https://evil.invalid']))->status===403&&count($backend->calls)===$before);ck(send($router,$leave,'x')->status===400&&count($backend->calls)===$before);
 $q->allowed=false;$r=send($router,$leave);ck($r->status===429&&!in_array('Set-Cookie',array_column($r->headers(),0),true)&&count($backend->calls)===$before);$q->allowed=true;$backend->fail=true;$r=send($router,$leave);ck($r->status===503&&!in_array('Set-Cookie',array_column($r->headers(),0),true));
 echo "$n guest HTTP router checks passed\n";
+
+$n=0;$q->allowed=true;$q->fail=false;$details=new GuestDetailsFixture();
+$router=new GuestEventRouter($backend,$throttle,null,null,null,$details);
+$detailRoute=array_replace($base,['REQUEST_URI'=>$base['REQUEST_URI'].'/details']);
+$r=send($router,$detailRoute);ck($r->status===200&&json_decode($r->body(),true)===['schedule'=>[],'wishlist'=>[]]&&$details->calls===[[$w,$e,null]]);
+ck(send($router,$detailRoute+['HTTP_COOKIE'=>$name.'='.$session])->status===200&&end($details->calls)===[$w,$e,$session]);
+$before=count($details->calls);ck(send($router,array_replace($detailRoute,['REQUEST_METHOD'=>'POST']))->status===405);
+ck(send($router,$detailRoute,'x')->status===400&&count($details->calls)===$before);
+$q->allowed=false;ck(send($router,$detailRoute)->status===429&&count($details->calls)===$before);$q->allowed=true;
+$details->data=null;ck(send($router,$detailRoute)->status===404);
+echo "$n guest details router checks passed\n";

@@ -4,7 +4,7 @@ namespace Celebritte\Http;
 
 use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader};
 use Celebritte\Security\{GuestThrottle,SessionTransport};
-use Celebritte\Event\{GuestRsvpBackend,GuestInboxBackend,GuestInbox};
+use Celebritte\Event\{GuestRsvpBackend,GuestInboxBackend,GuestInbox,GuestDetailsBackend};
 
 interface GuestEventBackend
 {
@@ -50,16 +50,16 @@ final readonly class GuestEventResponse
 /** Direct HTTPS laboratory transport; not mounted in public/index.php. No query token or automatic GET redemption. */
 final class GuestEventRouter
 {
-    public function __construct(private readonly GuestEventBackend $backend,private readonly GuestThrottle $quota,private readonly ?GuestRsvpBackend $rsvp=null,private readonly ?SessionTransport $transport=null,private readonly ?GuestInboxBackend $inbox=null) {}
+    public function __construct(private readonly GuestEventBackend $backend,private readonly GuestThrottle $quota,private readonly ?GuestRsvpBackend $rsvp=null,private readonly ?SessionTransport $transport=null,private readonly ?GuestInboxBackend $inbox=null,private readonly ?GuestDetailsBackend $details=null) {}
     public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now): GuestEventResponse
     {
         try {
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/details|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
             $rsvpRoute=($p[3]??null)==='/rsvp';$inboxRoute=str_starts_with($p[3]??'','/inbox');$method=$server['REQUEST_METHOD']??null;
-            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute?['GET']:(isset($p[3])?['POST']:['GET']));
+            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute||($p[3]??null)==='/details'?['GET']:(isset($p[3])?['POST']:['GET']));
             if (!in_array($method,$allowed,true)) return GuestEventResponse::error(405,implode(', ',$allowed));
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             if (($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com')) return GuestEventResponse::error(403);
@@ -96,6 +96,12 @@ final class GuestEventRouter
             $cookie=$server['HTTP_COOKIE']??'';if (!is_string($cookie)) return GuestEventResponse::error(400);
             try {$session=self::session($cookie,$name);}catch (\InvalidArgumentException){return GuestEventResponse::error(400);}
             if (!$this->quota->allow('GET',$peer,$p[2])) return GuestEventResponse::error(429);
+            if (($p[3]??null)==='/details') {
+                if ($this->details===null) return GuestEventResponse::error(404);
+                $details=$this->details->read($p[1],$p[2],$session);
+                if ($details===null) return GuestEventResponse::error(404);
+                return GuestEventResponse::project(['schedule'=>$details['schedule'],'wishlist'=>$details['wishlist']]);
+            }
             $out=$this->backend->read($p[1],$p[2],$session);if ($out===null) return GuestEventResponse::error(404);
             if (!is_array($out['project']??null)||!is_bool($out['indexable']??null)) return GuestEventResponse::error(503);
             return GuestEventResponse::project(['project'=>$out['project'],'indexable'=>$out['indexable']]);

@@ -1668,7 +1668,7 @@ function render(){
  if(state.ornament==='on'&&state.style==='floral'){const art=ornament(state.style),mirror=art.cloneNode(true);mirror.classList.add('mirror');hero.append(art,mirror);}
  if(state.ornament==='on'&&state.density==='advanced'&&state.style!=='botanical')hero.append(detailLayer(state.style));
  const mark=el('span',state.mark);mark.className='mark';mark.setAttribute('aria-hidden','true');const eyebrow=el('span',state.kicker);eyebrow.className='eyebrow';appendInvitationPlate(hero);hero.append(mark,eyebrow,el('h1',state.title),el('p',state.intro),el('p',state.date+' · '+state.place));p.append(hero);
- const sections=el('div');sections.className='sections';let rsvpAdded=false,inboxAdded=false;for(const block of state.blocks){const s=el('section');s.className='section';s.dataset.type=block.type;s.append(el('h2',block.title),el('p',block.body));if(block.type==='rsvp'&&!rsvpAdded){rsvpAdded=true;const button=el('button','Consultar asistencia');button.type='button';button.className='demo guest-rsvp-trigger';button.setAttribute('aria-controls','rsvp-panel');button.onclick=()=>rsvpAction();s.append(button);}if(block.type==='wishes'&&!inboxAdded){inboxAdded=true;const button=el('button','Mensajes y buenos deseos');button.type='button';button.className='demo guest-inbox-trigger';button.setAttribute('aria-controls','inbox-panel');button.onclick=()=>inboxAction();s.append(button);}sections.append(s);}
+ const sections=el('div');sections.className='sections';let rsvpAdded=false,inboxAdded=false;for(const block of state.blocks){const s=el('section');s.className='section';s.dataset.type=block.type;s.append(el('h2',block.title),el('p',block.body));if(block.type==='rsvp'&&!rsvpAdded){rsvpAdded=true;const button=el('button','Consultar asistencia');button.type='button';button.className='demo guest-rsvp-trigger';button.setAttribute('aria-controls','rsvp-panel');button.onclick=()=>rsvpAction();s.append(button);}if(block.type==='wishes'&&!inboxAdded){inboxAdded=true;const button=el('button','Mensajes y buenos deseos');button.type='button';button.className='demo guest-inbox-trigger';button.setAttribute('aria-controls','inbox-panel');button.onclick=()=>inboxAction();s.append(button);}if(block.type==='agenda'||block.type==='gifts'){const button=el('button',block.type==='agenda'?'Consultar cronograma':'Consultar lista de deseos');button.type='button';button.className='demo guest-details-trigger';const output=el('div');output.className='guest-details';output.setAttribute('aria-live','polite');button.onclick=()=>detailsAction(block.type,output);s.append(button,output);}sections.append(s);}
  p.append(sections,el('footer','Celebritte · Invitación'));applyTypography(p);watchSections(sections);
 }
 const path=/^\/guest-view-lab\/([0-9a-f]{32})\/([0-9a-f]{32})$/.exec(document.body.dataset.labPath||'');
@@ -1781,9 +1781,46 @@ function discardInbox(){
  if(!pendingInbox||busy)return;if(!confirm('El envío podría haber sido recibido. ¿Descartar este intento?'))return;
  pendingInbox=null;by('inbox-body').value='';if(inbox)renderInbox();controls();status('Intento descartado.');
 }
+// Fetch current guest-visible rows on explicit request; never retain them across a render or access reload.
+async function detailsAction(type,output){
+ if(busy||!endpoint||!state||showCard||!['agenda','gifts'].includes(type))return;
+ busy=true;const ticket=epoch;output.replaceChildren();controls();status('Consultando información del evento…');
+ try{
+  const response=await request('/details');if(ticket!==epoch)return;
+  if(response.status===404){clearView();await read(ticket);return;}
+  if(!response.ok)throw Error('Details unavailable');
+  const data=await response.json();if(ticket!==epoch)return;
+  projectRecord(data,['schedule','wishlist']);
+  const rows=type==='agenda'?data.schedule:data.wishlist;
+  if(!Array.isArray(rows)||rows.length>500)throw Error('Invalid details');
+  const nodes=rows.map(row=>{
+   const article=el('article');article.className='guest-wish';
+   if(type==='agenda'){
+    projectRecord(row,['title','start','end']);
+    if(typeof row.title!=='string'||!validGuestInstant(row.start)||!validGuestInstant(row.end)||row.start>=row.end)throw Error('Invalid schedule');
+    article.append(el('strong',row.title),el('p',row.start.slice(0,10)+' '+row.start.slice(11,16)+' – '+row.end.slice(0,10)+' '+row.end.slice(11,16)+' (UTC)'));
+   }else{
+    projectRecord(row,['title','description','quantity','status','link']);
+    if(typeof row.title!=='string'||typeof row.description!=='string'||!Number.isInteger(row.quantity)||row.quantity<1||row.quantity>10000||!['desired','reserved','received'].includes(row.status))throw Error('Invalid gift');
+    const labels={desired:'Deseado',reserved:'Reservado',received:'Recibido'};
+    article.append(el('strong',row.title),el('p',row.description),el('p','Cantidad: '+row.quantity+' · '+labels[row.status]));
+    if(row.link!==null){
+     if(typeof row.link!=='string'||row.link.length>2048)throw Error('Invalid gift link');
+     const url=new URL(row.link);if(url.protocol!=='https:'||url.username||url.password)throw Error('Invalid gift link');
+     const link=el('a','Ver enlace externo');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';article.append(link);
+    }
+   }
+   return article;
+  });
+  output.replaceChildren(...(nodes.length?nodes:[el('p','No hay elementos compartidos por el anfitrión.')]));
+  status('');
+ }catch{if(ticket===epoch){output.replaceChildren();status('No se pudo consultar la información. Volvé a intentar.');}}
+ finally{if(ticket===epoch){busy=false;controls();}}
+}
+function validGuestInstant(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)&&Number.isFinite(Date.parse(value));}
 function status(message){by('status').textContent=message;}
 function clearView(){clearInbox();clearRsvp();if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}state=null;showCard=true;by('preview').replaceChildren();by('guest-content').hidden=true;by('access').hidden=false;by('token').value='';}
-function controls(){for(const id of ['redeem','reload','card','refresh','leave'])by(id).disabled=!endpoint||busy;by('token').disabled=!endpoint||busy;rsvpControls();inboxControls();}
+function controls(){for(const id of ['redeem','reload','card','refresh','leave'])by(id).disabled=!endpoint||busy;by('token').disabled=!endpoint||busy;rsvpControls();inboxControls();for(const button of by('preview').querySelectorAll('.guest-details-trigger'))button.disabled=busy;}
 async function request(suffix='',options={}){return fetch(endpoint+suffix,{credentials:'same-origin',cache:'no-store',redirect:'error',...options});}
 async function read(ticket){
  const r=await request();if(ticket!==epoch)return;
