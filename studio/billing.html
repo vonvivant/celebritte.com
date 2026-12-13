@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Celebritte · Facturación de laboratorio</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f3ee;color:#29262b;font:15px/1.55 system-ui,sans-serif}header{background:#302932;color:#fff;padding:20px clamp(16px,5vw,64px)}header strong,h1,h2{font-family:Georgia,serif}header strong{font-size:27px}main{max-width:920px;margin:auto;padding:20px 16px}section{background:white;border:1px solid #dfd7d0;border-radius:12px;padding:20px;margin:16px 0}h2{margin-top:0}button,input,select{font:inherit;max-width:100%;padding:10px;border:1px solid #a79ba5;border-radius:6px}button{background:#554154;color:white;cursor:pointer}button:disabled{opacity:.45;cursor:default}label{display:block;margin:10px 0}select,input{display:block;width:100%}fieldset{border:0;padding:0;min-width:0}.order{border-top:1px solid #dfd7d0;padding:14px 0;overflow-wrap:anywhere}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}a{color:#554154}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #94748e;outline-offset:2px}[hidden]{display:none!important}.muted{color:#655d64}#checkout{overflow-wrap:anywhere}</style></head>
+<body data-lab-path=""><header><strong>Celebritte.</strong> · Facturación sandbox</header><main><h1>Planes y órdenes</h1><p>Laboratorio Argentina · ARS. No publica eventos automáticamente. No ingreses tarjetas reales.</p><a id="back">Volver a publicación</a><p><button type="button" id="reload">Actualizar</button></p><p id="status" role="status" aria-live="polite"></p>
+<fieldset id="content" hidden><section><h2>Crear una cotización</h2><p class="muted">El importe definitivo se calcula en el servidor. Crear una orden no envía nada a Mercado Pago.</p><label>Plan<select id="plan"></select></label><div id="addons"></div><label>Cupón (identificador de laboratorio, opcional)<input id="coupon" maxlength="32" autocomplete="off" spellcheck="false"></label><button id="create" type="button">Crear orden</button><p id="quote" role="status"></p></section>
+<section><h2>Órdenes</h2><div id="orders"></div><p id="checkout" hidden><a id="checkout-link" target="_blank" rel="noopener noreferrer">Abrir checkout de prueba</a> · <span>El estado sólo cambia después de conciliación.</span></p></section></fieldset></main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+const path=/^\/owner-billing-panel-lab\/([0-9a-f]{32})\/([0-9a-f]{32})$/.exec(document.body.dataset.labPath||'');
+const endpoint=path?'/owner-billing-lab/'+path[1]+'/'+path[2]:null;
+const validId=v=>typeof v==='string'&&/^[0-9a-f]{32}$/.test(v),integer=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max,code=v=>typeof v==='string'&&/^[a-z][a-z0-9-]{0,47}$/.test(v);
+const money=v=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS'}).format(v/100);
+const statuses={DRAFT_ORDER:'Orden sin enviar',PENDING:'Pendiente de conciliación',APPROVED:'Pago confirmado',FREE_GRANTED:'Derecho gratuito',REJECTED:'Rechazada',CANCELLED:'Cancelada',EXPIRED:'Vencida',REFUNDED:'Reembolsada',CHARGEBACK:'Contracargo',REVIEW:'Revisión manual'};
+let model=null,busy=false,epoch=0,attempt=null;
+function status(t){by('status').textContent=t;}
+function clearLink(){by('checkout').hidden=true;by('checkout-link').removeAttribute('href');}
+function clear(){model=null;attempt=null;clearLink();by('content').hidden=true;by('orders').replaceChildren();by('plan').replaceChildren();by('addons').replaceChildren();by('coupon').value='';by('quote').textContent='';}
+function controls(){by('reload').disabled=busy||!endpoint;by('content').disabled=busy||!model;by('create').disabled=!model?.plans.length||!!model?.orders.some(o=>['DRAFT_ORDER','PENDING','REVIEW'].includes(o.state));}
+async function request(op,options={}){const response=await fetch(endpoint+'/'+op,{credentials:'same-origin',cache:'no-store',redirect:'error',...options});if(!response.ok){const error=Error('Unconfirmed');error.status=response.status;throw error;}return response.json();}
+function validate(v){
+ if(!v||v.currency!=='ARS'||!integer(v.asOf,1,253402300799)||typeof v.csrf!=='string'||!/^[1-9][0-9]{0,18}\.[0-9a-f]{64}$/.test(v.csrf)||!Array.isArray(v.plans)||v.plans.length>50||!Array.isArray(v.orders)||v.orders.length>51)throw Error('Snapshot');
+ for(const p of v.plans){if(!validId(p.id)||!code(p.plan)||!integer(p.baseMinor,0,1e12)||!integer(p.taxBps,0,10000)||!integer(p.durationDays,1,3650)||!integer(p.validUntil,v.asOf+1,253402300799)||!Array.isArray(p.addons)||p.addons.length>50||new Set(p.addons.map(a=>a.code)).size!==p.addons.length||p.addons.some(a=>!code(a.code)||!integer(a.unitMinor,0,1e12)||!integer(a.max,1,100)))throw Error('Plan');}
+ for(const o of v.orders)if(!validId(o.id)||!Object.hasOwn(statuses,o.state)||!integer(o.totalMinor,0,1e12)||!integer(o.expiresAt,1,253402300799)||!integer(o.createdAt,1,253402300799))throw Error('Order');
+ return v;
+}
+function renderAddons(){
+ const p=model?.plans.find(x=>x.id===by('plan').value);by('addons').replaceChildren();if(!p)return;
+ by('addons').append(el('p',money(p.baseMinor)+' base · '+p.durationDays+' días · impuestos '+p.taxBps/100+'%'));
+ for(const a of p.addons){const l=el('label',a.code+' · '+money(a.unitMinor)+' por unidad');const input=el('input');input.type='number';input.min='0';input.max=String(a.max);input.step='1';input.value='0';input.dataset.addon=a.code;l.append(input);by('addons').append(l);}
+}
+function render(){
+ const plans=by('plan'),list=by('orders');plans.replaceChildren();list.replaceChildren();
+ for(const p of model.plans){const option=el('option',p.plan+' · '+money(p.baseMinor));option.value=p.id;plans.append(option);}
+ renderAddons();
+ for(const o of model.orders){
+  const item=el('article');item.className='order';item.append(el('strong',statuses[o.state]),el('p',money(o.totalMinor)),el('p','Orden: '+o.id),el('p','Cotización hasta '+new Date(o.expiresAt*1000).toLocaleString('es-AR')));
+  const actions=el('div');actions.className='actions';
+  if(o.state==='DRAFT_ORDER'){const cancel=el('button','Cancelar orden local');cancel.type='button';cancel.onclick=()=>{if(confirm('¿Cancelar esta orden que aún no se envió?'))mutate('cancel',{orderId:o.id});};actions.append(cancel);}
+  if(['DRAFT_ORDER','PENDING'].includes(o.state)&&o.totalMinor>0&&o.expiresAt>model.asOf){const send=el('button',o.state==='PENDING'?'Recuperar enlace registrado':'Solicitar checkout de prueba');send.type='button';send.onclick=()=>{if(confirm('¿Continuar con la orden de prueba de '+money(o.totalMinor)+'?'))mutate('dispatch',{orderId:o.id});};actions.append(send);}
+  item.append(actions);list.append(item);
+ }
+ if(!model.orders.length)list.append(el('p','No hay órdenes.'));
+ by('content').hidden=false;controls();
+}
+async function refresh(ticket){const data=validate(await request('overview'));if(ticket!==epoch)return false;model=data;render();return true;}
+async function load(){if(!endpoint||busy)return;busy=true;const ticket=epoch;clear();controls();try{if(await refresh(ticket))status('Estado actualizado.');}catch{if(ticket===epoch){clear();status('No se pudo consultar el evento.');}}finally{if(ticket===epoch){busy=false;controls();}}}
+function checkoutUrl(url){
+ if(typeof url!=='string'||url.length>2048||/[\x00-\x20\x7f\\]/.test(url))throw Error('URL');
+ const u=new URL(url);if(u.protocol!=='https:'||!['www.mercadopago.com.ar','www.mercadopago.com','sandbox.mercadopago.com','sandbox.mercadopago.com.ar'].includes(u.hostname)||u.username||u.password||u.port||u.hash||!u.pathname.startsWith('/checkout/'))throw Error('URL');return u.href;
+}
+async function mutate(op,payload){
+ if(!model||busy||!endpoint)return;busy=true;const ticket=epoch;clearLink();controls();status('Procesando…');
+ try{
+  const out=await request(op,{method:'POST',headers:{'Content-Type':'application/json','X-Celebritte-CSRF':model.csrf},body:JSON.stringify(payload)});
+  if(ticket!==epoch)return;
+  let link=null;
+  if(op==='create'){if(!['CREATED','EXISTING'].includes(out.result)||!validId(out.id)||!integer(out.quote?.totalMinor,0,1e12))throw Error('Order');by('quote').textContent='Orden '+out.id+' · Total '+money(out.quote.totalMinor);attempt=null;}
+  if(op==='cancel'&&!['CANCELLED','ALREADY_CANCELLED'].includes(out.result))throw Error('Cancellation');
+  if(op==='dispatch'){if(!['READY','RECONCILE'].includes(out.result))throw Error('Dispatch');if(out.result==='READY'){if(out.orderId!==payload.orderId)throw Error('Order');link=checkoutUrl(out.checkoutUrl);}}
+  if(!await refresh(ticket))return;
+  if(link!==null&&model.orders.some(o=>o.id===payload.orderId&&o.state==='PENDING'&&o.expiresAt>model.asOf)){by('checkout-link').href=link;by('checkout').hidden=false;}
+  status(out.result==='RECONCILE'?'No hay enlace confirmado. No se vuelve a crear automáticamente; consultá el estado.':'Operación registrada.');
+ }catch(error){if(ticket===epoch){clearLink();if([403,404].includes(error.status))clear();else{model=null;by('content').hidden=true;}status('Operación no confirmada. Actualizá el estado antes de reintentar.');}}
+ finally{if(ticket===epoch){busy=false;controls();}}
+}
+function create(){
+ if(!model||busy)return;const priceId=by('plan').value,p=model.plans.find(x=>x.id===priceId);if(!p)return;
+ const selection={};for(const input of by('addons').querySelectorAll('[data-addon]')){const a=p.addons.find(x=>x.code===input.dataset.addon),n=Number(input.value);if(!a||!integer(n,0,a.max)){status('Cantidad inválida.');return;}if(n)selection[a.code]=n;}
+ const couponId=by('coupon').value.trim()||null;if(couponId!==null&&!validId(couponId)){status('Cupón inválido.');return;}
+ const fingerprint=JSON.stringify([priceId,selection,couponId]);if(!attempt||attempt.fingerprint!==fingerprint){const key=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');attempt={key,fingerprint};}
+ mutate('create',{requestKey:attempt.key,priceId,selection,couponId});
+}
+by('reload').onclick=load;by('create').onclick=create;by('plan').onchange=renderAddons;
+if(path)by('back').href='/owner-publication-panel-lab/'+path[1]+'/'+path[2];
+window.addEventListener('pagehide',()=>{epoch++;busy=false;clear();});window.addEventListener('pageshow',event=>{if(event.persisted)load();});
+controls();if(endpoint)load();else status('Abrí este panel desde el laboratorio autorizado.');
+</script></body></html>
