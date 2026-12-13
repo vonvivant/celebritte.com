@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-13. Desarrollo parcial. Producción NO-GO.**
 
+## Sitemap segmentado y Remember
+
+El sitemap dispone de un índice fijo de 256 particiones por prefijo binario del ID de evento, con límites por partición (500 candidatos y 32 MiB de revisiones), cuota independiente y router XML de habilitación explícita. No se monta en el índice público. Los lectores públicos y de invitados vuelven a verificar el reloj de DB al final de la lectura. El panel privado ofrece previsualización Remember habilitable por configuración de laboratorio, con recurrencias y fechas relativas a actividades existentes; no guarda reglas ni entrega correos. El emisor del organizador acepta los tres attachments autorizados (ICS y dos CSV). Ver [estado vigente](docs/70-estado-vigente.md) y [Remember](docs/82-remember-preview.md).
+
 ## Tarjetas, cronograma de invitados y publicación de laboratorio
 
 Los micrositios públicos de laboratorio enlazan cinco tarjetas HTML (dos digitales y tres imprimibles) y descarga QR PNG. Cada solicitud exige autorización pública vigente y revisión íntegra; las tarjetas comparten paleta, título, fecha y lugar publicados, no el dibujo completo del Studio. Los enlaces y el QR codifican la dirección canónica aún no habilitada; la vista advierte el carácter de laboratorio. El cronograma compartido ofrece descarga ICS puntual, con nueva autorización en servidor y sin actividades privadas. No es un feed ni la exportación de fecha principal del evento. Sitemap y lector público comparten la validación de revisión. [Estado y gates](docs/70-estado-vigente.md) · [Contratos](docs/23-tarjetas-compartir-calendario.md).

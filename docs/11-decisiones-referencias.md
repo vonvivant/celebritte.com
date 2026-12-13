@@ -223,3 +223,7 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 ## Decisión técnica: QR local y sitemap acotado
 
 Se reemplaza la propuesta Endroid 6.x/GD por encoder PHP/zlib de alcance limitado a URLs públicas canónicas de Celebritte (28–134 bytes, Model 2 ECC M, versiones 3–8). Validado con referencia independiente y decoder local; dependencias externas sólo en QA. No cambia precio, formatos ni obligación de autorización. Sitemap se limita inicialmente a 500 candidatos por documento con fallo cerrado; no se monta ni se cambia política global. Se conserva objetivo editorial 1.000, de las cuales 740 están asignadas y 260 requieren planificación editorial.
+
+## Decisiones incrementales
+
+Índice SEO fijo por 256 rangos del primer byte de ID, sin cálculo de ocupación; presupuesto conservador por shard y fallo cerrado. Se conserva render original para clientes de laboratorio. Remember usa calendario gregoriano civil e IANA: fechas mensuales inexistentes y horas silenciosas se omiten, no se desplazan; hora repetida requiere política explícita; días son civiles y horas transcurridas. Preview no autoriza entrega; no se persisten reglas. Estas son decisiones de implementación conservadoras hasta revisión de UX/comercial.

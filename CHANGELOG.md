@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.62.0 — 2026-12-13, segmentación SEO, vencimiento final y Remember
+
+- Sitemap index fijo de 256 particiones y rutas XML exactas, cuota HMAC separada, Retry-After ante 429. Sin montaje ni activación comercial.
+- Lectura pública, detalles de invitados y sitemap vuelven a consultar reloj DB antes de devolver resultado; fallan cerrado ante retroceso o vencimiento. No certifica revocación concurrente.
+- Emisor privado admite los dos CSV y el ICS con parejas MIME/nombre fijas y sin headers duplicados; fixture carga dependencia CSV de regalos.
+- Remember: cálculo de ocurrencias IANA, día local/hora transcurrida, saltos y pliegues DST, horarios silenciosos, previsualización privada por evento con CSRF y cuota. Sin persistencia ni envío.
+- Evidencia focalizada: 1517 comprobaciones (incluidas regresiones), con alcance descrito en docs/10 y docs/70. No se aplican migraciones ni se desbloquea public/index.php.
+
 ## v0.62.0 — 2026-12-13, integración de tarjetas, QR, agenda e integridad de publicación
 
 - Rutas GET de laboratorio para dos tarjetas digitales, tres imprimibles y QR PNG; autorización pública por solicitud, advertencia de destino canónico no montado, cabeceras no-store/noindex y rechazo de PNG inválido.

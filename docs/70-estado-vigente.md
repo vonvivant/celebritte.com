@@ -2,7 +2,16 @@
 
 **2026-12-13 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
-## Última intervención — integración de tarjetas, revisión y agenda invitada
+## Última intervención — segmentación SEO, reloj final, adjuntos y Remember
+
+- Índice fijo de 256 particiones y router XML con cuota separada, sin montaje. 500 candidatos/32 MiB por shard, fail-closed. Conserva render acotado anterior. No certifica volumen real.
+- Reloj final DB en lector público por ID/slug, detalles invitado JSON/ICS y sitemap. Rechazo al vencer o retroceder; concurrencia real pendiente.
+- Corregido emisor privado: ICS/CSV asistencia/CSV regalos, pareja MIME/nombre, sin duplicados. Fixture de regalos corregido.
+- RememberPlanner y preview privada de laboratorio con flag desactivado por defecto, fecha civil explícita, recurrencia o ancla autorizada del cronograma, zona IANA, política DST y horario silencioso. Sin reglas guardadas ni entrega.
+- 1517 comprobaciones focalizadas: 1326 sitemap, 20 reloj, 57 SAPI adjuntos, 76 planner, 27 router preview, 11 UI V8. Incluye regresiones y dobles, sin runner integral. Detalle de fuentes y alcance en [10](10-qa-operaciones.md).
+- SQL real, concurrencia, montaje, PHP 8.5, navegador, proveedores, fidelidad artística y todos los demás gates siguen abiertos. 61 DT abiertos, 50 pilotos/0 aprobados. No se modifica índice 503 ni migraciones activas. No se agotaron todos los pendientes ejecutables.
+
+## Intervención anterior — integración de tarjetas, revisión y agenda invitada
 
 - Cinco formatos de tarjeta HTML y QR PNG accesibles en rutas públicas de laboratorio, con autorización por solicitud y metadata/URL exacta. Paleta y datos publicados validados; advertencia de destino canónico aún no montado, incluso en impresión. Falta arte vectorial completo, edición, PDF/raster, dispositivos e impresión real.
 - PdoPublishedRevision compartido por lector público y sitemap: ámbito, esquema, tamaño, SHA-256 y contrato Studio; 2 MiB por revisión y 32 MiB acumulados en sitemap (500 candidatos), fallo cerrado, sin emisión parcial. Sigue sin ruta sitemap pública.

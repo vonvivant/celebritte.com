@@ -262,3 +262,7 @@ POST /guest-event-lab/{workspace}/{event}/leave: cuerpo vacío, origen exacto y 
 ## Incremento: representaciones derivadas autorizadas
 
 Tarjetas y QR se generan desde el lector público y nunca desde un borrador o una URL arbitraria; los cinco formatos y la descarga binaria se restringen a GET, con cuota y no-store/noindex. Las rutas de laboratorio no otorgan nuevos derechos. PdoPublishedRevision exige ámbito exacto, esquema v1, máximo 2 MiB y SHA-256 antes de proyección Studio; sitemap limita 32 MiB acumulados y falla cerrado. Agenda ICS del invitado comparte la transacción de autorización de detalles, no consulta wishlist y sólo exporta filas guests; misma sesión de evento, método GET, rechazo de query token/cookies ambiguas, origen y cuota. Los UID son derivados SHA-256 estables, no credenciales. Las copias descargadas no son revocables. Pendientes DB real, concurrencia, navegador y montaje.
+
+## Incremento — publicación y Remember
+
+Reloj final de DB estricto en lectores de publicación/detalles/sitemap, con fallo cerrado al vencer o retroceder. La decisión permanece en el snapshot de lectura: falta prueba de concurrencia real, no prometer revocación instantánea. Índice fijo sin consulta de ocupación, cuota independiente para sitemap y límite de trabajo por partición. Remember preview sólo devuelve fechas derivadas de solicitud estricta y cronograma autorizado; sesión/CSRF/origen/cuota obligatorios y no-store. Ante denegación la UI elimina proyecciones privadas. El emisor verifica cabeceras únicas y tipo/nombre de descarga.

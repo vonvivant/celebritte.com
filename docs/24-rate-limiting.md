@@ -200,3 +200,7 @@ Logout POST validado por origen/cookie/CSRF antes de cuota propia (120 global, 3
 ## Incremento: transporte de invitado de laboratorio
 
 GuestEventRouter de laboratorio: GET /guest-event-lab/{workspace}/{event} devuelve proyección autorizada y POST .../redeem acepta exactamente token=hex64 (70 bytes), con HTTPS/host y Origin canónicos, Fetch Metadata, sin forwarded, query, GET de canje ni redirecciones. Respuesta 204 Set-Cookie __Host-celebritte_guest_{event}, Secure/HttpOnly/Strict/Path=/, máx. 12 h; cookies de otras invitaciones/propietario no sirven. GET JSON no-store/noindex incluso para público, 404 uniforme, sin secreto en cuerpo. Cuotas HMAC por método: GET 120 global/30 IP/15 evento-IP, POST 30/10/5 por minuto, IPv6 /64; límites provisionales, falta calibrar NAT y saturación, tamaño agregado de cookies 8 KiB y UX de eliminación/canje. 41 comprobaciones PHP 8.4.24 E_ALL con backend y cuota simulados, lint y hashes exactos; no montado en entrada pública, ni navegador/servidor HTTPS/DB real. Falta panel de emisión/revocación y renderer final, entrega, observabilidad sin tokens y pruebas integrales. DT-005/006/040/048 abiertas.
+
+## Cuota de sitemap y Remember
+
+SitemapThrottle namespace HMAC independiente, 24 global/min y 8 IP/min, IPv6 /64 y IPv4 mapeada normalizada; aplicar antes de factory/SQL, 429 con Retry-After 60. Remember preview usa la cuota POST existente del organizador, antes de dashboard y cálculo. No añade presupuesto de correo ni permite entrega.

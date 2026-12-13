@@ -183,3 +183,7 @@ La ruta privada de settings del organizador utiliza el mismo CSRF de contenido s
 
 
 Acción de sesión adicional `owner_event_mutation`, separada de RSVP, contenido y logout. Token emitido sólo por GET de listado autorizado; POST exacto con Origin canónico, cuota y revalidación de autorización en DB. [77](77-eventos-propios.md).
+
+## Remember preview
+
+La acción organizer_remember_preview tiene token HMAC de sesión de 600 s separado de mutaciones RSVP/contenido. Se emite sólo en dashboard cuando el flag explícito está activo; POST requiere origen canónico y Fetch Metadata permitido, sin bearer en URL. Token no concede permiso: backend reautoriza evento para cada cálculo.

@@ -400,3 +400,7 @@ F3/F5 incorporan generador de sitemap de eventos y QR PHP local con regresiones;
 ## Dependencias: representaciones derivadas y cronograma
 
 F3 conecta en laboratorio tarjetas/QR públicos y agenda ICS autorizada de invitados; F5 incorpora chequeo de integridad compartido entre lector y sitemap. Gates: aceptación de transacciones MariaDB y montaje HTTP, revisión/expiración concurrente, importación real de ICS, datos de fecha principal estructurados y zona, entrega por correo y exportación PDF/raster con fidelidad y prueba física. Mantener sitemap segmentado y CMS como pendientes. No cerrar fases ni activar indexación.
+
+## Actualización de dependencias de F4/F5
+
+Segmentación sitemap, verificación final de expiración, corrección de adjuntos del organizador y previsualización Remember están implementadas en laboratorio. Siguiente cadena Remember: fecha principal estructurada y zona → reglas durables versionadas → audiencia/consentimiento y contactos autorizados → materialización de ocurrencias y dedupe transaccional → worker con reautorización, cancelación y SMTP → pruebas reales. Para SEO, validar rangos y planes SQL, saturación de partición, montaje y robots/crawlers. Ningún gate se declara cerrado por pruebas aisladas.

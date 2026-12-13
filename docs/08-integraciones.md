@@ -220,3 +220,7 @@ Calendario público: ubicación opcional aprobada de la misma revisión (texto U
 ## Cronograma de invitados: descarga puntual
 
 La vista invitada ofrece enlace a /guest-event-lab/{workspace}/{event}/agenda.ics sólo al recibir actividades visibles. El servidor vuelve a resolver el permiso y snapshot actual, filtra guests, usa UTC y genera ICS con UID estable de dominio separado del propietario. Es una copia importable, no una suscripción ni una integración OAuth. La fecha principal del diseño continúa siendo texto; no se deduce una fecha estructurada. Google Calendar, Outlook, Apple Calendar, entrega por correo, actualización/cancelación y aceptación de importación real quedan pendientes. El QR ya cuenta con descarga PNG de laboratorio y vista imprimible, no con entrega física validada.
+
+## Incremento — Remember de laboratorio
+
+Calculador y previsualización privada disponibles: recurrencia única/diaria/semanal/mensual/anual, intervalos acotados, fecha local explícita o desplazamiento respecto de actividad autorizada del cronograma, IANA, DST y horario silencioso. No se generan reglas persistentes ni correos. No inferir fecha principal desde contenido decorativo ni aceptar destinatarios libres. Faltan fecha principal estructurada, CRUD durable, audiencia y consentimiento, leases/dedupe/reintentos/cancelación, worker y verificación SMTP real. Ver [82](82-remember-preview.md).

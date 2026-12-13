@@ -309,3 +309,7 @@ Checkout interno PDO sobre borrador 005: propietario activo y verificado, sesió
 ## Sharing y descubrimiento público: implementación vigente
 
 `PublicEventUrl` centraliza la sintaxis de dirección del evento usada por `ShareMetadata`, `PublicSitemap` y `LocalQrEncoder`. `PdoPublicSitemap` reutiliza `PdoPublicationSnapshot` y `PdoPublicationEntitlements` dentro de una transacción REPEATABLE READ/READ ONLY, sin emitir títulos, emails ni payloads. Ahora lee exclusivamente revisiones publicadas elegibles mediante PdoPublishedRevision para verificar su hash, versión y contrato Studio, con presupuesto acumulado de 32 MiB. El runtime de publicación carga declaraciones nuevas, no las monta. QR: encoder local PHP/zlib en el puerto existente `QrPngEncoder`; se abandona la dependencia productiva Endroid/GD para esta operación. No modifica esquemas ni rutas públicas.
+
+## Incremento — particiones SEO y planificación Remember
+
+SitemapSource separa índice fijo (256 prefijos de ID) de lectura de partición, conservando PdoPublicSitemap::render como operación acotada original. SitemapRouter es un adaptador XML de activación explícita; todavía no existe montaje productivo. PdoPublicationSnapshot centraliza el reloj final compartido. RememberPlanner calcula ocurrencias sin I/O; OrganizerRouter proyecta exclusivamente resultados después de autorizar el dashboard, y OrganizerBootstrap mantiene la opción desactivada por defecto. Persistencia, worker, fecha principal estructurada y autorización de entrega permanecen separados y pendientes.
