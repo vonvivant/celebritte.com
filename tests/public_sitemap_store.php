@@ -63,4 +63,13 @@ $db=new SitemapPdo([]);try{PdoPublishedRevision::read($db,$validator,$w,$e,$r);c
 $short=$payload;$short[0][3]='OCTET_LENGTH(r.payload_json)<=1';$db=new SitemapPdo([$short]);$db->active=true;
 try{PdoPublishedRevision::read($db,$validator,$w,$e,$r,1);ck(false);}catch(RuntimeException){ck(!$db->steps&&$db->active);}
 $db=new SitemapPdo([$payload]);$db->active=true;$result=PdoPublishedRevision::read($db,$validator,$w,$e,$r);ck($result['bytes']===strlen($json)&&json_encode($result['project'],JSON_THROW_ON_ERROR)===json_encode($validator->publishedProjection($json),JSON_THROW_ON_ERROR)&&!$db->steps&&$db->active);
+$makeSource=fn(SitemapPdo $db,bool $allow=true,string $env='production')=>new PdoPublicSitemap($db,'merchant',$env,$allow,$validator);
+$index=\Celebritte\Sharing\SitemapIndex::render(true);$db=new SitemapPdo([]);ck($makeSource($db)->renderIndex()===$index&&$db->log===[]);
+foreach([[false,'production'],[true,'sandbox']] as [$allow,$env]){$db=new SitemapPdo([]);$source=$makeSource($db,$allow,$env);ck($source->renderIndex()===\Celebritte\Sharing\SitemapIndex::render(false)&&$source->renderShard('bb')===$empty&&$db->log===[]);}
+$shardList=$list;$shardList[0][]='e.id>=? AND e.id<=?';$shardList[2]=[hex2bin('bb'.str_repeat('0',30)),hex2bin('bb'.str_repeat('f',30))];
+$db=new SitemapPdo([$auto,$isolation,$shardList,$event,$clock,$rights,$payload,$clock]);ck(str_contains($makeSource($db)->renderShard('bb'),'<loc>https://celebritte.com/valentina/boda</loc>')&&!$db->steps&&!$db->active);
+$wrong=$shardList;$wrong[1][0]['event_id']=str_repeat('a',32);$db=new SitemapPdo([$auto,$isolation,$wrong]);failed($db,fn()=>$makeSource($db)->renderShard('bb'));
+$overflow=$shardList;$overflow[1]=array_fill(0,501,$candidate);$db=new SitemapPdo([$auto,$isolation,$overflow]);failed($db,fn()=>$makeSource($db)->renderShard('bb'));
+$none=$shardList;$none[1]=[];$db=new SitemapPdo([$auto,$isolation,$none,$clock]);ck($makeSource($db)->renderShard('bb')===$empty&&!$db->steps);
+$db=new SitemapPdo([]);try{$makeSource($db)->renderShard('BB');ck(false);}catch(InvalidArgumentException){ck($db->log===[]);}
 echo "$n public sitemap store checks passed (PDO double; real Studio validator)\n";

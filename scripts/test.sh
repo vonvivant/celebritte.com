@@ -54,6 +54,7 @@ bash scripts/php-strict.sh tests/password_reset.php
 bash scripts/php-strict.sh tests/sharing.php
 bash scripts/php-strict.sh tests/public_sitemap.php
 bash scripts/php-strict.sh tests/public_sitemap_store.php
+bash scripts/php-strict.sh tests/sitemap_partitions.php
 bash scripts/php-strict.sh tests/calendar_public.php
 bash scripts/php-strict.sh tests/rate_limit.php
 bash scripts/php-strict.sh tests/logout_quota.php
