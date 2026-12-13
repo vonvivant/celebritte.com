@@ -62,6 +62,8 @@ CREATE TABLE billing_orders (
     created_at BIGINT UNSIGNED NOT NULL,
     quote_expires_at BIGINT UNSIGNED NOT NULL,
     UNIQUE KEY billing_request (workspace_id,event_id,request_key),
+    UNIQUE KEY billing_order_scope (workspace_id,event_id,id),
+    UNIQUE KEY billing_order_provider (id,merchant,environment),
     INDEX billing_open (workspace_id,event_id,state),
     INDEX billing_coupon_usage (price_version_id,coupon_id,state),
     FOREIGN KEY (workspace_id,event_id) REFERENCES events(workspace_id,id),
