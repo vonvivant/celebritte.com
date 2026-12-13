@@ -1,0 +1,9 @@
+"""Group pointer arithmetic against the actual Studio code, not a browser acceptance test."""
+from pathlib import Path
+import subprocess
+s=(Path(__file__).resolve().parents[1]/'studio/pilot.html').read_text(encoding='utf-8')
+def cut(a,b):
+    i=s.index(a)
+    return s[i:s.index(b,i+1)]
+js=cut('function planGroupScale(','function groupGeometry(')+cut('function planGroupRotation(','function groupRotationPlan(')+cut('function groupPointerPlan(','function paintGroupHandles(')+"const a=require('node:assert/strict');\nconst b={x:[-100,100],y:[-100,100],scale:[25,200],rotation:[-180,180]};\nconst o=[{id:'a',x:0,y:0,start:{x:0,y:0,scale:100,rotation:0}},{id:'b',x:100,y:0,start:{x:0,y:0,scale:100,rotation:0}}];\nconst pivot={x:50,y:0},first={x:100,y:0};let n=0;\nconst ck=(x,y)=>{a.deepEqual(x,y);n++};\nck(groupPointerPlan('scale',o,b,pivot,first,{x:125,y:0}).map(v=>v.next),[{x:-25,y:0,scale:150,rotation:0},{x:25,y:0,scale:150,rotation:0}]);\nck(groupPointerPlan('rotate',o,b,pivot,first,{x:50,y:50}).map(v=>v.next),[{x:50,y:-50,scale:100,rotation:90},{x:-50,y:50,scale:100,rotation:90}]);\nck(groupPointerPlan('rotate',o,b,pivot,first,{x:50,y:-50}).map(v=>v.next.rotation),[-90,-90]);\nck(groupPointerPlan('scale',o,b,pivot,first,{x:200,y:0}),null);\nck(groupPointerPlan('scale',o,b,pivot,first,first),null);\nck(groupPointerPlan('rotate',o,b,pivot,first,first),null);\nck(groupPointerPlan('rotate',o,b,pivot,first,pivot),null);\nck(groupPointerPlan('scale',o,b,pivot,pivot,first),null);\nck(groupPointerPlan('scale',o,b,pivot,first,{x:NaN,y:0}),null);\nck(groupPointerPlan('unknown',o,b,pivot,first,{x:125,y:0}),null);\nck(groupPointerPlan('rotate',[{...o[0],locked:true},o[1]],b,pivot,first,{x:50,y:50}),null);\nck(groupPointerPlan('rotate',o,b,pivot,first,{x:100,y:10},true).map(v=>v.next.rotation),[15,15]);\nck(o[0].start,{x:0,y:0,scale:100,rotation:0});\nconsole.log(n+' group pointer checks passed');"
+subprocess.run(['node','-e',js],check=True)
