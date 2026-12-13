@@ -21,3 +21,8 @@ OrganizerBootstrap::assemble(..., ownerEvents: true) habilita la capacidad, fals
 48 comprobaciones PHP de dominio/PDO simulado y 27 de router real con backend sintético, PHP 8.4.24 E_ALL, hashes Git de código, suites y dependencias cotejados. Smoke Chromium sobre HTML exacto y fetch simulado: crear, editar, conflicto, archivo confirmado, texto literal, móvil 320px y revocación. Regresiones de identidad/CSRF, PHP loopback con navegador y ejercicio SQL ampliadas, no ejecutadas todavía; sin aceptación PHP 8.5/MariaDB.
 
 El lab SQL prepara un segundo evento sintético, duplicate slug, aislamiento A/B, CAS y archivo. No ejecutar en producción. Faltan aceptación 8.5/MariaDB, acceso/navegación real, integración del editor persistente, permisos colaboradores, paginación, auditoría ampliada, retención y publicación. NO-GO.
+
+
+## Incremento: recuperación privada de borradores
+
+Recuperación de evento archivado privado: POST op=restore, versión CAS y sin campos adicionales, exige OWNER verificado, sesión vigente, ARCHIVED/PRIVATE/index_opt_in=0 bajo lock; restaura a DRAFT, incrementa policy_version y conserva slug/datos. Nunca publica ni concede derechos. UI con confirmación; oculta snapshot y CSRF anteriores durante recarga. Fixture, pruebas PDO/router/browser y ejercicio MariaDB ampliados; compilación JS completa aprobada. Pruebas PHP/browser integrales pendientes de ejecución; no habilitar producción.

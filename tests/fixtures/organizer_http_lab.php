@@ -44,11 +44,11 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend, O
         if (!$this->ownsWorkspace($digest,$workspace)) return 'DENIED';
         $rows=$this->events();foreach ($rows as &$row) {
             if ($row['id']!==$event) continue;
-            if ($row['lifecycle']!=='DRAFT') return 'DENIED';
+            if ($row['lifecycle']!==($op==='restore'?'ARCHIVED':'DRAFT') || $row['visibility']!=='PRIVATE') return 'DENIED';
             if ((int)$row['version']!==$version) return 'CONFLICT';
             if ($op==='update') {OwnerEvents::values($fields);foreach ($rows as $other) if ($other['id']!==$event && $other['slug']===$fields['slug']) return 'CONFLICT';$row=array_replace($row,$fields);}
-            else $row['lifecycle']='ARCHIVED';
-            $row['version']=(string)($version+1);unset($row);$this->saveEvents($rows);return $op==='archive'?'ARCHIVED':'UPDATED';
+            else $row['lifecycle']=$op==='restore'?'DRAFT':'ARCHIVED';
+            $row['version']=(string)($version+1);unset($row);$this->saveEvents($rows);return match($op){'archive'=>'ARCHIVED','restore'=>'RESTORED','update'=>'UPDATED'};
         }
         unset($row);return 'DENIED';
     }

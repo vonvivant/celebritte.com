@@ -39,12 +39,15 @@ function render(data){
    const actions=make('div');actions.className='actions';const save=make('button','Guardar borrador');save.type='button';save.className='primary';save.onclick=()=>{try{mutate(row.id,'update',row.version,values(title.value,slug.value));}catch(e){status(e.message);}};
    const archive=make('button','Archivar borrador');archive.type='button';archive.onclick=()=>{archive.hidden=true;confirm.hidden=false;cancel.hidden=false;};const confirm=make('button','Confirmar archivo');confirm.type='button';confirm.hidden=true;confirm.onclick=()=>mutate(row.id,'archive',row.version,{});const cancel=make('button','Cancelar');cancel.type='button';cancel.hidden=true;cancel.onclick=()=>{archive.hidden=false;confirm.hidden=true;cancel.hidden=true;};actions.append(save,archive,confirm,cancel);card.append(actions);
   }
+  if(row.lifecycle==='ARCHIVED'&&row.visibility==='PRIVATE'&&validVersion(row.version)){
+   const restore=make('button','Recuperar borrador');restore.type='button';restore.onclick=()=>{restore.hidden=true;confirm.hidden=false;cancel.hidden=false;};const confirm=make('button','Confirmar recuperación');confirm.type='button';confirm.hidden=true;confirm.onclick=()=>mutate(row.id,'restore',row.version,{});const cancel=make('button','Cancelar');cancel.type='button';cancel.hidden=true;cancel.onclick=()=>{restore.hidden=false;confirm.hidden=true;cancel.hidden=true;};const actions=make('div');actions.className='actions';actions.append(restore,confirm,cancel);card.append(actions);
+  }
   list.append(card);
  }
  by('content').hidden=false;
 }
 async function load(message='Eventos actualizados.'){
- if(!endpoint||busy)return;setBusy(true);status('Cargando…');try{const r=await fetch(endpoint,{credentials:'same-origin',cache:'no-store',redirect:'error'});if(!r.ok)throw Error('Acceso o servicio no disponible ('+r.status+').');render(await r.json());status(message);}catch(e){clearPrivate();status(e.message);}finally{setBusy(false);}
+ if(!endpoint||busy)return;setBusy(true);csrf=null;by('content').hidden=true;by('events').replaceChildren();status('Cargando…');try{const r=await fetch(endpoint,{credentials:'same-origin',cache:'no-store',redirect:'error'});if(!r.ok)throw Error('Acceso o servicio no disponible ('+r.status+').');render(await r.json());status(message);}catch(e){clearPrivate();status(e.message);}finally{setBusy(false);}
 }
 async function mutate(id,op,version,fields){
  if(!endpoint||!csrf||busy)return;setBusy(true);status('Guardando…');let message=null;try{
@@ -52,7 +55,7 @@ async function mutate(id,op,version,fields){
   if(r.status===409)message='Los datos cambiaron o se alcanzó un límite. Revisá los eventos actualizados.';
   else if(r.status===400){status('Revisá los campos.');return;}
   else if(!r.ok)throw Error('Cambio no confirmado ('+r.status+'). Actualizá antes de reintentar.');
-  else {const data=await r.json();if(data.result!==({create:'CREATED',update:'UPDATED',archive:'ARCHIVED'})[op])throw Error('Cambio no confirmado. Actualizá antes de reintentar.');message=op==='archive'?'Borrador archivado.':'Borrador guardado.';if(op==='create'){by('new-title').value='';by('new-slug').value='';}}
+  else {const data=await r.json();if(data.result!==({create:'CREATED',update:'UPDATED',archive:'ARCHIVED',restore:'RESTORED'})[op])throw Error('Cambio no confirmado. Actualizá antes de reintentar.');message=op==='archive'?'Borrador archivado.':op==='restore'?'Borrador recuperado.':'Borrador guardado.';if(op==='create'){by('new-title').value='';by('new-slug').value='';}}
  }catch(e){clearPrivate();status(e.message);}finally{setBusy(false);}if(message)await load(message);
 }
 by('create').onclick=()=>{try{mutate(null,'create','0',values(by('new-title').value,by('new-slug').value));}catch(e){status(e.message);}};

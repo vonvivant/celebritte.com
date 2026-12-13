@@ -43,14 +43,16 @@ final class PdoOwnerEvents implements OwnerEventBackend
     public function editDraft(#[\SensitiveParameter] string $digest,string $workspace,string $event,string $op,int $version,array $fields): string
     {
         $w=OwnerEvents::id($workspace); $e=OwnerEvents::id($event);
-        if (!in_array($op,['update','archive'],true) || $version<1 || $version>=OwnerEvents::MAX_VERSION || ($op==='archive' && $fields!==[])) throw new \InvalidArgumentException('Invalid draft mutation');
+        if (!in_array($op,['update','archive','restore'],true) || $version<1 || $version>=OwnerEvents::MAX_VERSION || ($op!=='update' && $fields!==[])) throw new \InvalidArgumentException('Invalid draft mutation');
         if ($op==='update') [$slug,$title]=OwnerEvents::values($fields);
         $this->independent($digest);
         try {
             if (!$this->pdo->beginTransaction()) throw new \RuntimeException('Transaction unavailable');
             $owner=$this->owner($digest,$w,true);
             if ($owner===null) return $this->finish('DENIED');
-            $row=$this->statement("SELECT policy_version AS version FROM events WHERE workspace_id=? AND id=? AND owner_user_id=? AND lifecycle='DRAFT' AND visibility='PRIVATE' AND index_opt_in=0 FOR UPDATE",[$w,$e,$owner])->fetchColumn();
+            // Only fixed, internal enum literals are interpolated. Restoring never publishes or grants rights.
+            $expected=$op==='restore'?'ARCHIVED':'DRAFT';
+            $row=$this->statement("SELECT policy_version AS version FROM events WHERE workspace_id=? AND id=? AND owner_user_id=? AND lifecycle='$expected' AND visibility='PRIVATE' AND index_opt_in=0 FOR UPDATE",[$w,$e,$owner])->fetchColumn();
             if ($row===false) return $this->finish('DENIED');
             if (OwnerEvents::version($row)!==$version) return $this->finish('CONFLICT');
             if ($op==='update') {
@@ -58,10 +60,11 @@ final class PdoOwnerEvents implements OwnerEventBackend
                 if ($taken!==false) return $this->finish('CONFLICT');
                 $changed=$this->statement("UPDATE events SET slug=?,title=?,policy_version=policy_version+1 WHERE workspace_id=? AND id=? AND owner_user_id=? AND lifecycle='DRAFT' AND visibility='PRIVATE' AND index_opt_in=0 AND policy_version=?",[$slug,$title,$w,$e,$owner,$version]);
             } else {
-                $changed=$this->statement("UPDATE events SET lifecycle='ARCHIVED',policy_version=policy_version+1 WHERE workspace_id=? AND id=? AND owner_user_id=? AND lifecycle='DRAFT' AND visibility='PRIVATE' AND index_opt_in=0 AND policy_version=?",[$w,$e,$owner,$version]);
+                $next=$op==='restore'?'DRAFT':'ARCHIVED';
+                $changed=$this->statement("UPDATE events SET lifecycle='$next',policy_version=policy_version+1 WHERE workspace_id=? AND id=? AND owner_user_id=? AND lifecycle='$expected' AND visibility='PRIVATE' AND index_opt_in=0 AND policy_version=?",[$w,$e,$owner,$version]);
             }
             if ($changed->rowCount()!==1) throw new \RuntimeException('Mutation unconfirmed');
-            return $this->finish($op==='update'?'UPDATED':'ARCHIVED');
+            return $this->finish(match($op){'update'=>'UPDATED','archive'=>'ARCHIVED','restore'=>'RESTORED'});
         } catch (\Throwable) { $this->fail(); }
     }
     private function owner(#[\SensitiveParameter] string $digest,string $w,bool $lock): ?string

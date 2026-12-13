@@ -51,6 +51,12 @@ $archive=[["SET lifecycle='ARCHIVED'","lifecycle='DRAFT'",'policy_version=?'],fa
 foreach ([['update',$version,$f,[$owner,$old,$editSlug,$update],'UPDATED'],['archive',$version,[],[$owner,$old,$archive],'ARCHIVED'],['update',1,$f,[$owner,$old],'CONFLICT'],['update',$version,$f,[$owner,$old,$duplicate],'CONFLICT'],['archive',1,[],[$owner,$missing],'DENIED'],['archive',1,[],[$denied],'DENIED']] as [$op,$v,$fields,$queue,$expected]) {
     $db=new EventPdo($queue);ck((new Store($db))->editDraft($d,$w,$e,$op,$v,$fields)===$expected);ck($db->queue===[]&&!$db->active&&end($db->log)==='commit');
 }
+$archived=$old;$archived[0]=["lifecycle='ARCHIVED'","visibility='PRIVATE'",'owner_user_id=?','FOR UPDATE'];
+$restore=[["SET lifecycle='DRAFT'","lifecycle='ARCHIVED'",'index_opt_in=0','policy_version=?'],false,[$wb,$eb,$u,$version],1];
+foreach ([[$version,[$owner,$archived,$restore],'RESTORED'],[1,[$owner,$archived],'CONFLICT'],[1,[$denied],'DENIED'],[1,[$owner,$missing],'DENIED']] as [$v,$queue,$expected]) {
+    $db=new EventPdo($queue);ck((new Store($db))->editDraft($d,$w,$e,'restore',$v,[])===$expected);ck($db->queue===[]&&!$db->active&&end($db->log)==='commit');
+}
+$db=new EventPdo([]);reject(fn()=>(new Store($db))->editDraft($d,$w,$e,'restore',1,$f));ck($db->log===[]);
 $readOwner=$owner;$readOwner[0]=['JOIN sessions','s.revoked_at IS NULL'];$row=['id'=>$e,'slug'=>'mi-fiesta','title'=>'Fiesta de José','lifecycle'=>'DRAFT','visibility'=>'PRIVATE','version'=>(string)$version];$list=[['WHERE workspace_id=? AND owner_user_id=?','LIMIT 501'],[$row],[$wb,$u],0];
 $db=new EventPdo([$readOwner,$list]);ck((new Store($db))->listEvents($d,$w)===[$row]);ck($db->log[1]==='SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'&&$db->queue===[]);
 $readDenied=$readOwner;$readDenied[1]=false;$db=new EventPdo([$readDenied]);ck((new Store($db))->listEvents($d,$w)===null);

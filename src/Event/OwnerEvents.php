@@ -9,7 +9,7 @@ interface OwnerEventBackend
     public function editDraft(#[\SensitiveParameter] string $digest,string $workspace,string $event,string $op,int $version,array $fields): string;
 }
 
-/** Draft management, never publication, grants or entitlement acquisition. */
+/** Draft management, including restoration to private DRAFT; never publication, grants or entitlement acquisition. */
 final class OwnerEvents
 {
     public const MAX_VERSION=999999999999999999;

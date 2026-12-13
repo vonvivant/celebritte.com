@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={'width':1100,'height':900});page.set_default_timeout(5000)
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('request',lambda r:requests.append(r.url))
-    page.evaluate("""()=>{window.rows=[];window.denied=false;window.calls=[];window.fetch=async(url,options={})=>{const method=options.method||'GET';calls.push([url,method]);if(denied)return new Response('',{status:404});if(method==='GET')return new Response(JSON.stringify({events:rows,eventCsrf:'synthetic'}));const f=Object.fromEntries(options.body);if(f.csrf!=='synthetic')throw Error('csrf');if(f.op==='create'){rows.push({id:'c'.repeat(32),slug:f.slug,title:f.title,version:'1',lifecycle:'DRAFT',visibility:'PRIVATE'});return new Response(JSON.stringify({result:'CREATED'}));}const row=rows[0];if(f.version!==row.version)return new Response('',{status:409});if(f.op==='update'){row.title=f.title;row.slug=f.slug;row.version=String(BigInt(row.version)+1n);return new Response(JSON.stringify({result:'UPDATED'}));}if(f.op==='archive'){row.lifecycle='ARCHIVED';return new Response(JSON.stringify({result:'ARCHIVED'}));}throw Error('unexpected');};}""")
+    page.evaluate("""()=>{window.rows=[];window.denied=false;window.calls=[];window.fetch=async(url,options={})=>{const method=options.method||'GET';calls.push([url,method]);if(denied)return new Response('',{status:404});if(method==='GET')return new Response(JSON.stringify({events:rows,eventCsrf:'synthetic'}));const f=Object.fromEntries(options.body);if(f.csrf!=='synthetic')throw Error('csrf');if(f.op==='create'){rows.push({id:'c'.repeat(32),slug:f.slug,title:f.title,version:'1',lifecycle:'DRAFT',visibility:'PRIVATE'});return new Response(JSON.stringify({result:'CREATED'}));}const row=rows[0];if(f.version!==row.version)return new Response('',{status:409});if(f.op==='update'){row.title=f.title;row.slug=f.slug;row.version=String(BigInt(row.version)+1n);return new Response(JSON.stringify({result:'UPDATED'}));}if(f.op==='archive'||f.op==='restore'){row.lifecycle=f.op==='archive'?'ARCHIVED':'DRAFT';row.version=String(BigInt(row.version)+1n);return new Response(JSON.stringify({result:f.op==='archive'?'ARCHIVED':'RESTORED'}));}throw Error('unexpected');};}""")
     page.set_content(html.replace('data-lab-path=""','data-lab-path="/owner-events-lab/'+'a'*32+'"'))
     page.get_by_text('Eventos actualizados.',exact=True).wait_for()
     assert page.get_by_text('Todavía no tenés eventos.').is_visible()
@@ -45,6 +45,11 @@ with sync_playwright() as p:
     page.get_by_text('Borrador archivado.',exact=True).wait_for()
     assert page.get_by_text('Archivado',exact=True).is_visible()
     assert page.get_by_role('button',name='Guardar borrador').count()==0
+    page.get_by_role('button',name='Recuperar borrador').click()
+    page.get_by_role('button',name='Confirmar recuperación').click()
+    page.get_by_text('Borrador recuperado.',exact=True).wait_for()
+    assert page.get_by_role('button',name='Guardar borrador').is_visible()
+    assert page.evaluate("rows[0].lifecycle")=='DRAFT'
     page.set_viewport_size({'width':320,'height':800})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     page.evaluate('denied=true')

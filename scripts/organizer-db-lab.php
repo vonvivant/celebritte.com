@@ -69,6 +69,11 @@ try {
     expect($events2->editDraft($scope[0],$scope[1],$createdId,'update',3,['slug'=>'otro','title'=>'Otro'])==='DENIED');
     $archived=array_values(array_filter($events2->listEvents($scope[0],$scope[1]),static fn($row)=>$row['id']===$createdId));
     expect(count($archived)===1 && $archived[0]['lifecycle']==='ARCHIVED' && $archived[0]['visibility']==='PRIVATE' && $archived[0]['version']==='3');
+    expect($events2->editDraft($other[0],$scope[1],$createdId,'restore',3,[])==='DENIED');
+    expect($events2->editDraft($scope[0],$scope[1],$createdId,'restore',2,[])==='CONFLICT');
+    expect($events->editDraft($scope[0],$scope[1],$createdId,'restore',3,[])==='RESTORED');
+    expect($events2->editDraft($scope[0],$scope[1],$createdId,'restore',4,[])==='DENIED');
+    expect($events->editDraft($scope[0],$scope[1],$createdId,'archive',4,[])==='ARCHIVED');
     $stage='owner-crud';
     expect($a->editContent(...[...$scope,$scope[2],'settings','create',0,['guestTarget'=>5,'shareWishes'=>false]])==='CREATED');
     expect($b->editContent(...[...$scope,$scope[2],'settings','create',0,['guestTarget'=>6,'shareWishes'=>true]])==='CONFLICT');

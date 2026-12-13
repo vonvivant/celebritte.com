@@ -160,11 +160,11 @@ final class OrganizerRouter
         $fields=self::fields($body,['csrf'=>85,'op'=>7,'version'=>18,'slug'=>80,'title'=>800],false);
         $op=$fields['op']??''; $version=$fields['version']??''; $csrf=$fields['csrf']??null;
         $create=!isset($path[2]);
-        if ($csrf===null || ($create?($op!=='create'||$version!=='0'):(!in_array($op,['update','archive'],true)||!preg_match('/\A[1-9][0-9]{0,17}\z/D',$version)||(int)$version>=OwnerEvents::MAX_VERSION))) return OrganizerResponse::error(400);
+        if ($csrf===null || ($create?($op!=='create'||$version!=='0'):(!in_array($op,['update','archive','restore'],true)||!preg_match('/\A[1-9][0-9]{0,17}\z/D',$version)||(int)$version>=OwnerEvents::MAX_VERSION))) return OrganizerResponse::error(400);
         unset($fields['csrf'],$fields['op'],$fields['version']);
         if (!$this->transport->permits('POST',$origin,$site,SessionTransport::SESSION,$token,self::EVENT_ACTION,$csrf,$now)) return OrganizerResponse::error(403);
         try {
-            if ($op==='archive') {if ($fields!==[]) return OrganizerResponse::error(400);}
+            if (in_array($op,['archive','restore'],true)) {if ($fields!==[]) return OrganizerResponse::error(400);}
             else [$slug,$title]=OwnerEvents::values($fields);
         } catch (\InvalidArgumentException) {return OrganizerResponse::error(400);}
         if (!$this->throttle->allow('POST',$peer,$digest)) return OrganizerResponse::error(429);
@@ -174,7 +174,7 @@ final class OrganizerRouter
             $outcome=$result['result']??null;
         } else $outcome=$this->events->editDraft($digest,$path[1],$path[2],$op,(int)$version,$fields);
         return match($outcome) {
-            'UPDATED','ARCHIVED'=>$create?OrganizerResponse::error(503):OrganizerResponse::json(['result'=>$outcome]),
+            'UPDATED','ARCHIVED','RESTORED'=>$create?OrganizerResponse::error(503):OrganizerResponse::json(['result'=>$outcome]),
             'DENIED'=>OrganizerResponse::error(404),'CONFLICT','LIMIT'=>OrganizerResponse::error(409),default=>OrganizerResponse::error(503),
         };
     }
