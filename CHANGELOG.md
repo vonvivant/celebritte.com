@@ -1,5 +1,7 @@
 # Changelog
 
+- RSVP invitado vinculado a familia con CAS y outbox transaccional; ver docs/13.
+
 - Conservación de indexación, enlace de invitado sin secreto y limpieza de metadatos del panel.
 
 - Montaje sandbox de API y vistas de publicación; ver docs/13.

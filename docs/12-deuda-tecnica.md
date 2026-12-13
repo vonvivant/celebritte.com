@@ -670,3 +670,6 @@ Vista de invitado generada desde Studio implementada en laboratorio; [contrato y
 
 
 Montaje privado de publicación sandbox implementado; [contrato y pruebas](13-contrato-publicacion.md). No se cambia el gate público.
+
+
+RSVP invitado familiar: almacenamiento y outbox implementados en laboratorio; [contrato y pruebas](13-contrato-publicacion.md). Pendiente transporte, UI y aceptación SQL real.
