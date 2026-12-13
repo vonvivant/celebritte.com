@@ -675,3 +675,8 @@ Rutas exactas /admin-lab y shell /admin-panel-lab; sesión base + cookie admin S
 ## Aprovisionamiento administrativo offline
 
 Configuración privada sandbox, tres claves distintas, permisos y cotejo de archivos, cuotas dedicadas, factory limitado a DB MariaDB celebritte_lab_*. CLI de preparación de semilla Base32 en archivo privado 0600 exclusivo, alta/rotación con TOTP recibido por stdin, CAS de generación, usuario activo/verificado con password, revocación de sesiones y auditoría separada con UID del operador; deshabilitación explícita. El seed no se imprime ni se guarda en Git. El operador debe eliminar el archivo de enrolamiento tras confirmar el commit; no se borra automáticamente ante resultado incierto. No hay admin por defecto. Pendientes aceptación SQL, configuración/CLI y navegador reales, recuperación/rotación de llave maestra, revisión de custodia y flujo productivo. Sin cambios en índice público ni migraciones aplicadas.
+
+
+### CAS administrativo sin ABA
+
+Las versiones de precio incorporan admin_version decimal creciente independiente del flag; lectura, mutación, auditoría y UI usan cadenas de hasta 18 dígitos. Evita que una pantalla vieja reactive una versión después de dos cambios opuestos de disponibilidad. Las órdenes existentes mantienen su snapshot; 005 sigue borrador sin aplicar. Compilación V8 del panel aprobada, integración SQL/HTTP pendiente.

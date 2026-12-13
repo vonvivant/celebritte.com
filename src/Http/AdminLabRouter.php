@@ -13,7 +13,7 @@ interface AdminLabBackend
     public function revoke(string $admin,string $base):void;
     public function prices(string $admin,string $base,?string $after):?array;
     public function create(string $admin,string $base,PriceVersion $price,bool $freeAllowed,string $reason):array;
-    public function availability(string $admin,string $base,string $price,bool $expected,bool $enabled,string $reason):array;
+    public function availability(string $admin,string $base,string $price,string $version,bool $expected,bool $enabled,string $reason):array;
 }
 final readonly class PdoAdminLabBackend implements AdminLabBackend
 {
@@ -22,7 +22,7 @@ final readonly class PdoAdminLabBackend implements AdminLabBackend
     public function revoke(string $admin,string $base):void{$this->access->revoke($admin,$base);}
     public function prices(string $admin,string $base,?string $after):?array{return $this->catalog->list($admin,$base,$after);}
     public function create(string $admin,string $base,PriceVersion $price,bool $freeAllowed,string $reason):array{return $this->catalog->create($admin,$base,$price,$freeAllowed,$reason);}
-    public function availability(string $admin,string $base,string $price,bool $expected,bool $enabled,string $reason):array{return $this->catalog->availability($admin,$base,$price,$expected,$enabled,$reason);}
+    public function availability(string $admin,string $base,string $price,string $version,bool $expected,bool $enabled,string $reason):array{return $this->catalog->availability($admin,$base,$price,$version,$expected,$enabled,$reason);}
 }
 
 /** Explicit private lab routes; no role assignment, secret enrollment, or production mounting. */
@@ -97,13 +97,13 @@ final class AdminLabRouter
                     $price=new PriceVersion($v->id,$v->plan,'AR','ARS',$v->baseMinor,$v->taxBps,$v->durationDays,$v->validFrom,$v->validUntil,$addons);
                     $result=$this->backend->create($admin,$base,$price,$v->freeAllowed,$v->reason);
                 }else{
-                    if($keys!==['id','expected','enabled','reason']||!is_string($v->id)||!is_bool($v->expected)||!is_bool($v->enabled)||!is_string($v->reason))return GuestEventResponse::error(400);
+                    if($keys!==['id','version','expected','enabled','reason']||!is_string($v->id)||!is_string($v->version)||!preg_match('/\A[1-9][0-9]{0,17}\z/D',$v->version)||!is_bool($v->expected)||!is_bool($v->enabled)||!is_string($v->reason))return GuestEventResponse::error(400);
                     PriceQuote::identifier($v->id);
-                    $result=$this->backend->availability($admin,$base,$v->id,$v->expected,$v->enabled,$v->reason);
+                    $result=$this->backend->availability($admin,$base,$v->id,$v->version,$v->expected,$v->enabled,$v->reason);
                 }
             }catch(\InvalidArgumentException|\JsonException){return GuestEventResponse::error(400);}
             if(in_array($result['result']??null,['CREATED','SAVED','UNCHANGED'],true))return GuestEventResponse::project($result);
-            return match($result['result']??null){'DENIED'=>GuestEventResponse::error(403),'NOT_FOUND'=>GuestEventResponse::error(404),'CONFLICT','EXPIRED','OVERLAP'=>GuestEventResponse::error(409),default=>GuestEventResponse::error(503)};
+            return match($result['result']??null){'DENIED'=>GuestEventResponse::error(403),'NOT_FOUND'=>GuestEventResponse::error(404),'CONFLICT','EXPIRED','OVERLAP','LIMIT'=>GuestEventResponse::error(409),default=>GuestEventResponse::error(503)};
         }catch(AdminThrottled){return GuestEventResponse::error(429);}catch(\Throwable){return GuestEventResponse::error(503);}
     }
 }

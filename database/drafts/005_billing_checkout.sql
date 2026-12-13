@@ -12,10 +12,11 @@ CREATE TABLE billing_price_versions (
     valid_until BIGINT UNSIGNED NOT NULL,
     enabled BOOLEAN NOT NULL DEFAULT FALSE,
     free_allowed BOOLEAN NOT NULL DEFAULT FALSE,
+    admin_version BIGINT UNSIGNED NOT NULL DEFAULT 1,
     UNIQUE KEY billing_price_start (plan_code,market,currency,valid_from),
     CHECK (base_minor <= 1000000000000 AND tax_bps <= 10000 AND duration_days BETWEEN 1 AND 3650),
     CHECK (valid_from > 0 AND valid_until > valid_from AND valid_until <= 253402300799),
-    CHECK (enabled IN (0,1) AND free_allowed IN (0,1))
+    CHECK (enabled IN (0,1) AND free_allowed IN (0,1) AND admin_version BETWEEN 1 AND 999999999999999999)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE billing_price_addons (

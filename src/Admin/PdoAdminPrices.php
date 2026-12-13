@@ -26,29 +26,30 @@ final class PdoAdminPrices
             $addons=$v->addons;ksort($addons,SORT_STRING);
             foreach($addons as $code=>$terms)$this->one('INSERT INTO billing_price_addons(price_version_id,code,unit_minor,max_quantity) VALUES(?,?,?,?)',[$id,$code,$terms['minor'],$terms['max']]);
             $this->access->auditWithin(hex2bin($actor['id']),'prices.create',$id,$reason,['plan'=>$v->plan,'market'=>$v->market,'currency'=>$v->currency,'baseMinor'=>$v->baseMinor,'taxBps'=>$v->taxBps,'durationDays'=>$v->durationDays,'validFrom'=>$v->validFrom,'validUntil'=>$v->validUntil,'freeAllowed'=>$freeAllowed,'addons'=>$addons],$now);
-            return $this->finish(['result'=>'CREATED','id'=>$v->id]);
+            return $this->finish(['result'=>'CREATED','id'=>$v->id,'version'=>'1']);
         }catch(\Throwable){$this->fail();}
     }
 
     /** CAS on the expected flag, no overlapping enabled validity intervals for the same plan. */
-    public function availability(#[\SensitiveParameter] string $admin,#[\SensitiveParameter] string $base,string $price,bool $expected,bool $enabled,string $reason):array
+    public function availability(#[\SensitiveParameter] string $admin,#[\SensitiveParameter] string $base,string $price,string $version,bool $expected,bool $enabled,string $reason):array
     {
-        PriceQuote::identifier($price);self::reason($reason);$this->independent();
+        PriceQuote::identifier($price);self::reason($reason);if(!preg_match('/\A[1-9][0-9]{0,17}\z/D',$version))throw new \InvalidArgumentException('Invalid catalog version');$this->independent();
         try{
             $this->begin();
             $actor=$this->access->actorWithin($admin,$base,'prices.write',true);if($actor===null)return $this->finish(['result'=>'DENIED']);
             $this->mutex();$id=hex2bin($price);
-            $row=$this->q("SELECT plan_code,valid_from,valid_until,enabled FROM billing_price_versions WHERE id=? AND market='AR' AND currency='ARS' FOR UPDATE",[$id])->fetch(\PDO::FETCH_ASSOC);
+            $row=$this->q("SELECT plan_code,valid_from,valid_until,enabled,admin_version FROM billing_price_versions WHERE id=? AND market='AR' AND currency='ARS' FOR UPDATE",[$id])->fetch(\PDO::FETCH_ASSOC);
             if($row===false)return $this->finish(['result'=>'NOT_FOUND']);
-            $current=self::flag($row['enabled']);if($current!==$expected)return $this->finish(['result'=>'CONFLICT']);
-            if($current===$enabled)return $this->finish(['result'=>'UNCHANGED','id'=>$price]);
+            $current=self::flag($row['enabled']);if($current!==$expected||(string)$row['admin_version']!==$version)return $this->finish(['result'=>'CONFLICT']);
+            if($current===$enabled)return $this->finish(['result'=>'UNCHANGED','id'=>$price,'version'=>$version]);
+            if($version==='999999999999999999')return $this->finish(['result'=>'LIMIT']);
             if($enabled){
                 if((int)$row['valid_until']<=$actor['now'])return $this->finish(['result'=>'EXPIRED']);
                 if($this->q("SELECT 1 FROM billing_price_versions WHERE plan_code=? AND market='AR' AND currency='ARS' AND enabled=1 AND id<>? AND valid_from<? AND valid_until>? LIMIT 1",[$row['plan_code'],$id,$row['valid_until'],$row['valid_from']])->fetchColumn()!==false)return $this->finish(['result'=>'OVERLAP']);
             }
-            $this->one('UPDATE billing_price_versions SET enabled=? WHERE id=? AND enabled=?',[(int)$enabled,$id,(int)$expected]);
-            $this->access->auditWithin(hex2bin($actor['id']),'prices.availability',$id,$reason,['before'=>$expected,'after'=>$enabled],$actor['now']);
-            return $this->finish(['result'=>'SAVED','id'=>$price]);
+            $this->one('UPDATE billing_price_versions SET enabled=?,admin_version=admin_version+1 WHERE id=? AND enabled=? AND admin_version=?',[(int)$enabled,$id,(int)$expected,(int)$version]);
+            $this->access->auditWithin(hex2bin($actor['id']),'prices.availability',$id,$reason,['before'=>$expected,'after'=>$enabled,'versionBefore'=>$version,'versionAfter'=>(string)((int)$version+1)],$actor['now']);
+            return $this->finish(['result'=>'SAVED','id'=>$price,'version'=>(string)((int)$version+1)]);
         }catch(\Throwable){$this->fail();}
     }
 
@@ -59,7 +60,7 @@ final class PdoAdminPrices
         try{
             $this->begin();
             if($this->access->actorWithin($admin,$base,'prices.read',false)===null){$this->finish([]);return null;}
-            $rows=$this->q("SELECT LOWER(HEX(id)) AS id,plan_code,base_minor,tax_bps,duration_days,valid_from,valid_until,enabled,free_allowed FROM billing_price_versions WHERE market='AR' AND currency='ARS' AND id>? ORDER BY id LIMIT 51",[$after===null?str_repeat("\0",16):hex2bin($after)])->fetchAll(\PDO::FETCH_ASSOC);
+            $rows=$this->q("SELECT LOWER(HEX(id)) AS id,plan_code,base_minor,tax_bps,duration_days,valid_from,valid_until,enabled,free_allowed,admin_version FROM billing_price_versions WHERE market='AR' AND currency='ARS' AND id>? ORDER BY id LIMIT 51",[$after===null?str_repeat("\0",16):hex2bin($after)])->fetchAll(\PDO::FETCH_ASSOC);
             $more=count($rows)>50;if($more)array_pop($rows);$out=[];
             foreach($rows as $row){
                 PriceQuote::identifier($row['id']);$addons=[];
@@ -67,12 +68,13 @@ final class PdoAdminPrices
                 if(count($lines)>50)throw new \RuntimeException('Addon budget');
                 foreach($lines as $a)$addons[$a['code']]=['minor'=>(int)$a['unit_minor'],'max'=>(int)$a['max_quantity']];
                 $v=new PriceVersion($row['id'],$row['plan_code'],'AR','ARS',(int)$row['base_minor'],(int)$row['tax_bps'],(int)$row['duration_days'],(int)$row['valid_from'],(int)$row['valid_until'],$addons);
-                $out[]=['id'=>$v->id,'plan'=>$v->plan,'baseMinor'=>$v->baseMinor,'taxBps'=>$v->taxBps,'durationDays'=>$v->durationDays,'validFrom'=>$v->validFrom,'validUntil'=>$v->validUntil,'enabled'=>self::flag($row['enabled']),'freeAllowed'=>self::flag($row['free_allowed']),'addons'=>$v->addons];
+                $out[]=['id'=>$v->id,'plan'=>$v->plan,'baseMinor'=>$v->baseMinor,'taxBps'=>$v->taxBps,'durationDays'=>$v->durationDays,'validFrom'=>$v->validFrom,'validUntil'=>$v->validUntil,'version'=>self::version($row['admin_version']),'enabled'=>self::flag($row['enabled']),'freeAllowed'=>self::flag($row['free_allowed']),'addons'=>$v->addons];
             }
             return $this->finish(['prices'=>$out,'next'=>$more?end($out)['id']:null]);
         }catch(\Throwable){$this->fail();}
     }
 
+    private static function version(mixed $v):string{if((!is_int($v)&&!is_string($v))||!preg_match('/\A[1-9][0-9]{0,17}\z/D',(string)$v))throw new \RuntimeException('Invalid catalog version');return (string)$v;}
     private static function flag(mixed $v):bool{if(!in_array($v,[0,1,'0','1'],true))throw new \RuntimeException('Invalid price flag');return (int)$v===1;}
     private static function reason(string $s):void{if(strlen($s)<3||strlen($s)>240||trim($s)!==$s||preg_match('//u',$s)!==1||preg_match('/[\x00-\x1f\x7f]/',$s))throw new \InvalidArgumentException('Audit reason required');}
     private function independent():void{if($this->pdo->inTransaction()||(int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1)throw new \LogicException('Independent catalog transaction required');}
