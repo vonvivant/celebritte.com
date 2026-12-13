@@ -1,6 +1,6 @@
 # 31 — Panel privado del organizador
 
-Estado histórico 0.19.0: núcleo GoalProgress. Estado vigente: modelos y adaptadores PDO experimentales, borrador SQL 002 sin aplicar; sin UI, SMTP ni rutas activas. Ver actualización final y 70. No desplegar.
+Estado vigente v0.62.0: panel privado del organizador y flujos de invitados RSVP, mensajes y deseos integrados en laboratorio con adaptadores PDO, outbox y moderación. Borradores SQL 002–004 y 008–010 sin aplicar; SMTP real y rutas de producción no habilitados. [Evidencia vigente](70-estado-vigente.md). El estado 0.19.0 corresponde al núcleo GoalProgress histórico. No desplegar.
 
 ## Acceso y navegación
 

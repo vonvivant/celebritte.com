@@ -311,3 +311,8 @@ GET /guest-event-lab/{workspace}/{event}/inbox (página 0) o /inbox/page/{1–9}
 ### Formulario de mensajes y deseos
 
 El primer bloque wishes permite consultar deseos aprobados y enviar texto cuando el servidor autoriza. Paginación 0–9, sin HTML activo ni IDs de remitente. Reintento explícito conserva requestId y cuerpo en memoria de pestaña; no hay reenvío automático. Ante recarga fallida se retiran deseos anteriores; al cerrar o salir se descarta el snapshot. Cambio de pantalla dentro de tarjeta/micrositio conserva intento incierto, recarga del documento o cierre lo pierde: no se garantiza dedupe entre pestañas o después de perder ese ID. 1056 checks estructurales V8, Chromium aislado a 320 px de RSVP y bandeja con API simulada aprobados; falta QA de vista completa y DB/HTTPS real.
+
+
+### Decisiones provisionales y límites pendientes
+
+RSVP familiar exige INVITE_ONLY y grant vinculado a invitación; PRIVATE no concede ese permiso. Mensajes/deseos requieren grant PRIVATE o INVITE_ONLY; PUBLIC sólo lee deseos aprobados si se habilitó share_wishes. UI muestra acciones cuando la revisión tiene bloques RSVP/wishes, pero backend no condiciona el permiso a presencia del bloque. Revisar este criterio comercial antes del lanzamiento. La cuota de 20 recibos es por grant y no por persona; no autoriza inferir identidad del portador. No eliminar recibos mientras el grant pueda reintentar; reemisión y purga requieren política de retención. Las cuotas globales/por IP son provisionales. La paginación por offset puede cambiar ante moderación concurrente; no garantiza snapshot entre solicitudes. Nunca exponer contenido privado por caché, SEO o notificaciones.

@@ -342,7 +342,7 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 
 ## Estado actual y ejecución
-[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 50/50 pilotos, 0 bases pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. Las revisiones SQL 002–009 (organizador, facturación, revisiones y acceso invitado) siguen siendo borradores en `database/drafts`, no migraciones aceptadas. Producción NO-GO.
+[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 50/50 pilotos, 0 bases pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. Las revisiones SQL 002–010 (organizador, facturación, revisiones y acceso invitado) siguen siendo borradores en `database/drafts`, no migraciones aceptadas. Producción NO-GO.
 
 ### Organizador: laboratorio integrado
 
@@ -354,7 +354,7 @@ Cotización versionada, checkout/cancelación PDO, claim durable, conciliación 
 
 ### Publicación e invitados: laboratorio integrado
 
-API owner con CSRF separado para borrador, publicación y credenciales; panel con importación/exportación JSON sin fotos, CAS, publicación/retirada, emisión y revocación. La vista invitado reutiliza el arte y los estilos de Studio, valida el modelo publicado y canjea un código manual sin exponerlo en URL. Montaje sandbox explícito, entrada pública aún cerrada. 348 checks PHP sobre 12 suites, 1056 checks V8 con DOM simulado y recorrido Chromium del panel con backend simulado. Falta aceptación SQL/HTTP real, edición directa persistente, media, acciones invitadas y QA visual comercial. Ver [contrato](docs/13-contrato-publicacion.md) y [estado vigente](docs/70-estado-vigente.md).
+API owner con CSRF separado para borrador, publicación y credenciales; panel con importación/exportación JSON sin fotos, CAS, publicación/retirada, emisión y revocación. La vista invitado reutiliza el arte y los estilos de Studio, valida el modelo publicado y canjea un código manual sin exponerlo en URL. Montaje sandbox explícito, entrada pública aún cerrada. RSVP familiar con cupos/CAS y mensajes/deseos con deduplicación y moderación integrados en el micrositio de laboratorio. 474 checks PHP sobre 16 suites, 1056 checks V8 con DOM simulado y recorridos Chromium aislados de ambos formularios invitados. Falta aceptación SQL/HTTP real, edición directa persistente, media, agenda/wishlist dinámicos de invitado, entrega segura y QA visual comercial. Ver [contrato](docs/13-contrato-publicacion.md) y [estado vigente](docs/70-estado-vigente.md).
 
 ### Backup offline de artefactos (DT-008 parcial)
 
