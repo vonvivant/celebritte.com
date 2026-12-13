@@ -3,11 +3,11 @@ declare(strict_types=1);
 require __DIR__.'/../src/admin-runtime.php';
 use Celebritte\Admin\{AdminCoupon,AdminFreeCampaign,AdminThrottle,AdminThrottled};
 use Celebritte\Billing\PriceVersion;
-use Celebritte\Http\{AdminLabBackend,AdminModerationBackend,AdminLabRouter,AdminLabEntry,GuestEventResponse};
+use Celebritte\Http\{AdminLabBackend,AdminModerationBackend,AdminFreeRightsBackend,AdminLabRouter,AdminLabEntry,GuestEventResponse};
 use Celebritte\Security\{RateLimitStore,SessionTransport};
 set_error_handler(static function(int $severity,string $message):never{throw new ErrorException($message,0,$severity);});
 final class AdminHttpQuota implements RateLimitStore{public bool $allow=true;public function consume(array $rules):bool{return $this->allow;}}
-final class AdminHttpFixture implements AdminLabBackend,AdminModerationBackend{
+final class AdminHttpFixture implements AdminLabBackend,AdminModerationBackend,AdminFreeRightsBackend{
  public array $calls=[];public bool $deny=false,$throttle=false,$canWrite=true;public string $outcome='SAVED';
  public function elevate(string $base,string $password,string $code,string $peer):?array{$this->calls[]=['elevate',$base,$password,$code,$peer];if($this->throttle)throw new AdminThrottled();return $this->deny?null:['token'=>str_repeat('b',64),'expiresAt'=>1800000900,'role'=>'FINANCE'];}
  public function revoke(string $admin,string $base):void{$this->calls[]=['logout',$admin,$base];}
@@ -24,6 +24,8 @@ final class AdminHttpFixture implements AdminLabBackend,AdminModerationBackend{
  public function audit(string $admin,string $base,?string $after):?array{$this->calls[]=['audit',$admin,$base,$after];return $this->deny?null:['audit'=>[],'next'=>null];}
  public function changeUser(string $admin,string $base,string $id,string $version,string $action,string $reason):array{$this->calls[]=['user',$admin,$base,$id,$version,$action,$reason];return ['result'=>$this->outcome,'id'=>$id,'version'=>(string)((int)$version+1)];}
  public function withdrawEvent(string $admin,string $base,string $workspace,string $event,string $version,string $reason):array{$this->calls[]=['withdraw',$admin,$base,$workspace,$event,$version,$reason];return ['result'=>$this->outcome,'id'=>$event,'version'=>(string)((int)$version+1)];}
+ public function freeRights(string $admin,string $base,string $workspace,string $event,?string $after):?array{$this->calls[]=['rights',$admin,$base,$workspace,$event,$after];return $this->deny?null:['rights'=>[],'next'=>null,'canWrite'=>$this->canWrite];}
+ public function revokeFree(string $admin,string $base,string $workspace,string $event,string $order,string $reason):array{$this->calls[]=['revoke-free',$admin,$base,$workspace,$event,$order,$reason];if($this->outcome==='STALE_MFA')throw new \Celebritte\Admin\AdminStepUpRequired();return ['result'=>$this->outcome,'id'=>$order,'revokedAt'=>1800000000];}
 }
 $n=0;function ck(bool $ok):void{global $n;if(!$ok)throw new RuntimeException('Assertion '.($n+1));++$n;}
 $now=1800000000;$id=str_repeat('1',32);$coupon=str_repeat('2',32);$user=str_repeat('a',64);$admin=str_repeat('b',64);$bd=hash('sha256',$user,true);$ad=hash('sha256',$admin,true);$baseCookie=SessionTransport::SESSION.'='.$user;$both=$baseCookie.'; '.SessionTransport::ADMIN.'='.$admin;
@@ -61,4 +63,10 @@ ck($post('event-withdraw',$withdraw,$mod)->status===200&&end($b->calls)===['with
 $before=count($b->calls);ck($post('user-change',$change,$priceCsrf)->status===403);ck($post('event-withdraw',$withdraw,$offerCsrf)->status===403);ck($post('user-change',array_replace($change,['action'=>'delete']),$mod)->status===400);ck($post('event-withdraw',array_replace($withdraw,['version'=>1]),$mod)->status===400);ck($post('user-change',array_replace($change,['reason'=>'ab']),$mod)->status===400);ck(count($b->calls)===$before);
 foreach(['PROTECTED'=>403,'CONFLICT'=>409,'INVALID_STATE'=>409,'NOT_FOUND'=>404] as $result=>$status){$b->outcome=$result;ck($post('user-change',$change,$mod)->status===$status);}
 $b->deny=true;ck($get('audit')->status===403);$b->deny=false;ck($entry(true,array_replace($base,['REQUEST_URI'=>'/admin-lab/users','HTTP_COOKIE'=>$both]))->status===200&&$factoryCalls===2);
+$b->outcome='SAVED';$rights=$get('rights/'.$coupon.'/'.$id.'/'.$coupon);$rightsCsrf=json_decode($rights->body(),true)['csrf'];ck($rights->status===200&&$rightsCsrf===$mod&&end($b->calls)===['rights',$ad,$bd,$coupon,$id,$coupon]);
+$b->canWrite=false;ck(json_decode($get('rights/'.$coupon.'/'.$id)->body(),true)['csrf']===null);$b->canWrite=true;
+$rev=['workspace'=>$coupon,'event'=>$id,'id'=>$coupon,'reason'=>'Revocación de prueba'];ck($post('free-revoke',$rev,$rightsCsrf)->status===200&&end($b->calls)===['revoke-free',$ad,$bd,$coupon,$id,$coupon,'Revocación de prueba']);
+$b->outcome='ALREADY_REVOKED';ck($post('free-revoke',$rev,$rightsCsrf)->status===200);$b->outcome='STALE_MFA';ck($post('free-revoke',$rev,$rightsCsrf)->status===403);
+$before=count($b->calls);ck($post('free-revoke',$rev,$priceCsrf)->status===403);ck($post('free-revoke',array_replace($rev,['id'=>'bad']),$rightsCsrf)->status===400);ck($get('rights/'.$coupon.'/bad')->status===404);ck(count($b->calls)===$before);
+ck($entry(true,array_replace($base,['REQUEST_URI'=>'/admin-lab/rights/'.$coupon.'/'.$id,'HTTP_COOKIE'=>$both]))->status===200&&$factoryCalls===3);
 echo "$n admin HTTP and mount checks passed\n";
