@@ -15,6 +15,7 @@ bash scripts/php-strict.sh tests/billing_dispatch.php
 bash scripts/php-strict.sh tests/billing_reconciliation_store.php
 bash scripts/php-strict.sh tests/free_publication.php
 bash scripts/php-strict.sh tests/publication_snapshot.php
+bash scripts/php-strict.sh tests/guest_access.php
 bash scripts/php-strict.sh tests/studio_server_drafts.php
 bash scripts/php-strict.sh tests/event_publication.php
 bash scripts/php-strict.sh tests/identity.php

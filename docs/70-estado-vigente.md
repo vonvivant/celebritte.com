@@ -287,3 +287,8 @@ PdoEventPublication: transición explícita bajo lock de evento y sesión OWNER 
 
 ## Runner Studio — 2026-12-13
 Runner Studio: 13 suites Python entregan el JS generado a Node por stdin UTF-8, no mediante un argumento -e sujeto a MAX_ARG_STRLEN; ajustado argv de inventario de láminas. Se reprodujo E2BIG con 200.000 bytes y la variante stdin completó conservando el argumento de inventario. Prueba del transporte, no ejecución integral de las 13 suites.
+
+
+## Incremento: credenciales de invitados persistentes
+
+PdoGuestAccess: emisión por dueño verificado de evento live privado o sólo invitación (este último requiere invitación del mismo evento), token aleatorio de 256 bits con digest persistido, TTL máximo 30 días limitado al derecho vigente, canje atómico de un solo uso por sesión independiente de máximo 12 h, revocación por dueño y lectura en el mismo snapshot de publicación. Cambio de policy_version, pérdida de derecho, vencimiento o revocación deniegan; borrado de invitación elimina sus grants por FK compuesta. Límite provisional de 5000 filas por evento, incluye revocados; retención y reemisión operativa pendientes. No autoriza RSVP ni mutaciones de invitado, no prueba identidad del portador, no genera enlaces ni cookies ni rutas HTTP. 25 comprobaciones PHP 8.4.24 E_ALL con PDO simulado y Policy/Credentials exactos, lint, hashes cotejados. 009 sigue fuera del migrador; faltan motor real, pruebas concurrentes, cuota y entrega/POST/cookie segura, proyección de contenido, auditoría/retención, OTP opcional. DT-005/006/040 abiertas.
