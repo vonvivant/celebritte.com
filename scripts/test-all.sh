@@ -6,10 +6,10 @@ export PHP_BIN="${PHP_BIN:-php}"
 # Python assertions are part of the test contract; never accept optimized runs.
 python3 -c 'import sys; sys.exit("Python optimization disables QA assertions") if sys.flags.optimize else None'
 python3 tests/qa_guards.py
-python3 tests/qr_decode.py
 bash scripts/php-strict.sh scripts/check-php.php
 bash scripts/php-strict.sh scripts/preflight.php
 bash scripts/test.sh
+python3 tests/qr_decode.py
 python3 scripts/studio-manifest.py --projects | bash scripts/php-strict.sh tests/studio_server_parity.php
 bash tests/identity_router_http.sh
 python3 tests/identity_bootstrap_http.py

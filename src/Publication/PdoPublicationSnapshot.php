@@ -11,7 +11,7 @@ final class PdoPublicationSnapshot
     public function __construct(private readonly \PDO $pdo,string $merchant,string $environment,private readonly bool $indexPolicyAllows=false)
     { $this->rights=new PdoPublicationEntitlements($pdo,$merchant,$environment); }
 
-    /** No payload or metadata is read here. A future renderer must authorize and read content in the same transaction. */
+    /** No payload or metadata is read here. Renderers must authorize and read content in the same transaction. */
     public function read(string $workspace,string $event): ?array
     {
         PriceQuote::identifier($workspace);PriceQuote::identifier($event);

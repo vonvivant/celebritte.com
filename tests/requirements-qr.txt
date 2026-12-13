@@ -1,0 +1,4 @@
+# Offline QA only; production PHP uses zlib. System libzbar is required separately.
+qrcode==8.2
+Pillow==12.3.0
+pyzbar==0.1.9
