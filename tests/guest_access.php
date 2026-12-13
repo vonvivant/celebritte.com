@@ -46,4 +46,7 @@ foreach(['scope'=>'PRIVATE','policy_version'=>(string)($v+1),'expires_at'=>(stri
 $db=new SnapshotPdo([]);try{$store($db)->resolve($w,$e,$token,$snapshot);throw new RuntimeException('Expected rejection');}catch(LogicException){ck($db->log===[]);}
 $revoke=[['SET revoked_at=UNIX_TIMESTAMP()','revoked_at IS NULL'],false,[$wb,$eb,$gb],1];$db=new SnapshotPdo([$auto,$owner,$revoke]);ck($store($db)->revoke($digest,$w,$e,$id)&&!$db->steps);$revoke[3]=0;$db=new SnapshotPdo([$auto,$owner,$revoke]);ck(!$store($db)->revoke($digest,$w,$e,$id)&&!$db->steps);
 $badUpdate=$update;$badUpdate[3]=0;foreach([[...$base,$lookup,$badUpdate],[...$base,$lookup,$update]] as $k=>$steps){$db=new SnapshotPdo($steps,$k===0);try{$redeem($db,$token);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck($ex->getMessage()==='Guest operation not confirmed'&&end($db->log)==='rollback'&&!$db->active&&!$db->steps);}}
+$leave=[['SET revoked_at=UNIX_TIMESTAMP()','session_digest=?','redeemed_at IS NOT NULL','revoked_at IS NULL'],false,[$wb,$eb,$tokenHash],1];
+foreach([1,0] as $affected){$step=$leave;$step[3]=$affected;$db=new SnapshotPdo([$auto,$lock,$step]);$store($db)->leave($w,$e,$token);ck(!$db->steps&&!$db->active&&end($db->log)==='commit');}
+$badLeave=$leave;$badLeave[3]=2;$db=new SnapshotPdo([$auto,$lock,$badLeave]);try{$store($db)->leave($w,$e,$token);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck(end($db->log)==='rollback');}
 echo "$n guest access checks passed\n";

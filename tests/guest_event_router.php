@@ -11,6 +11,7 @@ final class GuestBackendFixture implements GuestEventBackend {
     public array $calls=[];public ?array $redeemed=null,$project=null;public bool $fail=false;
     public function redeem(string $workspace,string $event,string $token):?array{$this->calls[]=func_get_args();if($this->fail)throw new RuntimeException('private');return $this->redeemed;}
     public function read(string $workspace,string $event,?string $session):?array{$this->calls[]=func_get_args();if($this->fail)throw new RuntimeException('private');return $this->project;}
+    public function leave(string $workspace,string $event,string $session):void{$this->calls[]=func_get_args();if($this->fail)throw new RuntimeException('private');}
 }
 $n=0;function ck(bool $v):void{global $n;if(!$v)throw new RuntimeException('Assertion '.($n+1));++$n;}
 function send(GuestEventRouter $r,array $s,string $body=''):GuestEventResponse{$f=fopen('php://temp','w+b');fwrite($f,$body);rewind($f);try{return $r->route($s,$f,1000);}finally{fclose($f);}}
@@ -28,4 +29,8 @@ $q->allowed=false;ck(send($router,$post,$body)->status===429&&count($backend->ca
 $backend->project=null;ck(send($router,$base)->status===404);$backend->redeemed=null;$r=send($router,$post,$body);ck($r->status===404&&!in_array('Set-Cookie',array_column($r->headers(),0),true));
 $backend->redeemed=['session'=>$session,'expiresAt'=>1000];$r=send($router,$post,$body);ck($r->status===503&&!in_array('Set-Cookie',array_column($r->headers(),0),true));$backend->fail=true;ck(send($router,$base)->status===503);$backend->fail=false;
 $throttle->allow('GET',$peer,$e);$rules=end($q->rules);ck(array_map(fn($r)=>array_slice($r,1),$rules)===[[120,60],[30,60],[15,60]]);$throttle->allow('GET','::ffff:192.0.2.1',$e);ck(end($q->rules)===$rules);$throttle->allow('POST',$peer,$e);$postRules=end($q->rules);ck(array_map(fn($r)=>array_slice($r,1),$postRules)===[[30,60],[10,60],[5,60]]&&$rules[0][0]!==$postRules[0][0]);$throttle->allow('GET','2001:db8::1',$e);$ipv6=end($q->rules);$throttle->allow('GET','2001:db8::2',$e);ck(end($q->rules)===$ipv6);ck(!str_contains(json_encode($q->rules),$peer)&&!str_contains(json_encode($q->rules),$session));
+$leave=array_replace($base,['REQUEST_URI'=>$base['REQUEST_URI'].'/leave','REQUEST_METHOD'=>'POST','HTTP_ORIGIN'=>'https://celebritte.com','CONTENT_LENGTH'=>'0','HTTP_COOKIE'=>$name.'='.$session]);
+$r=send($router,$leave);ck($r->status===204&&end($backend->calls)===[$w,$e,$session]&&in_array(['Set-Cookie',$name.'=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/; Secure; HttpOnly; SameSite=Strict'],$r->headers(),true));
+$before=count($backend->calls);ck(send($router,array_replace($leave,['HTTP_COOKIE'=>'']))->status===204&&count($backend->calls)===$before);ck(send($router,array_replace($leave,['HTTP_ORIGIN'=>'https://evil.invalid']))->status===403&&count($backend->calls)===$before);ck(send($router,$leave,'x')->status===400&&count($backend->calls)===$before);
+$q->allowed=false;$r=send($router,$leave);ck($r->status===429&&!in_array('Set-Cookie',array_column($r->headers(),0),true)&&count($backend->calls)===$before);$q->allowed=true;$backend->fail=true;$r=send($router,$leave);ck($r->status===503&&!in_array('Set-Cookie',array_column($r->headers(),0),true));
 echo "$n guest HTTP router checks passed\n";

@@ -70,6 +70,17 @@ final class PdoGuestAccess
         return new GuestGrant($event,$snapshot['event']->visibility,new \DateTimeImmutable('@'.$until),false,$snapshot['event']->policyVersion);
     }
 
+    /** Guest may end only their own redeemed session; no owner privileges or other grants are touched. */
+    public function leave(string $workspace,string $event,#[\SensitiveParameter] string $session): void
+    {
+        [$w,$e]=$this->scope($workspace,$event);$digest=Credentials::tokenDigest($session);
+        $this->write(function () use ($w,$e,$digest): void {
+            if ($this->q('SELECT id FROM events WHERE workspace_id=? AND id=? FOR UPDATE',[$w,$e])->fetchColumn()!==$e) return;
+            $n=$this->q('UPDATE event_guest_grants SET revoked_at=UNIX_TIMESTAMP() WHERE workspace_id=? AND event_id=? AND session_digest=? AND redeemed_at IS NOT NULL AND revoked_at IS NULL',[$w,$e,$digest])->rowCount();
+            if ($n>1) throw new \RuntimeException('Session revocation scope mismatch');
+        });
+    }
+
     /** Revocation works even after expiry/withdrawal. Repeated requests make no additional change. */
     public function revoke(#[\SensitiveParameter] string $ownerDigest,string $workspace,string $event,string $id): bool
     {
