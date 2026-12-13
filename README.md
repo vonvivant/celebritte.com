@@ -6,6 +6,10 @@ Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes d
 
 Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por activar un evento y sus adicionales. Hosting compartido Hostinger, mercado Latinoamérica, español/inglés/portugués, registro email/Google/Microsoft. El lanzamiento comercial exige 50 diseños base totalmente editables; 250+ familias tipográficas y 150+ paletas son objetivos de catálogo. Meta editorial de 1.000 páginas SEO/GEO útiles, sin multiplicación artificial de contenido. Precios, planes, duración y publicaciones gratuitas configurables desde administración.
 
+## Administración de laboratorio
+
+MFA TOTP y permisos globales, aprovisionamiento CLI, precios versionados, cupones y campañas gratuitas con otorgamiento separado de Mercado Pago. Rutas privadas sin montaje público, borradores 013–015 no aplicados y aceptación SQL pendiente. Ver [contrato](docs/04-administracion.md) y [estado vigente](docs/70-estado-vigente.md).
+
 ## Documentación
 - [Producto](docs/01-producto.md)
 - [Arquitectura y datos](docs/02-arquitectura.md)

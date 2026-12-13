@@ -1,0 +1,50 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/../src/admin-runtime.php';
+use Celebritte\Admin\{AdminCoupon,AdminFreeCampaign,AdminThrottle,AdminThrottled};
+use Celebritte\Billing\PriceVersion;
+use Celebritte\Http\{AdminLabBackend,AdminLabRouter,AdminLabEntry,GuestEventResponse};
+use Celebritte\Security\{RateLimitStore,SessionTransport};
+set_error_handler(static function(int $severity,string $message):never{throw new ErrorException($message,0,$severity);});
+final class AdminHttpQuota implements RateLimitStore{public bool $allow=true;public function consume(array $rules):bool{return $this->allow;}}
+final class AdminHttpFixture implements AdminLabBackend{
+ public array $calls=[];public bool $deny=false,$throttle=false;public string $outcome='SAVED';
+ public function elevate(string $base,string $password,string $code,string $peer):?array{$this->calls[]=['elevate',$base,$password,$code,$peer];if($this->throttle)throw new AdminThrottled();return $this->deny?null:['token'=>str_repeat('b',64),'expiresAt'=>1800000900,'role'=>'FINANCE'];}
+ public function revoke(string $admin,string $base):void{$this->calls[]=['logout',$admin,$base];}
+ public function prices(string $admin,string $base,?string $after):?array{$this->calls[]=['prices',$admin,$base,$after];return $this->deny?null:['prices'=>[],'next'=>null];}
+ public function create(string $admin,string $base,PriceVersion $price,bool $freeAllowed,string $reason):array{$this->calls[]=['create',$admin,$base,$price->id,$price->baseMinor,$freeAllowed,$reason];return ['result'=>'CREATED','id'=>$price->id,'version'=>'1'];}
+ public function availability(string $admin,string $base,string $price,string $version,bool $expected,bool $enabled,string $reason):array{$this->calls[]=['availability',$admin,$base,$price,$version,$expected,$enabled,$reason];return ['result'=>$this->outcome,'id'=>$price,'version'=>(string)((int)$version+1)];}
+ public function offers(string $admin,string $base,string $price):?array{$this->calls[]=['offers',$admin,$base,$price];return $this->deny?null:['price'=>$price,'coupons'=>[],'campaigns'=>[]];}
+ public function createCoupon(string $admin,string $base,AdminCoupon $coupon,string $reason):array{$this->calls[]=['coupon',$admin,$base,$coupon->id,$coupon->price,$coupon->kind,$coupon->value,$reason];return ['result'=>'CREATED','id'=>$coupon->id,'version'=>'1'];}
+ public function createCampaign(string $admin,string $base,AdminFreeCampaign $campaign,string $reason):array{$this->calls[]=['campaign',$admin,$base,$campaign->id,$campaign->price,$campaign->maxPerWorkspace,$reason];return ['result'=>'CREATED','id'=>$campaign->id,'version'=>'1'];}
+ public function offerAvailability(string $admin,string $base,string $kind,string $price,string $id,string $version,bool $expected,bool $enabled,string $reason):array{$this->calls[]=['offer',$admin,$base,$kind,$price,$id,$version,$expected,$enabled,$reason];return ['result'=>$this->outcome,'id'=>$id,'version'=>(string)((int)$version+1)];}
+ public function globalFree(string $admin,string $base,string $version,bool $expected,bool $enabled,string $reason):array{$this->calls[]=['free',$admin,$base,$version,$expected,$enabled,$reason];return ['result'=>$this->outcome,'version'=>(string)((int)$version+1)];}
+}
+$n=0;function ck(bool $ok):void{global $n;if(!$ok)throw new RuntimeException('Assertion '.($n+1));++$n;}
+$now=1800000000;$id=str_repeat('1',32);$coupon=str_repeat('2',32);$user=str_repeat('a',64);$admin=str_repeat('b',64);$bd=hash('sha256',$user,true);$ad=hash('sha256',$admin,true);$baseCookie=SessionTransport::SESSION.'='.$user;$both=$baseCookie.'; '.SessionTransport::ADMIN.'='.$admin;
+$b=new AdminHttpFixture();$q=new AdminHttpQuota();$transport=new SessionTransport(str_repeat('t',32));$router=new AdminLabRouter($b,$transport,new AdminThrottle($q,str_repeat('q',32)));
+$base=['HTTPS'=>'on','HTTP_HOST'=>'celebritte.com','REQUEST_METHOD'=>'GET','REQUEST_URI'=>'/admin-lab/challenge','REMOTE_ADDR'=>'192.0.2.1','HTTP_COOKIE'=>$baseCookie];
+$send=function(array $s,string $body='')use($router,$now):GuestEventResponse{$fp=fopen('php://temp','w+b');fwrite($fp,$body);rewind($fp);try{return $router->route($s,$fp,$now);}finally{fclose($fp);}};
+$get=fn(string $op,array $over=[])=>$send(array_replace($base,['REQUEST_URI'=>'/admin-lab/'.$op,'HTTP_COOKIE'=>$both],$over));
+$post=function(string $op,array|object|string $data,string $csrf,array $over=[])use($send,$base,$both):GuestEventResponse{$body=is_string($data)?$data:json_encode($data,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_LINE_TERMINATORS);return $send(array_replace($base,['REQUEST_URI'=>'/admin-lab/'.$op,'REQUEST_METHOD'=>'POST','HTTP_COOKIE'=>$both,'HTTP_ORIGIN'=>'https://celebritte.com','HTTP_SEC_FETCH_SITE'=>'same-origin','HTTP_X_CELEBRITTE_CSRF'=>$csrf,'CONTENT_TYPE'=>'application/json','CONTENT_LENGTH'=>(string)strlen($body)],$over),$body);};
+$out=$send($base);$challenge=json_decode($out->body(),true);ck($out->status===200&&$challenge['logoutCsrf']===null&&!$b->calls);
+ck($get('prices',['HTTP_COOKIE'=>$baseCookie])->status===403&&!$b->calls);
+$credentials=['password'=>'fixture-pass','code'=>'012345'];$out=$post('elevate',$credentials,$challenge['csrf'],['HTTP_COOKIE'=>$baseCookie]);$headers=array_column($out->headers(),1,0);ck($out->status===204&&$out->body()===''&&str_contains($headers['Set-Cookie'],'Max-Age=900; Path=/; Secure; HttpOnly; SameSite=Strict')&&str_starts_with($headers['Set-Cookie'],SessionTransport::ADMIN.'='));ck(end($b->calls)===['elevate',$bd,'fixture-pass','012345','192.0.2.1']);
+$b->deny=true;ck($post('elevate',$credentials,$challenge['csrf'])->status===403);$b->deny=false;$b->throttle=true;ck($post('elevate',$credentials,$challenge['csrf'])->status===429);$b->throttle=false;
+$prices=$get('prices');$priceCsrf=json_decode($prices->body(),true)['csrf'];ck($prices->status===200&&end($b->calls)===['prices',$ad,$bd,null]);ck($get('prices/'.$id)->status===200&&end($b->calls)===['prices',$ad,$bd,$id]);
+$offers=$get('offers/'.$id);$offerCsrf=json_decode($offers->body(),true)['csrf'];ck($offers->status===200&&end($b->calls)===['offers',$ad,$bd,$id]&&$offerCsrf!==$priceCsrf);
+$create=['id'=>$id,'plan'=>'basic','baseMinor'=>100,'taxBps'=>0,'durationDays'=>30,'validFrom'=>$now,'validUntil'=>$now+1000,'addons'=>(object)[],'freeAllowed'=>false,'reason'=>'Nueva tarifa'];
+ck($post('create',$create,$priceCsrf)->status===200&&end($b->calls)===['create',$ad,$bd,$id,100,false,'Nueva tarifa']);
+$version='9007199254740993';$toggle=['id'=>$id,'version'=>$version,'expected'=>false,'enabled'=>true,'reason'=>'Activar tarifa'];ck($post('availability',$toggle,$priceCsrf)->status===200&&end($b->calls)[4]===$version);
+$c=['id'=>$coupon,'price'=>$id,'kind'=>'percent','value'=>5000,'expiresAt'=>$now+100,'maxUses'=>10,'reason'=>'Cupón de prueba'];ck($post('coupon-create',$c,$offerCsrf)->status===200&&end($b->calls)[6]===5000);
+$g=['id'=>$coupon,'price'=>$id,'validFrom'=>$now,'validUntil'=>$now+100,'maxGrants'=>10,'maxPerWorkspace'=>2,'reason'=>'Campaña'];ck($post('campaign-create',$g,$offerCsrf)->status===200&&end($b->calls)[5]===2);
+$ot=['kind'=>'coupon','price'=>$id,'id'=>$coupon,'version'=>$version,'expected'=>false,'enabled'=>true,'reason'=>'Activar oferta'];ck($post('offer-availability',$ot,$offerCsrf)->status===200&&end($b->calls)[6]===$version);
+$sw=['version'=>$version,'expected'=>false,'enabled'=>true,'reason'=>'Habilitar campaña'];ck($post('free-switch',$sw,$offerCsrf)->status===200&&end($b->calls)===['free',$ad,$bd,$version,false,true,'Habilitar campaña']);
+$before=count($b->calls);ck($post('free-switch',$sw,$priceCsrf)->status===403);ck($post('create',$create,$offerCsrf)->status===403);ck($post('availability',array_replace($toggle,['version'=>1]),$priceCsrf)->status===400);ck($post('coupon-create',array_replace($c,['value'=>10001]),$offerCsrf)->status===400);ck($post('campaign-create',array_replace($g,['maxPerWorkspace'=>11]),$offerCsrf)->status===400);
+ck($post('create',array_replace($create,['addons'=>[]]),$priceCsrf)->status===400);ck($post('free-switch','{"version":"1","expected":false,"enabled":true,"enabled":true,"reason":"dup"}',$offerCsrf)->status===400);
+ck($post('free-switch',$sw,$offerCsrf,['HTTP_ORIGIN'=>'https://evil.invalid'])->status===403);ck($post('free-switch',$sw,$offerCsrf,['HTTP_COOKIE'=>$both.'; '.SessionTransport::ADMIN.'='.$admin])->status===403);ck($get('prices',['HTTP_X_FORWARDED_HOST'=>'celebritte.com'])->status===400);ck($get('prices?x=1')->status===404);ck(count($b->calls)===$before);
+$q->allow=false;ck($get('prices')->status===429);ck($post('availability',$toggle,$priceCsrf)->status===429);$q->allow=true;$b->outcome='CONFLICT';ck($post('availability',$toggle,$priceCsrf)->status===409);$b->outcome='DENIED';ck($post('free-switch',$sw,$offerCsrf)->status===403);
+$logoutCsrf=json_decode($get('challenge')->body(),true)['logoutCsrf'];$out=$post('logout',(object)[],$logoutCsrf);$headers=array_column($out->headers(),1,0);ck($out->status===204&&str_starts_with($headers['Set-Cookie'],SessionTransport::ADMIN.'=; Max-Age=0')&&end($b->calls)===['logout',$ad,$bd]);
+$factoryCalls=0;$factory=function()use(&$factoryCalls,$router){$factoryCalls++;return $router;};$entry=function(bool $enabled,array $s)use($factory,$now):GuestEventResponse{$fp=fopen('php://temp','w+b');try{return AdminLabEntry::dispatch($enabled,$s,$fp,$now,$factory,static fn($name)=>'<body data-admin-lab=""></body>');}finally{fclose($fp);}};
+ck($entry(false,$base)->status===503&&$factoryCalls===0);$panel=array_replace($base,['REQUEST_URI'=>'/admin-panel-lab']);$out=$entry(true,$panel);ck($out->status===200&&str_contains($out->body(),'data-admin-lab="enabled"')&&$factoryCalls===0);ck($entry(true,array_replace($panel,['HTTP_COOKIE'=>'']))->status===403&&$factoryCalls===0);ck($entry(true,array_replace($base,['REQUEST_URI'=>'/admin-lab/prices']))->status===403&&$factoryCalls===0);ck($entry(true,$base)->status===200&&$factoryCalls===1);
+echo "$n admin HTTP and mount checks passed\n";
