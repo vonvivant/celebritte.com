@@ -16,11 +16,15 @@ parts.append("""const manifest={schemaVersion:1,designs:Object.fromEntries(desig
 console.log(JSON.stringify(manifest));console.log(JSON.stringify(designs.map(d=>fresh(d))));""")
 # Use stdin, not a large argv element: the complete vector factory can exceed OS argument limits.
 generated = subprocess.run(['node','-'],input='\n'.join(parts),text=True,encoding='utf-8',capture_output=True,check=True).stdout.splitlines()
-assert len(generated)==2
+if len(generated)!=2:
+    raise RuntimeError('Unexpected Studio factory output')
 manifest=json.loads(generated[0])
-assert len(manifest['designs'])==len(manifest['originals'])
-assert len({id_ for ids in manifest['originals'].values() for id_ in ids})==sum(map(len,manifest['originals'].values()))
-assert len(set(manifest['fonts']))==len(manifest['fonts'])
+if len(manifest['designs'])!=len(manifest['originals']):
+    raise RuntimeError('Studio design/original inventory mismatch')
+if len({id_ for ids in manifest['originals'].values() for id_ in ids})!=sum(map(len,manifest['originals'].values())):
+    raise RuntimeError('Duplicate Studio object identifiers')
+if len(set(manifest['fonts']))!=len(manifest['fonts']):
+    raise RuntimeError('Duplicate Studio font identifiers')
 parser=argparse.ArgumentParser()
 parser.add_argument('--write',action='store_true')
 parser.add_argument('--projects',action='store_true')
@@ -30,7 +34,8 @@ canonical=(generated[0]+'\n').encode('utf-8')
 if args.write:
     target.write_bytes(canonical)
 else:
-    assert target.read_bytes()==canonical, 'Studio manifest drift: review and run --write'
+    if target.read_bytes()!=canonical:
+        raise RuntimeError('Studio manifest drift: review and run --write')
 if args.projects:
     print(generated[1])
 else:
