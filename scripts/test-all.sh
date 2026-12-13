@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 export PHP_BIN="${PHP_BIN:-php}"
 # Python assertions are part of the test contract; never accept optimized runs.
 python3 -c 'import sys; sys.exit("Python optimization disables QA assertions") if sys.flags.optimize else None'
+python3 tests/qa_guards.py
 bash scripts/php-strict.sh scripts/check-php.php
 bash scripts/php-strict.sh scripts/preflight.php
 bash scripts/test.sh
