@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 command -v python3 >/dev/null
 command -v node >/dev/null
+python3 -c 'import sys; sys.exit("Python optimization disables QA assertions") if sys.flags.optimize else None'
 python3 - <<'PY'
 from pathlib import Path
 import re, subprocess, tempfile
