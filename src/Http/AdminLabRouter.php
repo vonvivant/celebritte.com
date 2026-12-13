@@ -1,0 +1,109 @@
+<?php
+declare(strict_types=1);
+namespace Celebritte\Http;
+
+use Celebritte\Admin\{PdoAdminAccess,PdoAdminPrices,AdminThrottle,AdminThrottled};
+use Celebritte\Billing\{PriceVersion,PriceQuote};
+use Celebritte\Security\SessionTransport;
+use Celebritte\Identity\Credentials;
+
+interface AdminLabBackend
+{
+    public function elevate(string $base,string $password,string $code,string $peer):?array;
+    public function revoke(string $admin,string $base):void;
+    public function prices(string $admin,string $base,?string $after):?array;
+    public function create(string $admin,string $base,PriceVersion $price,bool $freeAllowed,string $reason):array;
+    public function availability(string $admin,string $base,string $price,bool $expected,bool $enabled,string $reason):array;
+}
+final readonly class PdoAdminLabBackend implements AdminLabBackend
+{
+    public function __construct(private PdoAdminAccess $access,private PdoAdminPrices $catalog){}
+    public function elevate(string $base,string $password,string $code,string $peer):?array{return $this->access->elevate($base,$password,$code,$peer);}
+    public function revoke(string $admin,string $base):void{$this->access->revoke($admin,$base);}
+    public function prices(string $admin,string $base,?string $after):?array{return $this->catalog->list($admin,$base,$after);}
+    public function create(string $admin,string $base,PriceVersion $price,bool $freeAllowed,string $reason):array{return $this->catalog->create($admin,$base,$price,$freeAllowed,$reason);}
+    public function availability(string $admin,string $base,string $price,bool $expected,bool $enabled,string $reason):array{return $this->catalog->availability($admin,$base,$price,$expected,$enabled,$reason);}
+}
+
+/** Explicit private lab routes; no role assignment, secret enrollment, or production mounting. */
+final class AdminLabRouter
+{
+    public function __construct(private readonly AdminLabBackend $backend,private readonly SessionTransport $transport,private readonly AdminThrottle $quota){}
+    public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now):GuestEventResponse
+    {
+        try{
+            if(($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com')return GuestEventResponse::error(403);
+            foreach($server as $key=>$v)if(is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true)))return GuestEventResponse::error(400);
+            $uri=$server['REQUEST_URI']??null;
+            if(!is_string($uri)||!preg_match('~\A/admin-lab/(challenge|elevate|logout|prices(?:/([0-9a-f]{32}))?|create|availability)\z~D',$uri,$m))return GuestEventResponse::error(404);
+            $op=str_starts_with($m[1],'prices')?'prices':$m[1];$method=in_array($op,['challenge','prices'],true)?'GET':'POST';
+            if(($server['REQUEST_METHOD']??null)!==$method)return GuestEventResponse::error(405,$method);
+            $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
+            if(($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true)))return GuestEventResponse::error(403);
+            $cookie=$server['HTTP_COOKIE']??'';$peer=$server['REMOTE_ADDR']??null;
+            if(!is_string($cookie)||!is_string($peer)||@inet_pton($peer)===false)return GuestEventResponse::error(400);
+            $baseToken=SessionTransport::readCookie($cookie,SessionTransport::SESSION);
+            if($baseToken===null)return GuestEventResponse::error(403);
+            $adminToken=SessionTransport::readCookie($cookie,SessionTransport::ADMIN);
+            if(!in_array($op,['challenge','elevate'],true)&&$adminToken===null)return GuestEventResponse::error(403);
+            $base=Credentials::tokenDigest($baseToken);$admin=$adminToken===null?null:Credentials::tokenDigest($adminToken);
+            if(!is_resource($input)||get_resource_type($input)!=='stream'||$now<1||$now>253402300799)return GuestEventResponse::error(503);
+            if($method==='GET'){
+                $byte=@fread($input,1);if($byte===false||($byte===''&&!feof($input)))return GuestEventResponse::error(503);
+                if($byte!==''||!in_array($server['CONTENT_LENGTH']??'0',['','0'],true))return GuestEventResponse::error(400);
+                if(!$this->quota->allow('read',$peer,$base))return GuestEventResponse::error(429);
+                if($op==='challenge')return GuestEventResponse::project(['csrf'=>$this->transport->csrf(SessionTransport::SESSION,$baseToken,'admin_elevate',$now),'logoutCsrf'=>$adminToken===null?null:$this->transport->csrf(SessionTransport::ADMIN,$adminToken,'admin_logout',$now)]);
+                $result=$this->backend->prices($admin,$base,$m[2]??null);
+                if($result===null)return GuestEventResponse::error(403);
+                $result['csrf']=$this->transport->csrf(SessionTransport::ADMIN,$adminToken,'admin_prices_mutation',$now);
+                return GuestEventResponse::project($result);
+            }
+            $name=$op==='elevate'?SessionTransport::SESSION:SessionTransport::ADMIN;$binding=$op==='elevate'?$baseToken:$adminToken;
+            $action=match($op){'elevate'=>'admin_elevate','logout'=>'admin_logout',default=>'admin_prices_mutation'};
+            $csrf=$server['HTTP_X_CELEBRITTE_CSRF']??null;
+            if(!is_string($csrf)||!$this->transport->permits('POST',$origin,$site,$name,$binding,$action,$csrf,$now))return GuestEventResponse::error(403);
+            if(($server['CONTENT_TYPE']??null)!=='application/json')return GuestEventResponse::error(415);
+            $length=$server['CONTENT_LENGTH']??null;if($length===null)return GuestEventResponse::error(411);
+            if(!is_string($length)||!preg_match('/\A[1-9][0-9]{0,8}\z/D',$length))return GuestEventResponse::error(400);
+            if((int)$length>16384)return GuestEventResponse::error(413);
+            // Elevation uses a tighter quota before lookup and another per-account quota before password verification.
+            if($op!=='elevate'&&!$this->quota->allow('write',$peer,$base))return GuestEventResponse::error(429);
+            $body=@stream_get_contents($input,16385);if($body===false)return GuestEventResponse::error(503);
+            if(strlen($body)>16384)return GuestEventResponse::error(413);if(strlen($body)!==(int)$length)return GuestEventResponse::error(400);
+            try{
+                $v=json_decode($body,false,8,JSON_THROW_ON_ERROR);
+                if(!$v instanceof \stdClass||$body!==json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_LINE_TERMINATORS))return GuestEventResponse::error(400);
+                $keys=array_keys(get_object_vars($v));
+                if($op==='elevate'){
+                    if($keys!==['password','code']||!is_string($v->password)||strlen($v->password)<1||strlen($v->password)>1024||!is_string($v->code)||!preg_match('/\A[0-9]{6}\z/D',$v->code))return GuestEventResponse::error(400);
+                    $result=$this->backend->elevate($base,$v->password,$v->code,$peer);
+                    if($result===null)return GuestEventResponse::error(403);
+                    $ttl=($result['expiresAt']??0)-$now;
+                    if(!is_int($ttl)||$ttl<1||$ttl>900||!is_string($result['token']??null))return GuestEventResponse::error(503);
+                    return GuestEventResponse::redeemed(SessionTransport::cookie(SessionTransport::ADMIN,$result['token'],$ttl));
+                }
+                if($op==='logout'){
+                    if($keys!==[])return GuestEventResponse::error(400);
+                    $this->backend->revoke($admin,$base);
+                    return GuestEventResponse::redeemed(SessionTransport::clear(SessionTransport::ADMIN));
+                }
+                if($op==='create'){
+                    if($keys!==['id','plan','baseMinor','taxBps','durationDays','validFrom','validUntil','addons','freeAllowed','reason']||!is_string($v->id)||!is_string($v->plan)||!is_int($v->baseMinor)||!is_int($v->taxBps)||!is_int($v->durationDays)||!is_int($v->validFrom)||!is_int($v->validUntil)||!$v->addons instanceof \stdClass||!is_bool($v->freeAllowed)||!is_string($v->reason))return GuestEventResponse::error(400);
+                    $addons=[];
+                    foreach(get_object_vars($v->addons) as $code=>$terms){
+                        if(!$terms instanceof \stdClass||array_keys(get_object_vars($terms))!==['minor','max'])return GuestEventResponse::error(400);
+                        $addons[$code]=get_object_vars($terms);
+                    }
+                    $price=new PriceVersion($v->id,$v->plan,'AR','ARS',$v->baseMinor,$v->taxBps,$v->durationDays,$v->validFrom,$v->validUntil,$addons);
+                    $result=$this->backend->create($admin,$base,$price,$v->freeAllowed,$v->reason);
+                }else{
+                    if($keys!==['id','expected','enabled','reason']||!is_string($v->id)||!is_bool($v->expected)||!is_bool($v->enabled)||!is_string($v->reason))return GuestEventResponse::error(400);
+                    PriceQuote::identifier($v->id);
+                    $result=$this->backend->availability($admin,$base,$v->id,$v->expected,$v->enabled,$v->reason);
+                }
+            }catch(\InvalidArgumentException|\JsonException){return GuestEventResponse::error(400);}
+            if(in_array($result['result']??null,['CREATED','SAVED','UNCHANGED'],true))return GuestEventResponse::project($result);
+            return match($result['result']??null){'DENIED'=>GuestEventResponse::error(403),'NOT_FOUND'=>GuestEventResponse::error(404),'CONFLICT','EXPIRED','OVERLAP'=>GuestEventResponse::error(409),default=>GuestEventResponse::error(503)};
+        }catch(AdminThrottled){return GuestEventResponse::error(429);}catch(\Throwable){return GuestEventResponse::error(503);}
+    }
+}
