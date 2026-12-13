@@ -2,6 +2,10 @@
 # Separate Studio runner: fail on missing prerequisites, never silently skip.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--browser" ) ]]; then
+  echo 'Usage: scripts/test-studio.sh [--browser]' >&2
+  exit 2
+fi
 command -v python3 >/dev/null
 command -v node >/dev/null
 python3 -c 'import sys; sys.exit("Python optimization disables QA assertions") if sys.flags.optimize else None'
