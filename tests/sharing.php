@@ -53,7 +53,8 @@ denyShare(fn()=>InvitationCard::print($private,$encoder),LogicException::class);
 $bad=new class implements QrPngEncoder { public function encode(string $url): string { return '<svg onload="evil"/>'; } };
 denyShare(fn()=>InvitationCard::print($m,$bad),RuntimeException::class);
 denyShare(fn()=>(new LocalQrEncoder())->encode('https://evil.example/abc/def'),InvalidArgumentException::class);
-if (!extension_loaded('gd') || !class_exists(\Endroid\QrCode\QrCode::class)) { denyShare(fn()=>(new LocalQrEncoder())->encode($url),RuntimeException::class); }
+$local=new LocalQrEncoder();$actual=$local->encode($url);$actualInfo=getimagesizefromstring($actual);checkShare($actualInfo!==false&&$actualInfo[2]===IMAGETYPE_PNG&&$actualInfo[0]===$actualInfo[1]&&$actualInfo[0]>=444&&$actualInfo[0]<=684);checkShare($actual===$local->encode($url));checkShare(str_contains(InvitationCard::print($m,$local),base64_encode($actual)));
+foreach (['https://celebritte.com/admin/boda','https://celebritte.com/valentina/a--b','https://celebritte.com/valentina/boda?token=x'] as $invalidQr) denyShare(fn()=>$local->encode($invalidQr),InvalidArgumentException::class);
 $start=new DateTimeImmutable('2027-05-15T19:00:00-03:00'); $end=$start->modify('+4 hours'); $updated=$start->modify('-1 day');
 $calendar=new CalendarInvitation($m,$id,$start,$end,$updated,2);
 $ics=$calendar->ics(); checkShare(str_contains($ics,"DTSTART:20270515T220000Z\r\nDTEND:20270516T020000Z"));
