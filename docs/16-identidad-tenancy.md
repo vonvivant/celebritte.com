@@ -214,3 +214,8 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 
 Rutas de control reservadas para nuevas altas: organizer, organizer-lab, owner-events, owner-events-lab. Auditar perfiles existentes antes de activar dispatcher. El CRUD de borradores usa el esquema 001 sin DDL nuevo, siempre bajo autorización server-side. [77](77-eventos-propios.md).
+
+
+## Identidad federada: autoridades y token
+
+Se añaden autoridades Google y Microsoft configurado por tenant GUID (incluye consumers); URLs HTTPS fijas, PKCE S256, nonce y state aleatorios, scope openid/email, sin offline_access. Verificador RS256 con clave RSA de JWKS confiable, kid sin ambigüedad, issuer y tenant/issuer de clave, audience/azp, exp/iat/nbf, nonce y c_hash/at_hash cuando presentes. Identidad canónica issuer+subject; email sólo pista salvo Google Gmail/Workspace autoritativo verificado, nunca enlaza por correo. Referencias: https://developers.google.com/identity/openid-connect/openid-connect ; https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow ; https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens . Pendientes transporte, persistencia state, alta/linking, HTTP y pruebas. Sin activación de proveedor ni cierre DT-019.
