@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach(['Billing/PriceQuote','Billing/PaymentReconciliation','Billing/MercadoPago','Billing/MercadoPagoInbox','Security/AuthThrottle','Http/MercadoPagoWebhookRouter'] as $file)require __DIR__.'/../src/'.$file.'.php';
+foreach(['Billing/PriceQuote','Billing/PaymentReconciliation','Billing/MercadoPago','Billing/MercadoPagoInbox','Security/AuthThrottle','Security/FixedWindow','Http/MercadoPagoWebhookRouter'] as $file)require __DIR__.'/../src/'.$file.'.php';
 use Celebritte\Billing\{MercadoPagoInbox,MercadoPagoReconcileTarget,MercadoPagoInboxWorker,MercadoPagoTransport,MercadoPago,MercadoPagoWebhook,VerifiedPayment};
 use Celebritte\Http\MercadoPagoWebhookRouter;
 use Celebritte\Security\RateLimitStore;
@@ -10,7 +10,10 @@ final class InboxFixture implements MercadoPagoInbox {
  public function claim():?array{return $this->job;}
  public function complete(string $key,int $attempt,string $outcome):bool{$this->calls[]=[$key,$attempt,$outcome];return !$this->stale;}
 }
-final class HookQuota implements RateLimitStore {public bool $allow=true;public function consume(array $rules):bool{return $this->allow;}}
+final class HookQuota implements RateLimitStore {
+ public bool $allow=true;private array $state=['last'=>0,'buckets'=>[]];
+ public function consume(array $rules):bool{if(!$this->allow)return false;[$this->state,$allowed]=\Celebritte\Security\FixedWindow::charge($this->state,$rules,1800000000);return $allowed;}
+}
 final class LookupFixture implements MercadoPagoTransport {
  public bool $fail=false;public int $calls=0;
  public function request(string $method,string $path,?string $body=null):array{$this->calls++;if($this->fail)throw new RuntimeException('timeout');if($method!=='GET'||$body!==null||$path!=='/v1/payments/123')throw new LogicException('Unexpected I/O');return ['id'=>123,'collector_id'=>456,'external_reference'=>str_repeat('a',32),'currency_id'=>'ARS','live_mode'=>false,'transaction_amount'=>10,'transaction_amount_refunded'=>0,'status'=>'approved','date_last_updated'=>'2027-01-01T00:00:00Z'];}

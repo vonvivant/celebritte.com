@@ -32,7 +32,7 @@ final class MercadoPagoWebhookRouter
             if(!is_array($json)||($json['type']??null)!=='payment'||!is_array($json['data']??null))return 400;
             $bodyId=$json['data']['id']??null;if((!is_int($bodyId)&&!is_string($bodyId))||(string)$bodyId!==$id)return 400;
             $hash=fn(string $scope,string $value)=>hash_hmac('sha256',"mp-hook-v1\0".$scope."\0".$value,$this->quotaKey);
-            if(!$this->quota->consume([[$hash('global','all'),300,60],[$hash('peer',$ip),120,60]]))return 429;
+            if(!$this->quota->consume([[$hash('global','all'),120,60],[$hash('peer',$ip),60,60]]))return 429;
             return $this->inbox->accept($request,$id)?200:409;
         }catch(\Throwable){return 503;}
     }

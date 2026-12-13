@@ -7,9 +7,11 @@ final class SessionTransport
 {
     private const ORIGIN = 'https://celebritte.com';
     public const SESSION = '__Host-celebritte_session';
+    public const ADMIN = '__Host-celebritte_admin';
     public const PREAUTH = '__Host-celebritte_preauth';
     private const PREAUTH_ACTIONS = ['login','register','verify_issue','verify_consume','reset_request','reset_consume'];
-    private const SESSION_ACTIONS = ['logout','organizer_rsvp_update','organizer_content_update','owner_event_mutation','owner_guest_mutation','owner_studio_mutation','owner_publication_mutation','owner_billing_mutation'];
+    private const SESSION_ACTIONS = ['logout','organizer_rsvp_update','organizer_content_update','owner_event_mutation','owner_guest_mutation','owner_studio_mutation','owner_publication_mutation','owner_billing_mutation','admin_elevate'];
+    private const ADMIN_ACTIONS=['admin_prices_mutation','admin_logout'];
     private const CSRF_TTL = 600;
 
     public function __construct(#[\SensitiveParameter] private readonly string $key)
@@ -25,21 +27,21 @@ final class SessionTransport
     /** Values for separate Set-Cookie headers. Emit only over verified canonical HTTPS. */
     public static function cookie(string $name, #[\SensitiveParameter] string $value, int $maxAge): string
     {
-        $limit = match($name) { self::SESSION=>43200, self::PREAUTH=>600, default=>throw new \InvalidArgumentException('Unknown cookie') };
+        $limit = match($name) { self::SESSION=>43200, self::ADMIN=>900, self::PREAUTH=>600, default=>throw new \InvalidArgumentException('Unknown cookie') };
         if (!self::validBinding($value) || $maxAge<1 || $maxAge>$limit) { throw new \InvalidArgumentException('Invalid cookie'); }
         return $name.'='.$value.'; Max-Age='.$maxAge.'; Path=/; Secure; HttpOnly; SameSite='.($name===self::SESSION?'Lax':'Strict');
     }
 
     public static function clear(string $name): string
     {
-        if (!in_array($name,[self::SESSION,self::PREAUTH],true)) { throw new \InvalidArgumentException('Unknown cookie'); }
+        if (!in_array($name,[self::SESSION,self::PREAUTH,self::ADMIN],true)) { throw new \InvalidArgumentException('Unknown cookie'); }
         return $name.'=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/; Secure; HttpOnly; SameSite='.($name===self::SESSION?'Lax':'Strict');
     }
 
     /** Read raw Cookie header to reject duplicates, rather than rely on PHP's collapsed cookie map. */
     public static function readCookie(#[\SensitiveParameter] string $header,string $name): ?string
     {
-        if (!in_array($name,[self::SESSION,self::PREAUTH],true)) { throw new \InvalidArgumentException('Unknown cookie'); }
+        if (!in_array($name,[self::SESSION,self::PREAUTH,self::ADMIN],true)) { throw new \InvalidArgumentException('Unknown cookie'); }
         if (strlen($header)>8192 || preg_match('/[\x00-\x1f\x7f]/',$header)===1) { return null; }
         $found=null;
         foreach (explode(';',$header) as $part) {
@@ -80,6 +82,6 @@ final class SessionTransport
     private static function validBinding(#[\SensitiveParameter] string $value): bool { return preg_match('/\A[0-9a-f]{64}\z/D',$value)===1; }
     private static function validScope(string $name,string $action): bool
     {
-        return match($name) { self::PREAUTH=>in_array($action,self::PREAUTH_ACTIONS,true), self::SESSION=>in_array($action,self::SESSION_ACTIONS,true), default=>in_array($action,['guest_rsvp_update','guest_inbox_submit'],true) && preg_match('/\A__Host-celebritte_guest_[0-9a-f]{32}\z/D',$name)===1 };
+        return match($name) { self::PREAUTH=>in_array($action,self::PREAUTH_ACTIONS,true), self::SESSION=>in_array($action,self::SESSION_ACTIONS,true), self::ADMIN=>in_array($action,self::ADMIN_ACTIONS,true), default=>in_array($action,['guest_rsvp_update','guest_inbox_submit'],true) && preg_match('/\A__Host-celebritte_guest_[0-9a-f]{32}\z/D',$name)===1 };
     }
 }

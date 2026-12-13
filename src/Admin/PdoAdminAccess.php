@@ -7,22 +7,25 @@ use Celebritte\Identity\Credentials;
 /** Administrative authentication is additional to a live customer session, never a workspace privilege. */
 final class PdoAdminAccess
 {
-    public function __construct(private readonly \PDO $pdo,private readonly AdminSeedVault $vault)
+    public function __construct(private readonly \PDO $pdo,private readonly AdminSeedVault $vault,private readonly AdminThrottle $quota)
     {
         if($pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql'||$pdo->getAttribute(\PDO::ATTR_ERRMODE)!==\PDO::ERRMODE_EXCEPTION||$pdo->getAttribute(\PDO::ATTR_EMULATE_PREPARES)||$pdo->getAttribute(\PDO::ATTR_PERSISTENT))throw new \InvalidArgumentException('Dedicated native PDO required');
     }
-    /** Caller must enforce separate global/peer/account quotas before invoking this method. */
-    public function elevate(#[\SensitiveParameter] string $base,#[\SensitiveParameter] string $password,#[\SensitiveParameter] string $code):?array
+    /** Separate global/peer/session and account quotas precede password and MFA checks. */
+    public function elevate(#[\SensitiveParameter] string $base,#[\SensitiveParameter] string $password,#[\SensitiveParameter] string $code,string $peer):?array
     {
         if(strlen($base)!==32||strlen($password)<1||strlen($password)>1024||!preg_match('/\A[0-9]{6}\z/D',$code))return null;
+        if(!$this->quota->allow('elevate',$peer,$base))throw new AdminThrottled('Administrative quota exhausted');
         $this->independent();
         // Expensive password check outside a transaction. Recheck the identical hash under lock.
-        $candidate=$this->q("SELECT u.password_hash FROM sessions s JOIN users u ON u.id=s.user_id JOIN admin_principals a ON a.user_id=u.id WHERE s.token_digest=? AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND a.enabled=1",[$base])->fetchColumn();
-        if(!is_string($candidate)||!Credentials::verifyPassword($password,$candidate))return null;
+        $candidate=$this->q("SELECT u.id,u.password_hash FROM sessions s JOIN users u ON u.id=s.user_id JOIN admin_principals a ON a.user_id=u.id WHERE s.token_digest=? AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND a.enabled=1",[$base])->fetch(\PDO::FETCH_ASSOC);
+        if($candidate===false)return null;
+        self::user($candidate['id']);if(!$this->quota->account($candidate['id']))throw new AdminThrottled('Administrative quota exhausted');
+        if(!is_string($candidate['password_hash'])||!Credentials::verifyPassword($password,$candidate['password_hash']))return null;
         try{
             $this->begin();
-            $row=$this->q("SELECT u.id,u.password_hash,a.role,a.seed_envelope,a.last_counter,a.generation,UNIX_TIMESTAMP(s.expires_at) AS base_expiry FROM sessions s JOIN users u ON u.id=s.user_id JOIN admin_principals a ON a.user_id=u.id WHERE s.token_digest=? AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND a.enabled=1 FOR UPDATE",[$base])->fetch(\PDO::FETCH_ASSOC);
-            if($row===false||!is_string($row['password_hash'])||!hash_equals($candidate,$row['password_hash']))return $this->finish(null);
+            $row=$this->q("SELECT u.id,u.password_hash,a.role,a.seed_envelope,a.last_counter,a.generation,FLOOR(UNIX_TIMESTAMP(s.expires_at)) AS base_expiry FROM sessions s JOIN users u ON u.id=s.user_id JOIN admin_principals a ON a.user_id=u.id WHERE s.token_digest=? AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND a.enabled=1 FOR UPDATE",[$base])->fetch(\PDO::FETCH_ASSOC);
+            if($row===false||!is_string($row['password_hash'])||$candidate['id']!==$row['id']||!hash_equals($candidate['password_hash'],$row['password_hash']))return $this->finish(null);
             $user=self::user($row['id']);$generation=self::number($row['generation'],1,999999999999999999);
             if(!in_array($row['role'],AdminPolicy::ROLES,true))throw new \RuntimeException('Invalid role');
             $last=self::number($row['last_counter'],-1,8446743359);

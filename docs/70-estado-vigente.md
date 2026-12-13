@@ -412,3 +412,8 @@ Matriz de siete roles globales separada de OWNER de workspace; permisos conocido
 ## Elevación administrativa y escritura versionada de precios
 
 PdoAdminAccess exige sesión base vigente, password actual y TOTP, revalida hash/rol/semilla bajo lock, consume contador y emite bearer administrativo independiente (sólo digest persistido, máximo 15 min y no más que la sesión base). Sustituye sesiones admin previas; cada operación verifica vínculo a base, generación y estado actual bajo lock; escritura requiere MFA de menos de cinco minutos. Auditoría transaccional, sin credenciales. PdoAdminPrices crea versión AR/ARS deshabilitada con adicionales y motivo, lista por cursor y cambia sólo disponibilidad CAS con bloqueo singleton 014 y rechazo de vigencias solapadas. No modifica términos históricos, derechos ni órdenes. Sin panel HTTP, cuota de elevación, aprovisionamiento, pruebas integradas ni aceptación SQL todavía; no habilitar. Borradores 013/014 no aplicados, DT-003/009 abiertas.
+
+
+### Integración de límites y transporte de administración
+
+Cuotas global/IP/sesión y cuenta antes de password/TOTP, namespace dedicado; cookie __Host-celebritte_admin Strict independiente, máximo 900 s, CSRF de elevación distinto de operaciones admin. Se corrige el uso de UNIX_TIMESTAMP(DATETIME(6)) a FLOOR para evitar decimales del driver. Además se corrige cuota webhook Mercado Pago 300/min incompatible con FixedWindow (máximo 120); queda 120 global/60 por IP y la regresión consume el motor real en memoria. No se montan rutas ni se aplican migraciones. Pruebas nuevas/actualizadas aún pendientes de ejecución.
