@@ -1,0 +1,46 @@
+<?php
+declare(strict_types=1);
+namespace Celebritte\Publication;
+
+use Celebritte\Sharing\ShareMetadata;
+use Celebritte\Studio\StudioPng;
+
+/** Accessible server-rendered public invitation; full authored vector art remains in the interactive view. */
+final class PublicEventHtml
+{
+    public static function render(ShareMetadata $meta,array $project,string $workspace,string $event): string
+    {
+        if (!$meta->publicEvent||$meta->indexable||!preg_match('/\A[0-9a-f]{32}\z/D',$workspace)||!preg_match('/\A[0-9a-f]{32}\z/D',$event)) throw new \InvalidArgumentException('Invalid public laboratory page');
+        $e=ShareMetadata::escape(...);$locale=$meta->locale;
+        if (!in_array($locale,['es','en','pt'],true)) throw new \InvalidArgumentException('Invalid page locale');
+        $labels=match($locale){'en'=>['Open interactive invitation','Cover photograph','Section photograph'],'pt'=>['Abrir convite interativo','Foto de capa','Foto da seção'],default=>['Abrir invitación interactiva','Fotografía de portada','Fotografía de sección']};
+        $color=[];foreach (['bg','ink','accent','paper'] as $key) {
+            if (!is_string($project[$key]??null)||!preg_match('/\A#[0-9a-fA-F]{6}\z/D',$project[$key])) throw new \InvalidArgumentException('Invalid invitation palette');
+            $color[$key]=$project[$key];
+        }
+        $text=static function(array $p,string $key,int $max)use($e):string {
+            $v=$p[$key]??null;if (!is_string($v)||strlen($v)>$max*4||preg_match('//u',$v)!==1||str_contains($v,"\0")) throw new \InvalidArgumentException('Invalid invitation text');return $e($v);
+        };
+        $blocks=$project['blocks']??null;if (!is_array($blocks)||!array_is_list($blocks)||count($blocks)>16) throw new \InvalidArgumentException('Invalid invitation sections');
+        $media=$project['media']??null;$images=array_fill(0,count($blocks),'');$cover='';$pixels=0;
+        if ($media!==null) {
+            if (!is_array($media)||!is_array($media['blocks']??null)||!array_is_list($media['blocks'])||count($media['blocks'])!==count($blocks)) throw new \InvalidArgumentException('Invalid invitation media');
+            $cover=$media['image']??null;$images=$media['blocks'];
+        }
+        $photo=static function(mixed $v,string $alt)use(&$pixels,$e):string {
+            $image=StudioPng::inspect($v);$pixels+=$image['pixels'];
+            if ($pixels>StudioPng::MAX_PROJECT_PIXELS) throw new \InvalidArgumentException('Image budget exceeded');
+            return $image['value']===''?'':'<img src="'.$e($image['value']).'" alt="'.$e($alt).'" loading="lazy" decoding="async">';
+        };
+        $body='<header><p class="eyebrow">'.$text($project,'kicker',120).'</p><h1>'.$text($project,'title',120).'</h1><p>'.$text($project,'intro',1200).'</p><p>'.$text($project,'date',120).' · '.$text($project,'place',120).'</p>'.$photo($cover,$labels[1]).'</header>';
+        foreach ($blocks as $i=>$block) {
+            if (!is_array($block)) throw new \InvalidArgumentException('Invalid section');
+            $body.='<section><h2>'.$text($block,'title',120).'</h2><p>'.$text($block,'body',1200).'</p>'.$photo($images[$i],$labels[2]).'</section>';
+        }
+        $link='/guest-view-lab/'.$workspace.'/'.$event;
+        $css='*{box-sizing:border-box}body{margin:0;background:'.$color['bg'].';color:'.$color['ink'].';font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px}header,section{padding:clamp(20px,5vw,48px);margin:16px 0;background:'.$color['paper'].';border:1px solid '.$color['accent'].';border-radius:12px;overflow-wrap:anywhere}header{text-align:center}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:clamp(2rem,8vw,4rem)}p{white-space:pre-wrap}img{display:block;max-width:100%;height:auto;margin:20px auto;border-radius:8px}a{display:inline-block;padding:12px 20px;border:1px solid currentColor;border-radius:8px;color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.eyebrow{letter-spacing:.1em;text-transform:uppercase}footer{text-align:center;padding:20px}';
+        $html='<!doctype html><html lang="'.$e($locale).'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'.$meta->head().'<style>'.$css.'</style></head><body><main>'.$body.'<footer><a href="'.$e($link).'">'.$e($labels[0]).'</a><p>Celebritte</p></footer></main></body></html>';
+        if (strlen($html)>4194304) throw new \RuntimeException('Invitation HTML exceeds budget');
+        return $html;
+    }
+}

@@ -23,7 +23,7 @@ final readonly class PdoGuestEventBackend implements GuestEventBackend
 /** Lab response for JSON or fixed trusted page shells. Never log body or Set-Cookie. */
 final readonly class GuestEventResponse
 {
-    private function __construct(public int $status,#[\SensitiveParameter] private string $payload='',#[\SensitiveParameter] private ?string $cookie=null,private ?string $allow=null,private bool $html=false,private bool $studio=false) {}
+    private function __construct(public int $status,#[\SensitiveParameter] private string $payload='',#[\SensitiveParameter] private ?string $cookie=null,private ?string $allow=null,private bool $html=false,private bool $studio=false,private bool $static=false) {}
     public static function error(int $status,?string $allow=null): self {return new self($status,'',null,$allow);}
     public static function redeemed(#[\SensitiveParameter] string $cookie): self {return new self(204,'',$cookie);}
     public static function project(#[\SensitiveParameter] array $data): self
@@ -37,10 +37,15 @@ final readonly class GuestEventResponse
         if ($html===''||strlen($html)>524288) throw new \RuntimeException('Page exceeds budget');
         return new self(200,$html,null,null,true,$studio);
     }
+    public static function publicPage(string $html): self
+    {
+        if ($html===''||strlen($html)>4194304) throw new \RuntimeException('Public page exceeds budget');
+        return new self(200,$html,null,null,true,true,true);
+    }
     public function body(): string {return $this->payload;}
     public function headers(): array
     {
-        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"],['Content-Type',$this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8'],['Content-Length',(string)strlen($this->payload)]];
+        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'")],['Content-Type',$this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8'],['Content-Length',(string)strlen($this->payload)]];
         if ($this->cookie!==null) $h[]=['Set-Cookie',$this->cookie];if ($this->allow!==null) $h[]=['Allow',$this->allow];return $h;
     }
     public function __debugInfo(): array {return ['status'=>$this->status,'response'=>'[redacted]'];}

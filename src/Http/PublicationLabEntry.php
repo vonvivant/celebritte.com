@@ -17,14 +17,15 @@ final class PublicationLabEntry
             $uri=$server['REQUEST_URI']??null;$method=$server['REQUEST_METHOD']??null;
             if (!is_string($uri)) return GuestEventResponse::error(404);
             $page=preg_match('~\A/(guest-view-lab|owner-publication-panel-lab|owner-studio-lab)/[0-9a-f]{32}/[0-9a-f]{32}\z~D',$uri,$p)===1;
-            $guest=!$page&&preg_match('~\A/guest-event-lab/[0-9a-f]{32}/[0-9a-f]{32}(/redeem|/leave|/rsvp|/details|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$g)===1;
-            $owner=!$page&&!$guest&&preg_match('~\A/owner-publication-lab/[0-9a-f]{32}/[0-9a-f]{32}/(grants|draft|history|restore|issue|revoke|publish|unpublish)\z~D',$uri,$o)===1;
-            if (!$page&&!$guest&&!$owner) return GuestEventResponse::error(404);
-            $allowed=$page?['GET']:($guest?(in_array($g[1]??null,['/rsvp','/inbox'],true)?['GET','POST']:(isset($g[2])||($g[1]??null)==='/details'?['GET']:(isset($g[1])?['POST']:['GET']))):match($o[1]){'grants','history'=>['GET'],'draft'=>['GET','POST'],default=>['POST']});
+            $public=!$page&&preg_match('~\A/public-event-lab/[a-z0-9-]{3,30}/[a-z0-9-]{1,80}\z~D',$uri)===1;
+            $guest=!$page&&!$public&&preg_match('~\A/guest-event-lab/[0-9a-f]{32}/[0-9a-f]{32}(/redeem|/leave|/rsvp|/details|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$g)===1;
+            $owner=!$page&&!$public&&!$guest&&preg_match('~\A/owner-publication-lab/[0-9a-f]{32}/[0-9a-f]{32}/(grants|draft|history|restore|issue|revoke|publish|unpublish)\z~D',$uri,$o)===1;
+            if (!$page&&!$public&&!$guest&&!$owner) return GuestEventResponse::error(404);
+            $allowed=($page||$public)?['GET']:($guest?(in_array($g[1]??null,['/rsvp','/inbox'],true)?['GET','POST']:(isset($g[2])||($g[1]??null)==='/details'?['GET']:(isset($g[1])?['POST']:['GET']))):match($o[1]){'grants','history'=>['GET'],'draft'=>['GET','POST'],default=>['POST']});
             if (!in_array($method,$allowed,true)) return GuestEventResponse::error(405,implode(', ',$allowed));
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             // Page shells are safe to navigate from a message or another site; only API reads/mutations enforce same-origin metadata.
-            if (!$page&&(($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com'))) return GuestEventResponse::error(403);
+            if (!$page&&!$public&&(($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com'))) return GuestEventResponse::error(403);
             $peer=$server['REMOTE_ADDR']??null;if (!is_string($peer)||@inet_pton($peer)===false) return GuestEventResponse::error(400);
             if (!is_resource($input)||get_resource_type($input)!=='stream'||$now<1||$now>253402300799) return GuestEventResponse::error(503);
             if ($owner||($page&&$p[1]!=='guest-view-lab')) {
@@ -46,6 +47,7 @@ final class PublicationLabEntry
                 return GuestEventResponse::page(str_replace('data-lab-path=""','data-lab-path="'.$uri.'"',$html),$studio||$p[1]==='guest-view-lab');
             }
             $routes=$factory();if (!$routes instanceof PublicationLabRoutes) return GuestEventResponse::error(503);
+            if ($public) return $routes->public?->route($server,$input)??GuestEventResponse::error(404);
             return ($guest?$routes->guest:$routes->owner)->route($server,$input,$now);
         } catch (\Throwable) {return GuestEventResponse::error(503);}
     }
