@@ -30,7 +30,7 @@ final class PublicEventRouter
             // All representations share the same fresh public snapshot, never the draft or a guest grant.
             if (!$meta instanceof ShareMetadata||!$meta->publicEvent||$meta->indexable||$meta->url!==$canonical) return GuestEventResponse::error(503);
             if (($p[3]??null)==='qr.png') return GuestEventResponse::publicQr((new LocalQrEncoder())->encode($canonical));
-            if (isset($p[4])) return GuestEventResponse::publicPage(PublicCardDocument::render($meta,$p[4]));
+            if (isset($p[4])) return GuestEventResponse::publicPage(PublicCardDocument::render($meta,$p[4],$out['project']));
             return GuestEventResponse::publicPage(PublicEventHtml::render($meta,$out['project'],$out['workspace'],$out['event']));
         } catch (\Throwable) {return GuestEventResponse::error(503);}
     }

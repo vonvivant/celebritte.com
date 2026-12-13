@@ -7,12 +7,12 @@ final class PublicCardDocument
 {
     public const FORMATS=['digital-portrait','digital-square','print-landscape','print-portrait','print-postcard'];
 
-    public static function render(ShareMetadata $meta,string $format):string
+    public static function render(ShareMetadata $meta,string $format,array $project):string
     {
         if (!$meta->publicEvent||$meta->indexable||!in_array($format,self::FORMATS,true)) throw new \InvalidArgumentException('Invalid laboratory card');
         PublicEventUrl::validate($meta->url);
-        $print=str_starts_with($format,'print-');
-        $fragment=$print?InvitationCard::print($meta,new LocalQrEncoder(),substr($format,6)):InvitationCard::digital($meta,substr($format,8));
+        $theme=PublishedCardTheme::fromProjection($project);$print=str_starts_with($format,'print-');
+        $fragment=$print?InvitationCard::print($meta,new LocalQrEncoder(),substr($format,6),$theme):InvitationCard::digital($meta,substr($format,8),$theme);
         $notice=match($meta->locale){
             'en'=>'Laboratory preview. The canonical invitation URL is not active in this release.',
             'pt'=>'Prévia de laboratório. O endereço canônico do convite não está ativo nesta versão.',
