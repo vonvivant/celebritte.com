@@ -29,3 +29,8 @@ Recuperación de evento archivado privado: POST op=restore, versión CAS y sin c
 
 
 Evidencia posterior: suite owner_events.php ejecutada localmente sobre las clases exactas verificadas por hashes 10f7dc9057861675a869010c9930750fd16c8c89 y d3e2a8399b0568660ae4a5d225b8686f1649db6b. La primera ejecución detectó un fixture de ausencia que esperaba DRAFT en vez de ARCHIVED; se corrigió, se reejecutó con PHP 8.4.24 E_ALL y pasaron 58 comprobaciones, más lint. PDO simulado, no motor real, HTTP ni navegador. Suite corregida a6010e0d8da9880c5c1823fabb5260a517cd3126.
+
+
+## Incremento: filtros de eventos propios
+
+Mis eventos: búsqueda por nombre/slug sin distinguir mayúsculas ni acentos, filtro de ciclo de vida combinado, contador y limpieza. Oculta tarjetas sin recrear formularios, preserva cambios sin guardar durante filtrado; no persistir filtros ni llamar a red. Revocación limpia filtros y DOM. 10 comprobaciones V8 sobre helpers exactos y compilación JS completa; prueba Chromium ampliada no ejecutada.

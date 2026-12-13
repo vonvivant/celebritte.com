@@ -34,6 +34,16 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Guardar borrador').click()
     page.get_by_text('Borrador guardado.',exact=True).wait_for()
     assert page.get_by_role('heading',name='Mi celebración').is_visible()
+    page.get_by_label('Nombre del borrador').fill('Sin guardar')
+    page.get_by_role('searchbox',name='Buscar eventos').fill('NO-COINCIDE')
+    assert page.locator('#no-matches').is_visible() and page.locator('#events .event').is_hidden()
+    page.get_by_role('searchbox',name='Buscar eventos').fill('CELEBRACION')
+    assert page.get_by_label('Nombre del borrador').input_value()=='Sin guardar'
+    page.get_by_label('Estado del evento').select_option('ARCHIVED')
+    assert page.locator('#events .event').is_hidden()
+    page.get_by_role('button',name='Limpiar filtros').click()
+    assert page.get_by_label('Nombre del borrador').input_value()=='Sin guardar'
+    page.get_by_label('Nombre del borrador').fill('Mi celebración')
     page.evaluate("rows[0].version='9007199254740993'")
     page.get_by_role('button',name='Guardar borrador').click()
     page.get_by_text('Los datos cambiaron o se alcanzó un límite. Revisá los eventos actualizados.').wait_for()

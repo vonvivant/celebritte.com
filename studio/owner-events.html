@@ -6,14 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Celebritte | Mis eventos</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f3ee;color:#29262b;font:15px/1.5 system-ui,sans-serif}header{background:#302932;color:#fff;padding:20px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header strong{font:28px Georgia,serif}header span{font-size:12px;color:#e3d1c2}main{max-width:1080px;margin:auto;padding:32px 20px}h1{font:36px Georgia,serif;margin:0 0 8px}h2{font:24px Georgia,serif;margin:0 0 12px}p{margin:0 0 14px}.muted{color:#6c626a;font-size:13px}.panel{background:white;border:1px solid #dfd7d0;border-radius:12px;padding:20px;margin:16px 0}fieldset{border:0;padding:0;margin:0;min-width:0}label{display:block;font-size:13px;font-weight:600;margin:8px 0}input{display:block;width:100%;min-width:0;margin-top:4px;padding:10px;border:1px solid #cfc5c0;border-radius:6px;background:#fff;color:#29262b;font:inherit}button{font:inherit;border:1px solid #bcb0b8;border-radius:6px;padding:8px 12px;background:white;color:#302932;cursor:pointer}button.primary{background:#554154;color:white;border-color:#554154}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #94748e;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.event{background:#fff;border:1px solid #dfd7d0;border-radius:10px;padding:16px;overflow-wrap:anywhere}.event h3{font:22px Georgia,serif;margin:4px 0 10px}.tag{display:inline-block;background:#f1ebe5;color:#51444a;padding:3px 8px;border-radius:4px;font-size:12px}#status{min-height:1.5em;margin:12px 0;color:#554154}[hidden]{display:none!important}@media(max-width:640px){main{padding:20px 12px}.row,.cards{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}.panel{padding:14px}}
+*{box-sizing:border-box}body{margin:0;background:#f6f3ee;color:#29262b;font:15px/1.5 system-ui,sans-serif}header{background:#302932;color:#fff;padding:20px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header strong{font:28px Georgia,serif}header span{font-size:12px;color:#e3d1c2}main{max-width:1080px;margin:auto;padding:32px 20px}h1{font:36px Georgia,serif;margin:0 0 8px}h2{font:24px Georgia,serif;margin:0 0 12px}p{margin:0 0 14px}.muted{color:#6c626a;font-size:13px}.panel{background:white;border:1px solid #dfd7d0;border-radius:12px;padding:20px;margin:16px 0}fieldset{border:0;padding:0;margin:0;min-width:0}label{display:block;font-size:13px;font-weight:600;margin:8px 0}input{display:block;width:100%;min-width:0;margin-top:4px;padding:10px;border:1px solid #cfc5c0;border-radius:6px;background:#fff;color:#29262b;font:inherit}button{font:inherit;border:1px solid #bcb0b8;border-radius:6px;padding:8px 12px;background:white;color:#302932;cursor:pointer}button.primary{background:#554154;color:white;border-color:#554154}button:disabled{opacity:.45;cursor:default}select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #cfc5c0;border-radius:6px;background:white;font:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #94748e;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.event{background:#fff;border:1px solid #dfd7d0;border-radius:10px;padding:16px;overflow-wrap:anywhere}.event h3{font:22px Georgia,serif;margin:4px 0 10px}.tag{display:inline-block;background:#f1ebe5;color:#51444a;padding:3px 8px;border-radius:4px;font-size:12px}#status{min-height:1.5em;margin:12px 0;color:#554154}[hidden]{display:none!important}@media(max-width:640px){main{padding:20px 12px}.row,.cards{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}.panel{padding:14px}}
 </style>
 </head>
 <body data-lab-path="">
 <header><strong>Celebritte.</strong><span>Laboratorio privado · sin publicación</span></header>
 <main><h1>Mis eventos</h1><p class="muted">Creá y organizá borradores. Ningún cambio de esta pantalla publica una invitación ni genera un cobro.</p>
 <button id="reload" type="button">Actualizar eventos</button><p id="status" role="status" aria-live="polite"></p>
-<fieldset id="content" hidden><section class="panel"><h2>Nuevo evento</h2><div class="row"><label>Nombre del evento<input id="new-title" maxlength="200" autocomplete="off"></label><label>Identificador de URL<input id="new-slug" maxlength="80" autocomplete="off" spellcheck="false"></label></div><p class="muted">Minúsculas, números y guiones simples. El borrador se crea privado.</p><button id="create" type="button" class="primary">Crear borrador</button></section><h2>Tu catálogo de eventos</h2><div class="cards" id="events"></div></fieldset>
+<fieldset id="content" hidden><section class="panel"><h2>Nuevo evento</h2><div class="row"><label>Nombre del evento<input id="new-title" maxlength="200" autocomplete="off"></label><label>Identificador de URL<input id="new-slug" maxlength="80" autocomplete="off" spellcheck="false"></label></div><p class="muted">Minúsculas, números y guiones simples. El borrador se crea privado.</p><button id="create" type="button" class="primary">Crear borrador</button></section><h2>Tu catálogo de eventos</h2><div class="panel row" id="filters"><label>Buscar eventos<input type="search" id="event-search" maxlength="200" autocomplete="off" placeholder="Nombre o identificador"></label><label>Estado del evento<select id="event-state"><option value="">Todos</option><option value="DRAFT">Borrador</option><option value="PUBLISHED">Publicado</option><option value="UNPUBLISHED">Despublicado</option><option value="ARCHIVED">Archivado</option><option value="SUSPENDED">Suspendido</option></select></label><div class="actions"><button type="button" id="clear-filters">Limpiar filtros</button><span id="event-count" role="status" aria-live="polite"></span></div></div><p id="no-matches" class="muted" hidden>No hay eventos que coincidan con los filtros.</p><div class="cards" id="events"></div></fieldset>
 </main>
 <script>
 'use strict';
@@ -23,17 +23,25 @@ const endpoint=route?'/owner-events/'+route[1]:null;
 let csrf=null,busy=false;
 function status(text){by('status').textContent=text;}
 function setBusy(value){busy=value;by('reload').disabled=value||!endpoint;by('content').disabled=value||!csrf;}
-function clearPrivate(){csrf=null;by('content').hidden=true;by('events').replaceChildren();by('new-title').value='';by('new-slug').value='';}
+function clearPrivate(){csrf=null;by('event-search').value='';by('event-state').value='';by('event-count').textContent='';by('no-matches').hidden=true;by('content').hidden=true;by('events').replaceChildren();by('new-title').value='';by('new-slug').value='';}
 function validVersion(v){return typeof v==='string'&&/^[1-9][0-9]{0,17}$/.test(v)&&BigInt(v)<999999999999999999n;}
 function values(title,slug){if(!title.trim()||[...title].length>200||/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(title)||!/^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/.test(slug)||slug.includes('--'))throw Error('Revisá el nombre y el identificador.');return {title,slug};}
 const labels={DRAFT:'Borrador',PUBLISHED:'Publicado',UNPUBLISHED:'Despublicado',ARCHIVED:'Archivado',SUSPENDED:'Suspendido'};
+// Search only the loaded owner snapshot. Do not recreate forms, persist filters or issue a request.
+function eventSearchKey(value){return String(value).normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('es').trim()}
+function eventMatches(title,slug,state,term,filter){return (!filter||state===filter)&&(!term||eventSearchKey(title+' '+slug).includes(eventSearchKey(term)))}
+function filterEvents(){
+ const cards=[...by('events').querySelectorAll('.event')],term=by('event-search').value,filter=by('event-state').value;
+ let shown=0;for(const card of cards){card.hidden=!eventMatches(card.dataset.title,card.dataset.slug,card.dataset.lifecycle,term,filter);if(!card.hidden)shown++;}
+ by('event-count').textContent=shown+' de '+cards.length+' eventos';by('no-matches').hidden=cards.length===0||shown!==0;
+}
 function render(data){
  if(!Array.isArray(data.events)||typeof data.eventCsrf!=='string')throw Error('Respuesta inválida.');
  const list=by('events');list.replaceChildren();csrf=data.eventCsrf;
  if(data.events.length===0)list.append(make('p','Todavía no tenés eventos.'));
  for(const row of data.events){
   if(typeof row.id!=='string'||!/^[0-9a-f]{32}$/.test(row.id)||typeof row.title!=='string'||typeof row.slug!=='string'||!Object.hasOwn(labels,row.lifecycle))throw Error('Evento inválido.');
-  const card=make('article');card.className='event';const tag=make('span',labels[row.lifecycle]);tag.className='tag';card.append(tag,make('h3',row.title));const detail=make('p','Identificador: '+row.slug);detail.className='muted';card.append(detail);
+  const card=make('article');card.className='event';card.dataset.title=row.title;card.dataset.slug=row.slug;card.dataset.lifecycle=row.lifecycle;const tag=make('span',labels[row.lifecycle]);tag.className='tag';card.append(tag,make('h3',row.title));const detail=make('p','Identificador: '+row.slug);detail.className='muted';card.append(detail);
   if(row.lifecycle==='DRAFT'&&row.visibility==='PRIVATE'&&validVersion(row.version)){
    const title=make('input'),slug=make('input');title.value=row.title;title.maxLength=200;slug.value=row.slug;slug.maxLength=80;slug.spellcheck=false;const tl=make('label','Nombre del borrador'),sl=make('label','Identificador del borrador');tl.append(title);sl.append(slug);card.append(tl,sl);
    const actions=make('div');actions.className='actions';const save=make('button','Guardar borrador');save.type='button';save.className='primary';save.onclick=()=>{try{mutate(row.id,'update',row.version,values(title.value,slug.value));}catch(e){status(e.message);}};
@@ -44,7 +52,7 @@ function render(data){
   }
   list.append(card);
  }
- by('content').hidden=false;
+ filterEvents();by('content').hidden=false;
 }
 async function load(message='Eventos actualizados.'){
  if(!endpoint||busy)return;setBusy(true);csrf=null;by('content').hidden=true;by('events').replaceChildren();status('Cargando…');try{const r=await fetch(endpoint,{credentials:'same-origin',cache:'no-store',redirect:'error'});if(!r.ok)throw Error('Acceso o servicio no disponible ('+r.status+').');render(await r.json());status(message);}catch(e){clearPrivate();status(e.message);}finally{setBusy(false);}
@@ -59,6 +67,7 @@ async function mutate(id,op,version,fields){
  }catch(e){clearPrivate();status(e.message);}finally{setBusy(false);}if(message)await load(message);
 }
 by('create').onclick=()=>{try{mutate(null,'create','0',values(by('new-title').value,by('new-slug').value));}catch(e){status(e.message);}};
+by('event-search').oninput=filterEvents;by('event-state').onchange=filterEvents;by('clear-filters').onclick=()=>{by('event-search').value='';by('event-state').value='';filterEvents();};
 by('reload').onclick=()=>load();if(endpoint)load();else{setBusy(false);status('Esta pantalla necesita un contexto de laboratorio autorizado.');}
 </script>
 </body></html>
