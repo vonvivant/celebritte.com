@@ -510,3 +510,8 @@ Evidencia posterior: suite owner_events.php ejecutada localmente sobre las clase
 
 
 Evidencia adicional: 19 comprobaciones PHP 8.4.24 E_ALL de pestañas preauth con IdentityForm y SessionTransport reales, hashes e5827af5a2dc7297383452c5a450c0de82f4b62f y 3d5e9c3f674f1e25a0865ce551dfcad21137c471, lint aprobado. Prueba preauth_tabs.php integrada en test.sh; owner_events_filters.py en test-all.sh. No es aceptación del POST real, navegador o 8.5.
+
+
+## Incremento: cancelación local de orden
+
+Cancelación interna DRAFT_ORDER por propietario vigente (también evento archivado), scope de workspace/evento/merchant/entorno/moneda, lock y CAS, liberación atómica del cupón y replay sin doble decremento. PENDING/REVIEW y otros estados no permiten cancelación local. Invariante obligatorio futuro: confirmar PENDING durable antes de cualquier despacho remoto. 45 comprobaciones de checkout (25 previas + 20 nuevas), PHP 8.4.24 E_ALL y lint, PDO simulado; falta prueba SQL real, concurrencia y exposición HTTP. No activa cobros ni derechos.

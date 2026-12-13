@@ -77,6 +77,37 @@ final class PdoBillingCheckout
         }
     }
 
+    /** Cancel a never-dispatched local order. Any future dispatcher MUST persist PENDING before contacting the provider. */
+    public function cancelDraft(#[\SensitiveParameter] string $digest,string $workspace,string $event,string $orderId): array
+    {
+        foreach ([$workspace,$event,$orderId] as $id) PriceQuote::identifier($id);
+        if (strlen($digest)!==32) throw new \InvalidArgumentException('Invalid checkout input');
+        [$w,$e,$id]=array_map(hex2bin(...),[$workspace,$event,$orderId]);
+        if ($this->pdo->inTransaction()) throw new \LogicException('Independent checkout transaction required');
+        try {
+            if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || !$this->pdo->beginTransaction()) throw new \RuntimeException('Checkout transaction unavailable');
+            // Allow cancellation of archived private events as well: an abandoned order must not trap a coupon.
+            $owner=$this->q("SELECT u.id FROM events e JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=e.owner_user_id JOIN users u ON u.id=m.user_id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND m.role='OWNER' AND m.state='ACTIVE' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) FOR UPDATE",[$w,$e,$digest])->fetchColumn();
+            if ($owner===false) return $this->finish(['result'=>'DENIED']);
+            if (!is_string($owner) || strlen($owner)!==16) throw new \RuntimeException('Invalid owner snapshot');
+            $row=$this->q('SELECT state,price_version_id,coupon_id FROM billing_orders WHERE workspace_id=? AND event_id=? AND owner_user_id=? AND id=? AND merchant=? AND environment=? AND currency=? FOR UPDATE',[$w,$e,$owner,$id,$this->merchant,$this->environment,$this->currency])->fetch(\PDO::FETCH_ASSOC);
+            if ($row===false) return $this->finish(['result'=>'DENIED']);
+            if ($row['state']==='CANCELLED') return $this->finish(['result'=>'ALREADY_CANCELLED']);
+            if ($row['state']!=='DRAFT_ORDER') return $this->finish(['result'=>'NOT_CANCELLABLE']);
+            if (!is_string($row['price_version_id']) || strlen($row['price_version_id'])!==16 || ($row['coupon_id']!==null && (!is_string($row['coupon_id']) || strlen($row['coupon_id'])!==16))) throw new \RuntimeException('Invalid coupon scope');
+            $changed=$this->q("UPDATE billing_orders SET state='CANCELLED' WHERE id=? AND workspace_id=? AND event_id=? AND owner_user_id=? AND state='DRAFT_ORDER'",[$id,$w,$e,$owner]);
+            if ($changed->rowCount()!==1) throw new \RuntimeException('Cancellation unconfirmed');
+            if ($row['coupon_id']!==null) {
+                $released=$this->q('UPDATE billing_coupons SET used_slots=used_slots-1 WHERE price_version_id=? AND id=? AND used_slots>0',[$row['price_version_id'],$row['coupon_id']]);
+                if ($released->rowCount()!==1) throw new \RuntimeException('Coupon release unconfirmed');
+            }
+            return $this->finish(['result'=>'CANCELLED']);
+        } catch (\Throwable) {
+            try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
+            throw new \RuntimeException('Checkout not confirmed; reload before retry');
+        }
+    }
+
     private function existing(array $row,string $workspace,string $event): array
     {
         PriceQuote::identifier($row['id']);$json=$row['quote_json'];
