@@ -384,3 +384,7 @@ Ruta experimental estricta POST /mercadopago-webhook-lab con data.id y type=paym
 ## Configuración y worker sandbox explícitos
 
 Declaraciones aisladas billing-runtime, configuración privada con permisos 0700/0400/0600, comprobación de identidad del archivo, claves separadas y prefijo TEST-, entorno sandbox obligatorio. CLI --check-config no conecta; --reconcile-sandbox exige PHP 8.5, cURL, DB MariaDB desechable celebritte_lab_* y columnas esperadas, batch máximo 10. No crea preferencias ni programa cron. El prefijo TEST- es una restricción deliberada de laboratorio y se debe contrastar con las credenciales de prueba de la cuenta antes de cualquier ejecución real. Regresión PHP de configuración preparada sin ejecutar. Evidencia local adicional: 49 checks de adaptador reejecutados con PriceQuote y PaymentReconciliation reales, 10 de despacho y 19 de webhook/worker con dobles de persistencia/transporte/claim/reconciliación. Coinciden SHA Git de fuentes y suites comprobadas; PDO/cURL real, montaje HTTP, UI, recuperación de preferencias ambiguas, retención y 8.5 siguen pendientes. 011/012 borradores, sin cierre de deuda ni activación comercial.
+
+### Avance F1/F4
+
+OIDC Google/Microsoft y moderación/revocación gratuita: implementación de laboratorio disponible. F1 exige aún alta Microsoft/no autoritativa por prueba local, recuperación y desvinculación, ejecución SQL/HTTP y proveedor. F4 exige aceptación SQL de moderación y revocación, permisos y conciliación real. No cerrar fases.
