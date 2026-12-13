@@ -26,3 +26,6 @@ El lab SQL prepara un segundo evento sintético, duplicate slug, aislamiento A/B
 ## Incremento: recuperación privada de borradores
 
 Recuperación de evento archivado privado: POST op=restore, versión CAS y sin campos adicionales, exige OWNER verificado, sesión vigente, ARCHIVED/PRIVATE/index_opt_in=0 bajo lock; restaura a DRAFT, incrementa policy_version y conserva slug/datos. Nunca publica ni concede derechos. UI con confirmación; oculta snapshot y CSRF anteriores durante recarga. Fixture, pruebas PDO/router/browser y ejercicio MariaDB ampliados; compilación JS completa aprobada. Pruebas PHP/browser integrales pendientes de ejecución; no habilitar producción.
+
+
+Evidencia posterior: suite owner_events.php ejecutada localmente sobre las clases exactas verificadas por hashes 10f7dc9057861675a869010c9930750fd16c8c89 y d3e2a8399b0568660ae4a5d225b8686f1649db6b. La primera ejecución detectó un fixture de ausencia que esperaba DRAFT en vez de ARCHIVED; se corrigió, se reejecutó con PHP 8.4.24 E_ALL y pasaron 58 comprobaciones, más lint. PDO simulado, no motor real, HTTP ni navegador. Suite corregida a6010e0d8da9880c5c1823fabb5260a517cd3126.

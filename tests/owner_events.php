@@ -52,8 +52,9 @@ foreach ([['update',$version,$f,[$owner,$old,$editSlug,$update],'UPDATED'],['arc
     $db=new EventPdo($queue);ck((new Store($db))->editDraft($d,$w,$e,$op,$v,$fields)===$expected);ck($db->queue===[]&&!$db->active&&end($db->log)==='commit');
 }
 $archived=$old;$archived[0]=["lifecycle='ARCHIVED'","visibility='PRIVATE'",'owner_user_id=?','FOR UPDATE'];
+$archivedMissing=$archived;$archivedMissing[1]=false;
 $restore=[["SET lifecycle='DRAFT'","lifecycle='ARCHIVED'",'index_opt_in=0','policy_version=?'],false,[$wb,$eb,$u,$version],1];
-foreach ([[$version,[$owner,$archived,$restore],'RESTORED'],[1,[$owner,$archived],'CONFLICT'],[1,[$denied],'DENIED'],[1,[$owner,$missing],'DENIED']] as [$v,$queue,$expected]) {
+foreach ([[$version,[$owner,$archived,$restore],'RESTORED'],[1,[$owner,$archived],'CONFLICT'],[1,[$denied],'DENIED'],[1,[$owner,$archivedMissing],'DENIED']] as [$v,$queue,$expected]) {
     $db=new EventPdo($queue);ck((new Store($db))->editDraft($d,$w,$e,'restore',$v,[])===$expected);ck($db->queue===[]&&!$db->active&&end($db->log)==='commit');
 }
 $db=new EventPdo([]);reject(fn()=>(new Store($db))->editDraft($d,$w,$e,'restore',1,$f));ck($db->log===[]);
