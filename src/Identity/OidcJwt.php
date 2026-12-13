@@ -5,9 +5,9 @@ namespace Celebritte\Identity;
 /** Validated ID-token identity; email is a hint, never a key for account linking. */
 final readonly class OidcIdentity
 {
-    public function __construct(public string $issuer,public string $subject,#[\SensitiveParameter] public ?string $email,public bool $authoritativeEmail)
+    public function __construct(public string $issuer,public string $subject,#[\SensitiveParameter] public ?string $email,public bool $authoritativeEmail,public int $validUntil)
     {
-        if(strlen($issuer)>255||!str_starts_with($issuer,'https://')||!preg_match('/\A[\x21-\x7e]{1,255}\z/D',$subject)||($authoritativeEmail&&$email===null))throw new \InvalidArgumentException('Invalid identity');
+        if(strlen($issuer)>255||!str_starts_with($issuer,'https://')||!preg_match('/\A[\x21-\x7e]{1,255}\z/D',$subject)||($authoritativeEmail&&$email===null)||$validUntil<1||$validUntil>253402300799)throw new \InvalidArgumentException('Invalid identity');
         if($email!==null&&EmailKey::normalize($email)!==$email)throw new \InvalidArgumentException('Invalid email hint');
     }
     public function __debugInfo():array{return ['identity'=>'[redacted]'];}
@@ -65,7 +65,7 @@ final class OidcJwt
         // Microsoft email is never authoritative. Google non-hosted external mail also needs local proof.
         $domain=$email===null?'':substr($email,strrpos($email,'@')+1);
         $authoritative=$provider->name==='google'&&$email!==null&&($claims['email_verified']??null)===true&&($domain==='gmail.com'||(is_string($claims['hd']??null)&&strtolower($claims['hd'])===$domain));
-        return new OidcIdentity($provider->issuer,$subject,$email,$authoritative);
+        return new OidcIdentity($provider->issuer,$subject,$email,$authoritative,$exp);
     }
     private static function object(string $json):array
     {

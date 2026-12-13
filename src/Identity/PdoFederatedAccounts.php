@@ -23,6 +23,7 @@ final class PdoFederatedAccounts implements FederatedAccountStore,OidcLinkGate
         if($this->pdo->inTransaction())throw new \LogicException('Independent account transaction required');
         try{
             if((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1||!$this->pdo->beginTransaction())throw new \RuntimeException('Identity transaction unavailable');
+            if(!$this->live($identity))return $this->finish(['result'=>'DENIED']);
             // Lookup resolves an ID only. Login rechecks link and account under account-first lock.
             $candidate=$this->q('SELECT user_id FROM identities WHERE issuer=? AND subject=?',[$identity->issuer,$identity->subject])->fetchColumn();
             if($mode==='link'){
@@ -32,6 +33,7 @@ final class PdoFederatedAccounts implements FederatedAccountStore,OidcLinkGate
                 if($this->q('SELECT user_id FROM admin_principals WHERE user_id=? FOR UPDATE',[$u])->fetchColumn()!==false)return $this->finish(['result'=>'DENIED']);
                 $current=$this->q('SELECT user_id FROM identities WHERE issuer=? AND subject=? FOR UPDATE',[$identity->issuer,$identity->subject])->fetchColumn();
                 if($current!==false)return $this->finish(['result'=>$current===$u?'ALREADY_LINKED':'DENIED']);
+                if(!$this->live($identity))return $this->finish(['result'=>'DENIED']);
                 $this->one('INSERT INTO identities(user_id,issuer,subject,created_at) VALUES(?,?,?,UTC_TIMESTAMP(6))',[$u,$identity->issuer,$identity->subject]);
                 // Rotate all sessions after adding a new login method. Require fresh login.
                 $this->q('UPDATE sessions SET revoked_at=UTC_TIMESTAMP(6) WHERE user_id=? AND revoked_at IS NULL',[$u]);
@@ -42,6 +44,7 @@ final class PdoFederatedAccounts implements FederatedAccountStore,OidcLinkGate
                 if($this->q("SELECT id FROM users WHERE id=? AND state='ACTIVE' AND email_verified_at IS NOT NULL FOR UPDATE",[$candidate])->fetchColumn()!==$candidate)return $this->finish(['result'=>'DENIED']);
                 if($this->q('SELECT user_id FROM identities WHERE issuer=? AND subject=? FOR UPDATE',[$identity->issuer,$identity->subject])->fetchColumn()!==$candidate)return $this->finish(['result'=>'DENIED']);
                 if($this->q('SELECT user_id FROM admin_principals WHERE user_id=? FOR UPDATE',[$candidate])->fetchColumn()!==false)return $this->finish(['result'=>'DENIED']);
+                if(!$this->live($identity))return $this->finish(['result'=>'DENIED']);
                 return $this->session($candidate);
             }
             if($mode!=='signup')return $this->finish(['result'=>'DENIED']);
@@ -49,6 +52,7 @@ final class PdoFederatedAccounts implements FederatedAccountStore,OidcLinkGate
             if(!$identity->authoritativeEmail||$identity->email===null)return $this->finish(['result'=>'EMAIL_PROOF_REQUIRED']);
             if($this->q('SELECT id FROM users WHERE email_key=? FOR UPDATE',[$identity->email])->fetchColumn()!==false)return $this->finish(['result'=>'DENIED']);
             if($this->q('SELECT user_id FROM profiles WHERE slug=? FOR UPDATE',[$slug])->fetchColumn()!==false)return $this->finish(['result'=>'DENIED']);
+            if(!$this->live($identity))return $this->finish(['result'=>'DENIED']);
             $u=random_bytes(16);$w=random_bytes(16);
             $this->one("INSERT INTO users(id,email_key,password_hash,email_verified_at,state,locale,created_at) VALUES(?,?,NULL,UTC_TIMESTAMP(6),'ACTIVE',?,UTC_TIMESTAMP(6))",[$u,$identity->email,$locale]);
             $this->one('INSERT INTO identities(user_id,issuer,subject,created_at) VALUES(?,?,?,UTC_TIMESTAMP(6))',[$u,$identity->issuer,$identity->subject]);
@@ -57,6 +61,12 @@ final class PdoFederatedAccounts implements FederatedAccountStore,OidcLinkGate
             $this->one('INSERT INTO profiles(user_id,workspace_id,slug,public_opt_in,created_at) VALUES(?,?,?,0,UTC_TIMESTAMP(6))',[$u,$w,$slug]);
             return $this->session($u);
         }catch(\Throwable){try{if($this->pdo->inTransaction())$this->pdo->rollBack();}catch(\Throwable){}throw new \RuntimeException('Federated account not confirmed');}
+    }
+    private function live(OidcIdentity $identity):bool
+    {
+        $now=$this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn();
+        if((!is_int($now)&&!is_string($now))||!preg_match('/\A[1-9][0-9]{0,11}\z/D',(string)$now)||(int)$now>253402300799)throw new \RuntimeException('Invalid identity clock');
+        return (int)$now<$identity->validUntil;
     }
     private function session(string $u):array
     {
