@@ -294,3 +294,7 @@ OIDC rechaza código/verifier/nonce/reloj inválidos antes del transporte; reloj
 ## Sitemap y códigos QR
 
 El sitemap sólo emite URLs canónicas con `Policy::mayIndex` y snapshot de propietario activo, revisión publicada y derecho vigente; el adaptador PDO devuelve XML vacío sin consultar datos en sandbox o si la política global está apagada. Limita 500 candidatos, rechaza duplicados y no emite resultados si falla la transacción. El QR local valida origen/segmentos, no usa servicios externos y no codifica tokens. Una URL válida no constituye autorización; tarjeta pública requiere ShareMetadata de snapshot autorizado y el destino revalida acceso. No montar hasta aceptación real; no prometer retirada instantánea de buscadores ni revocación de archivos impresos.
+
+## Exportaciones autorizadas y revisión íntegra
+
+Las rutas de tarjeta y QR de laboratorio sólo aceptan lectura pública vigente, revisión validada, dirección canónica exacta y noindex; no admiten bearer en URL. La tarjeta aplica exclusivamente colores hexadecimales y texto escapado de la revisión. El sitemap valida las revisiones con el mismo lector de integridad y limita bytes acumulados; no emite payload ni identificadores internos. La descarga ICS invitada reutiliza snapshot/permiso y cuota GET, sólo agenda guests, sin destinatarios, credenciales ni IDs internos en claro. CLASS:PRIVATE es una indicación de calendario, no una ACL; los archivos ya descargados no pueden revocarse. No hay feed remoto ni sincronización automática. La validación focalizada no autoriza el despliegue.

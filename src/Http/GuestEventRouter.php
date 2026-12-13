@@ -20,7 +20,7 @@ final readonly class PdoGuestEventBackend implements GuestEventBackend
     public function leave(string $workspace,string $event,#[\SensitiveParameter] string $session): void {$this->access->leave($workspace,$event,$session);}
 }
 
-/** Lab response for JSON, trusted HTML or locally generated QR. Never log body or Set-Cookie. */
+/** Lab response for JSON, trusted HTML, local QR or authorized ICS. Never log body or Set-Cookie. */
 final readonly class GuestEventResponse
 {
     private function __construct(public int $status,#[\SensitiveParameter] private string $payload='',#[\SensitiveParameter] private ?string $cookie=null,private ?string $allow=null,private bool $html=false,private bool $studio=false,private bool $static=false,private ?string $download=null) {}

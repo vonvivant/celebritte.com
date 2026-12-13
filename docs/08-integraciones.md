@@ -216,3 +216,7 @@ Calendario público: ubicación opcional aprobada de la misma revisión (texto U
 ## QR local sin dependencia externa de producción
 
 `LocalQrEncoder` implementa QR Model 2 byte mode ECC M (versiones 3–8) con PHP/zlib, origen y slugs canónicos. No genera credenciales de invitación ni check-in. La tarjeta usa PNG incrustado y el invitado navega voluntariamente. QA independiente valida matrices, ocho máscaras y escaneo a tamaño original y 354 px (30 mm a 300 dpi simulados); falta impresión física y flujo exportador/entrega autorizada. El calendario y sus proveedores no cambian.
+
+## Cronograma de invitados: descarga puntual
+
+La vista invitada ofrece enlace a /guest-event-lab/{workspace}/{event}/agenda.ics sólo al recibir actividades visibles. El servidor vuelve a resolver el permiso y snapshot actual, filtra guests, usa UTC y genera ICS con UID estable de dominio separado del propietario. Es una copia importable, no una suscripción ni una integración OAuth. La fecha principal del diseño continúa siendo texto; no se deduce una fecha estructurada. Google Calendar, Outlook, Apple Calendar, entrega por correo, actualización/cancelación y aceptación de importación real quedan pendientes. El QR ya cuenta con descarga PNG de laboratorio y vista imprimible, no con entrega física validada.

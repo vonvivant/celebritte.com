@@ -345,3 +345,7 @@ Vista de invitado generada desde Studio implementada en laboratorio; [contrato y
 ## Invariantes del manifiesto servidor
 
 `scripts/studio-manifest.py` rechaza inconsistencias mediante excepciones explícitas, no assert desactivables. Coteja schema/target, IDs y estados del catálogo, metadata de cada piloto, correspondencia exacta de proyectos y estilos únicos, antes de escribir. Recuento desde fuente real: 50 proyectos, 50 estilos, 1206 objetos raíz, salida idéntica al manifiesto versionado. 19 pruebas de guards con fixture, no aprobación visual. Conserva requisitos de edición, geometría, accesibilidad, interacción y aprobación comercial.
+
+## Tarjetas derivadas del tema publicado
+
+PublishedCardTheme valida bg/ink/accent/paper como colores hex y mark/kicker/date/place como texto UTF-8 acotado; PublicCardDocument usa la revisión publicada, título y descripción autorizados en cinco formatos de laboratorio. No incorpora todavía las capas vectoriales, fuentes completas, fotos/encuadres ni edición independiente de tarjeta en la exportación. No se considera aprobación artística ni prueba de dimensiones físicas. El objetivo vigente es 50 diseños base; las referencias antiguas a 310 son históricas.

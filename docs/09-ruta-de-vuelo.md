@@ -396,3 +396,7 @@ F0 exige preflight PHP 8.5.x/libcurl moderno, protección de main y QA sin diagn
 ## Dependencias: descubrimiento y tarjetas
 
 F3/F5 incorporan generador de sitemap de eventos y QR PHP local con regresiones; se conserva gate de privacidad/SQL, HTTP, escala sitemap index, CMS y aceptación física/PDF. Los 740 cupos editoriales asignados dejan 260 por definir bajo revisión humana, no generar contenido de relleno. Ningún gate de lanzamiento se cierra.
+
+## Dependencias: representaciones derivadas y cronograma
+
+F3 conecta en laboratorio tarjetas/QR públicos y agenda ICS autorizada de invitados; F5 incorpora chequeo de integridad compartido entre lector y sitemap. Gates: aceptación de transacciones MariaDB y montaje HTTP, revisión/expiración concurrente, importación real de ICS, datos de fecha principal estructurados y zona, entrega por correo y exportación PDF/raster con fidelidad y prueba física. Mantener sitemap segmentado y CMS como pendientes. No cerrar fases ni activar indexación.

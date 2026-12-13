@@ -2,7 +2,15 @@
 
 **2026-12-13 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
-## Última intervención — sitemap y QR local
+## Última intervención — integración de tarjetas, revisión y agenda invitada
+
+- Cinco formatos de tarjeta HTML y QR PNG accesibles en rutas públicas de laboratorio, con autorización por solicitud y metadata/URL exacta. Paleta y datos publicados validados; advertencia de destino canónico aún no montado, incluso en impresión. Falta arte vectorial completo, edición, PDF/raster, dispositivos e impresión real.
+- PdoPublishedRevision compartido por lector público y sitemap: ámbito, esquema, tamaño, SHA-256 y contrato Studio; 2 MiB por revisión y 32 MiB acumulados en sitemap (500 candidatos), fallo cerrado, sin emisión parcial. Sigue sin ruta sitemap pública.
+- Agenda ICS invitada: permiso actual y snapshot compartido con details, consulta sólo actividades guests, UID derivado, UTC, folding UTF-8, límite 500 filas/512 KiB, attachment y no-store/noindex. Vista regenerada y descarga explícita, sin feed ni fecha principal inferida.
+- Evidencia focalizada actual: 136 tarjetas/rutas, 517 sitemap/URL, 25 store sitemap, 1545 sharing, 124 QR independientes, 75 agenda/router, 9 casos store agenda y 25 UI. Total 2456 comprobaciones incluidas regresiones, PHP 8.4.24/Node/Python. Extracciones de routers, grant y billing y harness reducido; PDO/DOM/API dobles. No ejecución integral de runtime, montaje, MariaDB, PHP 8.5, navegador, impresión o importación comercial. Detalle en [10](10-qa-operaciones.md).
+- Los 61 DT continúan abiertos. No se modifican migraciones activas ni el índice público 503. Catálogo 50 pilotos, 0 aprobados. Pendientes técnicos ejecutables y externos no agotados.
+
+## Intervención anterior — sitemap y QR local
 
 Desde el HEAD anterior se implementó `PublicEventUrl` y el sitemap XML de eventos (render y adapter PDO), condicionado a la política, propietario activo, derecho vigente y revisión publicada. Sandbox y política global apagada devuelven vacío sin consulta. Máximo 500 candidatos, error/duplicado/exceso sin documento parcial; no se monta ruta pública. `LocalQrEncoder` ahora genera QR PNG Model 2 ECC M (3–8) con PHP/zlib, sin GD/Endroid/Composer ni API externa; integrado al puerto de tarjetas. Nuevas regresiones y runner, pines directos de herramientas QR de QA. Plan SEO corregido: 740 cupos asignados y 260 por asignar de meta 1.000.
 

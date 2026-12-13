@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.62.0 — 2026-12-13, integración de tarjetas, QR, agenda e integridad de publicación
+
+- Rutas GET de laboratorio para dos tarjetas digitales, tres imprimibles y QR PNG; autorización pública por solicitud, advertencia de destino canónico no montado, cabeceras no-store/noindex y rechazo de PNG inválido.
+- Tarjetas con colores y datos de la revisión publicada, escape y validación estrictos; aún sin reproducción completa del arte ni PDF.
+- Lector público y sitemap reutilizan PdoPublishedRevision: ámbito, schema_version, SHA-256, máximo 2 MiB por revisión y validador Studio; sitemap limitado además a 32 MiB de revisión acumulada.
+- Cronograma ICS puntual de invitados, filtrado guests, UID separado del propietario, UTC, folding UTF-8, control de sesión/permiso y cuota; vista regenerada con enlace y aviso.
+- Regresiones de rutas, seguridad, persistencia doble, UI y QR en longitud canónica máxima de 134 bytes. Evidencia focalizada y límites en docs/10 y docs/70. No se modifica el índice público ni se aplican migraciones.
+
 ## v0.62.0 — 2026-12-13, sitemap y QR local
 
 - URL pública canónica compartida por metadata, sitemap y QR; rechaza slugs reservados, ambiguos, query y fragmentos.

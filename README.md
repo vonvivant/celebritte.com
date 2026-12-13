@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-13. Desarrollo parcial. Producción NO-GO.**
 
+## Tarjetas, cronograma de invitados y publicación de laboratorio
+
+Los micrositios públicos de laboratorio enlazan cinco tarjetas HTML (dos digitales y tres imprimibles) y descarga QR PNG. Cada solicitud exige autorización pública vigente y revisión íntegra; las tarjetas comparten paleta, título, fecha y lugar publicados, no el dibujo completo del Studio. Los enlaces y el QR codifican la dirección canónica aún no habilitada; la vista advierte el carácter de laboratorio. El cronograma compartido ofrece descarga ICS puntual, con nueva autorización en servidor y sin actividades privadas. No es un feed ni la exportación de fecha principal del evento. Sitemap y lector público comparten la validación de revisión. [Estado y gates](docs/70-estado-vigente.md) · [Contratos](docs/23-tarjetas-compartir-calendario.md).
+
 ## Sitemap y QR de laboratorio
 
 `PublicSitemap` y `PdoPublicSitemap` generan XML de eventos públicos indexables bajo la política existente; indexación deshabilitada por defecto y siempre en sandbox. `LocalQrEncoder` genera PNG QR Model 2 ECC M con PHP/zlib, sin GD, Composer ni API externa, y conserva el puerto de tarjetas físicas. Las pruebas focalizadas y los límites de montaje/SQL/impresión se detallan en [estado vigente](docs/70-estado-vigente.md), [SEO](docs/07-seo-geo.md) y [tarjetas](docs/23-tarjetas-compartir-calendario.md).
