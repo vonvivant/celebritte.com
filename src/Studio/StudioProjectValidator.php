@@ -2,7 +2,9 @@
 declare(strict_types=1);
 namespace Celebritte\Studio;
 
-/** Server-side v1 data boundary. Until image recoding is accepted, persistence is image-free. */
+require_once __DIR__.'/StudioPng.php';
+
+/** Server-side v1 data boundary, with bounded normalized static PNG media. */
 final class StudioProjectValidator
 {
     public const MAX_BYTES=2097152;
@@ -20,7 +22,7 @@ final class StudioProjectValidator
     }
 
     /** Returns canonical server JSON. Renderers must use contextual escaping, never raw markup. */
-    public function validate(#[\SensitiveParameter] string $json): string
+    public function validate(#[\SensitiveParameter] string $json,bool $normalizeImages=false): string
     {
         if (strlen($json)<2 || strlen($json)>self::MAX_BYTES) self::fail();
         self::budget($json);
@@ -35,13 +37,13 @@ final class StudioProjectValidator
         foreach ($m['colorKeys'] as $key) $p->$key=self::color($p->$key);
         foreach ($m['choices'] as $key=>$values) self::choice($p->$key,$values);
         foreach (['space','radius'] as $key) self::number($p->$key,0,48,false);
-        self::image($p->image);
+        $imagePixels=0;$p->image=self::image($p->image,$normalizeImages,$imagePixels);
         if (!is_array($p->blocks) || !array_is_list($p->blocks) || count($p->blocks)>16) self::fail();
         $blockIds=[];
         foreach ($p->blocks as $block) {
             self::record($block,['id','type','title','body','image']);
             if (!is_string($block->id) || preg_match('/\Ab[1-9][0-9]{0,11}\z/D',$block->id)!==1 || isset($blockIds[$block->id])) self::fail();
-            $blockIds[$block->id]=true;self::choice($block->type,$m['blockTypes']);self::text($block->title,120);self::text($block->body,1200);self::image($block->image);
+            $blockIds[$block->id]=true;self::choice($block->type,$m['blockTypes']);self::text($block->title,120);self::text($block->body,1200);$block->image=self::image($block->image,$normalizeImages,$imagePixels);
         }
         $styles=array_keys($m['originals']);foreach (['layerCopies','layerLocks','layerGroups'] as $key) self::record($p->$key,$styles,false);
         $botanical=[];$plates=[];
@@ -96,6 +98,11 @@ final class StudioProjectValidator
         $overrides=$style==='botanical'?$p->botanicalObjects:$p->plateObjects;
         $out['art']=['copies'=>$copies,'overrides'=>(object)array_intersect_key(get_object_vars($overrides),$ids)];
         $out['blocks']=array_map(static fn($b)=>['type'=>$b->type,'title'=>$b->title,'body'=>$b->body],$p->blocks);
+        // Empty projects keep the existing wire shape; media appears only when a published revision has images.
+        $images=array_map(static fn($b)=>$b->image,$p->blocks);
+        if ($p->image!==''||array_filter($images,static fn($v)=>$v!=='')) {
+            $out['media']=['image'=>$p->image,'cardPhoto'=>$p->cardPhoto,'photoShape'=>$p->photoShape,'photoFit'=>$p->photoFit,'photoX'=>$p->photoX,'photoY'=>$p->photoY,'blocks'=>$images];
+        }
         return $out;
     }
     /** Bound parser allocation before decoding hostile arrays/objects. Strings do not count toward structure. */
@@ -137,6 +144,11 @@ final class StudioProjectValidator
         if ((!is_int($v)&&!is_float($v)) || !is_finite((float)$v) || $v<$min || $v>$max || ($integer&&floor((float)$v)!==(float)$v)) self::fail();return $integer?(int)$v:$v;
     }
     private static function color(mixed $v): string {if (!is_string($v) || preg_match('/\A#[0-9a-fA-F]{6}\z/D',$v)!==1) self::fail();return strtoupper($v);}
-    private static function image(mixed $v): void {if ($v!=='') throw new \InvalidArgumentException('Server image persistence not yet enabled');}
+    private static function image(mixed $v,bool $normalize,int &$pixels): string
+    {
+        $image=StudioPng::inspect($v,$normalize);$pixels+=$image['pixels'];
+        if ($pixels>StudioPng::MAX_PROJECT_PIXELS) self::fail();
+        return $image['value'];
+    }
     private static function fail(): never {throw new \InvalidArgumentException('Invalid Studio project');}
 }

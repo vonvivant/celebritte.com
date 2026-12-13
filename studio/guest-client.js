@@ -2,13 +2,19 @@
 // Reconstruct only safe render fields and validate with the same Studio data boundary.
 const publishedKeys=['id','style','mark','kicker','title','date','place','intro','bg','ink','accent','paper','leafColor','flowerColor','sparkColor','font','bodyFont','space','radius','titleWeight','titleStyle','titleScale','textScale','titleTracking','textLeading','titleAlign','ornament','artSize','artOpacity','leafLayer','flowerLayer','sparkLayer','density','motion','scrollEffects'];
 function guestState(project){
- projectRecord(project,[...publishedKeys,'art','blocks']);
+ const hasMedia=Object.hasOwn(project,'media');projectRecord(project,[...publishedKeys,'art','blocks',...(hasMedia?['media']:[])]);
  const design=designs.find(d=>d[0]===project.id);if(!design)projectFail();
  projectRecord(project.art,['copies','overrides']);
  serial=0;const model=fresh(design);
  for(const key of publishedKeys)model[key]=project[key];
  if(!Array.isArray(project.blocks)||project.blocks.length>16)projectFail();
  model.blocks=project.blocks.map((b,i)=>{projectRecord(b,['type','title','body']);return {id:'b'+(i+1),type:b.type,title:b.title,body:b.body,image:''};});
+ if(hasMedia){
+  const media=project.media,keys=['image','cardPhoto','photoShape','photoFit','photoX','photoY','blocks'];projectRecord(media,keys);
+  if(!Array.isArray(media.blocks)||media.blocks.length!==model.blocks.length)projectFail();
+  for(const value of [media.image,...media.blocks])if(typeof value!=='string'||(value!==''&&!value.startsWith('data:image/png;base64,')))projectFail();
+  for(const key of keys.slice(0,-1))model[key]=media[key];model.blocks.forEach((block,i)=>block.image=media.blocks[i]);
+ }
  model.layerCopies={[model.style]:project.art.copies};if(model.style==='botanical')model.botanicalObjects=project.art.overrides;else model.plateObjects=project.art.overrides;
  return validateProject(model).state;
 }
@@ -20,8 +26,8 @@ function render(){
  const hero=el('div');hero.className='hero';if(state.style==='botanical')addBotanicalArt(hero);
  if(state.ornament==='on'&&state.style==='floral'){const art=ornament(state.style),mirror=art.cloneNode(true);mirror.classList.add('mirror');hero.append(art,mirror);}
  if(state.ornament==='on'&&state.density==='advanced'&&state.style!=='botanical')hero.append(detailLayer(state.style));
- const mark=el('span',state.mark);mark.className='mark';mark.setAttribute('aria-hidden','true');const eyebrow=el('span',state.kicker);eyebrow.className='eyebrow';appendInvitationPlate(hero);hero.append(mark,eyebrow,el('h1',state.title),el('p',state.intro),el('p',state.date+' · '+state.place));p.append(hero);
- const sections=el('div');sections.className='sections';let rsvpAdded=false,inboxAdded=false;for(const block of state.blocks){const s=el('section');s.className='section';s.dataset.type=block.type;s.append(el('h2',block.title),el('p',block.body));if(block.type==='rsvp'&&!rsvpAdded){rsvpAdded=true;const button=el('button','Consultar asistencia');button.type='button';button.className='demo guest-rsvp-trigger';button.setAttribute('aria-controls','rsvp-panel');button.onclick=()=>rsvpAction();s.append(button);}if(block.type==='wishes'&&!inboxAdded){inboxAdded=true;const button=el('button','Mensajes y buenos deseos');button.type='button';button.className='demo guest-inbox-trigger';button.setAttribute('aria-controls','inbox-panel');button.onclick=()=>inboxAction();s.append(button);}if(block.type==='agenda'||block.type==='gifts'){const button=el('button',block.type==='agenda'?'Consultar cronograma':'Consultar lista de deseos');button.type='button';button.className='demo guest-details-trigger';const output=el('div');output.className='guest-details';output.setAttribute('aria-live','polite');button.onclick=()=>detailsAction(block.type,output);s.append(button,output);}sections.append(s);}
+ const mark=el('span',state.mark);mark.className='mark';mark.setAttribute('aria-hidden','true');const eyebrow=el('span',state.kicker);eyebrow.className='eyebrow';appendInvitationPlate(hero);hero.append(mark,eyebrow,el('h1',state.title),el('p',state.intro),el('p',state.date+' · '+state.place));if(state.image)hero.append(invitationPhoto());p.append(hero);
+ const sections=el('div');sections.className='sections';let rsvpAdded=false,inboxAdded=false;for(const block of state.blocks){const s=el('section');s.className='section';s.dataset.type=block.type;s.append(el('h2',block.title),el('p',block.body));if(block.image){const img=el('img');img.src=block.image;img.alt='Fotografía de sección';s.append(img);}if(block.type==='rsvp'&&!rsvpAdded){rsvpAdded=true;const button=el('button','Consultar asistencia');button.type='button';button.className='demo guest-rsvp-trigger';button.setAttribute('aria-controls','rsvp-panel');button.onclick=()=>rsvpAction();s.append(button);}if(block.type==='wishes'&&!inboxAdded){inboxAdded=true;const button=el('button','Mensajes y buenos deseos');button.type='button';button.className='demo guest-inbox-trigger';button.setAttribute('aria-controls','inbox-panel');button.onclick=()=>inboxAction();s.append(button);}if(block.type==='agenda'||block.type==='gifts'){const button=el('button',block.type==='agenda'?'Consultar cronograma':'Consultar lista de deseos');button.type='button';button.className='demo guest-details-trigger';const output=el('div');output.className='guest-details';output.setAttribute('aria-live','polite');button.onclick=()=>detailsAction(block.type,output);s.append(button,output);}sections.append(s);}
  p.append(sections,el('footer','Celebritte · Invitación'));applyTypography(p);watchSections(sections);
 }
 const path=/^\/guest-view-lab\/([0-9a-f]{32})\/([0-9a-f]{32})$/.exec(document.body.dataset.labPath||'');

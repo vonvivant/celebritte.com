@@ -71,3 +71,15 @@ $db=new DraftPdo([$auto,$owner,$locked,$revisionRow,$clock,$restorePointer]);$st
 $db=new DraftPdo([$auto,$owner,$locked]);$store=new PdoStudioDraftStore($db,$validator);ck($store->restore($digest,$w,$e,8,$oldId)===['result'=>'CONFLICT']&&!$db->steps);
 $absent=$revisionRow;$absent[1]=false;$db=new DraftPdo([$auto,$owner,$locked,$absent]);$store=new PdoStudioDraftStore($db,$validator);ck($store->restore($digest,$w,$e,9,$oldId)===['result'=>'DENIED']&&!$db->steps);
 echo "$n Studio history/restore checks passed\n";
+
+$n=0;
+$chunk=static fn(string $type,string $data)=>pack('N',strlen($data)).$type.$data.hash('crc32b',$type.$data,true);
+$png="\x89PNG\r\n\x1a\n".$chunk('IHDR',pack('NNCCCCC',1,1,8,6,0,0,0)).$chunk('tEXt',"Comment\0PRIVATE").$chunk('IDAT',gzcompress("\0\xff\0\0\xff")).$chunk('IEND','');
+$withPhoto=$copy($projects[0]);$withPhoto->image='data:image/png;base64,'.base64_encode($png);$withPhoto->blocks[0]->image=$withPhoto->image;
+reject(fn()=>$validator->validate($encode($withPhoto)));
+$normalizedPhoto=$validator->validate($encode($withPhoto),true);$photo=json_decode($normalizedPhoto);
+ck($validator->validate($normalizedPhoto)===$normalizedPhoto&&$photo->image!==$withPhoto->image&&$photo->blocks[0]->image===$photo->image);
+$projection=$validator->publishedProjection($normalizedPhoto);
+ck($projection['media']['image']===$photo->image&&$projection['media']['blocks'][0]===$photo->image&&!isset($projection['image']));
+$bad=$copy($withPhoto);$bad->image='data:image/jpeg;base64,AAAA';reject(fn()=>$validator->validate($encode($bad),true));
+echo "$n Studio integrated media checks passed\n";

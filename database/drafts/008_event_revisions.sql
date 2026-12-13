@@ -1,4 +1,4 @@
--- DESIGN DRAFT ONLY. Image-free server validator and owner draft writer implemented; engine acceptance required.
+-- DESIGN DRAFT ONLY. Server validator supports normalized bounded PNG media; engine acceptance required.
 -- Immutable revision bytes, never executable HTML. No UPDATE/DELETE grants to the publication runtime.
 CREATE TABLE event_revisions (
     id BINARY(16) NOT NULL PRIMARY KEY,

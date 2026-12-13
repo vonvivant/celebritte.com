@@ -43,7 +43,7 @@ final class PublicationLabEntry
                     if (substr_count($html,"connect-src 'none'")!==1) return GuestEventResponse::error(503);
                     $html=str_replace("connect-src 'none'","connect-src 'self'",$html);
                 }
-                return GuestEventResponse::page(str_replace('data-lab-path=""','data-lab-path="'.$uri.'"',$html),$studio);
+                return GuestEventResponse::page(str_replace('data-lab-path=""','data-lab-path="'.$uri.'"',$html),$studio||$p[1]==='guest-view-lab');
             }
             $routes=$factory();if (!$routes instanceof PublicationLabRoutes) return GuestEventResponse::error(503);
             return ($guest?$routes->guest:$routes->owner)->route($server,$input,$now);

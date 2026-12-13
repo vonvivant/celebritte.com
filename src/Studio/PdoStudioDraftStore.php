@@ -26,7 +26,7 @@ final class PdoStudioDraftStore implements StudioRevisionBackend
     {
         [$w,$e]=$this->scope($digest,$workspace,$event);
         if ($version<0 || $version>=self::MAX_VERSION) throw new \InvalidArgumentException('Invalid draft version');
-        $canonical=$this->validator->validate($project);$hash=hash('sha256',$canonical,true);
+        $canonical=$this->validator->validate($project,true);$hash=hash('sha256',$canonical,true);
         try {
             $this->begin(false);$owner=$this->owner($digest,$w,$e,true);
             if ($owner===null) return $this->finish(['result'=>'DENIED']);
