@@ -78,6 +78,10 @@ with tempfile.TemporaryDirectory() as directory:
                 assert page.get_by_role('link',name='Descargar asistencia (.csv)').get_attribute('href').endswith('/rsvp.csv')
                 assert page.locator('#schedule').get_by_text('Recepción').is_visible()
                 assert page.locator('#wishlist').get_by_text('Libro').is_visible()
+                wishlist_csv=exchange('/organizer/'+'b'*32+'/'+'c'*32+'/wishlist.csv')
+                assert wishlist_csv['status']==200 and wishlist_csv['headers']['Cache-Control']=='no-store'
+                assert 'text:Libro' in wishlist_csv['body']
+                assert page.get_by_role('link',name='Descargar regalos (.csv)').get_attribute('href').endswith('/wishlist.csv')
                 page.locator('#invitations .invite select').select_option('confirmed'); page.locator('#invitations .invite input').fill('2'); page.get_by_role('button',name='Guardar',exact=True).click()
                 page.get_by_text('Asistencia guardada.',exact=True).wait_for()
                 assert page.locator('#metrics strong').all_text_contents()==['3','2','0','1']

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerBackend','Event/EventSchedule','Event/RsvpSummary','Event/OrganizerRsvpCsv','Sharing/OrganizerCalendar','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerBackend','Event/EventSchedule','Event/RsvpSummary','Event/OrganizerRsvpCsv','Event/Wishlist','Event/OrganizerWishlistCsv','Sharing/OrganizerCalendar','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
 use Celebritte\Event\OrganizerBackend;
 use Celebritte\Http\OrganizerRouter;
 use Celebritte\Identity\Credentials;
@@ -81,4 +81,15 @@ $quota->allow=false;check(send($router,$export)->status===429 && count($backend-
 $backend->snapshot=null;check(send($router,$export)->status===404);
 $backend->snapshot=['invitations'=>[]];check(send($router,$export)->status===200);
 $backend->snapshot=['invitations'=>[['id'=>$i]]];$r=send($router,$export);check($r->status===503 && $r->body()===''&&!in_array(['Content-Disposition','attachment; filename="celebritte-rsvp.csv"'],$r->headers(),true));
+$wish=array_replace($base,['REQUEST_URI'=>$base['REQUEST_URI'].'/wishlist.csv']);
+$backend->snapshot=['wishlist'=>[['id'=>$i,'title'=>'=1+1','description'=>'Regalo privado','quantity'=>1,'priority'=>3,'status'=>'desired','visibility'=>'private','link'=>'https://example.invalid/?secret=1']]];
+$r=send($router,$wish);check($r->status===200&&str_contains($r->body(),'text:=1+1')&&!str_contains($r->body(),'secret=1'));
+check(in_array(['Content-Disposition','attachment; filename="celebritte-wishlist.csv"'],$r->headers(),true)&&in_array(['Cache-Control','no-store'],$r->headers(),true));
+$before=count($backend->calls);
+foreach ([['REQUEST_METHOD'=>'POST',405],['HTTP_COOKIE'=>'',403],['HTTP_SEC_FETCH_SITE'=>'cross-site',403],['REQUEST_URI'=>$wish['REQUEST_URI'].'?x=1',404]] as $case) {$status=array_pop($case);check(send($router,array_replace($wish,$case))->status===$status);}
+check(send($router,$wish,'x')->status===400&&count($backend->calls)===$before);
+$quota->allow=false;check(send($router,$wish)->status===429&&count($backend->calls)===$before);$quota->allow=true;
+$backend->snapshot=null;check(send($router,$wish)->status===404);
+$backend->snapshot=['wishlist'=>[]];check(send($router,$wish)->status===200);
+$backend->snapshot=['wishlist'=>[['id'=>$i]]];$r=send($router,$wish);check($r->status===503&&$r->body()===''&&!in_array(['Content-Disposition','attachment; filename="celebritte-wishlist.csv"'],$r->headers(),true));
 echo "$n organizer router checks passed\n";

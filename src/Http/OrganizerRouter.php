@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter,OwnerEventBackend,OwnerEvents,OrganizerRsvpCsv};
+use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter,OwnerEventBackend,OwnerEvents,OrganizerRsvpCsv,OrganizerWishlistCsv};
 use Celebritte\Identity\Credentials;
 use Celebritte\Sharing\OrganizerCalendar;
 use Celebritte\Security\{OrganizerThrottle,SessionTransport};
@@ -28,12 +28,18 @@ final readonly class OrganizerResponse
         if ($body==='' || strlen($body)>OrganizerRsvpCsv::MAX_BYTES) throw new \RuntimeException('RSVP export response exceeds budget');
         return new self(200,$body,'','rsvp');
     }
+    public static function wishlistCsv(#[\SensitiveParameter] string $body): self
+    {
+        if ($body==='' || strlen($body)>OrganizerWishlistCsv::MAX_BYTES) throw new \RuntimeException('Wishlist export response exceeds budget');
+        return new self(200,$body,'','wishlist');
+    }
     public function body(): string { return $this->payload; }
     public function headers(): array
     {
-        $headers=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"],['Content-Type',match($this->attachment){'calendar'=>'text/calendar; charset=UTF-8','rsvp'=>'text/csv; charset=UTF-8',default=>'application/json; charset=UTF-8'}],['Content-Length',(string)strlen($this->payload)]];
+        $headers=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"],['Content-Type',match($this->attachment){'calendar'=>'text/calendar; charset=UTF-8','rsvp','wishlist'=>'text/csv; charset=UTF-8',default=>'application/json; charset=UTF-8'}],['Content-Length',(string)strlen($this->payload)]];
         if ($this->attachment==='calendar') $headers[]=['Content-Disposition','attachment; filename="celebritte-cronograma.ics"'];
         if ($this->attachment==='rsvp') $headers[]=['Content-Disposition','attachment; filename="celebritte-rsvp.csv"'];
+        if ($this->attachment==='wishlist') $headers[]=['Content-Disposition','attachment; filename="celebritte-wishlist.csv"'];
         if ($this->status===405) $headers[]=['Allow',$this->allow];
         return $headers;
     }
@@ -63,7 +69,7 @@ final class OrganizerRouter
             $uri=$server['REQUEST_URI']??null;
             if (!is_string($uri)) return OrganizerResponse::error(404);
             $ownerRoute=preg_match('~\A/owner-events/([0-9a-f]{32})(?:/([0-9a-f]{32}))?\z~D',$uri,$path)===1;
-            $calendarRoute=false; $rsvpExportRoute=false;
+            $calendarRoute=false; $rsvpExportRoute=false; $wishlistExportRoute=false;
             if ($ownerRoute) {
                 if ($this->events===null) return OrganizerResponse::error(404);
                 $method=$server['REQUEST_METHOD']??null;
@@ -72,7 +78,8 @@ final class OrganizerRouter
             } else {
                 $calendarRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/calendar\.ics\z~D',$uri,$path)===1;
                 if (!$calendarRoute) $rsvpExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/rsvp\.csv\z~D',$uri,$path)===1;
-                if (!$calendarRoute && !$rsvpExportRoute && !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
+                if (!$calendarRoute && !$rsvpExportRoute) $wishlistExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/wishlist\.csv\z~D',$uri,$path)===1;
+                if (!$calendarRoute && !$rsvpExportRoute && !$wishlistExportRoute && !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
                 if (in_array($path[3]??null,['settings','notifications','money-goals'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
                 $mutation=isset($path[4]); $content=$mutation && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
                 if (($server['REQUEST_METHOD']??null)!==$method) return OrganizerResponse::error(405,$method);
@@ -141,6 +148,11 @@ final class OrganizerRouter
                 $rows=$dashboard['invitations']??null;
                 if (!is_array($rows)) return OrganizerResponse::error(503);
                 return OrganizerResponse::rsvpCsv(OrganizerRsvpCsv::render($rows));
+            }
+            if ($wishlistExportRoute) {
+                $rows=$dashboard['wishlist']??null;
+                if (!is_array($rows)) return OrganizerResponse::error(503);
+                return OrganizerResponse::wishlistCsv(OrganizerWishlistCsv::render($rows));
             }
             if ($calendarRoute) {
                 $rows=$dashboard['schedule']['items']??null;

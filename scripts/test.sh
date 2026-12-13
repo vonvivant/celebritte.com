@@ -36,6 +36,7 @@ bash scripts/php-strict.sh tests/organizer_rsvp_csv.php
 bash scripts/php-strict.sh tests/event_schedule.php
 bash scripts/php-strict.sh tests/organizer_calendar.php
 bash scripts/php-strict.sh tests/wishlist.php
+bash scripts/php-strict.sh tests/organizer_wishlist_csv.php
 bash scripts/php-strict.sh tests/guest_inbox.php
 bash scripts/php-strict.sh tests/notification_intent.php
 bash scripts/php-strict.sh tests/outbox_policy.php
