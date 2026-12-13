@@ -113,7 +113,7 @@ final class PdoBillingCheckout
         PriceQuote::identifier($row['id']);$json=$row['quote_json'];
         if (!is_string($json) || strlen($json)>16384 || !is_string($row['quote_hash']) || !hash_equals($row['quote_hash'],hash('sha256',$json,true))) throw new \RuntimeException('Invalid quote snapshot');
         $quote=json_decode($json,true,16,JSON_THROW_ON_ERROR);
-        if (!is_array($quote) || ($quote['workspaceId']??null)!==$workspace || ($quote['eventId']??null)!==$event || !in_array($row['state'],['DRAFT_ORDER','PENDING','APPROVED','REJECTED','CANCELLED','EXPIRED','REFUNDED','CHARGEBACK','REVIEW'],true)) throw new \RuntimeException('Invalid order snapshot');
+        if (!is_array($quote) || ($quote['workspaceId']??null)!==$workspace || ($quote['eventId']??null)!==$event || !in_array($row['state'],['DRAFT_ORDER','PENDING','APPROVED','FREE_GRANTED','REJECTED','CANCELLED','EXPIRED','REFUNDED','CHARGEBACK','REVIEW'],true)) throw new \RuntimeException('Invalid order snapshot');
         return ['result'=>'EXISTING','id'=>$row['id'],'state'=>$row['state'],'quote'=>$quote];
     }
     private static function number(mixed $value): int

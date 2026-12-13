@@ -58,7 +58,7 @@ CREATE TABLE billing_orders (
     total_minor BIGINT UNSIGNED NOT NULL,
     quote_json VARBINARY(16384) NOT NULL,
     quote_hash BINARY(32) NOT NULL,
-    state ENUM('DRAFT_ORDER','PENDING','APPROVED','REJECTED','CANCELLED','EXPIRED','REFUNDED','CHARGEBACK','REVIEW') NOT NULL DEFAULT 'DRAFT_ORDER',
+    state ENUM('DRAFT_ORDER','PENDING','APPROVED','FREE_GRANTED','REJECTED','CANCELLED','EXPIRED','REFUNDED','CHARGEBACK','REVIEW') NOT NULL DEFAULT 'DRAFT_ORDER',
     created_at BIGINT UNSIGNED NOT NULL,
     quote_expires_at BIGINT UNSIGNED NOT NULL,
     UNIQUE KEY billing_request (workspace_id,event_id,request_key),
@@ -70,5 +70,7 @@ CREATE TABLE billing_orders (
     FOREIGN KEY (workspace_id,owner_user_id) REFERENCES memberships(workspace_id,user_id),
     FOREIGN KEY (price_version_id) REFERENCES billing_price_versions(id),
     FOREIGN KEY (price_version_id,coupon_id) REFERENCES billing_coupons(price_version_id,id),
-    CHECK (total_minor <= 1000000000000 AND created_at > 0 AND quote_expires_at > created_at)
+    CHECK (total_minor <= 1000000000000 AND created_at > 0 AND quote_expires_at > created_at),
+    CHECK (state <> 'FREE_GRANTED' OR total_minor=0),
+    CHECK (state <> 'APPROVED' OR total_minor>0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

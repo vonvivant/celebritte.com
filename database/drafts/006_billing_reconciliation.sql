@@ -31,7 +31,7 @@ CREATE TABLE billing_payment_ledger (
     CHECK (observed_at BETWEEN 1 AND 253402300799 AND received_at BETWEEN 1 AND 253402300799)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- One paid entitlement per order; free grants require a separate audited flow.
+-- One entitlement per order; paid evidence and free-grant audit are separate.
 CREATE TABLE billing_entitlements (
     order_id BINARY(16) NOT NULL PRIMARY KEY,
     workspace_id BINARY(16) NOT NULL,
