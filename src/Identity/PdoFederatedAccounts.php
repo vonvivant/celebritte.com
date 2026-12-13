@@ -3,12 +3,19 @@ declare(strict_types=1);
 namespace Celebritte\Identity;
 
 /** Never joins an existing account by email. Link requires explicit authenticated intent. */
-final class PdoFederatedAccounts implements FederatedAccountStore
+final class PdoFederatedAccounts implements FederatedAccountStore,OidcLinkGate
 {
     public function __construct(private readonly \PDO $pdo)
     {
         if($pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql'||$pdo->getAttribute(\PDO::ATTR_ERRMODE)!==\PDO::ERRMODE_EXCEPTION||$pdo->getAttribute(\PDO::ATTR_EMULATE_PREPARES)||$pdo->getAttribute(\PDO::ATTR_PERSISTENT))throw new \InvalidArgumentException('Dedicated native PDO required');
     }
+    public function permitsLink(#[\SensitiveParameter] string $baseDigest,#[\SensitiveParameter] string $password):bool
+    {
+        if(strlen($baseDigest)!==32||strlen($password)<1||strlen($password)>1024||$this->pdo->inTransaction())return false;
+        $hash=$this->q("SELECT u.password_hash FROM users u JOIN sessions s ON s.user_id=u.id LEFT JOIN admin_principals a ON a.user_id=u.id WHERE s.token_digest=? AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND s.created_at>UTC_TIMESTAMP(6)-INTERVAL 5 MINUTE AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND a.user_id IS NULL",[$baseDigest])->fetchColumn();
+        return is_string($hash)&&Credentials::verifyPassword($password,$hash);
+    }
+
     public function authenticate(OidcIdentity $identity,string $mode,?string $slug,string $locale,?string $baseDigest):array
     {
         if(!in_array($mode,['login','signup','link'],true)||!in_array($locale,['es','en','pt'],true)||($mode==='signup')!==($slug!==null)||($mode==='link')!==($baseDigest!==null)||($baseDigest!==null&&strlen($baseDigest)!==32))throw new \InvalidArgumentException('Invalid identity intent');

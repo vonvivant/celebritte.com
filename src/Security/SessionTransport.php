@@ -7,10 +7,11 @@ final class SessionTransport
 {
     private const ORIGIN = 'https://celebritte.com';
     public const SESSION = '__Host-celebritte_session';
+    public const OIDC = '__Host-celebritte_oidc';
     public const ADMIN = '__Host-celebritte_admin';
     public const PREAUTH = '__Host-celebritte_preauth';
-    private const PREAUTH_ACTIONS = ['login','register','verify_issue','verify_consume','reset_request','reset_consume'];
-    private const SESSION_ACTIONS = ['logout','organizer_rsvp_update','organizer_content_update','owner_event_mutation','owner_guest_mutation','owner_studio_mutation','owner_publication_mutation','owner_billing_mutation','admin_elevate'];
+    private const PREAUTH_ACTIONS = ['login','register','verify_issue','verify_consume','reset_request','reset_consume','oidc_begin'];
+    private const SESSION_ACTIONS = ['logout','organizer_rsvp_update','organizer_content_update','owner_event_mutation','owner_guest_mutation','owner_studio_mutation','owner_publication_mutation','owner_billing_mutation','admin_elevate','oidc_link'];
     private const ADMIN_ACTIONS=['admin_prices_mutation','admin_offers_mutation','admin_moderation_mutation','admin_logout'];
     private const CSRF_TTL = 600;
 
@@ -27,21 +28,21 @@ final class SessionTransport
     /** Values for separate Set-Cookie headers. Emit only over verified canonical HTTPS. */
     public static function cookie(string $name, #[\SensitiveParameter] string $value, int $maxAge): string
     {
-        $limit = match($name) { self::SESSION=>43200, self::ADMIN=>900, self::PREAUTH=>600, default=>throw new \InvalidArgumentException('Unknown cookie') };
+        $limit = match($name) { self::SESSION=>43200, self::ADMIN=>900, self::OIDC=>600, self::PREAUTH=>600, default=>throw new \InvalidArgumentException('Unknown cookie') };
         if (!self::validBinding($value) || $maxAge<1 || $maxAge>$limit) { throw new \InvalidArgumentException('Invalid cookie'); }
-        return $name.'='.$value.'; Max-Age='.$maxAge.'; Path=/; Secure; HttpOnly; SameSite='.($name===self::SESSION?'Lax':'Strict');
+        return $name.'='.$value.'; Max-Age='.$maxAge.'; Path=/; Secure; HttpOnly; SameSite='.(in_array($name,[self::SESSION,self::OIDC],true)?'Lax':'Strict');
     }
 
     public static function clear(string $name): string
     {
-        if (!in_array($name,[self::SESSION,self::PREAUTH,self::ADMIN],true)) { throw new \InvalidArgumentException('Unknown cookie'); }
-        return $name.'=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/; Secure; HttpOnly; SameSite='.($name===self::SESSION?'Lax':'Strict');
+        if (!in_array($name,[self::SESSION,self::PREAUTH,self::ADMIN,self::OIDC],true)) { throw new \InvalidArgumentException('Unknown cookie'); }
+        return $name.'=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/; Secure; HttpOnly; SameSite='.(in_array($name,[self::SESSION,self::OIDC],true)?'Lax':'Strict');
     }
 
     /** Read raw Cookie header to reject duplicates, rather than rely on PHP's collapsed cookie map. */
     public static function readCookie(#[\SensitiveParameter] string $header,string $name): ?string
     {
-        if (!in_array($name,[self::SESSION,self::PREAUTH,self::ADMIN],true)) { throw new \InvalidArgumentException('Unknown cookie'); }
+        if (!in_array($name,[self::SESSION,self::PREAUTH,self::ADMIN,self::OIDC],true)) { throw new \InvalidArgumentException('Unknown cookie'); }
         if (strlen($header)>8192 || preg_match('/[\x00-\x1f\x7f]/',$header)===1) { return null; }
         $found=null;
         foreach (explode(';',$header) as $part) {
