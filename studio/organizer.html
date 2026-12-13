@@ -220,7 +220,7 @@ function contentForm(parent,kind,row=null){
   const l=make('label',title),el=make(options?'select':'input');if(options){for(const [v,text] of options){const o=make('option',text);o.value=v;el.append(o)}}else el.type=type;
   el.value=String(value??'');el.setAttribute('aria-label',title);inputs[key]=el;l.append(el);wrap.append(l);
  }
- const visibility=[['private','Privado'],['guests','Invitados']];
+ const visibility=[['private','Privado'],['guests','Invitados (público si el evento es público)']];
  if(kind==='schedule'){field('title','Título actividad',row?.title);field('start','Inicio UTC (AAAA-MM-DDTHH:MM:SSZ)',row?.start);field('end','Fin UTC (AAAA-MM-DDTHH:MM:SSZ)',row?.end);field('visibility','Visibilidad actividad',row?.visibility||'private',visibility);appendScheduleLocalEditor(wrap,inputs.start,inputs.end)}
  if(kind==='wishlist'){field('title','Título regalo',row?.title);field('description','Descripción regalo',row?.description);field('quantity','Cantidad regalo',row?.quantity||1,null,'number');field('priority','Prioridad regalo',row?.priority||3,[1,2,3,4,5].map(n=>[String(n),String(n)]));field('status','Estado regalo',row?.status||'desired',[['desired','Deseado'],['reserved','Reservado'],['received','Recibido']]);field('visibility','Visibilidad regalo',row?.visibility||'private',visibility);field('link','Enlace HTTPS regalo',row?.link)}
  if(kind==='invitation')field('capacity','Cupos invitación',row?.capacity||1,null,'number');

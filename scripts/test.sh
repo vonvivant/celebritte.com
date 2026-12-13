@@ -19,6 +19,7 @@ bash scripts/php-strict.sh tests/guest_access.php
 bash scripts/php-strict.sh tests/guest_rsvp.php
 bash scripts/php-strict.sh tests/guest_rsvp_router.php
 bash scripts/php-strict.sh tests/published_event_reader.php
+bash scripts/php-strict.sh tests/guest_details_projection.php
 bash scripts/php-strict.sh tests/guest_event_router.php
 bash scripts/php-strict.sh tests/publication_runtime.php
 bash scripts/php-strict.sh tests/owner_publication_router.php

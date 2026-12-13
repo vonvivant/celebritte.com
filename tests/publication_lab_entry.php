@@ -42,4 +42,6 @@ $r=$send($base);ck($r->status===200&&json_decode($r->body(),true)['project']['ti
 $r=$send(array_replace($base,['REQUEST_URI'=>$owner]+$cookie));ck($r->status===200&&isset(json_decode($r->body(),true)['csrf'])&&$calls===2);
 ck($send($base,'',true,fn()=>null)->status===503);ck($send($base,'',true,fn()=>throw new RuntimeException('private'))->status===503);
 $fixture=json_decode(file_get_contents(__DIR__.'/fixtures/studio-server-sample.json'),true,32,JSON_THROW_ON_ERROR);$assembled=PublicationLabBootstrap::assemble(new LabPdo(),new StudioProjectValidator($fixture['manifest']),$transport,$gq,$oq,'merchant');ck($assembled instanceof PublicationLabRoutes&&$assembled->guest instanceof GuestEventRouter&&$assembled->owner instanceof OwnerPublicationRouter);
+ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/details','REQUEST_METHOD'=>'POST']))->status===405);
+ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/details']))->status===404);
 echo "$n publication lab entry checks passed\n";
