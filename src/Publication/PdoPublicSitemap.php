@@ -59,12 +59,12 @@ final class PdoPublicSitemap implements SitemapSource
                 $validator??=StudioProjectValidator::fromCatalog();
                 $revision=PdoPublishedRevision::read($this->pdo,$validator,$workspace,$event,$snapshot['revisionId'],min($remaining,StudioProjectValidator::MAX_BYTES));
                 $remaining-=$revision['bytes'];unset($revision);
-                $rows[]=['state'=>$snapshot['event'],'profile'=>$candidate['profile_slug'],'slug'=>$candidate['event_slug'],'until'=>$snapshot['activeUntil']];
+                $rows[]=['state'=>$snapshot['event'],'profile'=>$candidate['profile_slug'],'slug'=>$candidate['event_slug'],'until'=>$snapshot['activeUntil'],'asOf'=>$snapshot['asOf']];
             }
             // A right may expire while the bounded snapshot is being assembled. Check the final DB clock too.
-            $now=$this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn();
-            if ((!is_int($now)&&!is_string($now))||!preg_match('/\A[1-9][0-9]{0,11}\z/D',(string)$now)||(int)$now>253402300799) throw new \RuntimeException('Invalid sitemap clock');
-            $eligible=array_values(array_filter($rows,static fn(array $row):bool=>$row['until']>(int)$now));
+            $now=$this->publication->clock();
+            foreach ($rows as $row) if ($now<$row['asOf']) throw new \RuntimeException('Sitemap clock moved backwards');
+            $eligible=array_values(array_filter($rows,static fn(array $row):bool=>$row['until']>$now));
             $xml=PublicSitemap::render($eligible);
             if (!$this->pdo->commit()) throw new \RuntimeException('Sitemap snapshot unconfirmed');
             return $xml;

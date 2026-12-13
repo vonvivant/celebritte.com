@@ -20,6 +20,7 @@ final readonly class SitemapResponse
     {
         $h=[['Cache-Control','no-store'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"],['Content-Type','application/xml; charset=UTF-8'],['Content-Length',(string)strlen($this->payload)]];
         if ($this->status===405) $h[]=['Allow','GET'];
+        if ($this->status===429) $h[]=['Retry-After','60'];
         return $h;
     }
 }

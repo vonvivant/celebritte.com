@@ -34,7 +34,9 @@ final class PdoPublishedEventReader implements PublicEventBackend
             if ($s===null || !Policy::isLive($s['event'])) return $this->finish(null);
             $grant=$session!==null && $s['event']->visibility!==Visibility::Public?$this->guests->resolve($workspace,$event,$session,$s):null;
             if (!Policy::guestMayRead($s['event'],new \DateTimeImmutable('@'.$s['asOf']),$grant)) return $this->finish(null);
-            return $this->finish(['project'=>$this->projectWithin($workspace,$event,$s),'indexable'=>Policy::mayIndex($s['event'])]);
+            $project=$this->projectWithin($workspace,$event,$s);
+            if (!$this->publication->stillReadable($s,$grant)) return $this->finish(null);
+            return $this->finish(['project'=>$project,'indexable'=>Policy::mayIndex($s['event'])]);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
             throw new \RuntimeException('Published read unavailable');
@@ -56,6 +58,7 @@ final class PdoPublishedEventReader implements PublicEventBackend
             $project=$this->projectWithin($workspace,$event,$s);
             $title=self::metadataText($project['title'],120);$intro=self::metadataText($project['intro'],300);
             $meta=ShareMetadata::event($s['event'],$profile,$slug,$title,$intro,null,'',$row['locale']);
+            if (!$this->publication->stillReadable($s)) return $this->finish(null);
             return $this->finish(['project'=>$project,'metadata'=>$meta,'workspace'=>$workspace,'event'=>$event]);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}

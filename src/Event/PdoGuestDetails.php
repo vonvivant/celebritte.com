@@ -62,7 +62,9 @@ final class PdoGuestDetails implements GuestDetailsBackend,GuestAgendaBackend
             if ($s===null || !Policy::isLive($s['event'])) return $this->finish(null);
             $grant=$session!==null && $s['event']->visibility!==Visibility::Public?$this->guests->resolve($workspace,$event,$session,$s):null;
             if (!Policy::guestMayRead($s['event'],new \DateTimeImmutable('@'.$s['asOf']),$grant)) return $this->finish(null);
-            return $this->finish($read([hex2bin($workspace),hex2bin($event)],$s['asOf']));
+            $value=$read([hex2bin($workspace),hex2bin($event)],$s['asOf']);
+            if ($value!==null&&!$this->publication->stillReadable($s,$grant)) return $this->finish(null);
+            return $this->finish($value);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
             throw new \RuntimeException('Guest details unavailable');
