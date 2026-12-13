@@ -235,3 +235,8 @@ Cancelación interna DRAFT_ORDER por propietario vigente (también evento archiv
 3. Despacho durable PENDING antes de I/O, correlación e idempotencia proveedor; inbox de webhook y verificación autenticada.
 4. Aplicar decisiones de conciliación dentro de transacción y ledger, derecho por evento una sola vez; revisión manual, contracargos y expiración.
 5. HTTP/CSRF del propietario y admin, UI, sandbox y pruebas end-to-end; release sólo después de gates. Nunca liberar una reserva por simple timeout remoto.
+
+
+## Incremento: despacho durable de orden local
+
+PdoBillingDispatch::claim revalida propietario, sesión, evento, merchant/entorno/moneda, cotización canónica y aritmética histórica, scope y vigencia contra columnas persistidas; CAS DRAFT_ORDER→PENDING confirmado antes de permitir primer intento. Sólo CLAIMED devuelve referencia estable de orden; PENDING exige RECONCILE, sin reenvío ciego. Cero queda reservado para flujo interno gratuito; no publica, contacta proveedor ni libera cupones. El checksum no autentica un DB comprometido. 37 comprobaciones PHP 8.4.24 E_ALL con PDO simulado, lint de tres archivos y hashes cotejados; SQL real, dispatcher Mercado Pago, reconciliación posterior a crash, ledger y derechos siguen pendientes. DT-007/020/022 abiertas; 005 permanece borrador.
