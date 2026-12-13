@@ -325,4 +325,4 @@ Evidencia de esta intervención: suite de dominio final 85/85 PASS (63 iniciales
 
 ## Compatibilidad del transporte Mercado Pago
 
-CurlTransport verifica que la extensión cURL esté cargada antes de inicializar. Usa CURLOPT_PROTOCOLS_STR y CURLOPT_REDIR_PROTOCOLS_STR con HTTPS y límite de redirects cero, conservando las restricciones de host, TLS y tiempos. Requiere libcurl >= 7.85.0. El test compartido de política de transporte se ejecutó sólo en modo estático (24 checks con OIDC); sandbox real y conciliación siguen pendientes. No cambia precio, firma ni concesión.
+MercadoPagoCurl verifica que la extensión cURL esté cargada antes de inicializar. Usa CURLOPT_PROTOCOLS_STR y CURLOPT_REDIR_PROTOCOLS_STR con HTTPS y límite de redirects cero, conservando las restricciones de host, TLS y tiempos. Requiere libcurl >= 7.85.0. El test compartido de política de transporte se ejecutó sólo en modo estático (24 checks con OIDC); sandbox real y conciliación siguen pendientes. No cambia precio, firma ni concesión.

@@ -4,7 +4,7 @@
 
 ## Última intervención — compatibilidad y regresiones focalizadas
 
-Inventario Git recursivo sin truncar en la rama acumulativa: 448 archivos versionados, 84 Markdown y 143 bajo src/. Diez ramas identificadas; main permanece en v0.54.0, sin protección verificada, y migration/php85-strict-qa conserva un commit divergente. No se fusionan ni promueven ramas de laboratorio sin aceptación.
+Inventario Git recursivo sin truncar en la rama acumulativa: 448 archivos versionados, 84 Markdown y 143 bajo src/. Diez ramas identificadas; main permanece en v0.54.0, con protección deshabilitada (protected=false), y migration/php85-strict-qa conserva un commit divergente. No se fusionan ni promueven ramas de laboratorio sin aceptación.
 
 Cambios efectivos: transporte OIDC/MP compatible con el contrato cURL moderno; validación previa a consumir state o intercambiar código; preflight con libcurl >= 7.85.0; runners resistentes a Python optimizado y a argumentos desconocidos; manifiesto con cotejo catálogo/proyectos/estilos antes de escribir; agenda invitada UTC estricta y vista regenerada.
 
