@@ -18,6 +18,7 @@ final class PdoFreeCampaignSelector
         $flag=$this->q('SELECT enabled FROM billing_free_switch WHERE id=1 FOR UPDATE',[])->fetchColumn();
         if(!in_array($flag,[0,1,'0','1'],true))throw new \RuntimeException('Invalid global free switch');
         if((int)$flag===0)return ['result'=>'DISABLED'];
+        $now=$this->clock($now);
         $rows=$this->q('SELECT id,valid_from,valid_until,max_grants,max_per_workspace,used_slots FROM billing_free_policies WHERE price_version_id=? AND enabled=1 AND valid_from<=? AND valid_until>? ORDER BY id LIMIT 2 FOR UPDATE',[$price,$now,$now])->fetchAll(\PDO::FETCH_ASSOC);
         if(!$rows)return ['result'=>'POLICY_UNAVAILABLE'];
         if(count($rows)!==1)throw new \RuntimeException('Ambiguous free campaign');
@@ -30,7 +31,13 @@ final class PdoFreeCampaignSelector
         $offset=$row['max_per_workspace']-1;
         $existing=$this->q('SELECT order_id FROM billing_free_grants WHERE policy_id=? AND workspace_id=? ORDER BY order_id LIMIT 1 OFFSET '.$offset.' FOR UPDATE',[$row['id'],$workspace])->fetchColumn();
         if($existing!==false)return ['result'=>'LIMIT'];
-        return ['result'=>'OK','policy'=>$row['id'],'rule'=>$row];
+        $now=$this->clock($now);if($now>=$row['valid_until'])return ['result'=>'POLICY_UNAVAILABLE'];
+        return ['result'=>'OK','policy'=>$row['id'],'rule'=>$row,'now'=>$now];
+    }
+    private function clock(int $floor):int
+    {
+        $now=self::number($this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn());
+        if($now<$floor||$now>253402300799)throw new \RuntimeException('Invalid campaign clock');return $now;
     }
     private static function number(mixed $v):int
     {if((!is_string($v)&&!is_int($v))||!preg_match('/\A(?:0|[1-9][0-9]{0,12})\z/D',(string)$v))throw new \RuntimeException('Invalid campaign number');return (int)$v;}

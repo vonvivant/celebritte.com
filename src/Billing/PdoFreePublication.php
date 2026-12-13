@@ -48,7 +48,7 @@ final class PdoFreePublication
                 if($now<$issued||$now>=$expires)return $this->finish('QUOTE_EXPIRED');
                 $campaign=$this->freeCampaigns->select($price,$w,$now);
                 if($campaign['result']!=='OK')return $this->finish($campaign['result']);
-                $policy=$campaign['policy'];$rule=$campaign['rule'];
+                $policy=$campaign['policy'];$rule=$campaign['rule'];$now=$campaign['now'];
             }
             if ($now<$issued || $now>=$expires) return $this->finish('QUOTE_EXPIRED');
             if ($now<self::number($rule['valid_from']) || $now>=self::number($rule['valid_until'])) return $this->finish('POLICY_UNAVAILABLE');

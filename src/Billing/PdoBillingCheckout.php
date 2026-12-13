@@ -65,7 +65,7 @@ final class PdoBillingCheckout
             catch (\InvalidArgumentException) {return $this->finish(['result'=>'INVALID_QUOTE']);}
             if($quote['totalMinor']===0&&$this->freeCampaigns!==null){
                 $campaign=$this->freeCampaigns->select($price,$w,$now);
-                if($campaign['result']!=='OK')return $this->finish(['result'=>'FREE_UNAVAILABLE']);
+                if($campaign['result']!=='OK'||$campaign['now']>=$quote['expiresAt'])return $this->finish(['result'=>'FREE_UNAVAILABLE']);
             }
             $json=json_encode($quote,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES);if (strlen($json)>16384) throw new \RuntimeException('Quote exceeds budget');
             if ($coupon!==null) {
