@@ -9,5 +9,6 @@ foreach ([
     'Studio/StudioProjectValidator.php','Studio/PdoStudioDraftStore.php',
     'Publication/Policy.php','Publication/PdoPublicationSnapshot.php','Publication/PdoEventPublication.php',
     'Publication/PdoGuestAccess.php','Publication/PdoPublishedEventReader.php','Http/GuestEventRouter.php','Http/OwnerPublicationRouter.php',
+    'Infrastructure/PublicationLabBootstrap.php','Http/PublicationLabEntry.php',
 ] as $publicationDeclaration) require_once __DIR__.'/'.$publicationDeclaration;
 unset($publicationDeclaration);

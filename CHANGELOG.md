@@ -1,5 +1,7 @@
 # Changelog
 
+- Montaje sandbox de API y vistas de publicación; ver docs/13.
+
 - Vista de invitado de sólo lectura generada desde el renderer del Studio; ver docs/13.
 
 - Panel de publicación y credenciales con intercambio de JSON, CAS y prueba Chromium; ver docs/13.

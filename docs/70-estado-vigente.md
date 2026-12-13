@@ -319,3 +319,6 @@ Panel owner de publicación e invitados disponible como laboratorio; [alcance y 
 
 
 Vista de invitado generada desde Studio implementada en laboratorio; [contrato y evidencia](13-contrato-publicacion.md). QA visual y montaje pendientes.
+
+
+Montaje privado de publicación sandbox implementado; [contrato y pruebas](13-contrato-publicacion.md). No se cambia el gate público.
