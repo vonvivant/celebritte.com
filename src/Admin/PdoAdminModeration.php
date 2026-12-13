@@ -12,7 +12,7 @@ final class PdoAdminModeration
     {
         $cursor=$after===null?null:AdminModeration::id($after);
         return $this->transaction(function()use($admin,$base,$cursor):?array{
-            if($this->access->actorWithin($admin,$base,'users.read',false)===null)return null;
+            $actor=$this->access->actorWithin($admin,$base,'users.read',false);if($actor===null)return null;
             $sql="SELECT LOWER(HEX(u.id)) AS id,u.state,u.locale,u.email_verified_at IS NOT NULL AS verified,u.created_at,COALESCE(v.version,1) AS version,a.user_id IS NOT NULL AS protected FROM users u LEFT JOIN admin_user_versions v ON v.user_id=u.id LEFT JOIN admin_principals a ON a.user_id=u.id";
             $rows=$this->q($sql.($cursor===null?'':' WHERE u.id>?').' ORDER BY u.id LIMIT 51',$cursor===null?[]:[$cursor])->fetchAll(\PDO::FETCH_ASSOC);
             $more=count($rows)>50;if($more)array_pop($rows);$out=[];
@@ -21,7 +21,7 @@ final class PdoAdminModeration
                 if(!in_array($row['state'],['ACTIVE','SUSPENDED','DELETED'],true)||!in_array($row['locale'],['es','en','pt'],true))throw new \RuntimeException('Invalid account state');
                 $out[]=['id'=>$row['id'],'state'=>$row['state'],'locale'=>$row['locale'],'verified'=>self::flag($row['verified']),'createdAt'=>$row['created_at'],'version'=>(string)AdminModeration::version($row['version']),'protected'=>self::flag($row['protected'])];
             }
-            return ['users'=>$out,'next'=>$more?end($out)['id']:null];
+            return ['users'=>$out,'canWrite'=>AdminPolicy::permits($actor['role'],'users.write'),'next'=>$more?end($out)['id']:null];
         });
     }
 
@@ -43,8 +43,9 @@ final class PdoAdminModeration
             $next=AdminModeration::transition($state,$action);
             if($next===null)return ['result'=>'INVALID_STATE'];
             $withdrawn=0;
-            if($action==='suspend'){
-                // Account lock fences existing owner actions. A deadlock aborts the entire operation.
+            if(in_array($action,['suspend','reactivate'],true)){
+                // Account lock fences existing owner actions. Also withdraw legacy publications on reactivation.
+                // A deadlock aborts the entire operation.
                 $events=$this->q("SELECT id,workspace_id,policy_version FROM events WHERE owner_user_id=? AND lifecycle='PUBLISHED' ORDER BY id FOR UPDATE",[$id])->fetchAll(\PDO::FETCH_ASSOC);
                 foreach($events as $event){
                     $this->withdraw($event['workspace_id'],$event['id'],AdminModeration::version($event['policy_version']));
@@ -66,7 +67,7 @@ final class PdoAdminModeration
     {
         $cursor=$after===null?null:AdminModeration::id($after);
         return $this->transaction(function()use($admin,$base,$cursor):?array{
-            if($this->access->actorWithin($admin,$base,'events.read',false)===null)return null;
+            $actor=$this->access->actorWithin($admin,$base,'events.read',false);if($actor===null)return null;
             $rows=$this->q('SELECT LOWER(HEX(id)) AS id,LOWER(HEX(workspace_id)) AS workspace,LOWER(HEX(owner_user_id)) AS owner,lifecycle,visibility,policy_version,created_at FROM events'.($cursor===null?'':' WHERE id>?').' ORDER BY id LIMIT 51',$cursor===null?[]:[$cursor])->fetchAll(\PDO::FETCH_ASSOC);
             $more=count($rows)>50;if($more)array_pop($rows);$out=[];
             foreach($rows as $row){
@@ -74,7 +75,7 @@ final class PdoAdminModeration
                 if(!in_array($row['lifecycle'],['DRAFT','PUBLISHED','UNPUBLISHED','ARCHIVED','SUSPENDED'],true)||!in_array($row['visibility'],['PUBLIC','PRIVATE','INVITE_ONLY'],true))throw new \RuntimeException('Invalid event state');
                 $out[]=['id'=>$row['id'],'workspace'=>$row['workspace'],'owner'=>$row['owner'],'state'=>$row['lifecycle'],'visibility'=>$row['visibility'],'version'=>(string)AdminModeration::version($row['policy_version']),'createdAt'=>$row['created_at']];
             }
-            return ['events'=>$out,'next'=>$more?end($out)['id']:null];
+            return ['events'=>$out,'canWrite'=>AdminPolicy::permits($actor['role'],'events.write'),'next'=>$more?end($out)['id']:null];
         });
     }
 

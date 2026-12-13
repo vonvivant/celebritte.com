@@ -35,6 +35,7 @@ bash scripts/php-strict.sh tests/studio_png.php
 bash scripts/php-strict.sh tests/event_publication.php
 bash scripts/php-strict.sh tests/identity.php
 bash scripts/php-strict.sh tests/admin_security.php
+bash scripts/php-strict.sh tests/admin_moderation.php
 bash scripts/php-strict.sh tests/admin_seed_quota.php
 bash scripts/php-strict.sh tests/admin_offer_terms.php
 bash scripts/php-strict.sh tests/admin_http.php

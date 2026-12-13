@@ -63,7 +63,7 @@ by('coupon-create').onclick=couponCreate;by('campaign-create').onclick=campaignC
 
 function clearModeration(){modModel=null;by('mod-list').replaceChildren();by('mod-next').hidden=true;by('mod-reason').value='';}
 function validateModeration(kind,v){
- if(!['users','events','audit'].includes(kind)||!v||!csrfOk(v.csrf)||!Array.isArray(v[kind])||v[kind].length>50||(v.next!==null&&!idOk(v.next)))throw Error('Moderation model');
+ if(!['users','events','audit'].includes(kind)||!v||(kind==='audit'?v.csrf!==null:typeof v.canWrite!=='boolean'||(v.canWrite?!csrfOk(v.csrf):v.csrf!==null))||!Array.isArray(v[kind])||v[kind].length>50||(v.next!==null&&!idOk(v.next)))throw Error('Moderation model');
  for(const x of v[kind]){
   if(!idOk(x.id))throw Error('Subject');
   if(kind==='users'&&(!['ACTIVE','SUSPENDED','DELETED'].includes(x.state)||!['es','en','pt'].includes(x.locale)||typeof x.verified!=='boolean'||typeof x.protected!=='boolean'||!versionOk(x.version)))throw Error('User');
@@ -84,13 +84,13 @@ function renderModeration(){
   if(kind==='users'){
    item.append(el('p',x.state+' · '+x.locale+' · '+(x.verified?'Email verificado':'Sin verificar')));
    if(x.protected)item.append(el('p','Cuenta administrativa protegida'));
-   else if(x.state!=='DELETED')for(const [action,label] of [...(x.state==='ACTIVE'?[['suspend','Suspender']]:[['reactivate','Reactivar']]),['revoke','Revocar sesiones']]){
+   else if(data.canWrite&&x.state!=='DELETED')for(const [action,label] of [...(x.state==='ACTIVE'?[['suspend','Suspender']]:[['reactivate','Reactivar']]),['revoke','Revocar sesiones']]){
     const b=el('button',label);b.type='button';b.onclick=()=>modAction('user-change',{id:x.id,version:x.version,action},action==='suspend'?'¿Suspender la cuenta y retirar todas sus publicaciones?':'¿Confirmar '+label.toLowerCase()+'?');item.append(b);
    }
   }
   if(kind==='events'){
    item.append(el('p',x.state+' · '+x.visibility),el('p','Propietario: '+x.owner));
-   if(x.state==='PUBLISHED'){const b=el('button','Retirar publicación');b.type='button';b.onclick=()=>modAction('event-withdraw',{workspace:x.workspace,id:x.id,version:x.version},'¿Retirar este evento y revocar sus accesos de invitado?');item.append(b);}
+   if(data.canWrite&&x.state==='PUBLISHED'){const b=el('button','Retirar publicación');b.type='button';b.onclick=()=>modAction('event-withdraw',{workspace:x.workspace,id:x.id,version:x.version},'¿Retirar este evento y revocar sus accesos de invitado?');item.append(b);}
   }
   target.append(item);
  }
@@ -98,7 +98,7 @@ function renderModeration(){
 }
 async function fetchModeration(ticket,kind,cursor=null){const data=validateModeration(kind,await request(kind+(cursor?'/'+cursor:'')));if(ticket!==epoch)return;modModel={kind,data};renderModeration();}
 async function openModeration(kind,cursor=null){if(busy||!enabled)return;busy=true;const ticket=epoch;clearModeration();controls();try{await fetchModeration(ticket,kind,cursor);if(ticket===epoch)status('Listado actualizado.');}catch{if(ticket===epoch){clearModeration();status('Listado no disponible para esta sesión o rol.');}}finally{if(ticket===epoch){busy=false;controls();}}}
-async function modMutation(op,data){if(busy||!modModel)return;busy=true;const ticket=epoch,kind=modModel.kind,csrf=modModel.data.csrf;controls();try{const out=await post(op,data,csrf);if(ticket!==epoch)return;if(out.result!=='SAVED'||out.id!==data.id||!versionOk(out.version))throw Error('Mutation');await fetchModeration(ticket,kind);if(ticket===epoch)status('Moderación registrada.');}catch{if(ticket===epoch){clearModeration();status('Operación no confirmada. Consultá nuevamente y verificá permisos/MFA antes de repetir.');}}finally{if(ticket===epoch){busy=false;controls();}}}
+async function modMutation(op,data){if(busy||!modModel?.data.canWrite)return;busy=true;const ticket=epoch,kind=modModel.kind,csrf=modModel.data.csrf;controls();try{const out=await post(op,data,csrf);if(ticket!==epoch)return;if(out.result!=='SAVED'||out.id!==data.id||!versionOk(out.version))throw Error('Mutation');await fetchModeration(ticket,kind);if(ticket===epoch)status('Moderación registrada.');}catch{if(ticket===epoch){clearModeration();status('Operación no confirmada. Consultá nuevamente y verificá permisos/MFA antes de repetir.');}}finally{if(ticket===epoch){busy=false;controls();}}}
 for(const b of document.querySelectorAll('[data-mod]'))b.onclick=()=>openModeration(b.dataset.mod);
 by('mod-next').onclick=()=>{if(modModel?.data.next)openModeration(modModel.kind,modModel.data.next);};
 by('refresh').onclick=()=>load();by('elevate').onclick=elevate;by('logout').onclick=logout;by('add').onclick=add;by('create').onclick=create;by('next').onclick=()=>load(model?.next);

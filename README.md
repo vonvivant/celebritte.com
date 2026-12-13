@@ -8,7 +8,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 
 ## Administración de laboratorio
 
-MFA TOTP y permisos globales, aprovisionamiento CLI, precios versionados, cupones y campañas gratuitas con otorgamiento separado de Mercado Pago. Rutas privadas sin montaje público, borradores 013–015 no aplicados y aceptación SQL pendiente. Ver [contrato](docs/04-administracion.md) y [estado vigente](docs/70-estado-vigente.md).
+MFA TOTP y permisos globales, aprovisionamiento CLI, precios versionados, cupones y campañas gratuitas con otorgamiento separado de Mercado Pago. Rutas privadas sin montaje público, moderación de cuentas y eventos e índice de auditoría; borradores 013–016 no aplicados y aceptación SQL pendiente. Ver [contrato](docs/04-administracion.md) y [estado vigente](docs/70-estado-vigente.md).
 
 ## Documentación
 - [Producto](docs/01-producto.md)

@@ -723,3 +723,8 @@ Persistencia de listados cursor de usuarios/eventos sin contenido ni secretos; S
 
 
 La API /admin-lab añade users/events/audit con cursor y user-change/event-withdraw con CSRF separado, versión y motivo; panel muestra metadata mínima incluso para roles sin acceso comercial. Sin acceso a contenido privado ni edición de principales administrativos. Compilación V8 aprobada; pruebas HTTP/PDO y browser pendientes. Sin montar producción.
+
+
+### Moderación: permisos de lectura y reactivación
+
+Las vistas de SUPPORT/auditoría no reciben CSRF de mutación ni botones de escritura. La reactivación retira también publicaciones heredadas que pudieran permanecer activas desde una suspensión externa. 63 checks PHP 8.4.24 de política/roles con SHA de fuentes cotejados y 13 checks V8 de proyección del panel aprobados; no prueban transacciones SQL ni navegación. 016 es borrador. DT-003/006/009/037 siguen abiertas.

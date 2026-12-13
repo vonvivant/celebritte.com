@@ -87,7 +87,8 @@ final class AdminLabRouter
                     default=>$this->backend->prices($admin,$base,$cursor),
                 };
                 if($result===null)return GuestEventResponse::error(403);
-                $result['csrf']=$this->transport->csrf(SessionTransport::ADMIN,$adminToken,$moderation?'admin_moderation_mutation':($op==='offers'?'admin_offers_mutation':'admin_prices_mutation'),$now);
+                // Read-only audit/support projections do not receive mutation tokens.
+                $result['csrf']=$moderation&&($op==='audit'||($result['canWrite']??false)!==true)?null:$this->transport->csrf(SessionTransport::ADMIN,$adminToken,$moderation?'admin_moderation_mutation':($op==='offers'?'admin_offers_mutation':'admin_prices_mutation'),$now);
                 return GuestEventResponse::project($result);
             }
             $name=$op==='elevate'?SessionTransport::SESSION:SessionTransport::ADMIN;$binding=$op==='elevate'?$baseToken:$adminToken;
