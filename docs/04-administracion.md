@@ -231,3 +231,8 @@ Checkout interno PDO sobre borrador 005: propietario activo y verificado, sesió
 ## Incremento: publicación gratuita auditada
 
 PdoFreePublication::grant: orden local de total cero, sesión/propietario actuales, flag global deshabilitado por defecto, precio habilitado con free_allowed y política versionada elegida por servidor. Vigencia, cupo total y por workspace bajo lock/CAS; derecho, auditoría y estado FREE_GRANTED atómicos, sin binding ni ledger de proveedor. Replay no afirma derecho vigente; nunca publica. 007 y cambios 005/006 fuera del migrador. 22 comprobaciones PHP 8.4.24 E_ALL con PDO simulado, lint y hashes exactos; se ajustó lectura de órdenes y test de cancelación, no se reejecutó checkout en este incremento. Faltan administración RBAC, revocación gratuita auditada, lectura de derechos, SQL real y aprobación de reglas comerciales. Vigencia empieza al otorgar; cupo histórico por versión no se recicla por expiración. DT-022/007/009 abiertas.
+
+
+## Seguridad administrativa: RBAC y MFA
+
+Matriz de siete roles globales separada de OWNER de workspace; permisos conocidos explícitos, TOTP SHA-1 de seis dígitos/30 s con tolerancia ±1 y contador creciente; custodia de semilla XChaCha20-Poly1305 vinculada a usuario, llave externa. 40 checks PHP 8.4.24 E_ALL (incluye seis vectores RFC 6238 reducidos a seis dígitos), lint aprobado. Borrador 013 define principal, sesión administrativa vinculada a sesión base/generación y auditoría; sin administradores por defecto ni activación. Persistencia de elevación, step-up, cuotas, operaciones, recuperación/rotación y aceptación SQL pendientes. DT-003/009 abiertas.

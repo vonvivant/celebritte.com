@@ -650,3 +650,8 @@ Panel /owner-billing-panel-lab/{workspace}/{event} y API owner-billing-lab con o
 ### Verificación y endurecimiento del laboratorio billing
 
 49 comprobaciones de adaptador con clases de dominio reales, 10 de despacho, 19 de webhook/worker y 22 de configuración privada aprobadas en PHP 8.4.24 local (100 en total, no sumar repetición anterior). Se cotejaron hashes de fuentes/pruebas; las pruebas de despacho/inbox usan dobles de puertos y la de config carga subset de declaraciones. 10 comprobaciones V8 del modelo de panel, sin navegador. El montaje webhook ahora exige firma válida y shape de cuerpo antes de invocar fábrica PDO; bootstrap exige cURL si proveedor habilitado antes de cualquier claim. Se agregaron casos PHP de owner/montaje sin ejecutar. Pendientes suite completa, PDO real, HTTP, UI, pagos de prueba, recuperación de preferencia incierta, observabilidad y aceptación comercial. Sin cierre de DT ni activación pública.
+
+
+## Seguridad administrativa: RBAC y MFA
+
+Matriz de siete roles globales separada de OWNER de workspace; permisos conocidos explícitos, TOTP SHA-1 de seis dígitos/30 s con tolerancia ±1 y contador creciente; custodia de semilla XChaCha20-Poly1305 vinculada a usuario, llave externa. 40 checks PHP 8.4.24 E_ALL (incluye seis vectores RFC 6238 reducidos a seis dígitos), lint aprobado. Borrador 013 define principal, sesión administrativa vinculada a sesión base/generación y auditoría; sin administradores por defecto ni activación. Persistencia de elevación, step-up, cuotas, operaciones, recuperación/rotación y aceptación SQL pendientes. DT-003/009 abiertas.

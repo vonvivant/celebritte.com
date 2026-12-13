@@ -34,6 +34,7 @@ bash scripts/php-strict.sh tests/studio_server_drafts.php
 bash scripts/php-strict.sh tests/studio_png.php
 bash scripts/php-strict.sh tests/event_publication.php
 bash scripts/php-strict.sh tests/identity.php
+bash scripts/php-strict.sh tests/admin_security.php
 bash scripts/php-strict.sh tests/infrastructure.php
 bash scripts/php-strict.sh tests/database_config_security.php
 bash scripts/php-strict.sh tests/migration_runner.php
