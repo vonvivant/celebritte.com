@@ -341,3 +341,7 @@ Persistencia privada de revisiones sin fotos implementada en laboratorio; contra
 
 
 Vista de invitado generada desde Studio implementada en laboratorio; [contrato y evidencia](13-contrato-publicacion.md). QA visual y montaje pendientes.
+
+## Invariantes del manifiesto servidor
+
+`scripts/studio-manifest.py` rechaza inconsistencias mediante excepciones explícitas, no assert desactivables. Coteja schema/target, IDs y estados del catálogo, metadata de cada piloto, correspondencia exacta de proyectos y estilos únicos, antes de escribir. Recuento desde fuente real: 50 proyectos, 50 estilos, 1206 objetos raíz, salida idéntica al manifiesto versionado. 19 pruebas de guards con fixture, no aprobación visual. Conserva requisitos de edición, geometría, accesibilidad, interacción y aprobación comercial.

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.62.0 — 2026-12-13, endurecimiento de compatibilidad y contratos
+
+- OIDC: eliminar cierre cURL deprecado; validar contexto del callback antes de consumir el intento y prueba local antes de intercambiar el código.
+- Mercado Pago: protocolos HTTPS mediante opciones de cadena, redirects deshabilitados explícitamente y fallo controlado sin extensión cURL.
+- QA: preflight de libcurl >= 7.85.0; runner estricto, rechazo de Python optimizado y argumentos Studio desconocidos.
+- Studio: invariantes del manifiesto no eludibles con optimización; cotejo exacto de IDs, nombres, familias, proyectos y estilos con el catálogo.
+- Invitados: fechas civiles UTC estrictas, vista regenerada y regresión de agenda. Evidencia y limitaciones en docs/10 y docs/70. Sin migraciones ni lanzamiento.
+
 - Formularios invitados de mensajes y deseos con reintento idempotente y paginación.
 
 - API paginada de deseos aprobados y envío idempotente de mensajes con CSRF separado.

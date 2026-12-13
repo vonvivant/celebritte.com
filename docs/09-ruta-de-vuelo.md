@@ -388,3 +388,7 @@ Declaraciones aisladas billing-runtime, configuración privada con permisos 0700
 ### Avance F1/F4
 
 OIDC Google/Microsoft y moderación/revocación gratuita: implementación de laboratorio disponible. F1 exige aún alta Microsoft/no autoritativa por prueba local, recuperación y desvinculación, ejecución SQL/HTTP y proveedor. F4 exige aceptación SQL de moderación y revocación, permisos y conciliación real. No cerrar fases.
+
+## Dependencias de aceptación actualizadas
+
+F0 exige preflight PHP 8.5.x/libcurl moderno, protección de main y QA sin diagnósticos ni Python optimizado. F1 añade regresión de validación previa de OIDC; F2 cotejo manifiesto/proyectos; F3 agenda UTC estricta; F4 transporte MP actualizado. Son avances implementados, no cierres de fases. El estado operativo y bloqueos se consolidan en [70](70-estado-vigente.md).

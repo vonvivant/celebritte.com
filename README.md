@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-13. Desarrollo parcial. Producción NO-GO.**
 
+## Compatibilidad y regresiones vigentes
+
+Preflight PHP 8.5.x de 64 bits con libcurl >= 7.85.0 y opciones HTTPS de cadena. Los runners rechazan diagnósticos PHP y Python optimizado; el manifiesto coteja catálogo y proyectos reales. OIDC valida datos locales antes de consumir state o iniciar intercambio. Invitados rechazan instantes UTC no canónicos. Ver [QA](docs/10-qa-operaciones.md) y [estado vigente](docs/70-estado-vigente.md). El laboratorio no acredita aceptación integral ni habilita producción.
+
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
 Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por activar un evento y sus adicionales. Hosting compartido Hostinger, mercado Latinoamérica, español/inglés/portugués, registro email/Google/Microsoft. El lanzamiento comercial exige 50 diseños base totalmente editables; 250+ familias tipográficas y 150+ paletas son objetivos de catálogo. Meta editorial de 1.000 páginas SEO/GEO útiles, sin multiplicación artificial de contenido. Precios, planes, duración y publicaciones gratuitas configurables desde administración.

@@ -367,3 +367,13 @@ Policy::guestMayRead para PRIVATE/INVITE_ONLY exige coincidencia exacta de polic
 
 ## Runner Studio — 2026-12-13
 Runner Studio: 13 suites Python entregan el JS generado a Node por stdin UTF-8, no mediante un argumento -e sujeto a MAX_ARG_STRLEN; ajustado argv de inventario de láminas. Se reprodujo E2BIG con 200.000 bytes y la variante stdin completó conservando el argumento de inventario. Prueba del transporte, no ejecución integral de las 13 suites.
+
+## Regresiones de compatibilidad — 2026-12-13
+
+- `tests/oidc_flow.php`: 35 PASS en PHP 8.4.24, firma RSA real, transporte y almacén simulados; los dos fallos se reprodujeron al revertir aisladamente cada corrección.
+- `tests/php85_curl_policy.php --static-only`: 24 PASS sobre adapters reales; sin opción el test exige cURL y comprueba capacidades sin tráfico de proveedor. El entorno disponible no lo supera.
+- `tests/qa_guards.py`: 19 PASS con Node sintético; runner rechaza `PYTHONOPTIMIZE`, argumentos desconocidos y catálogos/proyectos/estilos inconsistentes. `bash -n` aprobado. Manifiesto real reconstruido en V8 y cotejado exactamente con el versionado (50 proyectos, 1206 raíces).
+- `tests/guest_details_ui.js`: 22 PASS en Node con fragmento exacto y DOM/API simulados; versión anterior falla con fecha civil imposible.
+- Renderer invitado: 1067 checks; modelos de panel Studio/billing/admin/moderación/derechos: 21/10/27/13/13 checks V8 con dobles. No equivalen a E2E de navegador.
+
+Ejecutar `scripts/test-all.sh` con PHP 8.5.x de 64 bits, extensiones exigidas y Node/Python/Chromium disponibles. El runner usa PHP estricto para check/preflight y no admite optimización Python; Studio sólo acepta sus argumentos documentados. No promover si falla un requisito. Preflight observado: seis incumplimientos con PHP 8.4.24 y sin pdo_mysql, mbstring, intl, curl ni opciones HTTPS de cadena. No se ejecutó el runner integral ni aceptación MariaDB/proveedores/hosting.

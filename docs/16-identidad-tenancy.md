@@ -239,3 +239,7 @@ Config privada sandbox disjunta, claves cifrado/cuota distintas de identidad, pe
 ### Evidencia criptográfica OIDC
 
 42 checks PHP 8.4.24 E_ALL con RSA 2048 generado por OpenSSL; SHA de Provider/Jwt cotejados antes del cambio de expiración; EmailKey extraída sin alterar su contrato. Suite retiene firmas válidas/alteradas, issuer/aud/azp/nonce, tiempos, hashes, clave/tenant Microsoft, autoridad de correo y PKCE. Se conserva exp validado en identidad y store vuelve a comprobar reloj DB antes de mutar/iniciar sesión; regresión adicional de exp ejecutada: 43/43 PASS en PHP 8.4.24 E_ALL, SHA d262adf22a70787b46dc773d2a314ec00ff58bf9 cotejado. No prueba cURL, proveedor, SQL ni montaje real. Alta Microsoft sin email local todavía bloqueada. DT-019 abierta.
+
+## Validación previa OIDC
+
+OidcFlow comprueba reloj positivo y digest de sesión base de 32 bytes (si se presenta) antes de consumir el intento. OidcClient comprueba código, verifier, nonce y reloj antes del intercambio remoto. Un dato local inválido no debe gastar state ni invocar el transporte. Se libera CurlHandle sin curl_close deprecado. La suite oidc_flow usa RSA real y almacén/transporte simulados (35 PASS), sin aceptar proveedor ni SQL; DT-019 permanece abierta.

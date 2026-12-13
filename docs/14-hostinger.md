@@ -221,3 +221,7 @@ Backup V2 streaming con límite de 1 GiB; 32 MiB + 19 bytes probados con memory_
 
 
 Worker SMTP: CLI explícito, PHP 8.5 y layout privado fuera de webroot/app, CA del sistema, permisos, lock estable y presupuesto por minuto/15 min. Probar permisos, FS, reloj, TLS, límite de ejecución y proveedor antes de autorizar. No instalar cron por esta evidencia. [75](75-worker-cli.md).
+
+## Transporte HTTP saliente
+
+Además de extensión cURL, comprobar libcurl >= 7.85.0 y disponibilidad de CURLOPT_PROTOCOLS_STR/CURLOPT_REDIR_PROTOCOLS_STR en PHP CLI y web. OIDC y Mercado Pago usan HTTPS de forma explícita sin redirects; no habilitar fallback HTTP ni omitir validación TLS. El preflight CLI comprueba capacidades, no conectividad, CA, DNS, cuenta o aceptación del proveedor. Verificar todo eso en el hosting real; no está aprovisionado.

@@ -322,3 +322,7 @@ SUPERADMIN con step-up puede revocar un derecho gratuito sandbox ARS específico
 
 
 Evidencia de esta intervención: suite de dominio final 85/85 PASS (63 iniciales + 22 de derechos/ventana MFA) y suite HTTP final 66/66 PASS (37 previas + 29 nuevas), PHP 8.4.24 E_ALL. SHA cotejados de AdminSecurity, AdminModeration, suite de dominio, AdminLabRouter, AdminLabEntry y SessionTransport. HTTP usa backend/cuota dobles y clase de respuesta extraída, no arranque completo; las transacciones PDO nuevas no están ejecutadas. Panel: 13 checks de moderación y 13 de derechos V8, compilación admin/billing aprobada. No se suman reejecuciones intermedias. Sin migraciones, sin cierre de DT y sin lanzamiento.
+
+## Compatibilidad del transporte Mercado Pago
+
+CurlTransport verifica que la extensión cURL esté cargada antes de inicializar. Usa CURLOPT_PROTOCOLS_STR y CURLOPT_REDIR_PROTOCOLS_STR con HTTPS y límite de redirects cero, conservando las restricciones de host, TLS y tiempos. Requiere libcurl >= 7.85.0. El test compartido de política de transporte se ejecutó sólo en modo estático (24 checks con OIDC); sandbox real y conciliación siguen pendientes. No cambia precio, firma ni concesión.

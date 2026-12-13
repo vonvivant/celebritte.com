@@ -1,8 +1,8 @@
 # Seguridad
 
-Estado: prototipo de dominio, no aplicación desplegable. No publicar este código como sitio web.
+Estado: implementación parcial de laboratorio, no aplicación aceptada para despliegue. No publicar este código como sitio web.
 Repositorio público: no incorporar secretos, datos de invitados, credenciales, dumps ni respaldos.
-La política de publicación es pura y no verifica identidad, tokens ni pagos. Persistencia futura debe resolver concesiones vigentes y revocación para cada acceso; no hidratar snapshots desde HTTP.
+La política de publicación es pura; los adaptadores de laboratorio resuelven identidad, concesiones, revocación y derechos. No hidratar snapshots desde HTTP. Su aceptación SQL/HTTP integral permanece pendiente.
 Objetivo OWASP ASVS 5 nivel 2 y controles adicionales críticos; no constituye certificación.
 Canal privado de reporte, responsables, política de incidentes y divulgación coordinada pendientes. No abrir issues públicos con secretos ni vulnerabilidades explotables.
 Ver [modelo de amenazas](docs/03-seguridad.md), [deuda](docs/12-deuda-tecnica.md) y [operaciones](docs/10-qa-operaciones.md).
@@ -286,3 +286,7 @@ ICS del propietario: reautoriza la sesión y el ámbito en lectura, sin token en
 HTML local Studio: exportación estática sin scripts, rutas ni credenciales; CSP con recursos locales data: para fotos, no conexión externa. No es autorización, cifrado ni borrado remoto; contiene datos del proyecto y no debe compartirse si son privados. [80](docs/80-exportacion-html-local.md).
 
 Policy::guestMayRead para PRIVATE/INVITE_ONLY exige coincidencia exacta de policyVersion entre snapshot confiable y grant, adicional a live, eventId, scope, expiración y no revocado. Versiones enteras 1..999999999999999999; null de snapshot incompleto deniega acceso privado, incluso si ambos faltan. PUBLIC y reglas de indexación conservan contrato. Volver a una visibilidad anterior no revalida un grant de versión vieja si persistencia incrementa la versión en cada transición. [13](13-contrato-publicacion.md).
+
+## Controles adicionales del laboratorio
+
+OIDC rechaza código/verifier/nonce/reloj inválidos antes del transporte; reloj y digest de sesión inválidos antes del consumo de state. Transporte HTTPS sin redirects, requisito de libcurl actualizado. El cliente de invitados rechaza fechas UTC normalizadas por Date.parse; no reemplaza validación/autorización server-side. Las pruebas aisladas no acreditan TLS, proveedor, DB ni navegación real.
