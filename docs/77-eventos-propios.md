@@ -34,3 +34,6 @@ Evidencia posterior: suite owner_events.php ejecutada localmente sobre las clase
 ## Incremento: filtros de eventos propios
 
 Mis eventos: búsqueda por nombre/slug sin distinguir mayúsculas ni acentos, filtro de ciclo de vida combinado, contador y limpieza. Oculta tarjetas sin recrear formularios, preserva cambios sin guardar durante filtrado; no persistir filtros ni llamar a red. Revocación limpia filtros y DOM. 10 comprobaciones V8 sobre helpers exactos y compilación JS completa; prueba Chromium ampliada no ejecutada.
+
+
+Panel owner de publicación e invitados disponible como laboratorio; [alcance y evidencia](13-contrato-publicacion.md). Entrada pública bloqueada.

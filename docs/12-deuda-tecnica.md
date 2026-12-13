@@ -661,3 +661,6 @@ Inventario owner de credenciales implementado; [contrato y evidencia](13-contrat
 
 
 API owner de publicación, borrador y credenciales implementada; [contrato y evidencia](13-contrato-publicacion.md). Sin activación pública.
+
+
+Panel owner de publicación e invitados disponible como laboratorio; [alcance y evidencia](13-contrato-publicacion.md). Entrada pública bloqueada.

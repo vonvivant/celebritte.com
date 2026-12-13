@@ -60,7 +60,7 @@ final class PdoGuestAccess
                 $status=match(true){$revoked!==null=>'REVOKED',$expires<=$now=>'EXPIRED',!Policy::isLive($state)||$scope!==$state->visibility||$version!==$state->policyVersion=>'INACTIVE',$session!==null&&$session<=$now=>'CONSUMED',$redeemed!==null=>'REDEEMED',default=>'PENDING'};
                 $items[]=['id'=>$r['id'],'invitationId'=>$r['invitation_id'],'scope'=>$scope->value,'issuedAt'=>$issued,'expiresAt'=>$expires,'sessionExpiresAt'=>$session,'status'=>$status];
             }
-            return ['grants'=>$items,'canIssue'=>Policy::isLive($state)&&$state->visibility!==Visibility::Public&&count($items)<self::MAX_RECORDS,'visibility'=>$state->visibility->value];
+            return ['grants'=>$items,'canIssue'=>Policy::isLive($state)&&$state->visibility!==Visibility::Public&&count($items)<self::MAX_RECORDS,'visibility'=>$state->visibility->value,'lifecycle'=>$state->lifecycle->value,'policyVersion'=>(string)$state->policyVersion,'activeUntil'=>$s['activeUntil'],'revisionId'=>$s['revisionId']];
         });
     }
 

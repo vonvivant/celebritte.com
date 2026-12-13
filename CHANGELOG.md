@@ -1,5 +1,7 @@
 # Changelog
 
+- Panel de publicación y credenciales con intercambio de JSON, CAS y prueba Chromium; ver docs/13.
+
 - API owner de borradores, publicación y credenciales con CSRF separado; ver docs/13.
 
 - Inventario privado de credenciales de invitados; ver docs/13.
