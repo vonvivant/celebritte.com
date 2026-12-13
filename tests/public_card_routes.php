@@ -70,6 +70,6 @@ foreach([
 ] as $invalid){$backend->value=array_replace($good,['metadata'=>$invalid]);foreach($paths as $suffix)ck($send($suffix)->status===503);}
 $backend->value=$good;
 foreach(['en'=>'not active','pt'=>'não está ativo'] as $locale=>$notice){$other=ShareMetadata::event($state,'valentina','boda','Title','Text',null,'',$locale);ck(str_contains(PublicCardDocument::render($other,'digital-square'),$notice));}
-reject(fn()=>PublicCardDocument::render($meta,'bad'));reject(fn()=>GuestEventResponse::publicQr('not png'));
-$r=GuestEventResponse::redeemed('fixture=');$h=$headers($r);ck($r->status===204&&!isset($h['Content-Length'],$h['Content-Type'],$h['Content-Disposition'])&&$h['Set-Cookie']==='fixture=');
+reject(fn()=>PublicCardDocument::render($meta,'bad'));reject(fn()=>GuestEventResponse::publicQr('not png'));reject(fn()=>GuestEventResponse::publicQr("\x89PNG\r\n\x1a\n".str_repeat('x',32)));
+$r=GuestEventResponse::redeemed('fixture=');$h=$headers($r);ck($r->status===204&&!isset($h['Content-Length'])&&!isset($h['Content-Type'])&&!isset($h['Content-Disposition'])&&$h['Set-Cookie']==='fixture=');
 echo "$n public card, QR and route checks passed (backend and quota doubles)\n";

@@ -45,7 +45,8 @@ final readonly class GuestEventResponse
     /** Only call with the locally generated PNG after a fresh public authorization. */
     public static function publicQr(string $png): self
     {
-        $info=strlen($png)<=1048576?@getimagesizefromstring($png):false;
+        if (strlen($png)<33||strlen($png)>1048576||!str_starts_with($png,"\x89PNG\r\n\x1a\n")) throw new \InvalidArgumentException('Invalid local QR');
+        try {$info=@getimagesizefromstring($png);} catch (\Throwable) {throw new \InvalidArgumentException('Invalid local QR');}
         if ($info===false||$info[2]!==IMAGETYPE_PNG||$info[0]!==$info[1]||$info[0]<444||$info[0]>684) throw new \InvalidArgumentException('Invalid local QR');
         return new self(200,$png,null,null,false,false,false,true);
     }
