@@ -652,7 +652,7 @@
 @keyframes motif-masqueradefan{from{opacity:0;transform:rotate(-12deg) scaleX(.2)}to{opacity:.4;transform:none}}
 .motion-on.density-advanced.venetianmask .theme-motif{animation:motif-masqueradefan 1.6s ease-out both;animation-delay:calc(var(--i)*65ms)}
 
-main.guest-main{display:block;min-height:0}.guest-access{max-width:520px;margin:20px auto;padding:20px;background:white;border-radius:12px}.guest-access .tools{margin:10px 0}.guest-controls{max-width:1100px;margin:10px auto;padding:0 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.guest-main .canvas{width:min(100%,1100px)}[hidden]{display:none!important}</style></head><body data-lab-path=""><main class="guest-main"><section class="guest-access" id="access"><h1>Tu invitación</h1><p>Ingresá el código si el evento requiere invitación. Es de un solo uso.</p><label>Código de acceso<input id="token" type="password" maxlength="64" autocomplete="off" spellcheck="false"></label><div class="tools"><button type="button" id="redeem">Abrir con código</button><button type="button" id="reload">Consultar invitación</button></div></section><p id="status" role="status" aria-live="polite" style="text-align:center"></p><div id="guest-content" hidden><div class="guest-controls"><button id="card" type="button">Ver tarjeta</button><button id="refresh" type="button">Actualizar</button><button id="leave" type="button">Cerrar acceso</button></div><div class="canvas"><article id="preview" class="page"></article></div></div></main><script>'use strict';
+main.guest-main{display:block;min-height:0}.guest-access{max-width:520px;margin:20px auto;padding:20px;background:white;border-radius:12px}.guest-access .tools{margin:10px 0}.guest-controls{max-width:1100px;margin:10px auto;padding:0 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.guest-main .canvas{width:min(100%,1100px)}.guest-rsvp{max-width:520px;margin:20px auto;padding:20px;border:1px solid #d8d5cf;border-radius:12px;background:white;color:#242322;min-width:0}[hidden]{display:none!important}</style></head><body data-lab-path=""><main class="guest-main"><section class="guest-access" id="access"><h1>Tu invitación</h1><p>Ingresá el código si el evento requiere invitación. Es de un solo uso.</p><label>Código de acceso<input id="token" type="password" maxlength="64" autocomplete="off" spellcheck="false"></label><div class="tools"><button type="button" id="redeem">Abrir con código</button><button type="button" id="reload">Consultar invitación</button></div></section><p id="status" role="status" aria-live="polite" style="text-align:center"></p><div id="guest-content" hidden><div class="guest-controls"><button id="card" type="button">Ver tarjeta</button><button id="refresh" type="button">Actualizar</button><button id="leave" type="button">Cerrar acceso</button></div><div class="canvas"><article id="preview" class="page"></article></div><fieldset id="rsvp-panel" class="guest-rsvp" hidden><legend>Confirmación de asistencia</legend><p id="rsvp-summary"></p><label>Tu respuesta<select id="rsvp-status"><option value="pending">Todavía no sé</option><option value="confirmed">Voy a asistir</option><option value="declined">No voy a asistir</option></select></label><label>Personas que asistirán<input id="rsvp-count" type="number" min="1" step="1" inputmode="numeric"></label><div class="tools"><button type="button" id="rsvp-save">Guardar respuesta</button><button type="button" id="rsvp-cancel">Cerrar formulario</button></div></fieldset></div></main><script>'use strict';
 const designs=[
  ['herbario-de-amor','Herbario de amor','Botánicas y naturales','botanical','#F5F4E7','#243B2D','#A4774C','#FFFFFF','serif','✿','Celebramos el amor','Valentina & Mateo','Un jardín, una promesa y una noche para recordar.','14 de noviembre · 18:00','Jardín de los Olivos','details,countdown,agenda,gallery,dress,rsvp,wishes,gifts'],
  ['petalos-de-seda','Pétalos de seda','Florales y románticas','floral','#FFF0F2','#542E3C','#B26D83','#FFF9FA','serif','❦','Mis quince años','Sofía','Entre flores y sueños, comienza una nueva historia.','21 de agosto · 20:00','Salón Magnolia','gallery,details,countdown,dress,agenda,rsvp,gifts,wishes'],
@@ -1660,7 +1660,7 @@ function guestState(project){
  return validateProject(model).state;
 }
 function render(){
- const p=by('preview');if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}
+ clearRsvp();const p=by('preview');if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}
  p.className='page '+state.style+' density-'+state.density+' motion-'+state.motion;p.replaceChildren();
  for(const [k,v] of Object.entries({bg:state.bg,ink:state.ink,accent:state.accent,paper:state.paper,head:Object.hasOwn(fonts,state.font)?fonts[state.font]:fonts.serif,body:Object.hasOwn(fonts,state.bodyFont)?fonts[state.bodyFont]:fonts.sans,space:state.space+'px',radius:state.radius+'px'}))p.style.setProperty('--'+k,v);
  if(showCard){p.append(cardPreview());applyTypography(p);return;}
@@ -1668,15 +1668,63 @@ function render(){
  if(state.ornament==='on'&&state.style==='floral'){const art=ornament(state.style),mirror=art.cloneNode(true);mirror.classList.add('mirror');hero.append(art,mirror);}
  if(state.ornament==='on'&&state.density==='advanced'&&state.style!=='botanical')hero.append(detailLayer(state.style));
  const mark=el('span',state.mark);mark.className='mark';mark.setAttribute('aria-hidden','true');const eyebrow=el('span',state.kicker);eyebrow.className='eyebrow';appendInvitationPlate(hero);hero.append(mark,eyebrow,el('h1',state.title),el('p',state.intro),el('p',state.date+' · '+state.place));p.append(hero);
- const sections=el('div');sections.className='sections';for(const block of state.blocks){const s=el('section');s.className='section';s.dataset.type=block.type;s.append(el('h2',block.title),el('p',block.body));sections.append(s);}
+ const sections=el('div');sections.className='sections';let rsvpAdded=false;for(const block of state.blocks){const s=el('section');s.className='section';s.dataset.type=block.type;s.append(el('h2',block.title),el('p',block.body));if(block.type==='rsvp'&&!rsvpAdded){rsvpAdded=true;const button=el('button','Consultar asistencia');button.type='button';button.className='demo guest-rsvp-trigger';button.setAttribute('aria-controls','rsvp-panel');button.onclick=()=>rsvpAction();s.append(button);}sections.append(s);}
  p.append(sections,el('footer','Celebritte · Invitación'));applyTypography(p);watchSections(sections);
 }
 const path=/^\/guest-view-lab\/([0-9a-f]{32})\/([0-9a-f]{32})$/.exec(document.body.dataset.labPath||'');
 const endpoint=path?'/guest-event-lab/'+path[1]+'/'+path[2]:null;
 let busy=false,epoch=0;
+
+// Family RSVP is loaded on demand, not included in the public render model.
+let rsvp=null;
+function clearRsvp(){
+ rsvp=null;by('rsvp-panel').hidden=true;by('rsvp-summary').textContent='';by('rsvp-status').value='pending';by('rsvp-count').value='';by('rsvp-count').removeAttribute('max');
+}
+function rsvpSnapshot(raw){
+ projectRecord(raw,['capacity','confirmed','status','version','csrf']);
+ if(!Number.isInteger(raw.capacity)||raw.capacity<1||raw.capacity>1000000||!Number.isInteger(raw.confirmed)||raw.confirmed<0||raw.confirmed>raw.capacity||!['pending','confirmed','declined'].includes(raw.status)||(raw.status==='confirmed'?raw.confirmed<1:raw.confirmed!==0)||typeof raw.version!=='string'||!/^[1-9][0-9]{0,17}$/.test(raw.version)||typeof raw.csrf!=='string'||!/^[1-9][0-9]{0,18}\.[0-9a-f]{64}$/.test(raw.csrf))throw Error('Invalid RSVP snapshot');
+ return raw;
+}
+function rsvpControls(){
+ by('rsvp-panel').disabled=busy||!rsvp;by('rsvp-count').disabled=by('rsvp-status').value!=='confirmed';
+ by('rsvp-save').disabled=!rsvp||rsvp.version==='999999999999999999';
+ for(const button of by('preview').querySelectorAll('.guest-rsvp-trigger'))button.disabled=busy;
+}
+async function loadRsvp(ticket){
+ const response=await request('/rsvp');if(ticket!==epoch)return false;
+ if(response.status===404){clearRsvp();return false;}
+ if(!response.ok)throw Error('RSVP unavailable');
+ const data=await response.json();if(ticket!==epoch)return false;
+ rsvp=rsvpSnapshot(data);by('rsvp-summary').textContent='Tu invitación incluye hasta '+rsvp.capacity+' '+(rsvp.capacity===1?'persona.':'personas.');by('rsvp-status').value=rsvp.status;by('rsvp-count').max=String(rsvp.capacity);by('rsvp-count').value=String(rsvp.confirmed||1);by('rsvp-panel').hidden=false;return true;
+}
+async function rsvpAction(save=false){
+ if(busy||!endpoint||!state||showCard||(save&&!rsvp))return;
+ const previous=rsvp;let payload=null;
+ if(save){
+  const selected=by('rsvp-status').value,value=by('rsvp-count').value;
+  const confirmed=selected==='confirmed'&&/^[1-9][0-9]{0,6}$/.test(value)?Number(value):0;
+  if(previous.version==='999999999999999999'||!['pending','confirmed','declined'].includes(selected)||(selected==='confirmed'&&(confirmed<1||confirmed>previous.capacity))){status('Revisá el cupo de tu invitación.');return;}
+  payload={version:previous.version,status:selected,confirmed};
+ }
+ busy=true;const ticket=epoch;clearRsvp();controls();status('Consultando asistencia…');
+ try{
+  let message='';if(save){
+   const response=await request('/rsvp',{method:'POST',headers:{'Content-Type':'application/json','X-Celebritte-CSRF':previous.csrf},body:JSON.stringify(payload)});
+   if(ticket!==epoch)return;
+   if(response.status===404){clearView();await read(ticket);if(ticket===epoch&&state)status('No hay una invitación familiar habilitada.');return;}
+   if(response.status===409||response.status===403)message='El estado cambió o venció la autorización. Revisá los datos antes de volver a guardar.';
+   else if(response.ok){const result=await response.json();if(ticket!==epoch)return;if(!['UPDATED','UNCHANGED'].includes(result.result))throw Error('Unexpected RSVP result');message='Tu respuesta quedó confirmada.';}
+   else throw Error('RSVP not confirmed');
+  }
+  const available=await loadRsvp(ticket);if(ticket!==epoch)return;
+  if(!available){clearView();await read(ticket);if(ticket===epoch&&state)status('No hay una invitación familiar habilitada.');return;}
+  status(message);
+ }catch{if(ticket===epoch){clearRsvp();status('No se pudo confirmar la asistencia. Consultá el estado antes de reintentar.');}}
+ finally{if(ticket===epoch){busy=false;controls();if(rsvp){by('rsvp-panel').scrollIntoView({block:'nearest'});by('rsvp-status').focus();}}}
+}
 function status(message){by('status').textContent=message;}
-function clearView(){if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}state=null;showCard=true;by('preview').replaceChildren();by('guest-content').hidden=true;by('access').hidden=false;by('token').value='';}
-function controls(){for(const id of ['redeem','reload','card','refresh','leave'])by(id).disabled=!endpoint||busy;by('token').disabled=!endpoint||busy;}
+function clearView(){clearRsvp();if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}state=null;showCard=true;by('preview').replaceChildren();by('guest-content').hidden=true;by('access').hidden=false;by('token').value='';}
+function controls(){for(const id of ['redeem','reload','card','refresh','leave'])by(id).disabled=!endpoint||busy;by('token').disabled=!endpoint||busy;rsvpControls();}
 async function request(suffix='',options={}){return fetch(endpoint+suffix,{credentials:'same-origin',cache:'no-store',redirect:'error',...options});}
 async function read(ticket){
  const r=await request();if(ticket!==epoch)return;
@@ -1697,6 +1745,7 @@ async function action(op){
  finally{code='';if(ticket===epoch){busy=false;controls();}}
 }
 function initGuest(){
+ by('rsvp-status').onchange=rsvpControls;by('rsvp-save').onclick=()=>rsvpAction(true);by('rsvp-cancel').onclick=clearRsvp;
  by('redeem').onclick=()=>action('redeem');by('reload').onclick=()=>action('read');by('refresh').onclick=()=>action('read');by('leave').onclick=()=>action('leave');by('card').onclick=()=>{if(state){showCard=true;render();}};
  window.addEventListener('pagehide',()=>{epoch++;busy=false;clearView();controls();});window.addEventListener('pageshow',e=>{if(e.persisted&&endpoint)action('read');});
  controls();if(endpoint)action('read');else status('Vista de laboratorio sin contexto autorizado.');

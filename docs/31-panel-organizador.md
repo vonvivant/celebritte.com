@@ -268,3 +268,6 @@ RSVP invitado familiar: almacenamiento y outbox implementados en laboratorio; [c
 
 
 RSVP de invitado ya dispone de transporte de laboratorio con CSRF específico y cuota; ver [13](13-contrato-publicacion.md). No activa rutas públicas ni envía correo.
+
+
+Micrositio invitado incorpora respuesta familiar por cupo y CAS; [contrato y evidencia](13-contrato-publicacion.md). La notificación se encola, no se envía desde la petición.

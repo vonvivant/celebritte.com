@@ -101,7 +101,7 @@ final class GuestEventRouter
         } catch (\Throwable) {return GuestEventResponse::error(503);}
     }
     /** Family RSVP is a separate authorized operation, not a side effect of a published read. */
-    private function rsvp(array $server,mixed $input,int $now,string $workspace,string $event,string $name,string $method,?string $origin,?string $site,string $peer): GuestEventResponse
+    private function rsvp(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,string $workspace,string $event,string $name,string $method,?string $origin,?string $site,string $peer): GuestEventResponse
     {
         if ($this->rsvp===null || $this->transport===null) return GuestEventResponse::error(404);
         $cookie=$server['HTTP_COOKIE']??'';if (!is_string($cookie)) return GuestEventResponse::error(400);

@@ -1,5 +1,7 @@
 # Changelog
 
+- Formulario RSVP familiar integrado en micrositio con recarga de conflicto y prueba Chromium aislada.
+
 - API RSVP familiar con sesión de invitado, CSRF específico y cuotas.
 
 - RSVP invitado vinculado a familia con CAS y outbox transaccional; ver docs/13.
