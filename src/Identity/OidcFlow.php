@@ -29,6 +29,7 @@ final readonly class OidcFlow
     public function complete(OidcProvider $provider,#[\SensitiveParameter] string $state,#[\SensitiveParameter] string $browser,#[\SensitiveParameter] string $code,?string $currentBase,int $now):array
     {
         OidcEncoding::randomToken($state);Credentials::tokenDigest($browser);OidcEncoding::code($code);
+        if($now<1||$now>253402300799||($currentBase!==null&&strlen($currentBase)!==32))throw new \InvalidArgumentException('Invalid OIDC callback context');
         $attempt=$this->attempts->consume($provider,$state,$browser);
         if($attempt===null)return ['result'=>'NO_ATTEMPT'];
         $base=$attempt['baseDigest'];
