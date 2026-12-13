@@ -274,3 +274,6 @@ Micrositio invitado incorpora respuesta familiar por cupo y CAS; [contrato y evi
 
 
 Almacén de mensajes y deseos invitados con dedupe, moderación y outbox disponible en laboratorio; [contrato y pruebas](13-contrato-publicacion.md). Sin aplicación de 010 ni cierre DT-005/006/016/042/057/058.
+
+
+Bandeja invitada integrada con API paginada y CSRF específico; ver [13](13-contrato-publicacion.md).

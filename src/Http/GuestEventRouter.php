@@ -4,7 +4,7 @@ namespace Celebritte\Http;
 
 use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader};
 use Celebritte\Security\{GuestThrottle,SessionTransport};
-use Celebritte\Event\GuestRsvpBackend;
+use Celebritte\Event\{GuestRsvpBackend,GuestInboxBackend,GuestInbox};
 
 interface GuestEventBackend
 {
@@ -50,22 +50,23 @@ final readonly class GuestEventResponse
 /** Direct HTTPS laboratory transport; not mounted in public/index.php. No query token or automatic GET redemption. */
 final class GuestEventRouter
 {
-    public function __construct(private readonly GuestEventBackend $backend,private readonly GuestThrottle $quota,private readonly ?GuestRsvpBackend $rsvp=null,private readonly ?SessionTransport $transport=null) {}
+    public function __construct(private readonly GuestEventBackend $backend,private readonly GuestThrottle $quota,private readonly ?GuestRsvpBackend $rsvp=null,private readonly ?SessionTransport $transport=null,private readonly ?GuestInboxBackend $inbox=null) {}
     public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now): GuestEventResponse
     {
         try {
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
-            $rsvpRoute=($p[3]??null)==='/rsvp';$method=$server['REQUEST_METHOD']??null;
-            $allowed=$rsvpRoute?['GET','POST']:(isset($p[3])?['POST']:['GET']);
+            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            $rsvpRoute=($p[3]??null)==='/rsvp';$inboxRoute=str_starts_with($p[3]??'','/inbox');$method=$server['REQUEST_METHOD']??null;
+            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute?['GET']:(isset($p[3])?['POST']:['GET']));
             if (!in_array($method,$allowed,true)) return GuestEventResponse::error(405,implode(', ',$allowed));
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             if (($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com')) return GuestEventResponse::error(403);
             $peer=$server['REMOTE_ADDR']??null;if (!is_string($peer)||@inet_pton($peer)===false) return GuestEventResponse::error(400);
             if (!is_resource($input)||get_resource_type($input)!=='stream'||$now<1||$now>253402300799) return GuestEventResponse::error(503);
             $name='__Host-celebritte_guest_'.$p[2];
+            if ($inboxRoute) return $this->inbox($server,$input,$now,$p[1],$p[2],$name,$method,$origin,$site,$peer,(int)($p[4]??0));
             if ($rsvpRoute) return $this->rsvp($server,$input,$now,$p[1],$p[2],$name,$method,$origin,$site,$peer);
             if (($p[3]??null)==='/leave') {
                 $byte=@fread($input,1);if ($byte===false||($byte===''&&!feof($input))) return GuestEventResponse::error(503);
@@ -128,6 +129,38 @@ final class GuestEventRouter
         if (!$this->quota->allow('POST',$peer,$event)) return GuestEventResponse::error(429);
         $out=$this->rsvp->update($workspace,$event,$session,$version,$m[2],$confirmed);
         return match($out['result']??null){'UPDATED','UNCHANGED'=>GuestEventResponse::project(['result'=>$out['result']]),'CONFLICT'=>GuestEventResponse::error(409),'INVALID_CAPACITY'=>GuestEventResponse::error(400),null=>$out===null?GuestEventResponse::error(404):GuestEventResponse::error(503),default=>GuestEventResponse::error(503)};
+    }
+    /** Authorize inbox reads and writes independently; only approved wishes can enter a guest response. */
+    private function inbox(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,string $workspace,string $event,string $name,string $method,?string $origin,?string $site,string $peer,int $page): GuestEventResponse
+    {
+        if ($this->inbox===null || $this->transport===null) return GuestEventResponse::error(404);
+        $cookie=$server['HTTP_COOKIE']??'';if (!is_string($cookie)) return GuestEventResponse::error(400);
+        try {$session=self::session($cookie,$name);}catch (\InvalidArgumentException){return GuestEventResponse::error(400);}
+        if ($method==='GET') {
+            $byte=@fread($input,1);if ($byte===false||($byte===''&&!feof($input))) return GuestEventResponse::error(503);
+            if ($byte!==''||!in_array($server['CONTENT_LENGTH']??'0',['','0'],true)) return GuestEventResponse::error(400);
+            if (!$this->quota->allow('GET',$peer,$event)) return GuestEventResponse::error(429);
+            $out=$this->inbox->read($workspace,$event,$session,$page);if ($out===null) return GuestEventResponse::error(404);
+            if (!is_bool($out['canSend']??null)||!is_array($out['wishes']??null)||count($out['wishes'])>100||($out['page']??null)!==$page||!is_bool($out['hasMore']??null)||($out['canSend']&&$session===null)) return GuestEventResponse::error(503);
+            $wishes=[];foreach ($out['wishes'] as $row) $wishes[]=['body'=>GuestInbox::body($row['body']),'createdAt'=>$row['createdAt']];
+            return GuestEventResponse::project(['canSend'=>$out['canSend'],'wishes'=>$wishes,'page'=>$page,'hasMore'=>$out['hasMore'],'csrf'=>$out['canSend']?$this->transport->csrf($name,$session,'guest_inbox_submit',$now):null]);
+        }
+        if ($session===null) return GuestEventResponse::error(404);
+        $csrf=$server['HTTP_X_CELEBRITTE_CSRF']??null;
+        if (!is_string($csrf)||!$this->transport->permits('POST',$origin,$site,$name,$session,'guest_inbox_submit',$csrf,$now)) return GuestEventResponse::error(403);
+        if (($server['CONTENT_TYPE']??null)!=='application/json') return GuestEventResponse::error(415);
+        $length=$server['CONTENT_LENGTH']??null;if ($length===null) return GuestEventResponse::error(411);
+        if (!is_string($length)||!preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D',$length)) return GuestEventResponse::error(400);
+        if ((int)$length>25000) return GuestEventResponse::error(413);
+        $body=@stream_get_contents($input,25001);if ($body===false) return GuestEventResponse::error(503);
+        if (strlen($body)>25000) return GuestEventResponse::error(413);
+        if (strlen($body)!==(int)$length) return GuestEventResponse::error(400);
+        try {$f=json_decode($body,true,4,JSON_THROW_ON_ERROR);}catch (\JsonException){return GuestEventResponse::error(400);}
+        if (!is_array($f)||array_keys($f)!==['requestId','kind','body']||$body!==json_encode($f,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_LINE_TERMINATORS)||!is_string($f['requestId'])||!preg_match('/\A[0-9a-f]{32}\z/D',$f['requestId'])||!in_array($f['kind'],['message','wish'],true)) return GuestEventResponse::error(400);
+        try {GuestInbox::body($f['body']);}catch (\InvalidArgumentException){return GuestEventResponse::error(400);}
+        if (!$this->quota->allow('POST',$peer,$event)) return GuestEventResponse::error(429);
+        $out=$this->inbox->submit($workspace,$event,$session,$f['requestId'],$f['kind'],$f['body']);
+        return match($out['result']??null){'SUBMITTED','ALREADY_SUBMITTED'=>GuestEventResponse::project(['result'=>$out['result']]),'CONFLICT','LIMIT'=>GuestEventResponse::error(409),null=>$out===null?GuestEventResponse::error(404):GuestEventResponse::error(503),default=>GuestEventResponse::error(503)};
     }
     private static function session(#[\SensitiveParameter] string $header,string $name): ?string
     {

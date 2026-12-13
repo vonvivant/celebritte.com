@@ -57,6 +57,7 @@ bash scripts/php-strict.sh tests/wishlist.php
 bash scripts/php-strict.sh tests/organizer_wishlist_csv.php
 bash scripts/php-strict.sh tests/guest_inbox.php
 bash scripts/php-strict.sh tests/guest_inbox_store.php
+bash scripts/php-strict.sh tests/guest_inbox_router.php
 bash scripts/php-strict.sh tests/notification_intent.php
 bash scripts/php-strict.sh tests/outbox_policy.php
 bash scripts/php-strict.sh tests/organizer_outbox.php

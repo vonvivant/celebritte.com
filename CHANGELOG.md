@@ -1,5 +1,7 @@
 # Changelog
 
+- API paginada de deseos aprobados y envío idempotente de mensajes con CSRF separado.
+
 - Bandeja invitada con deduplicación por credencial/solicitud y aviso transaccional.
 
 - Formulario RSVP familiar integrado en micrositio con recarga de conflicto y prueba Chromium aislada.

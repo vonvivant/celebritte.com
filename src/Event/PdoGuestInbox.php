@@ -8,7 +8,7 @@ use Celebritte\Publication\{PdoPublicationSnapshot,Policy,Visibility};
 
 interface GuestInboxBackend
 {
-    public function read(string $workspace,string $event,#[\SensitiveParameter] ?string $session): ?array;
+    public function read(string $workspace,string $event,#[\SensitiveParameter] ?string $session,int $page=0): ?array;
     public function submit(string $workspace,string $event,#[\SensitiveParameter] string $session,string $requestId,string $kind,#[\SensitiveParameter] string $body): ?array;
 }
 
@@ -17,21 +17,22 @@ final class PdoGuestInbox implements GuestInboxBackend
 {
     public const MAX_PER_GRANT=20;
     public const MAX_ROWS=1000;
+    public const PAGE_SIZE=100;
     private readonly PdoPublicationSnapshot $publication;
     public function __construct(private readonly \PDO $pdo,string $merchant,string $environment)
     { $this->publication=new PdoPublicationSnapshot($pdo,$merchant,$environment); }
 
-    public function read(string $workspace,string $event,#[\SensitiveParameter] ?string $session): ?array
-    { return $this->operate($workspace,$event,$session,null,null,null); }
+    public function read(string $workspace,string $event,#[\SensitiveParameter] ?string $session,int $page=0): ?array
+    { if ($page<0 || $page>=10) throw new \InvalidArgumentException('Invalid wish page');return $this->operate($workspace,$event,$session,null,null,null,$page); }
 
     public function submit(string $workspace,string $event,#[\SensitiveParameter] string $session,string $requestId,string $kind,#[\SensitiveParameter] string $body): ?array
     {
         PriceQuote::identifier($requestId);if (!in_array($kind,['message','wish'],true)) throw new \InvalidArgumentException('Invalid inbox kind');
         GuestInbox::body($body);
-        return $this->operate($workspace,$event,$session,$requestId,$kind,$body);
+        return $this->operate($workspace,$event,$session,$requestId,$kind,$body,0);
     }
 
-    private function operate(string $workspace,string $event,#[\SensitiveParameter] ?string $session,?string $requestId,?string $kind,#[\SensitiveParameter] ?string $body): ?array
+    private function operate(string $workspace,string $event,#[\SensitiveParameter] ?string $session,?string $requestId,?string $kind,#[\SensitiveParameter] ?string $body,int $page): ?array
     {
         PriceQuote::identifier($workspace);PriceQuote::identifier($event);
         try {$digest=$session===null?null:Credentials::tokenDigest($session);} catch (\InvalidArgumentException) {return null;}
@@ -54,14 +55,15 @@ final class PdoGuestInbox implements GuestInboxBackend
             if ($requestId===null) {
                 $share=$this->q('SELECT share_wishes FROM organizer_settings WHERE workspace_id=? AND event_id=?',$scope)->fetchColumn();
                 if (!in_array($share,[false,0,1,'0','1'],true)) throw new \RuntimeException('Invalid wish sharing preference');
-                $items=[];
+                $items=[];$hasMore=false;
                 if ($share===1||$share==='1') {
                     // Fetch only eligible wishes; private messages and pending/rejected content never enter the guest projection.
-                    $rows=$this->q("SELECT body,created_at FROM organizer_inbox WHERE workspace_id=? AND event_id=? AND kind='wish' AND moderation='approved' AND archived=0 ORDER BY created_at DESC,id DESC LIMIT 1001",$scope)->fetchAll(\PDO::FETCH_ASSOC);
-                    if (count($rows)>self::MAX_ROWS) throw new \RuntimeException('Inbox limit exceeded');
-                    foreach ($rows as $row) {$created=self::number($row['created_at']);if ($created<1||$created>253402300799) throw new \RuntimeException('Invalid wish time');$items[]=['body'=>GuestInbox::body($row['body']),'createdAt'=>$created];}
+                    $rows=$this->q("SELECT body,created_at FROM organizer_inbox WHERE workspace_id=? AND event_id=? AND kind='wish' AND moderation='approved' AND archived=0 ORDER BY created_at DESC,id DESC LIMIT 101 OFFSET ".($page*self::PAGE_SIZE),$scope)->fetchAll(\PDO::FETCH_ASSOC);
+                    if (count($rows)>self::PAGE_SIZE+1) throw new \RuntimeException('Wish page limit exceeded');
+                    $hasMore=count($rows)>self::PAGE_SIZE && $page<9;
+                    foreach (array_slice($rows,0,self::PAGE_SIZE) as $row) {$created=self::number($row['created_at']);if ($created<1||$created>253402300799) throw new \RuntimeException('Invalid wish time');$items[]=['body'=>GuestInbox::body($row['body']),'createdAt'=>$created];}
                 }
-                return $this->finish(['canSend'=>$grant!==null,'wishes'=>$items]);
+                return $this->finish(['canSend'=>$grant!==null,'wishes'=>$items,'page'=>$page,'hasMore'=>$hasMore]);
             }
             if ($grant===null) return $this->finish(null);
             $req=hex2bin($requestId);$hash=hash('sha256',$kind."\0".$body,true);

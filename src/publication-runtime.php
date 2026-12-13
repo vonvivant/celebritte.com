@@ -5,7 +5,7 @@ declare(strict_types=1);
 foreach ([
     'Identity/Credentials.php','Security/AuthThrottle.php','Security/GuestThrottle.php','Security/OrganizerThrottle.php','Security/SessionTransport.php',
     'Billing/PriceQuote.php','Billing/PaymentReconciliation.php',
-    'Billing/PdoPublicationEntitlements.php','Event/NotificationIntent.php','Event/PdoGuestRsvp.php',
+    'Billing/PdoPublicationEntitlements.php','Event/NotificationIntent.php','Event/PdoGuestRsvp.php','Event/GuestInbox.php','Event/PdoGuestInbox.php',
     'Studio/StudioProjectValidator.php','Studio/PdoStudioDraftStore.php',
     'Publication/Policy.php','Publication/PdoPublicationSnapshot.php','Publication/PdoEventPublication.php',
     'Publication/PdoGuestAccess.php','Publication/PdoPublishedEventReader.php','Http/GuestEventRouter.php','Http/OwnerPublicationRouter.php',

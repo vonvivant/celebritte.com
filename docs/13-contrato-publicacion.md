@@ -301,3 +301,8 @@ Primer bloque RSVP expone consulta a demanda; el formulario sólo muestra cupo/e
 ## Mensajes y deseos de invitados: almacenamiento
 
 PdoGuestInbox: lectura de evento live autorizado; sólo deseos aprobados/no archivados si share_wishes explícito (incluye evento público live, sin envío anónimo). Envío requiere sesión canjeada PRIVATE o INVITE_ONLY actual, con revalidación bajo lock de evento/grant. Tipo message o wish, texto literal UTF-8 de hasta 4000 bytes; nunca selecciona destinatario. Request ID 128 bits por grant y hash de payload, replay idéntico ALREADY_SUBMITTED; distinto CONFLICT; límite 20 recibos por grant y 1000 filas por evento. Inbox pendiente + recibo + intención de aviso al dueño atómicos, sin SMTP. 010 es borrador no aplicado; preservar recibos mientras grant usable, políticas de retención por aceptar. 24 checks PHP 8.4.24 E_ALL con PDO simulado, hashes exactos. Pendiente transporte/UI, concurrencia y SQL real.
+
+
+### API paginada de bandeja invitada
+
+GET /guest-event-lab/{workspace}/{event}/inbox (página 0) o /inbox/page/{1–9}; hasta 100 deseos aprobados, `page` y `hasMore`, `canSend`, CSRF sólo para sesión habilitada. Paginación por offset sobre orden estable created_at DESC/id DESC; cambios de moderación entre páginas pueden desplazar resultados. POST /inbox con JSON compacto UTF-8 {requestId,kind,body} y X-Celebritte-CSRF específico (no sirve para RSVP), cuota, límite 25 KB de transporte y 4000 bytes de texto. 200 SUBMITTED/ALREADY_SUBMITTED, 409 conflicto/límite, 404 denegado. 26 checks almacén y 37 checks HTTP PHP 8.4.24 E_ALL, regresiones de publicación aprobadas, sin DB/HTTPS real. Falta UI y retención.
