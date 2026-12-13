@@ -8,7 +8,7 @@ final class GuestInbox
     private const MAX_ROWS = 1000;
 
     /** Keep plain text, including line breaks; escape at the eventual rendering boundary. */
-    private static function body(mixed $value): string
+    public static function body(mixed $value): string
     {
         if (!is_string($value) || strlen($value)>4000 || trim($value)==='' || preg_match('//u',$value)!==1
             || preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/',$value)) {

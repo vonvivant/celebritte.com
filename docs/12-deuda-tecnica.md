@@ -673,3 +673,6 @@ Montaje privado de publicación sandbox implementado; [contrato y pruebas](13-co
 
 
 RSVP invitado familiar: almacenamiento y outbox implementados en laboratorio; [contrato y pruebas](13-contrato-publicacion.md). Pendiente transporte, UI y aceptación SQL real.
+
+
+Almacén de mensajes y deseos invitados con dedupe, moderación y outbox disponible en laboratorio; [contrato y pruebas](13-contrato-publicacion.md). Sin aplicación de 010 ni cierre DT-005/006/016/042/057/058.

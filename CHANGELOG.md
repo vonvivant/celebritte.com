@@ -1,5 +1,7 @@
 # Changelog
 
+- Bandeja invitada con deduplicación por credencial/solicitud y aviso transaccional.
+
 - Formulario RSVP familiar integrado en micrositio con recarga de conflicto y prueba Chromium aislada.
 
 - API RSVP familiar con sesión de invitado, CSRF específico y cuotas.

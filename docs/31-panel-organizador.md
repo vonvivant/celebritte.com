@@ -271,3 +271,6 @@ RSVP de invitado ya dispone de transporte de laboratorio con CSRF específico y 
 
 
 Micrositio invitado incorpora respuesta familiar por cupo y CAS; [contrato y evidencia](13-contrato-publicacion.md). La notificación se encola, no se envía desde la petición.
+
+
+Almacén de mensajes y deseos invitados con dedupe, moderación y outbox disponible en laboratorio; [contrato y pruebas](13-contrato-publicacion.md). Sin aplicación de 010 ni cierre DT-005/006/016/042/057/058.

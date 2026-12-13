@@ -296,3 +296,8 @@ GET /guest-event-lab/{workspace}/{event}/rsvp devuelve capacity, confirmed, stat
 ### Formulario de RSVP del micrositio
 
 Primer bloque RSVP expone consulta a demanda; el formulario sólo muestra cupo/estado/version/CSRF del grant familiar. Confirmar/rechazar/pendiente, validación de cupo, sin reintento automático; 409/403 recarga snapshot, 404 reconsulta publicación y descarta formulario. Cierre/pagehide invalida respuestas tardías. No hay datos RSVP en proyección pública. 1056 comprobaciones estructurales V8 de las 150 variantes y recorrido Chromium 320 px aislado de funciones/fieldset exactos con API simulada aprobados; no QA visual completo, SQL ni HTTPS real. UI requiere bloque RSVP; autorización backend es por grant familiar, no por presencia del bloque (decisión provisional de laboratorio).
+
+
+## Mensajes y deseos de invitados: almacenamiento
+
+PdoGuestInbox: lectura de evento live autorizado; sólo deseos aprobados/no archivados si share_wishes explícito (incluye evento público live, sin envío anónimo). Envío requiere sesión canjeada PRIVATE o INVITE_ONLY actual, con revalidación bajo lock de evento/grant. Tipo message o wish, texto literal UTF-8 de hasta 4000 bytes; nunca selecciona destinatario. Request ID 128 bits por grant y hash de payload, replay idéntico ALREADY_SUBMITTED; distinto CONFLICT; límite 20 recibos por grant y 1000 filas por evento. Inbox pendiente + recibo + intención de aviso al dueño atómicos, sin SMTP. 010 es borrador no aplicado; preservar recibos mientras grant usable, políticas de retención por aceptar. 24 checks PHP 8.4.24 E_ALL con PDO simulado, hashes exactos. Pendiente transporte/UI, concurrencia y SQL real.
