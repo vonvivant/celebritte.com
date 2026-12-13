@@ -14,6 +14,7 @@ bash scripts/php-strict.sh tests/billing_checkout.php
 bash scripts/php-strict.sh tests/billing_dispatch.php
 bash scripts/php-strict.sh tests/billing_reconciliation_store.php
 bash scripts/php-strict.sh tests/free_publication.php
+bash scripts/php-strict.sh tests/publication_snapshot.php
 bash scripts/php-strict.sh tests/identity.php
 bash scripts/php-strict.sh tests/infrastructure.php
 bash scripts/php-strict.sh tests/database_config_security.php
