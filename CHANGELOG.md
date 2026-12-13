@@ -714,4 +714,4 @@ El checkout de laboratorio y el grant usan selector de campaña compartido con l
 
 ### Panel y semántica HTTP
 
-27 comprobaciones V8 de validación del modelo del panel admin, incluyendo versiones decimales mayores de 2^53, rangos, estados, campañas y cupones. El response compartido elimina Content-Length y Content-Type en 204 (elevación/logout/canje), preservando Set-Cookie y cabeceras de seguridad. Regresión HTTP ampliada; ejecución de la copia final se documenta aparte. Sin aceptación FPM ni cierre de DT-051.
+27 comprobaciones V8 de validación del modelo del panel admin, incluyendo versiones decimales mayores de 2^53, rangos, estados, campañas y cupones. El response compartido elimina Content-Length y Content-Type en 204 (elevación/logout/canje), preservando Set-Cookie y cabeceras de seguridad. Regresión HTTP ampliada y reejecutada: 37/37 PASS en PHP 8.4.24 E_ALL con respuesta extraída y backend/cuotas dobles; lint de respuesta PASS. No se suma como cobertura nueva. Sin aceptación FPM ni cierre de DT-051.
