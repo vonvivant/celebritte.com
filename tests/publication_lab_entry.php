@@ -44,4 +44,12 @@ ck($send($base,'',true,fn()=>null)->status===503);ck($send($base,'',true,fn()=>t
 $fixture=json_decode(file_get_contents(__DIR__.'/fixtures/studio-server-sample.json'),true,32,JSON_THROW_ON_ERROR);$assembled=PublicationLabBootstrap::assemble(new LabPdo(),new StudioProjectValidator($fixture['manifest']),$transport,$gq,$oq,'merchant');ck($assembled instanceof PublicationLabRoutes&&$assembled->guest instanceof GuestEventRouter&&$assembled->owner instanceof OwnerPublicationRouter);
 ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/details','REQUEST_METHOD'=>'POST']))->status===405);
 ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/details']))->status===404);
+$studioPage="/owner-studio-lab/$w/$e";
+ck($send(array_replace($base,['REQUEST_URI'=>$studioPage]))->status===403);
+ck($send(array_replace($base,['REQUEST_URI'=>$studioPage,'REQUEST_METHOD'=>'POST']+$cookie))->status===405);
+$studioLoader=static fn(string $name)=>$name==='pilot.html'?'<body data-lab-path=""><meta content="connect-src \'none\'"></body>':'bad';
+$r=$send(array_replace($base,['REQUEST_URI'=>$studioPage]+$cookie),'',true,null,$studioLoader);
+ck($r->status===200&&str_contains($r->body(),$studioPage)&&str_contains($r->body(),"connect-src 'self'"));
+ck(str_contains(implode(' ',array_column($r->headers(),1)),"img-src data:"));
+ck($send(array_replace($base,['REQUEST_URI'=>$studioPage]+$cookie),'',true,null,fn()=>'<body data-lab-path=""></body>')->status===503);
 echo "$n publication lab entry checks passed\n";

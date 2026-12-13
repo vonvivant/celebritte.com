@@ -16,7 +16,7 @@ final class PublicationLabEntry
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;$method=$server['REQUEST_METHOD']??null;
             if (!is_string($uri)) return GuestEventResponse::error(404);
-            $page=preg_match('~\A/(guest-view-lab|owner-publication-panel-lab)/[0-9a-f]{32}/[0-9a-f]{32}\z~D',$uri,$p)===1;
+            $page=preg_match('~\A/(guest-view-lab|owner-publication-panel-lab|owner-studio-lab)/[0-9a-f]{32}/[0-9a-f]{32}\z~D',$uri,$p)===1;
             $guest=!$page&&preg_match('~\A/guest-event-lab/[0-9a-f]{32}/[0-9a-f]{32}(/redeem|/leave|/rsvp|/details|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$g)===1;
             $owner=!$page&&!$guest&&preg_match('~\A/owner-publication-lab/[0-9a-f]{32}/[0-9a-f]{32}/(grants|draft|issue|revoke|publish|unpublish)\z~D',$uri,$o)===1;
             if (!$page&&!$guest&&!$owner) return GuestEventResponse::error(404);
@@ -27,17 +27,23 @@ final class PublicationLabEntry
             if (!$page&&(($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com'))) return GuestEventResponse::error(403);
             $peer=$server['REMOTE_ADDR']??null;if (!is_string($peer)||@inet_pton($peer)===false) return GuestEventResponse::error(400);
             if (!is_resource($input)||get_resource_type($input)!=='stream'||$now<1||$now>253402300799) return GuestEventResponse::error(503);
-            if ($owner||($page&&$p[1]==='owner-publication-panel-lab')) {
+            if ($owner||($page&&$p[1]!=='guest-view-lab')) {
                 $cookie=$server['HTTP_COOKIE']??'';if (!is_string($cookie)||SessionTransport::readCookie($cookie,SessionTransport::SESSION)===null) return GuestEventResponse::error(403);
             }
             if ($page) {
                 $byte=@fread($input,1);if ($byte===false||($byte===''&&!feof($input))) return GuestEventResponse::error(503);
                 if ($byte!==''||!in_array($server['CONTENT_LENGTH']??'0',['','0'],true)) return GuestEventResponse::error(400);
                 // Fixed trusted file selector only. The shell has no event data or bearer; API requests authorize independently.
-                $name=$p[1]==='guest-view-lab'?'guest-view.html':'publication.html';
+                $name=match($p[1]){'guest-view-lab'=>'guest-view.html','owner-studio-lab'=>'pilot.html',default=>'publication.html'};
                 $html=$pageLoader===null?@file_get_contents(__DIR__.'/../../studio/'.$name,false,null,0,524289):$pageLoader($name);
                 if (!is_string($html)||strlen($html)>524288||substr_count($html,'data-lab-path=""')!==1) return GuestEventResponse::error(503);
-                return GuestEventResponse::page(str_replace('data-lab-path=""','data-lab-path="'.$uri.'"',$html));
+                $studio=$p[1]==='owner-studio-lab';
+                if ($studio) {
+                    // The offline pilot keeps connect-src none. Only this fixed private shell may reach the same-origin draft API.
+                    if (substr_count($html,"connect-src 'none'")!==1) return GuestEventResponse::error(503);
+                    $html=str_replace("connect-src 'none'","connect-src 'self'",$html);
+                }
+                return GuestEventResponse::page(str_replace('data-lab-path=""','data-lab-path="'.$uri.'"',$html),$studio);
             }
             $routes=$factory();if (!$routes instanceof PublicationLabRoutes) return GuestEventResponse::error(503);
             return ($guest?$routes->guest:$routes->owner)->route($server,$input,$now);
