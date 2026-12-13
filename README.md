@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-13. Desarrollo parcial. Producción NO-GO.**
 
+## Sitemap y QR de laboratorio
+
+`PublicSitemap` y `PdoPublicSitemap` generan XML de eventos públicos indexables bajo la política existente; indexación deshabilitada por defecto y siempre en sandbox. `LocalQrEncoder` genera PNG QR Model 2 ECC M con PHP/zlib, sin GD, Composer ni API externa, y conserva el puerto de tarjetas físicas. Las pruebas focalizadas y los límites de montaje/SQL/impresión se detallan en [estado vigente](docs/70-estado-vigente.md), [SEO](docs/07-seo-geo.md) y [tarjetas](docs/23-tarjetas-compartir-calendario.md).
+
 ## Compatibilidad y regresiones vigentes
 
 Preflight PHP 8.5.x de 64 bits con libcurl >= 7.85.0 y opciones HTTPS de cadena. Los runners rechazan diagnósticos PHP y Python optimizado; el manifiesto coteja catálogo y proyectos reales. OIDC valida datos locales antes de consumir state o iniciar intercambio. Invitados rechazan instantes UTC no canónicos. Ver [QA](docs/10-qa-operaciones.md) y [estado vigente](docs/70-estado-vigente.md). El laboratorio no acredita aceptación integral ni habilita producción.

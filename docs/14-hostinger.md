@@ -225,3 +225,7 @@ Worker SMTP: CLI explícito, PHP 8.5 y layout privado fuera de webroot/app, CA d
 ## Transporte HTTP saliente
 
 Además de extensión cURL, comprobar libcurl >= 7.85.0 y disponibilidad de CURLOPT_PROTOCOLS_STR/CURLOPT_REDIR_PROTOCOLS_STR en PHP CLI y web. OIDC y Mercado Pago usan HTTPS de forma explícita sin redirects; no habilitar fallback HTTP ni omitir validación TLS. El preflight CLI comprueba capacidades, no conectividad, CA, DNS, cuenta o aceptación del proveedor. Verificar todo eso en el hosting real; no está aprovisionado.
+
+## Requisitos QR y sitemap vigentes
+
+El encoder QR local ahora requiere PHP/zlib (ya incluido en preflight), no GD/Endroid/Composer para QR. Mantener GD/Imagick como evaluación de otras necesidades de media. Las dependencias Python y libzbar son sólo del entorno de QA, no instalar en hosting por este cambio. El sitemap requiere MariaDB aceptada, lectura consistente y permisos mínimos; sandbox y política apagada devuelven vacío. Sin instalación ni montaje en Hostinger.

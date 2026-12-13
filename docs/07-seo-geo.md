@@ -18,7 +18,9 @@ GEO es visibilidad en resultados generativos de buscadores, no incorporación de
 | Ideas para invitaciones | 60 |
 | Preguntas frecuentes desarrolladas | 50 |
 | Comparativas y alternativas | 30 |
-| **Total** | **1000** |
+| **Subtotal asignado** | **740** |
+| Pendiente de asignación editorial | 260 |
+| **Objetivo total** | **1000** |
 
 Ejemplos /plantillas/botanicas, /plantillas/{slug}, /eventos/casamientos, /eventos/15-anos, /guias/como-confirmar-asistencia, /estilos/old-money, /funciones/recordatorios, /argentina/buenos-aires/invitaciones-digitales sólo con valor local. Sin oficinas inventadas, investigar intención y solapamientos, fusionar equivalentes. ES/EN/PT con rutas propuestas por locale y hreflang recíproco sólo traducciones reales. Ver 15.
 
@@ -226,3 +228,7 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 ## SSR público por slug (laboratorio)
 
 GET /public-event-lab/{perfil}/{evento} resuelve slugs, propietario activo/verificado, derecho vigente, visibilidad PUBLIC, puntero y payload dentro del mismo snapshot. Perfil público opt-in sigue independiente de la visibilidad del evento; privados/no live devuelven 404 y no se resuelve cookie. Cuota por IP/global y hash de ruta antes de SQL. HTML semántico sin JavaScript, paleta validada, texto escapado y PNG normalizado; enlace a vista interactiva con arte completo y RSVP. Metadata ShareMetadata con canonical de contrato /perfil/evento, título/description OG/Twitter, sin imagen social hasta contar con asset aprobado. Sandbox siempre noindex/no-store, CSP sin scripts, canonical definitivo todavía no montado. 12 comprobaciones PHP 8.4.24 E_ALL del renderer con doble de metadata aprobadas y lint; SHA Git local 9aed67e9013d2b7fce9fc65656a00c942d3ca595. Suite real de metadata/SSR y rutas SQL nuevas preparadas, sin ejecutar. Pendiente fidelidad artística SSR, aceptación MariaDB/HTTP, rutas definitivas, sitemap y CMS. No se activa producción ni se cierra deuda.
+
+## Sitemap de eventos: implementación de laboratorio
+
+`PublicSitemap::render` recibe únicamente snapshots de servidor y aplica `Policy::mayIndex` antes de procesar los slugs. XML determinista, orden lexicográfico, sin datos personales, IDs internos, tokens, fechas lastmod inventadas ni alternates ficticios. `PdoPublicSitemap::render` sólo habilita URLs si entorno production y política global explícita; en sandbox o apagado devuelve vacío sin consulta. Selecciona propietarios activos/verificados, membresía OWNER activa, eventos PUBLIC/PUBLISHED con opt-in y puntero de publicación; revalida derecho y revisión con el snapshot compartido y vuelve a comprobar caducidad con reloj DB final. Máximo 500 candidatos, exceso/duplicado/error/commit incierto rechazan documento completo. 517 checks puros y 18 con PDO doble aprobados; no se prueba SQL real. Falta validar integridad del payload y concordancia SSR HTTP, escalado mediante sitemap index/segmentación, rutas públicas definitivas, CMS y retirada/monitorización real. No se crea ni sirve sitemap.xml público.

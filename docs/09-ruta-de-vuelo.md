@@ -392,3 +392,7 @@ OIDC Google/Microsoft y moderación/revocación gratuita: implementación de lab
 ## Dependencias de aceptación actualizadas
 
 F0 exige preflight PHP 8.5.x/libcurl moderno, protección de main y QA sin diagnósticos ni Python optimizado. F1 añade regresión de validación previa de OIDC; F2 cotejo manifiesto/proyectos; F3 agenda UTC estricta; F4 transporte MP actualizado. Son avances implementados, no cierres de fases. El estado operativo y bloqueos se consolidan en [70](70-estado-vigente.md).
+
+## Dependencias: descubrimiento y tarjetas
+
+F3/F5 incorporan generador de sitemap de eventos y QR PHP local con regresiones; se conserva gate de privacidad/SQL, HTTP, escala sitemap index, CMS y aceptación física/PDF. Los 740 cupos editoriales asignados dejan 260 por definir bajo revisión humana, no generar contenido de relleno. Ningún gate de lanzamiento se cierra.

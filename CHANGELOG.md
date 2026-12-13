@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.62.0 — 2026-12-13, sitemap y QR local
+
+- URL pública canónica compartida por metadata, sitemap y QR; rechaza slugs reservados, ambiguos, query y fragmentos.
+- Sitemap XML de eventos con política de indexación, snapshot PDO de sólo lectura, filtro de derechos y vencimiento final; máximo 500 candidatos, fail-closed, sin montaje público.
+- QR Model 2 versiones 3–8, ECC M, byte mode, Reed–Solomon, ocho máscaras, zona blanca de cuatro módulos y PNG con zlib. Sustituye el adaptador experimental Endroid/GD.
+- Regresiones de política, store, tarjetas y escaneo independiente; dependencias QA fijadas por versión directa. Corrección del subtotal editorial SEO: 740 asignadas, 260 por asignar dentro de la meta 1.000. No se aplica SQL ni se habilita producción.
+
 ## v0.62.0 — 2026-12-13, endurecimiento de compatibilidad y contratos
 
 - OIDC: eliminar cierre cURL deprecado; validar contexto del callback antes de consumir el intento y prueba local antes de intercambiar el código.

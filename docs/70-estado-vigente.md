@@ -2,6 +2,12 @@
 
 **2026-12-13 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
+## Última intervención — sitemap y QR local
+
+Desde el HEAD anterior se implementó `PublicEventUrl` y el sitemap XML de eventos (render y adapter PDO), condicionado a la política, propietario activo, derecho vigente y revisión publicada. Sandbox y política global apagada devuelven vacío sin consulta. Máximo 500 candidatos, error/duplicado/exceso sin documento parcial; no se monta ruta pública. `LocalQrEncoder` ahora genera QR PNG Model 2 ECC M (3–8) con PHP/zlib, sin GD/Endroid/Composer ni API externa; integrado al puerto de tarjetas. Nuevas regresiones y runner, pines directos de herramientas QR de QA. Plan SEO corregido: 740 cupos asignados y 260 por asignar de meta 1.000.
+
+Evidencia focalizada: 517 checks puros sitemap/URL, 18 store con PDO simulado (snapshot/derechos cotejados; dos métodos de validación de billing extraídos), 1545 sharing real y 115 QR matriz/escaneo independiente; total 2195 comprobaciones, no contar como cobertura íntegramente nueva. SHA exactos de código QR, suites sharing/sitemap/QR y fixtures cotejados. PHP 8.4.24 E_ALL, Python con advertencias de deprecación tratadas como error en scanner. No SQL real, montaje HTTP, PHP 8.5, impresión física ni runner completo. 456 archivos versionados, 84 Markdown, 146 bajo src/ en árbol recursivo sin truncar. Los 61 DT siguen abiertos; 50 pilotos sin aprobación comercial; entrada pública 503 intacta.
+
 ## Última intervención — compatibilidad y regresiones focalizadas
 
 Inventario Git recursivo sin truncar en la rama acumulativa: 448 archivos versionados, 84 Markdown y 143 bajo src/. Diez ramas identificadas; main permanece en v0.54.0, con protección deshabilitada (protected=false), y migration/php85-strict-qa conserva un commit divergente. No se fusionan ni promueven ramas de laboratorio sin aceptación.

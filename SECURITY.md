@@ -290,3 +290,7 @@ Policy::guestMayRead para PRIVATE/INVITE_ONLY exige coincidencia exacta de polic
 ## Controles adicionales del laboratorio
 
 OIDC rechaza código/verifier/nonce/reloj inválidos antes del transporte; reloj y digest de sesión inválidos antes del consumo de state. Transporte HTTPS sin redirects, requisito de libcurl actualizado. El cliente de invitados rechaza fechas UTC normalizadas por Date.parse; no reemplaza validación/autorización server-side. Las pruebas aisladas no acreditan TLS, proveedor, DB ni navegación real.
+
+## Sitemap y códigos QR
+
+El sitemap sólo emite URLs canónicas con `Policy::mayIndex` y snapshot de propietario activo, revisión publicada y derecho vigente; el adaptador PDO devuelve XML vacío sin consultar datos en sandbox o si la política global está apagada. Limita 500 candidatos, rechaza duplicados y no emite resultados si falla la transacción. El QR local valida origen/segmentos, no usa servicios externos y no codifica tokens. Una URL válida no constituye autorización; tarjeta pública requiere ShareMetadata de snapshot autorizado y el destino revalida acceso. No montar hasta aceptación real; no prometer retirada instantánea de buscadores ni revocación de archivos impresos.

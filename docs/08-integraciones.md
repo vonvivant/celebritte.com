@@ -212,3 +212,7 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 ## Incremento: calendario público con ubicación opcional
 
 Calendario público: ubicación opcional aprobada de la misma revisión (texto UTF-8, máximo 300 puntos de código/1.200 bytes, sin controles); LOCATION escapado en ICS y parámetro location en enlaces Google/Outlook. Omitida por defecto. Rechaza años UTC fuera de 0001–9999, inicio/fin fraccionarios; DTSTAMP conserva precisión a segundos por RFC 5545. No concede permisos ni permite direcciones privadas. 41 comprobaciones PHP 8.4.24 E_ALL con metadata simulada, lint y hashes Git exactos cotejados; suite sharing ampliada sin ejecutar. Compatibilidad de proveedores y endpoint autorizado, cancelación, entrega real y PHP 8.5 siguen pendientes (DT-042).
+
+## QR local sin dependencia externa de producción
+
+`LocalQrEncoder` implementa QR Model 2 byte mode ECC M (versiones 3–8) con PHP/zlib, origen y slugs canónicos. No genera credenciales de invitación ni check-in. La tarjeta usa PNG incrustado y el invitado navega voluntariamente. QA independiente valida matrices, ocho máscaras y escaneo a tamaño original y 354 px (30 mm a 300 dpi simulados); falta impresión física y flujo exportador/entrega autorizada. El calendario y sus proveedores no cambian.

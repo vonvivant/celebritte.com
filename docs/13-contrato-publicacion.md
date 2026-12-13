@@ -350,3 +350,7 @@ GET /public-event-lab/{perfil}/{evento} resuelve slugs, propietario activo/verif
 ## Agenda invitada: instantes UTC canónicos
 
 El renderer invitado exige exactamente YYYY-MM-DDTHH:mm:ssZ, año 0001–9999 y roundtrip ISO idéntico. Rechaza días inexistentes, 24:00, año cero, sufijos o fracciones; no acepta normalizaciones permisivas de Date.parse. Si una fila viola contrato se rechaza el conjunto de agenda mostrado. El backend sigue siendo autoridad de permisos y datos. Vista generada desde el mismo cliente y regresión Node con 22 checks (DOM/API dobles); montaje SQL/HTTP/navegador real pendiente.
+
+## Sitemap, URL canónica y QR
+
+La URL de evento procede del perfil y slug válidos en el mismo ámbito; `PublicEventUrl` no concede permiso. `PdoPublicSitemap` sólo emite destinos indexables tras `Policy::mayIndex` con propietario activo, derecho vigente y revisión, y comprueba vencimiento al finalizar. No consulta contenido de borradores; sólo devuelve URL, en snapshot de sólo lectura sin caché persistente. Sandbox vacío y política global false por defecto; no hay endpoint público. QR de tarjeta pública contiene la misma URL, no un token. El destino debe reautorizar cada consulta aunque un QR antiguo siga impreso. Pendiente DB/HTTP real, revocación concurrente y QA física.

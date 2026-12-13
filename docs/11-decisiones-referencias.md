@@ -219,3 +219,7 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+## Decisión técnica: QR local y sitemap acotado
+
+Se reemplaza la propuesta Endroid 6.x/GD por encoder PHP/zlib de alcance limitado a URLs públicas canónicas de Celebritte (28–133 bytes, Model 2 ECC M, versiones 3–8). Validado con referencia independiente y decoder local; dependencias externas sólo en QA. No cambia precio, formatos ni obligación de autorización. Sitemap se limita inicialmente a 500 candidatos por documento con fallo cerrado; no se monta ni se cambia política global. Se conserva objetivo editorial 1.000, de las cuales 740 están asignadas y 260 requieren planificación editorial.
