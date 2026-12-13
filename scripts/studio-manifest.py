@@ -25,6 +25,20 @@ if len({id_ for ids in manifest['originals'].values() for id_ in ids})!=sum(map(
     raise RuntimeError('Duplicate Studio object identifiers')
 if len(set(manifest['fonts']))!=len(manifest['fonts']):
     raise RuntimeError('Duplicate Studio font identifiers')
+# The commercial inventory and actual project factories must agree before any write.
+plan=json.loads((root/'studio/catalog-plan.json').read_text(encoding='utf-8'))
+concepts=plan['concepts']
+if plan.get('schemaVersion')!=2 or len(concepts)!=plan['target'] or len({c['id'] for c in concepts})!=len(concepts) or any(c['status'] not in ('planned','pilot') for c in concepts):
+    raise RuntimeError('Invalid Studio catalog plan')
+expected={c['id']:{'name':c['name'],'family':c['family']} for c in concepts if c['status']=='pilot'}
+if not expected or manifest['designs']!=expected:
+    raise RuntimeError('Studio manifest/catalog pilot mismatch')
+projects=json.loads(generated[1])
+if not isinstance(projects,list) or len(projects)!=len(expected) or {p['id']:{'name':p['name'],'family':p['family']} for p in projects}!=expected:
+    raise RuntimeError('Studio project factory/catalog mismatch')
+styles=[p['style'] for p in projects]
+if len(set(styles))!=len(styles) or set(styles)!=set(manifest['originals']):
+    raise RuntimeError('Studio project style/original mismatch')
 parser=argparse.ArgumentParser()
 parser.add_argument('--write',action='store_true')
 parser.add_argument('--projects',action='store_true')
