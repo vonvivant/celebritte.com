@@ -17,6 +17,7 @@ function buildGuestView(pilot,client){
  cut('function validateProject(','async function importProject('),
  cut('function normalizeColor(','function cleanColors('),
  cut('function ornament(','// Card preview is transient'),
+ cut('function invitationPhoto(','// Herbario:'),
  cut('const BOTANICAL_LEAVES=','let selectedBotanicalObject='),
  cut('const objectDefaults=','function setBotanicalOverride('),
  cut('function botanicalGeometry(','function botanicalDraft('),

@@ -42,3 +42,22 @@ $b->deny=true;ck(send($r,$base)->status===404);ck(send($r,$post('issue',$issue,$
 foreach(['CONFLICT'=>409,'LIMIT'=>409,'RIGHT_REQUIRED'=>409,'DENIED'=>404,'unexpected'=>503] as $result=>$status){$b->result=$result;ck(send($r,$post('publish',$pub,$d->publicationCsrf),$pub)->status===$status);}
 ck(send($r,$post('draft','{}',$d->csrf)+['HTTP_X_CELEBRITTE_DRAFT_VERSION'=>'0'],'{}')->status===400);$b->fail=true;ck(send($r,$base)->status===503);
 echo "$n owner publication router checks passed\n";
+
+require __DIR__.'/../src/Studio/PdoStudioDraftStore.php';
+final class RevisionFixture implements \Celebritte\Studio\StudioRevisionBackend {
+    public array $calls=[];public string $result='SAVED';
+    public function history(string $digest,string $workspace,string $event):?array{$this->calls[]=func_get_args();return ['version'=>'9007199254740993','revisionId'=>str_repeat('a',32),'revisions'=>[]];}
+    public function restore(string $digest,string $workspace,string $event,int $version,string $revision):array{$this->calls[]=func_get_args();return ['result'=>$this->result];}
+}
+$n=0;$b->fail=false;$history=new RevisionFixture();$r=new OwnerPublicationRouter($b,$t,new OrganizerThrottle($q,str_repeat('l',32)),$history);
+$historyGet=array_replace($base,['REQUEST_URI'=>$root.'/history']);$response=send($r,$historyGet);$data=json_decode($response->body(),true);
+ck($response->status===200&&$data['version']==='9007199254740993'&&$history->calls===[[$digest,$w,$e]]);
+$restore=json_encode(['revisionId'=>$id,'draftVersion'=>'9007199254740993']);
+ck(send($r,$post('restore',$restore,$data['csrf']),$restore)->status===200&&end($history->calls)===[$digest,$w,$e,9007199254740993,$id]);
+$before=count($history->calls);ck(send($r,$post('restore',$restore,$g['csrf']),$restore)->status===403);
+ck(send($r,$post('restore',$restore,$d->publicationCsrf),$restore)->status===403);
+ck(send($r,array_replace($historyGet,['REQUEST_METHOD'=>'POST']))->status===405);
+$bad=json_encode(['revisionId'=>$id,'draftVersion'=>1]);ck(send($r,$post('restore',$bad,$data['csrf']),$bad)->status===400&&count($history->calls)===$before);
+$history->result='CONFLICT';ck(send($r,$post('restore',$restore,$data['csrf']),$restore)->status===409);
+$history->result='DENIED';ck(send($r,$post('restore',$restore,$data['csrf']),$restore)->status===404);
+echo "$n owner Studio history router checks passed\n";

@@ -354,7 +354,7 @@ Cotización versionada, checkout/cancelación PDO, claim durable, conciliación 
 
 ### Publicación e invitados: laboratorio integrado
 
-API owner con CSRF separado para borrador, publicación y credenciales; panel con importación/exportación JSON sin fotos, CAS, publicación/retirada, emisión y revocación. La vista invitado reutiliza el arte y los estilos de Studio, valida el modelo publicado y canjea un código manual sin exponerlo en URL. Montaje sandbox explícito, entrada pública aún cerrada. RSVP familiar con cupos/CAS y mensajes/deseos con deduplicación y moderación integrados en el micrositio de laboratorio. 474 checks PHP sobre 16 suites, 1056 checks V8 con DOM simulado y recorridos Chromium aislados de ambos formularios invitados. Falta aceptación SQL/HTTP real, edición directa persistente, media, agenda/wishlist dinámicos de invitado, entrega segura y QA visual comercial. Ver [contrato](docs/13-contrato-publicacion.md) y [estado vigente](docs/70-estado-vigente.md).
+API owner con CSRF separado para borrador, publicación y credenciales; panel con importación/exportación JSON, Studio directo, historial/restore, PNG normalizado, CAS, publicación/retirada, emisión y revocación. La vista invitado reutiliza el arte y los estilos de Studio, valida el modelo publicado y canjea un código manual sin exponerlo en URL. Montaje sandbox explícito, entrada pública aún cerrada. RSVP familiar con cupos/CAS y mensajes/deseos con deduplicación y moderación integrados en el micrositio de laboratorio. 474 checks PHP sobre 16 suites, 1056 checks V8 con DOM simulado y recorridos Chromium aislados de ambos formularios invitados. Falta aceptación SQL/HTTP real, edición directa persistente, media, agenda/wishlist dinámicos de invitado, entrega segura y QA visual comercial. Ver [contrato](docs/13-contrato-publicacion.md) y [estado vigente](docs/70-estado-vigente.md).
 
 ### Backup offline de artefactos (DT-008 parcial)
 
@@ -558,3 +558,6 @@ Ruta de laboratorio `/owner-studio-lab/{workspace}/{event}` con shell fijo, cook
 ## Historial y restauración de revisiones privadas
 
 GET history devuelve hasta 100 revisiones del evento, sólo metadatos (ID, fecha UTC, bytes y marcas de borrador/publicación); POST restore exige CSRF de Studio, versión CAS y una revisión del mismo evento con hash y JSON canónico revalidados. Mueve únicamente el puntero de borrador, incrementa versión sin copiar payload y sin modificar publicación, permisos ni cuotas; no elimina revisiones. Integrado al Studio con consulta explícita, confirmación, edición local intacta y recarga obligatoria antes de guardar. 21 comprobaciones V8 (13 de transporte previas + 8 nuevas de historial) aprobadas con dobles; compilación JS y renderer invitado sin deriva. Cuatro casos PDO adicionales preparados no ejecutados. Sin migración, retención destructiva, navegador real, SQL/8.5 ni cierre de DT. Entrada pública bloqueada.
+
+
+Guardado directo, historial y fotografías PNG: ver [estado vigente](docs/70-estado-vigente.md) y [contrato Studio](docs/73-importacion-studio.md). Sin aceptación integral ni despliegue.
