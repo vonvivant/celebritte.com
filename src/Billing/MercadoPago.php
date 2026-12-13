@@ -16,6 +16,7 @@ final class MercadoPagoCurl implements MercadoPagoTransport
     public function request(string $method,string $path,?string $body=null): array
     {
         if (!(($method==='POST'&&$path==='/checkout/preferences'&&$body!==null&&strlen($body)<=16384)||($method==='GET'&&preg_match('~\A/v1/payments/[1-9][0-9]{0,19}\z~D',$path)&&$body===null))) throw new \InvalidArgumentException('Unsupported provider request');
+        if (!extension_loaded('curl')) throw new \RuntimeException('Provider unavailable');
         $ch=curl_init('https://api.mercadopago.com'.$path);if ($ch===false) throw new \RuntimeException('Provider unavailable');
         $raw='';
         try {
