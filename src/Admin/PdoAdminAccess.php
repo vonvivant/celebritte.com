@@ -49,11 +49,21 @@ final class PdoAdminAccess
     {
         if(!$this->pdo->inTransaction())throw new \LogicException('Administrative operation requires a transaction');
         if(strlen($admin)!==32||strlen($base)!==32)return null;
-        $row=$this->q("SELECT u.id,a.role,ad.mfa_at,ad.issued_at,ad.expires_at FROM admin_sessions ad JOIN admin_principals a ON a.user_id=ad.user_id AND a.generation=ad.generation JOIN users u ON u.id=a.user_id JOIN sessions s ON s.token_digest=ad.base_digest AND s.user_id=u.id WHERE ad.token_digest=? AND ad.base_digest=? AND ad.revoked_at IS NULL AND ad.expires_at>UNIX_TIMESTAMP() AND a.enabled=1 AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL FOR UPDATE",[$admin,$base])->fetch(\PDO::FETCH_ASSOC);
+        $row=$this->q("SELECT u.id,a.role,ad.mfa_at,ad.issued_at,ad.expires_at,FLOOR(UNIX_TIMESTAMP(s.expires_at)) AS base_expiry FROM admin_sessions ad JOIN admin_principals a ON a.user_id=ad.user_id AND a.generation=ad.generation JOIN users u ON u.id=a.user_id JOIN sessions s ON s.token_digest=ad.base_digest AND s.user_id=u.id WHERE ad.token_digest=? AND ad.base_digest=? AND ad.revoked_at IS NULL AND ad.expires_at>UNIX_TIMESTAMP() AND a.enabled=1 AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL FOR UPDATE",[$admin,$base])->fetch(\PDO::FETCH_ASSOC);
         if($row===false||!AdminPolicy::permits($row['role'],$permission))return null;
         $now=$this->clock();$issued=self::number($row['issued_at'],1,253402300799);$mfa=self::number($row['mfa_at'],1,253402300799);$expiry=self::number($row['expires_at'],1,253402300799);
-        if($issued>$mfa||$mfa>$now||$expiry<=$now||$expiry>$issued+900||($stepUp&&$now-$mfa>=300))return null;
-        return ['id'=>self::user($row['id']),'role'=>$row['role'],'now'=>$now];
+        $baseExpiry=self::number($row['base_expiry'],1,253402300799);
+        if(!AdminWindow::permits($now,$issued,$mfa,$expiry,$baseExpiry,$stepUp))return null;
+        return ['id'=>self::user($row['id']),'role'=>$row['role'],'now'=>$now,'issuedAt'=>$issued,'mfaAt'=>$mfa,'expiresAt'=>$expiry,'baseExpiresAt'=>$baseExpiry];
+    }
+
+    /** Principal and session locks are retained until commit; check time again after dependent locks/writes. */
+    public function freshNow(array $actor):int
+    {
+        if(!$this->pdo->inTransaction())throw new \LogicException('Administrative write requires transaction');
+        $now=$this->clock();
+        if($now<$actor['now']||!AdminWindow::permits($now,$actor['issuedAt'],$actor['mfaAt'],$actor['expiresAt'],$actor['baseExpiresAt'],true))throw new AdminStepUpRequired('Administrative elevation expired');
+        return $now;
     }
 
     public function revoke(#[\SensitiveParameter] string $admin,#[\SensitiveParameter] string $base):void

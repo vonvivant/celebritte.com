@@ -312,3 +312,8 @@ Regresión HTTP de administración ampliada: 56/56 PASS (37 existentes + 19 nuev
 ## Revocación gratuita administrativa
 
 SUPERADMIN con step-up puede revocar un derecho gratuito sandbox ARS específico, no pagos. FINANCE y SUPERADMIN consultan derechos por evento, sin datos del invitado. Bajo lock de evento y orden se actualiza sólo revoked_at del entitlement, preservando orden FREE_GRANTED histórica, auditoría y cuota consumida. Revoca credenciales de invitado y avanza política; retira publicación si no queda derecho vigente del mismo comercio/entorno o si alcanzó techo de versión. Reintento histórico ALREADY_REVOKED no restaura acceso. Panel owner distingue derecho revocado/vencido de orden históricamente concedida. Rutas privadas y UI compiladas en V8; pendientes pruebas PHP/SQL, concurrencia, paginación real y revisión de merchant config. No cambia migraciones ni producción.
+
+
+### Ventana de elevación y panel de derechos
+
+La sesión administrativa y la sesión base tienen vencimientos efectivos; AdminWindow comprueba el límite exacto de MFA y sesión, y freshNow revalida reloj antes de auditar mutaciones comerciales/moderación, tras esperas de locks. Si venció se revierte la transacción y responde 403. 13 checks V8 de modelo de derechos aprobados; se añadieron regresiones PHP de ventanas y permisos todavía pendientes de ejecución. No certifica SQL. DT-003/007/009/022 siguen abiertas.

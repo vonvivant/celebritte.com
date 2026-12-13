@@ -60,7 +60,7 @@ final class PdoAdminModeration
             $this->q('UPDATE identity_tokens SET revoked_at=UTC_TIMESTAMP(6) WHERE user_id=? AND consumed_at IS NULL AND revoked_at IS NULL',[$id]);
             if($v===false)$this->one('INSERT INTO admin_user_versions(user_id,version) VALUES(?,2)',[$id]);
             else $this->one('UPDATE admin_user_versions SET version=version+1 WHERE user_id=? AND version=?',[$id,$current]);
-            $this->access->auditWithin(hex2bin($actor['id']),'users.'.$action,$id,$reason,['before'=>$state,'after'=>$next,'versionBefore'=>(string)$current,'versionAfter'=>(string)($current+1),'withdrawn'=>$withdrawn],$actor['now']);
+            $this->access->auditWithin(hex2bin($actor['id']),'users.'.$action,$id,$reason,['before'=>$state,'after'=>$next,'versionBefore'=>(string)$current,'versionAfter'=>(string)($current+1),'withdrawn'=>$withdrawn],$this->access->freshNow($actor));
             return ['result'=>'SAVED','id'=>$user,'state'=>$next,'version'=>(string)($current+1),'withdrawn'=>$withdrawn];
         });
     }
@@ -91,7 +91,7 @@ final class PdoAdminModeration
             if(AdminModeration::version($row['policy_version'])!==$expected)return ['result'=>'CONFLICT'];
             if($row['lifecycle']!=='PUBLISHED')return ['result'=>'INVALID_STATE'];
             $next=$this->withdraw($w,$e,$expected);
-            $this->access->auditWithin(hex2bin($actor['id']),'events.withdraw',$e,$reason,['before'=>'PUBLISHED','after'=>'UNPUBLISHED','versionBefore'=>(string)$expected,'versionAfter'=>(string)$next],$actor['now']);
+            $this->access->auditWithin(hex2bin($actor['id']),'events.withdraw',$e,$reason,['before'=>'PUBLISHED','after'=>'UNPUBLISHED','versionBefore'=>(string)$expected,'versionAfter'=>(string)$next],$this->access->freshNow($actor));
             return ['result'=>'SAVED','id'=>$event,'state'=>'UNPUBLISHED','version'=>(string)$next];
         });
     }
@@ -126,8 +126,8 @@ final class PdoAdminModeration
             $right=$this->q("SELECT o.merchant,r.granted_at,r.revoked_at FROM billing_entitlements r JOIN billing_orders o ON o.id=r.order_id AND o.workspace_id=r.workspace_id AND o.event_id=r.event_id JOIN billing_free_grants g ON g.order_id=o.id AND g.workspace_id=o.workspace_id AND g.event_id=o.event_id AND g.owner_user_id=o.owner_user_id WHERE r.order_id=? AND r.workspace_id=? AND r.event_id=? AND o.environment='sandbox' AND o.currency='ARS' AND o.state='FREE_GRANTED' AND o.total_minor=0 FOR UPDATE",[$o,$w,$e])->fetch(\PDO::FETCH_ASSOC);
             if($right===false)return ['result'=>'NOT_FOUND'];
             if($right['revoked_at']!==null)return ['result'=>'ALREADY_REVOKED','id'=>$order,'revokedAt'=>self::timestamp($right['revoked_at'])];
-            $now=self::timestamp($this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn());
-            if($now<self::timestamp($right['granted_at'])||$now<$actor['now']||$now-$actor['now']>=300)return ['result'=>'CONFLICT'];
+            $now=$this->access->freshNow($actor);
+            if($now<self::timestamp($right['granted_at']))return ['result'=>'CONFLICT'];
             $this->one('UPDATE billing_entitlements SET revoked_at=? WHERE order_id=? AND workspace_id=? AND event_id=? AND revoked_at IS NULL',[$now,$o,$w,$e]);
             $active=(new PdoPublicationEntitlements($this->pdo,$right['merchant'],'sandbox'))->activeUntil($workspace,$event,$now);
             $version=AdminModeration::version($row['policy_version']);$next=AdminModeration::withdrawVersion($version);
@@ -138,7 +138,7 @@ final class PdoAdminModeration
                 $this->q('UPDATE event_guest_grants SET revoked_at=? WHERE workspace_id=? AND event_id=? AND revoked_at IS NULL',[$now,$w,$e]);
                 if($next!==$version)$this->one('UPDATE events SET policy_version=? WHERE workspace_id=? AND id=? AND policy_version=?',[$next,$w,$e,$version]);
             }
-            $this->access->auditWithin(hex2bin($actor['id']),'free.revoke',$o,$reason,['event'=>$event,'workspace'=>$workspace,'revokedAt'=>$now,'withdrawn'=>$withdrawn,'policyVersion'=>(string)$next],$now);
+            $this->access->auditWithin(hex2bin($actor['id']),'free.revoke',$o,$reason,['event'=>$event,'workspace'=>$workspace,'revokedAt'=>$now,'withdrawn'=>$withdrawn,'policyVersion'=>(string)$next],$this->access->freshNow($actor));
             return ['result'=>'SAVED','id'=>$order,'revokedAt'=>$now,'withdrawn'=>$withdrawn];
         });
     }
@@ -180,6 +180,6 @@ final class PdoAdminModeration
         try{
             if((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1||!$this->pdo->beginTransaction())throw new \RuntimeException('Moderation transaction unavailable');
             $out=$fn();if(!$this->pdo->commit())throw new \RuntimeException('Moderation commit unconfirmed');return $out;
-        }catch(\Throwable){try{if($this->pdo->inTransaction())$this->pdo->rollBack();}catch(\Throwable){}throw new \RuntimeException('Moderation not confirmed; inspect state before retry');}
+        }catch(AdminStepUpRequired $expired){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $expired;}catch(\Throwable){try{if($this->pdo->inTransaction())$this->pdo->rollBack();}catch(\Throwable){}throw new \RuntimeException('Moderation not confirmed; inspect state before retry');}
     }
 }

@@ -88,7 +88,7 @@ final class PdoAdminOffers
             foreach($coupons as $row){$v=new AdminCoupon($row['id'],$price,$row['kind'],(int)$row['discount_value'],(int)$row['expires_at'],(int)$row['max_uses']);$used=(int)$row['used_slots'];if($used<0||$used>$v->maxUses)throw new \RuntimeException('Invalid coupon usage');$c[]=['id'=>$v->id,'kind'=>$v->kind,'value'=>$v->value,'expiresAt'=>$v->expiresAt,'maxUses'=>$v->maxUses,'used'=>$used,'enabled'=>self::flag($row['enabled']),'version'=>self::version($row['admin_version'])];}
             foreach($campaigns as $row){$v=new AdminFreeCampaign($row['id'],$price,(int)$row['valid_from'],(int)$row['valid_until'],(int)$row['max_grants'],(int)$row['max_per_workspace']);$used=(int)$row['used_slots'];if($used<0||$used>$v->maxGrants)throw new \RuntimeException('Invalid campaign usage');$g[]=['id'=>$v->id,'validFrom'=>$v->validFrom,'validUntil'=>$v->validUntil,'maxGrants'=>$v->maxGrants,'maxPerWorkspace'=>$v->maxPerWorkspace,'used'=>$used,'enabled'=>self::flag($row['enabled']),'version'=>self::version($row['admin_version'])];}
             return $this->finish(['price'=>$price,'freeAllowed'=>self::flag($p['free_allowed']),'global'=>['enabled'=>self::flag($switch['enabled']),'version'=>self::version($switch['admin_version'])],'coupons'=>$c,'campaigns'=>$g]);
-        }catch(\Throwable){$this->fail();}
+        }catch(AdminStepUpRequired $expired){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $expired;}catch(\Throwable){$this->fail();}
     }
     private function write(string $admin,string $base,string $reason,callable $operation):array
     {
@@ -96,13 +96,13 @@ final class PdoAdminOffers
         try{
             $this->begin();$actor=$this->access->actorWithin($admin,$base,'prices.write',true);if($actor===null)return $this->finish(['result'=>'DENIED']);
             if(!in_array($this->q('SELECT id FROM admin_catalog_mutex WHERE id=1 FOR UPDATE',[])->fetchColumn(),[1,'1'],true))throw new \RuntimeException('Catalog lock missing');
-            return $this->finish($operation($actor));
-        }catch(\Throwable){$this->fail();}
+            $actor['now']=$this->access->freshNow($actor);return $this->finish($operation($actor));
+        }catch(AdminStepUpRequired $expired){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $expired;}catch(\Throwable){$this->fail();}
     }
     private function price(string $price):array|false
     {return $this->q("SELECT valid_from,valid_until,free_allowed FROM billing_price_versions WHERE id=? AND market='AR' AND currency='ARS' FOR UPDATE",[hex2bin($price)])->fetch(\PDO::FETCH_ASSOC);}
     private function audit(array $actor,string $op,string $id,string $reason,array $data):void
-    {$this->access->auditWithin(hex2bin($actor['id']),$op,$id,$reason,$data,$actor['now']);}
+    {$this->access->auditWithin(hex2bin($actor['id']),$op,$id,$reason,$data,$this->access->freshNow($actor));}
     private static function flag(mixed $v):bool{if(!in_array($v,[0,1,'0','1'],true))throw new \RuntimeException('Invalid offer flag');return (int)$v===1;}
     private static function version(mixed $v):string{if(!is_int($v)&&!is_string($v))throw new \RuntimeException('Invalid version');return (string)AdminOfferTerms::version((string)$v);}
     private function independent():void{if($this->pdo->inTransaction()||(int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1)throw new \LogicException('Independent offer transaction required');}

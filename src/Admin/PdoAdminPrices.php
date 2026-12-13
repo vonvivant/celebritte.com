@@ -19,15 +19,15 @@ final class PdoAdminPrices
         try{
             $this->begin();
             $actor=$this->access->actorWithin($admin,$base,'prices.write',true);if($actor===null)return $this->finish(['result'=>'DENIED']);
-            $this->mutex();$id=hex2bin($v->id);$now=$actor['now'];
+            $this->mutex();$id=hex2bin($v->id);$now=$this->access->freshNow($actor);
             if($v->validUntil<=$now)return $this->finish(['result'=>'EXPIRED']);
             if($this->q('SELECT 1 FROM billing_price_versions WHERE id=? OR (plan_code=? AND market=? AND currency=? AND valid_from=?) LIMIT 1',[$id,$v->plan,$v->market,$v->currency,$v->validFrom])->fetchColumn()!==false)return $this->finish(['result'=>'CONFLICT']);
             $this->one('INSERT INTO billing_price_versions(id,plan_code,market,currency,base_minor,tax_bps,duration_days,valid_from,valid_until,enabled,free_allowed) VALUES(?,?,?,?,?,?,?,?,?,0,?)',[$id,$v->plan,$v->market,$v->currency,$v->baseMinor,$v->taxBps,$v->durationDays,$v->validFrom,$v->validUntil,(int)$freeAllowed]);
             $addons=$v->addons;ksort($addons,SORT_STRING);
             foreach($addons as $code=>$terms)$this->one('INSERT INTO billing_price_addons(price_version_id,code,unit_minor,max_quantity) VALUES(?,?,?,?)',[$id,$code,$terms['minor'],$terms['max']]);
-            $this->access->auditWithin(hex2bin($actor['id']),'prices.create',$id,$reason,['plan'=>$v->plan,'market'=>$v->market,'currency'=>$v->currency,'baseMinor'=>$v->baseMinor,'taxBps'=>$v->taxBps,'durationDays'=>$v->durationDays,'validFrom'=>$v->validFrom,'validUntil'=>$v->validUntil,'freeAllowed'=>$freeAllowed,'addons'=>$addons],$now);
+            $this->access->auditWithin(hex2bin($actor['id']),'prices.create',$id,$reason,['plan'=>$v->plan,'market'=>$v->market,'currency'=>$v->currency,'baseMinor'=>$v->baseMinor,'taxBps'=>$v->taxBps,'durationDays'=>$v->durationDays,'validFrom'=>$v->validFrom,'validUntil'=>$v->validUntil,'freeAllowed'=>$freeAllowed,'addons'=>$addons],$this->access->freshNow($actor));
             return $this->finish(['result'=>'CREATED','id'=>$v->id,'version'=>'1']);
-        }catch(\Throwable){$this->fail();}
+        }catch(AdminStepUpRequired $expired){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $expired;}catch(\Throwable){$this->fail();}
     }
 
     /** CAS on the expected flag, no overlapping enabled validity intervals for the same plan. */
@@ -44,13 +44,13 @@ final class PdoAdminPrices
             if($current===$enabled)return $this->finish(['result'=>'UNCHANGED','id'=>$price,'version'=>$version]);
             if($version==='999999999999999999')return $this->finish(['result'=>'LIMIT']);
             if($enabled){
-                if((int)$row['valid_until']<=$actor['now'])return $this->finish(['result'=>'EXPIRED']);
+                if((int)$row['valid_until']<=$this->access->freshNow($actor))return $this->finish(['result'=>'EXPIRED']);
                 if($this->q("SELECT 1 FROM billing_price_versions WHERE plan_code=? AND market='AR' AND currency='ARS' AND enabled=1 AND id<>? AND valid_from<? AND valid_until>? LIMIT 1",[$row['plan_code'],$id,$row['valid_until'],$row['valid_from']])->fetchColumn()!==false)return $this->finish(['result'=>'OVERLAP']);
             }
             $this->one('UPDATE billing_price_versions SET enabled=?,admin_version=admin_version+1 WHERE id=? AND enabled=? AND admin_version=?',[(int)$enabled,$id,(int)$expected,(int)$version]);
-            $this->access->auditWithin(hex2bin($actor['id']),'prices.availability',$id,$reason,['before'=>$expected,'after'=>$enabled,'versionBefore'=>$version,'versionAfter'=>(string)((int)$version+1)],$actor['now']);
+            $this->access->auditWithin(hex2bin($actor['id']),'prices.availability',$id,$reason,['before'=>$expected,'after'=>$enabled,'versionBefore'=>$version,'versionAfter'=>(string)((int)$version+1)],$this->access->freshNow($actor));
             return $this->finish(['result'=>'SAVED','id'=>$price,'version'=>(string)((int)$version+1)]);
-        }catch(\Throwable){$this->fail();}
+        }catch(AdminStepUpRequired $expired){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $expired;}catch(\Throwable){$this->fail();}
     }
 
     /** Read metadata only, bounded pagination with a stable key. No customer records. */
@@ -71,7 +71,7 @@ final class PdoAdminPrices
                 $out[]=['id'=>$v->id,'plan'=>$v->plan,'baseMinor'=>$v->baseMinor,'taxBps'=>$v->taxBps,'durationDays'=>$v->durationDays,'validFrom'=>$v->validFrom,'validUntil'=>$v->validUntil,'version'=>self::version($row['admin_version']),'enabled'=>self::flag($row['enabled']),'freeAllowed'=>self::flag($row['free_allowed']),'addons'=>$v->addons];
             }
             return $this->finish(['prices'=>$out,'next'=>$more?end($out)['id']:null]);
-        }catch(\Throwable){$this->fail();}
+        }catch(AdminStepUpRequired $expired){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $expired;}catch(\Throwable){$this->fail();}
     }
 
     private static function version(mixed $v):string{if((!is_int($v)&&!is_string($v))||!preg_match('/\A[1-9][0-9]{0,17}\z/D',(string)$v))throw new \RuntimeException('Invalid catalog version');return (string)$v;}

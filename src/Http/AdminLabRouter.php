@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Admin\{PdoAdminAccess,PdoAdminPrices,PdoAdminOffers,PdoAdminModeration,AdminModeration,AdminCoupon,AdminFreeCampaign,AdminOfferTerms,AdminThrottle,AdminThrottled};
+use Celebritte\Admin\{PdoAdminAccess,PdoAdminPrices,PdoAdminOffers,PdoAdminModeration,AdminModeration,AdminCoupon,AdminFreeCampaign,AdminOfferTerms,AdminThrottle,AdminThrottled,AdminStepUpRequired};
 use Celebritte\Billing\{PriceVersion,PriceQuote};
 use Celebritte\Security\SessionTransport;
 use Celebritte\Identity\Credentials;
@@ -173,6 +173,6 @@ final class AdminLabRouter
             }catch(\InvalidArgumentException|\JsonException){return GuestEventResponse::error(400);}
             if(in_array($result['result']??null,['CREATED','SAVED','UNCHANGED','ALREADY_REVOKED'],true))return GuestEventResponse::project($result);
             return match($result['result']??null){'DENIED','PROTECTED'=>GuestEventResponse::error(403),'NOT_FOUND'=>GuestEventResponse::error(404),'CONFLICT','EXPIRED','OVERLAP','LIMIT','INVALID_TERMS','INVALID_STATE'=>GuestEventResponse::error(409),default=>GuestEventResponse::error(503)};
-        }catch(AdminThrottled){return GuestEventResponse::error(429);}catch(\Throwable){return GuestEventResponse::error(503);}
+        }catch(AdminStepUpRequired){return GuestEventResponse::error(403);}catch(AdminThrottled){return GuestEventResponse::error(429);}catch(\Throwable){return GuestEventResponse::error(503);}
     }
 }

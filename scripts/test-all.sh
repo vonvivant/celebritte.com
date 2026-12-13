@@ -23,6 +23,7 @@ node tests/studio_server_ui.js
 node tests/billing_panel_logic.js
 node tests/admin_panel_logic.js
 node tests/admin_moderation_panel.js
+node tests/admin_rights_panel.js
 python3 tests/studio_server_media.py
 python3 tests/guest_rsvp_ui.py
 python3 tests/guest_inbox_ui.py

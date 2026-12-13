@@ -11,6 +11,16 @@ final class AdminPolicy
     {return isset(self::PERMISSIONS[$permission])&&in_array($role,self::ROLES,true)&&($role==='SUPERADMIN'||in_array($role,self::PERMISSIONS[$permission],true));}
 }
 
+/** Administrative writes must finish within the live session and recent MFA window. */
+final class AdminStepUpRequired extends \RuntimeException {}
+final class AdminWindow
+{
+    public static function permits(int $now,int $issued,int $mfa,int $expires,int $baseExpires,bool $stepUp):bool
+    {
+        return $now>=1&&$issued>=1&&$mfa>=$issued&&$mfa<=$now&&$expires>$now&&$baseExpires>$now&&$expires<=$issued+900&&(!$stepUp||$now-$mfa<300);
+    }
+}
+
 /** RFC 6238 SHA-1, 6 digits, 30 seconds; only counters strictly newer than the durable floor qualify. */
 final class AdminTotp
 {
