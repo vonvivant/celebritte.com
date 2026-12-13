@@ -75,6 +75,8 @@ def run(root):
             payload, cookies = request('GET', '/auth/login', 200)
             assert len(cookies) == 1 and 'Secure; HttpOnly; SameSite=Strict' in cookies[0]
             pre = cookies[0].split(';', 1)[0]
+            _, second_cookies = request('GET', '/auth/login', 200, cookie=pre)
+            assert second_cookies[0].split(';', 1)[0] == pre
             assert pre.startswith(PRE + '=') and pre.split('=', 1)[1].encode() not in payload
             csrf = re.search(rb'name="csrf" value="([0-9]+\.[0-9a-f]{64})"', payload)[1].decode()
             fields = {'email': 'owner@example.com', 'password': 'synthetic lab password', 'csrf': csrf}

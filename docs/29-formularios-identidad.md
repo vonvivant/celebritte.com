@@ -11,7 +11,7 @@ IdentityForm::render recibe variables de servidor confiables, SessionTransport c
 
 ## Formularios y bindings
 
-- Login: rechazar cualquier ocurrencia del nombre de cookie de sesión previa, y preauth malformada/duplicada cuando presente. Crear binding anónimo CSPRNG nuevo de 32 bytes, cookie host-only __Host-celebritte_preauth de 600 s, Secure/HttpOnly/SameSite=Strict, CSRF ligado a binding y acción login. La cookie no se expone en HTML; el CSRF sí aparece exclusivamente como campo oculto. Cada render renueva binding: formularios previos dejan de funcionar con la cookie nueva; no implica revocación de la pareja anterior conservada. Evaluar UX de múltiples pestañas, prefetch, navegación y recuperación sin fijación.
+- Login: rechazar cualquier ocurrencia del nombre de cookie de sesión previa, y preauth malformada/duplicada cuando presente. Crear binding anónimo CSPRNG nuevo de 32 bytes, cookie host-only __Host-celebritte_preauth de 600 s, Secure/HttpOnly/SameSite=Strict, CSRF ligado a binding y acción login. La cookie no se expone en HTML; el CSRF sí aparece exclusivamente como campo oculto. Desde el incremento de reutilización, si existe un binding válido se conserva y renueva el Max-Age de la cookie. Cada CSRF mantiene su propio vencimiento, y la autenticación crea una sesión independiente. Evaluar prefetch, cargas simultáneas sin cookie, navegación y recuperación.
 - Logout: exigir bearer de sesión bien formado y no duplicado; sólo generar CSRF ligado a logout. GET no resuelve identidad activa, no revoca, no modifica cuenta, no emite cookie nueva. El POST conserva revocación del gateway y limpieza posterior. Un bearer válido sintácticamente no prueba sesión vigente.
 - HTML fijo ES/EN/PT, UTF-8, lang, viewport, etiquetas asociadas, email/password con autocomplete y límites orientativos, botón y formulario POST same-origin. Los límites del servidor se miden en bytes y son autoritativos. No interpolar datos de usuario, URLs arbitrarias ni bearer; sólo texto de catálogo fijo, ruta y locale permitidos y CSRF de formato controlado. No hay CSS/JS ni recursos externos. Diseño visual final, accesibilidad y mensajes de error pendientes.
 
@@ -167,3 +167,8 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+
+## Incremento: preauth entre pestañas
+
+Identidad: un GET login con cookie preauth válida reutiliza el binding anónimo y renueva Max-Age=600. Cada CSRF tiene su propio TTL de 600 s; no es de un solo uso. Cookies malformadas/duplicadas y presencia de sesión siguen rechazadas; login POST genera un bearer independiente y limpia preauth. Mejora pestañas secuenciales, no resuelve primera carga simultánea sin cookie, prefetch ni replay de una pareja anónima copiada. Pruebas de formulario y HTTP ampliadas; ejecución pendiente. DT-054 sigue abierta.

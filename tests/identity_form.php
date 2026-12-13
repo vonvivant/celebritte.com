@@ -29,8 +29,11 @@ foreach (['es'=>'Iniciar sesión','en'=>'Sign in','pt'=>'Entrar'] as $lang=>$tit
     checkForm(str_contains($r->body(),'method="post" action="/auth/login"') && str_contains($r->body(),'type="password" autocomplete="current-password"'));
     checkForm(!str_contains($r->body(),$binding) && !str_contains($r->body(),'<script'));
 }
-$old=$binding; $a=$s; $a['HTTP_COOKIE']=$pair; $r=IdentityForm::render($a,$t,'es',$now); safeForm($r,200,1); $pair=explode(';',valuesForm($r->headers(),'Set-Cookie')[0])[0]; $binding=SessionTransport::readCookie($pair,SessionTransport::PREAUTH); checkForm($binding!==$old);
-checkForm(!$t->permits('POST','https://celebritte.com','same-origin',SessionTransport::PREAUTH,$old,'login',tokenForm($r),$now));
+$old=$binding; $firstCsrf=tokenForm($r); $a=$s; $a['HTTP_COOKIE']=$pair; $r=IdentityForm::render($a,$t,'es',$now+1); safeForm($r,200,1); $pair=explode(';',valuesForm($r->headers(),'Set-Cookie')[0])[0]; $binding=SessionTransport::readCookie($pair,SessionTransport::PREAUTH); checkForm($binding===$old);
+checkForm($t->permits('POST','https://celebritte.com','same-origin',SessionTransport::PREAUTH,$old,'login',$firstCsrf,$now+1));
+checkForm($t->permits('POST','https://celebritte.com','same-origin',SessionTransport::PREAUTH,$old,'login',tokenForm($r),$now+1));
+checkForm(!$t->permits('POST','https://celebritte.com','same-origin',SessionTransport::PREAUTH,$old,'login',$firstCsrf,$now+600));
+checkForm(!$t->permits('POST','https://celebritte.com','same-origin',SessionTransport::PREAUTH,SessionTransport::newPreauth(),'login',tokenForm($r),$now+1));
 foreach (['HTTPS'=>['off',403],'HTTP_HOST'=>['evil.example',403],'REQUEST_URI'=>['/auth/login?x=1',404],'REQUEST_METHOD'=>['POST',405],'CONTENT_LENGTH'=>['1',400],'CONTENT_TYPE'=>['application/json',400],'REMOTE_ADDR'=>['invalid',400],'HTTP_SEC_FETCH_SITE'=>['cross-site',403],'HTTP_ORIGIN'=>['https://evil.example',403],'HTTP_COOKIE'=>["bad\n",400],'HTTP_X_FORWARDED_PROTO'=>['https',400],'HTTP_TRANSFER_ENCODING'=>['chunked',400]] as $key=>[$bad,$status]) { $a=$s; $a[$key]=$bad; safeForm(IdentityForm::render($a,$t,'es',$now),$status,0); }
 safeForm(IdentityForm::render($s,$t,'<script>',$now),400,0);
 safeForm(IdentityForm::render($s,$t,'es',0),503,0);
@@ -52,9 +55,9 @@ function postForm(IdentityHttp $http,array $server,array $fields,string $cookie,
     $body=http_build_query($fields); $server['REQUEST_METHOD']='POST'; $server['CONTENT_TYPE']='application/x-www-form-urlencoded'; $server['CONTENT_LENGTH']=(string)strlen($body); $server['HTTP_COOKIE']=$cookie; $server['HTTP_ORIGIN']='https://celebritte.com'; $server['HTTP_SEC_FETCH_SITE']='same-origin'; $stream=fopen('php://temp','w+b'); fwrite($stream,$body); rewind($stream); try { return $http->handle($server,$stream,$now); } finally { fclose($stream); }
 }
 $fields=['email'=>'a@example.com','password'=>$pass,'csrf'=>tokenForm($r)];
-checkForm(postForm($http,$s,$fields,SessionTransport::PREAUTH.'='.$old,$now)->status===403 && $quota->calls===0 && $accounts->lookups===0);
-$p=postForm($http,$s,$fields,$pair,$now); checkForm($p->status===204 && $quota->calls===1 && $accounts->lookups===1);
-$sessionPair=explode(';',valuesForm($p->headers(),'Set-Cookie')[0])[0]; $session=SessionTransport::readCookie($sessionPair,SessionTransport::SESSION); checkForm($session!==null && $accounts->digest===Credentials::tokenDigest($session));
+checkForm(postForm($http,$s,$fields,SessionTransport::PREAUTH.'='.SessionTransport::newPreauth(),$now+1)->status===403 && $quota->calls===0 && $accounts->lookups===0);
+$p=postForm($http,$s,$fields,$pair,$now+1); checkForm($p->status===204 && $quota->calls===1 && $accounts->lookups===1);
+$sessionPair=explode(';',valuesForm($p->headers(),'Set-Cookie')[0])[0]; $session=SessionTransport::readCookie($sessionPair,SessionTransport::SESSION); checkForm($session!==null && $session!==$binding && $accounts->digest===Credentials::tokenDigest($session));
 $a=$s; $a['REQUEST_URI']='/auth/logout'; safeForm(IdentityForm::render($a,$t,'es',$now),403,0); $a['HTTP_COOKIE']=$sessionPair.'; '.$sessionPair; safeForm(IdentityForm::render($a,$t,'es',$now),403,0); $a['HTTP_COOKIE']=$sessionPair;
 foreach (['es'=>'Cerrar sesión','en'=>'Sign out','pt'=>'Sair'] as $lang=>$title) { $r=IdentityForm::render($a,$t,$lang,$now); safeForm($r,200,0); checkForm(str_contains($r->body(),$title) && str_contains($r->body(),'action="/auth/logout"') && !str_contains($r->body(),'name="password"')); checkForm($accounts->revokes===0 && $accounts->digest!==null && !str_contains($r->body(),$session)); }
 $p=postForm($http,$a,['csrf'=>tokenForm($r)],$sessionPair,$now); checkForm($p->status===204 && $accounts->revokes===1 && $accounts->digest===null); checkForm(valuesForm($p->headers(),'Set-Cookie')===[SessionTransport::clear(SessionTransport::SESSION),SessionTransport::clear(SessionTransport::PREAUTH)]);

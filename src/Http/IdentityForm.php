@@ -46,10 +46,12 @@ final readonly class IdentityForm
             $login=$route==='/auth/login';
             $setCookie=null;
             if ($login) {
-                // Never adopt a session or silently switch accounts. Refresh anonymous binding only.
+                // Reuse a valid host-only anonymous binding so another tab does not invalidate a form.
+                // It is never promoted into an authenticated session; login issues an independent bearer.
                 if (str_contains($cookie,SessionTransport::SESSION)) { return self::response(403); }
-                if (str_contains($cookie,SessionTransport::PREAUTH) && SessionTransport::readCookie($cookie,SessionTransport::PREAUTH)===null) { return self::response(403); }
-                $binding=SessionTransport::newPreauth();
+                $binding=SessionTransport::readCookie($cookie,SessionTransport::PREAUTH);
+                if (str_contains($cookie,SessionTransport::PREAUTH) && $binding===null) { return self::response(403); }
+                $binding??=SessionTransport::newPreauth();
                 $token=$transport->csrf(SessionTransport::PREAUTH,$binding,'login',$now);
                 $setCookie=SessionTransport::cookie(SessionTransport::PREAUTH,$binding,600);
             } else {
