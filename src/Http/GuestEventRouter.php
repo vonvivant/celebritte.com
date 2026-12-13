@@ -4,7 +4,7 @@ namespace Celebritte\Http;
 
 use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader};
 use Celebritte\Security\{GuestThrottle,SessionTransport};
-use Celebritte\Event\{GuestRsvpBackend,GuestInboxBackend,GuestInbox,GuestDetailsBackend};
+use Celebritte\Event\{GuestRsvpBackend,GuestInboxBackend,GuestInbox,GuestDetailsBackend,GuestAgendaBackend};
 
 interface GuestEventBackend
 {
@@ -23,7 +23,7 @@ final readonly class PdoGuestEventBackend implements GuestEventBackend
 /** Lab response for JSON, trusted HTML or locally generated QR. Never log body or Set-Cookie. */
 final readonly class GuestEventResponse
 {
-    private function __construct(public int $status,#[\SensitiveParameter] private string $payload='',#[\SensitiveParameter] private ?string $cookie=null,private ?string $allow=null,private bool $html=false,private bool $studio=false,private bool $static=false,private bool $qr=false) {}
+    private function __construct(public int $status,#[\SensitiveParameter] private string $payload='',#[\SensitiveParameter] private ?string $cookie=null,private ?string $allow=null,private bool $html=false,private bool $studio=false,private bool $static=false,private ?string $download=null) {}
     public static function error(int $status,?string $allow=null): self {return new self($status,'',null,$allow);}
     public static function redeemed(#[\SensitiveParameter] string $cookie): self {return new self(204,'',$cookie);}
     public static function project(#[\SensitiveParameter] array $data): self
@@ -48,15 +48,21 @@ final readonly class GuestEventResponse
         if (strlen($png)<33||strlen($png)>1048576||!str_starts_with($png,"\x89PNG\r\n\x1a\n")) throw new \InvalidArgumentException('Invalid local QR');
         try {$info=@getimagesizefromstring($png);} catch (\Throwable) {throw new \InvalidArgumentException('Invalid local QR');}
         if ($info===false||$info[2]!==IMAGETYPE_PNG||$info[0]!==$info[1]||$info[0]<444||$info[0]>684) throw new \InvalidArgumentException('Invalid local QR');
-        return new self(200,$png,null,null,false,false,false,true);
+        return new self(200,$png,null,null,false,false,false,'qr');
+    }
+    /** Trusted guest agenda renderer only, after fresh authorization. */
+    public static function guestCalendar(#[\SensitiveParameter] string $ics):self
+    {
+        if (strlen($ics)>524288||!str_starts_with($ics,"BEGIN:VCALENDAR\r\n")||!str_ends_with($ics,"END:VCALENDAR\r\n")||preg_match('//u',$ics)!==1||str_contains($ics,"\0")) throw new \InvalidArgumentException('Invalid guest calendar');
+        return new self(200,$ics,null,null,false,false,false,'agenda');
     }
     public function body(): string {return $this->payload;}
     public function headers(): array
     {
-        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'")],['Content-Type',$this->qr?'image/png':($this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8')],['Content-Length',(string)strlen($this->payload)]];
+        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'")],['Content-Type',match($this->download){'qr'=>'image/png','agenda'=>'text/calendar; charset=UTF-8',default=>$this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8'}],['Content-Length',(string)strlen($this->payload)]];
         // 204 has no message body and must not advertise Content-Length or a representation type.
         if ($this->status===204) $h=array_values(array_filter($h,static fn(array $header):bool=>!in_array($header[0],['Content-Length','Content-Type'],true)));
-        if ($this->qr) $h[]=['Content-Disposition','attachment; filename="celebritte-qr.png"'];
+        if ($this->download!==null) $h[]=['Content-Disposition',match($this->download){'qr'=>'attachment; filename="celebritte-qr.png"','agenda'=>'attachment; filename="celebritte-agenda.ics"'}];
         if ($this->cookie!==null) $h[]=['Set-Cookie',$this->cookie];if ($this->allow!==null) $h[]=['Allow',$this->allow];return $h;
     }
     public function __debugInfo(): array {return ['status'=>$this->status,'response'=>'[redacted]'];}
@@ -73,9 +79,9 @@ final class GuestEventRouter
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/details|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/details|/agenda\.ics|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
             $rsvpRoute=($p[3]??null)==='/rsvp';$inboxRoute=str_starts_with($p[3]??'','/inbox');$method=$server['REQUEST_METHOD']??null;
-            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute||($p[3]??null)==='/details'?['GET']:(isset($p[3])?['POST']:['GET']));
+            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute||in_array($p[3]??null,['/details','/agenda.ics'],true)?['GET']:(isset($p[3])?['POST']:['GET']));
             if (!in_array($method,$allowed,true)) return GuestEventResponse::error(405,implode(', ',$allowed));
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             if (($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com')) return GuestEventResponse::error(403);
@@ -112,6 +118,11 @@ final class GuestEventRouter
             $cookie=$server['HTTP_COOKIE']??'';if (!is_string($cookie)) return GuestEventResponse::error(400);
             try {$session=self::session($cookie,$name);}catch (\InvalidArgumentException){return GuestEventResponse::error(400);}
             if (!$this->quota->allow('GET',$peer,$p[2])) return GuestEventResponse::error(429);
+            if (($p[3]??null)==='/agenda.ics') {
+                if (!$this->details instanceof GuestAgendaBackend) return GuestEventResponse::error(404);
+                $ics=$this->details->calendar($p[1],$p[2],$session);
+                return $ics===null?GuestEventResponse::error(404):GuestEventResponse::guestCalendar($ics);
+            }
             if (($p[3]??null)==='/details') {
                 if ($this->details===null) return GuestEventResponse::error(404);
                 $details=$this->details->read($p[1],$p[2],$session);

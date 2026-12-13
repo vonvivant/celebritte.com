@@ -172,6 +172,10 @@ async function detailsAction(type,output){
    }
    return article;
   });
+  if(type==='agenda'&&nodes.length){
+   const download=el('a','Descargar cronograma (.ics)');download.href=endpoint+'/agenda.ics';download.download='celebritte-agenda.ics';
+   nodes.push(download,el('p','Es una copia del cronograma compartido, no una suscripción a cambios. No la compartas sin autorización.'));
+  }
   output.replaceChildren(...(nodes.length?nodes:[el('p','No hay elementos compartidos por el anfitrión.')]));
   status('');
  }catch{if(ticket===epoch){output.replaceChildren();status('No se pudo consultar la información. Volvé a intentar.');}}
