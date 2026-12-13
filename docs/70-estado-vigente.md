@@ -197,3 +197,6 @@ Logout POST validado por origen/cookie/CSRF antes de cuota propia (120 global, 3
 
 
 Regresión de integración ajustada: identity_http exige cuota antes de revocación, prueba 429/503 sin revocar; identity_bootstrap verifica bucket HMAC de sesión en el store local. Se corrigió una aserción de botón deshabilitado en prueba Chromium de grupos. Estas suites integrales quedan preparadas, no ejecutadas aquí.
+
+
+Regresión adicional de tiradores: 12 comprobaciones V8 del ciclo borrador/restauración/commit, rechazo de selección alterada, lock y revisión obsoleta. Se exige la selección exacta congelada para confirmar. Suite Chromium de los 50 pilotos preparada (escala, giro, cancelación, límite, undo/redo); no ejecutada, no acredita hit-testing real.

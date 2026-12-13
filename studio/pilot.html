@@ -1377,7 +1377,7 @@ function restoreBatchDraft(g){
 }
 function commitBatchDraft(g){
  const r=g.batch?.result;if(!r||(!g.batch.kind&&!r.dx&&!r.dy))return;
- if(g.batch.kind&&(g.batch.revision!==projectRevision||g.batch.objects.some(o=>!canvasLayerSelection.has(o.id))))return;
+ if(g.batch.kind&&(g.batch.revision!==projectRevision||g.batch.objects.length!==canvasLayerSelection.size||g.batch.objects.some(o=>!canvasLayerSelection.has(o.id))))return;
  // No partial commit: reject the whole operation if any member became locked.
  if(g.batch.objects.some(o=>layerIsLocked(o.id)))return;
  change(s=>{const key=g.batch.objects[0].plate?'plateObjects':'botanicalObjects',next={...s[key]};for(const o of r.values)next[o.id]=o.next;s[key]=next;},true);

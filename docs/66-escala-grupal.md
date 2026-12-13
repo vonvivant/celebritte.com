@@ -27,3 +27,6 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 ## Incremento: transformación grupal directa
 
 Tiradores grupales: cuadrado escala uniforme y círculo gira la selección de dos o más objetos desbloqueados dentro de un único SVG. Pivotes locales congelados, Shift cuantiza a 15°, límites atómicos, borrador inválido restaura todos; un gesto válido produce una entrada de historial, cancelación no escribe. Atlas derecho usa matriz local; selección entre atlas conserva botones/arrastre sin tirador común. El exportador HTML elimina los controles. 13 comprobaciones de aritmética ejecutadas en V8 sobre funciones exactas y compilación JS completa; aceptación de interacción Chromium pendiente. DT-013/014/041 siguen abiertas.
+
+
+Regresión adicional de tiradores: 12 comprobaciones V8 del ciclo borrador/restauración/commit, rechazo de selección alterada, lock y revisión obsoleta. Se exige la selección exacta congelada para confirmar. Suite Chromium de los 50 pilotos preparada (escala, giro, cancelación, límite, undo/redo); no ejecutada, no acredita hit-testing real.
