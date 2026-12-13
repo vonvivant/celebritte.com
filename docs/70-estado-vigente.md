@@ -200,3 +200,8 @@ Regresión de integración ajustada: identity_http exige cuota antes de revocaci
 
 
 Regresión adicional de tiradores: 12 comprobaciones V8 del ciclo borrador/restauración/commit, rechazo de selección alterada, lock y revisión obsoleta. Se exige la selección exacta congelada para confirmar. Suite Chromium de los 50 pilotos preparada (escala, giro, cancelación, límite, undo/redo); no ejecutada, no acredita hit-testing real.
+
+
+## Incremento: calendario público con ubicación opcional
+
+Calendario público: ubicación opcional aprobada de la misma revisión (texto UTF-8, máximo 300 puntos de código/1.200 bytes, sin controles); LOCATION escapado en ICS y parámetro location en enlaces Google/Outlook. Omitida por defecto. Rechaza años UTC fuera de 0001–9999, inicio/fin fraccionarios; DTSTAMP conserva precisión a segundos por RFC 5545. No concede permisos ni permite direcciones privadas. 41 comprobaciones PHP 8.4.24 E_ALL con metadata simulada, lint y hashes Git exactos cotejados; suite sharing ampliada sin ejecutar. Compatibilidad de proveedores y endpoint autorizado, cancelación, entrega real y PHP 8.5 siguen pendientes (DT-042).

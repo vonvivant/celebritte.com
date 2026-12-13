@@ -58,6 +58,9 @@ $start=new DateTimeImmutable('2027-05-15T19:00:00-03:00'); $end=$start->modify('
 $calendar=new CalendarInvitation($m,$id,$start,$end,$updated,2);
 $ics=$calendar->ics(); checkShare(str_contains($ics,"DTSTART:20270515T220000Z\r\nDTEND:20270516T020000Z"));
 checkShare(str_contains($ics,'UID:'.$id.'@celebritte.com') && str_contains($ics,'SEQUENCE:2'));
+$withLocation=new CalendarInvitation($m,$id,$start,$end,$updated,2,'Salón, Jardín');
+checkShare(str_contains($withLocation->ics(),'LOCATION:Salón\, Jardín') && str_contains($withLocation->links()['google'],'location=Sal%C3%B3n%2C%20Jard%C3%ADn'));
+denyShare(fn()=>new CalendarInvitation($m,$id,$start->modify('+1 microsecond'),$end,$updated),InvalidArgumentException::class);
 $links=$calendar->links(); checkShare(array_keys($links)===['google','outlook','outlook365','ics']);
 parse_str(parse_url($links['google'],PHP_URL_QUERY),$query); checkShare($query['text']==='Valentina & Mateo' && $query['dates']==='20270515T220000Z/20270516T020000Z');
 checkShare($links['ics']===$url.'/calendar.ics' && str_contains($calendar->emailButtons(),'Agregar al calendario') && str_contains($calendar->emailButtons(),'&amp;'));

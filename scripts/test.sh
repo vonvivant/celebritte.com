@@ -17,6 +17,7 @@ bash scripts/php-strict.sh tests/email_verification.php
 bash scripts/php-strict.sh tests/password_session.php
 bash scripts/php-strict.sh tests/password_reset.php
 bash scripts/php-strict.sh tests/sharing.php
+bash scripts/php-strict.sh tests/calendar_public.php
 bash scripts/php-strict.sh tests/rate_limit.php
 bash scripts/php-strict.sh tests/logout_quota.php
 bash scripts/php-strict.sh tests/logout_gateway_isolated.php
