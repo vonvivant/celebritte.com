@@ -7,6 +7,8 @@ foreach(['EventSchedule','Wishlist','PdoGuestDetails'] as $file) require __DIR__
 use Celebritte\Event\PdoGuestDetails;
 use Celebritte\Studio\StudioProjectValidator;
 require __DIR__.'/../src/Identity/Credentials.php';
+require __DIR__.'/../src/Identity/ProfileSlug.php';
+require __DIR__.'/../src/Sharing/ShareMetadata.php';
 require __DIR__.'/../src/Studio/StudioProjectValidator.php';
 use Celebritte\Billing\PdoPublicationEntitlements;
 final class SnapshotStatement extends PDOStatement {
@@ -38,15 +40,15 @@ ck($project['title']===$p->title&&$project['art']['copies'][0]->id==='left-leaf-
 $w=str_repeat('a',32);$e=str_repeat('b',32);$r=str_repeat('c',32);$session=str_repeat('d',64);[$wb,$eb,$rb]=array_map(hex2bin(...),[$w,$e,$r]);$now=1800000000;$v=9007199254740993;
 $auto=[['@@autocommit'],1,[],0];$isolation=[['SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'],null,[],0];$row=['lifecycle'=>'PUBLISHED','visibility'=>'PUBLIC','index_opt_in'=>'1','policy_version'=>(string)$v,'revision_id'=>$r];$event=[['FROM events e','LEFT JOIN event_publications'],$row,[$wb,$eb],0];$clock=[['UNIX_TIMESTAMP()'],$now,[],0];$rights=[['MAX(r.expires_at)'],(string)($now+3600),[$wb,$eb,'merchant','sandbox',$now,$now],0];$payload=[['FROM event_publications p JOIN event_revisions','p.revision_id=?','OCTET_LENGTH','r.schema_version=1'],['payload_hash'=>hash('sha256',$json,true),'payload_json'=>$json],[$wb,$eb,$rb],0];
 $read=fn(SnapshotPdo $db,?string $token=null,bool $index=true)=>(new PdoPublishedEventReader($db,$validator,'merchant','sandbox',$index))->read($w,$e,$token);
-$base=[$auto,$isolation,$event,$clock,$rights];$db=new SnapshotPdo([...$base,$payload]);$out=$read($db);ck($out['indexable']===true&&json_encode($out['project'])===json_encode($project));ck(!$db->steps&&!$db->active&&end($db->log)==='commit');
-$db=new SnapshotPdo([...$base,$payload]);$out=$read($db,null,false);ck($out['indexable']===false&&$out['project']['title']===$p->title);
+$base=[$auto,$isolation,$event,$clock,$rights];$db=new SnapshotPdo([...$base,$payload,$clock]);$out=$read($db);ck($out['indexable']===true&&json_encode($out['project'])===json_encode($project));ck(!$db->steps&&!$db->active&&end($db->log)==='commit');
+$db=new SnapshotPdo([...$base,$payload,$clock]);$out=$read($db,null,false);ck($out['indexable']===false&&$out['project']['title']===$p->title);
 $none=$event;$none[1]=false;$expired=$rights;$expired[1]=null;$draft=$event;$draft[1]['lifecycle']='DRAFT';$private=$event;$private[1]['visibility']='INVITE_ONLY';$privateBase=[$auto,$isolation,$private,$clock,$rights];
 foreach([[ $auto,$isolation,$none],[$auto,$isolation,$event,$clock,$expired],[$auto,$isolation,$draft,$clock,$rights],$privateBase] as $steps){$db=new SnapshotPdo($steps);ck($read($db)===null&&!$db->steps&&!$db->active);}
-$grant=[['session_digest=?','revoked_at IS NULL'],['scope'=>'INVITE_ONLY','policy_version'=>(string)$v,'expires_at'=>(string)($now+1800),'session_expires_at'=>(string)($now+900)],[$wb,$eb,hash('sha256',$session,true)],0];$db=new SnapshotPdo([...$privateBase,$grant,$payload]);$out=$read($db,$session);ck($out['indexable']===false&&$out['project']['title']===$p->title&&!$db->steps);
+$grant=[['session_digest=?','revoked_at IS NULL'],['scope'=>'INVITE_ONLY','policy_version'=>(string)$v,'expires_at'=>(string)($now+1800),'session_expires_at'=>(string)($now+900)],[$wb,$eb,hash('sha256',$session,true)],0];$db=new SnapshotPdo([...$privateBase,$grant,$payload,$clock]);$out=$read($db,$session);ck($out['indexable']===false&&$out['project']['title']===$p->title&&!$db->steps);
 $stale=$grant;$stale[1]['policy_version']=(string)($v-1);$revoked=$grant;$revoked[1]=false;foreach([$stale,$revoked] as $bad){$db=new SnapshotPdo([...$privateBase,$bad]);ck($read($db,$session)===null&&!$db->steps);}
 $db=new SnapshotPdo($privateBase);ck($read($db,'bad')===null&&!$db->steps);
 $badHash=$payload;$badHash[1]['payload_hash']=str_repeat('z',32);$missing=$payload;$missing[1]=false;$badJson=$payload;$badJson[1]=['payload_hash'=>hash('sha256','{}',true),'payload_json'=>'{}'];
-foreach([[ [...$base,$badHash],true],[ [...$base,$missing],true],[ [...$base,$badJson],true],[ [...$base,$payload],false]] as [$steps,$ok]){$db=new SnapshotPdo($steps,$ok);try{$read($db);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck($ex->getMessage()==='Published read unavailable'&&end($db->log)==='rollback'&&!$db->active&&!$db->steps);}}
+foreach([[ [...$base,$badHash],true],[ [...$base,$missing],true],[ [...$base,$badJson],true],[ [...$base,$payload,$clock],false]] as [$steps,$ok]){$db=new SnapshotPdo($steps,$ok);try{$read($db);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck($ex->getMessage()==='Published read unavailable'&&end($db->log)==='rollback'&&!$db->active&&!$db->steps);}}
 echo "$n published event reader checks passed\n";
 
 $n=0;
@@ -55,25 +57,42 @@ $giftRow=['id'=>str_repeat('f',32),'title'=>'Regalo','description'=>'Texto','qua
 $agendaStep=[['FROM organizer_schedule','workspace_id=? AND event_id=?',"visibility='guests'",'LIMIT 501'],[$agendaRow],[$wb,$eb],0];
 $giftStep=[['FROM organizer_wishlist','workspace_id=? AND event_id=?',"visibility='guests'",'LIMIT 501'],[$giftRow],[$wb,$eb],0];
 $details=fn(SnapshotPdo $db,?string $token=null)=>(new PdoGuestDetails($db,'merchant','sandbox'))->read($w,$e,$token);
-$db=new SnapshotPdo([...$base,$agendaStep,$giftStep]);$out=$details($db);
+$db=new SnapshotPdo([...$base,$agendaStep,$giftStep,$clock]);$out=$details($db);
 ck($out===['schedule'=>[['title'=>'<b>literal</b>','start'=>$agendaRow['start'],'end'=>$agendaRow['end']]],'wishlist'=>[['title'=>'Regalo','description'=>'Texto','quantity'=>2,'status'=>'desired','link'=>'https://example.org/gift']]]);
 ck(!$db->steps&&!$db->active&&end($db->log)==='commit');
 $db=new SnapshotPdo($privateBase);ck($details($db)===null&&!$db->steps);
 $db=new SnapshotPdo([...$privateBase,$stale]);ck($details($db,$session)===null&&!$db->steps);
-$db=new SnapshotPdo([...$privateBase,$grant,$agendaStep,$giftStep]);ck($details($db,$session)===$out&&!$db->steps);
+$db=new SnapshotPdo([...$privateBase,$grant,$agendaStep,$giftStep,$clock]);ck($details($db,$session)===$out&&!$db->steps);
 $db=new SnapshotPdo([$auto,$isolation,$event,$clock,$expired]);ck($details($db)===null&&!$db->steps);
 $privateAgenda=$agendaRow;$privateAgenda['visibility']='private';$privateGift=$giftRow;$privateGift['visibility']='private';$privateGift['quantity']=2;$privateGift['priority']=3;
 ck(PdoGuestDetails::project([$privateAgenda],[$privateGift])===['schedule'=>[],'wishlist'=>[]]);
 echo "$n guest details checks passed\n";
 $n=0;
 $agenda=fn(SnapshotPdo $db,?string $token=null)=>(new PdoGuestDetails($db,'merchant','sandbox'))->calendar($w,$e,$token);
-$db=new SnapshotPdo([...$base,$agendaStep]);$ics=$agenda($db);ck(is_string($ics)&&str_contains($ics,'SUMMARY:<b>literal</b>')&&!str_contains($ics,$agendaRow['id'])&&!str_contains($ics,'Regalo'));
+$db=new SnapshotPdo([...$base,$agendaStep,$clock]);$ics=$agenda($db);ck(is_string($ics)&&str_contains($ics,'SUMMARY:<b>literal</b>')&&!str_contains($ics,$agendaRow['id'])&&!str_contains($ics,'Regalo'));
 ck(!$db->steps&&!$db->active&&end($db->log)==='commit');
 $db=new SnapshotPdo($privateBase);ck($agenda($db)===null&&!$db->steps);
 $db=new SnapshotPdo([...$privateBase,$stale]);ck($agenda($db,$session)===null&&!$db->steps);
-$db=new SnapshotPdo([...$privateBase,$grant,$agendaStep]);ck($agenda($db,$session)===$ics&&!$db->steps);
+$db=new SnapshotPdo([...$privateBase,$grant,$agendaStep,$clock]);ck($agenda($db,$session)===$ics&&!$db->steps);
 $db=new SnapshotPdo([$auto,$isolation,$event,$clock,$expired]);ck($agenda($db)===null&&!$db->steps);
 $emptyAgenda=$agendaStep;$emptyAgenda[1]=[];$db=new SnapshotPdo([...$base,$emptyAgenda]);ck($agenda($db)===null&&!$db->steps&&!$db->active);
 $hiddenAgenda=$agendaStep;$hiddenAgenda[1]=[$privateAgenda];$db=new SnapshotPdo([...$base,$hiddenAgenda]);ck($agenda($db)===null&&!$db->steps);
-$db=new SnapshotPdo([...$base,$agendaStep],false);try{$agenda($db);ck(false);}catch(RuntimeException){ck(end($db->log)==='rollback'&&!$db->active&&!$db->steps);}
+$db=new SnapshotPdo([...$base,$agendaStep,$clock],false);try{$agenda($db);ck(false);}catch(RuntimeException){ck(end($db->log)==='rollback'&&!$db->active&&!$db->steps);}
 echo "$n guest agenda store checks passed (PDO double)\n";
+
+$n=0;
+$expiredAt=$clock;$expiredAt[1]=$now+3600;$grantEnd=$clock;$grantEnd[1]=$now+900;$backwards=$clock;$backwards[1]=$now-1;
+$db=new SnapshotPdo([...$base,$payload,$expiredAt]);ck($read($db)===null&&!$db->steps&&!$db->active);
+$db=new SnapshotPdo([...$privateBase,$grant,$payload,$grantEnd]);ck($read($db,$session)===null&&!$db->steps);
+$db=new SnapshotPdo([...$base,$agendaStep,$giftStep,$expiredAt]);ck($details($db)===null&&!$db->steps);
+$db=new SnapshotPdo([...$privateBase,$grant,$agendaStep,$giftStep,$grantEnd]);ck($details($db,$session)===null&&!$db->steps);
+$db=new SnapshotPdo([...$base,$agendaStep,$expiredAt]);ck($agenda($db)===null&&!$db->steps);
+$db=new SnapshotPdo([...$privateBase,$grant,$agendaStep,$grantEnd]);ck($agenda($db,$session)===null&&!$db->steps);
+$db=new SnapshotPdo([...$base,$payload,$backwards]);try{$read($db);ck(false);}catch(RuntimeException){ck(end($db->log)==='rollback'&&!$db->steps);}
+$db=new SnapshotPdo([...$base,$agendaStep,$backwards]);try{$agenda($db);ck(false);}catch(RuntimeException){ck(end($db->log)==='rollback'&&!$db->steps);}
+$slug=[['FROM profiles p','p.slug=?','e.slug=?'],['workspace_id'=>$w,'event_id'=>$e,'locale'=>'es'],['valentina','boda'],0];
+$slugRead=fn(SnapshotPdo $db)=>(new PdoPublishedEventReader($db,$validator,'merchant','sandbox',false))->readPublicBySlug('valentina','boda');
+$db=new SnapshotPdo([$auto,$isolation,$slug,$event,$clock,$rights,$payload,$clock]);$public=$slugRead($db);
+ck($public['metadata']->url==='https://celebritte.com/valentina/boda'&&$public['metadata']->publicEvent&&!$public['metadata']->indexable&&!$db->steps);
+$db=new SnapshotPdo([$auto,$isolation,$slug,$event,$clock,$rights,$payload,$expiredAt]);ck($slugRead($db)===null&&!$db->steps);
+echo "$n final publication clock and public slug checks passed (PDO double)\n";

@@ -52,7 +52,7 @@ foreach([
 ] as [$override,$body,$status])ck($send($override,$body)->status===$status);
 ck($factories===$before&&count($q->rules)===$charges);
 ck(array_column($send(['REQUEST_METHOD'=>'HEAD'])->headers(),1,0)['Allow']==='GET');
-$q->allow=false;ck($send()->status===429&&$factories===$before);$q->allow=true;
+$q->allow=false;$limited=$send();ck($limited->status===429&&$factories===$before);ck(array_column($limited->headers(),1,0)['Retry-After']==='60');$q->allow=true;
 $q->fail=true;ck($send()->status===503&&$factories===$before);$q->fail=false;
 $source->fail=true;$r=$send(['REQUEST_URI'=>'/sitemap-events-00.xml']);ck($r->status===503&&$r->body()==='');$source->fail=false;
 $source->override='bad';ck($send()->status===503);$source->override=null;

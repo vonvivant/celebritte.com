@@ -52,6 +52,7 @@ $later=$clock;$later[1]=$now+300;$db=new SitemapPdo([$auto,$isolation,$list,$eve
 $noCandidates=$list;$noCandidates[1]=[];$db=new SitemapPdo([$auto,$isolation,$noCandidates,$clock]);ck($invoke($db)===$empty&&!$db->steps);
 $overflow=$list;$overflow[1]=array_fill(0,501,$candidate);$db=new SitemapPdo([$auto,$isolation,$overflow]);failed($db,fn()=>$invoke($db));
 $bad=$list;$bad[1][0]['profile_slug']='admin';$db=new SitemapPdo([$auto,$isolation,$bad,$event,$clock,$rights,$payload,$clock]);failed($db,fn()=>$invoke($db));
+$back=$clock;$back[1]=$now-1;$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$payload,$back]);failed($db,fn()=>$invoke($db));
 $bad=$clock;$bad[1]='invalid';$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$payload,$bad]);failed($db,fn()=>$invoke($db));
 $db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$payload,$clock],false);failed($db,fn()=>$invoke($db));
 $db=new SitemapPdo([]);$db->active=true;try{$invoke($db);ck(false);}catch(LogicException){ck($db->active&&$db->log===[]);}
