@@ -89,7 +89,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 
 ## Pruebas
 Ejecutar `PHP_BIN=php8.5 bash scripts/test.sh` con PHP 8.5.x de 64 bits (o `bash scripts/test.sh` si `php` apunta a 8.5). Objetivo obligatorio aún no validado en Hostinger. Las pruebas 8.4 son evidencia histórica.
-El núcleo puro de publicación no acredita autenticación, DB, HTTP, integración de pago o despliegue. 1.920 aserciones unitarias locales aprobadas al renombrar el namespace. No hay 50 plantillas implementadas ni panel funcional.
+Los 50 pilotos están codificados, sin aprobación comercial. El panel privado, billing y publicación cuentan con adaptadores de laboratorio; no acreditan SQL real, HTTP integral ni despliegue. Consultar [estado vigente](docs/70-estado-vigente.md) y sus evidencias separadas.
 
 ## Procedencia
 Importación revisada del proyecto local v0.2.0 (anteriormente Celebrélie, commit local 6b7394e0ccbbcb8e843c277bd76c5b6795e254f3). El historial remoto se inicializó por separado; no se afirma que el SHA local sea ancestro remoto. Las decisiones más recientes prevalecen. Confirmar registro de dominio y antecedentes marcarios antes del lanzamiento.
@@ -510,3 +510,7 @@ Lectura transaccional de derechos con evidencia: MAX de vigencias activas, scope
 
 
 Persistencia privada de revisiones sin fotos implementada en laboratorio; contrato, límites y evidencia en [73 — Importación y persistencia](docs/73-importacion-studio.md) y estado 70. Pendientes media, HTTP, DB y QA.
+
+
+## Publicación explícita y retirada
+PdoEventPublication: transición explícita bajo lock de evento y sesión OWNER vigente; valida revisión privada canónica, CAS de borrador y policy_version, derecho pagado/gratuito actual. Publicación actualiza puntero y política en una transacción; no-op estable, no indexación privada. Retirada elimina puntero sin exigir derecho vigente y bloquea republicación al alcanzar techo de versión; revisiones se conservan. Cualquier cambio real de revisión/visibilidad/indexación invalida grants previos mediante policy_version. 17 comprobaciones PHP 8.4.24 E_ALL con PDO simulado; lint y blobs cotejados. Sin ruta HTTP, render, SQL real ni autorización comercial.

@@ -446,7 +446,7 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-003,019,024–026,031,033–039,043–056,060–061 | Identidad parcial; completar login/alta/verify/reset, cuotas, MFA/OIDC, sesiones, HTTP, secretos, revocación y pruebas reales. |
 | DT-004,023,028–030,032 | Borrador 002, bootstrap PDO y ejercicio DB desechable preparado; sesión revalidada en SQL y CAS. 001 no modificado. Ejecutar ejercicio real y aceptar migraciones, roles, permisos, aislamiento, locks y concurrencia. |
 | DT-005,006,040 | Grants invitados, HTTP/media y metadata: pruebas A/B, cache/revocation y SSR pendientes. |
-| DT-007,009,020,022 | Cotización versionada, reconciliación pura, checkout/cancelación PDO e idempotencia/reserva de cupón implementados parcialmente; 005 borrador no aplicado. Pendientes SQL/concurrencia, admin/RBAC, mercados/precios reales, despacho durable, sandbox, ledger, derechos, reembolsos y auditoría. |
+| DT-007,009,020,022 | Cotización, checkout/cancelación, claim durable, conciliación/ledger, derechos y publicación/retirada implementados parcialmente en PDO. 005–008 sin aplicar. Pendientes SQL/concurrencia, admin/RBAC, mercados/precios, webhook autenticado y proveedor, sandbox, revocación gratuita y aceptación integral. |
 | DT-008 | BackupEnvelope/CLI V1 y V2 streaming hasta 1 GiB con restore a archivo nuevo, 240 checks sintéticos reejecutados; faltan snapshot integral, almacenamiento externo, retención, restore MariaDB real, RPO/RTO y aceptación PHP 8.5. [71](71-backup-artefactos.md). |
 | DT-010,013,014,041 | Studio: 50 pilotos, 0 bases por implementar, cero aprobadas; 1152 wrappers vectoriales recontados y 54 botánicos históricos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
 | DT-011,042 | Remember, outbox de invitaciones, SMTP/ICS y consentimiento pendientes. |
@@ -632,3 +632,6 @@ Lectura transaccional de derechos con evidencia: MAX de vigencias activas, scope
 
 
 Persistencia privada de revisiones sin fotos implementada en laboratorio; contrato, límites y evidencia en [73 — Importación y persistencia](73-importacion-studio.md) y estado 70. Pendientes media, HTTP, DB y QA.
+
+
+DT-005/006/007/010/022/032/041: PdoEventPublication: transición explícita bajo lock de evento y sesión OWNER vigente; valida revisión privada canónica, CAS de borrador y policy_version, derecho pagado/gratuito actual. Publicación actualiza puntero y política en una transacción; no-op estable, no indexación privada. Retirada elimina puntero sin exigir derecho vigente y bloquea republicación al alcanzar techo de versión; revisiones se conservan. Cualquier cambio real de revisión/visibilidad/indexación invalida grants previos mediante policy_version. 17 comprobaciones PHP 8.4.24 E_ALL con PDO simulado; lint y blobs cotejados. Sin ruta HTTP, render, SQL real ni autorización comercial. Sin cierre de tareas.

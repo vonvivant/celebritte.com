@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.62.0 — publicación explícita y retirada
+- PdoEventPublication: transición explícita bajo lock de evento y sesión OWNER vigente; valida revisión privada canónica, CAS de borrador y policy_version, derecho pagado/gratuito actual. Publicación actualiza puntero y política en una transacción; no-op estable, no indexación privada. Retirada elimina puntero sin exigir derecho vigente y bloquea republicación al alcanzar techo de versión; revisiones se conservan. Cualquier cambio real de revisión/visibilidad/indexación invalida grants previos mediante policy_version. 17 comprobaciones PHP 8.4.24 E_ALL con PDO simulado; lint y blobs cotejados. Sin ruta HTTP, render, SQL real ni autorización comercial.
+
 ## v0.62.0 — persistencia privada del Studio sin fotos
 - Persistencia privada Studio sin fotos: validador PHP v1 generado a partir de manifiesto real (50 diseños, 2.208 fuentes/identificadores tipográficos, 1.206 originales), normalización JSON y límites 2 MiB/140.000 tokens estructurales, referencias de objetos/copias/grupos/locks y límites UTF-16. PdoStudioDraftStore: dueño/sesión actuales, revisión inmutable SHA-256, puntero CAS separado de publicación, carga read-only revalidada, no-op de mismo contenido, máximo provisional 100 revisiones/64 MiB por evento sin borrado automático. 52 comprobaciones PHP 8.4.24 E_ALL con PDO simulado y dos proyectos reales de fixture; lint y hashes exactos. Manifiesto generado en V8 desde las factories; paridad PHP de 50 bases preparada en test-all, no ejecutada. Fotos, integración HTTP/editor, cuota global/retención, SQL real y aprobación artística pendientes. DT-010/014/032/041 abiertas.
 
