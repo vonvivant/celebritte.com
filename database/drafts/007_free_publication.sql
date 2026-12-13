@@ -9,9 +9,11 @@ CREATE TABLE billing_free_policies (
     max_per_workspace INT UNSIGNED NOT NULL,
     used_slots INT UNSIGNED NOT NULL DEFAULT 0,
     enabled BOOLEAN NOT NULL DEFAULT FALSE,
+    admin_version BIGINT UNSIGNED NOT NULL DEFAULT 1,
+    INDEX billing_free_price (price_version_id,enabled,valid_from,valid_until),
     FOREIGN KEY (price_version_id) REFERENCES billing_price_versions(id),
     CHECK (valid_from > 0 AND valid_until > valid_from AND valid_until <= 253402300799),
-    CHECK (max_grants BETWEEN 1 AND 1000000 AND max_per_workspace BETWEEN 1 AND max_grants AND used_slots <= max_grants AND enabled IN (0,1))
+    CHECK (max_grants BETWEEN 1 AND 1000000 AND max_per_workspace BETWEEN 1 AND max_grants AND used_slots <= max_grants AND enabled IN (0,1) AND admin_version BETWEEN 1 AND 999999999999999999)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Explicit audit distinguishes free rights from provider payment evidence. Never decrement usage on expiry.

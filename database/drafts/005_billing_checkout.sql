@@ -38,10 +38,11 @@ CREATE TABLE billing_coupons (
     max_uses INT UNSIGNED NOT NULL,
     used_slots INT UNSIGNED NOT NULL DEFAULT 0,
     enabled BOOLEAN NOT NULL DEFAULT FALSE,
+    admin_version BIGINT UNSIGNED NOT NULL DEFAULT 1,
     PRIMARY KEY (price_version_id,id),
     FOREIGN KEY (price_version_id) REFERENCES billing_price_versions(id),
     CHECK (discount_value BETWEEN 1 AND 1000000000000 AND (kind <> 'percent' OR discount_value <= 10000)),
-    CHECK (expires_at BETWEEN 1 AND 253402300799 AND max_uses BETWEEN 1 AND 1000000 AND used_slots <= max_uses AND enabled IN (0,1))
+    CHECK (expires_at BETWEEN 1 AND 253402300799 AND max_uses BETWEEN 1 AND 1000000 AND used_slots <= max_uses AND enabled IN (0,1) AND admin_version BETWEEN 1 AND 999999999999999999)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE billing_orders (
