@@ -43,12 +43,15 @@ checkGate(str_contains($c[0],'Max-Age=43140; Path=/; Secure; HttpOnly; SameSite=
 ob_start(); var_dump($r); $dump=ob_get_clean(); checkGate(!str_contains($dump,$session));
 try { serialize($r); checkGate(false); } catch (LogicException) { checkGate(true); }
 $logoutHeader=SessionTransport::SESSION.'='.$session; $logoutCsrf=$transport->csrf(SessionTransport::SESSION,$session,'logout',$now);
-$logout=[true,'POST',$origin,'same-origin',$logoutHeader,$logoutCsrf,$now]; $trace->calls=[];
+$logout=[true,'POST',$origin,'same-origin',$logoutHeader,$logoutCsrf,$now,'192.0.2.1']; $trace->calls=[];
 foreach ([0=>false,1=>'GET',2=>null,3=>'cross-site',4=>$logoutHeader.'; '.$logoutHeader,5=>$csrf,6=>$now+600] as $i=>$bad) {
     $a=$logout; $a[$i]=$bad; $r=$gate->logout(...$a); checkGate($r->status===403 && $r->cookies()===[] && $trace->calls===[]);
 }
+$quota->allow=false; $r=$gate->logout(...$logout); checkGate($r->status===429 && $r->cookies()===[] && $accounts->digest!==null && $trace->calls===['quota']);
+$quota->allow=true; $quota->fail=true; $trace->calls=[]; $r=$gate->logout(...$logout); checkGate($r->status===503 && $r->cookies()===[] && $accounts->digest!==null && $trace->calls===['quota']);
+$quota->fail=false; $trace->calls=[];
 $accounts->failRevoke=true; $r=$gate->logout(...$logout); checkGate($r->status===503 && $r->cookies()===[] && $accounts->digest!==null);
-$accounts->failRevoke=false; $trace->calls=[]; $r=$gate->logout(...$logout); checkGate($r->status===204 && $accounts->digest===null && $trace->calls===['revoke']);
+$accounts->failRevoke=false; $trace->calls=[]; $r=$gate->logout(...$logout); checkGate($r->status===204 && $accounts->digest===null && $trace->calls===['quota','revoke']);
 checkGate($r->cookies()===[SessionTransport::clear(SessionTransport::SESSION),SessionTransport::clear(SessionTransport::PREAUTH)]);
 checkGate($gate->logout(...$logout)->status===204);
 echo "OK: $n identity gateway assertions\n";

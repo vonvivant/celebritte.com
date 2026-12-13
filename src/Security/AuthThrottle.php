@@ -38,6 +38,24 @@ final class AuthThrottle
         return $this->store->consume($rules);
     }
 
+    /** Independent logout budgets; a login flood cannot directly exhaust these buckets. */
+    public function allowLogout(string $ip, #[\SensitiveParameter] string $sessionDigest): bool
+    {
+        if (strlen($sessionDigest)!==32) { throw new \InvalidArgumentException('Invalid session digest'); }
+        $packed=@inet_pton($ip);
+        if ($packed===false) { throw new \InvalidArgumentException('Invalid peer IP'); }
+        if (strlen($packed)===16 && substr($packed,0,12)===str_repeat("\0",10)."\xff\xff") { $packed=substr($packed,12); }
+        if (strlen($packed)===16) { $packed=substr($packed,0,8); }
+        return $this->store->consume([
+            [$this->digest('logout:global','all'),120,60],
+            [$this->digest('logout:ip',$packed),30,60],
+            [$this->digest('logout:session',$sessionDigest),10,60],
+        ]);
+    }
+
+    public function __debugInfo(): array { return ['quota'=>'[redacted]']; }
+    public function __serialize(): array { throw new \LogicException('Quota cannot be serialized'); }
+
     private function digest(string $scope, #[\SensitiveParameter] string $value): string
     {
         return hash_hmac('sha256',$scope."\0".$value,$this->key);

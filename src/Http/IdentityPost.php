@@ -73,6 +73,6 @@ final readonly class IdentityPost
     {
         return $this->action==='login'
             ? $gateway->login(true,'POST',$this->origin,$this->fetchSite,$this->cookie,$this->fields['csrf'],$this->peer,$this->fields['email'],$this->fields['password'],$now)
-            : $gateway->logout(true,'POST',$this->origin,$this->fetchSite,$this->cookie,$this->fields['csrf'],$now);
+            : $gateway->logout(true,'POST',$this->origin,$this->fetchSite,$this->cookie,$this->fields['csrf'],$now,$this->peer);
     }
 }

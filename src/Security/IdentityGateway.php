@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Security;
 
-use Celebritte\Identity\PasswordSession;
+use Celebritte\Identity\{Credentials,PasswordSession};
 
 /** Internal response contract. IdentityResponse and IdentityEmitter preserve separate cookies. */
 final readonly class IdentityResult
@@ -42,7 +42,7 @@ final class IdentityGateway
 
     /** Logout is idempotent; never report success before server-side revocation returns. */
     public function logout(bool $canonicalHttps,string $method,?string $origin,?string $fetchSite,
-        #[\SensitiveParameter] string $cookieHeader,#[\SensitiveParameter] string $csrf,int $now): IdentityResult
+        #[\SensitiveParameter] string $cookieHeader,#[\SensitiveParameter] string $csrf,int $now,string $peer): IdentityResult
     {
         if (!$canonicalHttps) { return new IdentityResult(403); }
         $binding=SessionTransport::readCookie($cookieHeader,SessionTransport::SESSION);
@@ -50,6 +50,7 @@ final class IdentityGateway
             return new IdentityResult(403);
         }
         try {
+            if (!$this->throttle->allowLogout($peer,Credentials::tokenDigest($binding))) { return new IdentityResult(429); }
             $this->sessions->logout($binding);
             return new IdentityResult(204,[SessionTransport::clear(SessionTransport::SESSION),SessionTransport::clear(SessionTransport::PREAUTH)]);
         } catch (\Throwable) { return new IdentityResult(503); }
