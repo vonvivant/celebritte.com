@@ -253,3 +253,8 @@ GuestEventRouter de laboratorio: GET /guest-event-lab/{workspace}/{event} devuel
 ## Incremento: cierre de sesión de invitado y runtime
 
 POST /guest-event-lab/{workspace}/{event}/leave: cuerpo vacío, origen exacto y cuota POST; revoca sólo sesión de invitado canjeada en ámbito correcto bajo lock, cookie expirada sólo tras commit confirmado (o ausencia de cookie). Repetición sin efectos adicionales. No revoca sesiones de dueño ni otras invitaciones; 429/503 conservan cookie. Runtime fijo de publicación carga declaraciones sin I/O de red/DB/secretos ni despacho. 28 comprobaciones guest_access, 47 guest_event_router y 1 carga repetida, PHP 8.4.24 E_ALL; 10 nuevas respecto de las pruebas previas. Sin SQL real, HTTPS/browser, panel, renderer o activación pública; DT-005/006/040/048 abiertas.
+
+
+## Inventario de credenciales
+
+Inventario de credenciales por propietario bajo lock y snapshot de publicación: máximo 5000, sin tokens/digests, estados PENDING, REDEEMED, CONSUMED, INACTIVE, EXPIRED y REVOKED. La posibilidad de emitir depende de live, privacidad y cupo; listar sigue permitido tras retirada. 38 comprobaciones guest_access (10 nuevas) PHP 8.4.24 E_ALL, PDO simulado y lint; no prueba SQL real. Retención, HTTP owner y panel pendientes.

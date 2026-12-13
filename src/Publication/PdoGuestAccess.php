@@ -38,6 +38,32 @@ final class PdoGuestAccess
         });
     }
 
+    /** Owner management inventory; no bearer or digest is selected or returned. */
+    public function listGrants(#[\SensitiveParameter] string $ownerDigest,string $workspace,string $event): ?array
+    {
+        [$w,$e]=$this->scope($workspace,$event);
+        if (strlen($ownerDigest)!==32) throw new \InvalidArgumentException('Invalid owner digest');
+        return $this->write(function () use ($ownerDigest,$workspace,$event,$w,$e): ?array {
+            if (!$this->owner($ownerDigest,$w,$e)) return null;
+            $s=$this->publication->withinTransaction($workspace,$event);
+            if ($s===null) return null;
+            $rows=$this->q('SELECT LOWER(HEX(id)) AS id,LOWER(HEX(invitation_id)) AS invitation_id,scope,policy_version,issued_at,expires_at,redeemed_at,session_expires_at,revoked_at FROM event_guest_grants WHERE workspace_id=? AND event_id=? ORDER BY issued_at DESC,id DESC LIMIT 5001',[$w,$e])->fetchAll(\PDO::FETCH_ASSOC);
+            if (count($rows)>self::MAX_RECORDS) throw new \RuntimeException('Guest inventory exceeds limit');
+            $items=[];$now=$s['asOf'];$state=$s['event'];
+            foreach ($rows as $r) {
+                PriceQuote::identifier($r['id']);if ($r['invitation_id']!==null) PriceQuote::identifier($r['invitation_id']);
+                $scope=Visibility::from($r['scope']);$version=$this->number($r['policy_version']);Policy::validateVersion($version);
+                if ($scope===Visibility::Public || (($scope===Visibility::InviteOnly)!==($r['invitation_id']!==null))) throw new \RuntimeException('Invalid grant scope');
+                $issued=$this->number($r['issued_at']);$expires=$this->number($r['expires_at']);
+                $redeemed=$r['redeemed_at']===null?null:$this->number($r['redeemed_at']);$session=$r['session_expires_at']===null?null:$this->number($r['session_expires_at']);$revoked=$r['revoked_at']===null?null:$this->number($r['revoked_at']);
+                if ($issued<1 || $expires<=$issued || $expires>253402300799 || (($redeemed===null)!==($session===null)) || ($redeemed!==null && ($redeemed<$issued || $session<=$redeemed || $session>$expires)) || ($revoked!==null && ($revoked<1 || $revoked>253402300799))) throw new \RuntimeException('Invalid grant times');
+                $status=match(true){$revoked!==null=>'REVOKED',$expires<=$now=>'EXPIRED',!Policy::isLive($state)||$scope!==$state->visibility||$version!==$state->policyVersion=>'INACTIVE',$session!==null&&$session<=$now=>'CONSUMED',$redeemed!==null=>'REDEEMED',default=>'PENDING'};
+                $items[]=['id'=>$r['id'],'invitationId'=>$r['invitation_id'],'scope'=>$scope->value,'issuedAt'=>$issued,'expiresAt'=>$expires,'sessionExpiresAt'=>$session,'status'=>$status];
+            }
+            return ['grants'=>$items,'canIssue'=>Policy::isLive($state)&&$state->visibility!==Visibility::Public&&count($items)<self::MAX_RECORDS,'visibility'=>$state->visibility->value];
+        });
+    }
+
     /** One successful redemption, independent session bearer; ambiguous commit requires fresh invitation. */
     public function redeem(string $workspace,string $event,#[\SensitiveParameter] string $token): ?array
     {

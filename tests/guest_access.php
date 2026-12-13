@@ -10,6 +10,7 @@ final class SnapshotStatement extends PDOStatement {
     public function execute(?array $params=null):bool {foreach($this->params as $i=>$v){if($v==='RANDOM16'||$v==='RANDOM32'){if(!is_string($params[$i])||strlen($params[$i])!==(int)substr($v,6))throw new RuntimeException('Invalid random bytes');$this->params[$i]=$params[$i];}}if($params!==$this->params)throw new RuntimeException('Parameters differ');return true;}
     public function fetchColumn(int $column=0):mixed{return $this->value;}
     public function fetch(int $mode=PDO::FETCH_DEFAULT,int $cursorOrientation=PDO::FETCH_ORI_NEXT,int $cursorOffset=0):mixed{return $this->value;}
+    public function fetchAll(int $mode=PDO::FETCH_DEFAULT,mixed ...$args):array{return $this->value;}
     public function rowCount():int{return $this->affected;}
 }
 final class SnapshotPdo extends PDO {
@@ -49,4 +50,12 @@ $badUpdate=$update;$badUpdate[3]=0;foreach([[...$base,$lookup,$badUpdate],[...$b
 $leave=[['SET revoked_at=UNIX_TIMESTAMP()','session_digest=?','redeemed_at IS NOT NULL','revoked_at IS NULL'],false,[$wb,$eb,$tokenHash],1];
 foreach([1,0] as $affected){$step=$leave;$step[3]=$affected;$db=new SnapshotPdo([$auto,$lock,$step]);$store($db)->leave($w,$e,$token);ck(!$db->steps&&!$db->active&&end($db->log)==='commit');}
 $badLeave=$leave;$badLeave[3]=2;$db=new SnapshotPdo([$auto,$lock,$badLeave]);try{$store($db)->leave($w,$e,$token);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck(end($db->log)==='rollback');}
+$record=['id'=>$id,'invitation_id'=>$inv,'scope'=>'INVITE_ONLY','policy_version'=>(string)$v,'issued_at'=>$now-100,'expires_at'=>$now+1800,'redeemed_at'=>null,'session_expires_at'=>null,'revoked_at'=>null];
+$rows=[$record,array_replace($record,['revoked_at'=>$now-10]),array_replace($record,['expires_at'=>$now]),array_replace($record,['policy_version'=>(string)($v-1)]),array_replace($record,['redeemed_at'=>$now-50,'session_expires_at'=>$now]),array_replace($record,['redeemed_at'=>$now-50,'session_expires_at'=>$now+900])];
+foreach($rows as $i=>&$r)$r['id']=sprintf('%032x',$i+1);unset($r);
+$list=[['SELECT LOWER(HEX(id))','FROM event_guest_grants','LIMIT 5001'],$rows,[$wb,$eb],0];$db=new SnapshotPdo([$auto,$owner,$event,$clock,$rights,$list]);$result=$store($db)->listGrants($digest,$w,$e);ck(array_column($result['grants'],'status')===['PENDING','REVOKED','EXPIRED','INACTIVE','CONSUMED','REDEEMED']&&$result['canIssue']&&$result['visibility']==='INVITE_ONLY');ck(!$db->steps&&!$db->active&&end($db->log)==='commit');ck(array_keys($result['grants'][0])===['id','invitationId','scope','issuedAt','expiresAt','sessionExpiresAt','status']);
+$db=new SnapshotPdo([$auto,$denied]);ck($store($db)->listGrants($digest,$w,$e)===null&&!$db->steps);
+$db=new SnapshotPdo([$auto,$owner,$event,$clock,$expired,$list]);$result=$store($db)->listGrants($digest,$w,$e);ck(!$result['canIssue']&&$result['grants'][0]['status']==='INACTIVE'&&!$db->steps);
+$db=new SnapshotPdo([$auto,$owner,$public,$clock,$rights,$list]);$result=$store($db)->listGrants($digest,$w,$e);ck(!$result['canIssue']&&$result['grants'][0]['status']==='INACTIVE');
+foreach([array_fill(0,5001,$record),[array_replace($record,['scope'=>'PUBLIC'])],[array_replace($record,['session_expires_at'=>$now+100])],[array_replace($record,['policy_version'=>0])]] as $invalid){$bad=$list;$bad[1]=$invalid;$db=new SnapshotPdo([$auto,$owner,$event,$clock,$rights,$bad]);try{$store($db)->listGrants($digest,$w,$e);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck(end($db->log)==='rollback'&&!$db->steps);}}
 echo "$n guest access checks passed\n";
