@@ -177,7 +177,11 @@ async function detailsAction(type,output){
  }catch{if(ticket===epoch){output.replaceChildren();status('No se pudo consultar la información. Volvé a intentar.');}}
  finally{if(ticket===epoch){busy=false;controls();}}
 }
-function validGuestInstant(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)&&Number.isFinite(Date.parse(value));}
+function validGuestInstant(value){
+ if(typeof value!=='string'||value.length!==20||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)||value.startsWith('0000'))return false;
+ // Date.parse normalizes some invalid civil dates; require the same canonical UTC instant as PHP.
+ const timestamp=Date.parse(value);return Number.isFinite(timestamp)&&new Date(timestamp).toISOString().replace('.000Z','Z')===value;
+}
 function status(message){by('status').textContent=message;}
 function clearView(){clearInbox();clearRsvp();if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}state=null;showCard=true;by('preview').replaceChildren();by('guest-content').hidden=true;by('access').hidden=false;by('token').value='';}
 function controls(){for(const id of ['redeem','reload','card','refresh','leave'])by(id).disabled=!endpoint||busy;by('token').disabled=!endpoint||busy;rsvpControls();inboxControls();for(const button of by('preview').querySelectorAll('.guest-details-trigger'))button.disabled=busy;}
