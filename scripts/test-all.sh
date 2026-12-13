@@ -6,6 +6,7 @@ export PHP_BIN="${PHP_BIN:-php}"
 "$PHP_BIN" scripts/check-php.php
 "$PHP_BIN" scripts/preflight.php
 bash scripts/test.sh
+python3 scripts/studio-manifest.py --projects | bash scripts/php-strict.sh tests/studio_server_parity.php
 bash tests/identity_router_http.sh
 python3 tests/identity_bootstrap_http.py
 python3 tests/locked_entry_http.py

@@ -53,3 +53,8 @@ Exportación local de la vista actual (tarjeta o micrositio) como HTML autónomo
 ## Incremento: etiquetas de grupos y exportación limpia
 
 Renombrado de grupos guardados desde el panel, por ID estable y sin alterar miembros ni transformaciones; botón/Enter, undo/redo mediante change, nombres de 1–48 unidades UTF-16, sin controles, bidi overrides o surrogates aislados. Importación v1 acepta nombres antiguos y personalizados, texto literal, sin HTML activo; se conservan grupos grandes importados previamente. Exportación HTML elimina tiradores grupales sin modificar DOM original. 143 comprobaciones de importación (50 bases), 34 de exportación estática simulada y compilación JS completa aprobadas en V8. Regresiones Chromium ampliadas, no ejecutadas; no cambiar estado de producción.
+
+
+## Incremento: persistencia privada del Studio sin fotos
+
+Persistencia privada Studio sin fotos: validador PHP v1 generado a partir de manifiesto real (50 diseños, 2.208 fuentes/identificadores tipográficos, 1.206 originales), normalización JSON y límites 2 MiB/140.000 tokens estructurales, referencias de objetos/copias/grupos/locks y límites UTF-16. PdoStudioDraftStore: dueño/sesión actuales, revisión inmutable SHA-256, puntero CAS separado de publicación, carga read-only revalidada, no-op de mismo contenido, máximo provisional 100 revisiones/64 MiB por evento sin borrado automático. 52 comprobaciones PHP 8.4.24 E_ALL con PDO simulado y dos proyectos reales de fixture; lint y hashes exactos. Manifiesto generado en V8 desde las factories; paridad PHP de 50 bases preparada en test-all, no ejecutada. Fotos, integración HTTP/editor, cuota global/retención, SQL real y aprobación artística pendientes. DT-010/014/032/041 abiertas.

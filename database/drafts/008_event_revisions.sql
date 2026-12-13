@@ -1,4 +1,4 @@
--- DESIGN DRAFT ONLY. Server-side Studio validation and owner revision writer required before use.
+-- DESIGN DRAFT ONLY. Image-free server validator and owner draft writer implemented; engine acceptance required.
 -- Immutable revision bytes, never executable HTML. No UPDATE/DELETE grants to the publication runtime.
 CREATE TABLE event_revisions (
     id BINARY(16) NOT NULL PRIMARY KEY,
@@ -25,4 +25,16 @@ CREATE TABLE event_publications (
     PRIMARY KEY (workspace_id,event_id),
     FOREIGN KEY (workspace_id,event_id,revision_id) REFERENCES event_revisions(workspace_id,event_id,id),
     CHECK (published_at BETWEEN 1 AND 253402300799)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Separate owner draft pointer; updating it never changes public content.
+CREATE TABLE event_drafts (
+    workspace_id BINARY(16) NOT NULL,
+    event_id BINARY(16) NOT NULL,
+    revision_id BINARY(16) NOT NULL,
+    version BIGINT UNSIGNED NOT NULL,
+    updated_at BIGINT UNSIGNED NOT NULL,
+    PRIMARY KEY (workspace_id,event_id),
+    FOREIGN KEY (workspace_id,event_id,revision_id) REFERENCES event_revisions(workspace_id,event_id,id),
+    CHECK (version BETWEEN 1 AND 999999999999999999 AND updated_at BETWEEN 1 AND 253402300799)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
