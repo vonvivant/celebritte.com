@@ -1,5 +1,7 @@
 # Changelog
 
+- API RSVP familiar con sesión de invitado, CSRF específico y cuotas.
+
 - RSVP invitado vinculado a familia con CAS y outbox transaccional; ver docs/13.
 
 - Conservación de indexación, enlace de invitado sin secreto y limpieza de metadatos del panel.

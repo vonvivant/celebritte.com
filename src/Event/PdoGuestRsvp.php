@@ -6,8 +6,14 @@ use Celebritte\Billing\PriceQuote;
 use Celebritte\Identity\Credentials;
 use Celebritte\Publication\{PdoPublicationSnapshot,Policy,Visibility};
 
+interface GuestRsvpBackend
+{
+    public function read(string $workspace,string $event,#[\SensitiveParameter] string $session): ?array;
+    public function update(string $workspace,string $event,#[\SensitiveParameter] string $session,int $version,string $status,int $confirmed): ?array;
+}
+
 /** RSVP for a redeemed family grant only. No invitation identifier or recipient is accepted from the guest. */
-final class PdoGuestRsvp
+final class PdoGuestRsvp implements GuestRsvpBackend
 {
     private readonly PdoPublicationSnapshot $publication;
     public function __construct(private readonly \PDO $pdo,string $merchant,string $environment)

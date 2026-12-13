@@ -286,3 +286,8 @@ El panel conserva indexOptIn vigente, ofrece enlace de vista de invitado sin có
 ## RSVP de invitación familiar
 
 PdoGuestRsvp lee y actualiza únicamente la invitación resuelta por sesión canjeada INVITE_ONLY del mismo workspace/evento, con dueño activo y verificado, derecho y revisión vigentes, scope/versión/expiry y revocación actuales. Lock de evento antes del snapshot, lock de grant e invitación, CAS decimal, cupo y no-op; cambio real genera intención outbox al dueño, sin SMTP ni identificadores de familia/destinatario elegidos por cliente. PRIVATE y PUBLIC no permiten RSVP en este flujo. 28 comprobaciones PHP 8.4.24 E_ALL con PDO simulado, hashes cotejados. Sin SQL real ni concurrencia demostrada; falta transporte/UI. DT-005/006/042/057/058 abiertas.
+
+
+### Transporte RSVP familiar
+
+GET /guest-event-lab/{workspace}/{event}/rsvp devuelve capacity, confirmed, status, version decimal y CSRF de diez minutos ligado a cookie/evento; POST mismo endpoint exige JSON compacto exacto {version,status,confirmed}, X-Celebritte-CSRF, origen canónico y cuota por método. 404 uniforme para sesión ausente/no autorizada; 409 CAS, 400 cupo/formato, 429 cuota, 503 incertidumbre. Sin ID de familia/owner en cuerpo. Bootstrap sandbox ensambla el adaptador. 35 checks HTTP aislados, 28 PDO simulado, 47+48+22+1 regresiones HTTP/runtime aprobadas en PHP 8.4.24. Faltan UI y DB/HTTPS real.

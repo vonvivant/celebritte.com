@@ -265,3 +265,6 @@ GET privado /organizer/{workspace}/{event}/wishlist.csv, mismo snapshot y cuota 
 
 
 RSVP invitado familiar: almacenamiento y outbox implementados en laboratorio; [contrato y pruebas](13-contrato-publicacion.md). Pendiente transporte, UI y aceptación SQL real.
+
+
+RSVP de invitado ya dispone de transporte de laboratorio con CSRF específico y cuota; ver [13](13-contrato-publicacion.md). No activa rutas públicas ni envía correo.

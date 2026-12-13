@@ -80,6 +80,6 @@ final class SessionTransport
     private static function validBinding(#[\SensitiveParameter] string $value): bool { return preg_match('/\A[0-9a-f]{64}\z/D',$value)===1; }
     private static function validScope(string $name,string $action): bool
     {
-        return match($name) { self::PREAUTH=>in_array($action,self::PREAUTH_ACTIONS,true), self::SESSION=>in_array($action,self::SESSION_ACTIONS,true), default=>false };
+        return match($name) { self::PREAUTH=>in_array($action,self::PREAUTH_ACTIONS,true), self::SESSION=>in_array($action,self::SESSION_ACTIONS,true), default=>$action==='guest_rsvp_update' && preg_match('/\A__Host-celebritte_guest_[0-9a-f]{32}\z/D',$name)===1 };
     }
 }

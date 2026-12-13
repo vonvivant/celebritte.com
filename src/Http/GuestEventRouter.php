@@ -3,7 +3,8 @@ declare(strict_types=1);
 namespace Celebritte\Http;
 
 use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader};
-use Celebritte\Security\GuestThrottle;
+use Celebritte\Security\{GuestThrottle,SessionTransport};
+use Celebritte\Event\GuestRsvpBackend;
 
 interface GuestEventBackend
 {
@@ -49,20 +50,23 @@ final readonly class GuestEventResponse
 /** Direct HTTPS laboratory transport; not mounted in public/index.php. No query token or automatic GET redemption. */
 final class GuestEventRouter
 {
-    public function __construct(private readonly GuestEventBackend $backend,private readonly GuestThrottle $quota) {}
+    public function __construct(private readonly GuestEventBackend $backend,private readonly GuestThrottle $quota,private readonly ?GuestRsvpBackend $rsvp=null,private readonly ?SessionTransport $transport=null) {}
     public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now): GuestEventResponse
     {
         try {
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
-            $method=isset($p[3])?'POST':'GET';if (($server['REQUEST_METHOD']??null)!==$method) return GuestEventResponse::error(405,$method);
+            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            $rsvpRoute=($p[3]??null)==='/rsvp';$method=$server['REQUEST_METHOD']??null;
+            $allowed=$rsvpRoute?['GET','POST']:(isset($p[3])?['POST']:['GET']);
+            if (!in_array($method,$allowed,true)) return GuestEventResponse::error(405,implode(', ',$allowed));
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             if (($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com')) return GuestEventResponse::error(403);
             $peer=$server['REMOTE_ADDR']??null;if (!is_string($peer)||@inet_pton($peer)===false) return GuestEventResponse::error(400);
             if (!is_resource($input)||get_resource_type($input)!=='stream'||$now<1||$now>253402300799) return GuestEventResponse::error(503);
             $name='__Host-celebritte_guest_'.$p[2];
+            if ($rsvpRoute) return $this->rsvp($server,$input,$now,$p[1],$p[2],$name,$method,$origin,$site,$peer);
             if (($p[3]??null)==='/leave') {
                 $byte=@fread($input,1);if ($byte===false||($byte===''&&!feof($input))) return GuestEventResponse::error(503);
                 if ($byte!==''||!in_array($server['CONTENT_LENGTH']??'0',['','0'],true)) return GuestEventResponse::error(400);
@@ -95,6 +99,35 @@ final class GuestEventRouter
             if (!is_array($out['project']??null)||!is_bool($out['indexable']??null)) return GuestEventResponse::error(503);
             return GuestEventResponse::project(['project'=>$out['project'],'indexable'=>$out['indexable']]);
         } catch (\Throwable) {return GuestEventResponse::error(503);}
+    }
+    /** Family RSVP is a separate authorized operation, not a side effect of a published read. */
+    private function rsvp(array $server,mixed $input,int $now,string $workspace,string $event,string $name,string $method,?string $origin,?string $site,string $peer): GuestEventResponse
+    {
+        if ($this->rsvp===null || $this->transport===null) return GuestEventResponse::error(404);
+        $cookie=$server['HTTP_COOKIE']??'';if (!is_string($cookie)) return GuestEventResponse::error(400);
+        try {$session=self::session($cookie,$name);}catch (\InvalidArgumentException){return GuestEventResponse::error(400);}
+        if ($session===null) return GuestEventResponse::error(404);
+        if ($method==='GET') {
+            $byte=@fread($input,1);if ($byte===false||($byte===''&&!feof($input))) return GuestEventResponse::error(503);
+            if ($byte!==''||!in_array($server['CONTENT_LENGTH']??'0',['','0'],true)) return GuestEventResponse::error(400);
+            if (!$this->quota->allow('GET',$peer,$event)) return GuestEventResponse::error(429);
+            $out=$this->rsvp->read($workspace,$event,$session);if ($out===null) return GuestEventResponse::error(404);
+            return GuestEventResponse::project(['capacity'=>$out['capacity'],'confirmed'=>$out['confirmed'],'status'=>$out['status'],'version'=>$out['version'],'csrf'=>$this->transport->csrf($name,$session,'guest_rsvp_update',$now)]);
+        }
+        $csrf=$server['HTTP_X_CELEBRITTE_CSRF']??null;
+        if (!is_string($csrf)||!$this->transport->permits('POST',$origin,$site,$name,$session,'guest_rsvp_update',$csrf,$now)) return GuestEventResponse::error(403);
+        if (($server['CONTENT_TYPE']??null)!=='application/json') return GuestEventResponse::error(415);
+        $length=$server['CONTENT_LENGTH']??null;if ($length===null) return GuestEventResponse::error(411);
+        if (!is_string($length)||!preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D',$length)) return GuestEventResponse::error(400);
+        if ((int)$length>128) return GuestEventResponse::error(413);
+        $body=@stream_get_contents($input,129);if ($body===false) return GuestEventResponse::error(503);
+        if (strlen($body)>128) return GuestEventResponse::error(413);
+        if (strlen($body)!==(int)$length || !preg_match('/\A\{"version":"([1-9][0-9]{0,17})","status":"(pending|confirmed|declined)","confirmed":(0|[1-9][0-9]{0,6})\}\z/D',$body,$m)) return GuestEventResponse::error(400);
+        $version=(int)$m[1];$confirmed=(int)$m[3];
+        if ($version>=999999999999999999||$confirmed>1000000||($m[2]==='confirmed'?$confirmed<1:$confirmed!==0)) return GuestEventResponse::error(400);
+        if (!$this->quota->allow('POST',$peer,$event)) return GuestEventResponse::error(429);
+        $out=$this->rsvp->update($workspace,$event,$session,$version,$m[2],$confirmed);
+        return match($out['result']??null){'UPDATED','UNCHANGED'=>GuestEventResponse::project(['result'=>$out['result']]),'CONFLICT'=>GuestEventResponse::error(409),'INVALID_CAPACITY'=>GuestEventResponse::error(400),null=>$out===null?GuestEventResponse::error(404):GuestEventResponse::error(503),default=>GuestEventResponse::error(503)};
     }
     private static function session(#[\SensitiveParameter] string $header,string $name): ?string
     {

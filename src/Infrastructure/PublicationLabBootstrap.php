@@ -4,6 +4,7 @@ namespace Celebritte\Infrastructure;
 
 use Celebritte\Http\{GuestEventRouter,PdoGuestEventBackend,OwnerPublicationRouter,PdoOwnerPublicationBackend};
 use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader,PdoEventPublication};
+use Celebritte\Event\PdoGuestRsvp;
 use Celebritte\Studio\{StudioProjectValidator,PdoStudioDraftStore};
 use Celebritte\Security\{SessionTransport,GuestThrottle,OrganizerThrottle};
 
@@ -19,6 +20,6 @@ final class PublicationLabBootstrap
         $access=new PdoGuestAccess($pdo,$merchant,'sandbox');
         $reader=new PdoPublishedEventReader($pdo,$validator,$merchant,'sandbox',false);
         $drafts=new PdoStudioDraftStore($pdo,$validator);$publication=new PdoEventPublication($pdo,$validator,$merchant,'sandbox');
-        return new PublicationLabRoutes(new GuestEventRouter(new PdoGuestEventBackend($access,$reader),$guestQuota),new OwnerPublicationRouter(new PdoOwnerPublicationBackend($access,$drafts,$publication),$transport,$ownerQuota));
+        return new PublicationLabRoutes(new GuestEventRouter(new PdoGuestEventBackend($access,$reader),$guestQuota,new PdoGuestRsvp($pdo,$merchant,'sandbox'),$transport),new OwnerPublicationRouter(new PdoOwnerPublicationBackend($access,$drafts,$publication),$transport,$ownerQuota));
     }
 }
