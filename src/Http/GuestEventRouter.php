@@ -46,6 +46,8 @@ final readonly class GuestEventResponse
     public function headers(): array
     {
         $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'")],['Content-Type',$this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8'],['Content-Length',(string)strlen($this->payload)]];
+        // 204 has no message body and must not advertise Content-Length or a representation type.
+        if ($this->status===204) $h=array_values(array_filter($h,static fn(array $header):bool=>!in_array($header[0],['Content-Length','Content-Type'],true)));
         if ($this->cookie!==null) $h[]=['Set-Cookie',$this->cookie];if ($this->allow!==null) $h[]=['Allow',$this->allow];return $h;
     }
     public function __debugInfo(): array {return ['status'=>$this->status,'response'=>'[redacted]'];}

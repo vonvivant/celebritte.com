@@ -21,6 +21,7 @@ node tests/guest_view.js
 node tests/guest_details_ui.js
 node tests/studio_server_ui.js
 node tests/billing_panel_logic.js
+node tests/admin_panel_logic.js
 python3 tests/studio_server_media.py
 python3 tests/guest_rsvp_ui.py
 python3 tests/guest_inbox_ui.py

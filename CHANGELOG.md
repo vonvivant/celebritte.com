@@ -710,3 +710,8 @@ El checkout de laboratorio y el grant usan selector de campaña compartido con l
 ### Cierre de verificación parcial admin/ofertas
 
 37 checks HTTP/mount en PHP 8.4.24 sobre copias verificadas de router, entry, SessionTransport y Credentials, con backend y cuotas dobles y clase de respuesta extraída. 18 checks del selector final con PDO doble, incluyendo reloj tras lock. Suites incorporadas al runner; falta ejecución del runtime completo y del motor real. Total de esta intervención: 163 comprobaciones nuevas aisladas (40 seguridad, 35 seed/cuotas, 33 términos, 18 selector, 37 HTTP), más 19 regresiones del webhook. No implica aceptación integral ni cierra DT.
+
+
+### Panel y semántica HTTP
+
+27 comprobaciones V8 de validación del modelo del panel admin, incluyendo versiones decimales mayores de 2^53, rangos, estados, campañas y cupones. El response compartido elimina Content-Length y Content-Type en 204 (elevación/logout/canje), preservando Set-Cookie y cabeceras de seguridad. Regresión HTTP ampliada; ejecución de la copia final se documenta aparte. Sin aceptación FPM ni cierre de DT-051.
