@@ -15,6 +15,7 @@ final class PdoAdminOffers
             $p=$this->price($v->price);if($p===false)return ['result'=>'NOT_FOUND'];
             if($v->expiresAt<=$actor['now']||$v->expiresAt>(int)$p['valid_until']||$v->expiresAt<=(int)$p['valid_from'])return ['result'=>'INVALID_TERMS'];
             $price=hex2bin($v->price);$id=hex2bin($v->id);
+            if((int)$this->q('SELECT COUNT(*) FROM billing_coupons WHERE price_version_id=?',[$price])->fetchColumn()>=100)return ['result'=>'LIMIT'];
             if($this->q('SELECT 1 FROM billing_coupons WHERE price_version_id=? AND id=?',[$price,$id])->fetchColumn()!==false)return ['result'=>'CONFLICT'];
             $this->one('INSERT INTO billing_coupons(price_version_id,id,kind,discount_value,expires_at,max_uses) VALUES(?,?,?,?,?,?)',[$price,$id,$v->kind,$v->value,$v->expiresAt,$v->maxUses]);
             $this->audit($actor,'coupons.create',$id,$reason,['price'=>$v->price,'kind'=>$v->kind,'value'=>$v->value,'expiresAt'=>$v->expiresAt,'maxUses'=>$v->maxUses]);
@@ -27,6 +28,7 @@ final class PdoAdminOffers
             $p=$this->price($v->price);if($p===false)return ['result'=>'NOT_FOUND'];
             if(!self::flag($p['free_allowed'])||$v->validUntil<=$actor['now']||!AdminOfferTerms::within($v->validFrom,$v->validUntil,(int)$p['valid_from'],(int)$p['valid_until']))return ['result'=>'INVALID_TERMS'];
             $price=hex2bin($v->price);$id=hex2bin($v->id);
+            if((int)$this->q('SELECT COUNT(*) FROM billing_free_policies WHERE price_version_id=?',[$price])->fetchColumn()>=100)return ['result'=>'LIMIT'];
             if($this->q('SELECT 1 FROM billing_free_policies WHERE id=?',[$id])->fetchColumn()!==false)return ['result'=>'CONFLICT'];
             $this->one('INSERT INTO billing_free_policies(id,price_version_id,valid_from,valid_until,max_grants,max_per_workspace) VALUES(?,?,?,?,?,?)',[$id,$price,$v->validFrom,$v->validUntil,$v->maxGrants,$v->maxPerWorkspace]);
             $this->audit($actor,'free.create',$id,$reason,['price'=>$v->price,'validFrom'=>$v->validFrom,'validUntil'=>$v->validUntil,'maxGrants'=>$v->maxGrants,'maxPerWorkspace'=>$v->maxPerWorkspace]);

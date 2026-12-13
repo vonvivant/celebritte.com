@@ -14,8 +14,8 @@ final class AdminLabEntry
             if(($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com')return GuestEventResponse::error(403);
             foreach($server as $key=>$v)if(is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true)))return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;$panel=$uri==='/admin-panel-lab';
-            if(!$panel&&(!is_string($uri)||!preg_match('~\A/admin-lab/(challenge|elevate|logout|prices(?:/[0-9a-f]{32})?|create|availability)\z~D',$uri,$m)))return GuestEventResponse::error(404);
-            $method=($panel||$m[1]==='challenge'||str_starts_with($m[1],'prices'))?'GET':'POST';
+            if(!$panel&&(!is_string($uri)||!preg_match('~\A/admin-lab/(challenge|elevate|logout|prices(?:/[0-9a-f]{32})?|offers/[0-9a-f]{32}|create|availability|coupon-create|campaign-create|offer-availability|free-switch)\z~D',$uri,$m)))return GuestEventResponse::error(404);
+            $method=($panel||$m[1]==='challenge'||str_starts_with($m[1],'prices')||str_starts_with($m[1],'offers/'))?'GET':'POST';
             if(($server['REQUEST_METHOD']??null)!==$method)return GuestEventResponse::error(405,$method);
             $cookie=$server['HTTP_COOKIE']??'';if(!is_string($cookie)||SessionTransport::readCookie($cookie,SessionTransport::SESSION)===null)return GuestEventResponse::error(403);
             if(!$panel&&!in_array($m[1],['challenge','elevate'],true)&&SessionTransport::readCookie($cookie,SessionTransport::ADMIN)===null)return GuestEventResponse::error(403);

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Admin\{PdoAdminAccess,PdoAdminPrices,AdminThrottle,AdminThrottled};
+use Celebritte\Admin\{PdoAdminAccess,PdoAdminPrices,PdoAdminOffers,AdminCoupon,AdminFreeCampaign,AdminOfferTerms,AdminThrottle,AdminThrottled};
 use Celebritte\Billing\{PriceVersion,PriceQuote};
 use Celebritte\Security\SessionTransport;
 use Celebritte\Identity\Credentials;
@@ -14,15 +14,25 @@ interface AdminLabBackend
     public function prices(string $admin,string $base,?string $after):?array;
     public function create(string $admin,string $base,PriceVersion $price,bool $freeAllowed,string $reason):array;
     public function availability(string $admin,string $base,string $price,string $version,bool $expected,bool $enabled,string $reason):array;
+    public function offers(string $admin,string $base,string $price):?array;
+    public function createCoupon(string $admin,string $base,AdminCoupon $coupon,string $reason):array;
+    public function createCampaign(string $admin,string $base,AdminFreeCampaign $campaign,string $reason):array;
+    public function offerAvailability(string $admin,string $base,string $kind,string $price,string $id,string $version,bool $expected,bool $enabled,string $reason):array;
+    public function globalFree(string $admin,string $base,string $version,bool $expected,bool $enabled,string $reason):array;
 }
 final readonly class PdoAdminLabBackend implements AdminLabBackend
 {
-    public function __construct(private PdoAdminAccess $access,private PdoAdminPrices $catalog){}
+    public function __construct(private PdoAdminAccess $access,private PdoAdminPrices $catalog,private PdoAdminOffers $offers){}
     public function elevate(string $base,string $password,string $code,string $peer):?array{return $this->access->elevate($base,$password,$code,$peer);}
     public function revoke(string $admin,string $base):void{$this->access->revoke($admin,$base);}
     public function prices(string $admin,string $base,?string $after):?array{return $this->catalog->list($admin,$base,$after);}
     public function create(string $admin,string $base,PriceVersion $price,bool $freeAllowed,string $reason):array{return $this->catalog->create($admin,$base,$price,$freeAllowed,$reason);}
     public function availability(string $admin,string $base,string $price,string $version,bool $expected,bool $enabled,string $reason):array{return $this->catalog->availability($admin,$base,$price,$version,$expected,$enabled,$reason);}
+    public function offers(string $admin,string $base,string $price):?array{return $this->offers->list($admin,$base,$price);}
+    public function createCoupon(string $admin,string $base,AdminCoupon $coupon,string $reason):array{return $this->offers->createCoupon($admin,$base,$coupon,$reason);}
+    public function createCampaign(string $admin,string $base,AdminFreeCampaign $campaign,string $reason):array{return $this->offers->createCampaign($admin,$base,$campaign,$reason);}
+    public function offerAvailability(string $admin,string $base,string $kind,string $price,string $id,string $version,bool $expected,bool $enabled,string $reason):array{return $this->offers->availability($admin,$base,$kind,$price,$id,$version,$expected,$enabled,$reason);}
+    public function globalFree(string $admin,string $base,string $version,bool $expected,bool $enabled,string $reason):array{return $this->offers->globalFree($admin,$base,$version,$expected,$enabled,$reason);}
 }
 
 /** Explicit private lab routes; no role assignment, secret enrollment, or production mounting. */
@@ -35,8 +45,8 @@ final class AdminLabRouter
             if(($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com')return GuestEventResponse::error(403);
             foreach($server as $key=>$v)if(is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true)))return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if(!is_string($uri)||!preg_match('~\A/admin-lab/(challenge|elevate|logout|prices(?:/([0-9a-f]{32}))?|create|availability)\z~D',$uri,$m))return GuestEventResponse::error(404);
-            $op=str_starts_with($m[1],'prices')?'prices':$m[1];$method=in_array($op,['challenge','prices'],true)?'GET':'POST';
+            if(!is_string($uri)||!preg_match('~\A/admin-lab/(challenge|elevate|logout|prices(?:/([0-9a-f]{32}))?|offers/([0-9a-f]{32})|create|availability|coupon-create|campaign-create|offer-availability|free-switch)\z~D',$uri,$m))return GuestEventResponse::error(404);
+            $op=str_starts_with($m[1],'prices')?'prices':(str_starts_with($m[1],'offers/')?'offers':$m[1]);$method=in_array($op,['challenge','prices','offers'],true)?'GET':'POST';
             if(($server['REQUEST_METHOD']??null)!==$method)return GuestEventResponse::error(405,$method);
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             if(($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true)))return GuestEventResponse::error(403);
@@ -53,13 +63,13 @@ final class AdminLabRouter
                 if($byte!==''||!in_array($server['CONTENT_LENGTH']??'0',['','0'],true))return GuestEventResponse::error(400);
                 if(!$this->quota->allow('read',$peer,$base))return GuestEventResponse::error(429);
                 if($op==='challenge')return GuestEventResponse::project(['csrf'=>$this->transport->csrf(SessionTransport::SESSION,$baseToken,'admin_elevate',$now),'logoutCsrf'=>$adminToken===null?null:$this->transport->csrf(SessionTransport::ADMIN,$adminToken,'admin_logout',$now)]);
-                $result=$this->backend->prices($admin,$base,$m[2]??null);
+                $result=$op==='offers'?$this->backend->offers($admin,$base,$m[3]):$this->backend->prices($admin,$base,$m[2]??null);
                 if($result===null)return GuestEventResponse::error(403);
-                $result['csrf']=$this->transport->csrf(SessionTransport::ADMIN,$adminToken,'admin_prices_mutation',$now);
+                $result['csrf']=$this->transport->csrf(SessionTransport::ADMIN,$adminToken,$op==='offers'?'admin_offers_mutation':'admin_prices_mutation',$now);
                 return GuestEventResponse::project($result);
             }
             $name=$op==='elevate'?SessionTransport::SESSION:SessionTransport::ADMIN;$binding=$op==='elevate'?$baseToken:$adminToken;
-            $action=match($op){'elevate'=>'admin_elevate','logout'=>'admin_logout',default=>'admin_prices_mutation'};
+            $action=match($op){'elevate'=>'admin_elevate','logout'=>'admin_logout','coupon-create','campaign-create','offer-availability','free-switch'=>'admin_offers_mutation',default=>'admin_prices_mutation'};
             $csrf=$server['HTTP_X_CELEBRITTE_CSRF']??null;
             if(!is_string($csrf)||!$this->transport->permits('POST',$origin,$site,$name,$binding,$action,$csrf,$now))return GuestEventResponse::error(403);
             if(($server['CONTENT_TYPE']??null)!=='application/json')return GuestEventResponse::error(415);
@@ -96,6 +106,19 @@ final class AdminLabRouter
                     }
                     $price=new PriceVersion($v->id,$v->plan,'AR','ARS',$v->baseMinor,$v->taxBps,$v->durationDays,$v->validFrom,$v->validUntil,$addons);
                     $result=$this->backend->create($admin,$base,$price,$v->freeAllowed,$v->reason);
+                }elseif($op==='coupon-create'){
+                    if($keys!==['id','price','kind','value','expiresAt','maxUses','reason']||!is_string($v->id)||!is_string($v->price)||!is_string($v->kind)||!is_int($v->value)||!is_int($v->expiresAt)||!is_int($v->maxUses)||!is_string($v->reason))return GuestEventResponse::error(400);
+                    $result=$this->backend->createCoupon($admin,$base,new AdminCoupon($v->id,$v->price,$v->kind,$v->value,$v->expiresAt,$v->maxUses),$v->reason);
+                }elseif($op==='campaign-create'){
+                    if($keys!==['id','price','validFrom','validUntil','maxGrants','maxPerWorkspace','reason']||!is_string($v->id)||!is_string($v->price)||!is_int($v->validFrom)||!is_int($v->validUntil)||!is_int($v->maxGrants)||!is_int($v->maxPerWorkspace)||!is_string($v->reason))return GuestEventResponse::error(400);
+                    $result=$this->backend->createCampaign($admin,$base,new AdminFreeCampaign($v->id,$v->price,$v->validFrom,$v->validUntil,$v->maxGrants,$v->maxPerWorkspace),$v->reason);
+                }elseif($op==='offer-availability'){
+                    if($keys!==['kind','price','id','version','expected','enabled','reason']||!is_string($v->kind)||!in_array($v->kind,['coupon','campaign'],true)||!is_string($v->price)||!is_string($v->id)||!is_string($v->version)||!is_bool($v->expected)||!is_bool($v->enabled)||!is_string($v->reason))return GuestEventResponse::error(400);
+                    PriceQuote::identifier($v->price);PriceQuote::identifier($v->id);AdminOfferTerms::version($v->version);
+                    $result=$this->backend->offerAvailability($admin,$base,$v->kind,$v->price,$v->id,$v->version,$v->expected,$v->enabled,$v->reason);
+                }elseif($op==='free-switch'){
+                    if($keys!==['version','expected','enabled','reason']||!is_string($v->version)||!is_bool($v->expected)||!is_bool($v->enabled)||!is_string($v->reason))return GuestEventResponse::error(400);
+                    AdminOfferTerms::version($v->version);$result=$this->backend->globalFree($admin,$base,$v->version,$v->expected,$v->enabled,$v->reason);
                 }else{
                     if($keys!==['id','version','expected','enabled','reason']||!is_string($v->id)||!is_string($v->version)||!preg_match('/\A[1-9][0-9]{0,17}\z/D',$v->version)||!is_bool($v->expected)||!is_bool($v->enabled)||!is_string($v->reason))return GuestEventResponse::error(400);
                     PriceQuote::identifier($v->id);
@@ -103,7 +126,7 @@ final class AdminLabRouter
                 }
             }catch(\InvalidArgumentException|\JsonException){return GuestEventResponse::error(400);}
             if(in_array($result['result']??null,['CREATED','SAVED','UNCHANGED'],true))return GuestEventResponse::project($result);
-            return match($result['result']??null){'DENIED'=>GuestEventResponse::error(403),'NOT_FOUND'=>GuestEventResponse::error(404),'CONFLICT','EXPIRED','OVERLAP','LIMIT'=>GuestEventResponse::error(409),default=>GuestEventResponse::error(503)};
+            return match($result['result']??null){'DENIED'=>GuestEventResponse::error(403),'NOT_FOUND'=>GuestEventResponse::error(404),'CONFLICT','EXPIRED','OVERLAP','LIMIT','INVALID_TERMS'=>GuestEventResponse::error(409),default=>GuestEventResponse::error(503)};
         }catch(AdminThrottled){return GuestEventResponse::error(429);}catch(\Throwable){return GuestEventResponse::error(503);}
     }
 }

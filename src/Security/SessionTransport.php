@@ -11,7 +11,7 @@ final class SessionTransport
     public const PREAUTH = '__Host-celebritte_preauth';
     private const PREAUTH_ACTIONS = ['login','register','verify_issue','verify_consume','reset_request','reset_consume'];
     private const SESSION_ACTIONS = ['logout','organizer_rsvp_update','organizer_content_update','owner_event_mutation','owner_guest_mutation','owner_studio_mutation','owner_publication_mutation','owner_billing_mutation','admin_elevate'];
-    private const ADMIN_ACTIONS=['admin_prices_mutation','admin_logout'];
+    private const ADMIN_ACTIONS=['admin_prices_mutation','admin_offers_mutation','admin_logout'];
     private const CSRF_TTL = 600;
 
     public function __construct(#[\SensitiveParameter] private readonly string $key)
