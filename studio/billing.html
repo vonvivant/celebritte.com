@@ -21,7 +21,7 @@ async function request(op,options={}){const response=await fetch(endpoint+'/'+op
 function validate(v){
  if(!v||v.currency!=='ARS'||!integer(v.asOf,1,253402300799)||typeof v.csrf!=='string'||!/^[1-9][0-9]{0,18}\.[0-9a-f]{64}$/.test(v.csrf)||!Array.isArray(v.plans)||v.plans.length>50||!Array.isArray(v.orders)||v.orders.length>51)throw Error('Snapshot');
  for(const p of v.plans){if(!validId(p.id)||!code(p.plan)||!integer(p.baseMinor,0,1e12)||!integer(p.taxBps,0,10000)||!integer(p.durationDays,1,3650)||!integer(p.validUntil,v.asOf+1,253402300799)||!Array.isArray(p.addons)||p.addons.length>50||new Set(p.addons.map(a=>a.code)).size!==p.addons.length||p.addons.some(a=>!code(a.code)||!integer(a.unitMinor,0,1e12)||!integer(a.max,1,100)))throw Error('Plan');}
- for(const o of v.orders)if(!validId(o.id)||!Object.hasOwn(statuses,o.state)||!integer(o.totalMinor,0,1e12)||!integer(o.expiresAt,1,253402300799)||!integer(o.createdAt,1,253402300799))throw Error('Order');
+ for(const o of v.orders)if((o.right!==undefined&&o.right!==null&&(!integer(o.right.grantedAt,1,253402300798)||!integer(o.right.expiresAt,o.right.grantedAt+1,253402300799)||(o.right.revokedAt!==null&&!integer(o.right.revokedAt,o.right.grantedAt,253402300799))))||!validId(o.id)||!Object.hasOwn(statuses,o.state)||!integer(o.totalMinor,0,1e12)||!integer(o.expiresAt,1,253402300799)||!integer(o.createdAt,1,253402300799))throw Error('Order');
  return v;
 }
 function renderAddons(){
@@ -34,7 +34,7 @@ function render(){
  for(const p of model.plans){const option=el('option',p.plan+' · '+money(p.baseMinor));option.value=p.id;plans.append(option);}
  renderAddons();
  for(const o of model.orders){
-  const item=el('article');item.className='order';item.append(el('strong',statuses[o.state]),el('p',money(o.totalMinor)),el('p','Orden: '+o.id),el('p','Cotización hasta '+new Date(o.expiresAt*1000).toLocaleString('es-AR')));
+  const item=el('article');item.className='order';item.append(el('strong',statuses[o.state]+(o.right?.revokedAt!=null?' · derecho revocado':o.right&&o.right.expiresAt<=model.asOf?' · derecho vencido':'')),el('p',money(o.totalMinor)),el('p','Orden: '+o.id),el('p','Cotización hasta '+new Date(o.expiresAt*1000).toLocaleString('es-AR')));
   const actions=el('div');actions.className='actions';
   if(o.state==='DRAFT_ORDER'){const cancel=el('button','Cancelar orden local');cancel.type='button';cancel.onclick=()=>{if(confirm('¿Cancelar esta orden que aún no se envió?'))mutate('cancel',{orderId:o.id});};actions.append(cancel);}
   if(o.state==='DRAFT_ORDER'&&o.totalMinor===0&&o.expiresAt>model.asOf){const grant=el('button','Solicitar derecho gratuito');grant.type='button';grant.onclick=()=>{if(confirm('¿Solicitar el derecho gratuito? No se efectuará ningún cobro ni se publicará automáticamente.'))mutate('grant-free',{orderId:o.id});};actions.append(grant);}

@@ -14,8 +14,8 @@ final class AdminLabEntry
             if(($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com')return GuestEventResponse::error(403);
             foreach($server as $key=>$v)if(is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true)))return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;$panel=$uri==='/admin-panel-lab';
-            if(!$panel&&(!is_string($uri)||!preg_match('~\A/admin-lab/(challenge|elevate|logout|prices(?:/[0-9a-f]{32})?|offers/[0-9a-f]{32}|create|availability|coupon-create|campaign-create|offer-availability|free-switch|users(?:/[0-9a-f]{32})?|events(?:/[0-9a-f]{32})?|audit(?:/[0-9a-f]{32})?|user-change|event-withdraw)\z~D',$uri,$m)))return GuestEventResponse::error(404);
-            $method=($panel||in_array(explode('/',$m[1])[0],['challenge','prices','offers','users','events','audit'],true))?'GET':'POST';
+            if(!$panel&&(!is_string($uri)||!preg_match('~\A/admin-lab/(challenge|elevate|logout|prices(?:/[0-9a-f]{32})?|offers/[0-9a-f]{32}|create|availability|coupon-create|campaign-create|offer-availability|free-switch|users(?:/[0-9a-f]{32})?|events(?:/[0-9a-f]{32})?|audit(?:/[0-9a-f]{32})?|user-change|event-withdraw|rights/[0-9a-f]{32}/[0-9a-f]{32}(?:/[0-9a-f]{32})?|free-revoke)\z~D',$uri,$m)))return GuestEventResponse::error(404);
+            $method=($panel||in_array(explode('/',$m[1])[0],['challenge','prices','offers','users','events','audit','rights'],true))?'GET':'POST';
             if(($server['REQUEST_METHOD']??null)!==$method)return GuestEventResponse::error(405,$method);
             $cookie=$server['HTTP_COOKIE']??'';if(!is_string($cookie)||SessionTransport::readCookie($cookie,SessionTransport::SESSION)===null)return GuestEventResponse::error(403);
             if(!$panel&&!in_array($m[1],['challenge','elevate'],true)&&SessionTransport::readCookie($cookie,SessionTransport::ADMIN)===null)return GuestEventResponse::error(403);

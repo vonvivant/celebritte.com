@@ -40,7 +40,14 @@ final class PdoBillingOwnerRead
             foreach([...$open,...$closed] as $row){
                 PriceQuote::identifier($row['id']);
                 if(!in_array($row['state'],['DRAFT_ORDER','PENDING','APPROVED','FREE_GRANTED','REJECTED','CANCELLED','EXPIRED','REFUNDED','CHARGEBACK','REVIEW'],true))throw new \RuntimeException('Invalid order state');
-                $orders[]=['id'=>$row['id'],'state'=>$row['state'],'totalMinor'=>self::number($row['total_minor'],PriceVersion::MAX_MINOR),'expiresAt'=>self::number($row['quote_expires_at'],253402300799),'createdAt'=>self::number($row['created_at'],253402300799)];
+                $right=null;
+                if(in_array($row['state'],['APPROVED','FREE_GRANTED'],true)){
+                    $ent=$this->q('SELECT granted_at,expires_at,revoked_at FROM billing_entitlements WHERE order_id=? AND workspace_id=? AND event_id=?',[hex2bin($row['id']),$w,$e])->fetch(\PDO::FETCH_ASSOC);
+                    if($ent===false)throw new \RuntimeException('Missing historical right');
+                    $right=['grantedAt'=>self::number($ent['granted_at'],253402300799),'expiresAt'=>self::number($ent['expires_at'],253402300799),'revokedAt'=>$ent['revoked_at']===null?null:self::number($ent['revoked_at'],253402300799)];
+                    if($right['grantedAt']<1||$right['expiresAt']<=$right['grantedAt']||($right['revokedAt']!==null&&$right['revokedAt']<$right['grantedAt']))throw new \RuntimeException('Invalid historical right');
+                }
+                $orders[]=['id'=>$row['id'],'state'=>$row['state'],'right'=>$right,'totalMinor'=>self::number($row['total_minor'],PriceVersion::MAX_MINOR),'expiresAt'=>self::number($row['quote_expires_at'],253402300799),'createdAt'=>self::number($row['created_at'],253402300799)];
             }
             return $this->finish(['currency'=>'ARS','asOf'=>$now,'plans'=>$plans,'orders'=>$orders]);
         }catch(\Throwable){try{if($this->pdo->inTransaction())$this->pdo->rollBack();}catch(\Throwable){}throw new \RuntimeException('Billing snapshot unavailable');}

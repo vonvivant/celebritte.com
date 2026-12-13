@@ -6,7 +6,7 @@ namespace Celebritte\Admin;
 final class AdminPolicy
 {
     public const ROLES=['SUPERADMIN','FINANCE','CATALOG_EDITOR','SEO_EDITOR','SUPPORT','SECURITY_AUDITOR','OPS'];
-    private const PERMISSIONS=['prices.read'=>['FINANCE'],'prices.write'=>['FINANCE'],'audit.read'=>['SECURITY_AUDITOR'],'catalog.write'=>['CATALOG_EDITOR'],'cms.write'=>['SEO_EDITOR'],'support.read'=>['SUPPORT'],'users.read'=>['SUPPORT'],'users.write'=>[],'events.read'=>['SUPPORT'],'events.write'=>[],'ops.read'=>['OPS']];
+    private const PERMISSIONS=['prices.read'=>['FINANCE'],'prices.write'=>['FINANCE'],'audit.read'=>['SECURITY_AUDITOR'],'catalog.write'=>['CATALOG_EDITOR'],'cms.write'=>['SEO_EDITOR'],'support.read'=>['SUPPORT'],'users.read'=>['SUPPORT'],'users.write'=>[],'events.read'=>['SUPPORT'],'events.write'=>[],'free-rights.read'=>['FINANCE'],'free-rights.revoke'=>[],'ops.read'=>['OPS']];
     public static function permits(string $role,string $permission):bool
     {return isset(self::PERMISSIONS[$permission])&&in_array($role,self::ROLES,true)&&($role==='SUPERADMIN'||in_array($role,self::PERMISSIONS[$permission],true));}
 }

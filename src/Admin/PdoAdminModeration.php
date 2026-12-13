@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace Celebritte\Admin;
 
+use Celebritte\Billing\PdoPublicationEntitlements;
+
 /** Explicit moderation. Never reads event payloads, email addresses, secrets or guest text. */
 final class PdoAdminModeration
 {
@@ -93,6 +95,56 @@ final class PdoAdminModeration
             return ['result'=>'SAVED','id'=>$event,'state'=>'UNPUBLISHED','version'=>(string)$next];
         });
     }
+
+    /** Financial evidence remains immutable. Only the internal right may be revoked here. */
+    public function freeRights(string $admin,string $base,string $workspace,string $event,?string $after):?array
+    {
+        $w=AdminModeration::id($workspace);$e=AdminModeration::id($event);$cursor=$after===null?null:AdminModeration::id($after);
+        return $this->transaction(function()use($admin,$base,$w,$e,$cursor):?array{
+            $actor=$this->access->actorWithin($admin,$base,'free-rights.read',false);if($actor===null)return null;
+            if($this->q('SELECT id FROM events WHERE workspace_id=? AND id=?',[$w,$e])->fetchColumn()!==$e)return null;
+            $rows=$this->q("SELECT LOWER(HEX(r.order_id)) AS id,LOWER(HEX(g.policy_id)) AS policy,r.granted_at,r.expires_at,r.revoked_at FROM billing_entitlements r JOIN billing_orders o ON o.id=r.order_id AND o.workspace_id=r.workspace_id AND o.event_id=r.event_id JOIN billing_free_grants g ON g.order_id=o.id AND g.workspace_id=o.workspace_id AND g.event_id=o.event_id AND g.owner_user_id=o.owner_user_id WHERE r.workspace_id=? AND r.event_id=? AND o.environment='sandbox' AND o.currency='ARS' AND o.state='FREE_GRANTED' AND o.total_minor=0".($cursor===null?'':' AND r.order_id>?').' ORDER BY r.order_id LIMIT 51',$cursor===null?[$w,$e]:[$w,$e,$cursor])->fetchAll(\PDO::FETCH_ASSOC);
+            $more=count($rows)>50;if($more)array_pop($rows);$out=[];
+            foreach($rows as $row){
+                AdminModeration::id($row['id']);AdminModeration::id($row['policy']);
+                $granted=self::timestamp($row['granted_at']);$expires=self::timestamp($row['expires_at']);$revoked=$row['revoked_at']===null?null:self::timestamp($row['revoked_at']);
+                if($expires<=$granted||($revoked!==null&&$revoked<$granted))throw new \RuntimeException('Invalid right');
+                $out[]=['id'=>$row['id'],'policy'=>$row['policy'],'grantedAt'=>$granted,'expiresAt'=>$expires,'revokedAt'=>$revoked];
+            }
+            return ['rights'=>$out,'canWrite'=>AdminPolicy::permits($actor['role'],'free-rights.revoke'),'next'=>$more?end($out)['id']:null];
+        });
+    }
+
+    public function revokeFree(string $admin,string $base,string $workspace,string $event,string $order,string $reason):array
+    {
+        $w=AdminModeration::id($workspace);$e=AdminModeration::id($event);$o=AdminModeration::id($order);AdminOfferTerms::reason($reason);
+        return $this->transaction(function()use($admin,$base,$workspace,$event,$order,$w,$e,$o,$reason):array{
+            $actor=$this->access->actorWithin($admin,$base,'free-rights.revoke',true);if($actor===null)return ['result'=>'DENIED'];
+            // Same event-first ordering as grant/reconciliation. No stale read view before the right check.
+            $row=$this->q('SELECT lifecycle,policy_version FROM events WHERE workspace_id=? AND id=? FOR UPDATE',[$w,$e])->fetch(\PDO::FETCH_ASSOC);
+            if($row===false)return ['result'=>'NOT_FOUND'];
+            $right=$this->q("SELECT o.merchant,r.granted_at,r.revoked_at FROM billing_entitlements r JOIN billing_orders o ON o.id=r.order_id AND o.workspace_id=r.workspace_id AND o.event_id=r.event_id JOIN billing_free_grants g ON g.order_id=o.id AND g.workspace_id=o.workspace_id AND g.event_id=o.event_id AND g.owner_user_id=o.owner_user_id WHERE r.order_id=? AND r.workspace_id=? AND r.event_id=? AND o.environment='sandbox' AND o.currency='ARS' AND o.state='FREE_GRANTED' AND o.total_minor=0 FOR UPDATE",[$o,$w,$e])->fetch(\PDO::FETCH_ASSOC);
+            if($right===false)return ['result'=>'NOT_FOUND'];
+            if($right['revoked_at']!==null)return ['result'=>'ALREADY_REVOKED','id'=>$order,'revokedAt'=>self::timestamp($right['revoked_at'])];
+            $now=self::timestamp($this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn());
+            if($now<self::timestamp($right['granted_at'])||$now<$actor['now']||$now-$actor['now']>=300)return ['result'=>'CONFLICT'];
+            $this->one('UPDATE billing_entitlements SET revoked_at=? WHERE order_id=? AND workspace_id=? AND event_id=? AND revoked_at IS NULL',[$now,$o,$w,$e]);
+            $active=(new PdoPublicationEntitlements($this->pdo,$right['merchant'],'sandbox'))->activeUntil($workspace,$event,$now);
+            $version=AdminModeration::version($row['policy_version']);$next=AdminModeration::withdrawVersion($version);
+            $withdrawn=$row['lifecycle']==='PUBLISHED'&&($active===null||$version===AdminModeration::MAX_VERSION);
+            if($withdrawn)$this->withdraw($w,$e,$version);
+            else{
+                // Fence every guest credential, including when another purchased right survives.
+                $this->q('UPDATE event_guest_grants SET revoked_at=? WHERE workspace_id=? AND event_id=? AND revoked_at IS NULL',[$now,$w,$e]);
+                if($next!==$version)$this->one('UPDATE events SET policy_version=? WHERE workspace_id=? AND id=? AND policy_version=?',[$next,$w,$e,$version]);
+            }
+            $this->access->auditWithin(hex2bin($actor['id']),'free.revoke',$o,$reason,['event'=>$event,'workspace'=>$workspace,'revokedAt'=>$now,'withdrawn'=>$withdrawn,'policyVersion'=>(string)$next],$now);
+            return ['result'=>'SAVED','id'=>$order,'revokedAt'=>$now,'withdrawn'=>$withdrawn];
+        });
+    }
+
+    private static function timestamp(mixed $v):int
+    {$n=AdminModeration::version($v);if($n>253402300799)throw new \RuntimeException('Invalid right clock');return $n;}
 
     private function withdraw(string $w,string $e,int $version):int
     {

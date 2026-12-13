@@ -481,3 +481,8 @@ Las vistas de SUPPORT/auditoría no reciben CSRF de mutación ni botones de escr
 
 
 Regresión HTTP de administración ampliada: 56/56 PASS (37 existentes + 19 nuevos) en PHP 8.4.24 con fuentes router/entry/SessionTransport cotejadas, respuesta extraída y backend/cuotas dobles. Comprueba cursor, CSRF aislado, proyección de sólo lectura, acciones y errores de moderación. No prueba el motor SQL ni el arranque completo.
+
+
+## Revocación gratuita administrativa
+
+SUPERADMIN con step-up puede revocar un derecho gratuito sandbox ARS específico, no pagos. FINANCE y SUPERADMIN consultan derechos por evento, sin datos del invitado. Bajo lock de evento y orden se actualiza sólo revoked_at del entitlement, preservando orden FREE_GRANTED histórica, auditoría y cuota consumida. Revoca credenciales de invitado y avanza política; retira publicación si no queda derecho vigente del mismo comercio/entorno o si alcanzó techo de versión. Reintento histórico ALREADY_REVOKED no restaura acceso. Panel owner distingue derecho revocado/vencido de orden históricamente concedida. Rutas privadas y UI compiladas en V8; pendientes pruebas PHP/SQL, concurrencia, paginación real y revisión de merchant config. No cambia migraciones ni producción.

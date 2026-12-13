@@ -28,7 +28,12 @@ interface AdminModerationBackend
     public function changeUser(string $admin,string $base,string $id,string $version,string $action,string $reason):array;
     public function withdrawEvent(string $admin,string $base,string $workspace,string $event,string $version,string $reason):array;
 }
-final readonly class PdoAdminLabBackend implements AdminLabBackend,AdminModerationBackend
+interface AdminFreeRightsBackend
+{
+    public function freeRights(string $admin,string $base,string $workspace,string $event,?string $after):?array;
+    public function revokeFree(string $admin,string $base,string $workspace,string $event,string $order,string $reason):array;
+}
+final readonly class PdoAdminLabBackend implements AdminLabBackend,AdminModerationBackend,AdminFreeRightsBackend
 {
     public function __construct(private PdoAdminAccess $access,private PdoAdminPrices $catalog,private PdoAdminOffers $offers,private PdoAdminModeration $moderation){}
     public function elevate(string $base,string $password,string $code,string $peer):?array{return $this->access->elevate($base,$password,$code,$peer);}
@@ -46,6 +51,8 @@ final readonly class PdoAdminLabBackend implements AdminLabBackend,AdminModerati
     public function audit(string $admin,string $base,?string $after):?array{return $this->moderation->audit($admin,$base,$after);}
     public function changeUser(string $admin,string $base,string $id,string $version,string $action,string $reason):array{return $this->moderation->changeUser($admin,$base,$id,$version,$action,$reason);}
     public function withdrawEvent(string $admin,string $base,string $workspace,string $event,string $version,string $reason):array{return $this->moderation->withdrawEvent($admin,$base,$workspace,$event,$version,$reason);}
+    public function freeRights(string $admin,string $base,string $workspace,string $event,?string $after):?array{return $this->moderation->freeRights($admin,$base,$workspace,$event,$after);}
+    public function revokeFree(string $admin,string $base,string $workspace,string $event,string $order,string $reason):array{return $this->moderation->revokeFree($admin,$base,$workspace,$event,$order,$reason);}
 }
 
 /** Explicit private lab routes; no role assignment, secret enrollment, or production mounting. */
@@ -58,11 +65,14 @@ final class AdminLabRouter
             if(($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com')return GuestEventResponse::error(403);
             foreach($server as $key=>$v)if(is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true)))return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if(!is_string($uri)||!preg_match('~\A/admin-lab/(challenge|elevate|logout|prices(?:/([0-9a-f]{32}))?|offers/([0-9a-f]{32})|create|availability|coupon-create|campaign-create|offer-availability|free-switch|users(?:/[0-9a-f]{32})?|events(?:/[0-9a-f]{32})?|audit(?:/[0-9a-f]{32})?|user-change|event-withdraw)\z~D',$uri,$m))return GuestEventResponse::error(404);
+            if(!is_string($uri)||!preg_match('~\A/admin-lab/(challenge|elevate|logout|prices(?:/([0-9a-f]{32}))?|offers/([0-9a-f]{32})|create|availability|coupon-create|campaign-create|offer-availability|free-switch|users(?:/[0-9a-f]{32})?|events(?:/[0-9a-f]{32})?|audit(?:/[0-9a-f]{32})?|user-change|event-withdraw|rights/[0-9a-f]{32}/[0-9a-f]{32}(?:/[0-9a-f]{32})?|free-revoke)\z~D',$uri,$m))return GuestEventResponse::error(404);
             $parts=explode('/',$m[1]);$op=$parts[0];$cursor=$parts[1]??null;
-            $method=in_array($op,['challenge','prices','offers','users','events','audit'],true)?'GET':'POST';
+            $method=in_array($op,['challenge','prices','offers','users','events','audit','rights'],true)?'GET':'POST';
             $moderation=in_array($op,['users','events','audit','user-change','event-withdraw'],true);
             if($moderation&&!($this->backend instanceof AdminModerationBackend))return GuestEventResponse::error(404);
+            $rights=in_array($op,['rights','free-revoke'],true);
+            if($rights&&!($this->backend instanceof AdminFreeRightsBackend))return GuestEventResponse::error(404);
+            $moderation=$moderation||$rights;
             if(($server['REQUEST_METHOD']??null)!==$method)return GuestEventResponse::error(405,$method);
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             if(($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true)))return GuestEventResponse::error(403);
@@ -84,6 +94,7 @@ final class AdminLabRouter
                     'users'=>$this->backend->users($admin,$base,$cursor),
                     'events'=>$this->backend->events($admin,$base,$cursor),
                     'audit'=>$this->backend->audit($admin,$base,$cursor),
+                    'rights'=>$this->backend->freeRights($admin,$base,$parts[1],$parts[2],$parts[3]??null),
                     default=>$this->backend->prices($admin,$base,$cursor),
                 };
                 if($result===null)return GuestEventResponse::error(403);
@@ -92,7 +103,7 @@ final class AdminLabRouter
                 return GuestEventResponse::project($result);
             }
             $name=$op==='elevate'?SessionTransport::SESSION:SessionTransport::ADMIN;$binding=$op==='elevate'?$baseToken:$adminToken;
-            $action=match($op){'elevate'=>'admin_elevate','logout'=>'admin_logout','user-change','event-withdraw'=>'admin_moderation_mutation','coupon-create','campaign-create','offer-availability','free-switch'=>'admin_offers_mutation',default=>'admin_prices_mutation'};
+            $action=match($op){'elevate'=>'admin_elevate','logout'=>'admin_logout','user-change','event-withdraw','free-revoke'=>'admin_moderation_mutation','coupon-create','campaign-create','offer-availability','free-switch'=>'admin_offers_mutation',default=>'admin_prices_mutation'};
             $csrf=$server['HTTP_X_CELEBRITTE_CSRF']??null;
             if(!is_string($csrf)||!$this->transport->permits('POST',$origin,$site,$name,$binding,$action,$csrf,$now))return GuestEventResponse::error(403);
             if(($server['CONTENT_TYPE']??null)!=='application/json')return GuestEventResponse::error(415);
@@ -129,6 +140,10 @@ final class AdminLabRouter
                     }
                     $price=new PriceVersion($v->id,$v->plan,'AR','ARS',$v->baseMinor,$v->taxBps,$v->durationDays,$v->validFrom,$v->validUntil,$addons);
                     $result=$this->backend->create($admin,$base,$price,$v->freeAllowed,$v->reason);
+                }elseif($op==='free-revoke'){
+                    if($keys!==['workspace','event','id','reason']||!is_string($v->workspace)||!is_string($v->event)||!is_string($v->id)||!is_string($v->reason))return GuestEventResponse::error(400);
+                    foreach([$v->workspace,$v->event,$v->id] as $id)AdminModeration::id($id);AdminOfferTerms::reason($v->reason);
+                    $result=$this->backend->revokeFree($admin,$base,$v->workspace,$v->event,$v->id,$v->reason);
                 }elseif($op==='user-change'){
                     if($keys!==['id','version','action','reason']||!is_string($v->id)||!is_string($v->version)||!is_string($v->action)||!is_string($v->reason))return GuestEventResponse::error(400);
                     AdminModeration::id($v->id);AdminModeration::version($v->version);AdminModeration::transition('ACTIVE',$v->action);AdminOfferTerms::reason($v->reason);
@@ -156,7 +171,7 @@ final class AdminLabRouter
                     $result=$this->backend->availability($admin,$base,$v->id,$v->version,$v->expected,$v->enabled,$v->reason);
                 }
             }catch(\InvalidArgumentException|\JsonException){return GuestEventResponse::error(400);}
-            if(in_array($result['result']??null,['CREATED','SAVED','UNCHANGED'],true))return GuestEventResponse::project($result);
+            if(in_array($result['result']??null,['CREATED','SAVED','UNCHANGED','ALREADY_REVOKED'],true))return GuestEventResponse::project($result);
             return match($result['result']??null){'DENIED','PROTECTED'=>GuestEventResponse::error(403),'NOT_FOUND'=>GuestEventResponse::error(404),'CONFLICT','EXPIRED','OVERLAP','LIMIT','INVALID_TERMS','INVALID_STATE'=>GuestEventResponse::error(409),default=>GuestEventResponse::error(503)};
         }catch(AdminThrottled){return GuestEventResponse::error(429);}catch(\Throwable){return GuestEventResponse::error(503);}
     }
