@@ -6,8 +6,9 @@ namespace Celebritte\Billing;
 final class PdoBillingCheckout
 {
     public function __construct(private readonly \PDO $pdo,private readonly string $merchant,private readonly string $environment,
-        private readonly string $market,private readonly string $currency,private readonly bool $allowFree=false)
+        private readonly string $market,private readonly string $currency,private readonly bool $allowFree=false,private readonly ?PdoFreeCampaignSelector $freeCampaigns=null)
     {
+        if($freeCampaigns!==null&&(!$allowFree||!$freeCampaigns->connectionIs($pdo)))throw new \InvalidArgumentException('Free selector requires shared transaction');
         PaymentReconciliation::opaque($merchant);
         if (!in_array($environment,['sandbox','production'],true) || !preg_match('/\A[A-Z]{2}\z/D',$market) || !preg_match('/\A[A-Z]{3}\z/D',$currency)) throw new \InvalidArgumentException('Invalid checkout configuration');
         if ($pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql' || $pdo->getAttribute(\PDO::ATTR_ERRMODE)!==\PDO::ERRMODE_EXCEPTION || $pdo->getAttribute(\PDO::ATTR_EMULATE_PREPARES) || $pdo->getAttribute(\PDO::ATTR_PERSISTENT)) throw new \RuntimeException('Dedicated native MySQL PDO required');
@@ -62,6 +63,10 @@ final class PdoBillingCheckout
             if ($terms!==null && $terms->expiresAt<=$now) return $this->finish(['result'=>'COUPON_UNAVAILABLE']);
             try {$quote=PriceQuote::calculate($workspace,$event,$v,$selection,$now,$terms,$this->allowFree&&self::number($p['free_allowed'])===1)->snapshot;}
             catch (\InvalidArgumentException) {return $this->finish(['result'=>'INVALID_QUOTE']);}
+            if($quote['totalMinor']===0&&$this->freeCampaigns!==null){
+                $campaign=$this->freeCampaigns->select($price,$w,$now);
+                if($campaign['result']!=='OK')return $this->finish(['result'=>'FREE_UNAVAILABLE']);
+            }
             $json=json_encode($quote,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES);if (strlen($json)>16384) throw new \RuntimeException('Quote exceeds budget');
             if ($coupon!==null) {
                 $reservation=$this->q('UPDATE billing_coupons SET used_slots=used_slots+1 WHERE price_version_id=? AND id=? AND enabled=1 AND used_slots=? AND used_slots<max_uses',[$price,$coupon,$uses]);

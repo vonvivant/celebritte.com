@@ -17,7 +17,7 @@ final class BillingLabEntry
             foreach($server as $key=>$value)if(is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true)))return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;if(!is_string($uri))return GuestEventResponse::error(404);
             $panel=preg_match('~\A/owner-billing-panel-lab/[0-9a-f]{32}/[0-9a-f]{32}\z~D',$uri)===1;
-            $owner=preg_match('~\A/owner-billing-lab/[0-9a-f]{32}/[0-9a-f]{32}/(overview|create|cancel|dispatch)\z~D',$uri,$m)===1;
+            $owner=preg_match('~\A/owner-billing-lab/[0-9a-f]{32}/[0-9a-f]{32}/(overview|create|cancel|dispatch|grant-free)\z~D',$uri,$m)===1;
             $hook=preg_match('~\A/mercadopago-webhook-lab\?(?:data\.id=([1-9][0-9]{0,19})&type=payment|type=payment&data\.id=([1-9][0-9]{0,19}))\z~D',$uri,$hookMatch)===1;
             if(!$panel&&!$owner&&!$hook)return GuestEventResponse::error(404);
             $method=($panel||($owner&&$m[1]==='overview'))?'GET':'POST';

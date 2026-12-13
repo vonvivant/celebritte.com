@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Billing\{PdoBillingOwnerRead,PdoBillingCheckout,MercadoPagoDispatch,PriceQuote};
+use Celebritte\Billing\{PdoBillingOwnerRead,PdoBillingCheckout,MercadoPagoDispatch,PdoFreePublication,PriceQuote};
 use Celebritte\Security\{SessionTransport,OrganizerThrottle};
 
 interface OwnerBillingBackend
@@ -12,13 +12,18 @@ interface OwnerBillingBackend
     public function cancel(string $digest,string $workspace,string $event,string $order):array;
     public function dispatch(string $digest,string $workspace,string $event,string $order,int $now):array;
 }
-final readonly class PdoOwnerBillingBackend implements OwnerBillingBackend
+interface OwnerFreeBillingBackend
 {
-    public function __construct(private PdoBillingOwnerRead $reader,private PdoBillingCheckout $checkout,private ?MercadoPagoDispatch $dispatcher) {}
+    public function grantFree(string $digest,string $workspace,string $event,string $order):array;
+}
+final readonly class PdoOwnerBillingBackend implements OwnerBillingBackend,OwnerFreeBillingBackend
+{
+    public function __construct(private PdoBillingOwnerRead $reader,private PdoBillingCheckout $checkout,private ?MercadoPagoDispatch $dispatcher,private ?PdoFreePublication $free=null) {}
     public function read(string $digest,string $workspace,string $event):?array{return $this->reader->read($digest,$workspace,$event);}
     public function create(string $digest,string $workspace,string $event,string $request,string $price,array $selection,?string $coupon):array{return $this->checkout->create($digest,$workspace,$event,$request,$price,$selection,$coupon);}
     public function cancel(string $digest,string $workspace,string $event,string $order):array{return $this->checkout->cancelDraft($digest,$workspace,$event,$order);}
     public function dispatch(string $digest,string $workspace,string $event,string $order,int $now):array{return $this->dispatcher===null?['result'=>'PROVIDER_DISABLED']:$this->dispatcher->start($digest,$workspace,$event,$order,$now);}
+    public function grantFree(string $digest,string $workspace,string $event,string $order):array{return ['result'=>$this->free===null?'DISABLED':$this->free->grant($digest,$workspace,$event,$order)];}
 }
 
 /** Owner-only billing sandbox. No state from a redirect is accepted as payment evidence. */
@@ -32,7 +37,7 @@ final class OwnerBillingRouter
             if(($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com')return GuestEventResponse::error(403);
             foreach($server as $key=>$value)if(is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true)))return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if(!is_string($uri)||!preg_match('~\A/owner-billing-lab/([0-9a-f]{32})/([0-9a-f]{32})/(overview|create|cancel|dispatch)\z~D',$uri,$p))return GuestEventResponse::error(404);
+            if(!is_string($uri)||!preg_match('~\A/owner-billing-lab/([0-9a-f]{32})/([0-9a-f]{32})/(overview|create|cancel|dispatch|grant-free)\z~D',$uri,$p))return GuestEventResponse::error(404);
             [$w,$e,$op]=[$p[1],$p[2],$p[3]];$method=$op==='overview'?'GET':'POST';
             if(($server['REQUEST_METHOD']??null)!==$method)return GuestEventResponse::error(405,$method);
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
@@ -64,12 +69,16 @@ final class OwnerBillingRouter
                     $out=$this->backend->create($digest,$w,$e,$f->requestKey,$f->priceId,$selection,$f->couponId);
                 }else{
                     if(array_keys($fields)!==['orderId']||!is_string($f->orderId))return GuestEventResponse::error(400);PriceQuote::identifier($f->orderId);
-                    $out=$op==='cancel'?$this->backend->cancel($digest,$w,$e,$f->orderId):$this->backend->dispatch($digest,$w,$e,$f->orderId,$now);
+                    $out=match($op){
+                        'cancel'=>$this->backend->cancel($digest,$w,$e,$f->orderId),
+                        'grant-free'=>$this->backend instanceof OwnerFreeBillingBackend?$this->backend->grantFree($digest,$w,$e,$f->orderId):['result'=>'DISABLED'],
+                        default=>$this->backend->dispatch($digest,$w,$e,$f->orderId,$now),
+                    };
                 }
             }catch(\InvalidArgumentException|\JsonException){return GuestEventResponse::error(400);}
             $result=$out['result']??null;
-            if(in_array($result,['CREATED','EXISTING','CANCELLED','ALREADY_CANCELLED','READY','RECONCILE'],true))return GuestEventResponse::project($out);
-            return match($result){'DENIED'=>GuestEventResponse::error(404),'PROVIDER_DISABLED'=>GuestEventResponse::error(503),'CONFLICT','OPEN_ORDER','PRICE_UNAVAILABLE','COUPON_UNAVAILABLE','INVALID_QUOTE','NOT_CANCELLABLE','NOT_DISPATCHABLE','QUOTE_EXPIRED','FREE_REQUIRES_INTERNAL_GRANT'=>GuestEventResponse::error(409),default=>GuestEventResponse::error(503)};
+            if(in_array($result,['CREATED','EXISTING','CANCELLED','ALREADY_CANCELLED','READY','RECONCILE','FREE_GRANTED','ALREADY_GRANTED'],true))return GuestEventResponse::project($out);
+            return match($result){'DENIED'=>GuestEventResponse::error(404),'PROVIDER_DISABLED'=>GuestEventResponse::error(503),'CONFLICT','OPEN_ORDER','PRICE_UNAVAILABLE','COUPON_UNAVAILABLE','INVALID_QUOTE','NOT_CANCELLABLE','NOT_DISPATCHABLE','QUOTE_EXPIRED','FREE_REQUIRES_INTERNAL_GRANT','FREE_UNAVAILABLE','DISABLED','POLICY_UNAVAILABLE','NOT_FREE','NOT_GRANTABLE','LIMIT'=>GuestEventResponse::error(409),default=>GuestEventResponse::error(503)};
         }catch(\Throwable){return GuestEventResponse::error(503);}
     }
 }

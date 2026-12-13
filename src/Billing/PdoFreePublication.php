@@ -2,12 +2,13 @@
 declare(strict_types=1);
 namespace Celebritte\Billing;
 
-/** Internal zero-price grant. The policy ID and global enable flag are server configuration, never request fields. */
+/** Internal zero-price grant. Fixed policy or current server-managed campaign, never supplied by the browser. */
 final class PdoFreePublication
 {
-    public function __construct(private readonly \PDO $pdo,private readonly string $merchant,private readonly string $environment,private readonly string $market,private readonly string $currency,private readonly string $policyId,private readonly bool $enabled=false)
+    public function __construct(private readonly \PDO $pdo,private readonly string $merchant,private readonly string $environment,private readonly string $market,private readonly string $currency,private readonly ?string $policyId,private readonly bool $enabled=false,private readonly ?PdoFreeCampaignSelector $freeCampaigns=null)
     {
-        PaymentReconciliation::opaque($merchant);PriceQuote::identifier($policyId);
+        PaymentReconciliation::opaque($merchant);if($policyId!==null)PriceQuote::identifier($policyId);
+        if(($policyId===null&&$enabled&&$freeCampaigns===null)||($freeCampaigns!==null&&($policyId!==null||!$freeCampaigns->connectionIs($pdo))))throw new \InvalidArgumentException('Invalid free selector');
         if (!in_array($environment,['sandbox','production'],true) || !preg_match('/\A[A-Z]{2}\z/D',$market) || !preg_match('/\A[A-Z]{3}\z/D',$currency)) throw new \InvalidArgumentException('Invalid free grant configuration');
         if ($pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql' || $pdo->getAttribute(\PDO::ATTR_ERRMODE)!==\PDO::ERRMODE_EXCEPTION || $pdo->getAttribute(\PDO::ATTR_EMULATE_PREPARES) || $pdo->getAttribute(\PDO::ATTR_PERSISTENT)) throw new \RuntimeException('Dedicated native MySQL PDO required');
     }
@@ -17,7 +18,7 @@ final class PdoFreePublication
         foreach ([$workspace,$event,$order] as $id) PriceQuote::identifier($id);
         if (strlen($digest)!==32) throw new \InvalidArgumentException('Invalid grant input');
         if (!$this->enabled) return 'DISABLED';
-        [$w,$e,$o,$policy]=array_map(hex2bin(...),[$workspace,$event,$order,$this->policyId]);
+        [$w,$e,$o]=array_map(hex2bin(...),[$workspace,$event,$order]);$policy=$this->policyId===null?null:hex2bin($this->policyId);
         if ($this->pdo->inTransaction()) throw new \LogicException('Independent grant transaction required');
         try {
             if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || !$this->pdo->beginTransaction()) throw new \RuntimeException('Grant transaction unavailable');
@@ -38,17 +39,27 @@ final class PdoFreePublication
             $price=hex2bin($row['price_id']);
             // Price authorization and the policy are current, not solely historical quote flags.
             if ($this->q('SELECT 1 FROM billing_price_versions WHERE id=? AND market=? AND currency=? AND enabled=1 AND free_allowed=1 FOR UPDATE',[$price,$this->market,$this->currency])->fetchColumn()===false) return $this->finish('POLICY_UNAVAILABLE');
-            $rule=$this->q('SELECT valid_from,valid_until,max_grants,max_per_workspace,used_slots FROM billing_free_policies WHERE id=? AND price_version_id=? AND enabled=1 FOR UPDATE',[$policy,$price])->fetch(\PDO::FETCH_ASSOC);
-            if ($rule===false) return $this->finish('POLICY_UNAVAILABLE');
-            $now=self::number($this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn());
+            if($this->freeCampaigns===null){
+                $rule=$this->q('SELECT valid_from,valid_until,max_grants,max_per_workspace,used_slots FROM billing_free_policies WHERE id=? AND price_version_id=? AND enabled=1 FOR UPDATE',[$policy,$price])->fetch(\PDO::FETCH_ASSOC);
+                if($rule===false)return $this->finish('POLICY_UNAVAILABLE');
+                $now=self::number($this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn());
+            }else{
+                $now=self::number($this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn());
+                if($now<$issued||$now>=$expires)return $this->finish('QUOTE_EXPIRED');
+                $campaign=$this->freeCampaigns->select($price,$w,$now);
+                if($campaign['result']!=='OK')return $this->finish($campaign['result']);
+                $policy=$campaign['policy'];$rule=$campaign['rule'];
+            }
             if ($now<$issued || $now>=$expires) return $this->finish('QUOTE_EXPIRED');
             if ($now<self::number($rule['valid_from']) || $now>=self::number($rule['valid_until'])) return $this->finish('POLICY_UNAVAILABLE');
             $used=self::number($rule['used_slots']);$max=self::number($rule['max_grants']);$per=self::number($rule['max_per_workspace']);
             if ($max<1 || $max>1000000 || $per<1 || $per>$max || $used>$max) throw new \RuntimeException('Invalid grant quota');
             if ($used===$max) return $this->finish('LIMIT');
             // The policy lock serializes every writer, including grants in different workspaces.
-            $count=self::number($this->q('SELECT COUNT(*) FROM billing_free_grants WHERE policy_id=? AND workspace_id=?',[$policy,$w])->fetchColumn());
-            if ($count>=$per) return $this->finish('LIMIT');
+            if($this->freeCampaigns===null){
+                $count=self::number($this->q('SELECT COUNT(*) FROM billing_free_grants WHERE policy_id=? AND workspace_id=?',[$policy,$w])->fetchColumn());
+                if($count>=$per)return $this->finish('LIMIT');
+            }
             $until=$now+$quote['durationDays']*86400;if ($until>253402300799) throw new \RuntimeException('Entitlement time out of range');
             $this->one('UPDATE billing_free_policies SET used_slots=used_slots+1 WHERE id=? AND enabled=1 AND used_slots=? AND used_slots<max_grants',[$policy,$used]);
             $this->one('INSERT INTO billing_entitlements (order_id,workspace_id,event_id,granted_at,expires_at,revoked_at) VALUES (?,?,?,?,?,NULL)',[$o,$w,$e,$now,$until]);
