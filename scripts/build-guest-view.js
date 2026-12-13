@@ -1,0 +1,40 @@
+'use strict';
+// Build a read-only lab view from the same authored SVG and CSS as Studio.
+// Exact extraction boundaries are deliberately fail-closed; review any drift.
+function buildGuestView(pilot,client){
+ const js=pilot.match(/<script>([\s\S]*?)<\/script>/),style=pilot.match(/<style>([\s\S]*?)<\/style>/);
+ if(!js||!style||/<\/?style|@import|url\s*\(/i.test(style[1]))throw Error('Unsafe or missing Studio source');
+ const source=js[1],cut=(a,b)=>{const i=source.indexOf(a);const j=source.indexOf(b,i+1);if(i<0||j<=i)throw Error('Studio renderer boundary: '+a);return source.slice(i,j);};
+ const shared=[
+ cut('const designs=','const localFontOptions='),
+ cut('const fontCatalog=','const installedFonts='),
+ cut('const by=id=>','const clone='),
+ 'let state,serial=0,showCard=true;',
+ cut('function fresh(','function change('),
+ cut('const PROJECT_MAX_BYTES=','let projectRevision='),
+ cut('function projectFail(','async function decodeProjectImage('),
+ cut('function projectImages(','function canDuplicateBlock('),
+ cut('function validateProject(','async function importProject('),
+ cut('function normalizeColor(','function cleanColors('),
+ cut('function ornament(','// Card preview is transient'),
+ cut('const BOTANICAL_LEAVES=','let selectedBotanicalObject='),
+ cut('const objectDefaults=','function setBotanicalOverride('),
+ cut('function botanicalGeometry(','function botanicalDraft('),
+ cut('function botanicalAtlas(','let selectedPlateObject='),
+ cut('function plateCanvasTransform(','function plateHandleDraft('),
+ cut('function appendInvitationPlate(','// Offline exports contain')
+ ].join('\n');
+ const script="'use strict';\n"+shared+'\n'+client;
+ if(/<\/script/i.test(script)||/\b(?:localStorage|indexedDB|eval|innerHTML)\b/.test(script))throw Error('Unexpected editor capability in guest renderer');
+ const css=style[1]+"\nmain.guest-main{display:block;min-height:0}.guest-access{max-width:520px;margin:20px auto;padding:20px;background:white;border-radius:12px}.guest-access .tools{margin:10px 0}.guest-controls{max-width:1100px;margin:10px auto;padding:0 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.guest-main .canvas{width:min(100%,1100px)}[hidden]{display:none!important}";
+ const csp="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'";
+ return '<!doctype html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="'+csp+'"><title>Celebritte · Invitación</title><style>'+css+'</style></head><body data-lab-path=""><main class="guest-main"><section class="guest-access" id="access"><h1>Tu invitación</h1><p>Ingresá el código si el evento requiere invitación. Es de un solo uso.</p><label>Código de acceso<input id="token" type="password" maxlength="64" autocomplete="off" spellcheck="false"></label><div class="tools"><button type="button" id="redeem">Abrir con código</button><button type="button" id="reload">Consultar invitación</button></div></section><p id="status" role="status" aria-live="polite" style="text-align:center"></p><div id="guest-content" hidden><div class="guest-controls"><button id="card" type="button">Ver tarjeta</button><button id="refresh" type="button">Actualizar</button><button id="leave" type="button">Cerrar acceso</button></div><div class="canvas"><article id="preview" class="page"></article></div></div></main><script>'+script+'</script></body></html>\n';
+}
+if(typeof module!=='undefined')module.exports={buildGuestView};
+if(typeof require!=='undefined'&&require.main===module){
+ const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+ const result=buildGuestView(read('studio/pilot.html'),read('studio/guest-client.js')),target=path.join(root,'studio/guest-view.html');
+ if(process.argv[2]==='--write')fs.writeFileSync(target,result);
+ else if(read('studio/guest-view.html')!==result)throw Error('Guest view drift: review and regenerate with --write');
+ else console.log('Guest view matches Studio renderer source');
+}

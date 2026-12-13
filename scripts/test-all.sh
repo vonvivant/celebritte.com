@@ -16,6 +16,8 @@ python3 tests/organizer_http.py
 python3 tests/owner_events_filters.py
 python3 tests/owner_events_browser.py
 python3 tests/owner_publication_panel.py
+node scripts/build-guest-view.js
+node tests/guest_view.js
 python3 tests/backup_artifact.py
 python3 tests/backup_stream.py
 python3 tests/smtp_transport.py

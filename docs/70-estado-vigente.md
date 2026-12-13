@@ -316,3 +316,6 @@ API owner de publicación, borrador y credenciales implementada; [contrato y evi
 
 
 Panel owner de publicación e invitados disponible como laboratorio; [alcance y evidencia](13-contrato-publicacion.md). Entrada pública bloqueada.
+
+
+Vista de invitado generada desde Studio implementada en laboratorio; [contrato y evidencia](13-contrato-publicacion.md). QA visual y montaje pendientes.

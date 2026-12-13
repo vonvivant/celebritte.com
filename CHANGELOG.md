@@ -1,5 +1,7 @@
 # Changelog
 
+- Vista de invitado de sólo lectura generada desde el renderer del Studio; ver docs/13.
+
 - Panel de publicación y credenciales con intercambio de JSON, CAS y prueba Chromium; ver docs/13.
 
 - API owner de borradores, publicación y credenciales con CSRF separado; ver docs/13.
