@@ -504,3 +504,8 @@ Cliente cURL HTTPS sin redirects/proxy, sin persistir access/refresh tokens, res
 ## Transporte HTTP OIDC de laboratorio
 
 Rutas exactas /oidc-lab, begin POST con CSRF y cuota, callback GET con cookie __Host-celebritte_oidc Lax de 600 s y state único; no reemplaza sesión existente, vinculaciones requieren sesión reciente y contraseña al inicio más revalidación de sesión al callback. Respuesta 303 a resultados fijos, no refleja código/token, cookies separadas, no-store/no-referrer. Formularios ES/EN/PT. Altas no autoritativas devuelven EMAIL_PROOF_REQUIRED sin crear usuario. Requiere configuración privada, montaje restringido, redacción de query en logs, pruebas de navegador/proveedor/SQL. No modifica índice público.
+
+
+### Configuración y montaje OIDC
+
+Config privada sandbox disjunta, claves cifrado/cuota distintas de identidad, permisos/cotejo de archivos, 1–2 proveedores, factory limitado a MariaDB celebritte_lab_* y cURL. Entrada deshabilitada antes de construir router; emisor terminal preserva cookies y 303. Se conserva intento ante callback inválido/estado ajeno y sólo se consume cancelación con state/browser válidos. Purga acotada de intentos vencidos antes de crear. CSP de formularios permite redirección hacia las dos autoridades fijas. Falta aceptación real, pruebas y alta por email local. No se modifica public/index.php.

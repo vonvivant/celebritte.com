@@ -24,7 +24,7 @@ final readonly class OidcWire
     public function body():string{return $this->body;}
     public function headers():array
     {
-        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"],['Content-Type','text/html; charset=UTF-8'],['Content-Length',(string)strlen($this->body)]];
+        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https://accounts.google.com https://login.microsoftonline.com; frame-ancestors 'none'; base-uri 'none'"],['Content-Type','text/html; charset=UTF-8'],['Content-Length',(string)strlen($this->body)]];
         if($this->location!==null)$h[]=['Location',$this->location];if($this->allow!==null)$h[]=['Allow',$this->allow];foreach($this->cookies as $cookie)$h[]=['Set-Cookie',$cookie];return $h;
     }
     public function __debugInfo():array{return ['status'=>$this->status,'response'=>'[redacted]'];}
@@ -71,18 +71,22 @@ final class OidcLabRouter
                 if($callback){
                     $provider=$this->providers[$pm[1]]??null;if($provider===null)return OidcWire::reject(404);
                     $browser=SessionTransport::readCookie($cookie,SessionTransport::OIDC);
-                    if($browser===null||$query===null)return OidcWire::result('denied',[SessionTransport::clear(SessionTransport::OIDC)]);
+                    if($browser===null||$query===null)return OidcWire::result('denied');
                     if(!$this->quota->allow('callback',$peer,Credentials::tokenDigest($browser)))return OidcWire::reject(429);
                     $q=self::fields($query,8192);
-                    if(isset($q['error']))return OidcWire::result('denied',[SessionTransport::clear(SessionTransport::OIDC)]);
-                    if(!isset($q['state'],$q['code'])||array_diff(array_keys($q),['state','code','scope','authuser','prompt','session_state','iss','hd']))return OidcWire::result('denied',[SessionTransport::clear(SessionTransport::OIDC)]);
-                    if(isset($q['iss'])&&!in_array($q['iss'],[$provider->issuer,$provider->name==='google'?'accounts.google.com':$provider->issuer],true))return OidcWire::result('denied',[SessionTransport::clear(SessionTransport::OIDC)]);
+                    if(isset($q['error'])){
+                        if(!isset($q['state'])||isset($q['code']))return OidcWire::result('denied');
+                        return OidcWire::result('denied',$this->flow->cancel($provider,$q['state'],$browser)?[SessionTransport::clear(SessionTransport::OIDC)]:[]);
+                    }
+                    if(!isset($q['state'],$q['code'])||array_diff(array_keys($q),['state','code','scope','authuser','prompt','session_state','iss','hd']))return OidcWire::result('denied');
+                    if(isset($q['iss'])&&!in_array($q['iss'],[$provider->issuer,$provider->name==='google'?'accounts.google.com':$provider->issuer],true))return OidcWire::result('denied');
                     $out=$this->flow->complete($provider,$q['state'],$browser,$q['code'],$session===null?null:Credentials::tokenDigest($session),$now);
                     $clear=[SessionTransport::clear(SessionTransport::OIDC)];
                     return match($out['result']??null){
                         'AUTHENTICATED'=>OidcWire::result('signed-in',[...$clear,SessionTransport::cookie(SessionTransport::SESSION,$out['token'],43140),SessionTransport::clear(SessionTransport::PREAUTH)]),
                         'LINKED','ALREADY_LINKED'=>OidcWire::result('linked',[...$clear,SessionTransport::clear(SessionTransport::SESSION),SessionTransport::clear(SessionTransport::ADMIN),SessionTransport::clear(SessionTransport::PREAUTH)]),
                         'EMAIL_PROOF_REQUIRED'=>OidcWire::result('email-proof-required',$clear),
+                        'NO_ATTEMPT'=>OidcWire::result('denied'),
                         default=>OidcWire::result('denied',$clear),
                     };
                 }
@@ -112,7 +116,7 @@ final class OidcLabRouter
             $slug=$mode==='signup'?ProfileSlug::validate($v['slug']):null;
             $out=$this->flow->begin($provider,$mode,$slug,$locale,$mode==='link'?$digest:null);
             return OidcWire::authorization($provider,$out['url'],SessionTransport::cookie(SessionTransport::OIDC,$out['browser'],600));
-        }catch(\InvalidArgumentException|\JsonException){return $callback?OidcWire::result('denied',[SessionTransport::clear(SessionTransport::OIDC)]):OidcWire::reject(400);}
+        }catch(\InvalidArgumentException|\JsonException){return $callback?OidcWire::result('denied'):OidcWire::reject(400);}
         catch(\Throwable){return $callback?OidcWire::result('retry',[SessionTransport::clear(SessionTransport::OIDC)]):OidcWire::reject(503);}
     }
     private static function fields(string $raw,int $limit):array

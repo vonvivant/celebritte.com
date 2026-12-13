@@ -23,11 +23,14 @@ final readonly class OidcFlow
         $this->attempts->issue($provider,$state,$browser,$nonce,$verifier,$mode,$slug,$locale,$baseDigest);
         return ['url'=>$provider->authorization($state,$nonce,$verifier),'browser'=>$browser];
     }
+    public function cancel(OidcProvider $provider,#[\SensitiveParameter] string $state,#[\SensitiveParameter] string $browser):bool
+    {OidcEncoding::randomToken($state);Credentials::tokenDigest($browser);return $this->attempts->consume($provider,$state,$browser)!==null;}
+
     public function complete(OidcProvider $provider,#[\SensitiveParameter] string $state,#[\SensitiveParameter] string $browser,#[\SensitiveParameter] string $code,?string $currentBase,int $now):array
     {
         OidcEncoding::randomToken($state);Credentials::tokenDigest($browser);OidcEncoding::code($code);
         $attempt=$this->attempts->consume($provider,$state,$browser);
-        if($attempt===null)return ['result'=>'DENIED'];
+        if($attempt===null)return ['result'=>'NO_ATTEMPT'];
         $base=$attempt['baseDigest'];
         if($base!==null?($currentBase===null||!hash_equals($base,$currentBase)):($currentBase!==null))return ['result'=>'DENIED'];
         $identity=$this->client->identity($provider,$code,$attempt['verifier'],$attempt['nonce'],$now);

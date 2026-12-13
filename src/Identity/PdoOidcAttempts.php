@@ -18,6 +18,7 @@ final class PdoOidcAttempts implements OidcAttemptStore
         $aad=self::aad($s,$b,$scope,$mode,$slug,$locale,$baseDigest);$iv=random_bytes(24);
         $sealed=$iv.sodium_crypto_aead_xchacha20poly1305_ietf_encrypt($nonce.$verifier,$aad,$iv,$this->key);
         $this->transaction(function()use($s,$b,$provider,$scope,$sealed,$mode,$slug,$locale,$baseDigest):bool{
+            $this->q('DELETE FROM oidc_attempts WHERE expires_at<=UNIX_TIMESTAMP() ORDER BY expires_at LIMIT 100',[]);
             $this->one('INSERT INTO oidc_attempts(state_digest,browser_digest,provider,client_scope,secret_envelope,mode,slug,locale,base_digest,created_at,expires_at) VALUES(?,?,?,?,?,?,?,?,?,UNIX_TIMESTAMP(),UNIX_TIMESTAMP()+600)',[$s,$b,$provider->name,$scope,$sealed,$mode,$slug,$locale,$baseDigest]);
             return true;
         });
