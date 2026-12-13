@@ -19,7 +19,7 @@ final class MercadoPagoCurl implements MercadoPagoTransport
         $ch=curl_init('https://api.mercadopago.com'.$path);if ($ch===false) throw new \RuntimeException('Provider unavailable');
         $raw='';
         try {
-            $opts=[CURLOPT_CUSTOMREQUEST=>$method,CURLOPT_HTTPHEADER=>['Authorization: Bearer '.$this->token,'Accept: application/json','Content-Type: application/json'],CURLOPT_FOLLOWLOCATION=>false,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>15,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_PROXY=>'',CURLOPT_WRITEFUNCTION=>static function($handle,string $part)use(&$raw):int{if(strlen($raw)+strlen($part)>262144)return 0;$raw.=$part;return strlen($part);}];
+            $opts=[CURLOPT_CUSTOMREQUEST=>$method,CURLOPT_HTTPHEADER=>['Authorization: Bearer '.$this->token,'Accept: application/json','Content-Type: application/json'],CURLOPT_FOLLOWLOCATION=>false,CURLOPT_PROTOCOLS_STR=>'HTTPS',CURLOPT_REDIR_PROTOCOLS_STR=>'HTTPS',CURLOPT_MAXREDIRS=>0,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>15,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_PROXY=>'',CURLOPT_WRITEFUNCTION=>static function($handle,string $part)use(&$raw):int{if(strlen($raw)+strlen($part)>262144)return 0;$raw.=$part;return strlen($part);}];
             if ($body!==null) $opts[CURLOPT_POSTFIELDS]=$body;
             if (!curl_setopt_array($ch,$opts)||curl_exec($ch)===false) throw new \RuntimeException('Provider request unconfirmed');
             $status=curl_getinfo($ch,CURLINFO_RESPONSE_CODE);
