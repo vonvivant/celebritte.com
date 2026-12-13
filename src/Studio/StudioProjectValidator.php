@@ -84,6 +84,20 @@ final class StudioProjectValidator
         $out=json_encode($p,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);
         if (strlen($out)>self::MAX_BYTES) self::fail();return $out;
     }
+    /** Minimal published render model: no editor group labels, locks, inactive art, or block IDs. */
+    public function publishedProjection(#[\SensitiveParameter] string $canonical): array
+    {
+        if ($this->validate($canonical)!==$canonical) self::fail();
+        $p=json_decode($canonical,false,32,JSON_THROW_ON_ERROR);$style=$p->style;
+        $keys=['id','style','mark','kicker','title','date','place','intro','bg','ink','accent','paper','leafColor','flowerColor','sparkColor','font','bodyFont','space','radius','titleWeight','titleStyle','titleScale','textScale','titleTracking','textLeading','titleAlign','ornament','artSize','artOpacity','leafLayer','flowerLayer','sparkLayer','density','motion','scrollEffects'];
+        $out=[];foreach ($keys as $key) $out[$key]=$p->$key;
+        $copies=$p->layerCopies->$style??[];
+        $ids=array_fill_keys($this->manifest['originals'][$style],true);foreach ($copies as $copy) $ids[$copy->id]=true;
+        $overrides=$style==='botanical'?$p->botanicalObjects:$p->plateObjects;
+        $out['art']=['copies'=>$copies,'overrides'=>(object)array_intersect_key(get_object_vars($overrides),$ids)];
+        $out['blocks']=array_map(static fn($b)=>['type'=>$b->type,'title'=>$b->title,'body'=>$b->body],$p->blocks);
+        return $out;
+    }
     /** Bound parser allocation before decoding hostile arrays/objects. Strings do not count toward structure. */
     private static function budget(string $json): void
     {
