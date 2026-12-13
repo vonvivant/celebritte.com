@@ -26,6 +26,7 @@ bash scripts/php-strict.sh tests/identity_gateway.php
 bash scripts/php-strict.sh tests/identity_post.php
 bash scripts/php-strict.sh tests/identity_http.php
 bash scripts/php-strict.sh tests/identity_form.php
+bash scripts/php-strict.sh tests/preauth_tabs.php
 bash scripts/php-strict.sh tests/identity_router.php
 bash scripts/php-strict.sh tests/goal_progress.php
 bash scripts/php-strict.sh tests/organizer_money_goals.php
