@@ -12,6 +12,7 @@ bash scripts/php-strict.sh tests/price_quote.php
 bash scripts/php-strict.sh tests/payment_reconciliation.php
 bash scripts/php-strict.sh tests/billing_checkout.php
 bash scripts/php-strict.sh tests/billing_dispatch.php
+bash scripts/php-strict.sh tests/mercadopago.php
 bash scripts/php-strict.sh tests/billing_reconciliation_store.php
 bash scripts/php-strict.sh tests/free_publication.php
 bash scripts/php-strict.sh tests/publication_snapshot.php
