@@ -3,8 +3,7 @@ declare(strict_types=1);
 namespace Celebritte\Publication;
 
 use Celebritte\Billing\PriceQuote;
-use Celebritte\Identity\ProfileSlug;
-use Celebritte\Sharing\ShareMetadata;
+use Celebritte\Sharing\{ShareMetadata,PublicEventUrl};
 use Celebritte\Studio\StudioProjectValidator;
 
 interface PublicEventBackend
@@ -42,8 +41,7 @@ final class PdoPublishedEventReader implements PublicEventBackend
     /** Public slug resolution, live rights, revision and metadata share one read-only snapshot. */
     public function readPublicBySlug(string $profile,string $slug): ?array
     {
-        ProfileSlug::validate($profile);
-        if (!preg_match('/\A[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?\z/D',$slug)||str_contains($slug,'--')) throw new \InvalidArgumentException('Invalid event slug');
+        PublicEventUrl::fromSlugs($profile,$slug);
         if ($this->pdo->inTransaction()) throw new \LogicException('Independent public read required');
         try {
             if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || $this->pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')===false || !$this->pdo->beginTransaction()) throw new \RuntimeException('Public read unavailable');

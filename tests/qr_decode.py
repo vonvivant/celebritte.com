@@ -30,7 +30,7 @@ def run(url):
 rng = random.Random(152)
 versions = set()
 # Exact capacity boundaries for versions 3–8, including the longest legal URL.
-for length, expected in [(28, 3), (42, 3), (43, 4), (62, 4), (63, 5), (84, 5), (85, 6), (106, 6), (107, 7), (122, 7), (123, 8), (133, 8)]:
+for length, expected in [(28, 3), (42, 3), (43, 4), (62, 4), (63, 5), (84, 5), (85, 6), (106, 6), (107, 7), (122, 7), (123, 8), (133, 8), (134, 8)]:
     profile = 'abc' if length <= 106 else 'a' * 30
     prefix = 'https://celebritte.com/' + profile + '/'
     url = prefix + ''.join(rng.choices(string.ascii_lowercase + string.digits, k=length-len(prefix)))
