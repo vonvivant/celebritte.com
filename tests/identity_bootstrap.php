@@ -89,6 +89,10 @@ try {
     $r=requestBoot($router,$logout); checkBoot($r->status===200 && $store->revokes===0 && !str_contains($r->body(),$session));
     $r=postBoot($router,$logout,['csrf'=>csrfBoot($r)],$pair);
     checkBoot($r->status===204 && $store->revokes===1 && $store->digest===null);
+    $logoutState=json_decode(file_get_contents($statePath),true,8,JSON_THROW_ON_ERROR);
+    $logoutBucket=hash_hmac('sha256',"logout:session\0".Credentials::tokenDigest($session),$quotaKey);
+    checkBoot(($logoutState['buckets'][$logoutBucket][1]??null)===1);
+
     checkBoot(valuesBoot($r,'Set-Cookie')===[SessionTransport::clear(SessionTransport::SESSION),SessionTransport::clear(SessionTransport::PREAUTH)]);
     ob_start(); var_dump($router); $dump=ob_get_clean();
     checkBoot(!str_contains($dump,$dummy) && !str_contains($dump,$quotaKey) && !str_contains($dump,$csrfKey) && str_contains($dump,'[redacted]'));

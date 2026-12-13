@@ -52,7 +52,10 @@ $accounts->fail=false; $trace->calls=[]; $r=sendHttp($http,$s,$body,$now); safeH
 $c=headerValues($r,'Set-Cookie'); $bearer=SessionTransport::readCookie(explode(';',$c[0])[0],SessionTransport::SESSION); checkHttp($bearer!==null && $accounts->digest===Credentials::tokenDigest($bearer)); checkHttp($c[1]===SessionTransport::clear(SessionTransport::PREAUTH));
 ob_start(); var_dump($r); $dump=ob_get_clean(); checkHttp(!str_contains($dump,$bearer)); try { serialize($r); checkHttp(false); } catch (LogicException) { checkHttp(true); }
 $logout=http_build_query(['csrf'=>$transport->csrf(SessionTransport::SESSION,$bearer,'logout',$now)]); $s['REQUEST_URI']='/auth/logout'; $s['CONTENT_LENGTH']=(string)strlen($logout); $s['HTTP_COOKIE']=SessionTransport::SESSION.'='.$bearer;
-$accounts->failRevoke=true; $trace->calls=[]; safeHttp(sendHttp($http,$s,$logout,$now),503); checkHttp($accounts->digest!==null && $trace->calls===['revoke']);
-$accounts->failRevoke=false; $trace->calls=[]; $r=sendHttp($http,$s,$logout,$now); safeHttp($r,204); checkHttp($accounts->digest===null && $trace->calls===['revoke']); checkHttp(headerValues($r,'Set-Cookie')===[SessionTransport::clear(SessionTransport::SESSION),SessionTransport::clear(SessionTransport::PREAUTH)]);
+$quota->allow=false; $trace->calls=[]; safeHttp(sendHttp($http,$s,$logout,$now),429); checkHttp($accounts->digest!==null && $trace->calls===['quota']);
+$quota->allow=true; $quota->fail=true; $trace->calls=[]; safeHttp(sendHttp($http,$s,$logout,$now),503); checkHttp($accounts->digest!==null && $trace->calls===['quota']);
+$quota->fail=false;
+$accounts->failRevoke=true; $trace->calls=[]; safeHttp(sendHttp($http,$s,$logout,$now),503); checkHttp($accounts->digest!==null && $trace->calls===['quota','revoke']);
+$accounts->failRevoke=false; $trace->calls=[]; $r=sendHttp($http,$s,$logout,$now); safeHttp($r,204); checkHttp($accounts->digest===null && $trace->calls===['quota','revoke']); checkHttp(headerValues($r,'Set-Cookie')===[SessionTransport::clear(SessionTransport::SESSION),SessionTransport::clear(SessionTransport::PREAUTH)]);
 foreach ([new IdentityResult(200),new IdentityResult(204),new IdentityResult(401,$c),new IdentityResult(204,[$c[0],$c[0]]),new IdentityResult(204,["bad\r\nX: evil",$c[1]]),new IdentityResult(204,[str_replace('Secure; ','',$c[0]),$c[1]]),new IdentityResult(204,[str_replace('43140','99999',$c[0]),$c[1]])] as $bad) { safeHttp(IdentityResponse::fromResult($bad),503); }
 echo "OK: $n identity HTTP assertions (stream and real gateway; fake stores)\n";

@@ -194,3 +194,6 @@ Renombrado de grupos guardados desde el panel, por ID estable y sin alterar miem
 ## Incremento: cuota independiente de cierre de sesión
 
 Logout POST validado por origen/cookie/CSRF antes de cuota propia (120 global, 30 por IP / prefijo IPv6 /64 y 10 por digest de sesión por minuto, HMAC, namespace distinto del login). Peer proviene de IdentityPost. 429 si se agota; 503 si falla el store o revocación; no borrar cookies ni confirmar revocación en esos casos. Presupuesto separado, pero el mismo store puede saturarse o fallar; calibración y UX de reintento pendientes. AuthThrottle redacted en debug y serialización prohibida. PHP 8.4.24 E_ALL: 15 pruebas de cuota + 8 de gateway con dobles, lint de los dos componentes y hashes Git cotejados. Suite real de gateway ampliada no reejecutada; falta HTTP, DB y PHP 8.5. DT-036/043/044/048 permanecen abiertas.
+
+
+Regresión de integración ajustada: identity_http exige cuota antes de revocación, prueba 429/503 sin revocar; identity_bootstrap verifica bucket HMAC de sesión en el store local. Se corrigió una aserción de botón deshabilitado en prueba Chromium de grupos. Estas suites integrales quedan preparadas, no ejecutadas aquí.
