@@ -310,3 +310,6 @@ POST /guest-event-lab/{workspace}/{event}/leave: cuerpo vacío, origen exacto y 
 
 
 Inventario owner de credenciales implementado; [contrato y evidencia](13-contrato-publicacion.md). DT-005/006/040 abiertas.
+
+
+API owner de publicación, borrador y credenciales implementada; [contrato y evidencia](13-contrato-publicacion.md). Sin activación pública.

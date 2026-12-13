@@ -258,3 +258,8 @@ POST /guest-event-lab/{workspace}/{event}/leave: cuerpo vacío, origen exacto y 
 ## Inventario de credenciales
 
 Inventario de credenciales por propietario bajo lock y snapshot de publicación: máximo 5000, sin tokens/digests, estados PENDING, REDEEMED, CONSUMED, INACTIVE, EXPIRED y REVOKED. La posibilidad de emitir depende de live, privacidad y cupo; listar sigue permitido tras retirada. 38 comprobaciones guest_access (10 nuevas) PHP 8.4.24 E_ALL, PDO simulado y lint; no prueba SQL real. Retención, HTTP owner y panel pendientes.
+
+
+## API owner de laboratorio
+
+API owner de laboratorio /owner-publication-lab/{workspace}/{event}/{grants|draft|issue|revoke|publish|unpublish}. GET grants/draft devuelve snapshot privado y CSRF; POST JSON con Origin exacto, cookie de propietario, cabecera X-Celebritte-CSRF (acciones independientes para grants, draft y publicación), cuota OrganizerThrottle compartida. Draft recibe JSON crudo hasta 2 MiB y X-Celebritte-Draft-Version decimal; GET devuelve proyecto como objeto. Mutaciones restantes JSON compacto con claves exactas en orden: issue {invitationId,ttl}, revoke {id}, publish {revisionId,draftVersion,policyVersion,visibility,indexOptIn}, unpublish {policyVersion}; versiones como cadenas. 200 resultado, 404 denegado, 409 conflicto/límite/derecho requerido, errores sin secretos. No-store/noindex. 48 comprobaciones PHP 8.4.24 E_ALL con backend simulado, CSRF/cuota reales, lint; falta UI, ensamblaje DB y aceptación real. Entrada pública intacta.

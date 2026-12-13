@@ -1,5 +1,7 @@
 # Changelog
 
+- API owner de borradores, publicación y credenciales con CSRF separado; ver docs/13.
+
 - Inventario privado de credenciales de invitados; ver docs/13.
 
 ## v0.62.0 — cierre de sesión de invitado y runtime
