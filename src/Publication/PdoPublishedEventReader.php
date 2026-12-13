@@ -6,6 +6,8 @@ use Celebritte\Billing\PriceQuote;
 use Celebritte\Sharing\{ShareMetadata,PublicEventUrl};
 use Celebritte\Studio\StudioProjectValidator;
 
+require_once __DIR__.'/PdoPublishedRevision.php';
+
 interface PublicEventBackend
 {
     public function readPublicBySlug(string $profile,string $slug): ?array;
@@ -68,12 +70,7 @@ final class PdoPublishedEventReader implements PublicEventBackend
     }
     private function projectWithin(string $workspace,string $event,array $s): array
     {
-        // Only the authorized immutable published pointer, never the current private draft.
-        $stmt=$this->pdo->prepare('SELECT r.payload_hash,CASE WHEN OCTET_LENGTH(r.payload_json)<=2097152 THEN r.payload_json ELSE NULL END AS payload_json FROM event_publications p JOIN event_revisions r ON r.workspace_id=p.workspace_id AND r.event_id=p.event_id AND r.id=p.revision_id WHERE p.workspace_id=? AND p.event_id=? AND p.revision_id=?');
-        if (!$stmt->execute([hex2bin($workspace),hex2bin($event),hex2bin($s['revisionId'])])) throw new \RuntimeException('Published revision unavailable');
-        $row=$stmt->fetch(\PDO::FETCH_ASSOC);
-        if ($row===false || !is_string($row['payload_json']) || !is_string($row['payload_hash']) || !hash_equals($row['payload_hash'],hash('sha256',$row['payload_json'],true))) throw new \RuntimeException('Invalid published revision');
-        return $this->validator->publishedProjection($row['payload_json']);
+        return PdoPublishedRevision::read($this->pdo,$this->validator,$workspace,$event,$s['revisionId'])['project'];
     }
     private function finish(?array $value): ?array
     { if (!$this->pdo->commit()) throw new \RuntimeException('Commit unconfirmed');return $value; }

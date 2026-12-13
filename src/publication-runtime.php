@@ -7,7 +7,7 @@ foreach ([
     'Billing/PriceQuote.php','Billing/PaymentReconciliation.php',
     'Billing/PdoPublicationEntitlements.php','Event/NotificationIntent.php','Event/PdoGuestRsvp.php','Event/GuestInbox.php','Event/PdoGuestInbox.php','Event/EventSchedule.php','Event/Wishlist.php','Event/PdoGuestDetails.php',
     'Studio/StudioProjectValidator.php','Studio/PdoStudioDraftStore.php',
-    'Publication/Policy.php','Publication/PdoPublicationSnapshot.php','Publication/PdoEventPublication.php',
+    'Publication/Policy.php','Publication/PdoPublicationSnapshot.php','Publication/PdoPublishedRevision.php','Publication/PdoEventPublication.php',
     'Publication/PdoGuestAccess.php','Sharing/ShareMetadata.php','Sharing/InvitationCard.php','Sharing/LocalQrEncoder.php','Sharing/PublicCardDocument.php','Sharing/PublicSitemap.php','Publication/PdoPublicSitemap.php','Publication/PublicEventHtml.php','Publication/PdoPublishedEventReader.php','Http/GuestEventRouter.php','Http/PublicEventRouter.php','Http/OwnerPublicationRouter.php',
     'Infrastructure/PublicationLabBootstrap.php','Http/PublicationLabEntry.php',
 ] as $publicationDeclaration) require_once __DIR__.'/'.$publicationDeclaration;
