@@ -25,6 +25,14 @@ with sync_playwright() as p:
         rows.nth(1).check()
         page.click("#layersGroup")
         assert page.evaluate("()=>state.layerGroups[state.style][0].ids.length")==2
+        page.get_by_label("Nombre de group-1",exact=True).fill("Rosas y luz")
+        page.get_by_role("button",name="Renombrar group-1",exact=True).click()
+        assert page.evaluate("()=>state.layerGroups[state.style][0].name")=="Rosas y luz"
+        page.get_by_role("button",name="Renombrar group-1",exact=True).is_disabled()
+        page.get_by_label("Nombre de group-1",exact=True).fill("Grupo 1")
+        page.get_by_role("button",name="Renombrar group-1",exact=True).click()
+        assert page.evaluate("()=>state.layerGroups[state.style][0].name")=="Grupo 1"
+
         page.click("#layersClear")
         page.get_by_role("button",name="Seleccionar Grupo 1",exact=True).click()
         assert page.evaluate("()=>canvasLayerSelection.size")==2

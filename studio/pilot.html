@@ -758,6 +758,8 @@ function projectRecord(value,keys,exact=true){
  const found=Object.keys(value);if(found.some(k=>!keys.includes(k))||(exact&&found.length!==keys.length))projectFail();return value;
 }
 function projectText(value,max){if(typeof value!=='string'||value.length>max||value.includes('\0'))projectFail();return value;}
+// Saved group labels are plain text, compatible with the original generated v1 names.
+function validGroupName(value){return typeof value==='string'&&value.length>=1&&value.length<=48&&value.trim()===value&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069\ud800-\udfff]/u.test(value)}
 function projectNumber(value,min,max,integer=true){if(typeof value!=='number'||!Number.isFinite(value)||(integer&&!Number.isInteger(value))||value<min||value>max)projectFail();return value;}
 function projectChoice(value,choices){if(!choices.includes(value))projectFail();return value;}
 function projectColor(value){if(typeof value!=='string'||value.length!==7||!/^#[0-9a-f]{6}$/i.test(value))projectFail();return value.toUpperCase();}
@@ -811,7 +813,7 @@ function validateProject(raw){
   for(const c of copies){projectRecord(c,['id','source']);if(typeof c.source!=='string'||!originals.has(c.source)||typeof c.id!=='string'||!c.id.startsWith(c.source+'-copy-')||!/^([1-9][0-9]?)$(?![\s\S])/.test(c.id.slice(c.source.length+6))||Number(c.id.slice(c.source.length+6))>COPY_LIMIT||all.has(c.id))projectFail();all.add(c.id);}
   const locks=Object.hasOwn(raw.layerLocks,style)?raw.layerLocks[style]:[];if(!Array.isArray(locks)||locks.length>all.size||new Set(locks).size!==locks.length||locks.some(id=>!all.has(id)))projectFail();
   const groups=Object.hasOwn(raw.layerGroups,style)?raw.layerGroups[style]:[];if(!Array.isArray(groups)||groups.length>27)projectFail();const gids=new Set(),members=new Set();
-  for(const g of groups){projectRecord(g,['id','name','ids']);if(typeof g.id!=='string'||!/^group-[1-9][0-9]?$(?![\s\S])/.test(g.id)||Number(g.id.slice(6))>27||g.name!=='Grupo '+g.id.slice(6)||gids.has(g.id)||!Array.isArray(g.ids)||g.ids.length<2||g.ids.length>all.size)projectFail();gids.add(g.id);for(const id of g.ids){if(!all.has(id)||members.has(id))projectFail();members.add(id);}}
+  for(const g of groups){projectRecord(g,['id','name','ids']);if(typeof g.id!=='string'||!/^group-[1-9][0-9]?$(?![\s\S])/.test(g.id)||Number(g.id.slice(6))>27||!validGroupName(g.name)||gids.has(g.id)||!Array.isArray(g.ids)||g.ids.length<2||g.ids.length>all.size)projectFail();gids.add(g.id);for(const id of g.ids){if(!all.has(id)||members.has(id))projectFail();members.add(id);}}
   allowed.set(style,all);
  }
  for(const [key,defaults,bounds,ids] of [['botanicalObjects',objectDefaults,objectBounds,allowed.get('botanical')],['plateObjects',plateObjectDefaults,plateObjectBounds,new Set([...allowed].filter(([k])=>k!=='botanical').flatMap(([,v])=>[...v]))]]){
@@ -1257,6 +1259,15 @@ function editSavedGroup(groupId,operation){
  change(s=>{s.layerGroups={...s.layerGroups,[s.style]:next};},true);
  by('status').textContent=next.some(g=>g.id===groupId)?'Miembros del grupo actualizados.':'Grupo disuelto. Sus objetos se conservaron.';
 }
+function renameSavedGroup(id,value){
+ const groups=state.layerGroups[state.style]||[],group=groups.find(g=>g.id===id);
+ const name=typeof value==='string'?value.trim():'';
+ if(!group||!validGroupName(name)){by('status').textContent='Ingresá un nombre válido de hasta 48 caracteres.';return false;}
+ if(group.name===name)return false;
+ cancelBotanicalGesture();cancelPlateGesture();
+ change(s=>{s.layerGroups={...s.layerGroups,[s.style]:groups.map(g=>g.id===id?{...g,name}:g)};},true);
+ by('status').textContent='Nombre del grupo actualizado.';return true;
+}
 function renderSavedGroups(objects){
  const list=by('layerGroupsList'),groups=state.layerGroups[state.style]||[];list.replaceChildren();
  const candidates=objects.filter(o=>!o.locked&&canvasLayerSelection.has(o.id)).map(o=>o.id);
@@ -1268,7 +1279,10 @@ function renderSavedGroups(objects){
   remove.onclick=()=>change(s=>{s.layerGroups={...s.layerGroups,[s.style]:groups.filter(g=>g.id!==group.id)};},true);
   const add=el('button','Añadir selección'),detach=el('button','Quitar selección');
   for(const [button,operation,label] of [[add,'add','Añadir selección a '],[detach,'remove','Quitar selección de ']]){button.type='button';button.setAttribute('aria-label',label+group.name);button.disabled=!planGroupMembership(groups,group.id,candidates,operation);button.onclick=()=>editSavedGroup(group.id,operation);}
-  row.append(select,add,detach,remove);list.append(row);
+  const label=el('label','Nombre de '+group.id),name=el('input'),save=el('button','Renombrar');name.type='text';name.maxLength=48;name.value=group.name;name.setAttribute('aria-label','Nombre de '+group.id);label.append(name);save.type='button';save.setAttribute('aria-label','Renombrar '+group.id);save.disabled=true;
+  name.oninput=()=>{save.disabled=!validGroupName(name.value.trim())||name.value.trim()===group.name;};
+  save.onclick=()=>renameSavedGroup(group.id,name.value);name.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!save.disabled)save.click();}};
+  row.append(select,add,detach,remove,label,save);list.append(row);
  }
  by('layersGroup').disabled=!makeLayerGroup(groups,candidates);
  by('layersLock').disabled=!candidates.length;

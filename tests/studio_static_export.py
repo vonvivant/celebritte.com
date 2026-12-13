@@ -18,6 +18,7 @@ with sync_playwright() as p:
         for card in (False,True):
             raw=page.evaluate("""async card=>{
                 showCard=card;botanicalCanvasMode=true;render();
+                const first=canvasVisibleObjects()[0];if(first){for(const o of canvasVisibleObjects().filter(o=>o.group.ownerSVGElement===first.group.ownerSVGElement).slice(0,2))canvasLayerSelection.add(o.id);updateCanvasNudge();}
                 const before=JSON.stringify(state),rev=projectRevision;
                 const blob=staticExportDocument(by('preview'),document.querySelector('head > style').textContent,card?'card':'site');
                 if(JSON.stringify(state)!==before||projectRevision!==rev)throw Error('mutated');
@@ -25,7 +26,7 @@ with sync_playwright() as p:
             }""",card)
             result=page.evaluate("""raw=>{const d=new DOMParser().parseFromString(raw,'text/html');return {
                 title:d.querySelector('h1').textContent,
-                blocked:d.querySelectorAll('script,button,input,form,iframe,object,embed,a,link,[data-art-object],[data-object-id],.canvas-layer-outline,.plate-selection,.botanical-selection,.canvas-magnetic-guides').length,
+                blocked:d.querySelectorAll('script,button,input,form,iframe,object,embed,a,link,[data-art-object],[data-object-id],.canvas-layer-outline,.plate-selection,.botanical-selection,.canvas-magnetic-guides,.canvas-group-handles,.canvas-group-handle').length,
                 photos:[...d.images].every(i=>i.getAttribute('src').startsWith('data:image/')),
                 csp:d.querySelector('meta[http-equiv="Content-Security-Policy"]').content,
                 motion:d.querySelector('article').classList.contains('motion-off')
