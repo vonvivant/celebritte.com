@@ -369,3 +369,8 @@ Agenda y wishlist dinámicas de invitado: GET /guest-event-lab/{workspace}/{even
 
 
 F2/F3: guardado directo, historial/restore y fotografías PNG implementados en laboratorio; aceptación de integración, cuotas/retención, QA visual, PHP 8.5 y MariaDB siguen pendientes. No se cierra ningún gate. Ver estado 70.
+
+
+## Recibo durable de preferencia y despacho
+
+Nuevo borrador 011, tabla inmutable con referencia única por merchant/entorno/preferencia y FK a la orden. Orquestador MercadoPagoDispatch usa claim confirmado, I/O separado, persistencia del recibo y relectura con sesión/derechos actuales. Si se pierde respuesta o commit, retorna RECONCILE sin crear otra preferencia; sólo se entrega URL de recibo persistido para orden PENDING y cotización vigente. Se conserva recibo aun si se revoca dueño o llega webhook antes del commit; no otorga derechos. Se preparó regresión de orquestación de diez casos, no ejecutada aún; SQL/cURL reales, inbox durable, recuperación de preferencia ambigua, configuración y HTTP/UI siguen pendientes. 011 es borrador, no se altera el ejecutor ni public/index.php. DT-007/020 abiertas.

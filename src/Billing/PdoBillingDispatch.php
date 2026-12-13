@@ -2,8 +2,13 @@
 declare(strict_types=1);
 namespace Celebritte\Billing;
 
+interface BillingDispatchClaim
+{
+    public function claim(string $digest,string $workspace,string $event,string $order): array;
+}
+
 /** Internal one-shot dispatch claim. No network I/O; a PENDING order requires reconciliation, never blind retry. */
-final class PdoBillingDispatch
+final class PdoBillingDispatch implements BillingDispatchClaim
 {
     public function __construct(private readonly \PDO $pdo,private readonly string $merchant,private readonly string $environment,private readonly string $market,private readonly string $currency)
     {

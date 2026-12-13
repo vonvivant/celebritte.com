@@ -53,9 +53,7 @@ final class MercadoPago
         $out=$this->transport->request('POST','/checkout/preferences',$body);
         if (($out['external_reference']??null)!==$id||self::numericId($out['collector_id']??null)!==$this->merchant||!is_string($out['id']??null)||!preg_match('/\A[A-Za-z0-9_-]{1,128}\z/D',$out['id'])) throw new \RuntimeException('Unconfirmed preference identity');
         $url=$out['init_point']??null;
-        if (!is_string($url)||strlen($url)>2048||preg_match('/[\x00-\x20\x7f\\\\]/',$url)) throw new \RuntimeException('Invalid checkout destination');
-        $u=parse_url($url);
-        if (!is_array($u)||($u['scheme']??null)!=='https'||!in_array($u['host']??null,['www.mercadopago.com.ar','www.mercadopago.com','sandbox.mercadopago.com','sandbox.mercadopago.com.ar'],true)||isset($u['user'])||isset($u['pass'])||isset($u['port'])||isset($u['fragment'])||!str_starts_with($u['path']??'','/checkout/')) throw new \RuntimeException('Invalid checkout destination');
+        $url=self::checkoutUrl($url);
         // Caller must durably record this before disclosing URL. No retry on ambiguity.
         return ['preferenceId'=>$out['id'],'orderId'=>$id,'checkoutUrl'=>$url];
     }
@@ -69,6 +67,13 @@ final class MercadoPago
         if (!is_string($p['date_last_updated']??null)||!preg_match('/\A[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})\z/D',$p['date_last_updated'])) throw new \RuntimeException('Invalid provider timestamp');
         $date=new \DateTimeImmutable($p['date_last_updated']);$warnings=\DateTimeImmutable::getLastErrors();if($warnings!==false&&($warnings['warning_count']||$warnings['error_count']))throw new \RuntimeException('Invalid provider timestamp');
         return new VerifiedPayment($paymentId,$p['external_reference'],$this->merchant,$this->environment,'ARS',$total,$refund,$status,$date->getTimestamp());
+    }
+    public static function checkoutUrl(mixed $url):string
+    {
+        if (!is_string($url)||strlen($url)>2048||preg_match('/[\x00-\x20\x7f\\\\]/',$url)) throw new \RuntimeException('Invalid checkout destination');
+        $u=parse_url($url);
+        if (!is_array($u)||($u['scheme']??null)!=='https'||!in_array($u['host']??null,['www.mercadopago.com.ar','www.mercadopago.com','sandbox.mercadopago.com','sandbox.mercadopago.com.ar'],true)||isset($u['user'])||isset($u['pass'])||isset($u['port'])||isset($u['fragment'])||!str_starts_with($u['path']??'','/checkout/')) throw new \RuntimeException('Invalid checkout destination');
+        return $url;
     }
     public static function numericId(mixed $v):string
     {if ((!is_string($v)&&!is_int($v))||!preg_match('/\A[1-9][0-9]{0,19}\z/D',(string)$v))throw new \InvalidArgumentException('Invalid provider numeric ID');return (string)$v;}
