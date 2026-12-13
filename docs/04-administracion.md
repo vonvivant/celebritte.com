@@ -291,3 +291,8 @@ El checkout de laboratorio y el grant usan selector de campaña compartido con l
 ### Cierre de verificación parcial admin/ofertas
 
 37 checks HTTP/mount en PHP 8.4.24 sobre copias verificadas de router, entry, SessionTransport y Credentials, con backend y cuotas dobles y clase de respuesta extraída. 18 checks del selector final con PDO doble, incluyendo reloj tras lock. Suites incorporadas al runner; falta ejecución del runtime completo y del motor real. Total de esta intervención: 163 comprobaciones nuevas aisladas (40 seguridad, 35 seed/cuotas, 33 términos, 18 selector, 37 HTTP), más 19 regresiones del webhook. No implica aceptación integral ni cierra DT.
+
+
+## Moderación administrativa y auditoría (laboratorio)
+
+Persistencia de listados cursor de usuarios/eventos sin contenido ni secretos; SUPPORT lectura de metadata mínima, SUPERADMIN mutaciones con step-up y CAS, SECURITY_AUDITOR índice de auditoría sin motivo ni JSON. Suspender retira publicaciones propias, elimina puntero público, revoca concesiones de invitado de esos eventos, sesiones y tokens de identidad en la misma transacción; reactivar no republica ni restaura credenciales. No modifica órdenes, derechos adquiridos ni borradores. Principales administrativos incluso deshabilitados se excluyen de moderación web. Borrador 016 agrega versión de moderación sin modificar 001. Pendientes rutas/panel, pruebas y aceptación de locks/carga SQL; sin cierre DT.
