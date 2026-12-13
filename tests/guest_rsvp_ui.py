@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 # Test the exact authored functions and generated control markup, without the unrelated art factory.
 client=(root/'studio/guest-client.js').read_text(encoding='utf-8')
-source=client[client.index('// Family RSVP is loaded on demand'):client.index('function status(message)')]
+source=client[client.index('// Family RSVP is loaded on demand'):client.index('// Inbox is a separate authorized')]
 html=(root/'studio/guest-view.html').read_text(encoding='utf-8')
 start=html.index('<fieldset id="rsvp-panel"')
 fieldset=html[start:html.index('</fieldset>',start)+len('</fieldset>')]
@@ -16,7 +16,7 @@ let state={},showCard=false,busy=false,epoch=0;
 const fake={calls:[],status:'pending',confirmed:0,capacity:4,version:'9007199254740993',postStatus:200,getStatus:200,deferred:false,release:null};
 function projectRecord(o,keys){if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).length!==keys.length||Object.keys(o).some(k=>!keys.includes(k)))throw Error('invalid');}
 function status(s){by('status').textContent=s;}
-function controls(){rsvpControls();}
+function controls(){rsvpControls();}function clearInbox(){}
 function clearView(){clearRsvp();state=null;by('preview').hidden=true;}
 async function read(ticket){if(ticket===epoch)status('La invitación no está disponible o requiere un código.');}
 async function request(suffix,options={}){

@@ -13,7 +13,7 @@ function guestState(project){
  return validateProject(model).state;
 }
 function render(){
- clearRsvp();const p=by('preview');if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}
+ clearRsvp();clearInbox(true);const p=by('preview');if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}
  p.className='page '+state.style+' density-'+state.density+' motion-'+state.motion;p.replaceChildren();
  for(const [k,v] of Object.entries({bg:state.bg,ink:state.ink,accent:state.accent,paper:state.paper,head:Object.hasOwn(fonts,state.font)?fonts[state.font]:fonts.serif,body:Object.hasOwn(fonts,state.bodyFont)?fonts[state.bodyFont]:fonts.sans,space:state.space+'px',radius:state.radius+'px'}))p.style.setProperty('--'+k,v);
  if(showCard){p.append(cardPreview());applyTypography(p);return;}
@@ -21,7 +21,7 @@ function render(){
  if(state.ornament==='on'&&state.style==='floral'){const art=ornament(state.style),mirror=art.cloneNode(true);mirror.classList.add('mirror');hero.append(art,mirror);}
  if(state.ornament==='on'&&state.density==='advanced'&&state.style!=='botanical')hero.append(detailLayer(state.style));
  const mark=el('span',state.mark);mark.className='mark';mark.setAttribute('aria-hidden','true');const eyebrow=el('span',state.kicker);eyebrow.className='eyebrow';appendInvitationPlate(hero);hero.append(mark,eyebrow,el('h1',state.title),el('p',state.intro),el('p',state.date+' · '+state.place));p.append(hero);
- const sections=el('div');sections.className='sections';let rsvpAdded=false;for(const block of state.blocks){const s=el('section');s.className='section';s.dataset.type=block.type;s.append(el('h2',block.title),el('p',block.body));if(block.type==='rsvp'&&!rsvpAdded){rsvpAdded=true;const button=el('button','Consultar asistencia');button.type='button';button.className='demo guest-rsvp-trigger';button.setAttribute('aria-controls','rsvp-panel');button.onclick=()=>rsvpAction();s.append(button);}sections.append(s);}
+ const sections=el('div');sections.className='sections';let rsvpAdded=false,inboxAdded=false;for(const block of state.blocks){const s=el('section');s.className='section';s.dataset.type=block.type;s.append(el('h2',block.title),el('p',block.body));if(block.type==='rsvp'&&!rsvpAdded){rsvpAdded=true;const button=el('button','Consultar asistencia');button.type='button';button.className='demo guest-rsvp-trigger';button.setAttribute('aria-controls','rsvp-panel');button.onclick=()=>rsvpAction();s.append(button);}if(block.type==='wishes'&&!inboxAdded){inboxAdded=true;const button=el('button','Mensajes y buenos deseos');button.type='button';button.className='demo guest-inbox-trigger';button.setAttribute('aria-controls','inbox-panel');button.onclick=()=>inboxAction();s.append(button);}sections.append(s);}
  p.append(sections,el('footer','Celebritte · Invitación'));applyTypography(p);watchSections(sections);
 }
 const path=/^\/guest-view-lab\/([0-9a-f]{32})\/([0-9a-f]{32})$/.exec(document.body.dataset.labPath||'');
@@ -59,7 +59,7 @@ async function rsvpAction(save=false){
   if(previous.version==='999999999999999999'||!['pending','confirmed','declined'].includes(selected)||(selected==='confirmed'&&(confirmed<1||confirmed>previous.capacity))){status('Revisá el cupo de tu invitación.');return;}
   payload={version:previous.version,status:selected,confirmed};
  }
- busy=true;const ticket=epoch;clearRsvp();controls();status('Consultando asistencia…');
+ busy=true;const ticket=epoch;clearInbox(true);clearRsvp();controls();status('Consultando asistencia…');
  try{
   let message='';if(save){
    const response=await request('/rsvp',{method:'POST',headers:{'Content-Type':'application/json','X-Celebritte-CSRF':previous.csrf},body:JSON.stringify(payload)});
@@ -75,9 +75,68 @@ async function rsvpAction(save=false){
  }catch{if(ticket===epoch){clearRsvp();status('No se pudo confirmar la asistencia. Consultá el estado antes de reintentar.');}}
  finally{if(ticket===epoch){busy=false;controls();if(rsvp){by('rsvp-panel').scrollIntoView({block:'nearest'});by('rsvp-status').focus();}}}
 }
+// Inbox is a separate authorized, paginated view; pending request identity lives only in this tab.
+let inbox=null,pendingInbox=null;
+function clearInbox(keepPending=false){
+ inbox=null;if(!keepPending)pendingInbox=null;by('inbox-panel').hidden=true;by('inbox-send-panel').hidden=true;by('wish-list').replaceChildren();by('wish-page').textContent='';by('inbox-pending').textContent='';by('inbox-kind').value='message';by('inbox-body').value='';
+}
+function inboxSnapshot(raw,page){
+ projectRecord(raw,['canSend','wishes','page','hasMore','csrf']);
+ if(typeof raw.canSend!=='boolean'||raw.page!==page||typeof raw.hasMore!=='boolean'||!Array.isArray(raw.wishes)||raw.wishes.length>100||(page===9&&raw.hasMore)||(raw.canSend?(typeof raw.csrf!=='string'||!/^[1-9][0-9]{0,18}\.[0-9a-f]{64}$/.test(raw.csrf)):raw.csrf!==null))throw Error('Invalid inbox snapshot');
+ for(const row of raw.wishes){projectRecord(row,['body','createdAt']);if(typeof row.body!=='string'||new TextEncoder().encode(row.body).length>4000||!Number.isSafeInteger(row.createdAt)||row.createdAt<1||row.createdAt>253402300799)throw Error('Invalid wish');}
+ return raw;
+}
+function inboxControls(){
+ by('inbox-panel').disabled=busy||!inbox;by('inbox-prev').disabled=!inbox||inbox.page===0;by('inbox-next').disabled=!inbox?.hasMore;
+ by('inbox-kind').disabled=!!pendingInbox;by('inbox-body').disabled=!!pendingInbox;by('inbox-discard').hidden=!pendingInbox;by('inbox-send').textContent=pendingInbox?'Reintentar el mismo envío':'Enviar';by('inbox-send').disabled=!inbox?.canSend;
+ for(const button of by('preview').querySelectorAll('.guest-inbox-trigger'))button.disabled=busy;
+}
+function renderInbox(){
+ const target=by('wish-list');target.replaceChildren();
+ for(const row of inbox.wishes){const article=el('article');article.className='guest-wish';article.append(el('p',row.body));target.append(article);}
+ if(!inbox.wishes.length)target.append(el('p','No hay deseos publicados en esta página.'));
+ by('wish-page').textContent='Página '+(inbox.page+1);by('inbox-send-panel').hidden=!inbox.canSend;
+ if(!inbox.canSend){pendingInbox=null;by('inbox-body').value='';}
+ if(pendingInbox){by('inbox-kind').value=pendingInbox.kind;by('inbox-body').value=pendingInbox.body;}
+ by('inbox-pending').textContent=pendingInbox?'El envío anterior no quedó confirmado. Reintentá con el mismo identificador para evitar duplicados.':'';by('inbox-panel').hidden=false;
+}
+async function loadInbox(ticket,page){
+ inbox=null;by('wish-list').replaceChildren();by('wish-page').textContent='';
+ const response=await request('/inbox'+(page?'/page/'+page:''));if(ticket!==epoch)return false;
+ if(response.status===404){clearInbox();return false;}
+ if(!response.ok)throw Error('Inbox unavailable');
+ const data=await response.json();if(ticket!==epoch)return false;inbox=inboxSnapshot(data,page);renderInbox();return true;
+}
+function validInboxText(value){return typeof value==='string'&&value.trim()!==''&&new TextEncoder().encode(value).length<=4000&&!/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value);}
+function requestId(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');}
+async function inboxAction(op='read',page=0){
+ if(busy||!endpoint||!state||showCard||!Number.isInteger(page)||page<0||page>9||(op==='send'&&!inbox?.canSend))return;
+ if(op==='send'&&!pendingInbox){const kind=by('inbox-kind').value,body=by('inbox-body').value;if(!['message','wish'].includes(kind)||!validInboxText(body)){status('Escribí un texto de hasta 4000 bytes.');return;}pendingInbox={requestId:requestId(),kind,body};}
+ const previous=inbox;busy=true;const ticket=epoch;clearRsvp();by('inbox-panel').hidden=true;by('wish-list').replaceChildren();by('wish-page').textContent='';controls();status('Consultando mensajes…');let confirmed=false;
+ try{
+  let message='';if(op==='send'){
+   // Always refresh authorization before an explicit retry, but never repeat a POST automatically.
+   if(!await loadInbox(ticket,previous.page)){if(ticket===epoch){clearView();await read(ticket);}return;}
+   if(ticket!==epoch)return;if(!inbox.canSend||!pendingInbox){status('El envío ya no está habilitado.');return;}
+   const response=await request('/inbox',{method:'POST',headers:{'Content-Type':'application/json','X-Celebritte-CSRF':inbox.csrf},body:JSON.stringify(pendingInbox)});
+   if(ticket!==epoch)return;
+   if(response.status===404){clearView();await read(ticket);return;}
+   if(response.status===409)message='Se alcanzó un límite o existe un conflicto. No se creó un nuevo envío confirmado.';
+   else if(response.ok){const result=await response.json();if(ticket!==epoch)return;if(!['SUBMITTED','ALREADY_SUBMITTED'].includes(result.result))throw Error('Unexpected inbox result');confirmed=true;pendingInbox=null;by('inbox-body').value='';message='Mensaje recibido. Los deseos requieren aprobación para aparecer.';}
+   else throw Error('Inbox not confirmed');
+  }
+  if(!await loadInbox(ticket,page)){if(ticket===epoch){clearView();await read(ticket);}return;}
+  if(ticket===epoch)status(message);
+ }catch{if(ticket===epoch){if(inbox)renderInbox();else clearInbox(true);status(confirmed?'El envío fue confirmado, pero no se pudo recargar la lista.':'No se pudo confirmar la operación. Consultá el estado o reintentá el mismo envío.');}}
+ finally{if(ticket===epoch){busy=false;controls();if(inbox&&!by('inbox-panel').hidden)by('inbox-panel').scrollIntoView({block:'nearest'});}}
+}
+function discardInbox(){
+ if(!pendingInbox||busy)return;if(!confirm('El envío podría haber sido recibido. ¿Descartar este intento?'))return;
+ pendingInbox=null;by('inbox-body').value='';if(inbox)renderInbox();controls();status('Intento descartado.');
+}
 function status(message){by('status').textContent=message;}
-function clearView(){clearRsvp();if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}state=null;showCard=true;by('preview').replaceChildren();by('guest-content').hidden=true;by('access').hidden=false;by('token').value='';}
-function controls(){for(const id of ['redeem','reload','card','refresh','leave'])by(id).disabled=!endpoint||busy;by('token').disabled=!endpoint||busy;rsvpControls();}
+function clearView(){clearInbox();clearRsvp();if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}state=null;showCard=true;by('preview').replaceChildren();by('guest-content').hidden=true;by('access').hidden=false;by('token').value='';}
+function controls(){for(const id of ['redeem','reload','card','refresh','leave'])by(id).disabled=!endpoint||busy;by('token').disabled=!endpoint||busy;rsvpControls();inboxControls();}
 async function request(suffix='',options={}){return fetch(endpoint+suffix,{credentials:'same-origin',cache:'no-store',redirect:'error',...options});}
 async function read(ticket){
  const r=await request();if(ticket!==epoch)return;
@@ -88,6 +147,7 @@ async function read(ticket){
 }
 async function action(op){
  if(busy||!endpoint)return;
+ if(pendingInbox&&!confirm('Hay un envío incierto. Si continuás, se perderá el identificador de reintento de esta pestaña. ¿Continuar?'))return;
  let code='';if(op==='redeem'){code=by('token').value;if(!/^[0-9a-f]{64}$/.test(code)){by('token').value='';status('Revisá el código de acceso.');return;}}
  busy=true;const ticket=epoch;clearView();controls();status('Consultando…');
  try{
@@ -98,6 +158,7 @@ async function action(op){
  finally{code='';if(ticket===epoch){busy=false;controls();}}
 }
 function initGuest(){
+ by('inbox-send').onclick=()=>inboxAction('send',inbox.page);by('inbox-prev').onclick=()=>inboxAction('read',inbox.page-1);by('inbox-next').onclick=()=>inboxAction('read',inbox.page+1);by('inbox-close').onclick=()=>clearInbox(true);by('inbox-discard').onclick=discardInbox;
  by('rsvp-status').onchange=rsvpControls;by('rsvp-save').onclick=()=>rsvpAction(true);by('rsvp-cancel').onclick=clearRsvp;
  by('redeem').onclick=()=>action('redeem');by('reload').onclick=()=>action('read');by('refresh').onclick=()=>action('read');by('leave').onclick=()=>action('leave');by('card').onclick=()=>{if(state){showCard=true;render();}};
  window.addEventListener('pagehide',()=>{epoch++;busy=false;clearView();controls();});window.addEventListener('pageshow',e=>{if(e.persisted&&endpoint)action('read');});

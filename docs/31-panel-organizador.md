@@ -277,3 +277,6 @@ Almacén de mensajes y deseos invitados con dedupe, moderación y outbox disponi
 
 
 Bandeja invitada integrada con API paginada y CSRF específico; ver [13](13-contrato-publicacion.md).
+
+
+Micrositio invitado integra mensajes y deseos con moderación, paginación y reintento idempotente en memoria; [contrato y evidencia](13-contrato-publicacion.md).

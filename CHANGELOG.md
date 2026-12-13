@@ -1,5 +1,7 @@
 # Changelog
 
+- Formularios invitados de mensajes y deseos con reintento idempotente y paginación.
+
 - API paginada de deseos aprobados y envío idempotente de mensajes con CSRF separado.
 
 - Bandeja invitada con deduplicación por credencial/solicitud y aviso transaccional.

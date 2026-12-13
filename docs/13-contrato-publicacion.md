@@ -306,3 +306,8 @@ PdoGuestInbox: lectura de evento live autorizado; sólo deseos aprobados/no arch
 ### API paginada de bandeja invitada
 
 GET /guest-event-lab/{workspace}/{event}/inbox (página 0) o /inbox/page/{1–9}; hasta 100 deseos aprobados, `page` y `hasMore`, `canSend`, CSRF sólo para sesión habilitada. Paginación por offset sobre orden estable created_at DESC/id DESC; cambios de moderación entre páginas pueden desplazar resultados. POST /inbox con JSON compacto UTF-8 {requestId,kind,body} y X-Celebritte-CSRF específico (no sirve para RSVP), cuota, límite 25 KB de transporte y 4000 bytes de texto. 200 SUBMITTED/ALREADY_SUBMITTED, 409 conflicto/límite, 404 denegado. 26 checks almacén y 37 checks HTTP PHP 8.4.24 E_ALL, regresiones de publicación aprobadas, sin DB/HTTPS real. Falta UI y retención.
+
+
+### Formulario de mensajes y deseos
+
+El primer bloque wishes permite consultar deseos aprobados y enviar texto cuando el servidor autoriza. Paginación 0–9, sin HTML activo ni IDs de remitente. Reintento explícito conserva requestId y cuerpo en memoria de pestaña; no hay reenvío automático. Ante recarga fallida se retiran deseos anteriores; al cerrar o salir se descarta el snapshot. Cambio de pantalla dentro de tarjeta/micrositio conserva intento incierto, recarga del documento o cierre lo pierde: no se garantiza dedupe entre pestañas o después de perder ese ID. 1056 checks estructurales V8, Chromium aislado a 320 px de RSVP y bandeja con API simulada aprobados; falta QA de vista completa y DB/HTTPS real.
