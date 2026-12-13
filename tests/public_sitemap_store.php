@@ -4,7 +4,9 @@ require __DIR__.'/../src/Identity/ProfileSlug.php';
 foreach(['PriceQuote','PaymentReconciliation','PdoPublicationEntitlements'] as $file) require __DIR__.'/../src/Billing/'.$file.'.php';
 foreach(['Policy','PdoPublicationSnapshot','PdoPublicSitemap'] as $file) require __DIR__.'/../src/Publication/'.$file.'.php';
 require __DIR__.'/../src/Sharing/PublicSitemap.php';
-use Celebritte\Publication\PdoPublicSitemap;
+require __DIR__.'/../src/Studio/StudioProjectValidator.php';
+use Celebritte\Publication\{PdoPublicSitemap,PdoPublishedRevision};
+use Celebritte\Studio\StudioProjectValidator;
 set_error_handler(static function(int $severity,string $message):never{throw new ErrorException($message,0,$severity);});
 final class SitemapStatement extends PDOStatement {
     public function __construct(private mixed $value,private array $params=[]){}
@@ -35,18 +37,30 @@ $list=[["e.lifecycle='PUBLISHED'","e.visibility='PUBLIC'",'e.index_opt_in=1',"m.
 $row=['lifecycle'=>'PUBLISHED','visibility'=>'PUBLIC','index_opt_in'=>'1','policy_version'=>'1','revision_id'=>$r];
 $event=[['FROM events e',"m.role='OWNER'",'u.email_verified_at IS NOT NULL','LEFT JOIN event_publications'],$row,[$wb,$eb]];
 $clock=[['UNIX_TIMESTAMP()'],$now,[]];$rights=[['MAX(r.expires_at)','o.workspace_id=r.workspace_id','r.revoked_at IS NULL','r.granted_at<=?','r.expires_at>?',"o.state='APPROVED'","o.state='FREE_GRANTED'"],(string)($now+300),[$wb,$eb,'merchant','production',$now,$now]];
-$invoke=fn(SitemapPdo $db,bool $allow=true,string $environment='production')=>(new PdoPublicSitemap($db,'merchant',$environment,$allow))->render();
+$raw=file_get_contents(__DIR__.'/fixtures/studio-server-sample.json');$validator=new StudioProjectValidator(json_decode($raw,true,32,JSON_THROW_ON_ERROR)['manifest']);
+$project=json_decode($raw,false,32,JSON_THROW_ON_ERROR)->projects[0];
+$json=$validator->validate(json_encode($project,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE));
+$payload=[['FROM event_publications p JOIN event_revisions','p.revision_id=?','r.schema_version=1','OCTET_LENGTH(r.payload_json)<=2097152'],['payload_hash'=>hash('sha256',$json,true),'payload_json'=>$json],[$wb,$eb,hex2bin($r)]];
+$invoke=fn(SitemapPdo $db,bool $allow=true,string $environment='production')=>(new PdoPublicSitemap($db,'merchant',$environment,$allow,$validator))->render();
 $empty=\Celebritte\Sharing\PublicSitemap::render([]);
 foreach([[false,'production'],[false,'sandbox'],[true,'sandbox']] as [$allow,$env]){$db=new SitemapPdo([]);ck($invoke($db,$allow,$env)===$empty&&$db->log===[]);}
-$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$clock]);$xml=$invoke($db);ck(str_contains($xml,'<loc>https://celebritte.com/valentina/boda</loc>')&&!str_contains($xml,$w)&&!str_contains($xml,$e));ck(!$db->steps&&!$db->active&&end($db->log)==='commit');
+$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$payload,$clock]);$xml=$invoke($db);ck(str_contains($xml,'<loc>https://celebritte.com/valentina/boda</loc>')&&!str_contains($xml,$w)&&!str_contains($xml,$e));ck(!$db->steps&&!$db->active&&end($db->log)==='commit');
 foreach(['visibility'=>'PRIVATE','lifecycle'=>'DRAFT','index_opt_in'=>'0','revision_id'=>null] as $key=>$value){$bad=$event;$bad[1][$key]=$value;$db=new SitemapPdo([$auto,$isolation,$list,$bad,$clock,$rights,$clock]);ck($invoke($db)===$empty&&!$db->steps&&end($db->log)==='commit');}
 $none=$rights;$none[1]=null;$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$none,$clock]);ck($invoke($db)===$empty&&!$db->steps);
 $gone=$event;$gone[1]=false;$db=new SitemapPdo([$auto,$isolation,$list,$gone,$clock]);ck($invoke($db)===$empty&&!$db->steps);
-$later=$clock;$later[1]=$now+300;$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$later]);ck($invoke($db)===$empty&&!$db->steps);
+$later=$clock;$later[1]=$now+300;$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$payload,$later]);ck($invoke($db)===$empty&&!$db->steps);
 $noCandidates=$list;$noCandidates[1]=[];$db=new SitemapPdo([$auto,$isolation,$noCandidates,$clock]);ck($invoke($db)===$empty&&!$db->steps);
 $overflow=$list;$overflow[1]=array_fill(0,501,$candidate);$db=new SitemapPdo([$auto,$isolation,$overflow]);failed($db,fn()=>$invoke($db));
-$bad=$list;$bad[1][0]['profile_slug']='admin';$db=new SitemapPdo([$auto,$isolation,$bad,$event,$clock,$rights,$clock]);failed($db,fn()=>$invoke($db));
-$bad=$clock;$bad[1]='invalid';$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$bad]);failed($db,fn()=>$invoke($db));
-$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$clock],false);failed($db,fn()=>$invoke($db));
+$bad=$list;$bad[1][0]['profile_slug']='admin';$db=new SitemapPdo([$auto,$isolation,$bad,$event,$clock,$rights,$payload,$clock]);failed($db,fn()=>$invoke($db));
+$bad=$clock;$bad[1]='invalid';$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$payload,$bad]);failed($db,fn()=>$invoke($db));
+$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$payload,$clock],false);failed($db,fn()=>$invoke($db));
 $db=new SitemapPdo([]);$db->active=true;try{$invoke($db);ck(false);}catch(LogicException){ck($db->active&&$db->log===[]);}
-echo "$n public sitemap store checks passed (PDO double)\n";
+$badHash=$payload;$badHash[1]['payload_hash']=str_repeat('x',32);
+$badJson=$payload;$badJson[1]=['payload_hash'=>hash('sha256','{}',true),'payload_json'=>'{}'];
+$missing=$payload;$missing[1]=false;$tooLarge=$payload;$tooLarge[1]['payload_json']=null;
+foreach([$badHash,$badJson,$missing,$tooLarge] as $invalid){$db=new SitemapPdo([$auto,$isolation,$list,$event,$clock,$rights,$invalid]);failed($db,fn()=>$invoke($db));}
+$db=new SitemapPdo([]);try{PdoPublishedRevision::read($db,$validator,$w,$e,$r);ck(false);}catch(LogicException){ck($db->log===[]);}
+$short=$payload;$short[0][3]='OCTET_LENGTH(r.payload_json)<=1';$db=new SitemapPdo([$short]);$db->active=true;
+try{PdoPublishedRevision::read($db,$validator,$w,$e,$r,1);ck(false);}catch(RuntimeException){ck(!$db->steps&&$db->active);}
+$db=new SitemapPdo([$payload]);$db->active=true;$result=PdoPublishedRevision::read($db,$validator,$w,$e,$r);ck($result['bytes']===strlen($json)&&$result['project']===$validator->publishedProjection($json)&&!$db->steps&&$db->active);
+echo "$n public sitemap store checks passed (PDO double; real Studio validator)\n";
