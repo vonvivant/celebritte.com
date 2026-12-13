@@ -3,12 +3,12 @@ declare(strict_types=1);
 require __DIR__.'/../src/admin-runtime.php';
 use Celebritte\Admin\{AdminCoupon,AdminFreeCampaign,AdminThrottle,AdminThrottled};
 use Celebritte\Billing\PriceVersion;
-use Celebritte\Http\{AdminLabBackend,AdminLabRouter,AdminLabEntry,GuestEventResponse};
+use Celebritte\Http\{AdminLabBackend,AdminModerationBackend,AdminLabRouter,AdminLabEntry,GuestEventResponse};
 use Celebritte\Security\{RateLimitStore,SessionTransport};
 set_error_handler(static function(int $severity,string $message):never{throw new ErrorException($message,0,$severity);});
 final class AdminHttpQuota implements RateLimitStore{public bool $allow=true;public function consume(array $rules):bool{return $this->allow;}}
-final class AdminHttpFixture implements AdminLabBackend{
- public array $calls=[];public bool $deny=false,$throttle=false;public string $outcome='SAVED';
+final class AdminHttpFixture implements AdminLabBackend,AdminModerationBackend{
+ public array $calls=[];public bool $deny=false,$throttle=false,$canWrite=true;public string $outcome='SAVED';
  public function elevate(string $base,string $password,string $code,string $peer):?array{$this->calls[]=['elevate',$base,$password,$code,$peer];if($this->throttle)throw new AdminThrottled();return $this->deny?null:['token'=>str_repeat('b',64),'expiresAt'=>1800000900,'role'=>'FINANCE'];}
  public function revoke(string $admin,string $base):void{$this->calls[]=['logout',$admin,$base];}
  public function prices(string $admin,string $base,?string $after):?array{$this->calls[]=['prices',$admin,$base,$after];return $this->deny?null:['prices'=>[],'next'=>null];}
@@ -19,6 +19,11 @@ final class AdminHttpFixture implements AdminLabBackend{
  public function createCampaign(string $admin,string $base,AdminFreeCampaign $campaign,string $reason):array{$this->calls[]=['campaign',$admin,$base,$campaign->id,$campaign->price,$campaign->maxPerWorkspace,$reason];return ['result'=>'CREATED','id'=>$campaign->id,'version'=>'1'];}
  public function offerAvailability(string $admin,string $base,string $kind,string $price,string $id,string $version,bool $expected,bool $enabled,string $reason):array{$this->calls[]=['offer',$admin,$base,$kind,$price,$id,$version,$expected,$enabled,$reason];return ['result'=>$this->outcome,'id'=>$id,'version'=>(string)((int)$version+1)];}
  public function globalFree(string $admin,string $base,string $version,bool $expected,bool $enabled,string $reason):array{$this->calls[]=['free',$admin,$base,$version,$expected,$enabled,$reason];return ['result'=>$this->outcome,'version'=>(string)((int)$version+1)];}
+ public function users(string $admin,string $base,?string $after):?array{$this->calls[]=['users',$admin,$base,$after];return $this->deny?null:['users'=>[],'next'=>null,'canWrite'=>$this->canWrite];}
+ public function events(string $admin,string $base,?string $after):?array{$this->calls[]=['events',$admin,$base,$after];return $this->deny?null:['events'=>[],'next'=>null,'canWrite'=>$this->canWrite];}
+ public function audit(string $admin,string $base,?string $after):?array{$this->calls[]=['audit',$admin,$base,$after];return $this->deny?null:['audit'=>[],'next'=>null];}
+ public function changeUser(string $admin,string $base,string $id,string $version,string $action,string $reason):array{$this->calls[]=['user',$admin,$base,$id,$version,$action,$reason];return ['result'=>$this->outcome,'id'=>$id,'version'=>(string)((int)$version+1)];}
+ public function withdrawEvent(string $admin,string $base,string $workspace,string $event,string $version,string $reason):array{$this->calls[]=['withdraw',$admin,$base,$workspace,$event,$version,$reason];return ['result'=>$this->outcome,'id'=>$event,'version'=>(string)((int)$version+1)];}
 }
 $n=0;function ck(bool $ok):void{global $n;if(!$ok)throw new RuntimeException('Assertion '.($n+1));++$n;}
 $now=1800000000;$id=str_repeat('1',32);$coupon=str_repeat('2',32);$user=str_repeat('a',64);$admin=str_repeat('b',64);$bd=hash('sha256',$user,true);$ad=hash('sha256',$admin,true);$baseCookie=SessionTransport::SESSION.'='.$user;$both=$baseCookie.'; '.SessionTransport::ADMIN.'='.$admin;
@@ -47,4 +52,13 @@ $q->allow=false;ck($get('prices')->status===429);ck($post('availability',$toggle
 $logoutCsrf=json_decode($get('challenge')->body(),true)['logoutCsrf'];$out=$post('logout',(object)[],$logoutCsrf);$headers=array_column($out->headers(),1,0);ck($out->status===204&&str_starts_with($headers['Set-Cookie'],SessionTransport::ADMIN.'=; Max-Age=0')&&end($b->calls)===['logout',$ad,$bd]);
 $factoryCalls=0;$factory=function()use(&$factoryCalls,$router){$factoryCalls++;return $router;};$entry=function(bool $enabled,array $s)use($factory,$now):GuestEventResponse{$fp=fopen('php://temp','w+b');try{return AdminLabEntry::dispatch($enabled,$s,$fp,$now,$factory,static fn($name)=>'<body data-admin-lab=""></body>');}finally{fclose($fp);}};
 ck($entry(false,$base)->status===503&&$factoryCalls===0);$panel=array_replace($base,['REQUEST_URI'=>'/admin-panel-lab']);$out=$entry(true,$panel);ck($out->status===200&&str_contains($out->body(),'data-admin-lab="enabled"')&&$factoryCalls===0);ck($entry(true,array_replace($panel,['HTTP_COOKIE'=>'']))->status===403&&$factoryCalls===0);ck($entry(true,array_replace($base,['REQUEST_URI'=>'/admin-lab/prices']))->status===403&&$factoryCalls===0);ck($entry(true,$base)->status===200&&$factoryCalls===1);
+$b->outcome='SAVED';$users=$get('users/'.$id);$mod=json_decode($users->body(),true)['csrf'];ck($users->status===200&&end($b->calls)===['users',$ad,$bd,$id]&&is_string($mod)&&$mod!==$priceCsrf&&$mod!==$offerCsrf);
+ck($get('events')->status===200&&end($b->calls)===['events',$ad,$bd,null]);ck(json_decode($get('audit/'.$id)->body(),true)['csrf']===null&&end($b->calls)===['audit',$ad,$bd,$id]);
+$b->canWrite=false;ck(json_decode($get('users')->body(),true)['csrf']===null);ck(json_decode($get('events')->body(),true)['csrf']===null);$b->canWrite=true;
+$change=['id'=>$id,'version'=>$version,'action'=>'suspend','reason'=>'Moderación de prueba'];$withdraw=['workspace'=>$coupon,'id'=>$id,'version'=>$version,'reason'=>'Retirada de prueba'];
+ck($post('user-change',$change,$mod)->status===200&&end($b->calls)===['user',$ad,$bd,$id,$version,'suspend','Moderación de prueba']);
+ck($post('event-withdraw',$withdraw,$mod)->status===200&&end($b->calls)===['withdraw',$ad,$bd,$coupon,$id,$version,'Retirada de prueba']);
+$before=count($b->calls);ck($post('user-change',$change,$priceCsrf)->status===403);ck($post('event-withdraw',$withdraw,$offerCsrf)->status===403);ck($post('user-change',array_replace($change,['action'=>'delete']),$mod)->status===400);ck($post('event-withdraw',array_replace($withdraw,['version'=>1]),$mod)->status===400);ck($post('user-change',array_replace($change,['reason'=>'ab']),$mod)->status===400);ck(count($b->calls)===$before);
+foreach(['PROTECTED'=>403,'CONFLICT'=>409,'INVALID_STATE'=>409,'NOT_FOUND'=>404] as $result=>$status){$b->outcome=$result;ck($post('user-change',$change,$mod)->status===$status);}
+$b->deny=true;ck($get('audit')->status===403);$b->deny=false;ck($entry(true,array_replace($base,['REQUEST_URI'=>'/admin-lab/users','HTTP_COOKIE'=>$both]))->status===200&&$factoryCalls===2);
 echo "$n admin HTTP and mount checks passed\n";
