@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Publication;
 
-use Celebritte\Sharing\ShareMetadata;
+use Celebritte\Sharing\{ShareMetadata,PublicEventUrl};
 use Celebritte\Studio\StudioPng;
 
 /** Accessible server-rendered public invitation; full authored vector art remains in the interactive view. */
@@ -38,8 +38,13 @@ final class PublicEventHtml
             $body.='<section><h2>'.$text($block,'title',120).'</h2><p>'.$text($block,'body',1200).'</p>'.$photo($images[$i],$labels[2]).'</section>';
         }
         $link='/guest-view-lab/'.$workspace.'/'.$event;
+        $exports='/public-event-lab'.substr(PublicEventUrl::validate($meta->url),strlen(PublicEventUrl::ORIGIN));
+        $exportLabels=match($locale){'en'=>['Digital card','Square card','Print card (landscape)','Print card (portrait)','Postcard','Download QR'],'pt'=>['Cartão digital','Cartão quadrado','Cartão impresso (horizontal)','Cartão impresso (vertical)','Cartão postal','Baixar QR'],default=>['Tarjeta digital','Tarjeta cuadrada','Tarjeta impresa (horizontal)','Tarjeta impresa (vertical)','Postal','Descargar QR']};
+        $nav='<nav aria-label="Celebritte">';
+        foreach (['card/digital-portrait','card/digital-square','card/print-landscape','card/print-portrait','card/print-postcard','qr.png'] as $i=>$path) $nav.='<p><a href="'.$e($exports.'/'.$path).'">'.$e($exportLabels[$i]).'</a></p>';
+        $nav.='</nav>';
         $css='*{box-sizing:border-box}body{margin:0;background:'.$color['bg'].';color:'.$color['ink'].';font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px}header,section{padding:clamp(20px,5vw,48px);margin:16px 0;background:'.$color['paper'].';border:1px solid '.$color['accent'].';border-radius:12px;overflow-wrap:anywhere}header{text-align:center}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:clamp(2rem,8vw,4rem)}p{white-space:pre-wrap}img{display:block;max-width:100%;height:auto;margin:20px auto;border-radius:8px}a{display:inline-block;padding:12px 20px;border:1px solid currentColor;border-radius:8px;color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.eyebrow{letter-spacing:.1em;text-transform:uppercase}footer{text-align:center;padding:20px}';
-        $html='<!doctype html><html lang="'.$e($locale).'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'.$meta->head().'<style>'.$css.'</style></head><body><main>'.$body.'<footer><a href="'.$e($link).'">'.$e($labels[0]).'</a><p>Celebritte</p></footer></main></body></html>';
+        $html='<!doctype html><html lang="'.$e($locale).'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'.$meta->head().'<style>'.$css.'</style></head><body><main>'.$body.'<footer><a href="'.$e($link).'">'.$e($labels[0]).'</a>'.$nav.'<p>Celebritte</p></footer></main></body></html>';
         if (strlen($html)>4194304) throw new \RuntimeException('Invitation HTML exceeds budget');
         return $html;
     }

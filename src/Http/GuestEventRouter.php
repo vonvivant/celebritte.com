@@ -20,10 +20,10 @@ final readonly class PdoGuestEventBackend implements GuestEventBackend
     public function leave(string $workspace,string $event,#[\SensitiveParameter] string $session): void {$this->access->leave($workspace,$event,$session);}
 }
 
-/** Lab response for JSON or fixed trusted page shells. Never log body or Set-Cookie. */
+/** Lab response for JSON, trusted HTML or locally generated QR. Never log body or Set-Cookie. */
 final readonly class GuestEventResponse
 {
-    private function __construct(public int $status,#[\SensitiveParameter] private string $payload='',#[\SensitiveParameter] private ?string $cookie=null,private ?string $allow=null,private bool $html=false,private bool $studio=false,private bool $static=false) {}
+    private function __construct(public int $status,#[\SensitiveParameter] private string $payload='',#[\SensitiveParameter] private ?string $cookie=null,private ?string $allow=null,private bool $html=false,private bool $studio=false,private bool $static=false,private bool $qr=false) {}
     public static function error(int $status,?string $allow=null): self {return new self($status,'',null,$allow);}
     public static function redeemed(#[\SensitiveParameter] string $cookie): self {return new self(204,'',$cookie);}
     public static function project(#[\SensitiveParameter] array $data): self
@@ -42,12 +42,20 @@ final readonly class GuestEventResponse
         if ($html===''||strlen($html)>4194304) throw new \RuntimeException('Public page exceeds budget');
         return new self(200,$html,null,null,true,true,true);
     }
+    /** Only call with the locally generated PNG after a fresh public authorization. */
+    public static function publicQr(string $png): self
+    {
+        $info=strlen($png)<=1048576?@getimagesizefromstring($png):false;
+        if ($info===false||$info[2]!==IMAGETYPE_PNG||$info[0]!==$info[1]||$info[0]<444||$info[0]>684) throw new \InvalidArgumentException('Invalid local QR');
+        return new self(200,$png,null,null,false,false,false,true);
+    }
     public function body(): string {return $this->payload;}
     public function headers(): array
     {
-        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'")],['Content-Type',$this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8'],['Content-Length',(string)strlen($this->payload)]];
+        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'")],['Content-Type',$this->qr?'image/png':($this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8')],['Content-Length',(string)strlen($this->payload)]];
         // 204 has no message body and must not advertise Content-Length or a representation type.
         if ($this->status===204) $h=array_values(array_filter($h,static fn(array $header):bool=>!in_array($header[0],['Content-Length','Content-Type'],true)));
+        if ($this->qr) $h[]=['Content-Disposition','attachment; filename="celebritte-qr.png"'];
         if ($this->cookie!==null) $h[]=['Set-Cookie',$this->cookie];if ($this->allow!==null) $h[]=['Allow',$this->allow];return $h;
     }
     public function __debugInfo(): array {return ['status'=>$this->status,'response'=>'[redacted]'];}
