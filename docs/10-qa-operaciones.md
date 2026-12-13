@@ -358,3 +358,8 @@ El cronograma de propietario incorpora conversor local explícito: zona IANA, fe
 ## Incremento: política de acceso por versión
 
 Policy::guestMayRead para PRIVATE/INVITE_ONLY exige coincidencia exacta de policyVersion entre snapshot confiable y grant, adicional a live, eventId, scope, expiración y no revocado. Versiones enteras 1..999999999999999999; null de snapshot incompleto deniega acceso privado, incluso si ambos faltan. PUBLIC y reglas de indexación conservan contrato. Volver a una visibilidad anterior no revalida un grant de versión vieja si persistencia incrementa la versión en cada transición. 2.653 aserciones de política pura ejecutadas en PHP 8.4.24 E_ALL: matriz 240 × 11 + 13 casos de versiones, cambios ida/vuelta, ausencia y extremos. Lint y blobs exactos cotejados. Falta resolver versiones/derechos/revisiones/grants mediante persistencia transaccional, emisión/canje/TTL/revocación y autorización HTTP; no se habilitan rutas ni se aplica SQL. DT-005/006/032 abiertos. [13](13-contrato-publicacion.md).
+
+
+## Regresión focalizada 2026-12-13
+
+230 checks PHP en seis suites ejecutadas juntas sobre copias cotejadas (owner_events, organizer_wishlist_csv, preauth_tabs, price_quote, payment_reconciliation, billing_checkout), lint de 15 PHP y 10 checks V8 de filtros por separado. Las suites nuevas están registradas en test.sh/test-all.sh según corresponda. Sin ejecución del runner integral PHP 8.5, SQL 005, pruebas reales de concurrencia, proveedor o navegador integral. No promover a producción.

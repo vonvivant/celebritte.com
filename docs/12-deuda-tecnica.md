@@ -446,7 +446,7 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-003,019,024–026,031,033–039,043–056,060–061 | Identidad parcial; completar login/alta/verify/reset, cuotas, MFA/OIDC, sesiones, HTTP, secretos, revocación y pruebas reales. |
 | DT-004,023,028–030,032 | Borrador 002, bootstrap PDO y ejercicio DB desechable preparado; sesión revalidada en SQL y CAS. 001 no modificado. Ejecutar ejercicio real y aceptar migraciones, roles, permisos, aislamiento, locks y concurrencia. |
 | DT-005,006,040 | Grants invitados, HTTP/media y metadata: pruebas A/B, cache/revocation y SSR pendientes. |
-| DT-007,009,020,022 | Billing/admin, mercados, precios, vigencias, derechos y sandbox pendientes. |
+| DT-007,009,020,022 | Cotización versionada, reconciliación pura, checkout/cancelación PDO e idempotencia/reserva de cupón implementados parcialmente; 005 borrador no aplicado. Pendientes SQL/concurrencia, admin/RBAC, mercados/precios reales, despacho durable, sandbox, ledger, derechos, reembolsos y auditoría. |
 | DT-008 | BackupEnvelope/CLI V1 y V2 streaming hasta 1 GiB con restore a archivo nuevo, 240 checks sintéticos reejecutados; faltan snapshot integral, almacenamiento externo, retención, restore MariaDB real, RPO/RTO y aceptación PHP 8.5. [71](71-backup-artefactos.md). |
 | DT-010,013,014,041 | Studio: 50 pilotos, 0 bases por implementar, cero aprobadas; 1152 wrappers vectoriales recontados y 54 botánicos históricos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
 | DT-011,042 | Remember, outbox de invitaciones, SMTP/ICS y consentimiento pendientes. |
@@ -455,7 +455,7 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-016 | Legal, retención, incidentes y borrado comprobado pendientes. |
 | DT-018 | ES/EN/PT integral pendiente. |
 | DT-021 | Marca/dominio/TLS y registro comprobados pendientes. |
-| DT-057,058,059 | CRUD owner de agenda/wishlist, moderación, invitaciones/cupos y RSVP integrados en API/UI de laboratorio. 340 checks PHP y recorrido Chromium/loopback. Outbox claim/fencing/cuarentena preparado. Meta de asistencia y preferencia de deseos integradas con PDO/API/UI; 191 checks de regresión afectados. Faltan metas monetarias, alta de eventos, permisos colaboradores/invitados, worker/SMTP/preferencias de notificación, SQL real y concurrencia. |
+| DT-057,058,059 | CRUD owner de agenda/wishlist, moderación, invitaciones/cupos y RSVP integrados en API/UI de laboratorio. 340 checks PHP y recorrido Chromium/loopback. Outbox claim/fencing/cuarentena preparado. Meta de asistencia y preferencia de deseos integradas con PDO/API/UI; 191 checks de regresión afectados. Alta/restauración privada de eventos, filtros, CSV wishlist, metas monetarias y preferencias con implementación de laboratorio. Faltan aceptación SQL real, concurrencia, permisos colaboradores/invitados y envío/worker real. |
 
 La tabla cubre 001–061. No se agrega ni cierra un ID por duplicar tareas; el estado detallado de evidencia está en [70](70-estado-vigente.md).
 

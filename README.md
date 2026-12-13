@@ -1,6 +1,6 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.62.0 — 2026-12-11. Fundaciones parciales. No desplegable.**
+**Versión 0.62.0 — 2026-12-13. Desarrollo parcial. Producción NO-GO.**
 
 Marca: Celebritte. Dominio elegido: celebritte.com. Eslogan propuesto: «Antes de vivirlo, empezá a soñarlo».
 
@@ -342,11 +342,15 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 
 ## Estado actual y ejecución
-[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 50/50 pilotos, 0 bases pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. El SQL del organizador es sólo borrador en database/drafts. Producción NO-GO.
+[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 50/50 pilotos, 0 bases pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. El SQL del organizador (002–004) y checkout (005) es sólo borrador en database/drafts. Producción NO-GO.
 
 ### Organizador: laboratorio integrado
 
 API privada y UI con RSVP, CRUD agenda/wishlist, moderación/lectura/archivo, alta y cambios de cupos y eliminación de invitaciones pendientes. CAS, CSRF separados, sesión revalidada y límites. Bootstrap PDO y ejercicio MariaDB desechable preparados; no se activó producción. 340 comprobaciones del organizador y 11 de configuración privada aprobadas en PHP 8.4.24, recorrido Chromium/loopback verificado. PHP 8.5 obligatorio; faltan DB real, envío, invitados y aceptación integral. Consulte [contrato](docs/31-panel-organizador.md) y [gates](docs/70-estado-vigente.md).
+
+### Facturación interna experimental
+
+Cotización versionada, conciliación pura y checkout/cancelación PDO con cupos de cupón. Sin dispatcher, API de cobro, webhook, concesión de derechos ni integración Mercado Pago. Borrador 005 no aplicado. Ver [pagos](docs/05-pagos.md).
 
 ### Backup offline de artefactos (DT-008 parcial)
 
@@ -355,7 +359,7 @@ Herramienta CLI de cifrado, autenticación y restauración a archivo nuevo: V1 h
 
 ### Preferencias privadas del organizador
 
-La meta de asistencia y la preferencia de compartir deseos aprobados se editan en el panel de laboratorio, con persistencia PDO preparada, CAS y CSRF de contenido. No conceden acceso público. Ver [contrato del organizador](docs/31-panel-organizador.md) y [evidencia vigente](docs/70-estado-vigente.md). La meta monetaria sigue pendiente.
+La meta de asistencia y la preferencia de compartir deseos aprobados se editan en el panel de laboratorio, con persistencia PDO preparada, CAS y CSRF de contenido. No conceden acceso público. Ver [contrato del organizador](docs/31-panel-organizador.md) y [evidencia vigente](docs/70-estado-vigente.md). La meta monetaria tiene contrato y adaptador de laboratorio (004); falta aceptación SQL real.
 
 
 ### Orquestación de notificaciones

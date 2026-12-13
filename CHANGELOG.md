@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.62.0 — consolidación 2026-12-13
+- Actualizado estado vigente, dependencias de billing, deuda y QA; 230 checks PHP focalizados y 10 checks V8 separados. 50 pilotos sin aprobación comercial; producción NO-GO.
+
 ## v0.62.0 — checkout transaccional interno
 - Checkout interno PDO sobre borrador 005: propietario activo y verificado, sesión vigente y evento permitido bajo lock; precio y adicionales resueltos en servidor, snapshot JSON y SHA-256, idempotencia por evento y request key con fingerprint, una orden abierta por evento, reserva de cupón por contador bloqueado y CAS en la misma transacción de alta. Cero sólo con doble autorización explícita. Crea DRAFT_ORDER, nunca cobra, concede derechos ni publica; no libera reserva por simple expiración. Antes de habilitar un proveedor debe existir transición durable a PENDING, idempotencia externa y cancelación segura; no hay aún API pública ni admin writer. 25 comprobaciones PHP 8.4.24 E_ALL con PDO simulado, lint y hashes exactos; no prueba concurrencia ni SQL real. 005 permanece en database/drafts, fuera del migrador activo. DT-007/009/020/022 abiertas.
 

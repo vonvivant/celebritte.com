@@ -6,7 +6,7 @@ Fases por dependencias y gates, no promesas de calendario. Cada fase: documentac
 |---|---|---|
 | F0 Fundaciones | Repo, marca, licencias, ADR, Hostinger, entornos, config segura, runner local/CI, amenazas y legal | Preflight reproducible, sin secretos, plan backup |
 | F1 Identidad/tenancy | Registro email + Google + Microsoft, MFA admin, verificación, recuperación, /usuario, roles, rutas reservadas, multievento | A/B aislamiento, sesión, OAuth negativo, recuperación/admin |
-| F2 Studio y demo | Esquema/renderer, editor guiado/avanzado, bloques, media, preview aislada, 12 diseños piloto | Responsive, XSS/uploads, borradores inaccesibles, sin efectos |
+| F2 Studio y demo | Esquema/renderer, editor guiado/avanzado, bloques, media, preview aislada, 50 bases piloto (12 fue hito inicial) | Responsive, XSS/uploads, borradores inaccesibles, sin efectos |
 | F3 Publicación/privacidad | Revisiones, permisos, tokens, perfiles, tres visibilidades, RSVP/cupos | Matriz, revocación, cambio privacidad/cache/noindex, concurrencia |
 | F4 Admin/billing | Usuarios, precios, planes/adicionales/vigencias, publicaciones gratuitas, cupones, sandbox MP, inbox/outbox, conciliación, derechos/reembolsos | Cero bypass o doble derecho; replay/monto y precio histórico |
 | F5 Integraciones y catálogo | Remember, Maps, ICS, música, LookBook, CMS/SEO, traducciones ES/EN/PT; lotes internos 25/40/50 | 50 diseños aprobados y editables, idiomas completos, licencias, pruebas integraciones |

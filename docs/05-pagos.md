@@ -226,3 +226,12 @@ Checkout interno PDO sobre borrador 005: propietario activo y verificado, sesió
 ## Incremento: cancelación local de orden
 
 Cancelación interna DRAFT_ORDER por propietario vigente (también evento archivado), scope de workspace/evento/merchant/entorno/moneda, lock y CAS, liberación atómica del cupón y replay sin doble decremento. PENDING/REVIEW y otros estados no permiten cancelación local. Invariante obligatorio futuro: confirmar PENDING durable antes de cualquier despacho remoto. 45 comprobaciones de checkout (25 previas + 20 nuevas), PHP 8.4.24 E_ALL y lint, PDO simulado; falta prueba SQL real, concurrencia y exposición HTTP. No activa cobros ni derechos.
+
+
+## Orden de integración restante (2026-12-13)
+
+1. Aceptar 001 y 005 en MariaDB desechable; grants y pruebas de dos conexiones.
+2. Administración de versiones inmutables, roles, precios/monedas y reglas gratuitas aprobadas por mercado.
+3. Despacho durable PENDING antes de I/O, correlación e idempotencia proveedor; inbox de webhook y verificación autenticada.
+4. Aplicar decisiones de conciliación dentro de transacción y ledger, derecho por evento una sola vez; revisión manual, contracargos y expiración.
+5. HTTP/CSRF del propietario y admin, UI, sandbox y pruebas end-to-end; release sólo después de gates. Nunca liberar una reserva por simple timeout remoto.
