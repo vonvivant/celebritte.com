@@ -20,6 +20,6 @@ final class PublicationLabBootstrap
         $access=new PdoGuestAccess($pdo,$merchant,'sandbox');
         $reader=new PdoPublishedEventReader($pdo,$validator,$merchant,'sandbox',false);
         $drafts=new PdoStudioDraftStore($pdo,$validator);$publication=new PdoEventPublication($pdo,$validator,$merchant,'sandbox');
-        return new PublicationLabRoutes(new GuestEventRouter(new PdoGuestEventBackend($access,$reader),$guestQuota,new PdoGuestRsvp($pdo,$merchant,'sandbox'),$transport,new PdoGuestInbox($pdo,$merchant,'sandbox'),new PdoGuestDetails($pdo,$merchant,'sandbox')),new OwnerPublicationRouter(new PdoOwnerPublicationBackend($access,$drafts,$publication),$transport,$ownerQuota));
+        return new PublicationLabRoutes(new GuestEventRouter(new PdoGuestEventBackend($access,$reader),$guestQuota,new PdoGuestRsvp($pdo,$merchant,'sandbox'),$transport,new PdoGuestInbox($pdo,$merchant,'sandbox'),new PdoGuestDetails($pdo,$merchant,'sandbox')),new OwnerPublicationRouter(new PdoOwnerPublicationBackend($access,$drafts,$publication),$transport,$ownerQuota,$drafts));
     }
 }

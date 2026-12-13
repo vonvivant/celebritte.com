@@ -4,8 +4,14 @@ namespace Celebritte\Studio;
 
 use Celebritte\Billing\PriceQuote;
 
+interface StudioRevisionBackend
+{
+    public function history(string $digest,string $workspace,string $event): ?array;
+    public function restore(string $digest,string $workspace,string $event,int $version,string $revision): array;
+}
+
 /** Private owner revision store; draft CAS is independent of the published revision and policy version. */
-final class PdoStudioDraftStore
+final class PdoStudioDraftStore implements StudioRevisionBackend
 {
     public const MAX_VERSION=999999999999999999;
     public const MAX_REVISIONS=100;
@@ -56,6 +62,54 @@ final class PdoStudioDraftStore
             return $this->finish(['version'=>(string)$version,'revisionId'=>$row['revision_id'],'project'=>$json]);
         } catch (\Throwable) { $this->fail(); }
     }
+    /** Bounded metadata only. Read both pointers and revisions under the same authorized snapshot. */
+    public function history(#[\SensitiveParameter] string $digest,string $workspace,string $event): ?array
+    {
+        [$w,$e]=$this->scope($digest,$workspace,$event);
+        try {
+            $this->begin(true);
+            if ($this->owner($digest,$w,$e,false)===null) return $this->finish(null);
+            $draft=$this->q('SELECT LOWER(HEX(revision_id)) AS revision_id,version FROM event_drafts WHERE workspace_id=? AND event_id=?',[$w,$e])->fetch(\PDO::FETCH_ASSOC);
+            $version=$draft===false?'0':(string)$this->version($draft['version']);
+            $current=$draft===false?null:$draft['revision_id'];if ($current!==null) PriceQuote::identifier($current);
+            $published=$this->q('SELECT LOWER(HEX(revision_id)) FROM event_publications WHERE workspace_id=? AND event_id=?',[$w,$e])->fetchColumn();
+            if ($published!==false) PriceQuote::identifier($published);
+            $rows=$this->q('SELECT LOWER(HEX(id)) AS id,created_at,OCTET_LENGTH(payload_json) AS bytes FROM event_revisions WHERE workspace_id=? AND event_id=? ORDER BY created_at DESC,id DESC LIMIT 101',[$w,$e])->fetchAll(\PDO::FETCH_ASSOC);
+            if (count($rows)>self::MAX_REVISIONS) throw new \RuntimeException('Revision history limit exceeded');
+            $items=[];$seen=[];
+            foreach ($rows as $row) {
+                PriceQuote::identifier($row['id']);$time=self::number($row['created_at']);$bytes=self::number($row['bytes']);
+                if (isset($seen[$row['id']])||$time<1||$time>253402300799||$bytes<2||$bytes>StudioProjectValidator::MAX_BYTES) throw new \RuntimeException('Invalid revision metadata');
+                $seen[$row['id']]=true;
+                $items[]=['id'=>$row['id'],'createdAt'=>$time,'bytes'=>$bytes,'current'=>$row['id']===$current,'published'=>$row['id']===$published];
+            }
+            if (($current!==null&&!isset($seen[$current]))||($published!==false&&!isset($seen[$published]))) throw new \RuntimeException('Invalid revision pointer');
+            return $this->finish(['version'=>$version,'revisionId'=>$current,'revisions'=>$items]);
+        } catch (\Throwable) { $this->fail(); }
+    }
+
+    /** Restore an immutable existing revision to the private draft pointer; never alter publication or rights. */
+    public function restore(#[\SensitiveParameter] string $digest,string $workspace,string $event,int $version,string $revision): array
+    {
+        [$w,$e]=$this->scope($digest,$workspace,$event);PriceQuote::identifier($revision);
+        if ($version<1||$version>=self::MAX_VERSION) throw new \InvalidArgumentException('Invalid draft version');
+        try {
+            $this->begin(false);
+            if ($this->owner($digest,$w,$e,true)===null) return $this->finish(['result'=>'DENIED']);
+            $draft=$this->q('SELECT LOWER(HEX(revision_id)) AS revision_id,version FROM event_drafts WHERE workspace_id=? AND event_id=? FOR UPDATE',[$w,$e])->fetch(\PDO::FETCH_ASSOC);
+            if ($draft===false||$this->version($draft['version'])!==$version) return $this->finish(['result'=>'CONFLICT']);
+            PriceQuote::identifier($draft['revision_id']);
+            $row=$this->q('SELECT payload_hash,CASE WHEN OCTET_LENGTH(payload_json)<=2097152 THEN payload_json ELSE NULL END AS payload_json FROM event_revisions WHERE workspace_id=? AND event_id=? AND id=?',[$w,$e,hex2bin($revision)])->fetch(\PDO::FETCH_ASSOC);
+            if ($row===false) return $this->finish(['result'=>'DENIED']);
+            $json=$row['payload_json'];
+            if (!is_string($json)||!is_string($row['payload_hash'])||!hash_equals($row['payload_hash'],hash('sha256',$json,true))||$this->validator->validate($json)!==$json) throw new \RuntimeException('Invalid restore revision');
+            if ($draft['revision_id']===$revision) return $this->finish(['result'=>'UNCHANGED','version'=>(string)$version,'revisionId'=>$revision]);
+            $now=self::number($this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn());if ($now<1||$now>253402300799) throw new \RuntimeException('Invalid draft clock');
+            $this->one('UPDATE event_drafts SET revision_id=?,version=version+1,updated_at=? WHERE workspace_id=? AND event_id=? AND version=?',[hex2bin($revision),$now,$w,$e,$version]);
+            return $this->finish(['result'=>'SAVED','version'=>(string)($version+1),'revisionId'=>$revision]);
+        } catch (\Throwable) { $this->fail(); }
+    }
+
     private function scope(#[\SensitiveParameter] string $digest,string $workspace,string $event): array
     {
         PriceQuote::identifier($workspace);PriceQuote::identifier($event);

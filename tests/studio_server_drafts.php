@@ -9,6 +9,7 @@ final class DraftStatement extends PDOStatement {
     public function execute(?array $params=null):bool {if(($this->params[0]??null)==='RANDOM'){if(!is_string($params[0])||strlen($params[0])!==16)throw new RuntimeException('Invalid generated ID');$this->params[0]=$params[0];$GLOBALS['generatedRevision']=$params[0];}if(($this->params[0]??null)==='GENERATED')$this->params[0]=$GLOBALS['generatedRevision'];if(($this->params[2]??null)==='GENERATED')$this->params[2]=$GLOBALS['generatedRevision'];if($params!==$this->params)throw new RuntimeException('Parameters differ');return true;}
     public function fetchColumn(int $column=0):mixed{return $this->value;}
     public function fetch(int $mode=PDO::FETCH_DEFAULT,int $cursorOrientation=PDO::FETCH_ORI_NEXT,int $cursorOffset=0):mixed{return $this->value;}
+    public function fetchAll(int $mode=PDO::FETCH_DEFAULT,mixed ...$args):array{return $this->value;}
     public function rowCount():int{return $this->affected;}
 }
 final class DraftPdo extends PDO {
@@ -53,3 +54,20 @@ $empty=$read;$empty[1]=false;$db=new DraftPdo([$auto,$isolation,$readOwner,$empt
 $bad=$read;$bad[1]['payload_hash']=str_repeat('z',32);$db=new DraftPdo([$auto,$isolation,$readOwner,$bad]);try{$load($db);throw new LogicException('Expected rollback');}catch(RuntimeException){ck(end($db->log)==='rollback'&&!$db->steps);}
 $db=new DraftPdo([]);reject(fn()=>(new PdoStudioDraftStore($db,$validator))->save($digest,$w,$e,0,'{}'));ck($db->log===[]);
 echo "$n Studio server draft checks passed\n";
+
+$n=0;
+$readOwner=$owner;$readOwner[0]=['JOIN sessions',"m.role='OWNER'"];
+$iso=[['SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'],null,[],0];
+$currentId=str_repeat('e',32);$oldId=str_repeat('f',32);
+$current=[['FROM event_drafts'],['revision_id'=>$currentId,'version'=>'9'],[$wb,$eb],0];
+$published=[['FROM event_publications'],$oldId,[$wb,$eb],0];
+$rows=[['FROM event_revisions','LIMIT 101'],[['id'=>$currentId,'created_at'=>(string)$now,'bytes'=>(string)strlen($canonical)],['id'=>$oldId,'created_at'=>(string)($now-1),'bytes'=>(string)strlen($canonical)]],[$wb,$eb],0];
+$db=new DraftPdo([$auto,$iso,$readOwner,$current,$published,$rows]);$store=new PdoStudioDraftStore($db,$validator);
+$out=$store->history($digest,$w,$e);ck($out['version']==='9'&&$out['revisions'][0]['current']===true&&$out['revisions'][1]['published']===true&&!$db->steps);
+$locked=$current;$locked[0][]='FOR UPDATE';
+$revisionRow=[['FROM event_revisions','id=?'],['payload_json'=>$canonical,'payload_hash'=>$hash],[$wb,$eb,hex2bin($oldId)],0];
+$restorePointer=[['UPDATE event_drafts','version=version+1'],false,[hex2bin($oldId),$now,$wb,$eb,9],1];
+$db=new DraftPdo([$auto,$owner,$locked,$revisionRow,$clock,$restorePointer]);$store=new PdoStudioDraftStore($db,$validator);ck($store->restore($digest,$w,$e,9,$oldId)===['result'=>'SAVED','version'=>'10','revisionId'=>$oldId]&&!$db->steps);
+$db=new DraftPdo([$auto,$owner,$locked]);$store=new PdoStudioDraftStore($db,$validator);ck($store->restore($digest,$w,$e,8,$oldId)===['result'=>'CONFLICT']&&!$db->steps);
+$absent=$revisionRow;$absent[1]=false;$db=new DraftPdo([$auto,$owner,$locked,$absent]);$store=new PdoStudioDraftStore($db,$validator);ck($store->restore($digest,$w,$e,9,$oldId)===['result'=>'DENIED']&&!$db->steps);
+echo "$n Studio history/restore checks passed\n";
