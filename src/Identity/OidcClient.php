@@ -41,6 +41,6 @@ final class OidcCurl implements OidcTransport
             $obj=json_decode($body,true,16,JSON_THROW_ON_ERROR);
             if(!is_array($obj)||array_is_list($obj))throw new \RuntimeException('OIDC response rejected');
             return $obj;
-        }catch(\Throwable){throw new \RuntimeException('OIDC provider unavailable');}finally{curl_close($h);}
+        }catch(\Throwable){throw new \RuntimeException('OIDC provider unavailable');}finally{unset($h);}
     }
 }
