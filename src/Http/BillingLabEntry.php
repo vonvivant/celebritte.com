@@ -3,12 +3,13 @@ declare(strict_types=1);
 namespace Celebritte\Http;
 
 use Celebritte\Infrastructure\BillingLabRoutes;
+use Celebritte\Billing\MercadoPagoWebhook;
 use Celebritte\Security\SessionTransport;
 
 /** Explicit private sandbox mount; production index does not load this entry. */
 final class BillingLabEntry
 {
-    public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $loader=null):GuestEventResponse
+    public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $loader=null,?MercadoPagoWebhook $preflightVerifier=null):GuestEventResponse
     {
         if(!$enabled)return GuestEventResponse::error(503);
         try{
@@ -17,7 +18,7 @@ final class BillingLabEntry
             $uri=$server['REQUEST_URI']??null;if(!is_string($uri))return GuestEventResponse::error(404);
             $panel=preg_match('~\A/owner-billing-panel-lab/[0-9a-f]{32}/[0-9a-f]{32}\z~D',$uri)===1;
             $owner=preg_match('~\A/owner-billing-lab/[0-9a-f]{32}/[0-9a-f]{32}/(overview|create|cancel|dispatch)\z~D',$uri,$m)===1;
-            $hook=preg_match('~\A/mercadopago-webhook-lab\?(?:data\.id=[1-9][0-9]{0,19}&type=payment|type=payment&data\.id=[1-9][0-9]{0,19})\z~D',$uri)===1;
+            $hook=preg_match('~\A/mercadopago-webhook-lab\?(?:data\.id=([1-9][0-9]{0,19})&type=payment|type=payment&data\.id=([1-9][0-9]{0,19}))\z~D',$uri,$hookMatch)===1;
             if(!$panel&&!$owner&&!$hook)return GuestEventResponse::error(404);
             $method=($panel||($owner&&$m[1]==='overview'))?'GET':'POST';
             if(($server['REQUEST_METHOD']??null)!==$method)return GuestEventResponse::error(405,$method);
@@ -31,8 +32,17 @@ final class BillingLabEntry
                 if(!is_string($html)||strlen($html)>524288||substr_count($html,'data-lab-path=""')!==1)return GuestEventResponse::error(503);
                 return GuestEventResponse::page(str_replace('data-lab-path=""','data-lab-path="'.$uri.'"',$html));
             }
-            // Cheap shape guard before opening DB on an arbitrary provider request; actual HMAC verified by router.
-            if($hook&&(!is_string($server['HTTP_X_REQUEST_ID']??null)||!is_string($server['HTTP_X_SIGNATURE']??null)))return GuestEventResponse::error(403);
+            // The trusted mount must obtain this verifier from private sandbox config, before the DB factory.
+            if($hook){
+                if($preflightVerifier===null)return GuestEventResponse::error(503);
+                $rid=$server['HTTP_X_REQUEST_ID']??null;$sig=$server['HTTP_X_SIGNATURE']??null;
+                if(!is_string($rid)||!is_string($sig))return GuestEventResponse::error(403);
+                try{$preflightVerifier->verify($hookMatch[1]!==''?$hookMatch[1]:$hookMatch[2],$rid,$sig,$now);}catch(\InvalidArgumentException){return GuestEventResponse::error(403);}
+                $length=$server['CONTENT_LENGTH']??null;
+                if(!is_string($length)||!preg_match('/\A[1-9][0-9]{0,8}\z/D',$length))return GuestEventResponse::error(400);
+                if((int)$length>16384)return GuestEventResponse::error(413);
+                if(!in_array($server['CONTENT_TYPE']??null,['application/json','application/json; charset=utf-8','application/json;charset=UTF-8'],true))return GuestEventResponse::error(415);
+            }
             $routes=$factory();if(!$routes instanceof BillingLabRoutes)return GuestEventResponse::error(503);
             if($owner)return $routes->owner->route($server,$input,$now);
             $status=$routes->webhook?->route($server,$input,$now)??503;

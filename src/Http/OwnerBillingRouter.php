@@ -47,7 +47,7 @@ final class OwnerBillingRouter
                 if($byte!==''||!in_array($server['CONTENT_LENGTH']??'0',['','0'],true))return GuestEventResponse::error(400);
                 if(!$this->quota->allow('GET',$peer,$digest))return GuestEventResponse::error(429);
                 $out=$this->backend->read($digest,$w,$e);if($out===null)return GuestEventResponse::error(404);
-                return GuestEventResponse::project($out+['csrf'=>$this->transport->csrf(SessionTransport::SESSION,$token,self::ACTION,$now)]);
+                $out['csrf']=$this->transport->csrf(SessionTransport::SESSION,$token,self::ACTION,$now);return GuestEventResponse::project($out);
             }
             $csrf=$server['HTTP_X_CELEBRITTE_CSRF']??null;
             if(!is_string($csrf)||!$this->transport->permits('POST',$origin,$site,SessionTransport::SESSION,$token,self::ACTION,$csrf,$now))return GuestEventResponse::error(403);
