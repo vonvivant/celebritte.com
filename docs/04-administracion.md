@@ -296,3 +296,6 @@ El checkout de laboratorio y el grant usan selector de campaña compartido con l
 ## Moderación administrativa y auditoría (laboratorio)
 
 Persistencia de listados cursor de usuarios/eventos sin contenido ni secretos; SUPPORT lectura de metadata mínima, SUPERADMIN mutaciones con step-up y CAS, SECURITY_AUDITOR índice de auditoría sin motivo ni JSON. Suspender retira publicaciones propias, elimina puntero público, revoca concesiones de invitado de esos eventos, sesiones y tokens de identidad en la misma transacción; reactivar no republica ni restaura credenciales. No modifica órdenes, derechos adquiridos ni borradores. Principales administrativos incluso deshabilitados se excluyen de moderación web. Borrador 016 agrega versión de moderación sin modificar 001. Pendientes rutas/panel, pruebas y aceptación de locks/carga SQL; sin cierre DT.
+
+
+La API /admin-lab añade users/events/audit con cursor y user-change/event-withdraw con CSRF separado, versión y motivo; panel muestra metadata mínima incluso para roles sin acceso comercial. Sin acceso a contenido privado ni edición de principales administrativos. Compilación V8 aprobada; pruebas HTTP/PDO y browser pendientes. Sin montar producción.

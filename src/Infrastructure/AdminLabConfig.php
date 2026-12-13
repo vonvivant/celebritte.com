@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Infrastructure;
 
-use Celebritte\Admin\{AdminSeedVault,AdminThrottle,PdoAdminAccess,PdoAdminPrices,PdoAdminOffers};
+use Celebritte\Admin\{AdminSeedVault,AdminThrottle,PdoAdminAccess,PdoAdminPrices,PdoAdminOffers,PdoAdminModeration};
 use Celebritte\Security\{SessionTransport,FileRateLimitStore};
 use Celebritte\Http\{AdminLabRouter,PdoAdminLabBackend};
 
@@ -32,7 +32,7 @@ final readonly class AdminLabConfig
         if(!$this->enabled||!preg_match('/\Acelebritte_lab_[a-zA-Z0-9_]{1,40}\z/D',$database)||$pdo->query('SELECT DATABASE()')->fetchColumn()!==$database||!str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB'))throw new \RuntimeException('Disposable admin lab required');
         $quota=new AdminThrottle(new FileRateLimitStore($this->directory.'/quotas'),$this->quotaKey);
         $access=new PdoAdminAccess($pdo,$this->vault(),$quota);
-        return new AdminLabRouter(new PdoAdminLabBackend($access,new PdoAdminPrices($pdo,$access),new PdoAdminOffers($pdo,$access)),new SessionTransport($this->csrfKey),$quota);
+        return new AdminLabRouter(new PdoAdminLabBackend($access,new PdoAdminPrices($pdo,$access),new PdoAdminOffers($pdo,$access),new PdoAdminModeration($pdo,$access)),new SessionTransport($this->csrfKey),$quota);
     }
     public function readSeed(string $user):string
     {
