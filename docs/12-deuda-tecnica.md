@@ -1,6 +1,6 @@
 # 12 — Deuda técnica y bloqueantes
 
-2026-12-05. P0 bloquea lanzamiento; P1 bloquea módulo indicado. No son vulnerabilidades observadas en aplicación inexistente. No cerrar sin evidencia.
+Registro iniciado el 2026-12-05; los apartados por versión son históricos. Para el estado operativo consultar la tabla consolidada y [70](70-estado-vigente.md). P0 bloquea lanzamiento; P1 bloquea módulo indicado. No son vulnerabilidades observadas en aplicación inexistente. No cerrar sin evidencia.
 
 | ID | Prioridad | Tarea / riesgo | Evidencia |
 |---|---|---|---|
@@ -445,10 +445,10 @@ Todos permanecen abiertos hasta evidencia de aceptación; se preservan sus requi
 | DT-002,017,027 | PHP 8.5 obligatorio, incluido DatabaseConfig::connect; runner estricto y configuración canónica con identidad de archivo. 11 checks de seguridad. Faltan intérprete/extensiones, ejecución integral, FPM/cron, MariaDB y hosting. |
 | DT-003,019,024–026,031,033–039,043–056,060–061 | Identidad parcial; completar login/alta/verify/reset, cuotas, MFA/OIDC, sesiones, HTTP, secretos, revocación y pruebas reales. |
 | DT-004,023,028–030,032 | Borrador 002, bootstrap PDO y ejercicio DB desechable preparado; sesión revalidada en SQL y CAS. 001 no modificado. Ejecutar ejercicio real y aceptar migraciones, roles, permisos, aislamiento, locks y concurrencia. |
-| DT-005,006,040 | Grants invitados, HTTP/media y metadata: pruebas A/B, cache/revocation y SSR pendientes. |
+| DT-005,006,040 | Emisión, canje, revocación e inventario owner, lector de revisión publicada, API y panel owner, vista invitado de sólo lectura y montaje sandbox implementados. 008–009 sin aplicar. Pendientes autorización/SQL/HTTP real, aislamiento A/B y concurrencia, entrega segura/retención de credenciales, acciones invitadas, media, cache/revocation, URLs públicas/SSR y metadata comercial. |
 | DT-007,009,020,022 | Cotización, checkout/cancelación, claim durable, conciliación/ledger, derechos y publicación/retirada implementados parcialmente en PDO. 005–008 sin aplicar. Pendientes SQL/concurrencia, admin/RBAC, mercados/precios, webhook autenticado y proveedor, sandbox, revocación gratuita y aceptación integral. |
 | DT-008 | BackupEnvelope/CLI V1 y V2 streaming hasta 1 GiB con restore a archivo nuevo, 240 checks sintéticos reejecutados; faltan snapshot integral, almacenamiento externo, retención, restore MariaDB real, RPO/RTO y aceptación PHP 8.5. [71](71-backup-artefactos.md). |
-| DT-010,013,014,041 | Studio: 50 pilotos, 0 bases por implementar, cero aprobadas; 1152 wrappers vectoriales recontados y 54 botánicos históricos, fix duplicación. QA integral, tiradores/jerarquía, import/export, PDF/QR, licencias y aprobación. |
+| DT-010,013,014,041 | Studio: 50 pilotos, 0 bases por implementar, cero aprobadas; 1152 wrappers vectoriales recontados y 54 botánicos históricos, fix duplicación. Import/export JSON local, persistencia privada sin fotos y panel owner disponibles; renderer invitado comparte estilos y arte con Studio. Pendientes edición persistente directa, jerarquía, media, PDF/QR, QA visual e interacción, licencias y aprobación. |
 | DT-011,042 | Remember, outbox de invitaciones, SMTP/ICS y consentimiento pendientes. |
 | DT-012 | SEO/GEO y CMS, privados excluidos, contenidos y auditoría pendientes. |
 | DT-015 | Mapas/música/LookBook/calendario integrados y licencias pendientes. |

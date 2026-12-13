@@ -342,7 +342,7 @@ Runtime objetivo PHP 8.5.x de 64 bits para desarrollo, QA y producción. Políti
 
 
 ## Estado actual y ejecución
-[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 50/50 pilotos, 0 bases pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. El SQL del organizador (002–004) y checkout (005) es sólo borrador en database/drafts. Producción NO-GO.
+[Estado vigente y evidencia](docs/70-estado-vigente.md) es la fuente de verdad transversal. 50/50 pilotos, 0 bases pendientes, 0 aprobados. Ejecutar `PHP_BIN=php8.5 bash scripts/test-all.sh` en laboratorio con PHP 8.5 y extensiones; no es un despliegue. Las revisiones SQL 002–009 (organizador, facturación, revisiones y acceso invitado) siguen siendo borradores en `database/drafts`, no migraciones aceptadas. Producción NO-GO.
 
 ### Organizador: laboratorio integrado
 
@@ -350,7 +350,11 @@ API privada y UI con RSVP, CRUD agenda/wishlist, moderación/lectura/archivo, al
 
 ### Facturación interna experimental
 
-Cotización versionada, conciliación pura y checkout/cancelación PDO con cupos de cupón. Sin dispatcher, API de cobro, webhook, concesión de derechos ni integración Mercado Pago. Borrador 005 no aplicado. Ver [pagos](docs/05-pagos.md).
+Cotización versionada, checkout/cancelación PDO, claim durable, conciliación con ledger y derechos de publicación pagados y gratuitos en laboratorio. Falta dispatcher externo, webhook autenticado, administración y aceptación con Mercado Pago/SQL real. Borradores 005–007 no aplicados. Ver [pagos](docs/05-pagos.md).
+
+### Publicación e invitados: laboratorio integrado
+
+API owner con CSRF separado para borrador, publicación y credenciales; panel con importación/exportación JSON sin fotos, CAS, publicación/retirada, emisión y revocación. La vista invitado reutiliza el arte y los estilos de Studio, valida el modelo publicado y canjea un código manual sin exponerlo en URL. Montaje sandbox explícito, entrada pública aún cerrada. 348 checks PHP sobre 12 suites, 1056 checks V8 con DOM simulado y recorrido Chromium del panel con backend simulado. Falta aceptación SQL/HTTP real, edición directa persistente, media, acciones invitadas y QA visual comercial. Ver [contrato](docs/13-contrato-publicacion.md) y [estado vigente](docs/70-estado-vigente.md).
 
 ### Backup offline de artefactos (DT-008 parcial)
 
