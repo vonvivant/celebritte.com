@@ -14,6 +14,9 @@ final readonly class OidcClient
     public function __construct(private OidcTransport $transport){}
     public function identity(OidcProvider $provider,#[\SensitiveParameter] string $code,#[\SensitiveParameter] string $verifier,#[\SensitiveParameter] string $nonce,int $now):OidcIdentity
     {
+        // Validate all local inputs before the one-time authorization code is sent.
+        OidcEncoding::code($code);OidcEncoding::randomToken($verifier);OidcEncoding::randomToken($nonce);
+        if($now<1||$now>253402300799)throw new \InvalidArgumentException('Invalid identity clock');
         $tokens=$this->transport->exchange($provider,$code,$verifier);
         $jwt=$tokens['id_token']??null;$access=$tokens['access_token']??null;
         if(!is_string($jwt)||strlen($jwt)>16384||($access!==null&&(!is_string($access)||strlen($access)>16384)))throw new \RuntimeException('Invalid provider response');
