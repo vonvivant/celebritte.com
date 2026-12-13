@@ -62,5 +62,5 @@ foreach([$badHash,$badJson,$missing,$tooLarge] as $invalid){$db=new SitemapPdo([
 $db=new SitemapPdo([]);try{PdoPublishedRevision::read($db,$validator,$w,$e,$r);ck(false);}catch(LogicException){ck($db->log===[]);}
 $short=$payload;$short[0][3]='OCTET_LENGTH(r.payload_json)<=1';$db=new SitemapPdo([$short]);$db->active=true;
 try{PdoPublishedRevision::read($db,$validator,$w,$e,$r,1);ck(false);}catch(RuntimeException){ck(!$db->steps&&$db->active);}
-$db=new SitemapPdo([$payload]);$db->active=true;$result=PdoPublishedRevision::read($db,$validator,$w,$e,$r);ck($result['bytes']===strlen($json)&&$result['project']===$validator->publishedProjection($json)&&!$db->steps&&$db->active);
+$db=new SitemapPdo([$payload]);$db->active=true;$result=PdoPublishedRevision::read($db,$validator,$w,$e,$r);ck($result['bytes']===strlen($json)&&json_encode($result['project'],JSON_THROW_ON_ERROR)===json_encode($validator->publishedProjection($json),JSON_THROW_ON_ERROR)&&!$db->steps&&$db->active);
 echo "$n public sitemap store checks passed (PDO double; real Studio validator)\n";
