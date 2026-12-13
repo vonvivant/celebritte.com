@@ -6,10 +6,12 @@ namespace Celebritte\Sharing;
 use Celebritte\Identity\ProfileSlug;
 use Celebritte\Publication\{EventState, Policy, Visibility};
 
+require_once __DIR__.'/PublicEventUrl.php';
+
 /** Pure renderer input. Build only from current, authorized server-side snapshots. */
 final readonly class ShareMetadata
 {
-    private const ORIGIN = 'https://celebritte.com';
+    private const ORIGIN = PublicEventUrl::ORIGIN;
     private const LOCALES = ['es'=>'es_419','en'=>'en_US','pt'=>'pt_BR'];
     private const FALLBACK = ['es'=>'Invitaciones y celebraciones','en'=>'Invitations and celebrations','pt'=>'Convites e celebrações'];
 
@@ -29,10 +31,7 @@ final readonly class ShareMetadata
         string $description, ?string $approvedImageId, string $imageAlt, string $locale): self
     {
         if (!Policy::isLive($state) || $state->visibility !== Visibility::Public) { return self::generic($locale); }
-        if (preg_match('/\A[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?\z/D',$eventSlug) !== 1 || str_contains($eventSlug,'--')) {
-            throw new \InvalidArgumentException('Invalid event slug');
-        }
-        $path = '/' . ProfileSlug::validate($profileSlug) . '/' . $eventSlug;
+        $path = substr(PublicEventUrl::fromSlugs($profileSlug,$eventSlug),strlen(self::ORIGIN));
         return self::personalized($path,$title,$description,$approvedImageId,$imageAlt,$locale,Policy::mayIndex($state),true);
     }
 
