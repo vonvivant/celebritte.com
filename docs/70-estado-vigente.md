@@ -422,3 +422,8 @@ Cuotas global/IP/sesión y cuenta antes de password/TOTP, namespace dedicado; co
 ## API y panel administrativo de precios (laboratorio)
 
 Rutas exactas /admin-lab y shell /admin-panel-lab; sesión base + cookie admin Strict, CSRF por acción, reautenticación contraseña/TOTP, cuotas, listados paginados, creación de versiones deshabilitadas y disponibilidad CAS con motivo de auditoría. Sin asignación web de roles, sin gestión de credenciales en panel, sin entrada productiva. UI compilada en V8; falta ejecutar regresiones HTTP/SQL y navegador. El runtime y mount son privados, requieren factory confiable y habilitación explícita; no se modificó public/index.php. DT-003/009 siguen abiertas.
+
+
+## Aprovisionamiento administrativo offline
+
+Configuración privada sandbox, tres claves distintas, permisos y cotejo de archivos, cuotas dedicadas, factory limitado a DB MariaDB celebritte_lab_*. CLI de preparación de semilla Base32 en archivo privado 0600 exclusivo, alta/rotación con TOTP recibido por stdin, CAS de generación, usuario activo/verificado con password, revocación de sesiones y auditoría separada con UID del operador; deshabilitación explícita. El seed no se imprime ni se guarda en Git. El operador debe eliminar el archivo de enrolamiento tras confirmar el commit; no se borra automáticamente ante resultado incierto. No hay admin por defecto. Pendientes aceptación SQL, configuración/CLI y navegador reales, recuperación/rotación de llave maestra, revisión de custodia y flujo productivo. Sin cambios en índice público ni migraciones aplicadas.

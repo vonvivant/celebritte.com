@@ -36,3 +36,16 @@ CREATE TABLE admin_audit (
     FOREIGN KEY (actor_id) REFERENCES admin_principals(user_id),
     CHECK (created_at BETWEEN 1 AND 253402300799)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Separate operator audit: CLI authority is not falsely attributed to the target user's web session.
+CREATE TABLE admin_provision_audit (
+    id BINARY(16) NOT NULL PRIMARY KEY,
+    user_id BINARY(16) NOT NULL,
+    operator_uid BIGINT UNSIGNED NOT NULL,
+    operation ENUM('ENROLL','ROTATE','DISABLE') NOT NULL,
+    generation BIGINT UNSIGNED NOT NULL,
+    reason VARCHAR(240) NOT NULL,
+    created_at BIGINT UNSIGNED NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    CHECK (generation BETWEEN 1 AND 999999999999999999 AND created_at BETWEEN 1 AND 253402300799)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
