@@ -85,3 +85,8 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+
+## Ingesta PNG acotada para Studio
+
+StudioPng valida PNG RGB/RGBA estático de 8 bits, sin entrelazado, dimensiones máximas 2048 y 1.048.576 píxeles, 512 KiB comprimidos, CRC y longitud de cada chunk, flujo zlib completo sin cola, tamaño descomprimido y filtros. Normaliza a IHDR/IDAT/IEND y elimina chunks auxiliares; no admite animación ni transparencia por color tRNS. No depende de GD. 25 comprobaciones PHP 8.4.24 E_ALL aprobadas y lint del componente; SHA de blob local 93182e818add87ff0d85bf35fd46f295e1cc3513. Aún no conectado al guardado en este commit; aceptación de integración, navegador, cuotas, 8.5 y SQL siguen abiertas. Entrada pública 503 intacta.

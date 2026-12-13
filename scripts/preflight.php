@@ -7,7 +7,7 @@ $checks = [
     'PHP 8.5.x 64-bit' => \Celebritte\Infrastructure\PhpRuntime::supports(PHP_VERSION_ID, PHP_INT_SIZE),
     'Argon2id' => in_array('argon2id', password_algos(), true),
 ];
-foreach (['pdo_mysql','mbstring','intl','openssl','curl','fileinfo','sodium'] as $extension) {
+foreach (['pdo_mysql','mbstring','intl','openssl','curl','fileinfo','sodium','zlib','ctype'] as $extension) {
     $checks['extension ' . $extension] = extension_loaded($extension);
 }
 foreach ($checks as $label => $ok) { echo ($ok ? 'OK ' : 'MISSING ') . $label . PHP_EOL; }

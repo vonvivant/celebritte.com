@@ -25,6 +25,7 @@ bash scripts/php-strict.sh tests/publication_runtime.php
 bash scripts/php-strict.sh tests/owner_publication_router.php
 bash scripts/php-strict.sh tests/publication_lab_entry.php
 bash scripts/php-strict.sh tests/studio_server_drafts.php
+bash scripts/php-strict.sh tests/studio_png.php
 bash scripts/php-strict.sh tests/event_publication.php
 bash scripts/php-strict.sh tests/identity.php
 bash scripts/php-strict.sh tests/infrastructure.php
