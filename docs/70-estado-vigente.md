@@ -231,3 +231,8 @@ Mis eventos: búsqueda por nombre/slug sin distinguir mayúsculas ni acentos, fi
 
 
 Evidencia adicional: 19 comprobaciones PHP 8.4.24 E_ALL de pestañas preauth con IdentityForm y SessionTransport reales, hashes e5827af5a2dc7297383452c5a450c0de82f4b62f y 3d5e9c3f674f1e25a0865ce551dfcad21137c471, lint aprobado. Prueba preauth_tabs.php integrada en test.sh; owner_events_filters.py en test-all.sh. No es aceptación del POST real, navegador o 8.5.
+
+
+## Incremento: cotizaciones versionadas
+
+Primer motor de cotización ejecutable: PriceVersion/CouponTerms/PriceQuote, términos confiables de servidor, ID de versión/evento/workspace, mercado/moneda configurados, base y adicionales en minor units enteros, cantidades acotadas, descuento fijo o puntos base, impuesto configurado sobre neto con redondeo half-up; total máximo 10^12 minor units. Cotización inmutable, orden de líneas determinista, TTL provisional 15 min limitado por vigencia de precio/cupón, total cero requiere autorización explícita. No inventa precios ni habilita mercados; verificar moneda, impuestos y rounding contractual antes de cobro. No consume cupón ni concede derecho. 36 comprobaciones PHP 8.4.24 E_ALL, lint y hashes exactos aprobados. Pendientes persistencia de catálogo/versiones/quotes, autorización, reserva atómica de cupón, orden, Mercado Pago, conciliación y aceptación PHP 8.5/DB; DT-007/009/020/022 abiertas.

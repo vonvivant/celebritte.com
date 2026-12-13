@@ -8,6 +8,7 @@ bash scripts/php-strict.sh scripts/check-php.php
 bash scripts/php-strict.sh tests/php_runtime.php
 find src tests scripts public -type f -name '*.php' -print0 | xargs -0 -r -n1 bash scripts/php-strict.sh -l
 bash scripts/php-strict.sh tests/publication_policy.php
+bash scripts/php-strict.sh tests/price_quote.php
 bash scripts/php-strict.sh tests/identity.php
 bash scripts/php-strict.sh tests/infrastructure.php
 bash scripts/php-strict.sh tests/database_config_security.php
