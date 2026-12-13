@@ -9,7 +9,7 @@ if (PHP_SAPI!=='cli-server' || $root===false || realpath($root)!==$root || !is_d
     || ($_SERVER['REMOTE_ADDR']??'')!=='127.0.0.1' || ($_SERVER['DOCUMENT_ROOT']??'')!==$root.'/web') exit(1);
 $host='127.0.0.1:'.($_SERVER['SERVER_PORT']??'');
 if (($_SERVER['HTTP_HOST']??'')!==$host) { http_response_code(403); exit; }
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerAccess','Event/RsvpSummary','Event/OrganizerRsvpCsv','Event/GoalProgress','Event/OrganizerMoneyGoals','Event/OwnerEvents','Event/EventSchedule','Sharing/OrganizerCalendar','Event/Wishlist','Event/OrganizerWishlistCsv','Event/GuestInbox','Event/OrganizerSettings','Event/OrganizerDashboard','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require_once __DIR__.'/../../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerAccess','Event/RsvpSummary','Event/OrganizerRsvpCsv','Event/GoalProgress','Event/OrganizerMoneyGoals','Event/OwnerEvents','Event/EventSchedule','Event/RememberPlanner','Sharing/OrganizerCalendar','Event/Wishlist','Event/OrganizerWishlistCsv','Event/GuestInbox','Event/OrganizerSettings','Event/OrganizerDashboard','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require_once __DIR__.'/../../src/'.$file.'.php';
 
 final class LabQuota implements RateLimitStore
 {
@@ -145,7 +145,7 @@ if (preg_match('~\A/organizer-lab/[0-9a-f]{32}/[0-9a-f]{32}\z~D',$path) && ($_SE
 }
 try {
     $backend=new LabOrganizer($root);
-    $router=new OrganizerRouter($backend,new SessionTransport(hex2bin(trim(file_get_contents($root.'/csrf.hex')))),new OrganizerThrottle(new LabQuota(),hex2bin(trim(file_get_contents($root.'/quota.hex')))),$backend);
+    $router=new OrganizerRouter($backend,new SessionTransport(hex2bin(trim(file_get_contents($root.'/csrf.hex')))),new OrganizerThrottle(new LabQuota(),hex2bin(trim(file_get_contents($root.'/quota.hex')))),$backend,true);
     // Translate only the exact loopback fixture origin/host; no TLS or production proxy claims.
     $server=$_SERVER; $server['HTTPS']='on'; $server['HTTP_HOST']='celebritte.com';
     if (($server['HTTP_ORIGIN']??null)==='http://'.$host) $server['HTTP_ORIGIN']='https://celebritte.com';

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter,OwnerEventBackend,OwnerEvents,OrganizerRsvpCsv,OrganizerWishlistCsv};
+use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter,OwnerEventBackend,OwnerEvents,OrganizerRsvpCsv,OrganizerWishlistCsv,RememberPlanner};
 use Celebritte\Identity\Credentials;
 use Celebritte\Sharing\OrganizerCalendar;
 use Celebritte\Security\{OrganizerThrottle,SessionTransport};
@@ -55,8 +55,9 @@ final class OrganizerRouter
 {
     private const ACTION='organizer_rsvp_update';
     private const CONTENT_ACTION='organizer_content_update';
+    private const REMEMBER_ACTION='organizer_remember_preview';
     private const EVENT_ACTION='owner_event_mutation';
-    public function __construct(private readonly OrganizerBackend $backend,private readonly SessionTransport $transport,private readonly OrganizerThrottle $throttle,private readonly ?OwnerEventBackend $events=null) {}
+    public function __construct(private readonly OrganizerBackend $backend,private readonly SessionTransport $transport,private readonly OrganizerThrottle $throttle,private readonly ?OwnerEventBackend $events=null,private readonly bool $rememberPreview=false) {}
 
     /** Server context and blocking input stream must be provided by trusted deployment code. */
     public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now): OrganizerResponse
@@ -69,19 +70,21 @@ final class OrganizerRouter
             $uri=$server['REQUEST_URI']??null;
             if (!is_string($uri)) return OrganizerResponse::error(404);
             $ownerRoute=preg_match('~\A/owner-events/([0-9a-f]{32})(?:/([0-9a-f]{32}))?\z~D',$uri,$path)===1;
-            $calendarRoute=false; $rsvpExportRoute=false; $wishlistExportRoute=false;
+            $calendarRoute=false; $rsvpExportRoute=false; $wishlistExportRoute=false; $rememberRoute=false;
             if ($ownerRoute) {
                 if ($this->events===null) return OrganizerResponse::error(404);
                 $method=$server['REQUEST_METHOD']??null;
                 if (!in_array($method,isset($path[2])?['POST']:['GET','POST'],true)) return OrganizerResponse::error(405,isset($path[2])?'POST':'GET, POST');
                 $mutation=$method==='POST'; $content=false;
             } else {
-                $calendarRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/calendar\.ics\z~D',$uri,$path)===1;
-                if (!$calendarRoute) $rsvpExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/rsvp\.csv\z~D',$uri,$path)===1;
-                if (!$calendarRoute && !$rsvpExportRoute) $wishlistExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/wishlist\.csv\z~D',$uri,$path)===1;
-                if (!$calendarRoute && !$rsvpExportRoute && !$wishlistExportRoute && !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
+                $rememberRoute=preg_match('~\\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/remember-preview\\z~D',$uri,$path)===1;
+                if ($rememberRoute && !$this->rememberPreview) return OrganizerResponse::error(404);
+                if (!$rememberRoute) $calendarRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/calendar\.ics\z~D',$uri,$path)===1;
+                if (!$rememberRoute && !$calendarRoute) $rsvpExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/rsvp\.csv\z~D',$uri,$path)===1;
+                if (!$rememberRoute && !$calendarRoute && !$rsvpExportRoute) $wishlistExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/wishlist\.csv\z~D',$uri,$path)===1;
+                if (!$rememberRoute && !$calendarRoute && !$rsvpExportRoute && !$wishlistExportRoute && !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
                 if (in_array($path[3]??null,['settings','notifications','money-goals'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
-                $mutation=isset($path[4]); $content=$mutation && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
+                $mutation=$rememberRoute||isset($path[4]); $content=$mutation && !$rememberRoute && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
                 if (($server['REQUEST_METHOD']??null)!==$method) return OrganizerResponse::error(405,$method);
             }
             $peer=$server['REMOTE_ADDR']??null;
@@ -104,6 +107,7 @@ final class OrganizerRouter
                 if ($body===false) return OrganizerResponse::error(503);
                 if (strlen($body)>$max) return OrganizerResponse::error(413);
                 if ((int)$length!==strlen($body)) return OrganizerResponse::error(400);
+                if ($rememberRoute) return $this->previewRemember($path,$body,$origin,$site,$token,$digest,$peer,$now);
                 if ($ownerRoute) return $this->ownerMutation($path,$body,$origin,$site,$token,$digest,$peer,$now);
                 if ($content) {
                     if (!$this->backend instanceof OrganizerContentBackend) return OrganizerResponse::error(503);
@@ -162,9 +166,41 @@ final class OrganizerRouter
             }
             $response=['dashboard'=>$dashboard,'csrf'=>$this->transport->csrf(SessionTransport::SESSION,$token,self::ACTION,$now)];
             if ($this->backend instanceof OrganizerContentBackend) $response['contentCsrf']=$this->transport->csrf(SessionTransport::SESSION,$token,self::CONTENT_ACTION,$now);
+            if ($this->rememberPreview) $response['rememberCsrf']=$this->transport->csrf(SessionTransport::SESSION,$token,self::REMEMBER_ACTION,$now);
             return OrganizerResponse::json($response);
         } catch (OrganizerBadRequest) { return OrganizerResponse::error(400); }
         catch (\Throwable) { return OrganizerResponse::error(503); }
+    }
+    /** Read-only preview: a relative anchor must belong to the freshly authorized event snapshot. */
+    private function previewRemember(array $path,#[\SensitiveParameter] string $body,?string $origin,?string $site,#[\SensitiveParameter] string $token,#[\SensitiveParameter] string $digest,string $peer,int $now): OrganizerResponse
+    {
+        $base=['csrf'=>85,'mode'=>8,'zone'=>80,'fold'=>7,'quietStart'=>5,'quietEnd'=>5];
+        $absolute=['local'=>19,'frequency'=>7,'interval'=>3,'count'=>3];
+        $relative=['anchorId'=>32,'offset'=>5,'unit'=>5];
+        $f=self::fields($body,$base+$absolute+$relative,false);
+        $mode=$f['mode']??null;
+        $expected=$base+match($mode){'absolute'=>$absolute,'relative'=>$relative,default=>throw new OrganizerBadRequest('Invalid preview mode')};
+        if (count($f)!==count($expected)||array_diff_key($expected,$f)) return OrganizerResponse::error(400);
+        if (!$this->transport->permits('POST',$origin,$site,SessionTransport::SESSION,$token,self::REMEMBER_ACTION,$f['csrf'],$now)) return OrganizerResponse::error(403);
+        if (!$this->throttle->allow('POST',$peer,$digest)) return OrganizerResponse::error(429);
+        $dashboard=$this->backend->dashboard($digest,$path[1],$path[2]);
+        if ($dashboard===null) return OrganizerResponse::error(404);
+        $quiet=$f['quietStart']===''&&$f['quietEnd']===''?null:['start'=>$f['quietStart'],'end'=>$f['quietEnd']];
+        try {
+            if ($mode==='absolute') {
+                foreach (['interval','count'] as $key) if (!preg_match('/\A[1-9][0-9]{0,2}\z/D',$f[$key])) return OrganizerResponse::error(400);
+                $rows=RememberPlanner::recurring($f['local'],$f['zone'],$f['frequency'],(int)$f['interval'],(int)$f['count'],$f['fold'],$quiet);
+            } else {
+                if (!preg_match('/\A[0-9a-f]{32}\z/D',$f['anchorId'])||!preg_match('/\A(?:0|-?[1-9][0-9]{0,3})\z/D',$f['offset'])) return OrganizerResponse::error(400);
+                $items=$dashboard['schedule']['items']??null;
+                if (!is_array($items)) return OrganizerResponse::error(503);
+                $anchor=null;
+                foreach ($items as $item) if (($item['id']??null)===$f['anchorId']) {if ($anchor!==null||!is_string($item['start']??null)) return OrganizerResponse::error(503);$anchor=$item['start'];}
+                if ($anchor===null) return OrganizerResponse::error(404);
+                $rows=[RememberPlanner::relative($anchor,$f['zone'],(int)$f['offset'],$f['unit'],$f['fold'],$quiet)];
+            }
+        } catch (\InvalidArgumentException) {return OrganizerResponse::error(400);}
+        return OrganizerResponse::json(['previewOnly'=>true,'zone'=>$f['zone'],'occurrences'=>$rows]);
     }
     /** No public state or actor fields are accepted. All mutations revalidate in the backend. */
     private function ownerMutation(array $path,#[\SensitiveParameter] string $body,?string $origin,?string $site,#[\SensitiveParameter] string $token,#[\SensitiveParameter] string $digest,string $peer,int $now): OrganizerResponse
