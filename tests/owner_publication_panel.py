@@ -5,14 +5,14 @@ from playwright.sync_api import sync_playwright
 
 html=(Path(__file__).resolve().parents[1]/'studio/publication.html').read_text(encoding='utf-8')
 fixture=r'''<script>
-const fake={calls:[],fail:null,version:'9007199254740993',revision:'a'.repeat(32),policy:'8',visibility:'PRIVATE',lifecycle:'PUBLISHED',grants:[]};
+const fake={calls:[],fail:null,version:'9007199254740993',revision:'a'.repeat(32),policy:'8',visibility:'PRIVATE',lifecycle:'PUBLISHED',indexOptIn:false,grants:[]};
 window.fetch=async (url,options={})=>{
  const op=url.split('/').pop();const method=options.method||'GET';const body=options.body?JSON.parse(options.body):null;fake.calls.push({op,method,body,headers:options.headers});
  if(fake.fail===op)return new Response('',{status:403});
- if(op==='grants')return Response.json({grants:fake.grants,canIssue:fake.lifecycle==='PUBLISHED'&&fake.visibility!=='PUBLIC',visibility:fake.visibility,lifecycle:fake.lifecycle,policyVersion:fake.policy,activeUntil:1800003600,csrf:'grant'});
+ if(op==='grants')return Response.json({grants:fake.grants,canIssue:fake.lifecycle==='PUBLISHED'&&fake.visibility!=='PUBLIC',visibility:fake.visibility,lifecycle:fake.lifecycle,policyVersion:fake.policy,activeUntil:1800003600,indexOptIn:fake.indexOptIn,revisionId:fake.lifecycle==='PUBLISHED'?fake.revision:null,csrf:'grant'});
  if(op==='draft'&&method==='GET')return Response.json({version:fake.version,revisionId:fake.revision,project:{title:'Demo'},csrf:'draft',publicationCsrf:'publish'});
  if(op==='draft'){fake.version=String(BigInt(fake.version)+1n);fake.revision='b'.repeat(32);return Response.json({result:'SAVED'});}
- if(op==='publish'){fake.visibility=body.visibility;fake.policy=String(BigInt(fake.policy)+1n);fake.lifecycle='PUBLISHED';return Response.json({result:'PUBLISHED'});}
+ if(op==='publish'){fake.visibility=body.visibility;fake.indexOptIn=body.indexOptIn;fake.policy=String(BigInt(fake.policy)+1n);fake.lifecycle='PUBLISHED';return Response.json({result:'PUBLISHED'});}
  if(op==='unpublish'){fake.lifecycle='UNPUBLISHED';fake.policy=String(BigInt(fake.policy)+1n);return Response.json({result:'UNPUBLISHED'});}
  if(op==='issue'){fake.grants.push({id:'c'.repeat(32),invitationId:body.invitationId,status:'PENDING',expiresAt:1800003500});return Response.json({id:'c'.repeat(32),token:'d'.repeat(64),expiresAt:1800003500});}
  if(op==='revoke'){fake.grants[0].status='REVOKED';return Response.json({result:'REVOKED'});}
@@ -30,6 +30,8 @@ with sync_playwright() as p:
     page.locator('#file').set_input_files({'name':'sample.json','mimeType':'application/json','buffer':b'{"title":"Demo editada"}'})
     page.locator('#save').click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert '9007199254740994' in page.locator('#draft-info').inner_text()
     assert page.evaluate("fake.calls.find(x=>x.method==='POST'&&x.op==='draft').headers['X-Celebritte-Draft-Version']")=='9007199254740993'
+    assert page.locator('#guest-link').get_attribute('href')=='/guest-view-lab/'+'a'*32+'/'+'b'*32
+    page.locator('#visibility').select_option('PUBLIC');page.locator('#index').check();page.locator('#publish').click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert page.locator('#index').is_checked()
     page.locator('#visibility').select_option('INVITE_ONLY');assert page.locator('#index').is_disabled();page.locator('#publish').click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert page.locator('#invitation').is_visible()
     assert page.evaluate("fake.calls.find(x=>x.op==='publish').body.draftVersion")=='9007199254740994'
     page.locator('#issue').click();page.get_by_text('Ingresá el ID de una invitación del evento.',exact=True).wait_for()
@@ -37,8 +39,8 @@ with sync_playwright() as p:
     page.locator('#dismiss').click();assert page.locator('#secret').is_hidden() and page.locator('#bearer').input_value()==''
     page.locator('#filter').select_option('PENDING');page.get_by_role('button',name='Revocar',exact=True).click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert page.locator('#grant-list').get_by_text('Sin credenciales para este filtro.').is_visible()
     page.locator('#filter').select_option('REVOKED');assert page.locator('#grant-list').get_by_text('Revocada',exact=True).is_visible()
-    page.locator('#withdraw').click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert page.locator('#issue').is_disabled()
-    page.evaluate("fake.fail='grants'");page.locator('#reload').click();page.get_by_text('No se pudo consultar el evento.',exact=True).wait_for();assert page.locator('#content').is_hidden() and page.locator('#bearer').input_value()=='' and page.locator('#grant-list').inner_text()==''
+    page.locator('#withdraw').click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert page.locator('#issue').is_disabled() and page.locator('#guest-link-row').is_hidden()
+    page.evaluate("fake.fail='grants'");page.locator('#reload').click();page.get_by_text('No se pudo consultar el evento.',exact=True).wait_for();assert page.locator('#content').is_hidden() and page.locator('#bearer').input_value()=='' and page.locator('#grant-list').inner_text()=='' and page.locator('#draft-info').inner_text()=='' and page.locator('#guest-link').get_attribute('href') is None
     assert not errors,errors
     browser.close()
 print('Owner publication panel: 320px, save CAS, publish, issue, revoke, withdraw, denied reload passed')

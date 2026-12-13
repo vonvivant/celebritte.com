@@ -278,3 +278,6 @@ Renderer de invitado de laboratorio generado reproduciblemente desde CSS y facto
 ## Montaje sandbox
 
 PublicationLabEntry/PublicationLabBootstrap: montaje explícito, sandbox solamente; disabled rechaza antes de leer o conectar. Permite las dos familias API y dos shells GET fijos (guest-view.html, publication.html), inyecta únicamente ámbito hexadecimal validado, sin contenido de evento en HTML inicial. API revalida sesión/derechos; shell owner exige cookie bien formada, no es autorización de DB. Entrada directa HTTPS, no forwarded; HTML no-store/noindex, CSP para scripts/estilos authored y fetch same-origin. 22 comprobaciones PHP 8.4.24 E_ALL del montaje con PDO/backend simulados, lint y 47+48 regresiones HTTP, runtime repetido. Sin entrada pública, no ejecuta migraciones ni configura credenciales. Pendientes ejercicio loopback integrado, PHP 8.5/DB, hosting y aprobación.
+
+
+El panel conserva indexOptIn vigente, ofrece enlace de vista de invitado sin código sólo mientras hay revisión publicada y derecho, y limpia metadatos/enlace además de tokens ante denegación o salida. Se invalidan lecturas de archivo tras pagehide y no se vuelve a revelar un código ocultado durante recarga fallida. 38 checks PHP y recorrido Chromium 320px actualizado aprobados; sin hosting/DB real.

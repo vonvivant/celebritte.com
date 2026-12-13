@@ -1,5 +1,7 @@
 # Changelog
 
+- Conservación de indexación, enlace de invitado sin secreto y limpieza de metadatos del panel.
+
 - Montaje sandbox de API y vistas de publicación; ver docs/13.
 
 - Vista de invitado de sólo lectura generada desde el renderer del Studio; ver docs/13.
