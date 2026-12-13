@@ -75,10 +75,10 @@ async function rsvpAction(save=false){
  }catch{if(ticket===epoch){clearRsvp();status('No se pudo confirmar la asistencia. Consultá el estado antes de reintentar.');}}
  finally{if(ticket===epoch){busy=false;controls();if(rsvp){by('rsvp-panel').scrollIntoView({block:'nearest'});by('rsvp-status').focus();}}}
 }
-// Inbox is a separate authorized, paginated view; pending request identity lives only in this tab.
+// Inbox is a separate authorized, paginated view; pending text is tab-local; an explicitly saved non-secret request ID can be reused.
 let inbox=null,pendingInbox=null;
 function clearInbox(keepPending=false){
- inbox=null;if(!keepPending)pendingInbox=null;by('inbox-panel').hidden=true;by('inbox-send-panel').hidden=true;by('wish-list').replaceChildren();by('wish-page').textContent='';by('inbox-pending').textContent='';by('inbox-kind').value='message';by('inbox-body').value='';
+ inbox=null;if(!keepPending)pendingInbox=null;by('inbox-panel').hidden=true;by('inbox-send-panel').hidden=true;by('wish-list').replaceChildren();by('wish-page').textContent='';by('inbox-pending').textContent='';by('inbox-kind').value='message';by('inbox-body').value='';by('inbox-request-id').value='';
 }
 function inboxSnapshot(raw,page){
  projectRecord(raw,['canSend','wishes','page','hasMore','csrf']);
@@ -88,7 +88,7 @@ function inboxSnapshot(raw,page){
 }
 function inboxControls(){
  by('inbox-panel').disabled=busy||!inbox;by('inbox-prev').disabled=!inbox||inbox.page===0;by('inbox-next').disabled=!inbox?.hasMore;
- by('inbox-kind').disabled=!!pendingInbox;by('inbox-body').disabled=!!pendingInbox;by('inbox-discard').hidden=!pendingInbox;by('inbox-send').textContent=pendingInbox?'Reintentar el mismo envío':'Enviar';by('inbox-send').disabled=!inbox?.canSend;
+ by('inbox-request-id').readOnly=!!pendingInbox;by('inbox-kind').disabled=!!pendingInbox;by('inbox-body').disabled=!!pendingInbox;by('inbox-discard').hidden=!pendingInbox;by('inbox-send').textContent=pendingInbox?'Reintentar el mismo envío':'Enviar';by('inbox-send').disabled=!inbox?.canSend;
  for(const button of by('preview').querySelectorAll('.guest-inbox-trigger'))button.disabled=busy;
 }
 function renderInbox(){
@@ -96,8 +96,9 @@ function renderInbox(){
  for(const row of inbox.wishes){const article=el('article');article.className='guest-wish';article.append(el('p',row.body));target.append(article);}
  if(!inbox.wishes.length)target.append(el('p','No hay deseos publicados en esta página.'));
  by('wish-page').textContent='Página '+(inbox.page+1);by('inbox-send-panel').hidden=!inbox.canSend;
- if(!inbox.canSend){pendingInbox=null;by('inbox-body').value='';}
- if(pendingInbox){by('inbox-kind').value=pendingInbox.kind;by('inbox-body').value=pendingInbox.body;}
+ if(!inbox.canSend){pendingInbox=null;by('inbox-body').value='';by('inbox-request-id').value='';}
+ if(inbox.canSend&&!pendingInbox&&!by('inbox-request-id').value)by('inbox-request-id').value=requestId();
+ if(pendingInbox){by('inbox-kind').value=pendingInbox.kind;by('inbox-body').value=pendingInbox.body;by('inbox-request-id').value=pendingInbox.requestId;}
  by('inbox-pending').textContent=pendingInbox?'El envío anterior no quedó confirmado. Reintentá con el mismo identificador para evitar duplicados.':'';by('inbox-panel').hidden=false;
 }
 async function loadInbox(ticket,page){
@@ -111,7 +112,7 @@ function validInboxText(value){return typeof value==='string'&&value.trim()!==''
 function requestId(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');}
 async function inboxAction(op='read',page=0){
  if(busy||!endpoint||!state||showCard||!Number.isInteger(page)||page<0||page>9||(op==='send'&&!inbox?.canSend))return;
- if(op==='send'&&!pendingInbox){const kind=by('inbox-kind').value,body=by('inbox-body').value;if(!['message','wish'].includes(kind)||!validInboxText(body)){status('Escribí un texto de hasta 4000 bytes.');return;}pendingInbox={requestId:requestId(),kind,body};}
+ if(op==='send'&&!pendingInbox){const kind=by('inbox-kind').value,body=by('inbox-body').value;if(!['message','wish'].includes(kind)||!validInboxText(body)){status('Escribí un texto de hasta 4000 bytes.');return;}const id=by('inbox-request-id').value;if(!/^[0-9a-f]{32}$/.test(id)){status('Revisá el código de reintento: debe contener 32 caracteres hexadecimales en minúscula.');return;}pendingInbox={requestId:id,kind,body};}
  const previous=inbox;busy=true;const ticket=epoch;clearRsvp();by('inbox-panel').hidden=true;by('wish-list').replaceChildren();by('wish-page').textContent='';controls();status('Consultando mensajes…');let confirmed=false;
  try{
   let message='';if(op==='send'){
@@ -122,7 +123,7 @@ async function inboxAction(op='read',page=0){
    if(ticket!==epoch)return;
    if(response.status===404){clearView();await read(ticket);return;}
    if(response.status===409)message='Se alcanzó un límite o existe un conflicto. No se creó un nuevo envío confirmado.';
-   else if(response.ok){const result=await response.json();if(ticket!==epoch)return;if(!['SUBMITTED','ALREADY_SUBMITTED'].includes(result.result))throw Error('Unexpected inbox result');confirmed=true;pendingInbox=null;by('inbox-body').value='';message='Mensaje recibido. Los deseos requieren aprobación para aparecer.';}
+   else if(response.ok){const result=await response.json();if(ticket!==epoch)return;if(!['SUBMITTED','ALREADY_SUBMITTED'].includes(result.result))throw Error('Unexpected inbox result');confirmed=true;pendingInbox=null;by('inbox-body').value='';by('inbox-request-id').value='';message='Mensaje recibido. Los deseos requieren aprobación para aparecer.';}
    else throw Error('Inbox not confirmed');
   }
   if(!await loadInbox(ticket,page)){if(ticket===epoch){clearView();await read(ticket);}return;}
@@ -132,7 +133,7 @@ async function inboxAction(op='read',page=0){
 }
 function discardInbox(){
  if(!pendingInbox||busy)return;if(!confirm('El envío podría haber sido recibido. ¿Descartar este intento?'))return;
- pendingInbox=null;by('inbox-body').value='';if(inbox)renderInbox();controls();status('Intento descartado.');
+ pendingInbox=null;by('inbox-body').value='';by('inbox-request-id').value='';if(inbox)renderInbox();controls();status('Intento descartado.');
 }
 // Fetch current guest-visible rows on explicit request; never retain them across a render or access reload.
 async function detailsAction(type,output){
@@ -184,7 +185,7 @@ async function read(ticket){
 }
 async function action(op){
  if(busy||!endpoint)return;
- if(pendingInbox&&!confirm('Hay un envío incierto. Si continuás, se perderá el identificador de reintento de esta pestaña. ¿Continuar?'))return;
+ if(pendingInbox&&!confirm('Hay un envío incierto. Conservá el código de reintento y recordá el texto exacto si querés recuperarlo después. ¿Continuar?'))return;
  let code='';if(op==='redeem'){code=by('token').value;if(!/^[0-9a-f]{64}$/.test(code)){by('token').value='';status('Revisá el código de acceso.');return;}}
  busy=true;const ticket=epoch;clearView();controls();status('Consultando…');
  try{

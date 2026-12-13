@@ -18,6 +18,7 @@ python3 tests/owner_events_browser.py
 python3 tests/owner_publication_panel.py
 node scripts/build-guest-view.js
 node tests/guest_view.js
+node tests/guest_details_ui.js
 python3 tests/guest_rsvp_ui.py
 python3 tests/guest_inbox_ui.py
 python3 tests/backup_artifact.py
