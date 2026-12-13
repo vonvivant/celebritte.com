@@ -363,3 +363,7 @@ Policy::guestMayRead para PRIVATE/INVITE_ONLY exige coincidencia exacta de polic
 ## Regresión focalizada 2026-12-13
 
 230 checks PHP en seis suites ejecutadas juntas sobre copias cotejadas (owner_events, organizer_wishlist_csv, preauth_tabs, price_quote, payment_reconciliation, billing_checkout), lint de 15 PHP y 10 checks V8 de filtros por separado. Las suites nuevas están registradas en test.sh/test-all.sh según corresponda. Sin ejecución del runner integral PHP 8.5, SQL 005, pruebas reales de concurrencia, proveedor o navegador integral. No promover a producción.
+
+
+## Runner Studio — 2026-12-13
+Runner Studio: 13 suites Python entregan el JS generado a Node por stdin UTF-8, no mediante un argumento -e sujeto a MAX_ARG_STRLEN; ajustado argv de inventario de láminas. Se reprodujo E2BIG con 200.000 bytes y la variante stdin completó conservando el argumento de inventario. Prueba del transporte, no ejecución integral de las 13 suites.

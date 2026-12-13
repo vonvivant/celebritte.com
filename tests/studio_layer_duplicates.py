@@ -31,5 +31,5 @@ assert.deepEqual(planLayerCopies([],[o,opposite]).values.map(v=>v.value.x),[100,
 assert.equal(planLayerCopies([],[{...o,locked:true}]),null);
 assert.equal(planLayerCopies([],[{...o,start:{x:101,y:0}}]),null);
 """
-subprocess.run(["node","-e",js],check=True)
+subprocess.run(['node','-'],input=js,text=True,encoding='utf-8',check=True)
 print("15 duplicate logic checks passed")

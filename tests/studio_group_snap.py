@@ -11,4 +11,4 @@ a.equal(batchSnapOffsets(g,-3,13,limits,-1).dx,-5);
 a.equal(batchSnapOffsets(g,3,13,{...limits,x:[-3,3]},1).x,null);
 a.equal(batchSnapOffsets({...g,units:{x:10,y:10}},3,13,limits,1).x,null);
 """
-subprocess.run(["node","-e",js],check=True)
+subprocess.run(['node','-'],input=js,text=True,encoding='utf-8',check=True)

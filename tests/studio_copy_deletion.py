@@ -19,4 +19,4 @@ a.equal(planCopyDeletion(records,groups,[],overrides,[{id:'a'}]),null);
 p=planCopyDeletion(records,groups,[],overrides,[{id:'a-copy-2'}]);
 a.deepEqual(p.groups[1].ids,['b','c']);
 """
-subprocess.run(["node","-e",js],check=True)
+subprocess.run(['node','-'],input=js,text=True,encoding='utf-8',check=True)

@@ -13,4 +13,4 @@ a.equal(planGroupRotation([{...o[0],locked:true},o[1]],15,b),null);
 a.equal(planGroupRotation(o,90,{...b,x:[-10,10]}),null);
 a.equal(o[0].start.rotation,170);
 """
-subprocess.run(["node","-e",js],check=True)
+subprocess.run(['node','-'],input=js,text=True,encoding='utf-8',check=True)

@@ -13,4 +13,4 @@ a.equal(planGroupLayout(o,'x','align',{...b,x:[-10,10]}),null);
 a.equal(planGroupLayout([{...o[0],locked:true},...o.slice(1)],'x','align',b),null);
 a.equal(o[1].start.x,0);
 """
-subprocess.run(["node","-e",js],check=True)
+subprocess.run(['node','-'],input=js,text=True,encoding='utf-8',check=True)

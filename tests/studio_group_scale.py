@@ -14,4 +14,4 @@ a.equal(planGroupScale([o[0]],1.1,b),null);
 a.equal(planGroupScale([{...o[0],locked:true},o[1]],1.1,b),null);
 a.equal(o[0].start.scale,100);
 """
-subprocess.run(["node","-e",js],check=True)
+subprocess.run(['node','-'],input=js,text=True,encoding='utf-8',check=True)
