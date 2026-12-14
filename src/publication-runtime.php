@@ -9,6 +9,6 @@ foreach ([
     'Studio/StudioProjectValidator.php','Studio/PdoStudioDraftStore.php',
     'Publication/Policy.php','Publication/PdoPublicationSnapshot.php','Publication/PdoPublishedRevision.php','Publication/PdoEventPublication.php',
     'Publication/PdoGuestAccess.php','Sharing/ShareMetadata.php','Sharing/PublishedCardTheme.php','Sharing/InvitationCard.php','Sharing/LocalQrEncoder.php','Sharing/PublicCardDocument.php','Sharing/PublicSitemap.php','Sharing/SitemapIndex.php','Publication/PdoPublicSitemap.php','Publication/PublicEventHtml.php','Publication/PdoPublishedEventReader.php','Http/GuestEventRouter.php','Http/PublicEventRouter.php','Http/SitemapRouter.php','Http/OwnerPublicationRouter.php',
-    'Infrastructure/PublicationLabBootstrap.php','Http/PublicationLabEntry.php',
+    'Infrastructure/PublicationLabBootstrap.php','Http/PublicationLabEntry.php','Http/OrganizerUnsubscribeLab.php',
 ] as $publicationDeclaration) require_once __DIR__.'/'.$publicationDeclaration;
 unset($publicationDeclaration);
