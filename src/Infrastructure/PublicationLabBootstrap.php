@@ -7,7 +7,7 @@ use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader,PdoEventPubli
 use Celebritte\Event\{PdoGuestRsvp,PdoGuestInbox,PdoGuestDetails};
 use Celebritte\Studio\{StudioProjectValidator,PdoStudioDraftStore};
 use Celebritte\Security\{SessionTransport,GuestThrottle,OrganizerThrottle};
-use Celebritte\Sharing\ArtworkExporter;
+use Celebritte\Sharing\{ArtworkExporter,PrivateArtworkExporter};
 
 /** Request-local, sandbox-only assembly. No migration, provider I/O or production activation. */
 final readonly class PublicationLabRoutes
@@ -16,11 +16,11 @@ final readonly class PublicationLabRoutes
 }
 final class PublicationLabBootstrap
 {
-    public static function assemble(\PDO $pdo,StudioProjectValidator $validator,SessionTransport $transport,GuestThrottle $guestQuota,OrganizerThrottle $ownerQuota,string $merchant,?ArtworkExporter $exporter=null): PublicationLabRoutes
+    public static function assemble(\PDO $pdo,StudioProjectValidator $validator,SessionTransport $transport,GuestThrottle $guestQuota,OrganizerThrottle $ownerQuota,string $merchant,?ArtworkExporter $exporter=null,?PrivateArtworkExporter $privateExporter=null): PublicationLabRoutes
     {
         $access=new PdoGuestAccess($pdo,$merchant,'sandbox');
         $reader=new PdoPublishedEventReader($pdo,$validator,$merchant,'sandbox',false);
         $drafts=new PdoStudioDraftStore($pdo,$validator);$publication=new PdoEventPublication($pdo,$validator,$merchant,'sandbox');
-        return new PublicationLabRoutes(new GuestEventRouter(new PdoGuestEventBackend($access,$reader),$guestQuota,new PdoGuestRsvp($pdo,$merchant,'sandbox'),$transport,new PdoGuestInbox($pdo,$merchant,'sandbox'),new PdoGuestDetails($pdo,$merchant,'sandbox')),new OwnerPublicationRouter(new PdoOwnerPublicationBackend($access,$drafts,$publication),$transport,$ownerQuota,$drafts),new PublicEventRouter($reader,$guestQuota,$exporter));
+        return new PublicationLabRoutes(new GuestEventRouter(new PdoGuestEventBackend($access,$reader),$guestQuota,new PdoGuestRsvp($pdo,$merchant,'sandbox'),$transport,new PdoGuestInbox($pdo,$merchant,'sandbox'),new PdoGuestDetails($pdo,$merchant,'sandbox'),$privateExporter),new OwnerPublicationRouter(new PdoOwnerPublicationBackend($access,$drafts,$publication),$transport,$ownerQuota,$drafts),new PublicEventRouter($reader,$guestQuota,$exporter));
     }
 }

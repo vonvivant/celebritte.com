@@ -29,6 +29,10 @@ ck(preg_match('~<script type="application/json" id="artwork-data">(.*?)</script>
 $data=json_decode($m[1],true,32,JSON_THROW_ON_ERROR);
 ck($data['guest']===true&&$data['url']==="/guest-view-lab/$w/$e"&&$data['project']['blocks']===[]&&!array_key_exists('print',$data)&&!array_key_exists('digital',$data));
 foreach([$session,'PRIVATE_SECTION_SENTINEL','EDITOR_SENTINEL','<script>evil()'] as $secret)ck(!str_contains($response->body(),$secret));
+$fixed=$send($cookie+['REQUEST_URI'=>$base['REQUEST_URI'].'-square','HTTP_ACCEPT_LANGUAGE'=>'fr,pt-BR;q=0.9,en;q=0.8']);
+ck($fixed->status===200&&preg_match('~<script type="application/json" id="artwork-data">(.*?)</script>~s',$fixed->body(),$m)===1);
+$data=json_decode($m[1],true,32,JSON_THROW_ON_ERROR);ck($data['guest']===true&&$data['digital']==='square'&&$data['locale']==='pt'&&!isset($data['print']));
+ck($send($cookie+['REQUEST_URI'=>$base['REQUEST_URI'].'-square/download.pdf'])->status===404);
 $before=$b->artReads;
 foreach([[['REQUEST_METHOD'=>'POST'],405],[['HTTP_SEC_FETCH_SITE'=>'cross-site'],403],[['REQUEST_URI'=>$base['REQUEST_URI'].'?token=x'],404],[['HTTP_COOKIE'=>$name.'=bad'],400]] as [$override,$expected])ck($send(array_replace($cookie,$override))->status===$expected);
 ck($b->artReads===$before);

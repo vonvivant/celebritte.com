@@ -48,6 +48,8 @@ ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/agenda.ics','REQUEST_METHO
 ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/agenda.ics']))->status===404);
 ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/card/artwork','REQUEST_METHOD'=>'POST']))->status===405);
 ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/card/artwork']))->status===404);
+ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/card/artwork-square/download.pdf']))->status===404);
+ck($send(array_replace($base,['REQUEST_URI'=>$guest.'/card/artwork-square/download.pdf','REQUEST_METHOD'=>'POST']))->status===405);
 $studioPage="/owner-studio-lab/$w/$e";
 ck($send(array_replace($base,['REQUEST_URI'=>$studioPage]))->status===403);
 ck($send(array_replace($base,['REQUEST_URI'=>$studioPage,'REQUEST_METHOD'=>'POST']+$cookie))->status===405);

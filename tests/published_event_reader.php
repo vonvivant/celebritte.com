@@ -53,7 +53,7 @@ $art=fn(SnapshotPdo $db,?string $token=null)=>(new PdoPublishedEventReader($db,$
 $db=new SnapshotPdo($base);ck($art($db,$session)===null&&!$db->steps);
 $db=new SnapshotPdo($privateBase);ck($art($db)===null&&!$db->steps);
 $db=new SnapshotPdo([...$privateBase,$stale]);ck($art($db,$session)===null&&!$db->steps);
-$db=new SnapshotPdo([...$privateBase,$grant,$payload,$clock]);$artOut=$art($db,$session);ck($artOut['privateArtwork']===true&&$artOut['indexable']===false&&!$db->steps);
+$db=new SnapshotPdo([...$privateBase,$grant,$payload,$clock]);$artOut=$art($db,$session);ck($artOut['privateArtwork']===true&&$artOut['indexable']===false&&$artOut['revisionId']===$r&&$artOut['policyVersion']===$v&&$artOut['workspace']===$w&&$artOut['event']===$e&&!$db->steps);
 $artExpired=$clock;$artExpired[1]=$now+900;$db=new SnapshotPdo([...$privateBase,$grant,$payload,$artExpired]);ck($art($db,$session)===null&&!$db->steps);
 echo "$n published event reader checks passed\n";
 

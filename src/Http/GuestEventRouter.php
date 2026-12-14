@@ -4,7 +4,7 @@ namespace Celebritte\Http;
 
 use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader};
 use Celebritte\Security\{GuestThrottle,SessionTransport};
-use Celebritte\Sharing\PublishedArtworkCard;
+use Celebritte\Sharing\{PublishedArtworkCard,PrivateArtworkExporter};
 use Celebritte\Event\{GuestRsvpBackend,GuestInboxBackend,GuestInbox,GuestDetailsBackend,GuestAgendaBackend};
 
 interface GuestEventBackend
@@ -99,16 +99,17 @@ final readonly class GuestEventResponse
 /** Direct HTTPS laboratory transport; not mounted in public/index.php. No query token or automatic GET redemption. */
 final class GuestEventRouter
 {
-    public function __construct(private readonly GuestEventBackend $backend,private readonly GuestThrottle $quota,private readonly ?GuestRsvpBackend $rsvp=null,private readonly ?SessionTransport $transport=null,private readonly ?GuestInboxBackend $inbox=null,private readonly ?GuestDetailsBackend $details=null) {}
+    public function __construct(private readonly GuestEventBackend $backend,private readonly GuestThrottle $quota,private readonly ?GuestRsvpBackend $rsvp=null,private readonly ?SessionTransport $transport=null,private readonly ?GuestInboxBackend $inbox=null,private readonly ?GuestDetailsBackend $details=null,private readonly ?PrivateArtworkExporter $privateExporter=null) {}
     public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now): GuestEventResponse
     {
         try {
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/details|/agenda\.ics|/card/artwork|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/details|/agenda\.ics|/card/artwork(?:-(?:portrait|square)(?:/download\.(?:pdf|png|jpg))?)?|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
             $rsvpRoute=($p[3]??null)==='/rsvp';$inboxRoute=str_starts_with($p[3]??'','/inbox');$method=$server['REQUEST_METHOD']??null;
-            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute||in_array($p[3]??null,['/details','/agenda.ics','/card/artwork'],true)?['GET']:(isset($p[3])?['POST']:['GET']));
+            $artworkRoute=str_starts_with($p[3]??'','/card/artwork');
+            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute||$artworkRoute||in_array($p[3]??null,['/details','/agenda.ics'],true)?['GET']:(isset($p[3])?['POST']:['GET']));
             if (!in_array($method,$allowed,true)) return GuestEventResponse::error(405,implode(', ',$allowed));
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             if (($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com')) return GuestEventResponse::error(403);
@@ -156,12 +157,27 @@ final class GuestEventRouter
                 if ($details===null) return GuestEventResponse::error(404);
                 return GuestEventResponse::project(['schedule'=>$details['schedule'],'wishlist'=>$details['wishlist']]);
             }
-            if (($p[3]??null)==='/card/artwork') {
+            if ($artworkRoute) {
+                $route=$p[3];$preset=null;$kind=null;
+                if (preg_match('~\A/card/artwork-(portrait|square)(?:/download\.(pdf|png|jpg))?\z~D',$route,$match)) {$preset=$match[1];$kind=$match[2]??null;}
+                if ($kind!==null&&$this->privateExporter===null) return GuestEventResponse::error(404);
                 if ($session===null||!$this->backend instanceof GuestArtworkBackend) return GuestEventResponse::error(404);
                 $art=$this->backend->readArtwork($p[1],$p[2],$session);
                 if ($art===null) return GuestEventResponse::error(404);
                 if (($art['privateArtwork']??null)!==true||($art['indexable']??null)!==false||!is_array($art['project']??null)) return GuestEventResponse::error(503);
-                return GuestEventResponse::guestArtwork(PublishedArtworkCard::renderGuest($art['project'],'/guest-view-lab/'.$p[1].'/'.$p[2]));
+                $locale=self::artworkLocale($server['HTTP_ACCEPT_LANGUAGE']??null);
+                $path='/guest-view-lab/'.$p[1].'/'.$p[2];
+                $document=PublishedArtworkCard::renderGuest($art['project'],$path,$locale,$preset);
+                if ($kind===null) return GuestEventResponse::guestArtwork($document);
+                $identity=self::privateExportIdentity($art,$p[1],$p[2]);
+                $bytes=$this->privateExporter->renderPrivate($document,$preset,$kind);
+                // A private grant must still be valid after rendering; no public fallback.
+                $fresh=$this->backend->readArtwork($p[1],$p[2],$session);
+                if ($fresh===null) return GuestEventResponse::error(404);
+                if (($fresh['privateArtwork']??null)!==true||($fresh['indexable']??null)!==false||!is_array($fresh['project']??null)) return GuestEventResponse::error(503);
+                if ($identity!==self::privateExportIdentity($fresh,$p[1],$p[2])
+                    ||!hash_equals(hash('sha256',$document),hash('sha256',PublishedArtworkCard::renderGuest($fresh['project'],$path,$locale,$preset)))) return GuestEventResponse::error(409);
+                return GuestEventResponse::artworkDownload($bytes,$kind);
             }
             $out=$this->backend->read($p[1],$p[2],$session);if ($out===null) return GuestEventResponse::error(404);
             if (!is_array($out['project']??null)||!is_bool($out['indexable']??null)) return GuestEventResponse::error(503);
@@ -169,10 +185,31 @@ final class GuestEventRouter
             if (($out['privateArtwork']??false)===true) {
                 if ($session===null||$out['indexable']) return GuestEventResponse::error(503);
                 $result['privateArtwork']=true;
+                if ($this->privateExporter!==null&&$this->backend instanceof GuestArtworkBackend) $result['privateArtworkDownloads']=true;
             }
             return GuestEventResponse::project($result);
         } catch (\Throwable) {return GuestEventResponse::error(503);}
     }
+    /** Choose only a supported UI language; never interpolate a request header. */
+    private static function artworkLocale(mixed $header):string
+    {
+        if (!is_string($header)||strlen($header)>512) return 'es';
+        $best='es';$weight=0.0;
+        foreach (explode(',',$header) as $part) {
+            if (!preg_match('/\A\s*(es|en|pt)(?:-[a-z0-9]{1,8})*(?:\s*;\s*q=(0(?:\.[0-9]{0,3})?|1(?:\.0{0,3})?))?\s*\z/iD',$part,$m)) continue;
+            $q=isset($m[2])?(float)$m[2]:1.0;
+            if ($q>$weight) {$weight=$q;$best=strtolower($m[1]);}
+        }
+        return $best;
+    }
+    /** Internal snapshot identity; not part of the guest projection. */
+    private static function privateExportIdentity(array $snapshot,string $workspace,string $event):array
+    {
+        $revision=$snapshot['revisionId']??null;$version=$snapshot['policyVersion']??null;
+        if (($snapshot['workspace']??null)!==$workspace||($snapshot['event']??null)!==$event||!is_string($revision)||preg_match('/\A[0-9a-f]{32}\z/D',$revision)!==1||!is_int($version)||$version<1) throw new \RuntimeException('Private export snapshot invalid');
+        return [$revision,$version];
+    }
+
     /** Family RSVP is a separate authorized operation, not a side effect of a published read. */
     private function rsvp(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,string $workspace,string $event,string $name,string $method,?string $origin,?string $site,string $peer): GuestEventResponse
     {

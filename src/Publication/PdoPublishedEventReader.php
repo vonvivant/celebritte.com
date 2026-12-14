@@ -39,6 +39,9 @@ final class PdoPublishedEventReader implements PublicEventBackend
             if (!$this->publication->stillReadable($s,$grant)) return $this->finish(null);
             $out=['project'=>$project,'indexable'=>Policy::mayIndex($s['event'])];
             if ($grant!==null) $out['privateArtwork']=true;
+            if ($privateArtworkOnly) {
+                $out['workspace']=$workspace;$out['event']=$event;$out['revisionId']=$s['revisionId'];$out['policyVersion']=$s['event']->policyVersion;
+            }
             return $this->finish($out);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}

@@ -8,8 +8,14 @@ interface ArtworkExporter
     public function render(#[\SensitiveParameter] string $html,string $preset,string $kind):string;
 }
 
+/** Separate opt-in; never infer private-export permission from the public adapter. */
+interface PrivateArtworkExporter
+{
+    public function renderPrivate(#[\SensitiveParameter] string $html,string $preset,string $kind):string;
+}
+
 /** Optional isolated Unix lab adapter. No request-controlled executable, path, environment or shell. */
-final readonly class ProcessArtworkExporter implements ArtworkExporter
+final readonly class ProcessArtworkExporter implements ArtworkExporter,PrivateArtworkExporter
 {
     private const PRESETS=['portrait','square','postcard','print-landscape','print-portrait'];
     public const MAX_BYTES=16777216;
@@ -28,7 +34,12 @@ final readonly class ProcessArtworkExporter implements ArtworkExporter
         return $s!==false&&($s['mode']&0170000)===$type&&($s['mode']&0077)===0&&($type!==0100000||$s['nlink']===1);
     }
     public function render(#[\SensitiveParameter] string $html,string $preset,string $kind):string
+    {return $this->run($html,$preset,$kind,false);}
+    public function renderPrivate(#[\SensitiveParameter] string $html,string $preset,string $kind):string
+    {return $this->run($html,$preset,$kind,true);}
+    private function run(#[\SensitiveParameter] string $html,string $preset,string $kind,bool $private):string
     {
+        if ($private&&!in_array($preset,['portrait','square'],true)) throw new \InvalidArgumentException('Private digital preset required');
         if (!in_array($preset,self::PRESETS,true)||!in_array($kind,['pdf','png','jpg'],true)||$html===''||strlen($html)>4194304) throw new \InvalidArgumentException('Invalid export request');
         if (!self::privateMode($this->spool,0040000)||!self::privateMode($this->spool.'/export.lock',0100000)) throw new \RuntimeException('Export workspace unavailable');
         $lock=@fopen($this->spool.'/export.lock','r+b');
@@ -44,6 +55,7 @@ final readonly class ProcessArtworkExporter implements ArtworkExporter
             if (file_put_contents($source,$html,LOCK_EX)!==strlen($html)||!chmod($source,0600)) throw new \RuntimeException('Export input unavailable');
             // GNU timeout owns the child process group. No sandbox opt-out or ambient secrets.
             $command=['/usr/bin/timeout','--kill-after=2s','20s',$this->python,$this->script,$source,$target,'--preset',$preset,'--chromium',$this->chromium];
+            if ($private) $command[]='--private-guest';
             $env=['PATH'=>'/usr/bin:/bin','HOME'=>$job,'TMPDIR'=>$job,'XDG_CACHE_HOME'=>$job,'LANG'=>'C.UTF-8','PYTHONNOUSERSITE'=>'1'];
             $process=proc_open($command,[0=>['file','/dev/null','r'],1=>['file','/dev/null','w'],2=>['file','/dev/null','w']],$pipes,$job,$env,['bypass_shell'=>true]);
             if (!is_resource($process)||proc_close($process)!==0||!self::privateMode($target,0100000)) throw new \RuntimeException('Artwork export failed');

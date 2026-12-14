@@ -19,10 +19,13 @@ final class PublishedArtworkCard
     }
 
     /** Guest route requires a currently resolved private grant, not merely a syntactic URL. */
-    public static function renderGuest(array $project,string $path,string $locale='es'):string
+    public static function renderGuest(array $project,string $path,string $locale='es',?string $digital=null):string
     {
         if (preg_match('~\A/guest-view-lab/[0-9a-f]{32}/[0-9a-f]{32}\z~D',$path)!==1||!in_array($locale,['es','en','pt'],true)) throw new \InvalidArgumentException('Invalid guest artwork context');
-        return self::document(['project'=>self::project($project),'url'=>$path,'locale'=>$locale,'guest'=>true]);
+        if ($digital!==null&&!in_array($digital,['portrait','square'],true)) throw new \InvalidArgumentException('Invalid private digital preset');
+        $payload=['project'=>self::project($project),'url'=>$path,'locale'=>$locale,'guest'=>true];
+        if ($digital!==null) $payload['digital']=$digital;
+        return self::document($payload);
     }
 
     private static function project(array $project):array
