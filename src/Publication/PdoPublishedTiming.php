@@ -54,7 +54,7 @@ final class PdoPublishedTiming implements OwnerPublishedTimingBackend
             return ['shareVersion'=>(string)($selected['version']??0),'policyVersion'=>(string)$s['event']->policyVersion,'revisionId'=>$s['revisionId'],
                 'current'=>$current,'shared'=>$shared===null?null:array_intersect_key($shared,array_flip(['start','end','zone'])),
                 'status'=>$shared!==null?'ACTIVE':($selected===null?'NONE':($selected['revisionId']===null?'WITHDRAWN':'STALE')),
-                'canShare'=>$live&&$current['fields']!==null&&($selected['version']??0)<self::MAX_VERSION];
+                'canShare'=>$live&&$current['fields']!==null&&($selected['version']??0)<self::MAX_VERSION-1];
         });
     }
 

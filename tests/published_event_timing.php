@@ -62,4 +62,11 @@ $notShared=$shared;$notShared[1]=false;$db=new SnapshotPdo([$notShared]);$db->ac
 $db=new SnapshotPdo([...$prefix,$selected,$new,$shared,$owner,$clock]);$out=$store($db)->view($digest,$w,$e);ck($out['status']==='ACTIVE'&&$out['shared']===$fields&&$out['current']['fields']['end']===$new[1]['end']&&$out['canShare']&&!$db->steps);
 $db=new SnapshotPdo([...$prefix,$selected,$new,$notShared,$owner,$clock]);$out=$store($db)->view($digest,$w,$e);ck($out['status']==='STALE'&&$out['shared']===null&&$out['canShare']&&!$db->steps);
 $db=new SnapshotPdo([...$prefix,$none,$latest,$owner,$clock,$insert],false);try{$set($db);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck(end($db->log)==='rollback'&&!$db->steps);}
+$ceiling=PdoPublishedTiming::MAX_VERSION-1;
+$last=$selected;$last[1]['version']=(string)$ceiling;
+$lastShared=$shared;$lastShared[1]['version']=(string)$ceiling;
+$db=new SnapshotPdo([...$prefix,$last,$new,$lastShared,$owner,$clock]);$out=$store($db)->view($digest,$w,$e);ck(!$out['canShare']&&$out['status']==='ACTIVE'&&!$db->steps);
+$db=new SnapshotPdo([...$prefix,$last,$new,$owner,$clock]);ck($set($db,$ceiling,2)['result']==='LIMIT'&&!$db->steps);
+$final=$withdraw;$final[2]=[PdoPublishedTiming::MAX_VERSION,null,null,null,$now,$wb,$eb,$ceiling];
+$db=new SnapshotPdo([...$prefix,$last,$owner,$clock,$final]);ck($set($db,$ceiling,null)===['result'=>'WITHDRAWN','shareVersion'=>(string)PdoPublishedTiming::MAX_VERSION]&&!$db->steps);
 echo "$n published timing persistence checks passed (PDO statements simulated)\n";
