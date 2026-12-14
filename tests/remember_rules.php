@@ -12,7 +12,7 @@ ck(array_column(R::occurrences($f),'utc')===['2027-01-01T10:00:00Z','2027-01-02T
 ck(R::occurrences($rel)===null);ck(R::occurrences($rel,'2027-06-15T21:30:00Z')[0]['utc']==='2027-03-17T21:30:00Z');
 ck(R::occurrences($rel,'2027-06-16T21:30:00Z')[0]['utc']==='2027-03-18T21:30:00Z');
 foreach (['label'=>' ','mode'=>'bad','zone'=>'-03:00','fold'=>'bad','quietStart'=>'12:00','local'=>'2027-02-29T10:00:00','frequency'=>'bad','interval'=>'0','count'=>'367','anchorId'=>'event','offset'=>'1','unit'=>'days'] as $k=>$v)reject(fn()=>R::values(array_replace($f,[$k=>$v])));
-foreach (['anchorId'=>'../','offset'=>'-0','unit'=>'weeks','local'=>'2027-01-01T10:00:00','offset'=>'-367'] as $k=>$v)reject(fn()=>R::values(array_replace($rel,[$k=>$v])));
+foreach ([['anchorId'=>'../'],['offset'=>'-0'],['unit'=>'weeks'],['local'=>'2027-01-01T10:00:00'],['offset'=>'-367']] as $bad)reject(fn()=>R::values(array_replace($rel,$bad)));
 reject(fn()=>R::values($f+['recipient'=>'external']));reject(fn()=>R::values(array_replace($f,['label'=>str_repeat('a',161)])));reject(fn()=>R::decode(' '.$json));reject(fn()=>R::decode('{'));
 $id=str_repeat('d',32);$row=['id'=>$id,'version'=>'1','fields'=>$f];ck(R::projection([$row])===[$row]);reject(fn()=>R::projection([$row,$row]));reject(fn()=>R::projection([array_replace($row,['version'=>'0'])]));reject(fn()=>R::projection([array_replace($row,['version'=>'1001'])]));
 final class RuleStatement extends PDOStatement{

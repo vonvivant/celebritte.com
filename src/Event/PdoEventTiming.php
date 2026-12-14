@@ -37,7 +37,7 @@ final class PdoEventTiming
             $current=$old===false?0:self::number($old['version']);
             if ($old!==false && ($current<1 || $current>EventTiming::MAX_VERSION)) throw new \RuntimeException('Invalid stored revision');
             if ($current!==$version) return $this->finish('CONFLICT');
-            if ($current===EventTiming::MAX_VERSION) return $this->finish('LIMIT');
+            if ($current===EventTiming::MAX_VERSION||($current===EventTiming::MAX_VERSION-1&&$values[0]!==null)) return $this->finish('LIMIT');
             // A clear is a tombstone revision, so stale clients cannot resurrect an older date.
             [$start,$end,$zone]=$values;
             $sqlDate=static fn(?string $v):?string=>$v===null?null:str_replace(['T','Z'],[' ',''],$v);

@@ -79,6 +79,7 @@ bash scripts/php-strict.sh tests/event_timing_calendar.php
 bash scripts/php-strict.sh tests/remember_planner.php
 bash scripts/php-strict.sh tests/remember_rules.php
 bash scripts/php-strict.sh tests/remember_preview_router.php
+bash scripts/php-strict.sh tests/remember_mutation_router.php
 bash scripts/php-strict.sh tests/organizer_calendar.php
 bash scripts/php-strict.sh tests/guest_agenda_calendar.php
 bash scripts/php-strict.sh tests/wishlist.php

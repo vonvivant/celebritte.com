@@ -43,7 +43,8 @@ $owner=[['JOIN sessions','s.revoked_at IS NULL',"m.role='OWNER'",'FOR UPDATE'],$
 $none=[['SELECT version FROM','FOR UPDATE'],false,$scope,0];$old=$none;$old[1]=['version'=>'1'];$limit=$old;$limit[1]['version']='10000';
 $insert=[['INSERT INTO organizer_event_timing_revisions','actor_id','UTC_TIMESTAMP(6)'],false,[...$scope,1,$u,'2027-11-07 05:30:00','2027-11-07 06:30:00',$f['zone']],1];$next=$insert;$next[2][2]=2;
 $remove=$next;$remove[2]=[...$scope,2,$u,null,null,null];
-foreach ([['create',0,$f,[$owner,$none,$insert],'CREATED'],['update',1,$f,[$owner,$old,$next],'UPDATED'],['update',1,$clear,[$owner,$old,$remove],'UPDATED'],['create',0,$f,[$owner,$old],'CONFLICT'],['update',2,$f,[$owner,$old],'CONFLICT'],['update',10000,$f,[$owner,$limit],'LIMIT'],['create',0,$f,[$denied],'DENIED']] as [$op,$version,$fields,$queue,$expected]){
+$last=$old;$last[1]['version']='9999';$lastRemove=$remove;$lastRemove[2][2]=10000;
+foreach ([['create',0,$f,[$owner,$none,$insert],'CREATED'],['update',1,$f,[$owner,$old,$next],'UPDATED'],['update',1,$clear,[$owner,$old,$remove],'UPDATED'],['create',0,$f,[$owner,$old],'CONFLICT'],['update',2,$f,[$owner,$old],'CONFLICT'],['update',10000,$f,[$owner,$limit],'LIMIT'],['update',9999,$f,[$owner,$last],'LIMIT'],['update',9999,$clear,[$owner,$last,$lastRemove],'UPDATED'],['create',0,$f,[$denied],'DENIED']] as [$op,$version,$fields,$queue,$expected]){
     $db=new TimingPdo($queue);ck((new Store($db))->edit($d,$w,$e,$e,$op,$version,$fields)===$expected);ck(!$db->active&&$db->queue===[]&&end($db->log)==='commit');
 }
 $zero=$next;$zero[3]=0;

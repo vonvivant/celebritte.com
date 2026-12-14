@@ -139,7 +139,7 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend, O
             if ($id!==$eventId) return 'DENIED';
             $current=$this->eventTiming();
             if ((int)$current['version']!==$version) return 'CONFLICT';
-            if ($version>=10000) return 'LIMIT';
+            if ($version>=10000||($version===9999&&$fields['start']!=='')) return 'LIMIT';
             $next=\Celebritte\Event\EventTiming::projection($fields,$version+1);
             $json=json_encode($next,JSON_THROW_ON_ERROR);
             if (file_put_contents($this->root.'/event-timing.json',$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
