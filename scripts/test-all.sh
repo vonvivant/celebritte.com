@@ -23,6 +23,7 @@ python3 tests/owner_events_browser.py
 python3 tests/owner_publication_panel.py
 node scripts/build-guest-view.js
 node tests/guest_view.js
+node tests/artwork_card.js
 node tests/guest_details_ui.js
 node tests/remember_history_ui.js
 node tests/organizer_mail_ui.js
