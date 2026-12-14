@@ -6,6 +6,7 @@ foreach (['Event/OrganizerRsvpCsv','Event/OrganizerWishlistCsv','Sharing/Organiz
 use Celebritte\Http\{OrganizerResponse,OrganizerEmitter};
 $response=match($_SERVER['REQUEST_URI']??''){
     '/calendar'=>OrganizerResponse::calendar("BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n"),
+    '/event-calendar'=>OrganizerResponse::eventCalendar("BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n"),
     '/rsvp'=>OrganizerResponse::rsvpCsv("invitation_id,status\r\nid:fixture,pending\r\n"),
     '/wishlist'=>OrganizerResponse::wishlistCsv("wishlist_id,title\r\nid:fixture,\"text:Libro\"\r\n"),
     '/json'=>OrganizerResponse::json(['result'=>'OK']),

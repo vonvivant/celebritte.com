@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Sharing;
 
-use Celebritte\Event\EventSchedule;
+use Celebritte\Event\{EventSchedule,EventTiming,OwnerEvents};
 
 /** Private one-time agenda export. The caller must obtain an authorized scoped owner snapshot. */
 final class OrganizerCalendar
@@ -30,6 +30,23 @@ final class OrganizerCalendar
             $lines[]='END:VEVENT';
         }
         $lines[]='END:VCALENDAR';
+        $body=implode("\r\n",array_map(self::fold(...),$lines))."\r\n";
+        if (strlen($body)>self::MAX_BYTES) throw new \RuntimeException('Calendar budget exceeded');
+        return $body;
+    }
+
+    /** One-time owner export of the main event date; independent UID and version from agenda items. */
+    public static function renderEvent(string $workspace,string $event,string $title,array $timing,int $now):string
+    {
+        foreach ([$workspace,$event] as $id) OwnerEvents::id($id);
+        OwnerEvents::values(['slug'=>'event','title'=>$title]);
+        $timing=EventTiming::normalize($timing);$f=$timing['fields'];
+        if ($f===null||$now<1||$now>253402300799) throw new \InvalidArgumentException('Invalid main event calendar');
+        $uid=hash('sha256',"celebritte-private-event-v1\0".$workspace.$event).'@celebritte.com';
+        $lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Celebritte//Private Event//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+            'UID:'.$uid,'DTSTAMP:'.gmdate('Ymd\THis\Z',$now),'DTSTART:'.str_replace(['-',':'],'',$f['start']),
+            'DTEND:'.str_replace(['-',':'],'',$f['end']),'SEQUENCE:'.$timing['version'],'CLASS:PRIVATE',
+            'SUMMARY:'.str_replace(['\\',';',','],['\\\\','\\;','\\,'],$title),'END:VEVENT','END:VCALENDAR'];
         $body=implode("\r\n",array_map(self::fold(...),$lines))."\r\n";
         if (strlen($body)>self::MAX_BYTES) throw new \RuntimeException('Calendar budget exceeded');
         return $body;

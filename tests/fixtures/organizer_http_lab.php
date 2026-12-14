@@ -61,6 +61,7 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend, O
         $snapshot=$scope+['guestTarget'=>$settings['guestTarget'],'settings'=>$settings,'invitations'=>array_map(static fn($row)=>$scope+$row,$rows)];
         $snapshot['moneyGoals']=$this->moneyGoals();
         $snapshot['eventTiming']=$this->eventTiming();
+        $snapshot['eventTitle']='Evento sintético';
         $snapshot['rememberRules']=array_values(array_filter($this->rememberRules(),static fn($row)=>$row['fields']!==null));
         foreach ($this->content() as $kind=>$rows) $snapshot[$kind]=array_map(static fn($item)=>$scope+$item,$rows);
         return OrganizerDashboard::build(new OrganizerAccess($a,$workspaceId,$a,$workspaceId,$eventId,true,true,true,true,'DRAFT'),$workspaceId,$eventId,$snapshot);

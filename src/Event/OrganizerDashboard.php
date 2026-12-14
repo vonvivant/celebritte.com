@@ -58,6 +58,7 @@ final class OrganizerDashboard
         if (array_key_exists('eventTiming',$snapshot)) {
             if (!is_array($snapshot['eventTiming'])) throw new \InvalidArgumentException('Invalid timing snapshot');
             $dashboard['eventTiming']=EventTiming::normalize($snapshot['eventTiming']);
+            [, $dashboard['eventTitle']]=OwnerEvents::values(['slug'=>'event','title'=>$snapshot['eventTitle']??null]);
         }
         if (array_key_exists('moneyGoals',$snapshot)) {
             $g=$snapshot['moneyGoals'];

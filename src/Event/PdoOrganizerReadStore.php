@@ -29,7 +29,7 @@ final class PdoOrganizerReadStore
             if ($this->pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')===false
                 || !$this->pdo->beginTransaction()) throw new \RuntimeException('Read transaction unavailable');
             // No event data is loaded unless the owner/account/membership predicate matches.
-            $owner=$this->rows("SELECT LOWER(HEX(e.owner_user_id)) AS ownerId,e.lifecycle FROM events e JOIN users u ON u.id=e.owner_user_id JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=u.id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.state='ACTIVE' AND m.role='OWNER' AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') LIMIT 1",[...$scope,$sessionDigest]);
+            $owner=$this->rows("SELECT LOWER(HEX(e.owner_user_id)) AS ownerId,e.lifecycle,e.title FROM events e JOIN users u ON u.id=e.owner_user_id JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=u.id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.state='ACTIVE' AND m.role='OWNER' AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') LIMIT 1",[...$scope,$sessionDigest]);
             if (!$owner) {
                 if (!$this->pdo->commit()) throw new \RuntimeException('Read completion unconfirmed');
                 return null;
@@ -75,7 +75,10 @@ final class PdoOrganizerReadStore
             $snapshot=['workspaceId'=>$workspaceId,'eventId'=>$eventId,'guestTarget'=>$settingsState['guestTarget'],'settings'=>$settingsState,
                 'invitations'=>$invitations,'schedule'=>$schedule,'wishlist'=>$wishlist,'inbox'=>$inbox];
             if ($this->rememberRules) $snapshot['rememberRules']=(new PdoRememberRules($this->pdo,$this->eventTiming))->snapshot($workspaceId,$eventId);
-            if ($this->eventTiming) $snapshot['eventTiming']=(new PdoEventTiming($this->pdo))->snapshot($workspaceId,$eventId);
+            if ($this->eventTiming) {
+                $snapshot['eventTiming']=(new PdoEventTiming($this->pdo))->snapshot($workspaceId,$eventId);
+                $snapshot['eventTitle']=$owner[0]['title'];
+            }
             if ($this->moneyGoals) $snapshot['moneyGoals']=(new PdoOrganizerMoneyGoals($this->pdo))->snapshot($workspaceId,$eventId);
             if ($this->notifications) $snapshot['notifications']=(new PdoOrganizerNotificationConsent($this->pdo))->snapshot($workspaceId,$eventId,$owner[0]['ownerId']);
             if (!$this->pdo->commit()) throw new \RuntimeException('Read completion unconfirmed');

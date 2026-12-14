@@ -42,6 +42,7 @@ with tempfile.TemporaryDirectory() as directory:
                 raise RuntimeError('PHP server not ready')
             cases = [
                 ('/calendar', 200, 'text/calendar; charset=UTF-8', 'celebritte-cronograma.ics', b'BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n'),
+                ('/event-calendar', 200, 'text/calendar; charset=UTF-8', 'celebritte-evento.ics', b'BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n'),
                 ('/rsvp', 200, 'text/csv; charset=UTF-8', 'celebritte-rsvp.csv', b'invitation_id,status\r\nid:fixture,pending\r\n'),
                 ('/wishlist', 200, 'text/csv; charset=UTF-8', 'celebritte-wishlist.csv', b'wishlist_id,title\r\nid:fixture,"text:Libro"\r\n'),
                 ('/json', 200, 'application/json; charset=UTF-8', None, b'{"result":"OK"}'),
