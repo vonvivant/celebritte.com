@@ -11,7 +11,11 @@ import tempfile
 
 MARKER = '__CELEBRITTE_ARTWORK_PAYLOAD__'
 FORMATS = {'portrait': (540, 960, 2), 'square': (540, 540, 2),
-           'postcard': (100 * 96 / 25.4, 150 * 96 / 25.4, 3.125)}
+           'postcard': (100 * 96 / 25.4, 150 * 96 / 25.4, 3.125),
+           'print-landscape': (90 * 96 / 25.4, 50 * 96 / 25.4, 3.125),
+           'print-portrait': (50 * 96 / 25.4, 90 * 96 / 25.4, 3.125)}
+PHYSICAL = {'postcard': ('postcard', 100, 150), 'print-landscape': ('landscape', 90, 50),
+            'print-portrait': ('portrait', 50, 90)}
 URL = re.compile(r'https://celebritte\.com/[a-z0-9][a-z0-9-]{1,28}[a-z0-9]/[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?\Z')
 MAX_INPUT = 4 * 1024 * 1024
 MAX_OUTPUT = 32 * 1024 * 1024
@@ -46,8 +50,8 @@ def extract_payload(shell, source, preset):
     if len(raw.encode('utf-8')) > 3 * 1024 * 1024:
         raise ValueError('Payload exceeds budget')
     payload = json.loads(raw, object_pairs_hook=unique_object)
-    keys = {'project', 'url', 'locale'} | ({'print'} if preset == 'postcard' else set())
-    if isinstance(payload, dict) and preset != 'postcard' and 'digital' in payload:
+    keys = {'project', 'url', 'locale'} | ({'print'} if preset in PHYSICAL else set())
+    if isinstance(payload, dict) and preset not in PHYSICAL and 'digital' in payload:
         keys.add('digital')
         if payload['digital'] != preset:
             raise ValueError('Digital sheet does not match requested preset')
@@ -55,10 +59,10 @@ def extract_payload(shell, source, preset):
             or not isinstance(payload['project'], dict) or not isinstance(payload['url'], str)
             or not URL.fullmatch(payload['url']) or '--' in payload['url'] or payload['locale'] not in ('es', 'en', 'pt')):
         raise ValueError('Invalid public artwork projection or preset')
-    if preset == 'postcard':
+    if preset in PHYSICAL:
         pr = payload['print']
-        if not isinstance(pr, dict) or set(pr) != {'format', 'qr'} or pr['format'] != 'postcard':
-            raise ValueError('Postcard requires its authorized QR projection')
+        if not isinstance(pr, dict) or set(pr) != {'format', 'qr'} or pr['format'] != PHYSICAL[preset][0]:
+            raise ValueError('Physical sheet requires the matching authorized QR projection')
     else:
         payload['digital'] = preset
     # Reconstruct from release code; never execute HTML/scripts supplied by the input file.
@@ -68,11 +72,13 @@ def extract_payload(shell, source, preset):
 
 def export_css(preset):
     # Fixed, bounded page. Background ornaments may bleed inside the card, foreground may not.
-    if preset == 'postcard':
-        return '''html,body.artwork-body{margin:0!important;padding:0!important;width:100mm;height:150mm;background:white}
-body.print-postcard .artwork-main{margin:0!important;padding:0!important;width:100mm!important;height:150mm}
-.artwork-main #notice,.artwork-main #print-fit,.artwork-main #print-action,.artwork-main #status{display:none!important}
-@page artwork-postcard{size:100mm 150mm;margin:0}'''
+    if preset in PHYSICAL:
+        name, w, h = PHYSICAL[preset]
+        return f'''html,body.artwork-body{{margin:0!important;padding:0!important;width:{w}mm;height:{h}mm;background:white}}
+body.print-postcard .artwork-main{{margin:0!important;padding:0!important;width:{w}mm!important;height:{h}mm}}
+body.print-postcard .artwork-main .canvas{{width:{w}mm!important}}
+.artwork-main #notice,.artwork-main #print-fit,.artwork-main #print-action,.artwork-main #status{{display:none!important}}
+@page artwork-{name}{{size:{w}mm {h}mm;margin:0}}'''
     w, h, _ = FORMATS[preset]
     return f'''html,body.artwork-body{{margin:0!important;padding:0!important;width:{w}px;height:{h}px}}
 body.digital-artwork .artwork-main,body.digital-artwork .artwork-main .canvas{{width:{w}px!important;max-width:none!important;margin:0!important;padding:0!important}}
@@ -89,8 +95,9 @@ FIT = '''(preset) => {
  const fits=n=>n.clientWidth>0&&n.clientHeight>0&&n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1;
  if(!within(page.getBoundingClientRect(),main.getBoundingClientRect())||!within(card.getBoundingClientRect(),page.getBoundingClientRect())||!fits(main)||!fits(page))return false;
  if(!page.classList.contains('print-fit-ok')||document.querySelector('#print-action')?.disabled!==false)return false;
- const footer=page.querySelector(preset==='postcard'?'.artwork-qr':'.artwork-digital-label');
- if(!footer||!fits(footer)||!within(footer.getBoundingClientRect(),page.getBoundingClientRect())||card.getBoundingClientRect().bottom>footer.getBoundingClientRect().top+1)return false;
+ const physical=['postcard','print-landscape','print-portrait'].includes(preset);
+ const footer=page.querySelector(physical?'.artwork-qr':'.artwork-digital-label');
+ if(!footer||!fits(footer)||!within(footer.getBoundingClientRect(),page.getBoundingClientRect())||(preset==='print-landscape'?card.getBoundingClientRect().right>footer.getBoundingClientRect().left+1:card.getBoundingClientRect().bottom>footer.getBoundingClientRect().top+1))return false;
  const foreground=Array.from(card.children).filter(n=>['H1','P','SPAN','FIGURE','A'].includes(n.tagName));
  if(!foreground.some(n=>n.tagName==='H1')||!foreground.some(n=>n.tagName==='A'))return false;
  return foreground.every(n=>within(n.getBoundingClientRect(),card.getBoundingClientRect())&&fits(n))&&Array.from(page.querySelectorAll('img')).every(n=>n.complete&&n.naturalWidth>0);
@@ -122,7 +129,7 @@ def verify_output(data, kind, preset, url):
     else:
         from PIL import Image
         with Image.open(io.BytesIO(data)) as img:
-            if img.format != ('PNG' if kind == 'png' else 'JPEG') or any(abs(a-b) > (4 if preset == 'postcard' else 0) for a, b in zip(img.size, (round(w*scale), round(h*scale)))):
+            if img.format != ('PNG' if kind == 'png' else 'JPEG') or any(abs(a-b) > (4 if preset in PHYSICAL else 0) for a, b in zip(img.size, (round(w*scale), round(h*scale)))):
                 raise ValueError('Unexpected raster format or dimensions')
             img.verify()
 

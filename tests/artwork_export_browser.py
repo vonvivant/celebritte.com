@@ -28,14 +28,16 @@ with sync_playwright() as p:
     browser.close()
 project.update(title='Ana & Mateo', intro='Te esperamos', date='12 diciembre', place='Buenos Aires')
 for preset in export.FORMATS:
-    payload = {'project': {**project, 'density': 'minimal' if preset == 'postcard' else 'advanced'},
+    payload = {'project': {**project, 'density': 'minimal' if preset in export.PHYSICAL else 'advanced'},
                'url': 'https://celebritte.com/test-user/event', 'locale': 'es'}
-    if preset == 'postcard':
-        payload['print'] = {'format': 'postcard', 'qr': qr}
-    if preset != 'postcard':
+    if preset in export.PHYSICAL:
+        payload['print'] = {'format': export.PHYSICAL[preset][0], 'qr': qr}
+        if preset != 'postcard':
+            payload['project'].update(title='Ana', intro='Te esperamos', date='12/12', place='BA', kicker='Fiesta')
+    else:
         payload['digital'] = preset
     source = shell.replace(export.MARKER, json.dumps(payload, ensure_ascii=True))
     for kind in ('pdf', 'png', 'jpg'):
         data = export.render(shell, source, preset, kind, chromium, no_sandbox)
         assert len(data) > 1000
-print('Actual Studio artwork: 9 exports verified')
+print('Actual Studio artwork: 15 exports verified')
