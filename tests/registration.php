@@ -58,7 +58,7 @@ checkRegistration($result['userId']!==$result['workspaceId']);
 checkRegistration($row[0]===$result['userId'] && $row[1]===$result['workspaceId']);
 checkRegistration($row[2]==='ana@example.com' && $row[4]==='ana' && $row[5]==='es');
 checkRegistration($row[3]!==$pass && Credentials::verifyPassword($pass,$row[3]));
-foreach ([['bad',$pass,'ana','es'],['ana@example.com',$pass,'admin','es'],['ana@example.com',$pass,'ana','fr'],['ana@example.com','short','ana','es']] as $bad) {
+foreach ([['bad',$pass,'ana','es'],['ana@example.com',$pass,'admin','es'],['ana@example.com',$pass,'mail-preferences-lab','es'],['ana@example.com',$pass,'ana','fr'],['ana@example.com','short','ana','es']] as $bad) {
     rejectRegistration(fn()=>$service->register(...$bad),InvalidArgumentException::class);
     checkRegistration(count($store->rows)===1);
 }

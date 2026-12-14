@@ -28,4 +28,10 @@ $b->value=array_replace($good,['metadata'=>ShareMetadata::event(new EventState($
 $b->value=$good;unset($b->value['project']['style']);ck($send()->status===503);
 $p['media']=['image'=>'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==','cardPhoto'=>'on','photoShape'=>'circle','photoFit'=>'cover','photoX'=>'25','photoY'=>'75','blocks'=>['SECTION_IMAGE_SENTINEL']];
 $html=PublishedArtworkCard::render($meta,$p);ck(str_contains($html,$p['media']['image'])&&!str_contains($html,'SECTION_IMAGE_SENTINEL'));$p['media']['cardPhoto']='off';ck(!str_contains(PublishedArtworkCard::render($meta,$p),$p['media']['image']));
+$b->value=$good;$print=$send(['REQUEST_URI'=>'/public-event-lab/test-user/event/card/artwork-print']);ck($print->status===200);
+ck(preg_match('~<script type="application/json" id="artwork-data">(.*?)</script>~s',$print->body(),$m)===1);
+$data=json_decode($m[1],true,32,JSON_THROW_ON_ERROR);
+ck($data['print']===['format'=>'postcard','qr'=>'data:image/png;base64,'.base64_encode((new \Celebritte\Sharing\LocalQrEncoder())->encode($url))]);
+$b->value=null;ck($send(['REQUEST_URI'=>'/public-event-lab/test-user/event/card/artwork-print'])->status===404);
+$before=$b->calls;ck($send(['REQUEST_URI'=>'/public-event-lab/mail-preferences-lab/event/card/artwork'])->status===404&&$b->calls===$before);
 echo "$n artwork route and projection checks passed\n";
