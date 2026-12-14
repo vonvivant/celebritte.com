@@ -63,6 +63,7 @@ final class OwnerPublicationRouter
                 $data=match($op){'grants'=>$this->backend->grants($digest,$w,$e),'history'=>$this->revisions?->history($digest,$w,$e),'timing'=>$this->timing?->view($digest,$w,$e),default=>$this->backend->load($digest,$w,$e)};
                 if ($data===null) return GuestEventResponse::error(404);
                 $data['csrf']=$this->transport->csrf(SessionTransport::SESSION,$token,match($op){'grants'=>self::GRANT_ACTION,'timing'=>self::TIMING_ACTION,default=>self::DRAFT_ACTION},$now);
+                if ($op==='grants'&&$this->timing!==null) $data['timingAvailable']=true;
                 if ($op==='grants'&&$this->delivery!==null) {
                     $attempts=$this->delivery->history($digest,$w,$e);if ($attempts===null) return GuestEventResponse::error(404);
                     $data['mailAttempts']=$attempts;$data['deliveryCsrf']=$this->transport->csrf(SessionTransport::SESSION,$token,self::MAIL_ACTION,$now);
