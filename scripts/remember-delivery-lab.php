@@ -29,7 +29,7 @@ try {
         $pdo=$database->connect();
         if ($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database->database||!str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB')) throw new RuntimeException('Unexpected database');
         $queries=[
-            'SELECT occurrence_id,dedupe_key,locale,state,attempts,lease_generation,available_at,lease_until,created_at FROM organizer_remember_delivery LIMIT 0',
+            'SELECT occurrence_id,dedupe_key,merchant,environment,locale,state,attempts,lease_generation,available_at,lease_until,created_at FROM organizer_remember_delivery LIMIT 0',
             'SELECT workspace_id,event_id,rule_id,ordinal,occurrence_id,rule_version,recipient_id,consent_version,planned_at,anchor_at,created_at FROM organizer_remember_occurrences LIMIT 0',
             'SELECT workspace_id,event_id,rule_id,version,rule_json,created_at FROM organizer_remember_rule_revisions LIMIT 0',
             'SELECT workspace_id,event_id,recipient_id,version,enabled,enabled_at,email_digest,verified_at FROM organizer_remember_consent LIMIT 0',
@@ -48,7 +48,7 @@ try {
         // when using the same private directory; operator must not allocate independent quota directories.
         $limited=new QuotaLimitedOrganizerOutbox($queue,new FileRateLimitStore($config->quotaDirectory()),$config->perMinute,$config->perQuarterHour);
         $worker=new OrganizerOutboxWorker($limited,$queue,$config->transport(),true);
-        return $worker->run($config->batchLimit)+['quotaLimited'=>$limited->limited(),'expiredPending'=>$queue->expiredPending()];
+        return $worker->run($config->batchLimit)+['quotaLimited'=>$limited->limited(),'expiredPending'=>$queue->expiredPending(),'obsoletePending'=>$queue->obsoletePending()];
     });
     echo json_encode($result,JSON_THROW_ON_ERROR)."\n";
 } catch (Throwable) {

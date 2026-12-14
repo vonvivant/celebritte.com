@@ -10,8 +10,9 @@ final class PdoRememberDelivery implements OrganizerOutboxStore,OrganizerRecipie
     private readonly array $scope;
     private readonly PdoPublicationSnapshot $publication;
     private int $expiredPending=0;
+    private int $obsoletePending=0;
 
-    public function __construct(private readonly \PDO $pdo,private readonly string $workspace,private readonly string $event,string $merchant,string $environment,private readonly bool $eventTiming=false)
+    public function __construct(private readonly \PDO $pdo,private readonly string $workspace,private readonly string $event,private readonly string $merchant,private readonly string $environment,private readonly bool $eventTiming=false)
     {
         $this->scope=[OwnerEvents::id($workspace),OwnerEvents::id($event)];
         $this->publication=new PdoPublicationSnapshot($pdo,$merchant,$environment);
@@ -28,7 +29,7 @@ final class PdoRememberDelivery implements OrganizerOutboxStore,OrganizerRecipie
             if (count($rows)>100) throw new \RuntimeException('Queue budget exceeded');
             foreach ($rows as $row) {
                 $intent=$this->intent($row);
-                $s=$this->stmt("INSERT INTO organizer_remember_delivery (occurrence_id,dedupe_key,locale,state,available_at,created_at) VALUES (?,?,?,'PENDING',UTC_TIMESTAMP(6),UTC_TIMESTAMP(6))",[OwnerEvents::id($intent['occurrenceId']),hex2bin($intent['key']),$intent['locale']]);
+                $s=$this->stmt("INSERT INTO organizer_remember_delivery (occurrence_id,dedupe_key,merchant,environment,locale,state,available_at,created_at) VALUES (?,?,?,?,?,'PENDING',UTC_TIMESTAMP(6),UTC_TIMESTAMP(6))",[OwnerEvents::id($intent['occurrenceId']),hex2bin($intent['key']),$this->merchant,$this->environment,$intent['locale']]);
                 if ($s->rowCount()!==1) throw new \RuntimeException('Enqueue not confirmed');
             }
             $this->commit();return count($rows);
@@ -40,11 +41,11 @@ final class PdoRememberDelivery implements OrganizerOutboxStore,OrganizerRecipie
         $this->independent();
         try {
             if (!$this->pdo->beginTransaction()) throw new \RuntimeException('Transaction unavailable');
-            $row=$this->stmt("SELECT LOWER(HEX(d.dedupe_key)) AS \x60key\x60,LOWER(HEX(o.occurrence_id)) AS occurrenceId,LOWER(HEX(o.recipient_id)) AS recipientId,d.locale,d.attempts,d.lease_generation AS generation FROM organizer_remember_delivery d JOIN organizer_remember_occurrences o ON o.occurrence_id=d.occurrence_id WHERE o.workspace_id=? AND o.event_id=? AND d.state='PENDING' AND d.attempts<6 AND d.available_at<=UTC_TIMESTAMP(6) AND o.planned_at>UTC_TIMESTAMP(6)-INTERVAL 850 SECOND AND o.planned_at<=UTC_TIMESTAMP(6) ORDER BY d.available_at,d.dedupe_key LIMIT 1 FOR UPDATE",$this->scope)->fetch(\PDO::FETCH_ASSOC);
+            $row=$this->stmt("SELECT LOWER(HEX(d.dedupe_key)) AS \x60key\x60,LOWER(HEX(o.occurrence_id)) AS occurrenceId,LOWER(HEX(o.recipient_id)) AS recipientId,d.locale,d.attempts,d.lease_generation AS generation FROM organizer_remember_delivery d JOIN organizer_remember_occurrences o ON o.occurrence_id=d.occurrence_id WHERE o.workspace_id=? AND o.event_id=? AND d.merchant=? AND d.environment=? AND d.state='PENDING' AND d.attempts<6 AND d.available_at<=UTC_TIMESTAMP(6) AND o.planned_at>UTC_TIMESTAMP(6)-INTERVAL 850 SECOND AND o.planned_at<=UTC_TIMESTAMP(6) ORDER BY d.available_at,d.dedupe_key LIMIT 1 FOR UPDATE",[...$this->scope,$this->merchant,$this->environment])->fetch(\PDO::FETCH_ASSOC);
             if ($row===false) {$this->commit();return null;}
             $intent=$this->intent($row);$attempt=self::integer($row['attempts'],5);$generation=self::integer($row['generation'],OwnerEvents::MAX_VERSION-1);
             if (!is_string($row['key'])||!hash_equals($intent['key'],$row['key'])) throw new \RuntimeException('Invalid Remember queue key');
-            $s=$this->stmt("UPDATE organizer_remember_delivery SET state='LEASED',attempts=attempts+1,lease_generation=lease_generation+1,available_at=NULL,lease_until=UTC_TIMESTAMP(6)+INTERVAL 120 SECOND WHERE dedupe_key=? AND state='PENDING' AND attempts=? AND lease_generation=?",[hex2bin($intent['key']),$attempt,$generation]);
+            $s=$this->stmt("UPDATE organizer_remember_delivery SET state='LEASED',attempts=attempts+1,lease_generation=lease_generation+1,available_at=NULL,lease_until=UTC_TIMESTAMP(6)+INTERVAL 120 SECOND WHERE dedupe_key=? AND merchant=? AND environment=? AND state='PENDING' AND attempts=? AND lease_generation=?",[hex2bin($intent['key']),$this->merchant,$this->environment,$attempt,$generation]);
             if ($s->rowCount()!==1) throw new \RuntimeException('Lease not confirmed');
             $this->commit();return $intent+['attempt'=>$attempt+1,'generation'=>$generation+1];
         } catch (\Throwable) {$this->fail('Remember lease not confirmed');}
@@ -53,7 +54,7 @@ final class PdoRememberDelivery implements OrganizerOutboxStore,OrganizerRecipie
     public function eligible(string $key,int $generation,int $attempt):bool
     {
         $params=$this->fence($key,$generation,$attempt);$this->independent();
-        $v=$this->stmt("SELECT 1 FROM organizer_remember_delivery d JOIN organizer_remember_occurrences o ON o.occurrence_id=d.occurrence_id WHERE o.workspace_id=? AND o.event_id=? AND d.dedupe_key=? AND d.lease_generation=? AND d.attempts=? AND d.state='LEASED' AND d.lease_until>UTC_TIMESTAMP(6)+INTERVAL 50 SECOND AND o.planned_at>UTC_TIMESTAMP(6)-INTERVAL 850 SECOND AND o.planned_at<=UTC_TIMESTAMP(6)",$params)->fetchColumn();
+        $v=$this->stmt("SELECT 1 FROM organizer_remember_delivery d JOIN organizer_remember_occurrences o ON o.occurrence_id=d.occurrence_id WHERE o.workspace_id=? AND o.event_id=? AND d.merchant=? AND d.environment=? AND d.dedupe_key=? AND d.lease_generation=? AND d.attempts=? AND d.state='LEASED' AND d.lease_until>UTC_TIMESTAMP(6)+INTERVAL 50 SECOND AND o.planned_at>UTC_TIMESTAMP(6)-INTERVAL 850 SECOND AND o.planned_at<=UTC_TIMESTAMP(6)",$params)->fetchColumn();
         return $v===1||$v==='1';
     }
 
@@ -67,7 +68,7 @@ final class PdoRememberDelivery implements OrganizerOutboxStore,OrganizerRecipie
         try {
             if (!$this->pdo->beginTransaction()) throw new \RuntimeException('Transaction unavailable');
             if (!$this->lockEvent()||!$this->live()) return $this->finish(null);
-            $row=$this->stmt("SELECT LOWER(HEX(o.rule_id)) AS ruleId,o.ordinal,o.rule_version AS ruleVersion,DATE_FORMAT(o.planned_at,'%Y-%m-%d %H:%i:%s.%f') AS plannedAt,DATE_FORMAT(o.created_at,'%Y-%m-%d %H:%i:%s.%f') AS createdAt,DATE_FORMAT(o.anchor_at,'%Y-%m-%dT%H:%i:%sZ') AS anchorAt,r.rule_json,DATE_FORMAT(r.created_at,'%Y-%m-%d %H:%i:%s.%f') AS ruleCreated,DATE_FORMAT(c.enabled_at,'%Y-%m-%d %H:%i:%s.%f') AS consentEnabled,u.email_key AS address FROM organizer_remember_delivery d JOIN organizer_remember_occurrences o ON o.occurrence_id=d.occurrence_id JOIN events e ON e.workspace_id=o.workspace_id AND e.id=o.event_id AND e.owner_user_id=o.recipient_id JOIN event_publications p ON p.workspace_id=o.workspace_id AND p.event_id=o.event_id JOIN users u ON u.id=o.recipient_id JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=u.id JOIN organizer_remember_consent c ON c.workspace_id=o.workspace_id AND c.event_id=o.event_id AND c.recipient_id=u.id AND c.version=o.consent_version JOIN organizer_remember_rule_revisions r ON r.workspace_id=o.workspace_id AND r.event_id=o.event_id AND r.rule_id=o.rule_id AND r.version=o.rule_version WHERE o.workspace_id=? AND o.event_id=? AND d.dedupe_key=? AND d.lease_generation=? AND d.attempts=? AND o.occurrence_id=? AND o.recipient_id=? AND d.locale=? AND d.state='LEASED' AND d.lease_until>UTC_TIMESTAMP(6)+INTERVAL 50 SECOND AND e.lifecycle='PUBLISHED' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.role='OWNER' AND m.state='ACTIVE' AND TIMESTAMPDIFF(SECOND,'1970-01-01 00:00:00',o.planned_at)>p.published_at AND c.enabled=1 AND c.email_digest=UNHEX(SHA2(u.email_key,256)) AND c.verified_at=u.email_verified_at AND r.rule_json IS NOT NULL AND NOT EXISTS (SELECT 1 FROM organizer_remember_rule_revisions newer WHERE newer.workspace_id=r.workspace_id AND newer.event_id=r.event_id AND newer.rule_id=r.rule_id AND newer.version>r.version) FOR UPDATE",[...$params,OwnerEvents::id($intent['occurrenceId']),OwnerEvents::id($intent['recipientId']),$intent['locale']])->fetch(\PDO::FETCH_ASSOC);
+            $row=$this->stmt("SELECT LOWER(HEX(o.rule_id)) AS ruleId,o.ordinal,o.rule_version AS ruleVersion,DATE_FORMAT(o.planned_at,'%Y-%m-%d %H:%i:%s.%f') AS plannedAt,DATE_FORMAT(o.created_at,'%Y-%m-%d %H:%i:%s.%f') AS createdAt,DATE_FORMAT(o.anchor_at,'%Y-%m-%dT%H:%i:%sZ') AS anchorAt,r.rule_json,DATE_FORMAT(r.created_at,'%Y-%m-%d %H:%i:%s.%f') AS ruleCreated,DATE_FORMAT(c.enabled_at,'%Y-%m-%d %H:%i:%s.%f') AS consentEnabled,u.email_key AS address FROM organizer_remember_delivery d JOIN organizer_remember_occurrences o ON o.occurrence_id=d.occurrence_id JOIN events e ON e.workspace_id=o.workspace_id AND e.id=o.event_id AND e.owner_user_id=o.recipient_id JOIN event_publications p ON p.workspace_id=o.workspace_id AND p.event_id=o.event_id JOIN users u ON u.id=o.recipient_id JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=u.id JOIN organizer_remember_consent c ON c.workspace_id=o.workspace_id AND c.event_id=o.event_id AND c.recipient_id=u.id AND c.version=o.consent_version JOIN organizer_remember_rule_revisions r ON r.workspace_id=o.workspace_id AND r.event_id=o.event_id AND r.rule_id=o.rule_id AND r.version=o.rule_version WHERE o.workspace_id=? AND o.event_id=? AND d.merchant=? AND d.environment=? AND d.dedupe_key=? AND d.lease_generation=? AND d.attempts=? AND o.occurrence_id=? AND o.recipient_id=? AND d.locale=? AND d.state='LEASED' AND d.lease_until>UTC_TIMESTAMP(6)+INTERVAL 50 SECOND AND e.lifecycle='PUBLISHED' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.role='OWNER' AND m.state='ACTIVE' AND TIMESTAMPDIFF(SECOND,'1970-01-01 00:00:00',o.planned_at)>p.published_at AND c.enabled=1 AND c.email_digest=UNHEX(SHA2(u.email_key,256)) AND c.verified_at=u.email_verified_at AND r.rule_json IS NOT NULL AND NOT EXISTS (SELECT 1 FROM organizer_remember_rule_revisions newer WHERE newer.workspace_id=r.workspace_id AND newer.event_id=r.event_id AND newer.rule_id=r.rule_id AND newer.version>r.version) FOR UPDATE",[...$params,OwnerEvents::id($intent['occurrenceId']),OwnerEvents::id($intent['recipientId']),$intent['locale']])->fetch(\PDO::FETCH_ASSOC);
             if ($row===false) return $this->finish(null);
             $fields=RememberRule::decode($row['rule_json']);
             $anchor=$this->anchor($fields);
@@ -86,17 +87,20 @@ final class PdoRememberDelivery implements OrganizerOutboxStore,OrganizerRecipie
     {
         $params=$this->fence($key,$generation,$attempt);$this->independent();
         $out=$result==='suppressed'?['state'=>'SUPPRESSED','availableAt'=>null]:OutboxPolicy::outcome($attempt,0,$result);
-        return $this->stmt("UPDATE organizer_remember_delivery d JOIN organizer_remember_occurrences o ON o.occurrence_id=d.occurrence_id SET d.state=?,d.available_at=TIMESTAMPADD(SECOND,?,UTC_TIMESTAMP(6)),d.lease_until=NULL WHERE o.workspace_id=? AND o.event_id=? AND d.dedupe_key=? AND d.lease_generation=? AND d.attempts=? AND d.state='LEASED' AND d.lease_until>UTC_TIMESTAMP(6)",[$out['state'],$out['availableAt'],...$params])->rowCount()===1;
+        return $this->stmt("UPDATE organizer_remember_delivery d JOIN organizer_remember_occurrences o ON o.occurrence_id=d.occurrence_id SET d.state=?,d.available_at=TIMESTAMPADD(SECOND,?,UTC_TIMESTAMP(6)),d.lease_until=NULL WHERE o.workspace_id=? AND o.event_id=? AND d.merchant=? AND d.environment=? AND d.dedupe_key=? AND d.lease_generation=? AND d.attempts=? AND d.state='LEASED' AND d.lease_until>UTC_TIMESTAMP(6)",[$out['state'],$out['availableAt'],...$params])->rowCount()===1;
     }
 
     public function quarantineExpired():int
     {
         $this->independent();
         // Single-table UPDATE with bounded subquery avoids MariaDB multi-table UPDATE LIMIT differences.
-        $expired=$this->stmt("UPDATE organizer_remember_delivery SET state='AMBIGUOUS',available_at=NULL,lease_until=NULL WHERE state='LEASED' AND lease_until<=UTC_TIMESTAMP(6) AND occurrence_id IN (SELECT occurrence_id FROM organizer_remember_occurrences WHERE workspace_id=? AND event_id=?) ORDER BY lease_until,dedupe_key LIMIT 100",$this->scope)->rowCount();
-        $this->expiredPending=$this->stmt("UPDATE organizer_remember_delivery SET state='SUPPRESSED',available_at=NULL,lease_until=NULL WHERE state='PENDING' AND occurrence_id IN (SELECT occurrence_id FROM organizer_remember_occurrences WHERE workspace_id=? AND event_id=? AND planned_at<=UTC_TIMESTAMP(6)-INTERVAL 850 SECOND) ORDER BY available_at,dedupe_key LIMIT 100",$this->scope)->rowCount();
+        $expired=$this->stmt("UPDATE organizer_remember_delivery SET state='AMBIGUOUS',available_at=NULL,lease_until=NULL WHERE merchant=? AND environment=? AND state='LEASED' AND lease_until<=UTC_TIMESTAMP(6) AND occurrence_id IN (SELECT occurrence_id FROM organizer_remember_occurrences WHERE workspace_id=? AND event_id=?) ORDER BY lease_until,dedupe_key LIMIT 100",[$this->merchant,$this->environment,...$this->scope])->rowCount();
+        $this->expiredPending=$this->stmt("UPDATE organizer_remember_delivery SET state='SUPPRESSED',available_at=NULL,lease_until=NULL WHERE merchant=? AND environment=? AND state='PENDING' AND occurrence_id IN (SELECT occurrence_id FROM organizer_remember_occurrences WHERE workspace_id=? AND event_id=? AND planned_at<=UTC_TIMESTAMP(6)-INTERVAL 850 SECOND) ORDER BY available_at,dedupe_key LIMIT 100",[$this->merchant,$this->environment,...$this->scope])->rowCount();
+        // Only pending work is cancelled eagerly. A leased send may have crossed the SMTP boundary.
+        $this->obsoletePending=$this->stmt("UPDATE organizer_remember_delivery SET state='SUPPRESSED',available_at=NULL,lease_until=NULL WHERE merchant=? AND environment=? AND state='PENDING' AND occurrence_id IN (SELECT o.occurrence_id FROM organizer_remember_occurrences o WHERE o.workspace_id=? AND o.event_id=? AND (NOT EXISTS (SELECT 1 FROM events e JOIN users u ON u.id=e.owner_user_id JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=u.id JOIN event_publications p ON p.workspace_id=e.workspace_id AND p.event_id=e.id JOIN organizer_remember_consent c ON c.workspace_id=e.workspace_id AND c.event_id=e.id AND c.recipient_id=u.id WHERE e.workspace_id=o.workspace_id AND e.id=o.event_id AND e.owner_user_id=o.recipient_id AND e.lifecycle='PUBLISHED' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.state='ACTIVE' AND m.role='OWNER' AND c.enabled=1 AND c.version=o.consent_version AND c.email_digest=UNHEX(SHA2(u.email_key,256)) AND c.verified_at=u.email_verified_at AND TIMESTAMPDIFF(SECOND,'1970-01-01 00:00:00',o.planned_at)>p.published_at) OR EXISTS (SELECT 1 FROM organizer_remember_rule_revisions r WHERE r.workspace_id=o.workspace_id AND r.event_id=o.event_id AND r.rule_id=o.rule_id AND r.version>o.rule_version))) ORDER BY available_at,dedupe_key LIMIT 100",[$this->merchant,$this->environment,...$this->scope])->rowCount();
         return $expired;
     }
+    public function obsoletePending():int {return $this->obsoletePending;}
     public function expiredPending():int {return $this->expiredPending;}
 
     private function anchor(array $f):?array
@@ -127,7 +131,7 @@ final class PdoRememberDelivery implements OrganizerOutboxStore,OrganizerRecipie
     }
     private function fenceLive(array $params):bool
     {
-        $v=$this->stmt("SELECT 1 FROM organizer_remember_delivery d JOIN organizer_remember_occurrences o ON o.occurrence_id=d.occurrence_id WHERE o.workspace_id=? AND o.event_id=? AND d.dedupe_key=? AND d.lease_generation=? AND d.attempts=? AND d.state='LEASED' AND d.lease_until>UTC_TIMESTAMP(6)+INTERVAL 50 SECOND AND o.planned_at>UTC_TIMESTAMP(6)-INTERVAL 850 SECOND AND o.planned_at<=UTC_TIMESTAMP(6) FOR UPDATE",$params)->fetchColumn();
+        $v=$this->stmt("SELECT 1 FROM organizer_remember_delivery d JOIN organizer_remember_occurrences o ON o.occurrence_id=d.occurrence_id WHERE o.workspace_id=? AND o.event_id=? AND d.merchant=? AND d.environment=? AND d.dedupe_key=? AND d.lease_generation=? AND d.attempts=? AND d.state='LEASED' AND d.lease_until>UTC_TIMESTAMP(6)+INTERVAL 50 SECOND AND o.planned_at>UTC_TIMESTAMP(6)-INTERVAL 850 SECOND AND o.planned_at<=UTC_TIMESTAMP(6) FOR UPDATE",$params)->fetchColumn();
         return $v===1||$v==='1';
     }
     private function intent(array $row):array
@@ -138,7 +142,7 @@ final class PdoRememberDelivery implements OrganizerOutboxStore,OrganizerRecipie
     private function fence(string $key,int $generation,int $attempt):array
     {
         if (!preg_match('/\A[0-9a-f]{64}\z/D',$key)||$generation<1||$generation>OwnerEvents::MAX_VERSION||$attempt<1||$attempt>6) throw new \InvalidArgumentException('Invalid Remember fence');
-        return [...$this->scope,hex2bin($key),$generation,$attempt];
+        return [...$this->scope,$this->merchant,$this->environment,hex2bin($key),$generation,$attempt];
     }
     private static function integer(mixed $v,int $max):int
     {

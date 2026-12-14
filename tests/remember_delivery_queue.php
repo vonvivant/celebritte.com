@@ -41,7 +41,7 @@ $w=str_repeat('a',32);$e=str_repeat('b',32);$rule=str_repeat('c',32);$u=str_repe
 $o=O::id($w,$e,$rule,0);$scope=[hex2bin($w),hex2bin($e)];$merchant='test-merchant';$now=strtotime('2027-01-01T10:01:00Z');
 $f=array_replace(array_fill_keys(array_keys(R::FIELDS),''),['label'=>'Plan','mode'=>'absolute','zone'=>'UTC','fold'=>'reject','local'=>'2027-01-01T10:00:00','frequency'=>'once','interval'=>'1','count'=>'1']);
 $before='2026-12-30 10:00:00.000000';
-$intent=N::build($w,$e,$o,$u,'remember.due','es');$key=hex2bin($intent['key']);$lease=$intent+['attempt'=>1,'generation'=>1];$fence=[...$scope,$key,1,1];
+$intent=N::build($w,$e,$o,$u,'remember.due','es');$key=hex2bin($intent['key']);$lease=$intent+['attempt'=>1,'generation'=>1];$fence=[...$scope,$merchant,'sandbox',$key,1,1];$queueScope=[...$scope,$merchant,'sandbox'];$recoveryScope=[$merchant,'sandbox',...$scope];
 $factory=fn(DeliveryPdo $db)=>new Q($db,$w,$e,$merchant,'sandbox',true);
 $lock=[["lifecycle='PUBLISHED'",'FOR UPDATE'],1,$scope,0,true];$denied=$lock;$denied[1]=false;
 $pub=[['SELECT e.lifecycle','event_publications'],['lifecycle'=>'PUBLISHED','visibility'=>'PRIVATE','index_opt_in'=>0,'policy_version'=>'1','revision_id'=>$rev],$scope,0,true];
@@ -49,12 +49,12 @@ $rights=[['SELECT MAX(r.expires_at)',"o.state='APPROVED'",'billing_free_grants']
 $live=[$pub,$rights];$expired=$rights;$expired[1]=null;$near=$rights;$near[1]=(string)($now+50);
 $candidate=['occurrenceId'=>$o,'recipientId'=>$u,'locale'=>'es'];
 $list=[['LEFT JOIN organizer_remember_delivery','c.version=o.consent_version','p.published_at','INTERVAL 850 SECOND','LIMIT 100'],[$candidate],$scope,0,true];
-$insert=[['INSERT INTO organizer_remember_delivery',"'PENDING'"],false,[hex2bin($o),$key,'es'],1,true];
+$insert=[['INSERT INTO organizer_remember_delivery',"'PENDING'"],false,[hex2bin($o),$key,$merchant,'sandbox','es'],1,true];
 foreach([[[$denied],0],[[$lock,$pub,$expired],0],[[$lock,$pub,$near],0],[[$lock,...$live,$list,$insert],1]] as [$q,$expected]){
     $db=new DeliveryPdo($q,$now);ck($factory($db)->enqueue()===$expected);ck($db->queue===[]&&!$db->active&&end($db->log)==='commit');
 }
-$claim=[["d.state='PENDING'",'FOR UPDATE','INTERVAL 850 SECOND'],['key'=>$intent['key'],'attempts'=>'0','generation'=>'0']+$candidate,$scope,0,true];
-$take=[["state='LEASED'",'lease_generation=lease_generation+1','INTERVAL 120 SECOND'],false,[$key,0,0],1,true];
+$claim=[["d.state='PENDING'",'FOR UPDATE','INTERVAL 850 SECOND'],['key'=>$intent['key'],'attempts'=>'0','generation'=>'0' ]+$candidate,$queueScope,0,true];
+$take=[["state='LEASED'",'lease_generation=lease_generation+1','INTERVAL 120 SECOND'],false,[$key,$merchant,'sandbox',0,0],1,true];
 $db=new DeliveryPdo([$claim,$take],$now);ck($factory($db)->claim()===$lease);ck($db->queue===[]&&!$db->active);
 $none=$claim;$none[1]=false;$db=new DeliveryPdo([$none],$now);ck($factory($db)->claim()===null&&$db->queue===[]);
 $eligible=[["d.state='LEASED'",'INTERVAL 50 SECOND','o.workspace_id=?'],1,$fence,0,false];
@@ -79,8 +79,9 @@ foreach(['accepted'=>['SENT',null],'transient_failure'=>['PENDING',60],'uncertai
     $db=new DeliveryPdo([$complete],$now);ck($factory($db)->complete($intent['key'],1,1,$outcome)&&$db->queue===[]);
 }
 $complete[3]=0;$db=new DeliveryPdo([$complete],$now);ck(!$factory($db)->complete($intent['key'],1,1,'suppressed')&&$db->queue===[]);
-$quarantine=[["state='AMBIGUOUS'","state='LEASED'",'LIMIT 100'],false,$scope,2,false];$suppress=[["state='SUPPRESSED'","state='PENDING'",'INTERVAL 850 SECOND','LIMIT 100'],false,$scope,3,false];
-$db=new DeliveryPdo([$quarantine,$suppress],$now);$q=$factory($db);ck($q->quarantineExpired()===2&&$q->expiredPending()===3&&$db->queue===[]);
+$quarantine=[["state='AMBIGUOUS'","state='LEASED'",'LIMIT 100'],false,$recoveryScope,2,false];$suppress=[["state='SUPPRESSED'","state='PENDING'",'INTERVAL 850 SECOND','LIMIT 100'],false,$recoveryScope,3,false];
+$obsolete=[["state='SUPPRESSED'","state='PENDING'",'c.version=o.consent_version','r.version>o.rule_version','merchant=?','LIMIT 100'],false,$recoveryScope,4,false];
+$db=new DeliveryPdo([$quarantine,$suppress,$obsolete],$now);$q=$factory($db);ck($q->quarantineExpired()===2&&$q->expiredPending()===3&&$q->obsoletePending()===4&&$db->queue===[]);
 foreach ([[[$claim,$take],false], [[$claim,array_replace($take,[3=>0])],true]] as [$q,$commit]){
     $db=new DeliveryPdo($q,$now,$commit);try{$factory($db)->claim();throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck($ex->getMessage()==='Remember lease not confirmed'&&end($db->log)==='rollback');}
 }
