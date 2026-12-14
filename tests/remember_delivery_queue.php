@@ -56,6 +56,9 @@ foreach([[[$denied],0],[[$lock,$pub,$expired],0],[[$lock,$pub,$near],0],[[$lock,
 $claim=[["d.state='PENDING'",'FOR UPDATE','INTERVAL 850 SECOND'],['key'=>$intent['key'],'attempts'=>'0','generation'=>'0' ]+$candidate,$queueScope,0,true];
 $take=[["state='LEASED'",'lease_generation=lease_generation+1','INTERVAL 120 SECOND'],false,[$key,$merchant,'sandbox',0,0],1,true];
 $db=new DeliveryPdo([$claim,$take],$now);ck($factory($db)->claim()===$lease);ck($db->queue===[]&&!$db->active);
+$due=[['LIMIT 1',"d.state='PENDING'",'d.merchant=? AND d.environment=?'],1,$queueScope,0,false];
+$db=new DeliveryPdo([$due],$now);ck($factory($db)->hasDue()&&$db->queue===[]);
+$due[1]=false;$db=new DeliveryPdo([$due],$now);ck(!$factory($db)->hasDue()&&$db->queue===[]);
 $none=$claim;$none[1]=false;$db=new DeliveryPdo([$none],$now);ck($factory($db)->claim()===null&&$db->queue===[]);
 $eligible=[["d.state='LEASED'",'INTERVAL 50 SECOND','o.workspace_id=?'],1,$fence,0,false];
 $db=new DeliveryPdo([$eligible],$now);ck($factory($db)->eligible($intent['key'],1,1)&&$db->queue===[]);

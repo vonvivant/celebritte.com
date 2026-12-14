@@ -83,6 +83,7 @@ bash scripts/php-strict.sh tests/remember_materializer.php
 bash scripts/php-strict.sh tests/remember_delivery_policy.php
 bash scripts/php-strict.sh tests/remember_delivery_queue.php
 bash scripts/php-strict.sh tests/remember_history.php
+bash scripts/php-strict.sh tests/remember_scan.php
 bash scripts/php-strict.sh tests/remember_preview_router.php
 bash scripts/php-strict.sh tests/remember_mutation_router.php
 bash scripts/php-strict.sh tests/organizer_calendar.php
