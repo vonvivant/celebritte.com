@@ -216,11 +216,24 @@ async function action(op){
  }catch{if(ticket===epoch){clearView();status('No se pudo confirmar el acceso. Volvé a consultar.');}}
  finally{code='';if(ticket===epoch){busy=false;controls();}}
 }
+// Consume only the URL fragment in memory, never the grant. A network POST requires a deliberate click.
+function readSharedCode(location,history,expectedPath){
+ const fragment=location.hash;if(!fragment)return {kind:'none'};
+ try{history.replaceState(null,'',location.pathname+location.search);}catch{return {kind:'invalid'};}
+ if(location.hash||location.pathname!==expectedPath||location.search!=='')return {kind:'invalid'};
+ const match=/^#access=([0-9a-f]{64})$/.exec(fragment);
+ return match?{kind:'code',code:match[1]}:{kind:'invalid'};
+}
 function initGuest(){
  by('inbox-send').onclick=()=>inboxAction('send',inbox.page);by('inbox-prev').onclick=()=>inboxAction('read',inbox.page-1);by('inbox-next').onclick=()=>inboxAction('read',inbox.page+1);by('inbox-close').onclick=()=>clearInbox(true);by('inbox-discard').onclick=discardInbox;
  by('rsvp-status').onchange=rsvpControls;by('rsvp-save').onclick=()=>rsvpAction(true);by('rsvp-cancel').onclick=clearRsvp;
  by('redeem').onclick=()=>action('redeem');by('reload').onclick=()=>action('read');by('refresh').onclick=()=>action('read');by('leave').onclick=()=>action('leave');by('card').onclick=()=>{if(state){showCard=true;render();}};
  window.addEventListener('pagehide',()=>{epoch++;busy=false;clearView();controls();});window.addEventListener('pageshow',e=>{if(e.persisted&&endpoint)action('read');});
- controls();if(endpoint)action('read');else status('Vista de laboratorio sin contexto autorizado.');
+ controls();if(endpoint){
+  const shared=readSharedCode(window.location,window.history,document.body.dataset.labPath);
+  if(shared.kind==='code'){by('token').value=shared.code;status('Código privado recibido. Elegí Abrir con código para canjearlo.');}
+  else if(shared.kind==='invalid')status('Enlace privado inválido. Pedí el código al anfitrión.');
+  else action('read');
+ }else status('Vista de laboratorio sin contexto autorizado.');
 }
 initGuest();

@@ -36,7 +36,9 @@ with sync_playwright() as p:
     assert page.evaluate("fake.calls.find(x=>x.op==='publish').body.draftVersion")=='9007199254740994'
     page.locator('#issue').click();page.get_by_text('Ingresá el ID de una invitación del evento.',exact=True).wait_for()
     page.locator('#invitation').fill('e'*32);page.locator('#issue').click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert page.locator('#bearer').input_value()=='d'*64
-    page.locator('#dismiss').click();assert page.locator('#secret').is_hidden() and page.locator('#bearer').input_value()==''
+    assert page.locator('#private-share').input_value()=='https://celebritte.com/guest-view-lab/'+'a'*32+'/'+ 'b'*32+'#access='+'d'*64
+    assert page.locator('#private-share').get_attribute('readonly') is not None
+    page.locator('#dismiss').click();assert page.locator('#secret').is_hidden() and page.locator('#bearer').input_value()=='' and page.locator('#private-share').input_value()==''
     page.locator('#filter').select_option('PENDING');page.get_by_role('button',name='Revocar',exact=True).click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert page.locator('#grant-list').get_by_text('Sin credenciales para este filtro.').is_visible()
     page.locator('#filter').select_option('REVOKED');assert page.locator('#grant-list').get_by_text('Revocada',exact=True).is_visible()
     page.locator('#withdraw').click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert page.locator('#issue').is_disabled() and page.locator('#guest-link-row').is_hidden()
