@@ -32,6 +32,15 @@ $b->value=$good;$print=$send(['REQUEST_URI'=>'/public-event-lab/test-user/event/
 ck(preg_match('~<script type="application/json" id="artwork-data">(.*?)</script>~s',$print->body(),$m)===1);
 $data=json_decode($m[1],true,32,JSON_THROW_ON_ERROR);
 ck($data['print']===['format'=>'postcard','qr'=>'data:image/png;base64,'.base64_encode((new \Celebritte\Sharing\LocalQrEncoder())->encode($url))]);
+foreach(['landscape','portrait'] as $physical){
+    $result=$send(['REQUEST_URI'=>'/public-event-lab/test-user/event/card/artwork-print-'.$physical]);
+    ck($result->status===200&&preg_match('~<script type="application/json" id="artwork-data">(.*?)</script>~s',$result->body(),$m)===1);
+    $payload=json_decode($m[1],true,32,JSON_THROW_ON_ERROR);
+    ck($payload['print']['format']===$physical&&$payload['print']['qr']===$data['print']['qr']&&!isset($payload['digital']));
+}
+foreach([['bad',true],['landscape',false]] as [$physical,$enabled]){
+    try{PublishedArtworkCard::render($meta,$p,$enabled,null,$physical);ck(false);}catch(InvalidArgumentException){ck(true);}
+}
 foreach(['portrait','square'] as $preset){
     $result=$send(['REQUEST_URI'=>'/public-event-lab/test-user/event/card/artwork-'.$preset]);
     ck($result->status===200&&preg_match('~<script type="application/json" id="artwork-data">(.*?)</script>~s',$result->body(),$m)===1);

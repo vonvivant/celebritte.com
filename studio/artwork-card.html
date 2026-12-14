@@ -678,6 +678,31 @@ body.print-postcard #print-fit{display:block;margin:0}
 body.print-postcard.print-ready #print-fit{display:none!important}
 body.print-postcard:not(.print-ready) #print-fit{display:block!important}
 }
+/* Nominal compact physical sheets. Do not shrink authored content indefinitely to force a fit. */
+body.physical-landscape{--sheet-w:90mm;--sheet-h:50mm}
+body.physical-portrait{--sheet-w:50mm;--sheet-h:90mm}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-main .canvas{width:var(--sheet-w)}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-main .page{width:var(--sheet-w);height:var(--sheet-h)}
+body.print-postcard.physical-landscape .artwork-main .page{flex-direction:row}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-main .invite-card{flex:1 1 0;min-width:0;padding:2mm!important;gap:0}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-main .invite-card h1{font-size:15px;margin:1mm 0!important}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-main .invite-card p{font-size:10px;line-height:1.25;margin:.5mm 0!important}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-main .invite-card .eyebrow{font-size:9px;letter-spacing:.06em}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-main .invite-card .opening-art{width:min(36%,40px);max-height:10mm;margin:0!important}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-main .invite-card .invitation-photo{width:min(100%,20mm);max-height:15mm;margin:0}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-main .invite-card .invitation-photo img{max-height:15mm}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-main .invite-card .open-invite{font-size:10px;margin:.5mm 0!important;padding:.5mm 1mm!important}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-qr{padding:1.5mm;gap:1mm;align-content:center;font:9px/1.15 system-ui,sans-serif;overflow-wrap:anywhere}
+body.print-postcard.physical-landscape .artwork-qr{width:25mm}
+body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-qr img{width:20mm;height:20mm}
+@page artwork-landscape{size:90mm 50mm;margin:0}
+@page artwork-portrait{size:50mm 90mm;margin:0}
+@media print{
+ body.print-postcard.physical-landscape{page:artwork-landscape}
+ body.print-postcard.physical-portrait{page:artwork-portrait}
+ body.print-postcard:is(.physical-landscape,.physical-portrait) .artwork-main{width:var(--sheet-w)!important}
+}
+
 /* Fixed digital presets: preserve the art and reject foreground overflow. */
 .artwork-body.digital-artwork .artwork-main{width:min(100%,564px)}
 .artwork-body.digital-artwork .artwork-main .canvas{width:100%;max-width:540px;margin-inline:auto}
@@ -1750,31 +1775,36 @@ function renderArtwork(payload){
 // Print layout is intentionally separate from digital preview. QR is produced locally by the trusted server.
 function validatePrint(raw){
  projectRecord(raw,['format','qr']);
- if(raw.format!=='postcard'||typeof raw.qr!=='string'||raw.qr.length>1400000||!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(raw.qr))projectFail();
+ if(!['postcard','landscape','portrait'].includes(raw.format)||typeof raw.qr!=='string'||raw.qr.length>1400000||!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(raw.qr))projectFail();
  const info=projectImage(raw.qr);if(!info||info.w!==info.h||info.w<444||info.w>684)projectFail();
 }
 let printCheck=null;
-function postcardFits(page,card,qr){
+function postcardFits(page,card,qr,horizontal=false){
  if(!page||!card||!qr||!page.clientWidth||!page.clientHeight)return false;
  const outer=page.getBoundingClientRect(),inside=card.getBoundingClientRect(),code=qr.getBoundingClientRect();
  if(![outer,inside,code].every(r=>[r.top,r.bottom,r.left,r.right].every(Number.isFinite)))return false;
  const within=(r,b)=>r.top>=b.top-1&&r.left>=b.left-1&&r.bottom<=b.bottom+1&&r.right<=b.right+1;
- if(!within(inside,outer)||!within(code,outer)||inside.bottom>code.top+1||page.scrollWidth>page.clientWidth+1||page.scrollHeight>page.clientHeight+1)return false;
+ if(!within(inside,outer)||!within(code,outer)||(horizontal?inside.right>code.left+1:inside.bottom>code.top+1)||page.scrollWidth>page.clientWidth+1||page.scrollHeight>page.clientHeight+1)return false;
  // Authored background art may intentionally extend beyond the card. Foreground content may not.
  return Array.from(card.children).filter(n=>['H1','P','SPAN','FIGURE','A'].includes(n.tagName)).every(n=>within(n.getBoundingClientRect(),inside)&&n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1);
 }
 function refreshPrintFit(){if(printCheck)printCheck();}
 function setupPostcard(page,card,print,locale){
- document.body.classList.add('print-postcard');
+ document.body.classList.add('print-postcard','physical-'+print.format);
+ const compact=print.format!=='postcard',horizontal=print.format==='landscape';
+ const size=horizontal?'90 × 50 mm':compact?'50 × 90 mm':'100 × 150 mm';
  const box=el('div');box.className='artwork-qr';
  const img=el('img');img.src=print.qr;img.alt='QR';img.width=114;img.height=114;
  const labels={es:['Postal de laboratorio · URL aún no activa','El contenido no cabe en 100 × 150 mm. Acortá los textos o usá la tarjeta digital. No se imprimirá una postal recortada.','Postal 100 × 150 mm: lista para vista previa de impresión. Verificá escala 100 % y escaneá el QR.'],en:['Laboratory postcard · URL not active','Content does not fit 100 × 150 mm. Shorten the text or use the digital card. The postcard will not be printed cropped.','100 × 150 mm postcard: print preview ready. Verify 100% scale and scan the QR.'],pt:['Postal de laboratório · URL não ativa','O conteúdo não cabe em 100 × 150 mm. Reduza os textos ou use o cartão digital. O postal não será impresso cortado.','Postal 100 × 150 mm: pronto para prévia de impressão. Verifique a escala de 100% e leia o QR.']}[locale];
- box.append(img,el('p',labels[0]));page.append(box);
+ const shortLabels={es:'Laboratorio · URL inactiva',en:'Lab · URL inactive',pt:'Laboratório · URL inativo'};
+ box.append(img,el('p',compact?shortLabels[locale]:labels[0]));page.append(box);
  const status=by('print-fit'),button=by('print-action');status.hidden=false;button.hidden=false;
  printCheck=()=>{
   const photo=card.querySelector('img');
-  const ready=img.complete&&img.naturalWidth>0&&(!photo||(photo.complete&&photo.naturalWidth>0))&&postcardFits(page,card,box);
-  page.classList.toggle('print-fit-ok',ready);document.body.classList.toggle('print-ready',ready);button.disabled=!ready;status.textContent=ready?labels[2]:labels[1];
+  const qrRect=img.getBoundingClientRect(),boxRect=box.getBoundingClientRect(),mm=compact?20:30;
+  const qrFits=Math.abs(qrRect.width-mm*96/25.4)<1&&Math.abs(qrRect.height-mm*96/25.4)<1&&qrRect.left>=boxRect.left-1&&qrRect.right<=boxRect.right+1&&qrRect.top>=boxRect.top-1&&qrRect.bottom<=boxRect.bottom+1;
+  const ready=img.complete&&img.naturalWidth>0&&(!photo||(photo.complete&&photo.naturalWidth>0))&&qrFits&&box.scrollWidth<=box.clientWidth+1&&box.scrollHeight<=box.clientHeight+1&&postcardFits(page,card,box,horizontal);
+  page.classList.toggle('print-fit-ok',ready);document.body.classList.toggle('print-ready',ready);button.disabled=!ready;status.textContent=(ready?labels[2]:labels[1]).replace('100 × 150 mm',size);
  };
  img.addEventListener('load',refreshPrintFit);img.addEventListener('error',refreshPrintFit);
  const photo=card.querySelector('img');if(photo){photo.addEventListener('load',refreshPrintFit);photo.addEventListener('error',refreshPrintFit);}

@@ -28,31 +28,36 @@ function renderArtwork(payload){
 // Print layout is intentionally separate from digital preview. QR is produced locally by the trusted server.
 function validatePrint(raw){
  projectRecord(raw,['format','qr']);
- if(raw.format!=='postcard'||typeof raw.qr!=='string'||raw.qr.length>1400000||!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(raw.qr))projectFail();
+ if(!['postcard','landscape','portrait'].includes(raw.format)||typeof raw.qr!=='string'||raw.qr.length>1400000||!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(raw.qr))projectFail();
  const info=projectImage(raw.qr);if(!info||info.w!==info.h||info.w<444||info.w>684)projectFail();
 }
 let printCheck=null;
-function postcardFits(page,card,qr){
+function postcardFits(page,card,qr,horizontal=false){
  if(!page||!card||!qr||!page.clientWidth||!page.clientHeight)return false;
  const outer=page.getBoundingClientRect(),inside=card.getBoundingClientRect(),code=qr.getBoundingClientRect();
  if(![outer,inside,code].every(r=>[r.top,r.bottom,r.left,r.right].every(Number.isFinite)))return false;
  const within=(r,b)=>r.top>=b.top-1&&r.left>=b.left-1&&r.bottom<=b.bottom+1&&r.right<=b.right+1;
- if(!within(inside,outer)||!within(code,outer)||inside.bottom>code.top+1||page.scrollWidth>page.clientWidth+1||page.scrollHeight>page.clientHeight+1)return false;
+ if(!within(inside,outer)||!within(code,outer)||(horizontal?inside.right>code.left+1:inside.bottom>code.top+1)||page.scrollWidth>page.clientWidth+1||page.scrollHeight>page.clientHeight+1)return false;
  // Authored background art may intentionally extend beyond the card. Foreground content may not.
  return Array.from(card.children).filter(n=>['H1','P','SPAN','FIGURE','A'].includes(n.tagName)).every(n=>within(n.getBoundingClientRect(),inside)&&n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1);
 }
 function refreshPrintFit(){if(printCheck)printCheck();}
 function setupPostcard(page,card,print,locale){
- document.body.classList.add('print-postcard');
+ document.body.classList.add('print-postcard','physical-'+print.format);
+ const compact=print.format!=='postcard',horizontal=print.format==='landscape';
+ const size=horizontal?'90 × 50 mm':compact?'50 × 90 mm':'100 × 150 mm';
  const box=el('div');box.className='artwork-qr';
  const img=el('img');img.src=print.qr;img.alt='QR';img.width=114;img.height=114;
  const labels={es:['Postal de laboratorio · URL aún no activa','El contenido no cabe en 100 × 150 mm. Acortá los textos o usá la tarjeta digital. No se imprimirá una postal recortada.','Postal 100 × 150 mm: lista para vista previa de impresión. Verificá escala 100 % y escaneá el QR.'],en:['Laboratory postcard · URL not active','Content does not fit 100 × 150 mm. Shorten the text or use the digital card. The postcard will not be printed cropped.','100 × 150 mm postcard: print preview ready. Verify 100% scale and scan the QR.'],pt:['Postal de laboratório · URL não ativa','O conteúdo não cabe em 100 × 150 mm. Reduza os textos ou use o cartão digital. O postal não será impresso cortado.','Postal 100 × 150 mm: pronto para prévia de impressão. Verifique a escala de 100% e leia o QR.']}[locale];
- box.append(img,el('p',labels[0]));page.append(box);
+ const shortLabels={es:'Laboratorio · URL inactiva',en:'Lab · URL inactive',pt:'Laboratório · URL inativo'};
+ box.append(img,el('p',compact?shortLabels[locale]:labels[0]));page.append(box);
  const status=by('print-fit'),button=by('print-action');status.hidden=false;button.hidden=false;
  printCheck=()=>{
   const photo=card.querySelector('img');
-  const ready=img.complete&&img.naturalWidth>0&&(!photo||(photo.complete&&photo.naturalWidth>0))&&postcardFits(page,card,box);
-  page.classList.toggle('print-fit-ok',ready);document.body.classList.toggle('print-ready',ready);button.disabled=!ready;status.textContent=ready?labels[2]:labels[1];
+  const qrRect=img.getBoundingClientRect(),boxRect=box.getBoundingClientRect(),mm=compact?20:30;
+  const qrFits=Math.abs(qrRect.width-mm*96/25.4)<1&&Math.abs(qrRect.height-mm*96/25.4)<1&&qrRect.left>=boxRect.left-1&&qrRect.right<=boxRect.right+1&&qrRect.top>=boxRect.top-1&&qrRect.bottom<=boxRect.bottom+1;
+  const ready=img.complete&&img.naturalWidth>0&&(!photo||(photo.complete&&photo.naturalWidth>0))&&qrFits&&box.scrollWidth<=box.clientWidth+1&&box.scrollHeight<=box.clientHeight+1&&postcardFits(page,card,box,horizontal);
+  page.classList.toggle('print-fit-ok',ready);document.body.classList.toggle('print-ready',ready);button.disabled=!ready;status.textContent=(ready?labels[2]:labels[1]).replace('100 × 150 mm',size);
  };
  img.addEventListener('load',refreshPrintFit);img.addEventListener('error',refreshPrintFit);
  const photo=card.querySelector('img');if(photo){photo.addEventListener('load',refreshPrintFit);photo.addEventListener('error',refreshPrintFit);}

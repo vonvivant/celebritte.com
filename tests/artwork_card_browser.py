@@ -22,10 +22,10 @@ with sync_playwright() as p:
       return Object.fromEntries([...publishedKeys.map(k => [k,p[k]]),['art',{copies:[],overrides:{}}],['blocks',[]]]);
     })""")
     assert len(projects) == 50
-    def load(project, print_mode=False, digital=None):
+    def load(project, print_mode=False, digital=None, physical='postcard'):
         payload = {"project": project, "url": url, "locale": "es"}
         if print_mode:
-            payload["print"] = {"format": "postcard", "qr": qr}
+            payload["print"] = {"format": physical, "qr": qr}
         if digital is not None:
             payload['digital'] = digital
         encoded = json.dumps(payload, ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
@@ -65,6 +65,18 @@ with sync_playwright() as p:
     page.emulate_media(media="print")
     assert not page.locator("#preview").is_visible()
     assert page.locator("#print-fit").is_visible()
+    page.emulate_media(media="screen")
+    for physical, w, h in (('landscape', 90, 50), ('portrait', 50, 90)):
+        load({**base, 'title': 'Ana', 'intro': 'Te esperamos', 'date': '12/12', 'place': 'BA', 'kicker': 'Fiesta'}, True, physical=physical)
+        page.wait_for_function("document.querySelector('.artwork-qr img').complete")
+        page.wait_for_function("!document.querySelector('#print-action').disabled")
+        dims = page.locator('#preview').evaluate("(e)=>[e.getBoundingClientRect().width,e.getBoundingClientRect().height]")
+        assert abs(dims[0]-w*96/25.4)<1 and abs(dims[1]-h*96/25.4)<1
+        qr_width = page.locator('.artwork-qr img').evaluate("(e)=>e.getBoundingClientRect().width")
+        assert abs(qr_width-20*96/25.4)<1
+        load({**base, 'intro': 'Texto largo '*100}, True, physical=physical)
+        page.wait_for_function("document.querySelector('.artwork-qr img').complete")
+        assert page.locator('#print-action').is_disabled()
     for width in (1280, 360):
         page.set_viewport_size({'width': width, 'height': 900})
         for preset, ratio in (('portrait', 9/16), ('square', 1)):

@@ -6,14 +6,15 @@ namespace Celebritte\Sharing;
 final class PublishedArtworkCard
 {
     private const MARKER='__CELEBRITTE_ARTWORK_PAYLOAD__';
-    public static function render(ShareMetadata $meta,array $project,bool $print=false,?string $digital=null):string
+    public static function render(ShareMetadata $meta,array $project,bool $print=false,?string $digital=null,string $physical='postcard'):string
     {
         if (!$meta->publicEvent||$meta->indexable) throw new \InvalidArgumentException('Public laboratory card required');
         PublicEventUrl::validate($meta->url);
         if ($digital!==null&&($print||!in_array($digital,['portrait','square'],true))) throw new \InvalidArgumentException('Invalid artwork preset');
+        if (!in_array($physical,['postcard','landscape','portrait'],true)||(!$print&&$physical!=='postcard')) throw new \InvalidArgumentException('Invalid physical preset');
         $payload=['project'=>self::project($project),'url'=>$meta->url,'locale'=>$meta->locale];
         if ($digital!==null) $payload['digital']=$digital;
-        if ($print) $payload['print']=['format'=>'postcard','qr'=>'data:image/png;base64,'.base64_encode((new LocalQrEncoder())->encode($meta->url))];
+        if ($print) $payload['print']=['format'=>$physical,'qr'=>'data:image/png;base64,'.base64_encode((new LocalQrEncoder())->encode($meta->url))];
         return self::document($payload);
     }
 

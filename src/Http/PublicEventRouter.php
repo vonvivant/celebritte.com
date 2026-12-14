@@ -16,7 +16,7 @@ final class PublicEventRouter
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/public-event-lab/([a-z0-9-]{3,30})/([a-z0-9-]{1,80})(?:/(qr\.png|card/(artwork|artwork-print|artwork-portrait|artwork-square|digital-portrait|digital-square|print-landscape|print-portrait|print-postcard)))?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            if (!is_string($uri)||!preg_match('~\A/public-event-lab/([a-z0-9-]{3,30})/([a-z0-9-]{1,80})(?:/(qr\.png|card/(artwork|artwork-print|artwork-portrait|artwork-square|artwork-print-landscape|artwork-print-portrait|digital-portrait|digital-square|print-landscape|print-portrait|print-postcard)))?\z~D',$uri,$p)) return GuestEventResponse::error(404);
             try {$canonical=PublicEventUrl::fromSlugs($p[1],$p[2]);}catch (\InvalidArgumentException){return GuestEventResponse::error(404);}
             if (($server['REQUEST_METHOD']??null)!=='GET') return GuestEventResponse::error(405,'GET');
             $peer=$server['REMOTE_ADDR']??null;if (!is_string($peer)||@inet_pton($peer)===false) return GuestEventResponse::error(400);
@@ -31,9 +31,10 @@ final class PublicEventRouter
             if (!$meta instanceof ShareMetadata||!$meta->publicEvent||$meta->indexable||$meta->url!==$canonical) return GuestEventResponse::error(503);
             if (($p[3]??null)==='qr.png') return GuestEventResponse::publicQr((new LocalQrEncoder())->encode($canonical));
             $artwork=$p[4]??null;
-            if (in_array($artwork,['artwork','artwork-print','artwork-portrait','artwork-square'],true)) {
+            if (in_array($artwork,['artwork','artwork-print','artwork-portrait','artwork-square','artwork-print-landscape','artwork-print-portrait'],true)) {
                 $digital=match($artwork){'artwork-portrait'=>'portrait','artwork-square'=>'square',default=>null};
-                return GuestEventResponse::publicArtwork(PublishedArtworkCard::render($meta,$out['project'],$artwork==='artwork-print',$digital));
+                $physical=match($artwork){'artwork-print-landscape'=>'landscape','artwork-print-portrait'=>'portrait',default=>'postcard'};
+                return GuestEventResponse::publicArtwork(PublishedArtworkCard::render($meta,$out['project'],str_starts_with($artwork,'artwork-print'),$digital,$physical));
             }
             if (isset($p[4])) return GuestEventResponse::publicPage(PublicCardDocument::render($meta,$p[4],$out['project']));
             return GuestEventResponse::publicPage(PublicEventHtml::render($meta,$out['project'],$out['workspace'],$out['event']));
