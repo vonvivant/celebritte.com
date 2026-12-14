@@ -40,17 +40,31 @@ final class PublicEventRouter
                 $print=str_starts_with($artwork,'artwork-print');
                 $document=PublishedArtworkCard::render($meta,$out['project'],$print,$digital,$physical);
                 if ($download===null) return GuestEventResponse::publicArtwork($document);
+                $identity=self::downloadIdentity($out);
                 $bytes=$this->exporter->render($document,$preset,$download);
                 // Rendering can take seconds. Reauthorize independently; discard if the event or art changed.
                 $current=$this->backend->readPublicBySlug($p[1],$p[2]);if ($current===null) return GuestEventResponse::error(404);
                 $fresh=$current['metadata']??null;
                 if (!$fresh instanceof ShareMetadata||!$fresh->publicEvent||$fresh->indexable||$fresh->url!==$canonical) return GuestEventResponse::error(503);
-                if (($out['workspace']??null)!==($current['workspace']??null)||($out['event']??null)!==($current['event']??null)
+                if ($identity!==self::downloadIdentity($current)
                     ||!hash_equals(hash('sha256',$document),hash('sha256',PublishedArtworkCard::render($fresh,$current['project'],$print,$digital,$physical)))) return GuestEventResponse::error(409);
                 return GuestEventResponse::artworkDownload($bytes,$download);
             }
             if (isset($p[4])) return GuestEventResponse::publicPage(PublicCardDocument::render($meta,$p[4],$out['project']));
             return GuestEventResponse::publicPage(PublicEventHtml::render($meta,$out['project'],$out['workspace'],$out['event'],$this->exporter!==null));
         } catch (\Throwable) {return GuestEventResponse::error(503);}
+    }
+
+    /** Internal snapshot identity only; never serialize these values into the artifact or response. */
+    private static function downloadIdentity(array $snapshot):array
+    {
+        $ids=[];foreach (['workspace','event','revisionId'] as $key) {
+            $id=$snapshot[$key]??null;
+            if (!is_string($id)||preg_match('/\A[0-9a-f]{32}\z/D',$id)!==1) throw new \RuntimeException('Export snapshot invalid');
+            $ids[]=$id;
+        }
+        $version=$snapshot['policyVersion']??null;
+        if (!is_int($version)||$version<1) throw new \RuntimeException('Export policy invalid');
+        $ids[]=$version;return $ids;
     }
 }

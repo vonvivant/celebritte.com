@@ -62,7 +62,7 @@ final class PdoPublishedEventReader implements PublicEventBackend
             $title=self::metadataText($project['title'],120);$intro=self::metadataText($project['intro'],300);
             $meta=ShareMetadata::event($s['event'],$profile,$slug,$title,$intro,null,'',$row['locale']);
             if (!$this->publication->stillReadable($s)) return $this->finish(null);
-            return $this->finish(['project'=>$project,'metadata'=>$meta,'workspace'=>$workspace,'event'=>$event]);
+            return $this->finish(['project'=>$project,'metadata'=>$meta,'workspace'=>$workspace,'event'=>$event,'revisionId'=>$s['revisionId'],'policyVersion'=>$s['event']->policyVersion]);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
             throw new \RuntimeException('Public read unavailable');

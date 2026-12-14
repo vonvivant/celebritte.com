@@ -99,6 +99,6 @@ $db=new SnapshotPdo([...$base,$agendaStep,$backwards]);try{$agenda($db);ck(false
 $slug=[['FROM profiles p','p.slug=?','e.slug=?'],['workspace_id'=>$w,'event_id'=>$e,'locale'=>'es'],['valentina','boda'],0];
 $slugRead=fn(SnapshotPdo $db)=>(new PdoPublishedEventReader($db,$validator,'merchant','sandbox',false))->readPublicBySlug('valentina','boda');
 $db=new SnapshotPdo([$auto,$isolation,$slug,$event,$clock,$rights,$payload,$clock]);$public=$slugRead($db);
-ck($public['metadata']->url==='https://celebritte.com/valentina/boda'&&$public['metadata']->publicEvent&&!$public['metadata']->indexable&&!$db->steps);
+ck($public['metadata']->url==='https://celebritte.com/valentina/boda'&&$public['metadata']->publicEvent&&!$public['metadata']->indexable&&$public['revisionId']===$r&&$public['policyVersion']===$v&&!$db->steps);
 $db=new SnapshotPdo([$auto,$isolation,$slug,$event,$clock,$rights,$payload,$expiredAt]);ck($slugRead($db)===null&&!$db->steps);
 echo "$n final publication clock and public slug checks passed (PDO double)\n";

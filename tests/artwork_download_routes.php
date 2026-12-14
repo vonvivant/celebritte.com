@@ -19,7 +19,7 @@ $w=str_repeat('a',32);$e=str_repeat('b',32);
 $meta=ShareMetadata::event(new EventState($e,Lifecycle::Published,Visibility::Public,true,true,false,false,1),'test-user','event','Title','Description',null,'','es');
 $keys=['id','style','mark','kicker','title','date','place','intro','bg','ink','accent','paper','leafColor','flowerColor','sparkColor','font','bodyFont','space','radius','titleWeight','titleStyle','titleScale','textScale','titleTracking','textLeading','titleAlign','ornament','artSize','artOpacity','leafLayer','flowerLayer','sparkLayer','density','motion','scrollEffects'];
 $p=array_fill_keys($keys,'fixture');$p['art']=['copies'=>[],'overrides'=>(object)[]];$p['blocks']=[];
-$b=new DownloadBackend();$good=['metadata'=>$meta,'project'=>$p,'workspace'=>$w,'event'=>$e];$b->value=$good;
+$b=new DownloadBackend();$good=['metadata'=>$meta,'project'=>$p,'workspace'=>$w,'event'=>$e,'revisionId'=>str_repeat('f',32),'policyVersion'=>1];$b->value=$good;
 $q=new DownloadQuota();$quota=new GuestThrottle($q,str_repeat('q',32));$x=new DownloadFixture();
 $router=new PublicEventRouter($b,$quota,$x);$disabled=new PublicEventRouter($b,$quota);
 $path='/public-event-lab/test-user/event/card/';
@@ -38,7 +38,11 @@ foreach(['artwork-portrait'=>'portrait','artwork-square'=>'square','artwork-prin
 $x->after=function()use($b){$b->value=null;};$r=$send($router);ck($r->status===404&&$r->body()==='');
 $b->value=$good;$x->after=function()use($b){$b->value['project']['title']='changed';};$r=$send($router);ck($r->status===409&&$r->body()==='');
 $b->value=$good;$x->after=function()use($b){$b->value['event']=str_repeat('c',32);};ck($send($router)->status===409);
-$b->value=$good;$x->after=null;$x->bytes='not pdf';ck($send($router)->status===503);
+foreach(['revisionId'=>str_repeat('d',32),'policyVersion'=>2] as $key=>$value){
+    $b->value=$good;$x->after=function()use($b,$key,$value){$b->value[$key]=$value;};ck($send($router)->status===409);
+}
+$b->value=$good;unset($b->value['revisionId']);$x->after=null;$before=count($x->calls);ck($send($router)->status===503&&count($x->calls)===$before);
+$b->value=$good;$x->bytes='not pdf';ck($send($router)->status===503);
 $x->bytes=base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==',true);
 $r=$send($router,['REQUEST_URI'=>$path.'artwork-square/download.png']);$h=array_column($r->headers(),1,0);ck($r->status===200&&$h['Content-Type']==='image/png');
 ck($send($router,['REQUEST_URI'=>$path.'artwork-square/download.jpg'])->status===503);
