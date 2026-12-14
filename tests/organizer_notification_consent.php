@@ -68,4 +68,9 @@ foreach (['key'=>str_repeat('0',64),'generation'=>0,'attempt'=>7,'workspaceId'=>
 }
 $db=new ConsentPdo([]);$db->active=true;try {(new PdoOrganizerNotificationConsent($db))->resolve($lease);throw new RuntimeException('Expected rejection');} catch (LogicException) {check($db->log===[]);}
 $db=new ConsentPdo([],true,false);try {(new PdoOrganizerNotificationConsent($db))->resolve($lease);throw new LogicException('Expected failure');} catch (RuntimeException) {check($db->log===['SELECT @@autocommit']);}
+$withBlock=$query;$withBlock[0][]='organizer_mail_suppression';$withBlock[0][]='b.changed_at>=o.created_at';$withBlock[1]=false;
+$db=new ConsentPdo([$withBlock]);check((new PdoOrganizerNotificationConsent($db,true))->resolve($lease)===null&&$db->queue===[]);
+$withBlock[1]=$email;$db=new ConsentPdo([$withBlock]);check((new PdoOrganizerNotificationConsent($db,true))->resolve($lease)===$email&&$db->queue===[]);
+$wrong=NotificationIntent::build($w,$e,$occ,$u,'remember.due','es')+['generation'=>3,'attempt'=>2];
+$db=new ConsentPdo([]);try{(new PdoOrganizerNotificationConsent($db,true))->resolve($wrong);throw new LogicException('Expected category rejection');}catch(InvalidArgumentException){check($db->log===[]);}
 echo "$n consent checks passed\n";

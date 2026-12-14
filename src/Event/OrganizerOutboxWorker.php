@@ -58,7 +58,7 @@ final class OrganizerOutboxWorker
             if (!$this->store->eligible(...$fence)) return 'suppressed';
             [$subject,$body]=self::message($intent['kind'],$intent['locale']);
             if (!$this->store->eligible(...$fence)) return 'suppressed';
-            // Last database operation rechecks both the consent/address binding and the exact fence.
+            // The category resolver rechecks consent/address and exact fence; optional mail decorators check suppression again.
             $address=$this->recipients->resolve($intent+['generation'=>$fence[1],'attempt'=>$fence[2]]);
             if ($address===null) return 'suppressed';
             if (!self::address($address)) return 'permanent_failure';
@@ -88,7 +88,7 @@ final class OrganizerOutboxWorker
             && filter_var($address,FILTER_VALIDATE_EMAIL)!==false;
     }
 
-    /** Minimal fixed plain text, no names, guest content, event IDs or tokens in email. */
+    /** Fixed base message, without names, guest content, event IDs or tokens; an explicit lab decorator may append an unsubscribe-only capability. */
     private static function message(string $kind,string $locale): array
     {
         $subjects=[

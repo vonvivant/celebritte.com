@@ -88,4 +88,10 @@ $db=new DeliveryPdo([$quarantine,$suppress,$obsolete],$now);$q=$factory($db);ck(
 foreach ([[[$claim,$take],false], [[$claim,array_replace($take,[3=>0])],true]] as [$q,$commit]){
     $db=new DeliveryPdo($q,$now,$commit);try{$factory($db)->claim();throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck($ex->getMessage()==='Remember lease not confirmed'&&end($db->log)==='rollback');}
 }
+$blockedFactory=fn(DeliveryPdo $db)=>new Q($db,$w,$e,$merchant,'sandbox',true,true);
+$blockedList=$list;$blockedList[0][]='organizer_mail_suppression';$blockedList[0][]='b.changed_at>=o.planned_at';$blockedList[1]=[];
+$db=new DeliveryPdo([$lock,...$live,$blockedList],$now);ck($blockedFactory($db)->enqueue()===0&&$db->queue===[]);
+$blockedResolve=$resolve;$blockedResolve[0][]='organizer_mail_suppression';$blockedResolve[0][]='b.changed_at>=o.planned_at';$blockedResolve[1]=false;
+$db=new DeliveryPdo([$lock,...$live,$blockedResolve],$now);ck($blockedFactory($db)->resolve($lease)===null&&$db->queue===[]);
+$blockedResolve[1]=$row;$db=new DeliveryPdo([$lock,...$live,$blockedResolve,...$live,$last],$now);ck($blockedFactory($db)->resolve($lease)==='owner@example.invalid'&&$db->queue===[]);
 echo "$n Remember delivery queue scripted PDO checks passed\n";
