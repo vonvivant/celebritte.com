@@ -49,6 +49,12 @@ $stale=$grant;$stale[1]['policy_version']=(string)($v-1);$revoked=$grant;$revoke
 $db=new SnapshotPdo($privateBase);ck($read($db,'bad')===null&&!$db->steps);
 $badHash=$payload;$badHash[1]['payload_hash']=str_repeat('z',32);$missing=$payload;$missing[1]=false;$badJson=$payload;$badJson[1]=['payload_hash'=>hash('sha256','{}',true),'payload_json'=>'{}'];
 foreach([[ [...$base,$badHash],true],[ [...$base,$missing],true],[ [...$base,$badJson],true],[ [...$base,$payload,$clock],false]] as [$steps,$ok]){$db=new SnapshotPdo($steps,$ok);try{$read($db);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck($ex->getMessage()==='Published read unavailable'&&end($db->log)==='rollback'&&!$db->active&&!$db->steps);}}
+$art=fn(SnapshotPdo $db,?string $token=null)=>(new PdoPublishedEventReader($db,$validator,'merchant','sandbox',false))->read($w,$e,$token,true);
+$db=new SnapshotPdo($base);ck($art($db,$session)===null&&!$db->steps);
+$db=new SnapshotPdo($privateBase);ck($art($db)===null&&!$db->steps);
+$db=new SnapshotPdo([...$privateBase,$stale]);ck($art($db,$session)===null&&!$db->steps);
+$db=new SnapshotPdo([...$privateBase,$grant,$payload,$clock]);$artOut=$art($db,$session);ck($artOut['privateArtwork']===true&&$artOut['indexable']===false&&!$db->steps);
+$artExpired=$clock;$artExpired[1]=$now+900;$db=new SnapshotPdo([...$privateBase,$grant,$payload,$artExpired]);ck($art($db,$session)===null&&!$db->steps);
 echo "$n published event reader checks passed\n";
 
 $n=0;

@@ -4,6 +4,7 @@ namespace Celebritte\Http;
 
 use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader};
 use Celebritte\Security\{GuestThrottle,SessionTransport};
+use Celebritte\Sharing\PublishedArtworkCard;
 use Celebritte\Event\{GuestRsvpBackend,GuestInboxBackend,GuestInbox,GuestDetailsBackend,GuestAgendaBackend};
 
 interface GuestEventBackend
@@ -12,12 +13,18 @@ interface GuestEventBackend
     public function read(string $workspace,string $event,#[\SensitiveParameter] ?string $session): ?array;
     public function leave(string $workspace,string $event,#[\SensitiveParameter] string $session): void;
 }
-final readonly class PdoGuestEventBackend implements GuestEventBackend
+/** Separate capability: private artwork must never fall back to an ordinary public read. */
+interface GuestArtworkBackend
+{
+    public function readArtwork(string $workspace,string $event,#[\SensitiveParameter] string $session): ?array;
+}
+final readonly class PdoGuestEventBackend implements GuestEventBackend,GuestArtworkBackend
 {
     public function __construct(private PdoGuestAccess $access,private PdoPublishedEventReader $reader) {}
     public function redeem(string $workspace,string $event,#[\SensitiveParameter] string $token): ?array {return $this->access->redeem($workspace,$event,$token);}
     public function read(string $workspace,string $event,#[\SensitiveParameter] ?string $session): ?array {return $this->reader->read($workspace,$event,$session);}
     public function leave(string $workspace,string $event,#[\SensitiveParameter] string $session): void {$this->access->leave($workspace,$event,$session);}
+    public function readArtwork(string $workspace,string $event,#[\SensitiveParameter] string $session): ?array {return $this->reader->read($workspace,$event,$session,true);}
 }
 
 /** Lab response for JSON, trusted HTML, local QR or authorized ICS. Never log body or Set-Cookie. */
@@ -43,7 +50,9 @@ final readonly class GuestEventResponse
         return new self(200,$html,null,null,true,true,true);
     }
     /** Trusted generated artwork shell; no network or form submission. */
-    public static function publicArtwork(string $html):self
+    public static function publicArtwork(string $html):self {return self::artworkPage($html);}
+    public static function guestArtwork(#[\SensitiveParameter] string $html):self {return self::artworkPage($html);}
+    private static function artworkPage(#[\SensitiveParameter] string $html):self
     {
         if ($html===''||strlen($html)>4194304) throw new \RuntimeException('Artwork page exceeds budget');
         return new self(200,$html,null,null,true,false,false,null,true);
@@ -85,9 +94,9 @@ final class GuestEventRouter
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/details|/agenda\.ics|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/details|/agenda\.ics|/card/artwork|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
             $rsvpRoute=($p[3]??null)==='/rsvp';$inboxRoute=str_starts_with($p[3]??'','/inbox');$method=$server['REQUEST_METHOD']??null;
-            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute||in_array($p[3]??null,['/details','/agenda.ics'],true)?['GET']:(isset($p[3])?['POST']:['GET']));
+            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute||in_array($p[3]??null,['/details','/agenda.ics','/card/artwork'],true)?['GET']:(isset($p[3])?['POST']:['GET']));
             if (!in_array($method,$allowed,true)) return GuestEventResponse::error(405,implode(', ',$allowed));
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             if (($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com')) return GuestEventResponse::error(403);
@@ -135,9 +144,21 @@ final class GuestEventRouter
                 if ($details===null) return GuestEventResponse::error(404);
                 return GuestEventResponse::project(['schedule'=>$details['schedule'],'wishlist'=>$details['wishlist']]);
             }
+            if (($p[3]??null)==='/card/artwork') {
+                if ($session===null||!$this->backend instanceof GuestArtworkBackend) return GuestEventResponse::error(404);
+                $art=$this->backend->readArtwork($p[1],$p[2],$session);
+                if ($art===null) return GuestEventResponse::error(404);
+                if (($art['privateArtwork']??null)!==true||($art['indexable']??null)!==false||!is_array($art['project']??null)) return GuestEventResponse::error(503);
+                return GuestEventResponse::guestArtwork(PublishedArtworkCard::renderGuest($art['project'],'/guest-view-lab/'.$p[1].'/'.$p[2]));
+            }
             $out=$this->backend->read($p[1],$p[2],$session);if ($out===null) return GuestEventResponse::error(404);
             if (!is_array($out['project']??null)||!is_bool($out['indexable']??null)) return GuestEventResponse::error(503);
-            return GuestEventResponse::project(['project'=>$out['project'],'indexable'=>$out['indexable']]);
+            $result=['project'=>$out['project'],'indexable'=>$out['indexable']];
+            if (($out['privateArtwork']??false)===true) {
+                if ($session===null||$out['indexable']) return GuestEventResponse::error(503);
+                $result['privateArtwork']=true;
+            }
+            return GuestEventResponse::project($result);
         } catch (\Throwable) {return GuestEventResponse::error(503);}
     }
     /** Family RSVP is a separate authorized operation, not a side effect of a published read. */

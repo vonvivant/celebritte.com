@@ -22,7 +22,7 @@ function render(){
  clearRsvp();clearInbox(true);const p=by('preview');if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}
  p.className='page '+state.style+' density-'+state.density+' motion-'+state.motion;p.replaceChildren();
  for(const [k,v] of Object.entries({bg:state.bg,ink:state.ink,accent:state.accent,paper:state.paper,head:Object.hasOwn(fonts,state.font)?fonts[state.font]:fonts.serif,body:Object.hasOwn(fonts,state.bodyFont)?fonts[state.bodyFont]:fonts.sans,space:state.space+'px',radius:state.radius+'px'}))p.style.setProperty('--'+k,v);
- if(showCard){p.append(cardPreview());applyTypography(p);return;}
+ if(showCard){p.append(cardPreview());applyTypography(p);if(privateArtwork&&endpoint){const link=el('a','Ver tarjeta privada');link.className='guest-private-artwork';link.href=endpoint+'/card/artwork';link.rel='noopener noreferrer';p.append(link);}return;}
  const hero=el('div');hero.className='hero';if(state.style==='botanical')addBotanicalArt(hero);
  if(state.ornament==='on'&&state.style==='floral'){const art=ornament(state.style),mirror=art.cloneNode(true);mirror.classList.add('mirror');hero.append(art,mirror);}
  if(state.ornament==='on'&&state.density==='advanced'&&state.style!=='botanical')hero.append(detailLayer(state.style));
@@ -32,6 +32,7 @@ function render(){
 }
 const path=/^\/guest-view-lab\/([0-9a-f]{32})\/([0-9a-f]{32})$/.exec(document.body.dataset.labPath||'');
 const endpoint=path?'/guest-event-lab/'+path[1]+'/'+path[2]:null;
+let privateArtwork=false;
 let busy=false,epoch=0;
 
 // Family RSVP is loaded on demand, not included in the public render model.
@@ -187,7 +188,7 @@ function validGuestInstant(value){
  const timestamp=Date.parse(value);return Number.isFinite(timestamp)&&new Date(timestamp).toISOString().replace('.000Z','Z')===value;
 }
 function status(message){by('status').textContent=message;}
-function clearView(){clearInbox();clearRsvp();if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}state=null;showCard=true;by('preview').replaceChildren();by('guest-content').hidden=true;by('access').hidden=false;by('token').value='';}
+function clearView(){clearInbox();clearRsvp();if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}state=null;privateArtwork=false;showCard=true;by('preview').replaceChildren();by('guest-content').hidden=true;by('access').hidden=false;by('token').value='';}
 function controls(){for(const id of ['redeem','reload','card','refresh','leave'])by(id).disabled=!endpoint||busy;by('token').disabled=!endpoint||busy;rsvpControls();inboxControls();for(const button of by('preview').querySelectorAll('.guest-details-trigger'))button.disabled=busy;}
 async function request(suffix='',options={}){return fetch(endpoint+suffix,{credentials:'same-origin',cache:'no-store',redirect:'error',...options});}
 async function read(ticket){
@@ -195,7 +196,7 @@ async function read(ticket){
  if(r.status===404){status('La invitación no está disponible o requiere un código.');return;}
  if(!r.ok)throw Error('Consulta no confirmada');
  const data=await r.json();if(ticket!==epoch)return;
- state=guestState(data.project);showCard=true;by('guest-content').hidden=false;by('access').hidden=true;render();status('');
+ state=guestState(data.project);privateArtwork=data.privateArtwork===true;showCard=true;by('guest-content').hidden=false;by('access').hidden=true;render();status('');
 }
 async function action(op){
  if(busy||!endpoint)return;

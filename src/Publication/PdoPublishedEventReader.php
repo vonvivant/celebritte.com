@@ -24,7 +24,7 @@ final class PdoPublishedEventReader implements PublicEventBackend
         $this->guests=new PdoGuestAccess($pdo,$merchant,$environment);
     }
     /** Null is deliberately indistinguishable for missing/denied resources. No raw editor document is returned. */
-    public function read(string $workspace,string $event,#[\SensitiveParameter] ?string $session=null): ?array
+    public function read(string $workspace,string $event,#[\SensitiveParameter] ?string $session=null,bool $privateArtworkOnly=false): ?array
     {
         PriceQuote::identifier($workspace);PriceQuote::identifier($event);
         if ($this->pdo->inTransaction()) throw new \LogicException('Independent published read required');
@@ -32,11 +32,14 @@ final class PdoPublishedEventReader implements PublicEventBackend
             if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || $this->pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')===false || !$this->pdo->beginTransaction()) throw new \RuntimeException('Published read unavailable');
             $s=$this->publication->withinTransaction($workspace,$event);
             if ($s===null || !Policy::isLive($s['event'])) return $this->finish(null);
+            if ($privateArtworkOnly&&($session===null||$s['event']->visibility===Visibility::Public)) return $this->finish(null);
             $grant=$session!==null && $s['event']->visibility!==Visibility::Public?$this->guests->resolve($workspace,$event,$session,$s):null;
             if (!Policy::guestMayRead($s['event'],new \DateTimeImmutable('@'.$s['asOf']),$grant)) return $this->finish(null);
             $project=$this->projectWithin($workspace,$event,$s);
             if (!$this->publication->stillReadable($s,$grant)) return $this->finish(null);
-            return $this->finish(['project'=>$project,'indexable'=>Policy::mayIndex($s['event'])]);
+            $out=['project'=>$project,'indexable'=>Policy::mayIndex($s['event'])];
+            if ($grant!==null) $out['privateArtwork']=true;
+            return $this->finish($out);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
             throw new \RuntimeException('Published read unavailable');

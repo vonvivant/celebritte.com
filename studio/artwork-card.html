@@ -1720,17 +1720,19 @@ function guestState(project){
  return validateProject(model).state;
 }
 
-// Public, single-card renderer. The server supplies only the authorized card projection.
+// Single-card renderer. The server supplies only the authorized card projection.
 // No remote assets, editor state persistence or guest requests.
 function renderArtwork(payload){
- const printing=Object.hasOwn(payload,'print'),digital=Object.hasOwn(payload,'digital');
- projectRecord(payload,['project','url','locale',...(printing?['print']:[]),...(digital?['digital']:[])]);
- if(printing&&digital)projectFail();
+ const printing=Object.hasOwn(payload,'print'),digital=Object.hasOwn(payload,'digital'),guest=Object.hasOwn(payload,'guest');
+ projectRecord(payload,['project','url','locale',...(printing?['print']:[]),...(digital?['digital']:[]),...(guest?['guest']:[])]);
+ if((printing&&digital)||(guest&&(payload.guest!==true||printing||digital)))projectFail();
  if(printing)validatePrint(payload.print);
  if(digital)validateDigital(payload.digital);
- if(!['es','en','pt'].includes(payload.locale)||typeof payload.url!=='string'||!/^https:\/\/celebritte\.com\/[a-z0-9-]{3,30}\/[a-z0-9-]{1,80}$/.test(payload.url))projectFail();
+ if(!['es','en','pt'].includes(payload.locale)||typeof payload.url!=='string')projectFail();
+ if(!(guest?/^\/guest-view-lab\/[0-9a-f]{32}\/[0-9a-f]{32}$/:/^https:\/\/celebritte\.com\/[a-z0-9-]{3,30}\/[a-z0-9-]{1,80}$/).test(payload.url))projectFail();
  state=guestState(payload.project);state.motion='off';state.scrollEffects='off';
  const labels={es:['Vista de laboratorio. La dirección canónica aún no está activa.','Abrir invitación','Tarjeta de invitación'],en:['Laboratory preview. The canonical invitation address is not active yet.','Open invitation','Invitation card'],pt:['Prévia de laboratório. O endereço canônico ainda não está ativo.','Abrir convite','Cartão de convite']}[payload.locale];
+ if(guest){const privateLabels={es:['Vista privada de laboratorio. El enlace no concede acceso. No compartas esta copia.','Volver a la invitación'],en:['Private laboratory view. The link grants no access. Do not share this copy.','Return to invitation'],pt:['Prévia privada de laboratório. O link não concede acesso. Não compartilhe esta cópia.','Voltar ao convite']}[payload.locale];labels[0]=privateLabels[0];labels[1]=privateLabels[1];}
  const p=by('preview');p.className='page '+state.style+' density-'+state.density+' motion-off';p.replaceChildren();
  for(const [k,v] of Object.entries({bg:state.bg,ink:state.ink,accent:state.accent,paper:state.paper,head:Object.hasOwn(fonts,state.font)?fonts[state.font]:fonts.serif,body:Object.hasOwn(fonts,state.bodyFont)?fonts[state.bodyFont]:fonts.sans,space:state.space+'px',radius:state.radius+'px'}))p.style.setProperty('--'+k,v);
  const card=cardPreview();card.setAttribute('aria-label',labels[2]);
@@ -1741,7 +1743,9 @@ function renderArtwork(payload){
  p.append(card);if(printing)setupPostcard(p,card,payload.print,payload.locale);
  if(digital)setupDigital(p,card,payload.digital,payload.locale);
  applyTypography(p);if(printing||digital)refreshPrintFit();
- document.documentElement.lang=payload.locale;document.title='Celebritte · '+state.title;by('notice').textContent=labels[0];by('status').hidden=true;
+ document.documentElement.lang=payload.locale;document.title=guest?'Celebritte':'Celebritte · '+state.title;by('notice').textContent=labels[0];by('status').hidden=true;
+ // Do not restore a stale private composition from the back/forward cache.
+ if(guest){window.addEventListener('pagehide',()=>{state=null;p.replaceChildren();by('status').hidden=false;});window.addEventListener('pageshow',e=>{if(e.persisted)window.location.reload();});}
 }
 // Print layout is intentionally separate from digital preview. QR is produced locally by the trusted server.
 function validatePrint(raw){
