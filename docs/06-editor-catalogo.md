@@ -353,3 +353,9 @@ PublishedCardTheme valida bg/ink/accent/paper como colores hex y mark/kicker/dat
 ## Incremento — coherencia artística del publicado
 
 La tarjeta artística pública reutiliza geometría, overrides, copias, colores, densidad, tipografía/fallback y foto del renderer de Studio. Las 50 bases codificadas y sus 150 variantes existentes se ejercitan con DOM simulado; no se añaden nuevas bases ni se aprueba calidad por conteo. Postal QR separada con formato nominal 100 × 150 mm y control de desbordamiento. El PDF final, impresión real y fidelidad visual frente a referencias permanecen pendientes. [86](86-tarjetas-arte-publicado.md).
+
+## Hojas artísticas y exportación de operador
+
+El catálogo permanece en 50 bases y 150 combinaciones. Hojas públicas 9:16/1:1 comparten la geometría del renderer; CLI produce PDF/PNG/JPG de hojas nominales, no una nueva plantilla ni aprobación visual. Conservar revisión individual, fuente final y fidelidad entre Studio, web e impresión.
+
+Ver [87](87-exportacion-arte-y-tarjeta-privada.md).

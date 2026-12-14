@@ -366,3 +366,9 @@ PdoPublicationSnapshot::clock consulta UNIX_TIMESTAMP dentro de la transacción.
 ## Tarjetas artísticas de laboratorio
 
 /card/artwork y /card/artwork-print bajo el mismo lector público por slug. Reautorizar cada petición; no usar grant, cookie o borrador. Proyección mínima de tarjeta, QR local sólo canónico, CSP sin conexión, no-store/noindex. Nunca montar shell directamente en webroot. URL canónica todavía no activa y no hay entrega privada. [86](86-tarjetas-arte-publicado.md).
+
+## Extensión 2026-12-14
+
+PublicEventRouter añade artwork-portrait y artwork-square, con el mismo contrato PUBLIC. La tarjeta de invitados privada se sirve desde /guest-event-lab/{workspace}/{event}/card/artwork con sesión de invitado, PRIVATE/INVITE_ONLY, grant y snapshot vigentes; el backend ordinario no se usa como fallback. El indicador privateArtwork de la lectura de invitado habilita el enlace, no una autorización reutilizable. CLI offline consume exclusivamente la representación pública; no otorga derecho de publicación.
+
+Ver [87](87-exportacion-arte-y-tarjeta-privada.md).

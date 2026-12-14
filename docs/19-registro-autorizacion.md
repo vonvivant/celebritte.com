@@ -209,3 +209,9 @@ OwnerEventBackend y su adaptador PDO resuelven sesión, propietario, membresía 
 ## Reserva adicional
 
 ProfileSlug rechaza mail-preferences-lab para nuevas altas y usos de slug; evita colisión con ruta de laboratorio de baja opcional. Auditar reservas y colisiones existentes en DB antes del montaje; no se modificaron registros ni migraciones.
+
+## Tarjeta privada de invitado
+
+La ruta artística usa la cookie del invitado del evento correspondiente, no la cookie de propietario. No aceptar identificadores de ámbito como credenciales. Se revalida la concesión en lectura específica y se devuelve 404 ante ausencia/denegación; la interfaz sólo enlaza tras recibir privateArtwork=true. QA de revocación, concurrencia SQL y montaje integral pendientes.
+
+Ver [87](87-exportacion-arte-y-tarjeta-privada.md).

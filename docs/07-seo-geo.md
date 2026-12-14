@@ -240,3 +240,9 @@ SitemapIndex enumera los 256 prefijos hexadecimales de un byte de ID binario (00
 ## Tarjetas artísticas y SEO
 
 Nuevos enlaces de laboratorio desde SSR /public-event-lab/{perfil}/{evento}: card/artwork y card/artwork-print. No-index/no-store, origen canónico fijo aún inactivo y QR sólo para PUBLIC vigente. No añadir variantes de tarjeta al sitemap ni indexar copias como páginas de contenido. No modificar política SEO ni URL canónica. [86](86-tarjetas-arte-publicado.md).
+
+## Nuevas variantes
+
+artwork-portrait y artwork-square heredan noindex/no-store y no son entradas de sitemap. La tarjeta privada de invitado no tiene canonical público ni QR, y no se enlaza desde vistas públicas. No cambian las reglas de indexación del evento.
+
+Ver [87](87-exportacion-arte-y-tarjeta-privada.md).

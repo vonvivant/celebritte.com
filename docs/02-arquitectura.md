@@ -329,3 +329,9 @@ Registro 024 compartido por workers opcionales, separado de consentimiento por e
 ## Incremento — renderizador compartido de tarjeta publicada
 
 build-guest-view.js extrae una sola fuente de arte, CSS y validación de Studio; genera guest-view.html sin drift y artwork-card.html sin cliente de sesión, networking ni editor. PublishedArtworkCard minimiza proyección y embebe JSON escapado en shell confiable; PublicEventRouter reautoriza el recurso y GuestEventResponse emite CSP separada. Postal opcional usa LocalQrEncoder y geometría en navegador. [86](86-tarjetas-arte-publicado.md).
+
+## Continuación — salidas artísticas
+
+El renderer de release se reutiliza en dos hojas digitales públicas y en el exportador Python offline. El montaje privado usa una capacidad GuestArtworkBackend separada, PdoPublishedEventReader con grant y proyección mínima, y el mismo shell con modo guest. No se incorpora Chromium a PHP/Hostinger ni un endpoint que ejecute el CLI.
+
+Ver [87](87-exportacion-arte-y-tarjeta-privada.md).

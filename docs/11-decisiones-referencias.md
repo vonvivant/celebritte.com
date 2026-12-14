@@ -243,3 +243,9 @@ La baja afecta avisos opcionales de ambos workers para el email canónico en una
 ## Decisiones — tarjeta publicada y postal artística
 
 No duplicar ilustraciones en PHP ni sustituir las cinco tarjetas SSR anteriores: ofrecer vistas artísticas separadas con renderer común y modelo publicado mínimo. La tarjeta digital es responsive, no formato raster fijo. La postal 100 × 150 mm conserva arte dentro de su área y QR en blanco separado de 30 mm; ante desbordamiento rechazar impresión de la postal en vez de truncar texto. Tipografías de biblioteca no embebidas; fallback conocido. No afirmar certificación de PDF/impresora ni calidad comercial. [86](86-tarjetas-arte-publicado.md).
+
+## Decisiones — exportación y privado
+
+Elegir Chromium offline como primer exportador verificable de operador sin introducir procesos de navegador en el hosting compartido. Fijar hojas 540 CSS px de ancho y raster 2× para digital; postal nominal 100×150 mm y alrededor de 300 dpi. Reusar el renderer de web para evitar deriva. El arte privado sólo web por ahora: no QR canónico público, bearer ni descarga privada. Mantener versión 0.62.0 y gates.
+
+Ver [87](87-exportacion-arte-y-tarjeta-privada.md).

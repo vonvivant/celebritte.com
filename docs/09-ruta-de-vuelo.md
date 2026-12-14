@@ -420,3 +420,12 @@ Código de 024/025, supresión y baja desde enlace implementados en laboratorio;
 ## Actualización — salida artística de tarjeta publicada
 
 DT-041 avanza con motor compartido y postal QR. Siguiente dependencia: validar rutas PHP 8.5 y navegador completo 150 variantes → revisar visualmente 50 bases y los tres niveles → exportación PDF/raster con medidas y escaneo físicos → entrega privada/autorizada y aceptación. No liberar la rama comercial ni contar aprobación por DOM simulado.
+
+## Dependencias vigentes — 2026-12-14
+
+1. Aceptar PHP 8.5, runtime/SQL y montaje de rutas de arte público y privado, con regresión completa de navegador.
+2. Completar presentación artística 90×50/50×90 y descarga de usuario con política de presupuesto, aislamiento y retención; el CLI de operador ya produce PDF y raster, no constituye endpoint.
+3. Revisar 50 bases y tres densidades por formato, idioma, dispositivo y licencia; impresión/escaneo físico, tipografía y accesibilidad.
+4. Entrega privada autorizada y aceptación comercial; preservar dependencia de identidad, publicación/pagos, correo y gates de hosting. Los demás pendientes de la ruta de vuelo y 61 DT siguen vigentes.
+
+Ver [87](87-exportacion-arte-y-tarjeta-privada.md).
