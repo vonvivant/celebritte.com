@@ -2,14 +2,15 @@
 declare(strict_types=1);
 namespace Celebritte\Sharing;
 
-/** A public lab preview using the authored vector engine, with optional postcard QR. No private state or section content is embedded. */
+/** A public lab preview using the authored vector engine, with optional postcard QR or fixed digital preset. No private state or section content is embedded. */
 final class PublishedArtworkCard
 {
     private const MARKER='__CELEBRITTE_ARTWORK_PAYLOAD__';
-    public static function render(ShareMetadata $meta,array $project,bool $print=false):string
+    public static function render(ShareMetadata $meta,array $project,bool $print=false,?string $digital=null):string
     {
         if (!$meta->publicEvent||$meta->indexable) throw new \InvalidArgumentException('Public laboratory card required');
         PublicEventUrl::validate($meta->url);
+        if ($digital!==null&&($print||!in_array($digital,['portrait','square'],true))) throw new \InvalidArgumentException('Invalid artwork preset');
         // The authorized server projection is already validated by PdoPublishedRevision.
         // Drop microsite sections and media not needed by the card before serializing.
         $keys=['id','style','mark','kicker','title','date','place','intro','bg','ink','accent','paper','leafColor','flowerColor','sparkColor','font','bodyFont','space','radius','titleWeight','titleStyle','titleScale','textScale','titleTracking','textLeading','titleAlign','ornament','artSize','artOpacity','leafLayer','flowerLayer','sparkLayer','density','motion','scrollEffects','art'];
@@ -27,6 +28,7 @@ final class PublishedArtworkCard
             }
         }
         $payload=['project'=>$p,'url'=>$meta->url,'locale'=>$meta->locale];
+        if ($digital!==null) $payload['digital']=$digital;
         if ($print) $payload['print']=['format'=>'postcard','qr'=>'data:image/png;base64,'.base64_encode((new LocalQrEncoder())->encode($meta->url))];
         $json=json_encode($payload,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
         $shell=file_get_contents(__DIR__.'/../../studio/artwork-card.html',false,null,0,524289);

@@ -32,6 +32,15 @@ $b->value=$good;$print=$send(['REQUEST_URI'=>'/public-event-lab/test-user/event/
 ck(preg_match('~<script type="application/json" id="artwork-data">(.*?)</script>~s',$print->body(),$m)===1);
 $data=json_decode($m[1],true,32,JSON_THROW_ON_ERROR);
 ck($data['print']===['format'=>'postcard','qr'=>'data:image/png;base64,'.base64_encode((new \Celebritte\Sharing\LocalQrEncoder())->encode($url))]);
+foreach(['portrait','square'] as $preset){
+    $result=$send(['REQUEST_URI'=>'/public-event-lab/test-user/event/card/artwork-'.$preset]);
+    ck($result->status===200&&preg_match('~<script type="application/json" id="artwork-data">(.*?)</script>~s',$result->body(),$m)===1);
+    $payload=json_decode($m[1],true,32,JSON_THROW_ON_ERROR);
+    ck($payload['digital']===$preset&&!isset($payload['print'])&&$payload['url']===$url);
+}
+foreach(['postcard',''] as $bad){try{PublishedArtworkCard::render($meta,$p,false,$bad);ck(false);}catch(InvalidArgumentException){ck(true);}}
+try{PublishedArtworkCard::render($meta,$p,true,'square');ck(false);}catch(InvalidArgumentException){ck(true);}
 $b->value=null;ck($send(['REQUEST_URI'=>'/public-event-lab/test-user/event/card/artwork-print'])->status===404);
+ck($send(['REQUEST_URI'=>'/public-event-lab/test-user/event/card/artwork-square'])->status===404);
 $before=$b->calls;ck($send(['REQUEST_URI'=>'/public-event-lab/mail-preferences-lab/event/card/artwork'])->status===404&&$b->calls===$before);
 echo "$n artwork route and projection checks passed\n";

@@ -1,8 +1,11 @@
 // Public, single-card renderer. The server supplies only the authorized card projection.
 // No remote assets, editor state persistence or guest requests.
 function renderArtwork(payload){
- const printing=Object.hasOwn(payload,'print');projectRecord(payload,['project','url','locale',...(printing?['print']:[])]);
+ const printing=Object.hasOwn(payload,'print'),digital=Object.hasOwn(payload,'digital');
+ projectRecord(payload,['project','url','locale',...(printing?['print']:[]),...(digital?['digital']:[])]);
+ if(printing&&digital)projectFail();
  if(printing)validatePrint(payload.print);
+ if(digital)validateDigital(payload.digital);
  if(!['es','en','pt'].includes(payload.locale)||typeof payload.url!=='string'||!/^https:\/\/celebritte\.com\/[a-z0-9-]{3,30}\/[a-z0-9-]{1,80}$/.test(payload.url))projectFail();
  state=guestState(payload.project);state.motion='off';state.scrollEffects='off';
  const labels={es:['Vista de laboratorio. La dirección canónica aún no está activa.','Abrir invitación','Tarjeta de invitación'],en:['Laboratory preview. The canonical invitation address is not active yet.','Open invitation','Invitation card'],pt:['Prévia de laboratório. O endereço canônico ainda não está ativo.','Abrir convite','Cartão de convite']}[payload.locale];
@@ -13,8 +16,9 @@ function renderArtwork(payload){
  const button=card.querySelector('button.open-invite');if(!button)projectFail();
  const link=el('a',labels[1]);link.className='open-invite';link.href=payload.url;link.rel='noopener noreferrer';button.replaceWith(link);
  const photo=card.querySelector('img');if(photo)photo.alt={es:'Fotografía de portada',en:'Cover photograph',pt:'Foto de capa'}[payload.locale];
- p.append(card);if(printing)setupPostcard(p,card,payload.print,payload.locale);applyTypography(p);
- if(printing)refreshPrintFit();
+ p.append(card);if(printing)setupPostcard(p,card,payload.print,payload.locale);
+ if(digital)setupDigital(p,card,payload.digital,payload.locale);
+ applyTypography(p);if(printing||digital)refreshPrintFit();
  document.documentElement.lang=payload.locale;document.title='Celebritte · '+state.title;by('notice').textContent=labels[0];by('status').hidden=true;
 }
 // Print layout is intentionally separate from digital preview. QR is produced locally by the trusted server.
@@ -52,9 +56,30 @@ function setupPostcard(page,card,print,locale){
  if(document.fonts)document.fonts.ready.then(refreshPrintFit);
  button.onclick=()=>{refreshPrintFit();if(!button.disabled)window.print();};
 }
+// Fixed digital sheets reuse the authored renderer and foreground-fit gate.
+function validateDigital(format){if(!['portrait','square'].includes(format))projectFail();}
+function setupDigital(page,card,format,locale){
+ document.body.classList.add('digital-artwork','digital-'+format);
+ const ratio=format==='portrait'?'9:16':'1:1';
+ const labels={es:['Tarjeta de laboratorio · URL aún no activa','El contenido no cabe en este formato. Acortá los textos o usá la tarjeta artística sin proporción fija.','Formato '+ratio+' listo. Elegí guardar como PDF y verificá una sola página sin márgenes.','Guardar PDF'],en:['Laboratory card · URL not active','Content does not fit this format. Shorten the text or use the flexible artwork card.','Format '+ratio+' ready. Choose Save as PDF and verify one page without margins.','Save PDF'],pt:['Cartão de laboratório · URL não ativa','O conteúdo não cabe neste formato. Reduza os textos ou use o cartão artístico sem proporção fixa.','Formato '+ratio+' pronto. Escolha salvar como PDF e confira uma página sem margens.','Salvar PDF']}[locale];
+ const note=el('div',labels[0]);note.className='artwork-digital-label';page.append(note);
+ const status=by('print-fit'),button=by('print-action');status.hidden=false;button.hidden=false;button.textContent=labels[3];
+ printCheck=()=>{
+  // Reset only the computed size before reapplying the authored percentage.
+  for(const e of card.querySelectorAll('h1,h2,p'))e.style.removeProperty('font-size');
+  applyTypography(card);
+  const photo=card.querySelector('img');
+  const ready=(!photo||(photo.complete&&photo.naturalWidth>0))&&postcardFits(page,card,note)&&note.scrollWidth<=note.clientWidth+1&&note.scrollHeight<=note.clientHeight+1;
+  page.classList.toggle('print-fit-ok',ready);document.body.classList.toggle('print-ready',ready);button.disabled=!ready;status.textContent=ready?labels[2]:labels[1];
+ };
+ const photo=card.querySelector('img');if(photo){photo.addEventListener('load',refreshPrintFit);photo.addEventListener('error',refreshPrintFit);}
+ window.addEventListener('resize',refreshPrintFit);window.addEventListener('beforeprint',refreshPrintFit);window.addEventListener('afterprint',refreshPrintFit);
+ if(document.fonts)document.fonts.ready.then(refreshPrintFit);
+ button.onclick=()=>{refreshPrintFit();if(!button.disabled)window.print();};
+}
 function initArtwork(){
  const data=by('artwork-data');
  try{const payload=JSON.parse(data.textContent);data.textContent='';renderArtwork(payload);}
- catch{data.textContent='';by('preview').replaceChildren();by('status').hidden=false;by('print-action').hidden=true;by('print-action').disabled=true;}
+ catch{printCheck=null;data.textContent='';by('preview').replaceChildren();by('status').hidden=false;by('print-action').hidden=true;by('print-action').disabled=true;}
 }
 initArtwork();

@@ -22,10 +22,12 @@ with sync_playwright() as p:
       return Object.fromEntries([...publishedKeys.map(k => [k,p[k]]),['art',{copies:[],overrides:{}}],['blocks',[]]]);
     })""")
     assert len(projects) == 50
-    def load(project, print_mode=False):
+    def load(project, print_mode=False, digital=None):
         payload = {"project": project, "url": url, "locale": "es"}
         if print_mode:
             payload["print"] = {"format": "postcard", "qr": qr}
+        if digital is not None:
+            payload['digital'] = digital
         encoded = json.dumps(payload, ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
         assert SHELL.count("__CELEBRITTE_ARTWORK_PAYLOAD__") == 1
         page.goto('about:blank')
@@ -63,6 +65,22 @@ with sync_playwright() as p:
     page.emulate_media(media="print")
     assert not page.locator("#preview").is_visible()
     assert page.locator("#print-fit").is_visible()
+    for width in (1280, 360):
+        page.set_viewport_size({'width': width, 'height': 900})
+        for preset, ratio in (('portrait', 9/16), ('square', 1)):
+            load(base, digital=preset)
+            page.wait_for_function("!document.querySelector('#print-action').disabled")
+            dims = page.locator('#preview').evaluate("(e)=>[e.getBoundingClientRect().width,e.getBoundingClientRect().height]")
+            assert abs(dims[0]/dims[1]-ratio)<.01
+            assert page.locator('.artwork-digital-label').is_visible()
+            assert page.locator('.invite-card h1').is_visible()
+            assert page.locator('#print-action').inner_text()=='Guardar PDF'
+    load({**base, "intro": ("Línea larga de invitación. " * 45)[:1200]}, digital='square')
+    assert page.locator('#print-action').is_disabled()
+    assert not page.locator('.invite-card h1').is_visible()
+    page.emulate_media(media="print")
+    assert not page.locator("#preview").is_visible()
+    page.emulate_media(media="screen")
     assert not external and not errors, (external, errors)
     browser.close()
 print("Artwork: 150 variants, physical postcard dimensions and overflow guard")

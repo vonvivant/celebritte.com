@@ -677,6 +677,33 @@ body.print-postcard #notice,body.print-postcard #status,body.print-postcard #pri
 body.print-postcard #print-fit{display:block;margin:0}
 body.print-postcard.print-ready #print-fit{display:none!important}
 body.print-postcard:not(.print-ready) #print-fit{display:block!important}
+}
+/* Fixed digital presets: preserve the art and reject foreground overflow. */
+.artwork-body.digital-artwork .artwork-main{width:min(100%,564px)}
+.artwork-body.digital-artwork .artwork-main .canvas{width:100%;max-width:540px;margin-inline:auto}
+.artwork-body.digital-artwork .artwork-main .page{width:100%;height:auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.artwork-body.digital-portrait .artwork-main .page{aspect-ratio:9/16}
+.artwork-body.digital-square .artwork-main .page{aspect-ratio:1}
+.artwork-body.digital-artwork .artwork-main .invite-card{flex:1 1 0;min-height:0!important;margin:0!important;padding:clamp(12px,4cqw,28px)!important;gap:clamp(2px,1cqw,7px)}
+.artwork-body.digital-artwork .artwork-main .invite-card h1{font-size:clamp(21px,6cqw,42px);margin:clamp(2px,1cqw,6px) 0!important}
+.artwork-body.digital-artwork .artwork-main .invite-card p{margin:clamp(2px,1cqw,5px) 0!important;max-width:100%;font-size:clamp(12px,2.8cqw,16px)}
+.artwork-body.digital-artwork .artwork-main .invite-card .opening-art{max-height:clamp(46px,18cqw,110px);margin:0!important}
+.artwork-body.digital-artwork .artwork-main .invite-card .invitation-photo{max-height:clamp(60px,22cqw,120px);width:min(100%,120px);margin:0}
+.artwork-body.digital-artwork .artwork-main .invite-card .invitation-photo img{max-height:clamp(60px,22cqw,120px)}
+.artwork-body.digital-artwork .artwork-main .invite-card .open-invite{margin:clamp(2px,1cqw,8px) 0 0!important;padding:6px 12px}
+.artwork-digital-label{flex:0 0 auto;background:white;color:#222;text-align:center;font:11px/1.3 system-ui,sans-serif;padding:5px 8px;overflow-wrap:anywhere}
+.artwork-body.digital-artwork .page:not(.print-fit-ok) .invite-card{visibility:hidden}
+@page artwork-digital-portrait{size:540px 960px;margin:0}
+@page artwork-digital-square{size:540px 540px;margin:0}
+@media print{
+ body.digital-portrait{page:artwork-digital-portrait}
+ body.digital-square{page:artwork-digital-square}
+ body.digital-artwork{margin:0!important;padding:0!important}
+ body.digital-artwork .artwork-main,body.digital-artwork .artwork-main .canvas{width:540px!important;max-width:none!important;padding:0!important;margin:0!important}
+ body.digital-artwork #notice,body.digital-artwork #status,body.digital-artwork #print-action{display:none!important}
+ body.digital-artwork .page:not(.print-fit-ok){display:none!important}
+ body.digital-artwork.print-ready #print-fit{display:none!important}
+ body.digital-artwork:not(.print-ready) #print-fit{display:block!important;margin:0}
 }</style></head><body class="artwork-body"><main class="artwork-main"><p class="artwork-note" id="notice">Vista de laboratorio / Laboratory preview / Prévia de laboratório</p><div class="canvas"><article id="preview" class="page"></article></div><p id="print-fit" class="artwork-note" role="status" hidden></p><button id="print-action" type="button" hidden disabled>Imprimir / Print / Imprimir</button><p id="status" class="artwork-note" role="status">No se pudo cargar la tarjeta / Card unavailable / Cartão indisponível</p><noscript><p class="artwork-note">Esta vista artística requiere JavaScript.</p></noscript></main><script type="application/json" id="artwork-data">__CELEBRITTE_ARTWORK_PAYLOAD__</script><script>'use strict';
 const designs=[
  ['herbario-de-amor','Herbario de amor','Botánicas y naturales','botanical','#F5F4E7','#243B2D','#A4774C','#FFFFFF','serif','✿','Celebramos el amor','Valentina & Mateo','Un jardín, una promesa y una noche para recordar.','14 de noviembre · 18:00','Jardín de los Olivos','details,countdown,agenda,gallery,dress,rsvp,wishes,gifts'],
@@ -1696,8 +1723,11 @@ function guestState(project){
 // Public, single-card renderer. The server supplies only the authorized card projection.
 // No remote assets, editor state persistence or guest requests.
 function renderArtwork(payload){
- const printing=Object.hasOwn(payload,'print');projectRecord(payload,['project','url','locale',...(printing?['print']:[])]);
+ const printing=Object.hasOwn(payload,'print'),digital=Object.hasOwn(payload,'digital');
+ projectRecord(payload,['project','url','locale',...(printing?['print']:[]),...(digital?['digital']:[])]);
+ if(printing&&digital)projectFail();
  if(printing)validatePrint(payload.print);
+ if(digital)validateDigital(payload.digital);
  if(!['es','en','pt'].includes(payload.locale)||typeof payload.url!=='string'||!/^https:\/\/celebritte\.com\/[a-z0-9-]{3,30}\/[a-z0-9-]{1,80}$/.test(payload.url))projectFail();
  state=guestState(payload.project);state.motion='off';state.scrollEffects='off';
  const labels={es:['Vista de laboratorio. La dirección canónica aún no está activa.','Abrir invitación','Tarjeta de invitación'],en:['Laboratory preview. The canonical invitation address is not active yet.','Open invitation','Invitation card'],pt:['Prévia de laboratório. O endereço canônico ainda não está ativo.','Abrir convite','Cartão de convite']}[payload.locale];
@@ -1708,8 +1738,9 @@ function renderArtwork(payload){
  const button=card.querySelector('button.open-invite');if(!button)projectFail();
  const link=el('a',labels[1]);link.className='open-invite';link.href=payload.url;link.rel='noopener noreferrer';button.replaceWith(link);
  const photo=card.querySelector('img');if(photo)photo.alt={es:'Fotografía de portada',en:'Cover photograph',pt:'Foto de capa'}[payload.locale];
- p.append(card);if(printing)setupPostcard(p,card,payload.print,payload.locale);applyTypography(p);
- if(printing)refreshPrintFit();
+ p.append(card);if(printing)setupPostcard(p,card,payload.print,payload.locale);
+ if(digital)setupDigital(p,card,payload.digital,payload.locale);
+ applyTypography(p);if(printing||digital)refreshPrintFit();
  document.documentElement.lang=payload.locale;document.title='Celebritte · '+state.title;by('notice').textContent=labels[0];by('status').hidden=true;
 }
 // Print layout is intentionally separate from digital preview. QR is produced locally by the trusted server.
@@ -1747,10 +1778,31 @@ function setupPostcard(page,card,print,locale){
  if(document.fonts)document.fonts.ready.then(refreshPrintFit);
  button.onclick=()=>{refreshPrintFit();if(!button.disabled)window.print();};
 }
+// Fixed digital sheets reuse the authored renderer and foreground-fit gate.
+function validateDigital(format){if(!['portrait','square'].includes(format))projectFail();}
+function setupDigital(page,card,format,locale){
+ document.body.classList.add('digital-artwork','digital-'+format);
+ const ratio=format==='portrait'?'9:16':'1:1';
+ const labels={es:['Tarjeta de laboratorio · URL aún no activa','El contenido no cabe en este formato. Acortá los textos o usá la tarjeta artística sin proporción fija.','Formato '+ratio+' listo. Elegí guardar como PDF y verificá una sola página sin márgenes.','Guardar PDF'],en:['Laboratory card · URL not active','Content does not fit this format. Shorten the text or use the flexible artwork card.','Format '+ratio+' ready. Choose Save as PDF and verify one page without margins.','Save PDF'],pt:['Cartão de laboratório · URL não ativa','O conteúdo não cabe neste formato. Reduza os textos ou use o cartão artístico sem proporção fixa.','Formato '+ratio+' pronto. Escolha salvar como PDF e confira uma página sem margens.','Salvar PDF']}[locale];
+ const note=el('div',labels[0]);note.className='artwork-digital-label';page.append(note);
+ const status=by('print-fit'),button=by('print-action');status.hidden=false;button.hidden=false;button.textContent=labels[3];
+ printCheck=()=>{
+  // Reset only the computed size before reapplying the authored percentage.
+  for(const e of card.querySelectorAll('h1,h2,p'))e.style.removeProperty('font-size');
+  applyTypography(card);
+  const photo=card.querySelector('img');
+  const ready=(!photo||(photo.complete&&photo.naturalWidth>0))&&postcardFits(page,card,note)&&note.scrollWidth<=note.clientWidth+1&&note.scrollHeight<=note.clientHeight+1;
+  page.classList.toggle('print-fit-ok',ready);document.body.classList.toggle('print-ready',ready);button.disabled=!ready;status.textContent=ready?labels[2]:labels[1];
+ };
+ const photo=card.querySelector('img');if(photo){photo.addEventListener('load',refreshPrintFit);photo.addEventListener('error',refreshPrintFit);}
+ window.addEventListener('resize',refreshPrintFit);window.addEventListener('beforeprint',refreshPrintFit);window.addEventListener('afterprint',refreshPrintFit);
+ if(document.fonts)document.fonts.ready.then(refreshPrintFit);
+ button.onclick=()=>{refreshPrintFit();if(!button.disabled)window.print();};
+}
 function initArtwork(){
  const data=by('artwork-data');
  try{const payload=JSON.parse(data.textContent);data.textContent='';renderArtwork(payload);}
- catch{data.textContent='';by('preview').replaceChildren();by('status').hidden=false;by('print-action').hidden=true;by('print-action').disabled=true;}
+ catch{printCheck=null;data.textContent='';by('preview').replaceChildren();by('status').hidden=false;by('print-action').hidden=true;by('print-action').disabled=true;}
 }
 initArtwork();
 </script></body></html>
