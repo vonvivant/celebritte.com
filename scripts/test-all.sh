@@ -27,6 +27,7 @@ python3 tests/guest_main_calendar_ui.py
 node scripts/build-guest-view.js
 node tests/guest_view.js
 node tests/guest_shared_code.js
+node tests/guest_invitation_consent_ui.js
 node tests/artwork_card.js
 python3 tests/artwork_card_browser.py
 python3 tests/artwork_export_fixture.py

@@ -233,8 +233,57 @@ function renderMainCalendar(value){
  panel.hidden=false;
 }
 function status(message){by('status').textContent=message;}
-function clearView(){clearInbox();clearRsvp();renderMainCalendar(undefined);if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}state=null;privateArtwork=false;privateArtworkDownloads=false;showCard=true;by('preview').replaceChildren();by('guest-content').hidden=true;by('access').hidden=false;by('token').value='';}
-function controls(){for(const id of ['redeem','reload','card','refresh','leave'])by(id).disabled=!endpoint||busy;by('token').disabled=!endpoint||busy;rsvpControls();inboxControls();for(const button of by('preview').querySelectorAll('.guest-details-trigger'))button.disabled=busy;}
+// Optional recipient choice is distinct from a redeemed guest session. No automatic opt-in.
+let mailChoice=null;
+function clearMailConsent(){
+ mailChoice=null;by('mail-preferences').hidden=true;by('mail-code').value='';by('mail-choice').textContent='';by('mail-status').textContent='';
+}
+function mailConsentControls(){
+ by('mail-open').disabled=busy||!endpoint;
+ by('mail-close').disabled=busy;
+ by('mail-code').disabled=busy||!mailChoice;
+ by('mail-enable').disabled=busy||!mailChoice||Number(mailChoice.version)>=2147483646||!/^[0-9a-f]{64}$/.test(by('mail-code').value)||by('mail-code').value.length!==64;
+ by('mail-withdraw').disabled=busy||!mailChoice||mailChoice.version==='0';
+}
+function validMailChoice(value){
+ return value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===4&&['version','enabled','expiresAt','csrf'].every(k=>Object.hasOwn(value,k))&&
+  typeof value.version==='string'&&/^(0|[1-9][0-9]{0,9})$/.test(value.version)&&Number(value.version)<=2147483647&&
+  typeof value.enabled==='boolean'&&typeof value.csrf==='string'&&/^[1-9][0-9]{0,18}\.[0-9a-f]{64}$/.test(value.csrf)&&
+  (value.enabled?value.version!=='0'&&Number.isSafeInteger(value.expiresAt)&&value.expiresAt>0&&value.expiresAt<=253402300799:value.expiresAt===null);
+}
+async function mailConsentAction(op){
+ if(busy||!endpoint||!['read','enable','withdraw'].includes(op))return;
+ let token=null;
+ if(op!=='read'){
+  if(!mailChoice)return;
+  if(op==='enable'){
+   token=by('mail-code').value;if(token.length!==64||!/^[0-9a-f]{64}$/.test(token)||Number(mailChoice.version)>=2147483646)return;
+  }else if(mailChoice.version==='0')return;
+  if(!confirm(op==='enable'?'¿Autorizar correos de invitación para este evento a la dirección verificada de tu cuenta? El código no se canjeará.':'¿Retirar el permiso para futuros correos de invitación de este evento?'))return;
+ }
+ const ticket=epoch,choice=mailChoice;busy=true;mailChoice=null;by('mail-preferences').hidden=false;by('mail-status').textContent='Consultando preferencia…';controls();
+ try{
+  if(op!=='read'){
+   const result=await request('/mail-consent',{method:'POST',headers:{'Content-Type':'application/json','X-Celebritte-CSRF':choice.csrf},body:JSON.stringify({version:choice.version,enabled:op==='enable',token})});token=null;
+   if(ticket!==epoch)return;
+   by('mail-code').value='';
+   if(!result.ok)throw Error('Choice not confirmed');
+   const data=await result.json();if(ticket!==epoch)return;
+   if(!['ENABLED','WITHDRAWN','UNCHANGED'].includes(data.result))throw Error('Choice not confirmed');
+  }
+  const r=await request('/mail-consent');if(ticket!==epoch)return;
+  if(r.status===403||r.status===404){by('mail-code').value='';by('mail-choice').textContent='';by('mail-status').textContent='Esta opción requiere una cuenta verificada y el servicio de correo habilitado. Iniciá sesión y volvé a consultar.';return;}
+  if(!r.ok)throw Error('Choice unavailable');
+  const data=await r.json();if(ticket!==epoch)return;
+  if(!validMailChoice(data))throw Error('Choice invalid');
+  mailChoice=data;by('mail-choice').textContent=data.enabled?'Permiso registrado hasta '+new Date(data.expiresAt*1000).toISOString().slice(0,10)+' (UTC), sujeto a la vigencia de la publicación.':'No hay un permiso vigente registrado.';
+  if(op==='read'&&!by('mail-code').value&&/^[0-9a-f]{64}$/.test(by('token').value)&&by('token').value.length===64)by('mail-code').value=by('token').value;
+  by('mail-status').textContent=op==='read'?'':op==='enable'?'Preferencia guardada. No se envió correo ni se consumió el código.':'Preferencia retirada. No se revocan correos ya entregados.';
+ }catch{if(ticket===epoch){mailChoice=null;by('mail-code').value='';by('mail-choice').textContent='';by('mail-status').textContent='No se confirmó la preferencia. Consultá su estado antes de volver a modificarla.';}}
+ finally{token=null;if(ticket===epoch){busy=false;controls();}}
+}
+function clearView(){clearMailConsent();clearInbox();clearRsvp();renderMainCalendar(undefined);if(sectionObserver){sectionObserver.disconnect();sectionObserver=null;}state=null;privateArtwork=false;privateArtworkDownloads=false;showCard=true;by('preview').replaceChildren();by('guest-content').hidden=true;by('access').hidden=false;by('token').value='';}
+function controls(){for(const id of ['redeem','reload','card','refresh','leave'])by(id).disabled=!endpoint||busy;by('token').disabled=!endpoint||busy;rsvpControls();inboxControls();mailConsentControls();for(const button of by('preview').querySelectorAll('.guest-details-trigger'))button.disabled=busy;}
 async function request(suffix='',options={}){return fetch(endpoint+suffix,{credentials:'same-origin',cache:'no-store',redirect:'error',...options});}
 async function read(ticket){
  const r=await request();if(ticket!==epoch)return;
@@ -264,6 +313,7 @@ function readSharedCode(location,history,expectedPath){
  return match?{kind:'code',code:match[1]}:{kind:'invalid'};
 }
 function initGuest(){
+ by('mail-open').onclick=()=>mailConsentAction('read');by('mail-enable').onclick=()=>mailConsentAction('enable');by('mail-withdraw').onclick=()=>mailConsentAction('withdraw');by('mail-code').oninput=mailConsentControls;by('mail-close').onclick=()=>{if(!busy)clearMailConsent();};
  by('inbox-send').onclick=()=>inboxAction('send',inbox.page);by('inbox-prev').onclick=()=>inboxAction('read',inbox.page-1);by('inbox-next').onclick=()=>inboxAction('read',inbox.page+1);by('inbox-close').onclick=()=>clearInbox(true);by('inbox-discard').onclick=discardInbox;
  by('rsvp-status').onchange=rsvpControls;by('rsvp-save').onclick=()=>rsvpAction(true);by('rsvp-cancel').onclick=clearRsvp;
  by('redeem').onclick=()=>action('redeem');by('reload').onclick=()=>action('read');by('refresh').onclick=()=>action('read');by('leave').onclick=()=>action('leave');by('card').onclick=()=>{if(state){showCard=true;render();}};
