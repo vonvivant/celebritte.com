@@ -30,3 +30,7 @@ Casos versionados en tests/published_event_timing.php, tests/published_event_cal
 ## Ejercicio de aceptación MariaDB
 
 `scripts/published-timing-db-lab.php --disposable DB_CONFIG WEB_ROOT` requiere un esquema nuevo desechable `celebritte_lab_*` con 001 validada y sin filas de aplicación. Audita base/ledger, obtiene lock cooperativo, comprueba todos los blobs y orden de tablas de 005–008/018/027 antes de DDL. Dos conexiones, cuentas sintéticas A/B y fixture de derecho (sin proveedor ni validación Studio); prueba selección, CAS, aislamiento, edición privada, snapshot/ICS, contención con timeout, cambio de política, FKs/CHECK y retirada tras revocación. No borra ni reintenta DDL parcial. Evidencia actual: seis blobs/orden de tablas verificados, lint PHP 8.4.24 y dos invocaciones inválidas con salida 2; SHA del script cotejado. Sin ejecución SQL real. No ejecutar en producción.
+
+## Corrección de integración
+
+SessionTransport admite ahora owner_published_timing como ámbito de cuenta independiente, sin aceptar tokens de envío ni de recuperación. El envío individual añade consentimiento positivo 028 antes de supresión; [90](90-consentimiento-destinatario.md) sustituye el estado histórico de consentimiento pendiente de implementar, no los gates de aceptación real.

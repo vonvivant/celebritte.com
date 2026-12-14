@@ -244,3 +244,7 @@ guest_invitation_mail_attempts, PK compuesta por ámbito/evento/grant, FK al eve
 ## Ejercicio desechable 027
 
 El runner `scripts/published-timing-db-lab.php` fija 005–008/018/027, comprueba todas las fuentes antes de DDL, exige esquema aislado con 001 aceptada y conserva filas sintéticas. No es migrador ni ejecución aceptada; requiere PHP 8.5 y MariaDB real.
+
+## Borrador 028 — consentimiento de invitación
+
+Dependencias: identidad, evento y concesiones invitado (009) con publicación/derechos vigentes; para entrega conjunta 024 y 026. PK workspace/event/recipient, referencia a cuenta y evento, CAS INT acotado, campos digest/verificación/política/expiración nulos en retirada. No se almacena el código de invitación. No agregar a migraciones activas sin aceptación SQL, aislamiento, límites, conservación y estrategia de rollback. [90](90-consentimiento-destinatario.md).

@@ -223,3 +223,7 @@ La emisión/canje vuelve a consultar reloj DB después de locks y la emisión re
 ## Autorización de calendario principal
 
 GET/POST de propietario usa sesión activa, cuota y CSRF específico para mutación; los IDs del body no otorgan acceso. Exportación privada requiere concesión válida en el mismo snapshot que selección y revisión, no acepta código de invitación en URL. Exportación pública resuelve slug y estado público, no usa una cookie como bypass. [89](89-calendario-publicado.md).
+
+## Elección individual de destinatario
+
+GET/POST /guest-event-lab/{workspace32}/{event32}/mail-consent usa cookie de cuenta, no la cookie del invitado ni la mera posesión del código. El alta positiva exige cuenta activa y correo verificado, publicación privada vigente y código válido sin canjear. POST con CSRF guest_invitation_consent, mismo origen y CAS; retirada sin código. Ver [90](90-consentimiento-destinatario.md). Sesión de dueño no otorga permiso de otro destinatario.

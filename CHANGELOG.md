@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.62.0 — 2026-12-14, consentimiento positivo y corrección de integración
+
+- Consentimiento individual positivo en laboratorio: cuenta activa con correo verificado, código de invitación vigente sin canjear, selección explícita por evento, política, expiración y CAS; retirada sin código. 028 es un borrador no aplicado. SMTP de invitación exige este control y la supresión global 024 después de la reserva 026. Sin autoenvío ni consentimiento inferido; ver [90](docs/90-consentimiento-destinatario.md).
+- CSRF de owner_invitation_delivery, owner_invitation_recovery y owner_published_timing registrados en SessionTransport; guest_invitation_consent separado, exclusivo de sesión de cuenta. Conserva rechazo de tokens cruzados.
+- Interfaz de preferencias del invitado y aviso de autorización previa al anfitrión. Sin cambiar arte ni canjear código al consentir.
+- Evidencia focalizada: 949 comprobaciones de transporte CSRF PHP 8.4.24, 34 de envío con dobles, 21 de persistencia con PDO simulado y validadores auxiliares reducidos; 2091 comprobaciones V8 con dobles DOM/API (1072 invitado, 945 arte, 27 enlace privado, 23 fecha principal, 10 consentimiento y 14 correo). Total 3095, incluye regresiones; suites PHP focalizadas cotejadas con blobs Git. HTML invitado regenerado, HTML artístico idéntico. Nuevas pruebas de ruta y montaje versionadas; ejecución integral PHP 8.5/MariaDB/SMTP pendiente.
+- 61 DT abiertas; 50 bases/150 variantes/0 aprobadas. NO-GO.
+
 ## v0.62.0 — 2026-12-14, calendario principal autorizado y supresión de invitaciones
 
 - Supresión global 024 obligatoria también para correo individual de invitación: última lectura independiente tras reserva y reautorización, sin motivo expuesto, sin handoff ante bloqueo/error o presupuesto agotado. No equivale a consentimiento verificable.

@@ -441,3 +441,7 @@ F3/F5: entrega manual, correo único y agenda con proveedores implementados en l
 ## Actualización — calendario principal
 
 Implementación de laboratorio de selección/retirada y exportación de fecha principal, supresión obligatoria de invitaciones. Dependencias siguientes: 018/024/026/027 y billing/revisión aceptados en MariaDB, montaje opt-in, clientes de calendario reales, consentimiento verificable y aceptación SMTP; adjuntos y entrega múltiple no implementados. No cambia los gates de arte ni expansión. [89](89-calendario-publicado.md).
+
+## Reordenamiento de entrega de invitaciones
+
+Implementación de laboratorio de consentimiento positivo y corrección CSRF preceden a la aceptación SQL de 024/026/028, verificación real de cuentas, prueba HTTP de revocación y transporte SMTP. Después, adjuntos y botones de calendario con autorización independiente. No iniciar envío masivo antes de cuotas distribuidas, opt-in y pruebas de recuperación. [90](90-consentimiento-destinatario.md).

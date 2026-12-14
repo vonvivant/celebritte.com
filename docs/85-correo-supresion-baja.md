@@ -41,3 +41,7 @@ Pendientes: aceptación MariaDB/índices/grants/concurrencia, montaje TLS y nave
 ## Distinción de correo de invitación
 
 El envío único de invitación de [88](88-entrega-invitaciones.md) es una acción explícita de propietario para destinatario declarado, no recordatorio ni aviso opcional. No reutilizar el resolver o decorador de baja de organizador. El servicio individual exige ahora 024 a través de InvitationRecipientPolicy: respeta todos los motivos activos, incluida la baja de avisos opcionales por criterio conservador. No usa el resolver de avisos. Error de consulta bloquea SMTP; no expone motivo ni dirección en el resultado. Sigue pendiente consentimiento verificable, política comercial específica, retención, abuso y proveedor; 024–026 no aplicados. [89](89-calendario-publicado.md).
+
+## Invitación individual: doble gate
+
+Consentimiento individual positivo en laboratorio: cuenta activa con correo verificado, código de invitación vigente sin canjear, selección explícita por evento, política, expiración y CAS; retirada sin código. 028 es un borrador no aplicado. SMTP de invitación exige este control y la supresión global 024 después de la reserva 026. Sin autoenvío ni consentimiento inferido; ver [90](90-consentimiento-destinatario.md). La retirada por evento no levanta bloqueos globales, ni un registro global permitido crea opt-in. El dueño no puede consultar el correo o estado de consentimiento del destinatario a través de una lista; sólo recibe estado genérico de entrega. No se aplica el nuevo registro al correo Remember del organizador.

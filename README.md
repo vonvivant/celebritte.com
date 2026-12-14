@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-14. Desarrollo parcial. Producción NO-GO.**
 
+## Consentimiento verificable de destinatario — laboratorio
+
+Consentimiento individual positivo en laboratorio: cuenta activa con correo verificado, código de invitación vigente sin canjear, selección explícita por evento, política, expiración y CAS; retirada sin código. 028 es un borrador no aplicado. SMTP de invitación exige este control y la supresión global 024 después de la reserva 026. Sin autoenvío ni consentimiento inferido; ver [90](docs/90-consentimiento-destinatario.md). Corregidos tres ámbitos CSRF faltantes para entrega, recuperación y fecha principal. Montaje opcional, correo sin consentimiento deshabilitado, producción NO-GO.
+
 ## Fecha principal compartida y supresión de invitaciones — laboratorio
 
 Selección explícita de una revisión horaria privada bajo política/revisión publicada, exportación ICS pública/privada autorizada y enlaces de calendario confirmados por invitado. 027 borrador, montaje opcional desactivado por defecto. El correo de invitación requiere 024 y supresión fresca; no prueba consentimiento ni SMTP. Ver [contrato](docs/89-calendario-publicado.md).

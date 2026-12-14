@@ -436,3 +436,7 @@ Ejecutar las suites nuevas de persistencia, ICS, rutas/entrada y UI mediante los
 ## Runner aislado de fecha principal
 
 Disponible `scripts/published-timing-db-lab.php --disposable DB_CONFIG WEB_ROOT`, exclusivamente esquema nuevo desechable con 001 aceptada y auditada. Seis blobs cotejados y orden de tablas verificado antes de DDL; lint PHP 8.4.24 y dos guardas CLI (exit 2) ejecutadas con script exacto. Casos SQL con dos conexiones listos, no ejecutados. Ver [89](89-calendario-publicado.md).
+
+## Consentimiento de destinatario: evidencia y gate
+
+Evidencia focalizada: 949 comprobaciones de transporte CSRF PHP 8.4.24, 34 de envío con dobles, 21 de persistencia con PDO simulado y validadores auxiliares reducidos; 2091 comprobaciones V8 con dobles DOM/API (1072 invitado, 945 arte, 27 enlace privado, 23 fecha principal, 10 consentimiento y 14 correo). Total 3095, incluye regresiones; suites PHP focalizadas cotejadas con blobs Git. HTML invitado regenerado, HTML artístico idéntico. Nuevas pruebas de ruta y montaje versionadas; ejecución integral PHP 8.5/MariaDB/SMTP pendiente. Runners scripts/test.sh y test-all.sh incluyen las nuevas suites. Ejecutar con PHP 8.5, MariaDB desechable y navegador real; probar dos conexiones, cambio de email/verificación, policy_version, revocación, expiry, supresión, reserva concurrente y ausencia de red ante denegación. Ver [90](90-consentimiento-destinatario.md). No presentar dobles como aceptación real.
