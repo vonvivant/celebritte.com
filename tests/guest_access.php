@@ -32,13 +32,26 @@ $auto=[['@@autocommit'],1,[],0];$owner=[['JOIN sessions',"m.role='OWNER'",'FOR U
 $row=['lifecycle'=>'PUBLISHED','visibility'=>'INVITE_ONLY','index_opt_in'=>'0','policy_version'=>(string)$v,'revision_id'=>$revision];$event=[['FROM events e','LEFT JOIN event_publications'],$row,[$wb,$eb],0];$clock=[['UNIX_TIMESTAMP()'],$now,[],0];$rights=[['MAX(r.expires_at)','r.revoked_at IS NULL'],(string)($now+3600),[$wb,$eb,'merchant','sandbox',$now,$now],0];$invite=[['organizer_invitations','FOR UPDATE'],$ib,[$wb,$eb,$ib],0];$count=[['COUNT(*) FROM event_guest_grants'],0,[$wb,$eb],0];
 $insert=[['INSERT INTO event_guest_grants'],false,[$wb,$eb,'RANDOM16',$ib,'INVITE_ONLY',$v,'RANDOM32',$now,$now+3600],1];
 $store=fn(SnapshotPdo $db)=>new PdoGuestAccess($db,'merchant','sandbox');$issue=fn(SnapshotPdo $db,?string $i)=>$store($db)->issue($digest,$w,$e,$i,86400);
-$steps=[$auto,$owner,$event,$clock,$rights,$invite,$count,$insert];$db=new SnapshotPdo($steps);$out=$issue($db,$inv);ck(preg_match('/^[a-f0-9]{32}$/D',$out['id'])===1&&preg_match('/^[a-f0-9]{64}$/D',$out['token'])===1&&$out['expiresAt']===$now+3600);ck(!$db->steps&&!$db->active&&end($db->log)==='commit');
+$steps=[$auto,$owner,$event,$clock,$rights,$invite,$count,$owner,$clock,$insert];$db=new SnapshotPdo($steps);$out=$issue($db,$inv);ck(preg_match('/^[a-f0-9]{32}$/D',$out['id'])===1&&preg_match('/^[a-f0-9]{64}$/D',$out['token'])===1&&$out['expiresAt']===$now+3600);ck(!$db->steps&&!$db->active&&end($db->log)==='commit');
 $denied=$owner;$denied[1]=false;$public=$event;$public[1]['visibility']='PUBLIC';$expired=$rights;$expired[1]=null;$missing=$invite;$missing[1]=false;$full=$count;$full[1]=5000;
 foreach([[[$auto,$denied],$inv],[[$auto,$owner,$public,$clock,$rights],$inv],[[$auto,$owner,$event,$clock,$expired],$inv],[[$auto,$owner,$event,$clock,$rights],null],[[$auto,$owner,$event,$clock,$rights,$missing],$inv],[[$auto,$owner,$event,$clock,$rights,$invite,$full],$inv]] as [$steps,$i]){$db=new SnapshotPdo($steps);ck($issue($db,$i)===null&&!$db->steps&&!$db->active);}
-$private=$event;$private[1]['visibility']='PRIVATE';$privateInsert=$insert;$privateInsert[2][3]=null;$privateInsert[2][4]='PRIVATE';$db=new SnapshotPdo([$auto,$owner,$private,$clock,$rights,$count,$privateInsert]);ck($issue($db,null)!==null&&!$db->steps);
+$private=$event;$private[1]['visibility']='PRIVATE';$privateInsert=$insert;$privateInsert[2][3]=null;$privateInsert[2][4]='PRIVATE';$db=new SnapshotPdo([$auto,$owner,$private,$clock,$rights,$count,$owner,$clock,$privateInsert]);ck($issue($db,null)!==null&&!$db->steps);
 $grant=['id'=>$gb,'scope'=>'INVITE_ONLY','policy_version'=>(string)$v,'expires_at'=>(string)($now+1800)];$lookup=[['token_digest=?','redeemed_at IS NULL','revoked_at IS NULL','FOR UPDATE'],$grant,[$wb,$eb,$tokenHash],0];$update=[['SET redeemed_at=?','session_digest=?','redeemed_at IS NULL'],false,[$now,'RANDOM32',$now+1800,$wb,$eb,$gb],1];$redeem=fn(SnapshotPdo $db,string $t)=>$store($db)->redeem($w,$e,$t);
-$base=[$auto,$lock,$event,$clock,$rights];$db=new SnapshotPdo([...$base,$lookup,$update]);$session=$redeem($db,$token);ck($session['session']!==$token&&strlen($session['session'])===64&&$session['expiresAt']===$now+1800&&!$db->steps);
+$base=[$auto,$lock,$event,$clock,$rights];$db=new SnapshotPdo([...$base,$lookup,$clock,$update]);$session=$redeem($db,$token);ck($session['session']!==$token&&strlen($session['session'])===64&&$session['expiresAt']===$now+1800&&!$db->steps);
 $absent=$lookup;$absent[1]=false;$stale=$lookup;$stale[1]['policy_version']=(string)($v-1);$old=$lookup;$old[1]['expires_at']=(string)$now;$wrong=$lookup;$wrong[1]['scope']='PRIVATE';foreach([$absent,$stale,$old,$wrong] as $bad){$db=new SnapshotPdo([...$base,$bad]);ck($redeem($db,$token)===null&&!$db->steps);}
+$prefix=[$auto,$owner,$event,$clock,$rights,$invite,$count];
+$db=new SnapshotPdo([...$prefix,$denied]);ck($issue($db,$inv)===null&&!$db->steps);
+$lateClock=$clock;$lateClock[1]=$now+3600;
+$db=new SnapshotPdo([...$prefix,$owner,$lateClock]);ck($issue($db,$inv)===null&&!$db->steps);
+$lateClock[1]=$now+1800;$db=new SnapshotPdo([...$base,$lookup,$lateClock]);ck($redeem($db,$token)===null&&!$db->steps);
+$lateClock[1]=$now+1;$lateInsert=$insert;$lateInsert[2][7]=$now+1;
+$db=new SnapshotPdo([...$prefix,$owner,$lateClock,$lateInsert]);ck($issue($db,$inv)['expiresAt']===$now+3600&&!$db->steps);
+$lateUpdate=$update;$lateUpdate[2][0]=$now+1;$db=new SnapshotPdo([...$base,$lookup,$lateClock,$lateUpdate]);ck($redeem($db,$token)['expiresAt']===$now+1800&&!$db->steps);
+$back=$clock;$back[1]=$now-1;
+foreach([[...$prefix,$owner,$back],[...$base,$lookup,$back]] as $k=>$seq){
+    $db=new SnapshotPdo($seq);try{if($k===0)$issue($db,$inv);else $redeem($db,$token);throw new LogicException('Expected clock rejection');}
+    catch(RuntimeException $ex){ck(end($db->log)==='rollback'&&!$db->steps);}
+}
 $db=new SnapshotPdo([]);ck($redeem($db,'malformed')===null&&$db->log===[]);
 $snapshot=['event'=>new \Celebritte\Publication\EventState($e,\Celebritte\Publication\Lifecycle::Published,Visibility::InviteOnly,true,true,false,false,$v),'asOf'=>$now,'activeUntil'=>$now+3600,'revisionId'=>$revision];
 $sessionRow=$grant;$sessionRow['session_expires_at']=(string)($now+1200);$resolve=[['session_digest=?','redeemed_at IS NOT NULL','revoked_at IS NULL'],$sessionRow,[$wb,$eb,$tokenHash],0];
@@ -46,7 +59,7 @@ $db=new SnapshotPdo([$resolve]);$db->active=true;$g=$store($db)->resolve($w,$e,$
 foreach(['scope'=>'PRIVATE','policy_version'=>(string)($v+1),'expires_at'=>(string)$now,'session_expires_at'=>(string)$now] as $key=>$bad){$r=$resolve;$r[1][$key]=$bad;$db=new SnapshotPdo([$r]);$db->active=true;ck($store($db)->resolve($w,$e,$token,$snapshot)===null&&!$db->steps);}
 $db=new SnapshotPdo([]);try{$store($db)->resolve($w,$e,$token,$snapshot);throw new RuntimeException('Expected rejection');}catch(LogicException){ck($db->log===[]);}
 $revoke=[['SET revoked_at=UNIX_TIMESTAMP()','revoked_at IS NULL'],false,[$wb,$eb,$gb],1];$db=new SnapshotPdo([$auto,$owner,$revoke]);ck($store($db)->revoke($digest,$w,$e,$id)&&!$db->steps);$revoke[3]=0;$db=new SnapshotPdo([$auto,$owner,$revoke]);ck(!$store($db)->revoke($digest,$w,$e,$id)&&!$db->steps);
-$badUpdate=$update;$badUpdate[3]=0;foreach([[...$base,$lookup,$badUpdate],[...$base,$lookup,$update]] as $k=>$steps){$db=new SnapshotPdo($steps,$k===0);try{$redeem($db,$token);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck($ex->getMessage()==='Guest operation not confirmed'&&end($db->log)==='rollback'&&!$db->active&&!$db->steps);}}
+$badUpdate=$update;$badUpdate[3]=0;foreach([[...$base,$lookup,$clock,$badUpdate],[...$base,$lookup,$clock,$update]] as $k=>$steps){$db=new SnapshotPdo($steps,$k===0);try{$redeem($db,$token);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck($ex->getMessage()==='Guest operation not confirmed'&&end($db->log)==='rollback'&&!$db->active&&!$db->steps);}}
 $leave=[['SET revoked_at=UNIX_TIMESTAMP()','session_digest=?','redeemed_at IS NOT NULL','revoked_at IS NULL'],false,[$wb,$eb,$tokenHash],1];
 foreach([1,0] as $affected){$step=$leave;$step[3]=$affected;$db=new SnapshotPdo([$auto,$lock,$step]);$store($db)->leave($w,$e,$token);ck(!$db->steps&&!$db->active&&end($db->log)==='commit');}
 $badLeave=$leave;$badLeave[3]=2;$db=new SnapshotPdo([$auto,$lock,$badLeave]);try{$store($db)->leave($w,$e,$token);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck(end($db->log)==='rollback');}

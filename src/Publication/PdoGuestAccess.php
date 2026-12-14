@@ -31,7 +31,11 @@ final class PdoGuestAccess
             if ($i!==null && $this->q('SELECT id FROM organizer_invitations WHERE workspace_id=? AND event_id=? AND id=? FOR UPDATE',[$w,$e,$i])->fetchColumn()!==$i) return null;
             $count=$this->number($this->q('SELECT COUNT(*) FROM event_guest_grants WHERE workspace_id=? AND event_id=?',[$w,$e])->fetchColumn());
             if ($count>=self::MAX_RECORDS) return null;
-            $now=$s['asOf'];$expires=min($now+$ttl,$s['activeUntil']);
+            // A lock wait may outlast the owner session or paid right. Recheck immediately before issuance.
+            if (!$this->owner($ownerDigest,$w,$e)) return null;
+            $now=$this->currentClock($s);
+            if ($s['activeUntil']<=$now) return null;
+            $expires=min($now+$ttl,$s['activeUntil']);
             $id=random_bytes(16);$token=Credentials::issueToken();
             $this->one('INSERT INTO event_guest_grants (workspace_id,event_id,id,invitation_id,scope,policy_version,token_digest,issued_at,expires_at) VALUES (?,?,?,?,?,?,?,?,?)',[$w,$e,$id,$i,$scope->value,$s['event']->policyVersion,Credentials::tokenDigest($token),$now,$expires]);
             return ['id'=>bin2hex($id),'token'=>$token,'expiresAt'=>$expires];
@@ -76,7 +80,10 @@ final class PdoGuestAccess
             $r=$this->q('SELECT id,scope,policy_version,expires_at FROM event_guest_grants WHERE workspace_id=? AND event_id=? AND token_digest=? AND redeemed_at IS NULL AND revoked_at IS NULL FOR UPDATE',[$w,$e,$digest])->fetch(\PDO::FETCH_ASSOC);
             if ($r===false || !$this->matches($s,$r)) return null;
             if (!is_string($r['id']) || strlen($r['id'])!==16) throw new \RuntimeException('Invalid grant id');
-            $session=Credentials::issueToken();$now=$s['asOf'];$until=min($now+self::SESSION_TTL,$this->number($r['expires_at']),$s['activeUntil']);
+            // Recheck both deadlines after acquiring the grant row; do not consume an expired bearer.
+            $now=$this->currentClock($s);$expiry=$this->number($r['expires_at']);
+            if ($expiry<=$now||$s['activeUntil']<=$now) return null;
+            $session=Credentials::issueToken();$until=min($now+self::SESSION_TTL,$expiry,$s['activeUntil']);
             $this->one('UPDATE event_guest_grants SET redeemed_at=?,session_digest=?,session_expires_at=? WHERE workspace_id=? AND event_id=? AND id=? AND redeemed_at IS NULL AND revoked_at IS NULL',[$now,Credentials::tokenDigest($session),$until,$w,$e,$r['id']]);
             return ['session'=>$session,'expiresAt'=>$until];
         });
@@ -118,6 +125,12 @@ final class PdoGuestAccess
             if ($n>1) throw new \RuntimeException('Revocation scope mismatch');
             return $n===1;
         });
+    }
+    private function currentClock(array $snapshot):int
+    {
+        $now=$this->publication->clock();
+        if ($now<$snapshot['asOf']) throw new \RuntimeException('Publication clock moved backwards');
+        return $now;
     }
     private function matches(array $snapshot,array $row): bool
     { return $row['scope']===$snapshot['event']->visibility->value && $this->number($row['policy_version'])===$snapshot['event']->policyVersion && $this->number($row['expires_at'])>$snapshot['asOf']; }
