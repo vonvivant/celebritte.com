@@ -66,4 +66,12 @@ foreach (['claim','complete','lost','badkey','badattempt','badid'] as $failure) 
 $f=fixture(); $f->queue=[]; check(run($f,2)['claimed']===0 && actions($f)===['quarantine','claim']);
 $f=fixture(); $f->queue[]=$f->queue[0]; check(run($f,1)['claimed']===1 && count($f->queue)===1);
 foreach ([0,101] as $limit) { $f=fixture(); try { run($f,$limit); throw new LogicException('Expected rejection'); } catch (InvalidArgumentException) { check($f->log===[]); } }
+foreach (['es','en','pt'] as $locale) {
+    $f=fixture('remember.due',$locale);$lease=$f->queue[0];
+    $r=(new OrganizerOutboxWorker($f,$f,$f,true))->run(1);
+    check($r['accepted']===1&&actions($f)===['quarantine','claim','eligible','eligible','resolve','send','complete']);
+    check(str_contains($f->log[5][3],'Remember')&&!str_contains($f->log[5][3],$lease['eventId']));
+    $f=fixture('remember.due',$locale);try{run($f);throw new LogicException('Expected category rejection');}catch(RuntimeException){check(actions($f)===['quarantine','claim']);}
+}
+$f=fixture();try{(new OrganizerOutboxWorker($f,$f,$f,true))->run(1);throw new LogicException('Expected category rejection');}catch(RuntimeException){check(actions($f)===['quarantine','claim']);}
 echo "$n organizer worker checks passed\n";

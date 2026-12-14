@@ -80,6 +80,7 @@ bash scripts/php-strict.sh tests/remember_planner.php
 bash scripts/php-strict.sh tests/remember_rules.php
 bash scripts/php-strict.sh tests/remember_consent.php
 bash scripts/php-strict.sh tests/remember_materializer.php
+bash scripts/php-strict.sh tests/remember_delivery_policy.php
 bash scripts/php-strict.sh tests/remember_preview_router.php
 bash scripts/php-strict.sh tests/remember_mutation_router.php
 bash scripts/php-strict.sh tests/organizer_calendar.php
