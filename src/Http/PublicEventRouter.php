@@ -2,21 +2,24 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Sharing\{PublicEventUrl,ShareMetadata,LocalQrEncoder,PublicCardDocument,PublishedArtworkCard};
+use Celebritte\Sharing\{PublicEventUrl,ShareMetadata,LocalQrEncoder,PublicCardDocument,PublishedArtworkCard,ArtworkExporter};
 use Celebritte\Publication\{PublicEventBackend,PublicEventHtml};
 use Celebritte\Security\GuestThrottle;
 
 /** Anonymous public-only SSR laboratory route; ignores cookies and never resolves a private grant. */
 final class PublicEventRouter
 {
-    public function __construct(private readonly PublicEventBackend $backend,private readonly GuestThrottle $quota) {}
+    public function __construct(private readonly PublicEventBackend $backend,private readonly GuestThrottle $quota,private readonly ?ArtworkExporter $exporter=null) {}
     public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input): GuestEventResponse
     {
         try {
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/public-event-lab/([a-z0-9-]{3,30})/([a-z0-9-]{1,80})(?:/(qr\.png|card/(artwork|artwork-print|artwork-portrait|artwork-square|artwork-print-landscape|artwork-print-portrait|digital-portrait|digital-square|print-landscape|print-portrait|print-postcard)))?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            if (!is_string($uri)||!preg_match('~\A/public-event-lab/([a-z0-9-]{3,30})/([a-z0-9-]{1,80})(?:/(qr\.png|card/(artwork|artwork-print|artwork-portrait|artwork-square|artwork-print-landscape|artwork-print-portrait|digital-portrait|digital-square|print-landscape|print-portrait|print-postcard)(?:/download\.(pdf|png|jpg))?))?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            $download=$p[5]??null;
+            $preset=match($p[4]??null){'artwork-portrait'=>'portrait','artwork-square'=>'square','artwork-print'=>'postcard','artwork-print-landscape'=>'print-landscape','artwork-print-portrait'=>'print-portrait',default=>null};
+            if ($download!==null&&($this->exporter===null||$preset===null)) return GuestEventResponse::error(404);
             try {$canonical=PublicEventUrl::fromSlugs($p[1],$p[2]);}catch (\InvalidArgumentException){return GuestEventResponse::error(404);}
             if (($server['REQUEST_METHOD']??null)!=='GET') return GuestEventResponse::error(405,'GET');
             $peer=$server['REMOTE_ADDR']??null;if (!is_string($peer)||@inet_pton($peer)===false) return GuestEventResponse::error(400);
@@ -34,10 +37,20 @@ final class PublicEventRouter
             if (in_array($artwork,['artwork','artwork-print','artwork-portrait','artwork-square','artwork-print-landscape','artwork-print-portrait'],true)) {
                 $digital=match($artwork){'artwork-portrait'=>'portrait','artwork-square'=>'square',default=>null};
                 $physical=match($artwork){'artwork-print-landscape'=>'landscape','artwork-print-portrait'=>'portrait',default=>'postcard'};
-                return GuestEventResponse::publicArtwork(PublishedArtworkCard::render($meta,$out['project'],str_starts_with($artwork,'artwork-print'),$digital,$physical));
+                $print=str_starts_with($artwork,'artwork-print');
+                $document=PublishedArtworkCard::render($meta,$out['project'],$print,$digital,$physical);
+                if ($download===null) return GuestEventResponse::publicArtwork($document);
+                $bytes=$this->exporter->render($document,$preset,$download);
+                // Rendering can take seconds. Reauthorize independently; discard if the event or art changed.
+                $current=$this->backend->readPublicBySlug($p[1],$p[2]);if ($current===null) return GuestEventResponse::error(404);
+                $fresh=$current['metadata']??null;
+                if (!$fresh instanceof ShareMetadata||!$fresh->publicEvent||$fresh->indexable||$fresh->url!==$canonical) return GuestEventResponse::error(503);
+                if (($out['workspace']??null)!==($current['workspace']??null)||($out['event']??null)!==($current['event']??null)
+                    ||!hash_equals(hash('sha256',$document),hash('sha256',PublishedArtworkCard::render($fresh,$current['project'],$print,$digital,$physical)))) return GuestEventResponse::error(409);
+                return GuestEventResponse::artworkDownload($bytes,$download);
             }
             if (isset($p[4])) return GuestEventResponse::publicPage(PublicCardDocument::render($meta,$p[4],$out['project']));
-            return GuestEventResponse::publicPage(PublicEventHtml::render($meta,$out['project'],$out['workspace'],$out['event']));
+            return GuestEventResponse::publicPage(PublicEventHtml::render($meta,$out['project'],$out['workspace'],$out['event'],$this->exporter!==null));
         } catch (\Throwable) {return GuestEventResponse::error(503);}
     }
 }

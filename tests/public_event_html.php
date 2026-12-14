@@ -15,4 +15,7 @@ $private=new EventState($ev,Lifecycle::Published,Visibility::Private,true,true,f
 $indexable=new EventState($ev,Lifecycle::Published,Visibility::Public,true,true,true,true,1);reject(fn()=>$render($project,ShareMetadata::event($indexable,'valentina','evento','Title','Text',null,'','es')));
 reject(fn()=>$render(array_replace($project,['bg'=>'red;url(x)'])));reject(fn()=>$render(array_replace($project,['blocks'=>array_fill(0,17,[])])));reject(fn()=>$render(array_replace($project,['media'=>['image'=>'https://example.org/a.png','blocks'=>['']]])));
 $png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==';$html=$render(array_replace($project,['media'=>['image'=>$png,'blocks'=>[$png]]]));ck(substr_count($html,'<img src="'.$png.'"')===2);ck(str_contains($render($project,ShareMetadata::event($state,'valentina','evento','Title','Text',null,'','pt')),'Abrir convite interativo'));
+ck(!str_contains($render($project),'/download.pdf'));
+$downloads=PublicEventHtml::render($meta,$project,$w,$ev,true);
+ck(substr_count($downloads,'/download.pdf')===5&&substr_count($downloads,'/download.png')===5&&substr_count($downloads,'/download.jpg')===5);
 echo "$n public SSR checks passed\n";

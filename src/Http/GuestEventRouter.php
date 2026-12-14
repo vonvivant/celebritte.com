@@ -57,6 +57,18 @@ final readonly class GuestEventResponse
         if ($html===''||strlen($html)>4194304) throw new \RuntimeException('Artwork page exceeds budget');
         return new self(200,$html,null,null,true,false,false,null,true);
     }
+    /** Trusted exporter output only, after a second fresh public authorization. */
+    public static function artworkDownload(#[\SensitiveParameter] string $bytes,string $kind):self
+    {
+        if (!in_array($kind,['pdf','png','jpg'],true)||strlen($bytes)<32||strlen($bytes)>16777216) throw new \InvalidArgumentException('Invalid artwork output');
+        if ($kind==='pdf') {
+            if (!str_starts_with($bytes,'%PDF-')||!str_ends_with(rtrim($bytes),"%%EOF")) throw new \InvalidArgumentException('Invalid artwork PDF');
+        } else {
+            $image=@getimagesizefromstring($bytes);
+            if ($image===false||$image[2]!==($kind==='png'?IMAGETYPE_PNG:IMAGETYPE_JPEG)||$image[0]<1||$image[1]<1||$image[0]>2000||$image[1]>2000) throw new \InvalidArgumentException('Invalid artwork raster');
+        }
+        return new self(200,$bytes,null,null,false,false,false,'artwork-'.$kind);
+    }
     /** Only call with the locally generated PNG after a fresh public authorization. */
     public static function publicQr(string $png): self
     {
@@ -74,10 +86,10 @@ final readonly class GuestEventResponse
     public function body(): string {return $this->payload;}
     public function headers(): array
     {
-        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->artwork?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'":($this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"))],['Content-Type',match($this->download){'qr'=>'image/png','agenda'=>'text/calendar; charset=UTF-8',default=>$this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8'}],['Content-Length',(string)strlen($this->payload)]];
+        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->artwork?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'":($this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"))],['Content-Type',match($this->download){'qr'=>'image/png','agenda'=>'text/calendar; charset=UTF-8','artwork-pdf'=>'application/pdf','artwork-png'=>'image/png','artwork-jpg'=>'image/jpeg',default=>$this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8'}],['Content-Length',(string)strlen($this->payload)]];
         // 204 has no message body and must not advertise Content-Length or a representation type.
         if ($this->status===204) $h=array_values(array_filter($h,static fn(array $header):bool=>!in_array($header[0],['Content-Length','Content-Type'],true)));
-        if ($this->download!==null) $h[]=['Content-Disposition',match($this->download){'qr'=>'attachment; filename="celebritte-qr.png"','agenda'=>'attachment; filename="celebritte-agenda.ics"'}];
+        if ($this->download!==null) $h[]=['Content-Disposition',match($this->download){'qr'=>'attachment; filename="celebritte-qr.png"','agenda'=>'attachment; filename="celebritte-agenda.ics"','artwork-pdf'=>'attachment; filename="celebritte-card.pdf"','artwork-png'=>'attachment; filename="celebritte-card.png"','artwork-jpg'=>'attachment; filename="celebritte-card.jpg"'}];
         if ($this->cookie!==null) $h[]=['Set-Cookie',$this->cookie];if ($this->allow!==null) $h[]=['Allow',$this->allow];return $h;
     }
     public function __debugInfo(): array {return ['status'=>$this->status,'response'=>'[redacted]'];}

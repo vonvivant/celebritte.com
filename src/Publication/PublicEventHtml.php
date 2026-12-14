@@ -8,7 +8,7 @@ use Celebritte\Studio\StudioPng;
 /** Accessible server-rendered public invitation; full authored vector art remains in the interactive view. */
 final class PublicEventHtml
 {
-    public static function render(ShareMetadata $meta,array $project,string $workspace,string $event): string
+    public static function render(ShareMetadata $meta,array $project,string $workspace,string $event,bool $downloads=false): string
     {
         if (!$meta->publicEvent||$meta->indexable||!preg_match('/\A[0-9a-f]{32}\z/D',$workspace)||!preg_match('/\A[0-9a-f]{32}\z/D',$event)) throw new \InvalidArgumentException('Invalid public laboratory page');
         $e=ShareMetadata::escape(...);$locale=$meta->locale;
@@ -43,6 +43,14 @@ final class PublicEventHtml
         $exportNotice=match($locale){'en'=>'Laboratory card and QR previews; the canonical address is not active in this release.','pt'=>'Prévias de cartões e QR de laboratório; o endereço canônico não está ativo nesta versão.',default=>'Vistas de tarjetas y QR de laboratorio; la dirección canónica no está activa en esta versión.'};
         $nav='<nav aria-label="Celebritte"><p>'.$e($exportNotice).'</p>';
         foreach (['card/digital-portrait','card/digital-square','card/print-landscape','card/print-portrait','card/print-postcard','qr.png','card/artwork','card/artwork-print','card/artwork-portrait','card/artwork-square','card/artwork-print-landscape','card/artwork-print-portrait'] as $i=>$path) $nav.='<p><a href="'.$e($exports.'/'.$path).'">'.$e($exportLabels[$i]).'</a></p>';
+        if ($downloads) {
+            $downloadLabel=match($locale){'en'=>'Download','pt'=>'Baixar',default=>'Descargar'};
+            foreach (['artwork-print'=>7,'artwork-portrait'=>8,'artwork-square'=>9,'artwork-print-landscape'=>10,'artwork-print-portrait'=>11] as $format=>$label) {
+                $nav.='<p>'.$e($exportLabels[$label]).' · ';
+                foreach (['pdf','png','jpg'] as $kind) $nav.='<a href="'.$e($exports.'/card/'.$format.'/download.'.$kind).'">'.$e($downloadLabel.' '.strtoupper($kind)).'</a> ';
+                $nav.='</p>';
+            }
+        }
         $nav.='</nav>';
         $css='*{box-sizing:border-box}body{margin:0;background:'.$color['bg'].';color:'.$color['ink'].';font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px}header,section{padding:clamp(20px,5vw,48px);margin:16px 0;background:'.$color['paper'].';border:1px solid '.$color['accent'].';border-radius:12px;overflow-wrap:anywhere}header{text-align:center}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:clamp(2rem,8vw,4rem)}p{white-space:pre-wrap}img{display:block;max-width:100%;height:auto;margin:20px auto;border-radius:8px}a{display:inline-block;padding:12px 20px;border:1px solid currentColor;border-radius:8px;color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.eyebrow{letter-spacing:.1em;text-transform:uppercase}footer{text-align:center;padding:20px}';
         $html='<!doctype html><html lang="'.$e($locale).'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'.$meta->head().'<style>'.$css.'</style></head><body><main>'.$body.'<footer><a href="'.$e($link).'">'.$e($labels[0]).'</a>'.$nav.'<p>Celebritte</p></footer></main></body></html>';

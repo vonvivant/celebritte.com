@@ -61,5 +61,7 @@ foreach(['/qr.png','/card/digital-square','/card/print-postcard','/card/artwork'
     $start=$calls;ck($send(array_replace($base,['REQUEST_URI'=>$publicPath.$suffix,'REQUEST_METHOD'=>'POST']))->status===405&&$calls===$start);
     ck($send(array_replace($base,['REQUEST_URI'=>$publicPath.$suffix,'HTTP_SEC_FETCH_SITE'=>'cross-site']))->status===404&&$calls===$start+1);
 }
+$start=$calls;ck($send(array_replace($base,['REQUEST_URI'=>$publicPath.'/card/artwork-square/download.pdf','REQUEST_METHOD'=>'POST']))->status===405&&$calls===$start);
+ck($send(array_replace($base,['REQUEST_URI'=>$publicPath.'/card/artwork-square/download.pdf']))->status===404&&$calls===$start+1);
 $start=$calls;ck($send(array_replace($base,['REQUEST_URI'=>$publicPath.'/card/unknown']))->status===404&&$calls===$start);
 echo "$n publication lab entry checks passed\n";
