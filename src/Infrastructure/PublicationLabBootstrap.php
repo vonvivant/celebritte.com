@@ -25,6 +25,6 @@ final class PublicationLabBootstrap
         if ($invitationMail!==null&&!$recipientConsent) throw new \InvalidArgumentException('Invitation mail requires explicit recipient consent storage');
         $consent=$recipientConsent?new PdoInvitationRecipientConsent($pdo,$merchant,'sandbox'):null;
         $delivery=$invitationMail===null?null:new GuestInvitationDelivery(new PdoGuestInvitationDelivery($pdo,$merchant,'sandbox'),$invitationMail,new PdoInvitationRecipientPolicy(new PdoOrganizerMailSuppression($pdo)),$consent);
-        return new PublicationLabRoutes(new GuestEventRouter(new PdoGuestEventBackend($access,$reader),$guestQuota,new PdoGuestRsvp($pdo,$merchant,'sandbox'),$transport,new PdoGuestInbox($pdo,$merchant,'sandbox'),new PdoGuestDetails($pdo,$merchant,'sandbox'),$privateExporter),new OwnerPublicationRouter(new PdoOwnerPublicationBackend($access,$drafts,$publication),$transport,$ownerQuota,$drafts,$delivery,$timing),new PublicEventRouter($reader,$guestQuota,$exporter));
+        return new PublicationLabRoutes(new GuestEventRouter(new PdoGuestEventBackend($access,$reader),$guestQuota,new PdoGuestRsvp($pdo,$merchant,'sandbox'),$transport,new PdoGuestInbox($pdo,$merchant,'sandbox'),new PdoGuestDetails($pdo,$merchant,'sandbox'),$privateExporter,$consent),new OwnerPublicationRouter(new PdoOwnerPublicationBackend($access,$drafts,$publication),$transport,$ownerQuota,$drafts,$delivery,$timing),new PublicEventRouter($reader,$guestQuota,$exporter));
     }
 }

@@ -24,6 +24,8 @@ bash scripts/php-strict.sh tests/publication_snapshot.php
 bash scripts/php-strict.sh tests/guest_access.php
 bash scripts/php-strict.sh tests/guest_invitation_delivery.php
 bash scripts/php-strict.sh tests/guest_invitation_mail_store.php
+bash scripts/php-strict.sh tests/invitation_recipient_consent.php
+bash scripts/php-strict.sh tests/invitation_recipient_consent_router.php
 bash scripts/php-strict.sh tests/guest_rsvp.php
 bash scripts/php-strict.sh tests/guest_rsvp_router.php
 bash scripts/php-strict.sh tests/published_event_reader.php

@@ -51,6 +51,11 @@ final class PdoInvitationRecipientConsent implements InvitationRecipientConsentB
             if (($old['version']??0)!==$version) return 'CONFLICT';
             if (!$enabled&&($old===null||!$old['enabled'])) return 'UNCHANGED';
             if ($enabled&&$version>=self::MAX_VERSION-1) return 'LIMIT';
+            if ($enabled&&$old===null) {
+                $count=$this->q('SELECT COUNT(*) FROM guest_invitation_recipient_consent WHERE workspace_id=? AND event_id=?',$scope)->fetchColumn();
+                if ((!is_int($count)&&!is_string($count))||!preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D',(string)$count)) throw new \RuntimeException('Invalid consent count');
+                if ((int)$count>=5000) return 'LIMIT';
+            }
             if ($this->recipient($recipientSession)!==$user) return 'DENIED';
             $now=$this->publication->clock();$next=min(self::MAX_VERSION,$version+1);
             if ($enabled) {

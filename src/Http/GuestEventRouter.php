@@ -3,9 +3,10 @@ declare(strict_types=1);
 namespace Celebritte\Http;
 
 use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader};
+use Celebritte\Identity\Credentials;
 use Celebritte\Security\{GuestThrottle,SessionTransport};
 use Celebritte\Sharing\{PublishedArtworkCard,PrivateArtworkExporter,PublishedEventCalendar};
-use Celebritte\Event\{GuestRsvpBackend,GuestInboxBackend,GuestInbox,GuestDetailsBackend,GuestAgendaBackend};
+use Celebritte\Event\{GuestRsvpBackend,GuestInboxBackend,GuestInbox,GuestDetailsBackend,GuestAgendaBackend,InvitationRecipientConsentBackend};
 
 interface GuestEventBackend
 {
@@ -99,22 +100,24 @@ final readonly class GuestEventResponse
 /** Direct HTTPS laboratory transport; not mounted in public/index.php. No query token or automatic GET redemption. */
 final class GuestEventRouter
 {
-    public function __construct(private readonly GuestEventBackend $backend,private readonly GuestThrottle $quota,private readonly ?GuestRsvpBackend $rsvp=null,private readonly ?SessionTransport $transport=null,private readonly ?GuestInboxBackend $inbox=null,private readonly ?GuestDetailsBackend $details=null,private readonly ?PrivateArtworkExporter $privateExporter=null) {}
+    private const CONSENT_ACTION='guest_invitation_consent';
+    public function __construct(private readonly GuestEventBackend $backend,private readonly GuestThrottle $quota,private readonly ?GuestRsvpBackend $rsvp=null,private readonly ?SessionTransport $transport=null,private readonly ?GuestInboxBackend $inbox=null,private readonly ?GuestDetailsBackend $details=null,private readonly ?PrivateArtworkExporter $privateExporter=null,private readonly ?InvitationRecipientConsentBackend $recipientConsent=null) {}
     public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now): GuestEventResponse
     {
         try {
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/details|/agenda\.ics|/calendar\.ics|/card/artwork(?:-(?:portrait|square)(?:/download\.(?:pdf|png|jpg))?)?|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/mail-consent|/details|/agenda\.ics|/calendar\.ics|/card/artwork(?:-(?:portrait|square)(?:/download\.(?:pdf|png|jpg))?)?|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
             $rsvpRoute=($p[3]??null)==='/rsvp';$inboxRoute=str_starts_with($p[3]??'','/inbox');$method=$server['REQUEST_METHOD']??null;
             $artworkRoute=str_starts_with($p[3]??'','/card/artwork');
-            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute||$artworkRoute||in_array($p[3]??null,['/details','/agenda.ics','/calendar.ics'],true)?['GET']:(isset($p[3])?['POST']:['GET']));
+            $allowed=($rsvpRoute||($p[3]??null)==='/mail-consent'||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute||$artworkRoute||in_array($p[3]??null,['/details','/agenda.ics','/calendar.ics'],true)?['GET']:(isset($p[3])?['POST']:['GET']));
             if (!in_array($method,$allowed,true)) return GuestEventResponse::error(405,implode(', ',$allowed));
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             if (($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com')) return GuestEventResponse::error(403);
             $peer=$server['REMOTE_ADDR']??null;if (!is_string($peer)||@inet_pton($peer)===false) return GuestEventResponse::error(400);
             if (!is_resource($input)||get_resource_type($input)!=='stream'||$now<1||$now>253402300799) return GuestEventResponse::error(503);
+            if (($p[3]??null)==='/mail-consent') return $this->mailConsent($server,$input,$now,$p[1],$p[2],$method,$origin,$site,$peer);
             $name='__Host-celebritte_guest_'.$p[2];
             if ($inboxRoute) return $this->inbox($server,$input,$now,$p[1],$p[2],$name,$method,$origin,$site,$peer,(int)($p[4]??0));
             if ($rsvpRoute) return $this->rsvp($server,$input,$now,$p[1],$p[2],$name,$method,$origin,$site,$peer);
@@ -194,6 +197,43 @@ final class GuestEventRouter
             if (isset($out['mainTiming'])) $result['mainTiming']=PublishedEventCalendar::projection($out['project']['title'],$out['mainTiming']);
             return GuestEventResponse::project($result);
         } catch (\Throwable) {return GuestEventResponse::error(503);}
+    }
+    /** A verified account controls only its own preference. This route cannot redeem a grant or send mail. */
+    private function mailConsent(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,string $workspace,string $event,string $method,?string $origin,?string $site,string $peer):GuestEventResponse
+    {
+        if ($this->recipientConsent===null||$this->transport===null) return GuestEventResponse::error(404);
+        $cookie=$server['HTTP_COOKIE']??'';
+        if (!is_string($cookie)) return GuestEventResponse::error(400);
+        $binding=SessionTransport::readCookie($cookie,SessionTransport::SESSION);
+        if ($binding===null) return GuestEventResponse::error(403);
+        $digest=Credentials::tokenDigest($binding);
+        if ($method==='GET') {
+            $byte=@fread($input,1);if ($byte===false||($byte===''&&!feof($input))) return GuestEventResponse::error(503);
+            if ($byte!==''||!in_array($server['CONTENT_LENGTH']??'0',['','0'],true)) return GuestEventResponse::error(400);
+            if (!$this->quota->allow('GET',$peer,$event)) return GuestEventResponse::error(429);
+            $out=$this->recipientConsent->view($digest,$workspace,$event);
+            if ($out===null) return GuestEventResponse::error(404);
+            $version=$out['version']??null;$enabled=$out['enabled']??null;$expires=$out['expiresAt']??null;
+            if (!is_string($version)||!preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D',$version)||(int)$version>2147483647||!is_bool($enabled)
+                ||($enabled&&($version==='0'||!is_int($expires)||$expires<1||$expires>253402300799))||(!$enabled&&$expires!==null)) return GuestEventResponse::error(503);
+            return GuestEventResponse::project(['version'=>$version,'enabled'=>$enabled,'expiresAt'=>$expires,'csrf'=>$this->transport->csrf(SessionTransport::SESSION,$binding,self::CONSENT_ACTION,$now)]);
+        }
+        $csrf=$server['HTTP_X_CELEBRITTE_CSRF']??null;
+        if (!is_string($csrf)||!$this->transport->permits('POST',$origin,$site,SessionTransport::SESSION,$binding,self::CONSENT_ACTION,$csrf,$now)) return GuestEventResponse::error(403);
+        if (($server['CONTENT_TYPE']??null)!=='application/json') return GuestEventResponse::error(415);
+        $length=$server['CONTENT_LENGTH']??null;if ($length===null) return GuestEventResponse::error(411);
+        if (!is_string($length)||!preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D',$length)) return GuestEventResponse::error(400);
+        if ((int)$length>256) return GuestEventResponse::error(413);
+        if (!$this->quota->allow('POST',$peer,$event)) return GuestEventResponse::error(429);
+        $body=@stream_get_contents($input,257);if ($body===false) return GuestEventResponse::error(503);
+        if (strlen($body)>256) return GuestEventResponse::error(413);
+        if (strlen($body)!==(int)$length) return GuestEventResponse::error(400);
+        try {$data=json_decode($body,true,4,JSON_THROW_ON_ERROR);}catch (\JsonException){return GuestEventResponse::error(400);}
+        if (!is_array($data)||array_keys($data)!==['version','enabled','token']||$body!==json_encode($data,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES)
+            ||!is_string($data['version'])||!preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D',$data['version'])||(int)$data['version']>2147483647||!is_bool($data['enabled'])
+            ||($data['enabled']?(!is_string($data['token'])||!preg_match('/\A[0-9a-f]{64}\z/D',$data['token'])):$data['token']!==null)) return GuestEventResponse::error(400);
+        $result=$this->recipientConsent->set($digest,$workspace,$event,(int)$data['version'],$data['enabled'],$data['token']);
+        return match($result){'ENABLED','WITHDRAWN','UNCHANGED'=>GuestEventResponse::project(['result'=>$result]),'DENIED'=>GuestEventResponse::error(404),'CONFLICT','LIMIT'=>GuestEventResponse::error(409),default=>GuestEventResponse::error(503)};
     }
     /** Choose only a supported UI language; never interpolate a request header. */
     private static function artworkLocale(mixed $header):string
