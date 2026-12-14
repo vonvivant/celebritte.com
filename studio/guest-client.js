@@ -213,6 +213,15 @@ function validGuestInstant(value){
  // Date.parse normalizes some invalid civil dates; require the same canonical UTC instant as PHP.
  const timestamp=Date.parse(value);return Number.isFinite(timestamp)&&new Date(timestamp).toISOString().replace('.000Z','Z')===value;
 }
+// Present the event's civil time, not the guest device's local time. UTC remains authoritative.
+function mainCalendarTime(value){
+ const utc=v=>v.slice(0,10)+' '+v.slice(11,19)+' +00:00';
+ try{
+  const format=new Intl.DateTimeFormat('en-GB',{timeZone:value.zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',timeZoneName:'longOffset'});
+  const display=v=>{const parts=Object.fromEntries(format.formatToParts(new Date(v)).map(x=>[x.type,x.value]));return parts.year+'-'+parts.month+'-'+parts.day+' '+parts.hour+':'+parts.minute+':'+parts.second+' '+(parts.timeZoneName==='GMT'?'+00:00':parts.timeZoneName.replace(/^GMT/,''));};
+  return display(value.start)+' — '+display(value.end)+' · '+value.zone;
+ }catch{return utc(value.start)+' — '+utc(value.end)+' · UTC (zona del evento: '+value.zone+')';}
+}
 function renderMainCalendar(value){
  const panel=by('main-calendar');panel.replaceChildren();panel.hidden=true;
  if(value===undefined)return;
@@ -220,7 +229,7 @@ function renderMainCalendar(value){
  if(typeof value.zone!=='string'||value.zone.length>80||!/^[A-Za-z0-9_+/-]+$/.test(value.zone))throw Error('Invalid calendar zone');
  const buttons=guestCalendarActions(value,true),link=el('a','Agregar evento al calendario (.ics) · Apple Calendar y otros');
  link.href=endpoint+'/calendar.ics';link.download='celebritte-event.ics';
- panel.append(el('h2','Fecha principal del evento'),el('p',value.start.slice(0,10)+' '+value.start.slice(11,19)+' — '+value.end.slice(0,10)+' '+value.end.slice(11,19)+' UTC · '+value.zone),buttons,link,el('p','El archivo es una copia, no una suscripción. No se actualiza ni revoca automáticamente.'));
+ panel.append(el('h2','Fecha principal del evento'),el('p',mainCalendarTime(value)),buttons,link,el('p','El archivo es una copia, no una suscripción. No se actualiza ni revoca automáticamente.'));
  panel.hidden=false;
 }
 function status(message){by('status').textContent=message;}

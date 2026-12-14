@@ -55,7 +55,7 @@ final class PublicEventRouter
                 return GuestEventResponse::artworkDownload($bytes,$download);
             }
             if (isset($p[4])) return GuestEventResponse::publicPage(PublicCardDocument::render($meta,$p[4],$out['project']));
-            return GuestEventResponse::publicPage(PublicEventHtml::render($meta,$out['project'],$out['workspace'],$out['event'],$this->exporter!==null,isset($out['mainTiming'])));
+            return GuestEventResponse::publicPage(PublicEventHtml::render($meta,$out['project'],$out['workspace'],$out['event'],$this->exporter!==null,($out['mainTiming']??null)));
         } catch (\Throwable) {return GuestEventResponse::error(503);}
     }
 

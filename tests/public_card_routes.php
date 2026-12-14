@@ -90,6 +90,7 @@ $n=0;$backend->fail=false;$quota->allowed=true;$backend->value=$good;
 ck($send('/calendar.ics')->status===404&&!str_contains($send()->body(),'/calendar.ics'));
 $backend->value=$good+['mainTiming'=>['start'=>'2027-06-15T21:30:00Z','end'=>'2027-06-16T01:00:00Z','zone'=>'UTC','sequence'=>1,'updatedAt'=>1797150000]];
 $response=$send('/calendar.ics',['HTTP_COOKIE'=>'anything']);ck($response->status===200&&$headers($response)['Content-Type']==='text/calendar; charset=UTF-8'&&str_contains($response->body(),"CLASS:PUBLIC\r\n")&&!str_contains($response->body(),$w));
-ck(str_contains($send()->body(),'href="'.$path.'/calendar.ics"'));
+ck(str_contains($send()->body(),'href="'.$path.'/calendar.ics"')&&str_contains($send()->body(),'datetime="2027-06-15T21:30:00Z"'));
+$invalid=$backend->value;$invalid['mainTiming']['zone']='invalid';$backend->value=$invalid;ck($send()->status===503&&$send('/calendar.ics')->status===503);
 $backend->value=null;ck($send('/calendar.ics')->status===404);
 echo "$n public main calendar route checks passed\n";

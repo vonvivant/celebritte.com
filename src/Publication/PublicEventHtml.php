@@ -2,13 +2,13 @@
 declare(strict_types=1);
 namespace Celebritte\Publication;
 
-use Celebritte\Sharing\{ShareMetadata,PublicEventUrl};
+use Celebritte\Sharing\{ShareMetadata,PublicEventUrl,PublishedEventCalendar};
 use Celebritte\Studio\StudioPng;
 
 /** Accessible server-rendered public invitation; full authored vector art remains in the interactive view. */
 final class PublicEventHtml
 {
-    public static function render(ShareMetadata $meta,array $project,string $workspace,string $event,bool $downloads=false,bool $hasCalendar=false): string
+    public static function render(ShareMetadata $meta,array $project,string $workspace,string $event,bool $downloads=false,?array $calendar=null): string
     {
         if (!$meta->publicEvent||$meta->indexable||!preg_match('/\A[0-9a-f]{32}\z/D',$workspace)||!preg_match('/\A[0-9a-f]{32}\z/D',$event)) throw new \InvalidArgumentException('Invalid public laboratory page');
         $e=ShareMetadata::escape(...);$locale=$meta->locale;
@@ -51,7 +51,13 @@ final class PublicEventHtml
                 $nav.='</p>';
             }
         }
-        if ($hasCalendar) {
+        if ($calendar!==null) {
+            // Revalidate the same published snapshot before advertising or displaying a calendar.
+            $timing=PublishedEventCalendar::projection($project['title'],$calendar);
+            $zone=new \DateTimeZone($timing['zone']);
+            $display=static fn(string $instant):string=>(new \DateTimeImmutable($instant))->setTimezone($zone)->format('Y-m-d H:i:s P');
+            $heading=match($locale){'en'=>'Main event time','pt'=>'Horário principal do evento',default=>'Horario principal del evento'};
+            $body.='<section><h2>'.$e($heading).'</h2><p><time datetime="'.$e($timing['start']).'">'.$e($display($timing['start'])).'</time> — <time datetime="'.$e($timing['end']).'">'.$e($display($timing['end'])).'</time></p><p>'.$e($timing['zone']).'</p></section>';
             $calendarLabel=match($locale){'en'=>'Add event to calendar (.ics)','pt'=>'Adicionar evento ao calendário (.ics)',default=>'Agregar evento al calendario (.ics)'};
             $nav.='<p><a href="'.$e($exports.'/calendar.ics').'">'.$e($calendarLabel).'</a></p>';
         }

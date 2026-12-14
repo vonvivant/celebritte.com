@@ -18,4 +18,9 @@ $png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlE
 ck(!str_contains($render($project),'/download.pdf'));
 $downloads=PublicEventHtml::render($meta,$project,$w,$ev,true);
 ck(substr_count($downloads,'/download.pdf')===5&&substr_count($downloads,'/download.png')===5&&substr_count($downloads,'/download.jpg')===5);
+$calendar=['start'=>'2027-06-15T21:30:00Z','end'=>'2027-06-16T01:00:00Z','zone'=>'America/Argentina/Buenos_Aires','sequence'=>1,'updatedAt'=>1797150000];
+$main=PublicEventHtml::render($meta,$project,$w,$ev,false,$calendar);
+ck(str_contains($main,'Horario principal del evento')&&str_contains($main,'datetime="2027-06-15T21:30:00Z">2027-06-15 18:30:00 -03:00')&&str_contains($main,'2027-06-15 22:00:00 -03:00'));
+ck(!str_contains($render($project),'/calendar.ics')&&str_contains($main,'/calendar.ics'));
+reject(fn()=>PublicEventHtml::render($meta,$project,$w,$ev,false,array_replace($calendar,['zone'=>'invalid'])));
 echo "$n public SSR checks passed\n";
