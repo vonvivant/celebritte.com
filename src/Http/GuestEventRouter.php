@@ -23,7 +23,7 @@ final readonly class PdoGuestEventBackend implements GuestEventBackend
 /** Lab response for JSON, trusted HTML, local QR or authorized ICS. Never log body or Set-Cookie. */
 final readonly class GuestEventResponse
 {
-    private function __construct(public int $status,#[\SensitiveParameter] private string $payload='',#[\SensitiveParameter] private ?string $cookie=null,private ?string $allow=null,private bool $html=false,private bool $studio=false,private bool $static=false,private ?string $download=null) {}
+    private function __construct(public int $status,#[\SensitiveParameter] private string $payload='',#[\SensitiveParameter] private ?string $cookie=null,private ?string $allow=null,private bool $html=false,private bool $studio=false,private bool $static=false,private ?string $download=null,private bool $artwork=false) {}
     public static function error(int $status,?string $allow=null): self {return new self($status,'',null,$allow);}
     public static function redeemed(#[\SensitiveParameter] string $cookie): self {return new self(204,'',$cookie);}
     public static function project(#[\SensitiveParameter] array $data): self
@@ -42,6 +42,12 @@ final readonly class GuestEventResponse
         if ($html===''||strlen($html)>4194304) throw new \RuntimeException('Public page exceeds budget');
         return new self(200,$html,null,null,true,true,true);
     }
+    /** Trusted generated artwork shell; no network or form submission. */
+    public static function publicArtwork(string $html):self
+    {
+        if ($html===''||strlen($html)>4194304) throw new \RuntimeException('Artwork page exceeds budget');
+        return new self(200,$html,null,null,true,false,false,null,true);
+    }
     /** Only call with the locally generated PNG after a fresh public authorization. */
     public static function publicQr(string $png): self
     {
@@ -59,7 +65,7 @@ final readonly class GuestEventResponse
     public function body(): string {return $this->payload;}
     public function headers(): array
     {
-        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'")],['Content-Type',match($this->download){'qr'=>'image/png','agenda'=>'text/calendar; charset=UTF-8',default=>$this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8'}],['Content-Length',(string)strlen($this->payload)]];
+        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->artwork?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'":($this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"))],['Content-Type',match($this->download){'qr'=>'image/png','agenda'=>'text/calendar; charset=UTF-8',default=>$this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8'}],['Content-Length',(string)strlen($this->payload)]];
         // 204 has no message body and must not advertise Content-Length or a representation type.
         if ($this->status===204) $h=array_values(array_filter($h,static fn(array $header):bool=>!in_array($header[0],['Content-Length','Content-Type'],true)));
         if ($this->download!==null) $h[]=['Content-Disposition',match($this->download){'qr'=>'attachment; filename="celebritte-qr.png"','agenda'=>'attachment; filename="celebritte-agenda.ics"'}];
