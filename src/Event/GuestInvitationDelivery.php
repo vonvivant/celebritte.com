@@ -4,6 +4,7 @@ namespace Celebritte\Event;
 
 require_once __DIR__.'/OrganizerOutboxWorker.php';
 require_once __DIR__.'/InvitationRecipientPolicy.php';
+require_once __DIR__.'/InvitationRecipientConsent.php';
 
 interface GuestInvitationDeliveryStore
 {
@@ -23,7 +24,7 @@ interface GuestInvitationMailRecovery
 /** Explicit owner-initiated send. A committed reservation is never reused, including on SMTP failure. */
 final readonly class GuestInvitationDelivery
 {
-    public function __construct(private GuestInvitationDeliveryStore $store,private OrganizerMailTransport $transport,private InvitationRecipientPolicy $recipientPolicy){}
+    public function __construct(private GuestInvitationDeliveryStore $store,private OrganizerMailTransport $transport,private InvitationRecipientPolicy $recipientPolicy,private InvitationConsentGate $consentGate){}
 
     public function canRecover():bool{return $this->store instanceof GuestInvitationMailRecovery;}
 
@@ -57,9 +58,10 @@ final readonly class GuestInvitationDelivery
         $started=hrtime(true);
         if (!$this->store->eligible($owner,$workspace,$event,$grant,$digest,$claim)) $status='SUPPRESSED';
         else {
-            // Check the global block only for an authorized, reserved attempt. Never return its reason.
+            // Require a current, verified recipient choice and then check the global block.
+            // Only for an authorized, reserved attempt. Never return the specific reason.
             // A failed/slow preflight is known not to have sent anything; preserve the one-attempt fence.
-            try {$permitted=$this->recipientPolicy->permits($address);}
+            try {$permitted=$this->consentGate->permitsInvitation($workspace,$event,$address)&&$this->recipientPolicy->permits($address);}
             catch (\Throwable) {$permitted=null;}
             if ($permitted===null||hrtime(true)-$started>=4000000000) $status='TRANSIENT_FAILURE';
             elseif (!$permitted) $status='SUPPRESSED';
