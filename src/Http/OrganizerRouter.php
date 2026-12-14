@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter,OwnerEventBackend,OwnerEvents,OrganizerRsvpCsv,OrganizerWishlistCsv,RememberPlanner};
+use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter,OwnerEventBackend,OwnerEvents,OrganizerRsvpCsv,OrganizerWishlistCsv,RememberPlanner,EventTiming};
 use Celebritte\Identity\Credentials;
 use Celebritte\Sharing\OrganizerCalendar;
 use Celebritte\Security\{OrganizerThrottle,SessionTransport};
@@ -82,8 +82,8 @@ final class OrganizerRouter
                 if (!$rememberRoute) $calendarRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/calendar\.ics\z~D',$uri,$path)===1;
                 if (!$rememberRoute && !$calendarRoute) $rsvpExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/rsvp\.csv\z~D',$uri,$path)===1;
                 if (!$rememberRoute && !$calendarRoute && !$rsvpExportRoute) $wishlistExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/wishlist\.csv\z~D',$uri,$path)===1;
-                if (!$rememberRoute && !$calendarRoute && !$rsvpExportRoute && !$wishlistExportRoute && !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
-                if (in_array($path[3]??null,['settings','notifications','money-goals'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
+                if (!$rememberRoute && !$calendarRoute && !$rsvpExportRoute && !$wishlistExportRoute && !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals|event-timing)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
+                if (in_array($path[3]??null,['settings','notifications','money-goals','event-timing'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
                 $mutation=$rememberRoute||isset($path[4]); $content=$mutation && !$rememberRoute && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
                 if (($server['REQUEST_METHOD']??null)!==$method) return OrganizerResponse::error(405,$method);
             }
@@ -191,11 +191,18 @@ final class OrganizerRouter
                 foreach (['interval','count'] as $key) if (!preg_match('/\A[1-9][0-9]{0,2}\z/D',$f[$key])) return OrganizerResponse::error(400);
                 $rows=RememberPlanner::recurring($f['local'],$f['zone'],$f['frequency'],(int)$f['interval'],(int)$f['count'],$f['fold'],$quiet);
             } else {
-                if (!preg_match('/\A[0-9a-f]{32}\z/D',$f['anchorId'])||!preg_match('/\A(?:0|-?[1-9][0-9]{0,3})\z/D',$f['offset'])) return OrganizerResponse::error(400);
-                $items=$dashboard['schedule']['items']??null;
-                if (!is_array($items)) return OrganizerResponse::error(503);
+                if (($f['anchorId']!=='event'&&!preg_match('/\A[0-9a-f]{32}\z/D',$f['anchorId']))||!preg_match('/\A(?:0|-?[1-9][0-9]{0,3})\z/D',$f['offset'])) return OrganizerResponse::error(400);
                 $anchor=null;
-                foreach ($items as $item) if (($item['id']??null)===$f['anchorId']) {if ($anchor!==null||!is_string($item['start']??null)) return OrganizerResponse::error(503);$anchor=$item['start'];}
+                if ($f['anchorId']==='event') {
+                    if (!isset($dashboard['eventTiming'])) return OrganizerResponse::error(404);
+                    $timing=EventTiming::normalize($dashboard['eventTiming']);
+                    $anchor=$timing['fields']['start']??null;
+                    if ($anchor!==null&&$f['zone']!==$timing['fields']['zone']) return OrganizerResponse::error(400);
+                } else {
+                    $items=$dashboard['schedule']['items']??null;
+                    if (!is_array($items)) return OrganizerResponse::error(503);
+                    foreach ($items as $item) if (($item['id']??null)===$f['anchorId']) {if ($anchor!==null||!is_string($item['start']??null)) return OrganizerResponse::error(503);$anchor=$item['start'];}
+                }
                 if ($anchor===null) return OrganizerResponse::error(404);
                 $rows=[RememberPlanner::relative($anchor,$f['zone'],(int)$f['offset'],$f['unit'],$f['fold'],$quiet)];
             }
@@ -258,11 +265,12 @@ final class OrganizerRouter
             'invitation'=>['capacity'=>7],
             'settings'=>['guestTarget'=>7,'shareWishes'=>1],
             'notifications'=>['enabled'=>1],
+            'event-timing'=>['start'=>20,'end'=>20,'zone'=>80],
             'money-goals'=>['currency'=>3,'fundTarget'=>13,'fundDeclared'=>13,'cardUnit'=>13,'cardQuantity'=>7,'cardDeclared'=>13,'cardBasis'=>6],
         };
         $fields=self::fields($body,$base+$extra,false);
         $op=$fields['op']??''; $version=$fields['version']??''; $csrf=$fields['csrf']??null;
-        if ($csrf===null || !in_array($op,['create','update','delete'],true) || ($kind==='inbox' && $op!=='update') || (in_array($kind,['settings','notifications','money-goals'],true) && $op==='delete')
+        if ($csrf===null || !in_array($op,['create','update','delete'],true) || ($kind==='inbox' && $op!=='update') || (in_array($kind,['settings','notifications','money-goals','event-timing'],true) && $op==='delete')
             || !preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',$version) || (int)$version>=999999999999999999
             || ($op==='create'?$version!=='0':$version==='0')) throw new OrganizerBadRequest('Invalid mutation');
         unset($fields['csrf'],$fields['op'],$fields['version']);
@@ -281,6 +289,7 @@ final class OrganizerRouter
             $fields['guestTarget']=$fields['guestTarget']===''?null:(int)$fields['guestTarget'];
             $fields['shareWishes']=$fields['shareWishes']==='1';
         }
+        if ($kind==='event-timing' && (int)$version>EventTiming::MAX_VERSION) throw new OrganizerBadRequest('Invalid timing version');
         if ($kind==='money-goals') {
             if ((int)$version>10000) throw new OrganizerBadRequest('Invalid goal version');
             foreach (['fundTarget','fundDeclared','cardUnit','cardQuantity','cardDeclared'] as $key) {

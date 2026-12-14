@@ -51,6 +51,10 @@ final class OrganizerDashboard
                 || !preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',$n['version']) || ($n['version']==='0' && $n['enabled'])) throw new \InvalidArgumentException('Invalid notification snapshot');
             $dashboard['notifications']=['enabled'=>$n['enabled'],'version'=>$n['version']];
         }
+        if (array_key_exists('eventTiming',$snapshot)) {
+            if (!is_array($snapshot['eventTiming'])) throw new \InvalidArgumentException('Invalid timing snapshot');
+            $dashboard['eventTiming']=EventTiming::normalize($snapshot['eventTiming']);
+        }
         if (array_key_exists('moneyGoals',$snapshot)) {
             $g=$snapshot['moneyGoals'];
             if (!is_array($g) || !is_string($g['version']??null) || !preg_match('/\A(?:0|[1-9][0-9]{0,4})\z/D',$g['version']) || !array_key_exists('fields',$g) || ($g['fields']!==null && !is_array($g['fields']))) throw new \InvalidArgumentException('Invalid money goals snapshot');
