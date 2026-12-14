@@ -21,6 +21,7 @@ python3 tests/organizer_http.py
 python3 tests/owner_events_filters.py
 python3 tests/owner_events_browser.py
 python3 tests/owner_publication_panel.py
+node tests/owner_invitation_mail_ui.js
 node scripts/build-guest-view.js
 node tests/guest_view.js
 node tests/guest_shared_code.js
