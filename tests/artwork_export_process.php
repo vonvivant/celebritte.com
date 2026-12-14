@@ -14,6 +14,8 @@ try{
     putenv('CELEBRITTE_EXPORT_SECRET=synthetic-sentinel');
     ck($x->render('ok','portrait','png')==='fixture:portrait:png');
     ck($x->render('ok','print-landscape','pdf')==='fixture:print-landscape:pdf');
+    ck($x->renderPrivate('ok','square','pdf')==='private:square:pdf');
+    reject(fn()=>$x->renderPrivate('ok','postcard','pdf'));
     foreach([['ok','bad','png'],['ok','square','svg'],['','square','png']] as [$data,$preset,$kind])reject(fn()=>$x->render($data,$preset,$kind));
     foreach(['fail','missing','oversize','symlink','world-readable'] as $mode){reject(fn()=>$x->render($mode,'square','jpg'));ck(scandir($root)===['.','..','export.lock']);}
     $lock=fopen($lockPath,'r+b');flock($lock,LOCK_EX);try{reject(fn()=>$x->render('ok','square','png'));}finally{fclose($lock);}

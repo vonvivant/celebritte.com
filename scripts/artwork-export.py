@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline operator export of a previously authorized public lab card. Never a web handler."""
+"""Offline operator export of previously authorized lab artwork. Never a web handler."""
 import argparse
 import io
 import json
@@ -40,7 +40,7 @@ def unique_object(pairs):
     return result
 
 
-def extract_payload(shell, source, preset):
+def extract_payload(shell, source, preset, private_guest=False):
     if preset not in FORMATS or shell.count(MARKER) != 1:
         raise ValueError('Unknown preset or shell mismatch')
     prefix, suffix = shell.split(MARKER)
@@ -50,15 +50,29 @@ def extract_payload(shell, source, preset):
     if len(raw.encode('utf-8')) > 3 * 1024 * 1024:
         raise ValueError('Payload exceeds budget')
     payload = json.loads(raw, object_pairs_hook=unique_object)
+    if private_guest and preset in PHYSICAL:
+        raise ValueError('Private digital preset required')
     keys = {'project', 'url', 'locale'} | ({'print'} if preset in PHYSICAL else set())
+    if private_guest:
+        keys |= {'guest', 'digital'}
+        if not isinstance(payload, dict) or payload.get('guest') is not True or payload.get('digital') != preset:
+            raise ValueError('Private guest projection required')
     if isinstance(payload, dict) and preset not in PHYSICAL and 'digital' in payload:
         keys.add('digital')
         if payload['digital'] != preset:
             raise ValueError('Digital sheet does not match requested preset')
     if (not isinstance(payload, dict) or set(payload) != keys
             or not isinstance(payload['project'], dict) or not isinstance(payload['url'], str)
-            or not URL.fullmatch(payload['url']) or '--' in payload['url'] or payload['locale'] not in ('es', 'en', 'pt')):
-        raise ValueError('Invalid public artwork projection or preset')
+            or payload['locale'] not in ('es', 'en', 'pt')):
+        raise ValueError('Invalid artwork projection or preset')
+    if private_guest:
+        if not re.fullmatch(r'/guest-view-lab/[0-9a-f]{32}/[0-9a-f]{32}', payload['url']):
+            raise ValueError('Invalid private return path')
+        destination = 'https://celebritte.com' + payload['url']
+    else:
+        if not URL.fullmatch(payload['url']) or '--' in payload['url']:
+            raise ValueError('Invalid public URL')
+        destination = payload['url']
     if preset in PHYSICAL:
         pr = payload['print']
         if not isinstance(pr, dict) or set(pr) != {'format', 'qr'} or pr['format'] != PHYSICAL[preset][0]:
@@ -67,7 +81,7 @@ def extract_payload(shell, source, preset):
         payload['digital'] = preset
     # Reconstruct from release code; never execute HTML/scripts supplied by the input file.
     encoded = json.dumps(payload, ensure_ascii=True, allow_nan=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
-    return shell.replace(MARKER, encoded), payload['url']
+    return shell.replace(MARKER, encoded), destination
 
 
 def export_css(preset):
@@ -134,11 +148,11 @@ def verify_output(data, kind, preset, url):
             img.verify()
 
 
-def render(shell, source, preset, kind, chromium, no_sandbox=False):
+def render(shell, source, preset, kind, chromium, no_sandbox=False, private_guest=False):
     from playwright.sync_api import sync_playwright
     if kind not in ('pdf', 'png', 'jpg'):
         raise ValueError('Unsupported output type')
-    html, url = extract_payload(shell, source, preset)
+    html, url = extract_payload(shell, source, preset, private_guest)
     if html.count('</style>') != 1:
         raise ValueError('Unexpected release style boundary')
     html = html.replace('</style>', '\n' + export_css(preset) + '</style>')
@@ -164,8 +178,13 @@ def render(shell, source, preset, kind, chromium, no_sandbox=False):
             page.evaluate("() => { if(typeof refreshPrintFit==='function')refreshPrintFit(); }")
             if blocked or errors or not page.evaluate(FIT, preset):
                 raise ValueError('Artwork failed rendering or foreground fit; no output written')
-            if page.locator('.invite-card a.open-invite').count() != 1 or page.locator('.invite-card a.open-invite').get_attribute('href') != url:
-                raise ValueError('Canonical link mismatch')
+            link = page.locator('.invite-card a.open-invite')
+            expected = url.removeprefix('https://celebritte.com') if private_guest else url
+            if link.count() != 1 or link.get_attribute('href') != expected:
+                raise ValueError('Invitation link mismatch')
+            # A PDF opened offline requires an absolute return URL; no bearer or grant is embedded.
+            if private_guest:
+                link.evaluate('(node, url) => node.setAttribute("href", url)', url)
             if kind == 'pdf':
                 page.emulate_media(media='screen')
                 data = page.pdf(width=f'{w}px', height=f'{h}px', print_background=True,
@@ -201,6 +220,7 @@ def main():
     parser.add_argument('output', type=Path, help='New .pdf, .png or .jpg file (never overwritten)')
     parser.add_argument('--preset', required=True, choices=FORMATS)
     parser.add_argument('--chromium', default=os.environ.get('CHROMIUM_PATH', '/usr/bin/chromium'))
+    parser.add_argument('--private-guest', action='store_true', help='Explicit authorized guest digital export; no physical formats')
     parser.add_argument('--isolated-qa-no-sandbox', action='store_true')
     args = parser.parse_args()
     kind = args.output.suffix.lower().lstrip('.')
@@ -210,12 +230,12 @@ def main():
     try:
         shell = read_text(root / 'studio/artwork-card.html', 512 * 1024)
         source = read_text(args.source, MAX_INPUT)
-        data = render(shell, source, args.preset, kind, args.chromium, args.isolated_qa_no_sandbox)
+        data = render(shell, source, args.preset, kind, args.chromium, args.isolated_qa_no_sandbox, args.private_guest)
         publish(data, args.output)
     except Exception as error:
         # Do not log event contents, paths, URLs or browser exception payloads.
         parser.exit(1, f'Artwork export failed ({type(error).__name__}); no export committed.\n')
-    print('Artwork laboratory export written; canonical destination is not active.')
+    print('Artwork laboratory export written; link requires the corresponding publication or grant.')
 
 
 if __name__ == '__main__':

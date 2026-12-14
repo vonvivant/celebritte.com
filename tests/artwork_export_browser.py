@@ -40,4 +40,10 @@ for preset in export.FORMATS:
     for kind in ('pdf', 'png', 'jpg'):
         data = export.render(shell, source, preset, kind, chromium, no_sandbox)
         assert len(data) > 1000
-print('Actual Studio artwork: 15 exports verified')
+for preset in ('portrait', 'square'):
+    payload = {'project': {**project, 'density': 'minimal'}, 'url': '/guest-view-lab/'+'a'*32+'/'+ 'b'*32,
+               'locale': 'pt', 'guest': True, 'digital': preset}
+    source = shell.replace(export.MARKER, json.dumps(payload, ensure_ascii=True))
+    for kind in ('pdf', 'png', 'jpg'):
+        assert len(export.render(shell, source, preset, kind, chromium, no_sandbox, True)) > 1000
+print('Actual Studio artwork: 21 exports verified')

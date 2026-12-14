@@ -3,7 +3,7 @@
 function renderArtwork(payload){
  const printing=Object.hasOwn(payload,'print'),digital=Object.hasOwn(payload,'digital'),guest=Object.hasOwn(payload,'guest');
  projectRecord(payload,['project','url','locale',...(printing?['print']:[]),...(digital?['digital']:[]),...(guest?['guest']:[])]);
- if((printing&&digital)||(guest&&(payload.guest!==true||printing||digital)))projectFail();
+ if((printing&&digital)||(guest&&(payload.guest!==true||printing)))projectFail();
  if(printing)validatePrint(payload.print);
  if(digital)validateDigital(payload.digital);
  if(!['es','en','pt'].includes(payload.locale)||typeof payload.url!=='string')projectFail();
@@ -19,11 +19,11 @@ function renderArtwork(payload){
  const link=el('a',labels[1]);link.className='open-invite';link.href=payload.url;link.rel='noopener noreferrer';button.replaceWith(link);
  const photo=card.querySelector('img');if(photo)photo.alt={es:'Fotografía de portada',en:'Cover photograph',pt:'Foto de capa'}[payload.locale];
  p.append(card);if(printing)setupPostcard(p,card,payload.print,payload.locale);
- if(digital)setupDigital(p,card,payload.digital,payload.locale);
+ if(digital)setupDigital(p,card,payload.digital,payload.locale,guest);
  applyTypography(p);if(printing||digital)refreshPrintFit();
  document.documentElement.lang=payload.locale;document.title=guest?'Celebritte':'Celebritte · '+state.title;by('notice').textContent=labels[0];by('status').hidden=true;
  // Do not restore a stale private composition from the back/forward cache.
- if(guest){window.addEventListener('pagehide',()=>{state=null;p.replaceChildren();by('status').hidden=false;});window.addEventListener('pageshow',e=>{if(e.persisted)window.location.reload();});}
+ if(guest){window.addEventListener('pagehide',()=>{state=null;printCheck=null;p.replaceChildren();by('status').hidden=false;by('print-action').hidden=true;by('print-action').disabled=true;});window.addEventListener('pageshow',e=>{if(e.persisted)window.location.reload();});}
 }
 // Print layout is intentionally separate from digital preview. QR is produced locally by the trusted server.
 function validatePrint(raw){
@@ -67,10 +67,11 @@ function setupPostcard(page,card,print,locale){
 }
 // Fixed digital sheets reuse the authored renderer and foreground-fit gate.
 function validateDigital(format){if(!['portrait','square'].includes(format))projectFail();}
-function setupDigital(page,card,format,locale){
+function setupDigital(page,card,format,locale,guest=false){
  document.body.classList.add('digital-artwork','digital-'+format);
  const ratio=format==='portrait'?'9:16':'1:1';
  const labels={es:['Tarjeta de laboratorio · URL aún no activa','El contenido no cabe en este formato. Acortá los textos o usá la tarjeta artística sin proporción fija.','Formato '+ratio+' listo. Elegí guardar como PDF y verificá una sola página sin márgenes.','Guardar PDF'],en:['Laboratory card · URL not active','Content does not fit this format. Shorten the text or use the flexible artwork card.','Format '+ratio+' ready. Choose Save as PDF and verify one page without margins.','Save PDF'],pt:['Cartão de laboratório · URL não ativa','O conteúdo não cabe neste formato. Reduza os textos ou use o cartão artístico sem proporção fixa.','Formato '+ratio+' pronto. Escolha salvar como PDF e confira uma página sem margens.','Salvar PDF']}[locale];
+ if(guest){const copyLabels={es:'Copia privada · requiere sesión · no se puede revocar el archivo',en:'Private copy · session required · downloaded file cannot be revoked',pt:'Cópia privada · requer sessão · arquivo baixado não pode ser revogado'};labels[0]=copyLabels[locale];}
  const note=el('div',labels[0]);note.className='artwork-digital-label';page.append(note);
  const status=by('print-fit'),button=by('print-action');status.hidden=false;button.hidden=false;button.textContent=labels[3];
  printCheck=()=>{
