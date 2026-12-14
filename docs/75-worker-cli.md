@@ -4,7 +4,7 @@ Estado: ensamblaje funcional preparado, sin activación ni cron. NO-GO.
 
 ## Configuración
 
-Usar PHP 8.5.x 64 bits, PDO MySQL, OpenSSL, MariaDB local y cuenta dedicada. Requiere aceptación previa de 001/002/003, auditoría de grants y operador autorizado. El directorio privado debe ser canónico, 0700, separado de app y webroot en ambos sentidos, con ancestros/ACL confiables. Preaprovisionar archivos 0600, de un solo enlace y del mismo propietario:
+Usar PHP 8.5.x 64 bits, PDO MySQL, OpenSSL, MariaDB local y cuenta dedicada. Requiere aceptación previa de 001/002/003/024, auditoría de grants y operador autorizado. El directorio privado debe ser canónico, 0700, separado de app y webroot en ambos sentidos, con ancestros/ACL confiables. Preaprovisionar archivos 0600, de un solo enlace y del mismo propietario:
 
 - smtp.json: objeto JSON con campos exactos enabled (booleano), host (DNS), port (entero), sender, username, password, timeoutSeconds (1–45), batchLimit (1–20), perMinute (1–20), perQuarterHour (perMinute–120). Mantener enabled=false hasta aceptar. TLS implícito, CA del sistema, no fallback ni CA controlada por usuario. Elegir cuotas según proveedor.
 - worker.lock: archivo vacío, estable, no reemplazar.
@@ -36,3 +36,7 @@ Un único host y directorio compartido por los procesos del mismo worker; otro d
 ## CLI Remember
 
 remember-delivery-lab.php admite --check-config, --enqueue-lab y --send-authorized-lab para un evento. remember-tick-lab.php admite --check-config, --plan-lab y --send-authorized-lab para hasta 20 eventos, cursor durable por merchant/environment, lock MariaDB y directorio privado compartido. Plan puede materializar, encolar y recuperar estados, no envía. Send de tick también planifica explícitamente; send de un evento no encola. No instalar en webroot ni automatizar antes de aceptación. Sintaxis y límites en [84](84-remember-entrega.md).
+
+## Requisitos adicionales 024–025
+
+Todo envío mediante CLI requiere 024 y verificación de schema previa; check-config sigue sin conectar. Modo --send-authorized-with-unsubscribe-lab sólo sobre DB desechable, requiere 025 y afirmación operativa de montaje verificado; no activar en producción. CLI separado de bloqueo/liberación/estado y emisión/purga de capacidad, sin direcciones en argumentos. Ver [85](85-correo-supresion-baja.md).

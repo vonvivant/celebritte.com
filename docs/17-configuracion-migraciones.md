@@ -228,3 +228,7 @@ Preflight de PHP 8.5.x incluye ahora libcurl >= 7.85.0 y las dos opciones *_PROT
 ## Borradores 022–023
 
 022 añade remember_changed_at a organizer_schedule y cola organizer_remember_delivery con merchant/environment y FK al ledger; 023 añade organizer_remember_scan con cursor compuesto y versión. Sólo database/drafts, requiere 002, 018–021 y contratos de publicación/billing aplicables; no se agrega al inventario activo. MariaDB real debe verificar semántica UTC, ON UPDATE, SQL nativo, locks, grants mínimos, índices y recuperación parcial. No aplicar en vivo. CLI sandbox exige base celebritte_lab_* y directorio privado de worker compartido.
+
+## Borradores 024–025
+
+024 registro de supresión opcional global por digest; 025 capacidades de baja, requiere 024. Sólo database/drafts. Los tres CLI de entrega requieren 024, modo con enlace exige también 025. Ejercicio organizer-db-lab.php instala ambos mediante blobs fijados en esquema desechable y no borra fixtures; no migración aprobada ni aplicación automática. Ver [85](85-correo-supresion-baja.md).

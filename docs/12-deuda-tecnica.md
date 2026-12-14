@@ -873,3 +873,7 @@ DT-011: fecha/zonas, reglas versionadas, consentimiento propio del dueño y dedu
 ## Incremento — entrega Remember
 
 DT-011: cola aislada, revalidación, supresión, retries/fencing, historial y barrido durable implementados en código de laboratorio. Faltan SQL/concurrencia, SMTP/cron real, carga, audiencia de invitados, baja externa/bounce/queja, retención y observabilidad. DT-004/027/029: 022–023 sólo borradores; verificar FK, índices, timestamp de ancla, CAS/GET_LOCK en motor real. DT-057/058: historial y categorías separadas, QA de panel y SMTP pendiente. DT-017: 415 checks focalizados con regresiones y dobles; no suite integral PHP 8.5. DT-018: textos fijos de recordatorio ES/EN/PT, no localización integral. 61 IDs abiertos, ninguno cerrado. Ver [84](84-remember-entrega.md).
+
+## Incremento — supresión y baja opcional
+
+DT-011/058: supresión compartida y baja externa por capacidad de laboratorio implementadas; faltan ingesta proveedor autenticada, re-suscripción y requisitos de baja comercial, SMTP/cron reales, audiencia invitada, observabilidad y aceptación. DT-004/027/029: 024–025 borradores, ejercicio real ampliado sin ejecutar. DT-016: política conservadora de retención de tokens, pendiente retención de supresiones, derechos y auditoría legal. DT-057: aviso global en panel, QA integral pendiente. DT-017: 89 comprobaciones focalizadas, no runner integral. 61 IDs abiertos; ninguno cerrado. [85](85-correo-supresion-baja.md).

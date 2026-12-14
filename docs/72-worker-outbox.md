@@ -8,9 +8,9 @@ Estado: orquestación funcional con dobles; no envío activo. DT-058 sigue abier
 - OrganizerRecipientResolver: debe resolver destino actual verificado y consentimiento/supresión para el propietario y ámbito exactos; null deniega. No usar dirección de invitado ni de la intención. Adaptador PDO de borrador 003 disponible; el contrato recibe lease completo (generation/attempt incluidos).
 - OrganizerMailTransport: contrato explícito; accepted significa aceptación por el servidor de correo, no entrega final. transient_failure exige evidencia de no aceptación; permanent_failure es rechazo definitivo conocido; uncertain ante cualquier aceptación incierta. Excepción del transporte o resultado fuera del contrato se convierte en uncertain. Existe un adaptador de TLS implícito probado en loopback; ensamblaje CLI disponible, sin credenciales reales ni cron.
 
-run(limit=20), rango 1–100, procesa lote acotado; cuarentena de leases expirados antes de reclamar. Reconstruye clave de deduplicación, valida IDs y fence, chequea elegibilidad dos veces y resuelve destino, consentimiento y fence como última operación DB antes de enviar. Falla previa al transporte reintenta según política; supresión o dirección inválida no envían. Si completion no se confirma o devuelve false, aborta el lote sin repetir el envío. Un proceso muerto puede dejar lease que se debe poner en cuarentena, no reintentar a ciegas. Métricas devueltas son contadores, no PII; accepted no equivale a recepción en bandeja.
+run(limit=20), rango 1–100, procesa lote acotado; cuarentena de leases expirados antes de reclamar. Reconstruye clave de deduplicación, valida IDs y fence, chequea elegibilidad dos veces y resuelve destino, consentimiento y fence antes de la comprobación de supresión y el transporte. Falla previa al transporte reintenta según política; supresión o dirección inválida no envían. Si completion no se confirma o devuelve false, aborta el lote sin repetir el envío. Un proceso muerto puede dejar lease que se debe poner en cuarentena, no reintentar a ciegas. Métricas devueltas son contadores, no PII; accepted no equivale a recepción en bandeja.
 
-Los mensajes de texto plano ES/EN/PT cubren RSVP confirmado/cambiado, mensaje y deseo. No contienen identificadores, texto de invitado, nombre, token ni URL privada; sólo enlazan al dominio canónico. MIME/SMTP de TLS implícito implementados; falta verificación de entrega real.
+Los mensajes de texto plano ES/EN/PT cubren RSVP confirmado/cambiado, mensaje y deseo. Los mensajes base no contienen identificadores, texto de invitado, nombre, token ni URL privada; sólo enlazan al dominio canónico. MIME/SMTP de TLS implícito implementados; falta verificación de entrega real.
 
 ## Límites y aceptación
 
@@ -36,3 +36,7 @@ CLI y cuota global durable: [75](75-worker-cli.md).
 ## Worker Remember — categoría y almacén distintos
 
 OrganizerOutboxWorker exige rememberOnly=true para remember.due y lo rechaza en modo ordinario. PdoRememberDelivery usa cola 022, no organizer_outbox, y revalida consentimiento específico/entitlement/ocurrencia antes de SMTP. Lease 120 s, margen 50 s; retry conocido sólo dentro de ventana y cuarentena incierta. Un mismo directorio privado de worker comparte lock y cuotas entre categorías. Barrido 023 no equivale a cron instalado. [84](84-remember-entrega.md).
+
+## Incremento — supresión transversal y enlace de baja
+
+Los CLI de entrega requieren 024, usan SuppressedOrganizerRecipient y activan predicado de corte de backlog en el resolver. El transporte decorado de laboratorio puede devolver suppressed sólo antes de SMTP; el worker conserva incertidumbre después de invocar transporte real. El mensaje base no lleva tokens; modo explícito con enlace agrega capacidad de baja de 025, no credencial de cuenta. [85](85-correo-supresion-baja.md).

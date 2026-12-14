@@ -9,7 +9,7 @@ Estado: implementación opcional de laboratorio, no migración aceptada ni enví
 - `OrganizerBootstrap::assemble(..., true)` sólo para entorno preparado con 003. Ensamblaje existente usa false; no activa nueva tabla ni UI por defecto. El panel muestra selector únicamente con proyección. No publicar index.
 
 ## Entrega
-El worker revalida dos veces elegibilidad y pasa la intención completa con generation y attempt al resolver como última consulta. `PdoOrganizerNotificationConsent::resolve` exige ámbito, dedupe, tipo, locale, fence, lease vigente con margen de 50 segundos, propietario activo, membresía OWNER, email verificado, consentimiento actual y ocurrencia posterior (estrictamente) al enabled_at. Falta de autorización devuelve null, no entrega ni reenvío de backlog. Error de consulta no revela dirección ni SQL. SMTP TLS de laboratorio en [72](72-worker-outbox.md).
+El worker revalida dos veces elegibilidad y pasa la intención completa con generation y attempt al resolver antes de la consulta adicional de supresión. `PdoOrganizerNotificationConsent::resolve` exige ámbito, dedupe, tipo, locale, fence, lease vigente con margen de 50 segundos, propietario activo, membresía OWNER, email verificado, consentimiento actual y ocurrencia posterior (estrictamente) al enabled_at. Falta de autorización devuelve null, no entrega ni reenvío de backlog. Error de consulta no revela dirección ni SQL. SMTP TLS de laboratorio en [72](72-worker-outbox.md).
 
 ## Riesgos y gates
 Entre consulta y SMTP persiste una carrera. Cambios futuros de propietario, revocación/reactivación de cuenta o membresía y cambio de correo deben invalidar el consentimiento bajo lock, aun si vuelven al mismo estado; la comparación del timestamp de verificación no sustituye esa invalidación. SHA-256 de dirección es dato personal pseudonimizado, no anonimización; conservar acceso mínimo y retención. El margen es conservador y no garantiza deadline de DNS/TLS; no hay entrega exactly-once. Configuración privada, cuota global y ensamblaje CLI implementados, ver [75](75-worker-cli.md); falta aceptación real, supervisión, manejo de ambiguos, grants, concurrencia, pruebas de identidad/correo y cron.
@@ -18,3 +18,7 @@ Entre consulta y SMTP persiste una carrera. Cambios futuros de propietario, revo
 35 comprobaciones de consentimiento y resolución con PDO simulado; 93 del worker actualizado y 55 del transporte TLS (reejecutadas) en PHP 8.4.24. Blobs de esas suites cotejados, sintaxis JS del panel compilada. Regresiones de router/read store/dashboard y laboratorio MariaDB ampliadas, no ejecutadas. Sin aceptación PHP 8.5, motor, concurrencia, SMTP externo o cron.
 
 El ejercicio `organizer-db-lab.php --disposable` verifica blobs de 002 y 003 y prepara casos de SQL en base descartable. No se ha ejecutado DDL ni SQL real. No usar en hosting compartido ni producción.
+
+## Supresión global separada
+
+El consentimiento de evento no levanta la supresión de dirección. En CLI de envío se exige 024 y el resolver excluye registros bloqueados o modificados desde la creación de la ocurrencia; reconsulta después. El panel distingue consentimiento y bloqueo global. La baja externa, desde modo explícito de laboratorio, revoca avisos opcionales de ambos workers. [85](85-correo-supresion-baja.md).

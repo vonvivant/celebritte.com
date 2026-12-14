@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-13. Desarrollo parcial. Producción NO-GO.**
 
+## Preferencias de correo y bajas de laboratorio
+
+Supresión global de avisos opcionales de organizador y Remember por dirección canónica, sin almacenar dirección en claro en el registro. Bloqueos por baja, rebote duro, queja y operador; liberación sólo de bloqueo operativo con CAS y corte de backlog. Los tres CLI de entrega requieren 024 y verifican la supresión; modo explícito de laboratorio con enlace de baja, 025, capacidad aleatoria de 256 bits, TTL 90 días, GET inerte, POST confirmado, cuota separada y respuesta uniforme. Panel propietario muestra bloqueo global independiente del consentimiento de evento. Purga de capacidades expiradas y CLI operador de laboratorio. No hay montaje público, SMTP real ni migración aplicada. Ver [contrato de correo](docs/85-correo-supresion-baja.md) y [QA](docs/10-qa-operaciones.md).
+
 ## Remember: entrega y recorrido de laboratorio
 
 Remember incorpora una cola separada de entrega al propietario, encolado explícito por comercio/ambiente, leases con fencing, revalidación de publicación/derecho, consentimiento y regla vigentes, ancla actual y antigüedad, supresión y cuarentena de resultados inciertos. El panel privado muestra hasta 100 ocurrencias con estado SMTP_ACCEPTED (no recepción). CLI de laboratorio de un evento y barrido acotado de hasta 20 eventos con cursor persistente y cuota global compartida. 022–023 son borradores SQL sin aplicar; producción, cron y correo real no habilitados ni ejecutados. Ver [contrato de entrega](docs/84-remember-entrega.md) y [estado vigente](docs/70-estado-vigente.md).

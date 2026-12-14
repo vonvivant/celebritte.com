@@ -274,3 +274,7 @@ Reloj final de DB estricto en lectores de publicación/detalles/sitemap, con fal
 ## Incremento — revalidación de entrega Remember
 
 La última resolución de dirección comprueba evento/propietario, derecho actual, merchant/environment, fence/lease, consentimiento vinculado a correo verificado y versión, regla vigente, publicación posterior al borrador y ancla no modificada después de vencimiento. Se reserva margen de 50 s de lease/ventana/derecho, no se mantiene lock durante SMTP y subsiste carrera residual tras commit. La supresión anticipada afecta sólo pendientes, no altera enviados ni inciertos. Los workers rechazan categorías cruzadas. No hay baja externa, bounce/queja o validación real aún. [84](84-remember-entrega.md).
+
+## Correo opcional: bloqueo global y capacidad de revocación
+
+024 bloquea por digest de email canónico en toda la DB de despliegue, sin conceder ningún permiso al levantar el bloqueo. Queja/rebote/baja no se liberan por CLI; operador puede liberar sólo con versión exacta y excluir backlog anterior. 025 token aleatorio, digest persistido, 90 días, replay de baja idempotente, sin exposición de dirección o existencia. Origen directo HTTPS, POST exacto, cuota independiente, GET sin efectos. No registrar token ni cuerpo. Carrera final con SMTP, grants, retención y proveedor real pendientes. [85](85-correo-supresion-baja.md).

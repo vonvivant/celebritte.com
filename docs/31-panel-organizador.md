@@ -307,3 +307,7 @@ Fecha principal privada con inicio/fin UTC canónicos y zona IANA explícita (20
 ## Incremento — historial Remember
 
 Con flag rememberHistory, dashboard devuelve rememberHistory.items (hasta 100) y hasMore. Filtra al propietario actual, valida identidad de ocurrencia/orden/estado, muestra nombre de revisión histórica, instante UTC, estado e intentos; no expone correo, keys, tokens o IDs internos. SENT se representa SMTP_ACCEPTED, no recibido. El panel no ejecuta correo; reglas y consentimiento conservan mutaciones privadas. [84](84-remember-entrega.md).
+
+## Preferencias globales de correo opcional
+
+Flag mailSuppression de OrganizerBootstrap::assemble, false por defecto. Snapshot propietario incluye mailSuppressed booleano, sin dirección, hash ni motivo. Panel muestra aviso en notificaciones y Remember cuando true; las preferencias locales pueden editarse pero no levantan bloqueo global. No se devuelve este estado a invitados. Ver [85](85-correo-supresion-baja.md).

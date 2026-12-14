@@ -235,3 +235,7 @@ Instantes UTC autoritativos con zona civil IANA, sin interpretar fechas decorati
 ## Decisiones de entrega Remember — laboratorio
 
 Sólo propietario con consentimiento específico y publicación vigente; no se envían borradores. Revisión de publicación nueva invalida ocurrencias anteriores; cambio de ancla posterior al instante debido invalida incluso retorno a la fecha previa. El margen de 50 s reduce ventana útil de 900 a 850 s antes de comenzar transporte; retry sólo de fallo conocido y dentro de ventana. Aceptación SMTP no equivale a entrega. Cursor compartido por merchant/environment entre modos plan y send, una entrega por evento/pasada, pausa por cuota y presupuesto blando entre eventos, abortar ante operación incierta. Políticas conservadoras de laboratorio, requieren calibración/aceptación comercial.
+
+## Decisiones — preferencias globales de correo
+
+La baja afecta avisos opcionales de ambos workers para el email canónico en una DB de despliegue. No afecta cuenta ni comunicaciones esenciales de identidad. Motivos con precedencia operador < unsubscribe < hard_bounce < complaint; sólo bloqueo operativo liberable mediante CAS, avisos anteriores al cambio no recuperados. Capacidad de revocación reusable hasta 90 días, sin token plano persistido, GET sin efecto. Política conservadora de re-suscripción y retención pendiente de aceptación. No confundir POST de confirmación web con RFC 8058. [85](85-correo-supresion-baja.md).

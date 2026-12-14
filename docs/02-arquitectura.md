@@ -321,3 +321,7 @@ Fecha principal privada con inicio/fin UTC canónicos y zona IANA explícita (20
 ## Incremento — cola y barrido Remember
 
 Remember incorpora una cola separada de entrega al propietario, encolado explícito por comercio/ambiente, leases con fencing, revalidación de publicación/derecho, consentimiento y regla vigentes, ancla actual y antigüedad, supresión y cuarentena de resultados inciertos. El panel privado muestra hasta 100 ocurrencias con estado SMTP_ACCEPTED (no recepción). CLI de laboratorio de un evento y barrido acotado de hasta 20 eventos con cursor persistente y cuota global compartida. 022–023 son borradores SQL sin aplicar; producción, cron y correo real no habilitados ni ejecutados. Reutiliza OrganizerOutboxWorker y transporte con categoría exclusiva; PdoRememberDelivery implementa puertos de almacén y resolución, pero no usa organizer_outbox ni consentimiento general. PdoRememberScan serializa por lock de DB y avanza cursor CAS en autocommit después de cada evento confirmado. Sin transacción abierta durante SMTP.
+
+## Incremento — supresión transversal de correo
+
+Registro 024 compartido por workers opcionales, separado de consentimiento por evento y autenticación. 025 capacidades de baja y retención acotada. Resolver de categoría verifica lease/consentimiento y corte de backlog; decorador independiente reconsulta bloqueo y presupuesto, transporte opcional de laboratorio añade capacidad de baja. El panel sólo consume booleano mailSuppressed en snapshot propietario. [85](85-correo-supresion-baja.md).

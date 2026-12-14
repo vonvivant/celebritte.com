@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.62.0 — 2026-12-13, supresión y baja externa de correo opcional
+
+- Registro global 024, precedencia conservadora de motivos, CAS de liberación operativa, corte de avisos antiguos y comprobación final antes de SMTP.
+- Capacidades opacas 025, purga acotada y ruta de laboratorio sin cookies: GET inerte y POST explícito, no dirección ni bearer en query. Enlace sólo en modo CLI explícito.
+- Proyección mailSuppressed y aviso en panel propietario; no sustituye el consentimiento por evento. Regresiones y ampliación del ejercicio MariaDB desechable.
+- 89 comprobaciones focalizadas; 024–025 sin aplicar, sin envío ni montaje real. NO-GO.
+
 ## v0.62.0 — 2026-12-13, entrega Remember de laboratorio
 
 - Cola separada, encolado explícito, comercio/ambiente, fencing, supresión de pendientes y cuarentena de leases vencidos.

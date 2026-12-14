@@ -412,3 +412,7 @@ Fecha principal privada, reglas versionadas, consentimiento específico de propi
 ## F5 — dependencia de entrega Remember
 
 En laboratorio están implementados revalidación, supresión, cola/leases/reintentos, historial y tick acotado con cursor. Siguiente cadena: aceptación DDL 018–023 y derechos/concurrencia → validación SMTP, cuotas y cron real → contactos y segmentos de invitados, baja/supresión externa, plantillas ES/EN/PT completas, retención y observabilidad → aceptación integral. Ningún gate de lanzamiento se cierra.
+
+## Actualización F5 — baja de avisos opcionales
+
+Código de 024/025, supresión y baja desde enlace implementados en laboratorio; pruebas de motor y montaje pendientes. Dependencias siguientes: aceptación de DDL/grants y carreras → montaje y SMTP sintético → proveedor autenticado bounce/complaint y requisitos de baja comercial → scheduler/capacidad/alertas y aceptación de audiencia. No cerrar gates de lanzamiento.
