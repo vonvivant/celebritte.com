@@ -335,3 +335,7 @@ build-guest-view.js extrae una sola fuente de arte, CSS y validación de Studio;
 El renderer de release se reutiliza en dos hojas digitales públicas y en el exportador Python offline. El montaje privado usa una capacidad GuestArtworkBackend separada, PdoPublishedEventReader con grant y proyección mínima, y el mismo shell con modo guest. El estado anterior era sólo offline. PublicationLabBootstrap admite ahora puertos ArtworkExporter y PrivateArtworkExporter separados, nulos por defecto; ProcessArtworkExporter delega a CLI por argumentos fijos y spool privado. Los routers revalidan después de renderizar sin confiar en el proceso como autoridad. El adaptador no está montado ni aceptado en Hostinger.
 
 Ver [87](87-exportacion-arte-y-tarjeta-privada.md).
+
+## Entrega de invitación
+
+GuestInvitationDelivery orquesta una reserva irreversible por grant, segunda autorización y cierre fenced; PdoGuestInvitationDelivery encapsula SQL 026 y no mantiene transacción durante SMTP. Puerto OrganizerMailTransport inyectado sólo para laboratorio. OwnerPublicationRouter tiene acción y cuota de correo separadas y proyección de historial sin secretos. El renderer de invitado comparte código de agenda y lectura de fragmento sin mutaciones automáticas. [88](88-entrega-invitaciones.md).

@@ -290,3 +290,7 @@ Separar representación PUBLIC (slug/canonical) de representación privada (ámb
 ## Descargas artísticas opcionales
 
 Doble autorización, identidad y hash del documento; descargas privadas por capacidad separada y grant vigente, no por slug ni token en URL. Validar backend nuevamente después del trabajo. El proceso no recibe secretos ambientales ni comandos del cliente, y opera con lock, presupuesto y timeout; falta aislamiento OS real, límites y crash cleanup. La copia descargada no se revoca. [87](87-exportacion-arte-y-tarjeta-privada.md).
+
+## Entrega única y transferencia de calendario
+
+La capacidad manual en fragmento es opcional y puede quedar en servicios de mensajería; no usar query, OG, QR ni analítica. El cliente elimina fragmento y exige POST explícito. El correo separado exige propietario y grant pendiente, CSRF, consentimiento declarado, presupuesto, reserva antes de red y segunda autorización. No se almacenan dirección/cuerpo/bearer; no se reintenta ni borra reserva ambigua. Proveedor recibe secretos, falta aceptación de supresión, antiabuso, retención y operación. Calendario sólo transfiere título/horario autorizado por acción expresa. [88](88-entrega-invitaciones.md).

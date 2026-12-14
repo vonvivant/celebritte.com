@@ -326,3 +326,7 @@ El CLI acepta una proyección pública guardada con shell exacto del release y r
 ## Descargas de arte público y privado — 2026-12-14
 
 Opt-in independiente, cuota previa a snapshot y segunda autorización tras render, comparación de revisión/política/ámbito/hash. Adjunto acotado sin caché; no bearer ni QR privado. El proceso utiliza spool y lock privados, args fijos, timeout y entorno limitado, nunca opt-out de sandbox. Verificar cgroup/descendientes, UID, padres/ACL, descriptores, límites y limpieza tras crash antes de montaje; no afirmar aislamiento de OS por el adaptador. Copia local no revocable, sin entrega automática. [87](docs/87-exportacion-arte-y-tarjeta-privada.md).
+
+## Entrega de invitación y calendario — 2026-12-14
+
+El fragmento opcional contiene una capacidad y sólo se copia bajo acción explícita; preferir código separado en canal no confiable. Limpiar antes de fetch, nunca canjear al abrir. Correo: POST de propietario con CSRF específico, dirección y bearer sensibles, reserva durable y doble autorización; no reintentar resultado incierto. No guardar contenido ni dirección en ledger; proveedor sí los recibe. Cuota dedicada, revisión antispam/retención/supresión y TLS/SQL/FPM reales pendientes. Calendario de actividad sólo por confirmación explícita, sin bearer. [88](docs/88-entrega-invitaciones.md).

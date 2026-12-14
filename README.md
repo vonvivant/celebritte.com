@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-14. Desarrollo parcial. Producción NO-GO.**
 
+## Entrega de invitaciones y calendario — laboratorio
+
+Entrega manual por enlace de fragmento con canje POST explícito y opción de código separado; reloj final para emisión/canje; acciones Google Calendar/Outlook/Microsoft 365 sobre agenda compartida y descarga ICS. Envío único de invitación privada por correo opcional: propietario, CSRF propio, consentimiento declarado, doble autorización, reserva persistente y fencing, cuotas específicas, historial sin dirección/bearer y sin retry automático. 026 sólo borrador; SMTP, SQL y montaje reales pendientes. No adjunta tarjetas ni publica el horario principal privado. NO-GO. Ver [contrato](docs/88-entrega-invitaciones.md).
+
 ## Exportación artística y tarjeta privada — laboratorio
 
 Cinco hojas artísticas (9:16, 1:1, 100×150, 90×50 y 50×90 mm), CLI PDF/PNG/JPG y descargas HTTP públicas opcionales. Invitado privado: dos hojas digitales y seis descargas con opt-in independiente, sesión/grant y doble lectura de autorización. Sin QR privado ni entrega por correo. Montaje y worker real pendientes; NO-GO. Ver [contrato y ejecución](docs/87-exportacion-arte-y-tarjeta-privada.md).

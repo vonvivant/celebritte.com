@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.62.0 — 2026-12-14, entrega de invitaciones y calendario
+
+- Enlace manual de un solo canje, limpieza de fragmento y POST explícito; código separado disponible.
+- Reloj final de emisión/canje y acciones de calendario de agenda compartida.
+- Envío único opcional con 026, reserva, segunda autorización, fencing, cuotas y panel de historial. Sin SMTP ni migración aplicados.
+- 945 artwork + 1072 guest en V8 con DOM/base64 simulados; 27 controles del parser de fragmentos, 30 controles de detalles con dobles DOM/API/URL y 13 comprobaciones adicionales de enlaces y confirmación (incluyen cobertura superpuesta); 10 de UI de correo con dobles. PHP 8.4.24 E_ALL: 10 controles focalizados del reloj y 14 del store con blobs exactos y PDO/snapshot simulados; 24 de servicio con fuente y suite exactas, transporte y store dobles, declaración de puerto reducida. No checkout completo, PHP 8.5, SMTP real, SQL real, navegador de recorrido integral ni CI. [88](docs/88-entrega-invitaciones.md).
+
 ## v0.62.0 — 2026-12-14, formatos físicos y descargas autorizadas
 
 - Hojas artísticas 90×50 y 50×90 mm con QR nominal 20 mm y control geométrico; cinco presets CLI.

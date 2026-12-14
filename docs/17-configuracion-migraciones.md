@@ -232,3 +232,7 @@ Preflight de PHP 8.5.x incluye ahora libcurl >= 7.85.0 y las dos opciones *_PROT
 ## Borradores 024–025
 
 024 registro de supresión opcional global por digest; 025 capacidades de baja, requiere 024. Sólo database/drafts. Los tres CLI de entrega requieren 024, modo con enlace exige también 025. Ejercicio organizer-db-lab.php instala ambos mediante blobs fijados en esquema desechable y no borra fixtures; no migración aprobada ni aplicación automática. Ver [85](85-correo-supresion-baja.md).
+
+## Borrador 026
+
+guest_invitation_mail_attempts, PK compuesta por ámbito/evento/grant, FK al evento y tombstone de intento sin FK al grant, índice de cuota temporal y CHECK de estado/tiempos. No guarda dirección ni token. Sólo database/drafts, blob fijado en ejercicio organizer-db-lab.php; no migración activa ni aplicación real. Verificar retención y borrado controlado, FKs, límites, locking y fencing con dos conexiones. [88](88-entrega-invitaciones.md).

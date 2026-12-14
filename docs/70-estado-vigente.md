@@ -2,7 +2,13 @@
 
 **2026-12-14 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
-## Última intervención — formatos físicos y descargas autorizadas
+## Última intervención — entrega de invitaciones y calendario
+
+- Entrega manual por enlace de fragmento con canje POST explícito y opción de código separado; reloj final para emisión/canje; acciones Google Calendar/Outlook/Microsoft 365 sobre agenda compartida y descarga ICS. Envío único de invitación privada por correo opcional: propietario, CSRF propio, consentimiento declarado, doble autorización, reserva persistente y fencing, cuotas específicas, historial sin dirección/bearer y sin retry automático. 026 sólo borrador; SMTP, SQL y montaje reales pendientes. No adjunta tarjetas ni publica el horario principal privado. NO-GO.
+- 945 artwork + 1072 guest en V8 con DOM/base64 simulados; 27 controles del parser de fragmentos, 30 controles de detalles con dobles DOM/API/URL y 13 comprobaciones adicionales de enlaces y confirmación (incluyen cobertura superpuesta); 10 de UI de correo con dobles. PHP 8.4.24 E_ALL: 10 controles focalizados del reloj y 14 del store con blobs exactos y PDO/snapshot simulados; 24 de servicio con fuente y suite exactas, transporte y store dobles, declaración de puerto reducida. No checkout completo, PHP 8.5, SMTP real, SQL real, navegador de recorrido integral ni CI.
+- Se mantienen 61 DT abiertas y 50 bases/150 combinaciones/0 aprobadas. Diez ramas comparadas; la rama PHP 8.5 divergente tiene gates equivalentes ya integrados. Pendientes ejecutables y auditoría integral no agotados. [88](88-entrega-invitaciones.md).
+
+## Intervención anterior — formatos físicos y descargas autorizadas
 
 - Cinco hojas artísticas públicas y CLI PDF/PNG/JPG; dos compactas físicas 90×50/50×90 mm con QR de 20 mm. Descarga HTTP pública opcional, nueva autorización tras render y comparación de identidad/revisión/política/hash. Dos hojas digitales privadas y seis descargas con opt-in independiente y grant vigente, sin QR ni bearer en retorno, advertencia de copia no revocable; idioma de tarjeta ES/EN/PT.
 - Evidencia final: 945 artwork + 1072 guest V8 con DOM/base64 simulados; 21 archivos de fixture reducido Chromium en dos ejecuciones (15 públicos/6 privados); 23 checks de proceso PHP con hijo sintético, 28 de descarga pública y 38 de arte/descarga privada en harness reducido con dobles y fragmentos cotejados. No runtime completo, QR real, impresión, PHP 8.5, MariaDB ni hosting. [87](87-exportacion-arte-y-tarjeta-privada.md).

@@ -223,3 +223,7 @@ Dos representaciones artísticas públicas de laboratorio, /card/artwork y /card
 ## Incremento 2026-12-14
 
 El exportador de laboratorio admite cinco hojas públicas y dos privadas digitales; las compactas 90×50/50×90 usan QR nominal 20 mm. El PDF comprueba enlace URI y una página; JPG/PNG no son clicables. Descarga HTTP opcional y doble autorización, con advertencia de copia privada no revocable. Pendientes entrega por correo, aceptación real, montaje, fuentes, papel y escaneo. [87](87-exportacion-arte-y-tarjeta-privada.md).
+
+## Entrega y agenda de invitados
+
+El anfitrión puede copiar enlace/código o enviar una vez por correo opcional de laboratorio. El correo no adjunta tarjetas ni incluye botones de calendario; sólo enlace fijo y código separado. Desde agenda compartida el invitado puede elegir Google Calendar, Outlook.com, Microsoft 365 con confirmación de transferencia de título/horario, o descargar ICS para Apple/otros. No se publica fecha principal privada ni se sincroniza calendario. [88](88-entrega-invitaciones.md).

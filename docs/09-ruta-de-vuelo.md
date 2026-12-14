@@ -433,3 +433,7 @@ Ver [87](87-exportacion-arte-y-tarjeta-privada.md).
 ## Dependencias operativas — descarga artística
 
 F2/F3: hojas y rutas de descarga de laboratorio implementadas; no activar adaptadores hasta verificar sandbox, límites de recursos/descendientes, spool y limpieza, PHP 8.5/MariaDB, cuotas y revocación concurrente. En paralelo, continuar revisión individual de 50 diseños y licencias. Después, entrega autorizada de invitaciones, proveedores SMTP/OAuth/pago e integraciones pendientes; F6 sólo con gates íntegros. [87](87-exportacion-arte-y-tarjeta-privada.md).
+
+## Dependencias — invitación y calendario
+
+F3/F5: entrega manual, correo único y agenda con proveedores implementados en laboratorio. Antes de activar: 026 en MariaDB desechable, concurrencia, autorización/CSRF, cuotas/retención, SMTP seguro y aceptación de navegador. Después integrar publicación explícita de fecha principal y correo con calendario/adjuntos autorizados; preservar requisitos comerciales y 50 diseños aprobados. [88](88-entrega-invitaciones.md).

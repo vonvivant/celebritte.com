@@ -233,3 +233,7 @@ El encoder QR local ahora requiere PHP/zlib (ya incluido en preflight), no GD/En
 ## Worker artístico opcional (no habilitado)
 
 No asumir Chromium ni proc_open disponibles en plan compartido. Antes de inyectar ArtworkExporter o PrivateArtworkExporter verificar servicio aislado dedicado, sandbox Chromium, Python y dependencias exactas, rutas y permisos del spool/lock, cgroup y cuotas de CPU/RAM/disco, red, descriptores, recuperación de crash y timeouts FPM/proxy. No habilitar rutas por la mera disponibilidad del CLI. [87](87-exportacion-arte-y-tarjeta-privada.md).
+
+## Correo de invitación (no habilitado)
+
+La inyección de transporte dedicado es opcional, no reutilizar automáticamente SMTP de recordatorios. Verificar 026, cuenta/egress dedicado, TLS y timeout <=45 s, FPM/proxy, cuota compartida, no log de cuerpo/credencial, consentimiento, supresión de destinatarios y recuperación de reservas inciertas sin reenvío. No afirmar entrega real hasta aceptación. [88](88-entrega-invitaciones.md).
