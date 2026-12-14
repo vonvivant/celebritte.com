@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Celebritte\Event;
 
 require_once __DIR__.'/OrganizerOutboxWorker.php';
+require_once __DIR__.'/InvitationRecipientPolicy.php';
 
 interface GuestInvitationDeliveryStore
 {
@@ -16,7 +17,7 @@ interface GuestInvitationDeliveryStore
 /** Explicit owner-initiated send. A committed reservation is never reused, including on SMTP failure. */
 final readonly class GuestInvitationDelivery
 {
-    public function __construct(private GuestInvitationDeliveryStore $store,private OrganizerMailTransport $transport){}
+    public function __construct(private GuestInvitationDeliveryStore $store,private OrganizerMailTransport $transport,private InvitationRecipientPolicy $recipientPolicy){}
 
     public function history(#[\SensitiveParameter] string $owner,string $workspace,string $event):?array
     {return $this->store->history($owner,$workspace,$event);}
@@ -39,11 +40,20 @@ final readonly class GuestInvitationDelivery
         if ($claim===null) return 'DENIED';
         if (preg_match('/\A[0-9a-f]{32}\z/D',$claim)!==1) throw new \RuntimeException('Invalid reservation');
         // If reauthorization itself fails, leave RESERVED for investigation. Do not retry.
+        $started=hrtime(true);
         if (!$this->store->eligible($owner,$workspace,$event,$grant,$digest,$claim)) $status='SUPPRESSED';
         else {
+            // Check the global block only for an authorized, reserved attempt. Never return its reason.
+            // A failed/slow preflight is known not to have sent anything; preserve the one-attempt fence.
+            try {$permitted=$this->recipientPolicy->permits($address);}
+            catch (\Throwable) {$permitted=null;}
+            if ($permitted===null||hrtime(true)-$started>=4000000000) $status='TRANSIENT_FAILURE';
+            elseif (!$permitted) $status='SUPPRESSED';
+            else {
             try {$status=match($this->transport->send($address,$subject,$body)){
                 'accepted'=>'SMTP_ACCEPTED','transient_failure'=>'TRANSIENT_FAILURE','permanent_failure'=>'PERMANENT_FAILURE','suppressed'=>'SUPPRESSED',default=>'UNCERTAIN',
             };} catch (\Throwable) {$status='UNCERTAIN';}
+            }
         }
         try {$done=$this->store->complete($workspace,$event,$grant,$claim,$status);}catch (\Throwable){throw new \RuntimeException('Invitation delivery completion unconfirmed; do not retry');}
         if (!$done) throw new \RuntimeException('Invitation delivery completion unconfirmed; do not retry');

@@ -74,7 +74,7 @@ final class OwnerMailTransport implements \Celebritte\Event\OrganizerMailTranspo
     public int $sends=0;public function send(string $address,string $subject,string $body):string{++$this->sends;return 'accepted';}
 }
 $n=0;$b=new OwnerBackend;$q=new OwnerQuota;$ms=new OwnerMailStore;$mt=new OwnerMailTransport;
-$mr=new OwnerPublicationRouter($b,$t,new OrganizerThrottle($q,str_repeat('l',32)),delivery:new \Celebritte\Event\GuestInvitationDelivery($ms,$mt));
+$mr=new OwnerPublicationRouter($b,$t,new OrganizerThrottle($q,str_repeat('l',32)),delivery:new \Celebritte\Event\GuestInvitationDelivery($ms,$mt,new class implements \Celebritte\Event\InvitationRecipientPolicy{public function permits(string $address):bool{return true;}}));
 $grants=send($mr,$base);$grantData=json_decode($grants->body(),true);ck($grants->status===200&&$grantData['mailAttempts']===[]&&is_string($grantData['deliveryCsrf']));
 $mail=json_encode(['id'=>$id,'token'=>str_repeat('9',64),'address'=>'guest@example.invalid','locale'=>'pt','consent'=>true]);
 ck(send($mr,$post('deliver',$mail,$grantData['csrf']),$mail)->status===403&&$ms->reserves===0);

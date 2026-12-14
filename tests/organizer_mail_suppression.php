@@ -65,4 +65,15 @@ $db=new SuppressionPdo([$locked,$ins],false);try{(new S($db))->block($digest,'op
 $db=new SuppressionPdo([]);rejects(fn()=>(new S($db))->block($digest,'unknown'));rejects(fn()=>(new S($db))->release($digest,0));rejects(fn()=>(new S($db))->status('bad'));ck($db->log===[]);
 $bad=$blocked;$bad[1]['blocked']=2;$db=new SuppressionPdo([$bad]);try{(new S($db))->permits($a);throw new LogicException('Expected failure');}catch(RuntimeException){ck(true);}
 $bad=$complaint;$bad[1]['blocked']=0;$db=new SuppressionPdo([$bad]);try{(new S($db))->permits($a);throw new LogicException('Expected failure');}catch(RuntimeException){ck(true);}
-echo "$n optional mail suppression checks passed\n";
+require_once __DIR__.'/../src/Event/PdoInvitationRecipientPolicy.php';
+foreach ([[$none,true],[$released,true],[$blocked,false],[$complaint,false]] as [$row,$allow]){
+    $db=new SuppressionPdo([$row]);$gate=new \Celebritte\Event\PdoInvitationRecipientPolicy(new S($db));
+    ck($gate->permits($a)===$allow&&$db->queue===[]);
+}
+foreach (['hard_bounce','unsubscribe'] as $reason){
+    $row=$blocked;$row[1]['reason']=$reason;$db=new SuppressionPdo([$row]);
+    ck(!(new \Celebritte\Event\PdoInvitationRecipientPolicy(new S($db)))->permits($a)&&$db->queue===[]);
+}
+$db=new SuppressionPdo([]);$db->active=true;
+try{(new \Celebritte\Event\PdoInvitationRecipientPolicy(new S($db)))->permits($a);throw new RuntimeException('Expected stale read rejection');}catch(LogicException){ck(true);}
+echo "$n optional and invitation mail suppression checks passed\n";

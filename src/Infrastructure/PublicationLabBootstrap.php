@@ -4,7 +4,7 @@ namespace Celebritte\Infrastructure;
 
 use Celebritte\Http\{GuestEventRouter,PdoGuestEventBackend,OwnerPublicationRouter,PdoOwnerPublicationBackend,PublicEventRouter};
 use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader,PdoEventPublication};
-use Celebritte\Event\{PdoGuestRsvp,PdoGuestInbox,PdoGuestDetails,GuestInvitationDelivery,PdoGuestInvitationDelivery,OrganizerMailTransport};
+use Celebritte\Event\{PdoGuestRsvp,PdoGuestInbox,PdoGuestDetails,GuestInvitationDelivery,PdoGuestInvitationDelivery,OrganizerMailTransport,PdoInvitationRecipientPolicy,PdoOrganizerMailSuppression};
 use Celebritte\Studio\{StudioProjectValidator,PdoStudioDraftStore};
 use Celebritte\Security\{SessionTransport,GuestThrottle,OrganizerThrottle};
 use Celebritte\Sharing\{ArtworkExporter,PrivateArtworkExporter};
@@ -21,7 +21,7 @@ final class PublicationLabBootstrap
         $access=new PdoGuestAccess($pdo,$merchant,'sandbox');
         $reader=new PdoPublishedEventReader($pdo,$validator,$merchant,'sandbox',false);
         $drafts=new PdoStudioDraftStore($pdo,$validator);$publication=new PdoEventPublication($pdo,$validator,$merchant,'sandbox');
-        $delivery=$invitationMail===null?null:new GuestInvitationDelivery(new PdoGuestInvitationDelivery($pdo,$merchant,'sandbox'),$invitationMail);
+        $delivery=$invitationMail===null?null:new GuestInvitationDelivery(new PdoGuestInvitationDelivery($pdo,$merchant,'sandbox'),$invitationMail,new PdoInvitationRecipientPolicy(new PdoOrganizerMailSuppression($pdo)));
         return new PublicationLabRoutes(new GuestEventRouter(new PdoGuestEventBackend($access,$reader),$guestQuota,new PdoGuestRsvp($pdo,$merchant,'sandbox'),$transport,new PdoGuestInbox($pdo,$merchant,'sandbox'),new PdoGuestDetails($pdo,$merchant,'sandbox'),$privateExporter),new OwnerPublicationRouter(new PdoOwnerPublicationBackend($access,$drafts,$publication),$transport,$ownerQuota,$drafts,$delivery),new PublicEventRouter($reader,$guestQuota,$exporter));
     }
 }
