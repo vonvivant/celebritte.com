@@ -43,7 +43,7 @@ try {
         ];
         if ($main) $queries[]='SELECT workspace_id,event_id,version,starts_at,time_zone,created_at FROM organizer_event_timing_revisions LIMIT 0';
         foreach ($queries as $sql) {$s=$pdo->query($sql);if ($s===false) throw new RuntimeException('Draft schema unavailable');$s->closeCursor();}
-        $queue=new PdoRememberDelivery($pdo,$argv[6],$argv[7],$argv[5],'sandbox',$main);
+        $queue=new PdoRememberDelivery($pdo,$argv[6],$argv[7],$argv[5],'sandbox',$main,true);
         if ($argv[1]==='--enqueue-lab') return ['enqueued'=>$queue->enqueue()];
         // Never implicitly enqueue or materialize in the send command. Same global quota/lock as ordinary worker
         // when using the same private directory; operator must not allocate independent quota directories.

@@ -6,7 +6,7 @@ namespace Celebritte\Event;
 final class PdoOrganizerNotificationConsent implements OrganizerRecipientResolver
 {
     private const MAX_VERSION=999999999999999999;
-    public function __construct(private readonly \PDO $pdo)
+    public function __construct(private readonly \PDO $pdo,private readonly bool $mailSuppression=false)
     {
         if ($pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql' || $pdo->getAttribute(\PDO::ATTR_ERRMODE)!==\PDO::ERRMODE_EXCEPTION
             || $pdo->getAttribute(\PDO::ATTR_EMULATE_PREPARES) || $pdo->getAttribute(\PDO::ATTR_PERSISTENT)) throw new \RuntimeException('Dedicated native MySQL PDO connection required');
@@ -59,6 +59,7 @@ final class PdoOrganizerNotificationConsent implements OrganizerRecipientResolve
     /** Resolve only the exact live lease, owner, verified address and consent. No pre-opt-in backlog. */
     public function resolve(array $lease): ?string
     {
+        if (($lease['kind']??null)==='remember.due') throw new \InvalidArgumentException('Wrong notification category');
         $scope=self::scope($lease['workspaceId']??'',$lease['eventId']??'');
         $recipient=self::id($lease['recipientId']??''); $occurrence=self::id($lease['occurrenceId']??'');
         $intent=NotificationIntent::build($lease['workspaceId'],$lease['eventId'],$lease['occurrenceId'],$lease['recipientId'],$lease['kind']??'',$lease['locale']??'');
@@ -66,7 +67,8 @@ final class PdoOrganizerNotificationConsent implements OrganizerRecipientResolve
         $this->independent();
         try {
             // The 50-second margin is deliberately conservative; the transport budget is at most 45s.
-            $address=$this->statement("SELECT u.email_key FROM organizer_outbox o JOIN events e ON e.workspace_id=o.workspace_id AND e.id=o.event_id AND e.owner_user_id=o.recipient_id JOIN users u ON u.id=o.recipient_id JOIN memberships m ON m.workspace_id=o.workspace_id AND m.user_id=u.id JOIN organizer_notification_consent c ON c.workspace_id=o.workspace_id AND c.event_id=o.event_id AND c.recipient_id=u.id WHERE o.dedupe_key=? AND o.workspace_id=? AND o.event_id=? AND o.recipient_id=? AND o.occurrence_id=? AND o.kind=? AND o.locale=? AND o.lease_generation=? AND o.attempts=? AND o.state='LEASED' AND o.lease_until>UTC_TIMESTAMP(6)+INTERVAL 50 SECOND AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.state='ACTIVE' AND m.role='OWNER' AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') AND c.enabled=1 AND c.email_digest=UNHEX(SHA2(u.email_key,256)) AND c.verified_at=u.email_verified_at AND o.created_at>c.enabled_at LIMIT 1",[hex2bin($intent['key']),...$scope,$recipient,$occurrence,$intent['kind'],$intent['locale'],$lease['generation'],$lease['attempt']])->fetchColumn();
+            $suppression=$this->mailSuppression?" AND NOT EXISTS (SELECT 1 FROM organizer_mail_suppression b WHERE b.email_digest=UNHEX(SHA2(LOWER(CONVERT(u.email_key USING ascii)),256)) AND (b.blocked=1 OR b.changed_at>=o.created_at))":'';
+            $address=$this->statement("SELECT u.email_key FROM organizer_outbox o JOIN events e ON e.workspace_id=o.workspace_id AND e.id=o.event_id AND e.owner_user_id=o.recipient_id JOIN users u ON u.id=o.recipient_id JOIN memberships m ON m.workspace_id=o.workspace_id AND m.user_id=u.id JOIN organizer_notification_consent c ON c.workspace_id=o.workspace_id AND c.event_id=o.event_id AND c.recipient_id=u.id WHERE o.dedupe_key=? AND o.workspace_id=? AND o.event_id=? AND o.recipient_id=? AND o.occurrence_id=? AND o.kind=? AND o.locale=? AND o.lease_generation=? AND o.attempts=? AND o.state='LEASED' AND o.lease_until>UTC_TIMESTAMP(6)+INTERVAL 50 SECOND AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND m.state='ACTIVE' AND m.role='OWNER' AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') AND c.enabled=1 AND c.email_digest=UNHEX(SHA2(u.email_key,256)) AND c.verified_at=u.email_verified_at AND o.created_at>c.enabled_at$suppression LIMIT 1",[hex2bin($intent['key']),...$scope,$recipient,$occurrence,$intent['kind'],$intent['locale'],$lease['generation'],$lease['attempt']])->fetchColumn();
             if ($address===false) return null;
             if (!self::address($address)) throw new \RuntimeException('Invalid destination');
             return $address;

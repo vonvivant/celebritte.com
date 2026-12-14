@@ -33,7 +33,7 @@ try {
             'SELECT workspace_id,user_id,role,state FROM memberships LIMIT 0',
         ] as $sql) if ($pdo->query($sql)===false) throw new RuntimeException('Worker schema unavailable');
         $store=new QuotaLimitedOrganizerOutbox(new PdoOrganizerOutbox($pdo),new FileRateLimitStore($config->quotaDirectory()),$config->perMinute,$config->perQuarterHour);
-        $worker=new OrganizerOutboxWorker($store,new SuppressedOrganizerRecipient(new PdoOrganizerNotificationConsent($pdo),new PdoOrganizerMailSuppression($pdo)),$config->transport());
+        $worker=new OrganizerOutboxWorker($store,new SuppressedOrganizerRecipient(new PdoOrganizerNotificationConsent($pdo,true),new PdoOrganizerMailSuppression($pdo)),$config->transport());
         return $worker->run($config->batchLimit)+['quotaLimited'=>$store->limited()];
     });
     echo json_encode($result,JSON_THROW_ON_ERROR)."\n";

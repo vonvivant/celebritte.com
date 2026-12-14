@@ -41,7 +41,7 @@ try {
         $counts=['materialized'=>0,'enqueued'=>0,'claimed'=>0,'accepted'=>0,'transient_failure'=>0,'permanent_failure'=>0,'uncertain'=>0,'suppressed'=>0,'quarantined'=>0,'expiredPending'=>0,'obsoletePending'=>0,'quotaLimited'=>false];
         $scan=new PdoRememberScan($pdo,$merchant,'sandbox');
         $page=$scan->run(static function(string $w,string $e,bool $plan) use ($pdo,$config,$main,$merchant,$quota,$send,&$counts):bool {
-            $queue=new PdoRememberDelivery($pdo,$w,$e,$merchant,'sandbox',$main);
+            $queue=new PdoRememberDelivery($pdo,$w,$e,$merchant,'sandbox',$main,true);
             if ($plan) {
                 $m=(new PdoRememberMaterializer($pdo,$main))->materializeEvent($w,$e);$counts['materialized']+=$m['created'];
                 $counts['enqueued']+=$queue->enqueue();
