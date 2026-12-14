@@ -36,7 +36,7 @@ function rejects(callable $f):void{try{$f();throw new LogicException('Expected r
 $a='Owner+test@example.invalid';$digest=S::digest($a);$key=hex2bin($digest);
 ck($digest===hash('sha256',strtolower($a))&&S::digest(strtolower($a))===$digest);
 ck(S::digest('owner@example.invalid')!==$digest);
-foreach(["a@example.invalid\r\nBcc:other@example.invalid",' a@example.invalid','not-an-email',''] as $bad)rejects(fn()=>S::digest($bad));
+foreach(["a@example.invalid\r\nBcc:other@example.invalid",' a@example.invalid','not-an-email','"quoted"@example.invalid','a\\b@example.invalid',''] as $bad)rejects(fn()=>S::digest($bad));
 $none=[['SELECT reason,blocked,version'],false,[$key],0,false];
 $block=['reason'=>'operator','blocked'=>'1','version'=>'1'];$blocked=$none;$blocked[1]=$block;
 $released=$blocked;$released[1]=['reason'=>'operator','blocked'=>'0','version'=>'2'];

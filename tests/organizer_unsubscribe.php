@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['Identity/Credentials','Event/OwnerEvents','Event/OrganizerOutboxWorker','Event/PdoOrganizerMailSuppression','Event/PdoOrganizerUnsubscribe','Event/UnsubscribeLinkMailTransport','Security/AuthThrottle','Security/UnsubscribeThrottle','Http/GuestEventRouter','Http/OrganizerUnsubscribeLab'] as $file) require __DIR__.'/../src/'.$file.'.php';
+foreach (['Identity/Credentials','Event/OwnerEvents','Event/OrganizerOutboxWorker','Event/PdoOrganizerMailSuppression','Event/PdoOrganizerUnsubscribe','Event/UnsubscribeLinkMailTransport','Security/AuthThrottle','Security/UnsubscribeThrottle','Http/GuestEventRouter','Http/OrganizerUnsubscribeLab','Http/PublicationLabEntry'] as $file) require __DIR__.'/../src/'.$file.'.php';
 use Celebritte\Event\{PdoOrganizerUnsubscribe as U,PdoOrganizerMailSuppression as S,OrganizerUnsubscribeBackend,OrganizerUnsubscribeIssuer,OrganizerMailTransport,UnsubscribeLinkMailTransport};
 use Celebritte\Http\{OrganizerUnsubscribeLab as Lab,GuestEventResponse};
 use Celebritte\Security\{RateLimitStore,UnsubscribeThrottle};
@@ -86,4 +86,15 @@ $db=new UnsubscribePdo([$read]);$mail=new UnsubscribeMail();$wrapper=new Unsubsc
 ck($wrapper->send($address,'Reminder','Body')==='accepted'&&$db->queue===[]&&count($mail->calls)===1&&str_contains($mail->calls[0][2],Lab::link($t)));
 $backend->fail=true;$db=new UnsubscribePdo([]);$mail=new UnsubscribeMail();ck((new UnsubscribeLinkMailTransport($mail,$backend,new S($db)))->send($address,'Reminder','Body')==='transient_failure'&&$mail->calls===[]);$backend->fail=false;
 $blocked=$read;$blocked[1]=['reason'=>'unsubscribe','blocked'=>1,'version'=>'1'];$db=new UnsubscribePdo([$blocked]);$mail=new UnsubscribeMail();ck((new UnsubscribeLinkMailTransport($mail,$backend,new S($db)))->send($address,'Reminder','Body')==='suppressed'&&$mail->calls===[]);
+$pubFactory=static function(){throw new LogicException('Publication factory must not run');};
+$mount=function(bool $enabled,array $server,string $body,bool $configured)use($pubFactory,$quota,$factory):GuestEventResponse{
+    $stream=fopen('php://temp','w+b');fwrite($stream,$body);rewind($stream);
+    try{return \Celebritte\Http\PublicationLabEntry::dispatch($enabled,$server,$stream,1000,$pubFactory,null,$configured?$quota:null,$configured?$factory:null);}
+    finally{fclose($stream);}
+};
+$before=$calls;ck($mount(false,$base,'',true)->status===503&&$calls===$before);
+ck($mount(true,$base,'',false)->status===404&&$calls===$before);
+ck($mount(true,$base,'',true)->status===200&&$calls===$before);
+ck($mount(true,$post,$body,true)->status===200&&$calls===$before+1);
+ck($mount(true,array_replace($post,['REQUEST_URI'=>Lab::PATH.'?token='.$t]),$body,true)->status===404&&$calls===$before+1);
 echo "$n unsubscribe route, retention and transport checks passed\n";

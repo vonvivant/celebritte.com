@@ -12,7 +12,7 @@ final class PdoOrganizerMailSuppression
     }
     public static function digest(#[\SensitiveParameter] string $address):string
     {
-        if (strlen($address)>254||preg_match('/\A[\x21-\x7e]+\z/D',$address)!==1||filter_var($address,FILTER_VALIDATE_EMAIL)===false) throw new \InvalidArgumentException('Invalid mailbox');
+        if (strlen($address)>254||preg_match('/\A[\x21-\x7e]+\z/D',$address)!==1||str_contains($address,'"')||str_contains($address,'\\')||filter_var($address,FILTER_VALIDATE_EMAIL)===false) throw new \InvalidArgumentException('Invalid mailbox');
         // Match identity's ASCII case-insensitive email key; never remove dots or plus tags.
         return hash('sha256',strtolower($address));
     }

@@ -5,7 +5,7 @@ if (PHP_SAPI!=='cli') { http_response_code(404); exit(1); }
 ini_set('display_errors','0'); ini_set('zend.exception_ignore_args','1');
 if ($argc!==4 || ($argv[1]??'')!=='--disposable') { fwrite(STDERR,"Usage: organizer-db-lab.php --disposable DB_CONFIG WEB_ROOT\n"); exit(2); }
 use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab,MigrationPlan,PdoSchemaTopology,PdoSchemaColumns,PdoSchemaIntegrity,PdoSchemaSecurity};
-use Celebritte\Event\{PdoOrganizerBackend,PdoOrganizerReadStore,PdoOrganizerRsvpWriter,PdoOrganizerContentWriter,PdoOrganizerOutbox,PdoOrganizerNotificationConsent,PdoOwnerEvents};
+use Celebritte\Event\{PdoOrganizerBackend,PdoOrganizerReadStore,PdoOrganizerRsvpWriter,PdoOrganizerContentWriter,PdoOrganizerOutbox,PdoOrganizerNotificationConsent,PdoOwnerEvents,PdoOrganizerMailSuppression,PdoOrganizerUnsubscribe,SuppressedOrganizerRecipient};
 $stage='load'; $db=null; $lock=null; $held=false;
 function expect(bool $value): void { if (!$value) throw new RuntimeException('Lab assertion failed'); }
 function run(PDO $db,string $sql,array $params): void { $stmt=$db->prepare($sql); expect($stmt->execute($params) && $stmt->rowCount()===1); }
@@ -40,6 +40,17 @@ try {
     $moneyStatements=array_map('trim',explode(';',(string)preg_replace('/^--[^\r\n]*(?:\r?\n|$)/m','',$moneySql)));
     expect(array_pop($moneyStatements)==='' && count($moneyStatements)===1 && str_starts_with($moneyStatements[0],'CREATE TABLE organizer_money_goal_revisions ('));
     expect($db->exec($moneyStatements[0])!==false);
+    $stage='optional-mail-drafts';
+    foreach ([
+        ['024_organizer_mail_suppression.sql','e05b90bbaba9a6302c144fa9a8a830902966b84c','organizer_mail_suppression'],
+        ['025_organizer_mail_unsubscribe.sql','36c827c7515edd955fb0ddde21d5ee4d4cd51355','organizer_mail_unsubscribe_tokens'],
+    ] as [$name,$hash,$table]) {
+        $draft=file_get_contents($root.'/database/drafts/'.$name);
+        expect(is_string($draft)&&sha1('blob '.strlen($draft)."\0".$draft)===$hash);
+        $parts=array_map('trim',explode(';',(string)preg_replace('/^--[^\r\n]*(?:\r?\n|$)/m','',$draft)));
+        expect(array_pop($parts)===''&&count($parts)===1&&str_starts_with($parts[0],'CREATE TABLE '.$table.' ('));
+        expect($db->exec($parts[0])!==false);
+    }
     $stage='fixtures'; $accounts=[];
     foreach (['a','b'] as $name) {
         [$u,$w,$e]=[random_bytes(16),random_bytes(16),random_bytes(16)]; $digest=random_bytes(32);
@@ -52,7 +63,7 @@ try {
     }
     $stage='second-connection'; $second=$config->connect();
     expect($db->query('SELECT CONNECTION_ID()')->fetchColumn()!==$second->query('SELECT CONNECTION_ID()')->fetchColumn());
-    $backend=static fn(PDO $p)=>new PdoOrganizerBackend(new PdoOrganizerReadStore($p,true,true),new PdoOrganizerRsvpWriter($p),new PdoOrganizerContentWriter($p,true,true));
+    $backend=static fn(PDO $p)=>new PdoOrganizerBackend(new PdoOrganizerReadStore($p,true,true,false,false,false,false,true),new PdoOrganizerRsvpWriter($p),new PdoOrganizerContentWriter($p,true,true));
     $a=$backend($db); $b=$backend($second); $scope=$accounts['a']; $other=$accounts['b'];
     $i=bin2hex(random_bytes(16)); $s=bin2hex(random_bytes(16)); $g=bin2hex(random_bytes(16));
     $stage='event-management';
@@ -98,7 +109,7 @@ try {
     // Synthetic acceptance only: no SMTP provider is contacted.
     expect($out->complete($lease['key'],$lease['generation'],$lease['attempt'],'accepted'));
     expect(!$out2->complete($lease['key'],$lease['generation'],$lease['attempt'],'accepted'));
-    $stage='consent'; $resolver=new PdoOrganizerNotificationConsent($second);
+    $stage='consent'; $resolver=new PdoOrganizerNotificationConsent($second,true);
     expect($a->dashboard(...$scope)['notifications']===['enabled'=>false,'version'=>'0']);
     expect($b->editContent($other[0],$scope[1],$scope[2],$scope[2],'notifications','create',0,['enabled'=>true])==='DENIED');
     expect($a->rsvp(...[...$scope,$i,2,'declined',0])==='UPDATED');
@@ -121,6 +132,39 @@ try {
     run($db,'UPDATE users SET email_verified_at=UTC_TIMESTAMP(6) WHERE id=?',[hex2bin($changed['recipientId'])]);
     expect($resolver->resolve($changed)===null && $a->dashboard(...$scope)['notifications']===['enabled'=>false,'version'=>'3']);
     expect($out->complete($changed['key'],$changed['generation'],$changed['attempt'],'suppressed'));
+    $stage='optional-mail-suppression';
+    expect($a->editContent(...[...$scope,$scope[2],'notifications','update',3,['enabled'=>true]])==='UPDATED');
+    usleep(2000);
+    expect($a->rsvp(...[...$scope,$i,5,'declined',0])==='UPDATED');
+    $lease=$out->claim(); expect($lease!==null);
+    $address=$resolver->resolve($lease);expect(is_string($address)&&str_ends_with($address,'@example.invalid'));
+    $mailKey=PdoOrganizerMailSuppression::digest($address);
+    $suppression=new PdoOrganizerMailSuppression($db);
+    $secondSuppression=new PdoOrganizerMailSuppression($second);
+    $wrapped=new SuppressedOrganizerRecipient($resolver,$secondSuppression);
+    expect($wrapped->resolve($lease)===$address&&$a->dashboard(...$scope)['mailSuppressed']===false);
+    expect($suppression->block($mailKey,'operator')==='BLOCKED');
+    expect($resolver->resolve($lease)===null&&$wrapped->resolve($lease)===null&&$b->dashboard(...$scope)['mailSuppressed']===true);
+    expect($b->dashboard(...$other)['mailSuppressed']===false);
+    expect($secondSuppression->release($mailKey,1)==='RELEASED');
+    expect($resolver->resolve($lease)===null&&$a->dashboard(...$scope)['mailSuppressed']===false);
+    expect($out->complete($lease['key'],$lease['generation'],$lease['attempt'],'suppressed'));
+    usleep(2000);
+    expect($a->rsvp(...[...$scope,$i,6,'confirmed',1])==='UPDATED');
+    $fresh=$out->claim();expect($fresh!==null&&$wrapped->resolve($fresh)===$address);
+    $stage='external-unsubscribe';
+    $issuer=new PdoOrganizerUnsubscribe($db);$receiver=new PdoOrganizerUnsubscribe($second);
+    $token=$issuer->issue($address);
+    $receiver->unsubscribe(bin2hex(random_bytes(32)));expect($wrapped->resolve($fresh)===$address);
+    $receiver->unsubscribe($token);$receiver->unsubscribe($token);
+    expect($suppression->status($mailKey)===['reason'=>'unsubscribe','blocked'=>true,'version'=>'3']);
+    expect($secondSuppression->release($mailKey,3)==='DENIED');
+    expect($resolver->resolve($fresh)===null&&$a->dashboard(...$scope)['mailSuppressed']===true);
+    expect($out->complete($fresh['key'],$fresh['generation'],$fresh['attempt'],'suppressed'));
+    $expired=bin2hex(random_bytes(32));$otherKey=PdoOrganizerMailSuppression::digest('unused@example.invalid');
+    run($db,'INSERT INTO organizer_mail_unsubscribe_tokens (token_digest,email_digest,issued_at,expires_at) VALUES (?,?,UTC_TIMESTAMP(6)-INTERVAL 2 DAY,UTC_TIMESTAMP(6)-INTERVAL 1 DAY)',[\Celebritte\Identity\Credentials::tokenDigest($expired),hex2bin($otherKey)]);
+    $receiver->unsubscribe($expired);expect($suppression->status($otherKey)['blocked']===false);
+    expect($issuer->purgeExpired()===1);unset($address,$mailKey,$token,$expired);
     $stage='money-goals';
     $money=['currency'=>'ARS','fundTarget'=>100000,'fundDeclared'=>25000,'cardUnit'=>2000,'cardQuantity'=>100,'cardDeclared'=>210000,'cardBasis'=>'family'];
     expect($a->dashboard(...$scope)['moneyGoals']['version']==='0');
