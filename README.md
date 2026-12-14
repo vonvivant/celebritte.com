@@ -2,9 +2,13 @@
 
 **Versión 0.62.0 — 2026-12-14. Desarrollo parcial. Producción NO-GO.**
 
+## Fecha principal compartida y supresión de invitaciones — laboratorio
+
+Selección explícita de una revisión horaria privada bajo política/revisión publicada, exportación ICS pública/privada autorizada y enlaces de calendario confirmados por invitado. 027 borrador, montaje opcional desactivado por defecto. El correo de invitación requiere 024 y supresión fresca; no prueba consentimiento ni SMTP. Ver [contrato](docs/89-calendario-publicado.md).
+
 ## Entrega de invitaciones y calendario — laboratorio
 
-Entrega manual por enlace de fragmento con canje POST explícito y opción de código separado; reloj final para emisión/canje; acciones Google Calendar/Outlook/Microsoft 365 sobre agenda compartida y descarga ICS. Envío único de invitación privada por correo opcional: propietario, CSRF propio, consentimiento declarado, doble autorización, reserva persistente y fencing, cuotas específicas, historial sin dirección/bearer y sin retry automático. 026 sólo borrador; SMTP, SQL y montaje reales pendientes. No adjunta tarjetas ni publica el horario principal privado. NO-GO. Ver [contrato](docs/88-entrega-invitaciones.md).
+Entrega manual por enlace de fragmento con canje POST explícito y opción de código separado; reloj final para emisión/canje; acciones Google Calendar/Outlook/Microsoft 365 sobre agenda compartida y descarga ICS. Envío único de invitación privada por correo opcional: propietario, CSRF propio, consentimiento declarado, doble autorización, reserva persistente y fencing, cuotas específicas, historial sin dirección/bearer y sin retry automático. 026 sólo borrador; SMTP, SQL y montaje reales pendientes. No adjunta tarjetas; la publicación explícita de fecha principal y supresión posterior se describen arriba. NO-GO. Ver [contrato](docs/88-entrega-invitaciones.md).
 
 ## Exportación artística y tarjeta privada — laboratorio
 

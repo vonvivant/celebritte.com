@@ -237,3 +237,7 @@ No asumir Chromium ni proc_open disponibles en plan compartido. Antes de inyecta
 ## Correo de invitación (no habilitado)
 
 La inyección de transporte dedicado es opcional, no reutilizar automáticamente SMTP de recordatorios. Verificar 026, cuenta/egress dedicado, TLS y timeout <=45 s, FPM/proxy, cuota compartida, no log de cuerpo/credencial, consentimiento, supresión de destinatarios y recuperación de reservas inciertas sin reenvío. No afirmar entrega real hasta aceptación. [88](88-entrega-invitaciones.md).
+
+## Requisitos adicionales de laboratorio
+
+Mantener desactivados el montaje del calendario principal y el correo hasta aceptar 027 y 024/026 respectivamente. No ejecutar borradores en vivo. Confirmar PHP 8.5, PDO nativo, DB UTC, grants mínimos, límites de ejecución y SMTP de prueba antes de habilitar; el índice público permanece bloqueado. [89](89-calendario-publicado.md).

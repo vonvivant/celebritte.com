@@ -227,3 +227,7 @@ El exportador de laboratorio admite cinco hojas públicas y dos privadas digital
 ## Entrega y agenda de invitados
 
 El anfitrión puede copiar enlace/código o enviar una vez por correo opcional de laboratorio. El correo no adjunta tarjetas ni incluye botones de calendario; sólo enlace fijo y código separado. Desde agenda compartida el invitado puede elegir Google Calendar, Outlook.com, Microsoft 365 con confirmación de transferencia de título/horario, o descargar ICS para Apple/otros. No se publica fecha principal privada ni se sincroniza calendario. [88](88-entrega-invitaciones.md).
+
+## Fecha principal compartida
+
+Además de la agenda y de la copia privada del organizador, el propietario puede seleccionar explícitamente su horario principal para invitados y retirarlo. ICS separado con UID estable, SEQUENCE y CLASS, sin dirección, notas ni enlace privado; Google/Outlook/Microsoft sólo tras confirmación y con título/horario. Apple Calendar mediante ICS. No es iTIP ni sincronización; falta aceptación en clientes y adjuntos por correo. [89](89-calendario-publicado.md).

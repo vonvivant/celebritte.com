@@ -236,3 +236,7 @@ Preflight de PHP 8.5.x incluye ahora libcurl >= 7.85.0 y las dos opciones *_PROT
 ## Borrador 026
 
 guest_invitation_mail_attempts, PK compuesta por ámbito/evento/grant, FK al evento y tombstone de intento sin FK al grant, índice de cuota temporal y CHECK de estado/tiempos. No guarda dirección ni token. Sólo database/drafts, blob fijado en ejercicio organizer-db-lab.php; no migración activa ni aplicación real. Verificar retención y borrado controlado, FKs, límites, locking y fencing con dos conexiones. [88](88-entrega-invitaciones.md).
+
+## Borrador 027
+
+`event_published_timing`: PK ámbito/evento, FK a evento, revisión Studio y revisión horaria; selección completa o tombstone sin referencias, contador monotónico hasta 2147483647 y último valor reservado a retirada. Requiere 018, revisión/publicación 008 y derechos aplicables. No forma parte de migraciones activas. La entrega de invitaciones exige además 024 junto a 026. Aceptar DDL, CHECK/FK, concurrencia y recuperación en MariaDB desechable antes de migrar. [89](89-calendario-publicado.md).

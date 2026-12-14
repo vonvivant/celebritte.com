@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.62.0 — 2026-12-14, calendario principal autorizado y supresión de invitaciones
+
+- Supresión global 024 obligatoria también para correo individual de invitación: última lectura independiente tras reserva y reautorización, sin motivo expuesto, sin handoff ante bloqueo/error o presupuesto agotado. No equivale a consentimiento verificable.
+- Fecha principal compartible explícitamente por propietario mediante selección CAS de revisión horaria inmutable, revisión publicada y versión de política. Lectura pública/privada autorizada, ICS con UID estable/SEQUENCE y acciones Google/Outlook/Microsoft con confirmación. Cambios privados no se publican automáticamente; retirada conserva secuencia. 027 borrador, feature flag desactivado por defecto.
+- Evidencia focalizada: 2104 checks V8 con DOM/API/URL/base64 simulados (1072 invitado, 945 arte, 27 enlace privado, 10 correo, 30 detalles, 20 nuevo UI); 29 PHP de envío con store/transporte/política dobles y puerto reducido, 32 ICS con dependencias reales, 17 persistencia con PDO simulado y dos validadores de billing reducidos. Fuentes/suites PHP seleccionadas cotejadas por SHA. Total 2182 checks de esta intervención, incluye regresiones; no SQL, SMTP, proveedores, recorrido HTTP completo ni PHP 8.5. Rutas y casos de integración versionados pero no ejecutados integralmente.
+- 61 DT abiertas, 50 bases/150 variantes/0 aprobación comercial; índice público y migraciones activas intactos. NO-GO. Pendientes ejecutables y auditoría exhaustiva no agotados.
+
+Ver [89](docs/89-calendario-publicado.md).
+
 ## v0.62.0 — 2026-12-14, entrega de invitaciones y calendario
 
 - Enlace manual de un solo canje, limpieza de fragmento y POST explícito; código separado disponible.

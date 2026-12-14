@@ -437,3 +437,7 @@ F2/F3: hojas y rutas de descarga de laboratorio implementadas; no activar adapta
 ## Dependencias — invitación y calendario
 
 F3/F5: entrega manual, correo único y agenda con proveedores implementados en laboratorio. Antes de activar: 026 en MariaDB desechable, concurrencia, autorización/CSRF, cuotas/retención, SMTP seguro y aceptación de navegador. Después integrar publicación explícita de fecha principal y correo con calendario/adjuntos autorizados; preservar requisitos comerciales y 50 diseños aprobados. [88](88-entrega-invitaciones.md).
+
+## Actualización — calendario principal
+
+Implementación de laboratorio de selección/retirada y exportación de fecha principal, supresión obligatoria de invitaciones. Dependencias siguientes: 018/024/026/027 y billing/revisión aceptados en MariaDB, montaje opt-in, clientes de calendario reales, consentimiento verificable y aceptación SMTP; adjuntos y entrega múltiple no implementados. No cambia los gates de arte ni expansión. [89](89-calendario-publicado.md).

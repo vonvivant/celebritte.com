@@ -294,3 +294,7 @@ Doble autorización, identidad y hash del documento; descargas privadas por capa
 ## Entrega única y transferencia de calendario
 
 La capacidad manual en fragmento es opcional y puede quedar en servicios de mensajería; no usar query, OG, QR ni analítica. El cliente elimina fragmento y exige POST explícito. El correo separado exige propietario y grant pendiente, CSRF, consentimiento declarado, presupuesto, reserva antes de red y segunda autorización. No se almacenan dirección/cuerpo/bearer; no se reintenta ni borra reserva ambigua. Proveedor recibe secretos, falta aceptación de supresión, antiabuso, retención y operación. Calendario sólo transfiere título/horario autorizado por acción expresa. [88](88-entrega-invitaciones.md).
+
+## Nuevas fronteras: horario publicado y supresión
+
+Amenazas: filtrar fecha privada al publicar, actualizar sin consentimiento mediante una edición posterior, IDOR del ICS, inyección de líneas iCalendar, replay de CAS y correo a destinatario bloqueado. Controles: selección por versión de política/revisión/fecha, lectura autorizada de snapshot, escape/folding, contador monotónico, confirmación explícita y consulta fresca 024 antes de transporte. El bloqueo concurrente posterior a la última lectura y copias importadas no son revocables; falta aceptación real. [89](89-calendario-publicado.md).

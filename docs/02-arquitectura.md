@@ -339,3 +339,7 @@ Ver [87](87-exportacion-arte-y-tarjeta-privada.md).
 ## Entrega de invitación
 
 GuestInvitationDelivery orquesta una reserva irreversible por grant, segunda autorización y cierre fenced; PdoGuestInvitationDelivery encapsula SQL 026 y no mantiene transacción durante SMTP. Puerto OrganizerMailTransport inyectado sólo para laboratorio. OwnerPublicationRouter tiene acción y cuota de correo separadas y proyección de historial sin secretos. El renderer de invitado comparte código de agenda y lectura de fragmento sin mutaciones automáticas. [88](88-entrega-invitaciones.md).
+
+## Selección de calendario publicado
+
+`PdoPublishedTiming` separa la fecha privada append-only 018 de la selección 027, vinculada al snapshot de publicación. `PdoPublishedEventReader` incorpora únicamente la selección compatible y autorizada; `PublishedEventCalendar` genera ICS y proyección de cuatro campos. Bootstrap opt-in independiente. `InvitationRecipientPolicy` es puerto obligatorio del servicio de entrega y `PdoInvitationRecipientPolicy` reutiliza 024 sin acoplar destinatarios al worker del organizador. [89](89-calendario-publicado.md).

@@ -376,3 +376,7 @@ Ver [87](87-exportacion-arte-y-tarjeta-privada.md).
 ## Entrega explícita de invitación
 
 PdoGuestAccess reconsulta propietario y reloj tras locks en emisión/canje; vencimiento exclusivo. El enlace manual de fragmento se limpia sin canje automático. Ruta /deliver de propietario opcional exige grant exacto no consumido, reserva, cuota y segunda autorización; nunca concede acceso nuevo ni sustituye Policy. No incluir credencial en correo como query/fragmento, sólo código separado. [88](88-entrega-invitaciones.md).
+
+## Horario principal publicado — opt-in separado
+
+La publicación del Studio no publica 018 automáticamente. La selección 027 exige política, revisión publicada, revisión horaria actual y versión de selección exactas. La selección queda obsoleta si cambia política/revisión; editar el horario privado no modifica el compartido. Retirar conserva secuencia y puede efectuarse sin derecho activo con sesión propietaria vigente. Las lecturas públicas y privadas preservan las condiciones de autorización del evento. No se cambia policy_version por seleccionar horario; la revocación de fecha no revoca el resto del evento. [89](89-calendario-publicado.md).

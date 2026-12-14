@@ -219,3 +219,7 @@ Ver [87](87-exportacion-arte-y-tarjeta-privada.md).
 Las descargas de invitados exigen opt-in de PrivateArtworkExporter, no el adaptador público. La sesión/grant se comprueba antes y después de generar, se compara revisión y política, sin fallback. No se expone bearer en PDF ni raster. Las copias descargadas no se revocan; sólo el acceso posterior. QA concurrente real pendiente.
 
 La emisión/canje vuelve a consultar reloj DB después de locks y la emisión revalida sesión de propietario. Enlace opcional #access se limpia y requiere POST humano; código separado preferido en canal no confiable. El correo opcional usa CSRF dedicado y grant exacto pendiente antes y después de la reserva. [88](88-entrega-invitaciones.md).
+
+## Autorización de calendario principal
+
+GET/POST de propietario usa sesión activa, cuota y CSRF específico para mutación; los IDs del body no otorgan acceso. Exportación privada requiere concesión válida en el mismo snapshot que selección y revisión, no acepta código de invitación en URL. Exportación pública resuelve slug y estado público, no usa una cookie como bypass. [89](89-calendario-publicado.md).

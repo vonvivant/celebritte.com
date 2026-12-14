@@ -40,3 +40,7 @@ Pendientes: migraciones reales y carreras, autorización final de entrega y canc
 ## Evolución del contrato de entrega
 
 El ledger 021 sigue sin autorizar SMTP por sí mismo. Se incorpora 022 con cola separada y verificación temporal de ancla; 023 cursor durable de barrido. La planificación puede registrar ocurrencias que posteriormente se suprimen por regla, consentimiento, publicación, derecho o ancla obsoletos. No se habilita correo real ni cron. Ver [84](84-remember-entrega.md).
+
+## Separación de la fecha compartida
+
+018 conserva la fecha privada de planificación. 027 selecciona explícitamente una revisión inmutable para invitados; no cambia anclas Remember ni la fecha decorativa. Editar o limpiar 018 no sustituye ni retira una selección previa: el propietario debe hacerlo explícitamente en el panel de publicación. [89](89-calendario-publicado.md).

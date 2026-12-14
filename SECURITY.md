@@ -330,3 +330,7 @@ Opt-in independiente, cuota previa a snapshot y segunda autorización tras rende
 ## Entrega de invitación y calendario — 2026-12-14
 
 El fragmento opcional contiene una capacidad y sólo se copia bajo acción explícita; preferir código separado en canal no confiable. Limpiar antes de fetch, nunca canjear al abrir. Correo: POST de propietario con CSRF específico, dirección y bearer sensibles, reserva durable y doble autorización; no reintentar resultado incierto. No guardar contenido ni dirección en ledger; proveedor sí los recibe. Cuota dedicada, revisión antispam/retención/supresión y TLS/SQL/FPM reales pendientes. Calendario de actividad sólo por confirmación explícita, sin bearer. [88](docs/88-entrega-invitaciones.md).
+
+## Calendario principal y supresión de invitaciones — 2026-12-14
+
+El correo individual requiere una consulta independiente de supresión global tras la reserva y reautorización; ausencia de bloqueo no acredita consentimiento. Bloqueo, error y exceso de presupuesto impiden SMTP. La fecha principal sólo es visible por selección explícita con CAS de política, revisión y secuencia, bajo lectura autorizada; no se divulga la edición privada más reciente. ICS sin bearer ni URL privada, copias no revocables. Resta aceptación SQL/HTTP, privacidad, abuso y proveedor. [89](docs/89-calendario-publicado.md).
