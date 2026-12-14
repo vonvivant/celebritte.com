@@ -266,3 +266,7 @@ Tarjetas y QR se generan desde el lector público y nunca desde un borrador o un
 ## Incremento — publicación y Remember
 
 Reloj final de DB estricto en lectores de publicación/detalles/sitemap, con fallo cerrado al vencer o retroceder. La decisión permanece en el snapshot de lectura: falta prueba de concurrencia real, no prometer revocación instantánea. Índice fijo sin consulta de ocupación, cuota independiente para sitemap y límite de trabajo por partición. Remember preview sólo devuelve fechas derivadas de solicitud estricta y cronograma autorizado; sesión/CSRF/origen/cuota obligatorios y no-store. Ante denegación la UI elimina proyecciones privadas. El emisor verifica cabeceras únicas y tipo/nombre de descarga.
+
+## Incremento — fecha y Remember
+
+Ámbito y propietario revalidados bajo transacción, CAS de revisiones, CSRF de contenido, rechazo de campos extra y anclas ajenas, hash de correo verificado con consentimiento específico y versión. Nunca heredar autorización de otra categoría. La materialización no otorga permiso de entrega; futuras bajas, supresión, cancelación y revalidación antes de SMTP requieren pruebas reales. La última revisión de fecha/regla y último paso de consentimiento se reservan para revocar/limpiar. Ver [83](83-remember-persistencia.md).

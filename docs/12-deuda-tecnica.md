@@ -865,3 +865,7 @@ DT-012/040: PdoPublishedRevision unifica lectura y validación de revisión de m
 ## Incremento — sitemap segmentado, expiración, adjuntos y Remember
 
 DT-012/040: índice de 256 particiones y router XML con cuota; queda aceptación SQL/escala/EXPLAIN, saturación adicional, SSR/CMS y montaje. DT-005/006: reloj final para vencimiento de derecho/grant, pendiente concurrencia SQL/HTTP. DT-057/042: corrección de emisor CSV/ICS con prueba SAPI focalizada; falta flujo completo autenticado con MariaDB. DT-015: cálculo y previsualización Remember por evento; falta fecha principal, persistencia, destinatarios/consentimiento, dedupe/outbox y worker/SMTP. DT-017: 1517 comprobaciones focalizadas aprobadas, no runner integral. Los 61 identificadores continúan abiertos; no se aplican migraciones.
+
+## Incremento — fecha y Remember persistente
+
+DT-011: fecha/zonas, reglas versionadas, consentimiento propio del dueño y dedupe materializado implementados en laboratorio; faltan revalidación/cancelación de entrega, destinatarios invitados y baja/supresión, leases/retry, cron y SMTP real. DT-042/059: fecha principal estructurada e ICS privado implementados, no publicación ni sincronización; importación real y concurrencia pendientes. DT-057/058: panel y consentimiento separados, sin entrega comercial. DT-017: 433 checks focalizados (incluyen regresiones); falta PHP 8.5, runner integral y navegador. DT-004: DDL 018–021 sin aplicar, falta motor real y pruebas FK/A-B. No se cierra ningún ID: 61 abiertos. Ver [83](83-remember-persistencia.md).

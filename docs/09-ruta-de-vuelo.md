@@ -404,3 +404,7 @@ F3 conecta en laboratorio tarjetas/QR públicos y agenda ICS autorizada de invit
 ## Actualización de dependencias de F4/F5
 
 Segmentación sitemap, verificación final de expiración, corrección de adjuntos del organizador y previsualización Remember están implementadas en laboratorio. Siguiente cadena Remember: fecha principal estructurada y zona → reglas durables versionadas → audiencia/consentimiento y contactos autorizados → materialización de ocurrencias y dedupe transaccional → worker con reautorización, cancelación y SMTP → pruebas reales. Para SEO, validar rangos y planes SQL, saturación de partición, montaje y robots/crawlers. Ningún gate se declara cerrado por pruebas aisladas.
+
+## Actualización F3/F5 — fecha y Remember
+
+Fecha principal privada, reglas versionadas, consentimiento específico de propietario y materialización de laboratorio implementados en código; 018–021 pendientes de aceptación SQL. Siguiente dependencia: resolver elegibilidad de entrega de una ocurrencia contra estado actual, definir cancelación y retención, integrar outbox/leases/SMTP con reintentos seguros y baja, luego scheduler limitado y aceptación real. Los invitados requieren un consentimiento y destinatarios propios. Ningún gate se cierra.

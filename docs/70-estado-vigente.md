@@ -2,7 +2,13 @@
 
 **2026-12-13 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
-## Última intervención — segmentación SEO, reloj final, adjuntos y Remember
+## Última intervención — fecha principal y Remember persistente
+
+- Fecha principal privada con inicio/fin UTC canónicos y zona IANA explícita (2000–2100), revisiones y borrado lógico. Remember admite ancla de evento o actividad, reglas persistentes versionadas y eliminación irreversible del ID. Consentimiento independiente vinculado al propietario activo y correo verificado; no recibe direcciones del cliente. Materialización manual de ocurrencias debidas en ventana de 900 s, con identidad estable por regla/ordinal, transacción y dedupe. Exportación privada de fecha principal ICS con UID separado y SEQUENCE de fecha. Cuatro borradores SQL 018–021 sin aplicar; flags de laboratorio independientes y desactivados por defecto. No se conecta la materialización al outbox de entrega, no se programa cron ni se envía correo.
+- PHP CLI 8.4.24 E_ALL: 63 fecha principal/almacén, 58 reglas/almacén, 31 ICS principal, 31 preview HTTP, 47 mutaciones HTTP y consentimiento, 76 planificador, 35 materialización, 27 consentimiento/almacén (368 comprobaciones). Python/servidor PHP loopback: 65 checks de emisión de adjuntos sintéticos; total 433, incluidas regresiones. Fuentes de dominio, stores y suites cotejadas por SHA de blob; harness HTTP reducido con interfaces y dobles PDO/backend/cuota, secciones de route/preview, parsers y values cotejadas por longitud/FNV sin comentarios y whitespace; descriptor y emisor cotejados exactos. JavaScript completo de organizer.html compilado en V8, sin prueba de navegador integral. No se ejecuta runner completo ni SQL real, PHP 8.5, proveedores, cron, SMTP, clientes de calendario o hosting.
+- Los 61 DT siguen abiertos; 50 pilotos/0 aprobados comercialmente. Los pendientes ejecutables no están agotados. Producción NO-GO, índice 503 y migraciones activas sin cambios. Contrato [83](83-remember-persistencia.md).
+
+## Intervención anterior — segmentación SEO, reloj final, adjuntos y Remember
 
 - Índice fijo de 256 particiones y router XML con cuota separada, sin montaje. 500 candidatos/32 MiB por shard, fail-closed. Conserva render acotado anterior. No certifica volumen real.
 - Reloj final DB en lector público por ID/slug, detalles invitado JSON/ICS y sitemap. Rechazo al vencer o retroceder; concurrencia real pendiente.

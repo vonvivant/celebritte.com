@@ -17,3 +17,7 @@ Años 2000–2100 para conversión local, fechas gregorianas, precisión de segu
 30 aserciones V8 con Intl real: Argentina, UTC, Nepal, extremos de zona, DST gaps/folds, Lord Howe, orden de intervalo, formatos, zonas inválidas y roundtrip. JavaScript completo compilado. Regresión HTTP/browser ampliada, no ejecutada. Aceptación PHP 8.5/MariaDB y navegadores objetivo pendiente.
 
 `python3 tests/organizer_timezone.py` y `python3 tests/organizer_http.py` en el runner integral. DT-059/042 siguen abiertos: persistencia de zona/fecha de evento, cambios de reglas, flujo de invitados, compatibilidad de calendario y aceptación real.
+
+## Fecha principal estructurada: contrato separado
+
+El editor de fecha principal utiliza el conversor local para UTC, pero conserva también la zona IANA explícita en el borrador 018. Las actividades conservan su contrato anterior, sin nueva zona persistente. Guardar/limpiar fecha exige CAS y no modifica el diseño publicado. Ver [83](83-remember-persistencia.md).

@@ -2,9 +2,13 @@
 
 **Versión 0.62.0 — 2026-12-13. Desarrollo parcial. Producción NO-GO.**
 
+## Fecha principal y Remember persistente de laboratorio
+
+Fecha principal privada con inicio/fin UTC canónicos y zona IANA explícita (2000–2100), revisiones y borrado lógico. Remember admite ancla de evento o actividad, reglas persistentes versionadas y eliminación irreversible del ID. Consentimiento independiente vinculado al propietario activo y correo verificado; no recibe direcciones del cliente. Materialización manual de ocurrencias debidas en ventana de 900 s, con identidad estable por regla/ordinal, transacción y dedupe. Exportación privada de fecha principal ICS con UID separado y SEQUENCE de fecha. Cuatro borradores SQL 018–021 sin aplicar; flags de laboratorio independientes y desactivados por defecto. No se conecta la materialización al outbox de entrega, no se programa cron ni se envía correo. Ver [contrato](docs/83-remember-persistencia.md), [QA](docs/10-qa-operaciones.md) y [estado vigente](docs/70-estado-vigente.md).
+
 ## Sitemap segmentado y Remember
 
-El sitemap dispone de un índice fijo de 256 particiones por prefijo binario del ID de evento, con límites por partición (500 candidatos y 32 MiB de revisiones), cuota independiente y router XML de habilitación explícita. No se monta en el índice público. Los lectores públicos y de invitados vuelven a verificar el reloj de DB al final de la lectura. El panel privado ofrece previsualización Remember habilitable por configuración de laboratorio, con recurrencias y fechas relativas a actividades existentes; no guarda reglas ni entrega correos. El emisor del organizador acepta los tres attachments autorizados (ICS y dos CSV). Ver [estado vigente](docs/70-estado-vigente.md) y [Remember](docs/82-remember-preview.md).
+El sitemap dispone de un índice fijo de 256 particiones por prefijo binario del ID de evento, con límites por partición (500 candidatos y 32 MiB de revisiones), cuota independiente y router XML de habilitación explícita. No se monta en el índice público. Los lectores públicos y de invitados vuelven a verificar el reloj de DB al final de la lectura. El panel privado ofrece previsualización Remember habilitable por configuración de laboratorio, con recurrencias y fechas relativas a actividades existentes; la previsualización no guarda reglas ni entrega correos; las reglas se guardan en rutas separadas de laboratorio. El emisor admite dos ICS privados y dos CSV autorizados. Ver [estado vigente](docs/70-estado-vigente.md) y [Remember](docs/82-remember-preview.md).
 
 ## Tarjetas, cronograma de invitados y publicación de laboratorio
 

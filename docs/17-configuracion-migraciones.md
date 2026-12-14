@@ -220,3 +220,7 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 ## Capacidad de cURL
 
 Preflight de PHP 8.5.x incluye ahora libcurl >= 7.85.0 y las dos opciones *_PROTOCOLS_STR necesarias para OIDC y MP. No sustituye validación de configuración privada, CA, DNS, TLS ni conexión real. No cambia DDL ni se aplica ninguna migración.
+
+## Borradores 018–021
+
+018 fecha principal privada, 019 revisiones Remember, 020 consentimiento de propietario, 021 ledger de ocurrencias. Sólo database/drafts, no se añaden al inventario activo ni se aplican. 021 requiere 001, 019 y 020; 018 para ancla de fecha principal, 002 para actividades. CLI materializador requiere configuración privada, PHP 8.5 y MariaDB de nombre celebritte_lab_*; no automatizar ni usar en producción. Ver [83](83-remember-persistencia.md).

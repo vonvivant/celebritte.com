@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.62.0 — 2026-12-13, fecha principal y planificación persistente de Remember
+
+- Fecha privada estructurada, edición/limpieza versionada y ancla Remember; ICS privado de evento separado del cronograma.
+- Reglas privadas CRUD, validación estricta, tombstones y límite de revisiones. Consentimiento específico de correo del propietario, opt-out independiente.
+- Ledger de ocurrencias y CLI explícita de un evento, ventana 15 min, dedupe estable sin reenvío. SQL 018–021 sólo borradores. Sin worker de entrega ni cambios al índice público.
+- 433 comprobaciones focalizadas aprobadas, alcance y límites en docs/10. NO-GO.
+
 ## v0.62.0 — 2026-12-13, segmentación SEO, vencimiento final y Remember
 
 - Sitemap index fijo de 256 particiones y rutas XML exactas, cuota HMAC separada, Retry-After ante 429. Sin montaje ni activación comercial.

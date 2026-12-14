@@ -227,3 +227,7 @@ Se reemplaza la propuesta Endroid 6.x/GD por encoder PHP/zlib de alcance limitad
 ## Decisiones incrementales
 
 Índice SEO fijo por 256 rangos del primer byte de ID, sin cálculo de ocupación; presupuesto conservador por shard y fallo cerrado. Se conserva render original para clientes de laboratorio. Remember usa calendario gregoriano civil e IANA: fechas mensuales inexistentes y horas silenciosas se omiten, no se desplazan; hora repetida requiere política explícita; días son civiles y horas transcurridas. Preview no autoriza entrega; no se persisten reglas. Estas son decisiones de implementación conservadoras hasta revisión de UX/comercial.
+
+## Decisiones de planificación Remember — laboratorio
+
+Instantes UTC autoritativos con zona civil IANA, sin interpretar fechas decorativas. Reglas de planificación no contienen direcciones; consentimiento de propietario separado. Límites de revisión reservan último paso para eliminación/revocación. Ledger conserva identidad por ámbito/regla/ordinal aunque cambie versión o destinatario, sin backfill más allá de 15 min: evita rematerializar una ocurrencia, pero puede omitir avisos tras indisponibilidad. No confundir registro con entrega ni prometer exactamente una vez. Estas políticas conservadoras deben revisarse antes del lanzamiento. Ver [83](83-remember-persistencia.md).
