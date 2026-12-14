@@ -130,7 +130,8 @@ with tempfile.TemporaryDirectory() as directory:
                 pending.get_by_role('button',name='Eliminar invitación').click();page.get_by_role('button',name='Confirmar eliminación invitación').click()
                 page.get_by_text('Contenido guardado.',exact=True).wait_for();assert page.locator('#metrics strong').all_text_contents()==['3','2','0','1']
                 # Create/update/delete schedule and gift; moderate inbox through the same HTTP router.
-                new=page.locator('#schedule .content-form').last
+                new=page.locator('#schedule .content-form').filter(has=page.get_by_role('button',name='Crear actividad',exact=True))
+                assert new.count()==1  # The separate main-event timing editor is not an activity form.
                 new.get_by_label('Título actividad').fill('Cena')
                 new.get_by_text('Convertir horario local',exact=True).click()
                 new.get_by_label('Zona horaria IANA',exact=True).fill('America/Argentina/Buenos_Aires')
@@ -148,11 +149,11 @@ with tempfile.TemporaryDirectory() as directory:
                 new.get_by_role('button',name='Crear actividad').click()
                 page.get_by_text('Contenido guardado.',exact=True).wait_for()
                 assert len(json.loads((root/'content.json').read_text())['schedule'])==2
-                first=page.locator('#schedule .content-form').first
+                first=page.locator('#schedule .content-form').filter(has=page.get_by_role('button',name='Guardar actividad',exact=True)).first
                 first.get_by_label('Título actividad').fill('Bienvenida')
                 first.get_by_role('button',name='Guardar actividad').click();page.get_by_text('Contenido guardado.',exact=True).wait_for()
                 assert json.loads((root/'content.json').read_text())['schedule'][0]['title']=='Bienvenida'
-                first=page.locator('#schedule .content-form').first
+                first=page.locator('#schedule .content-form').filter(has=page.get_by_role('button',name='Guardar actividad',exact=True)).first
                 first.get_by_role('button',name='Eliminar actividad').click();first.get_by_role('button',name='Confirmar eliminación actividad').click()
                 page.get_by_text('Contenido guardado.',exact=True).wait_for()
                 assert len(json.loads((root/'content.json').read_text())['schedule'])==1
