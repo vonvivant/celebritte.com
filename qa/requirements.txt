@@ -1,0 +1,9 @@
+# QA-only Python dependencies; never install in webroot or runtime.
+playwright==1.57.0
+Pillow==12.3.0
+qrcode==8.2
+pyzbar==0.1.9
+pypdf==5.9.0
+greenlet==3.5.1
+pyee==13.0.1
+typing_extensions==4.16.0

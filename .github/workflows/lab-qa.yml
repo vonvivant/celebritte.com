@@ -1,0 +1,59 @@
+name: Celebritte laboratory QA
+on:
+  push:
+    branches: ['studio/group-snap-v062']
+    paths:
+      - 'src/**'
+      - 'studio/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'public/**'
+      - 'database/**'
+      - 'qa/**'
+      - '.github/workflows/lab-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: celebritte-lab-qa
+  cancel-in-progress: true
+jobs:
+  full-regression:
+    # No deployment, secrets, production database or provider credentials.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONOPTIMIZE: '0'
+      PHP_BIN: php
+      # Explicit isolated synthetic browser acceptance, never a production exporter setting.
+      CELEBRITTE_ISOLATED_QA_NO_SANDBOX: '1'
+    steps:
+      - name: Checkout immutable test input
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install PHP 8.5
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        with:
+          php-version: '8.5'
+          extensions: pdo_mysql, mbstring, intl, openssl, curl, fileinfo, sodium, zlib, ctype
+          coverage: none
+      - name: Install isolated QA dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libzbar0
+          python3 -m venv "$RUNNER_TEMP/celebritte-qa"
+          "$RUNNER_TEMP/celebritte-qa/bin/python" -m pip install --only-binary=:all: -r qa/requirements.txt
+          echo "$RUNNER_TEMP/celebritte-qa/bin" >> "$GITHUB_PATH"
+      - name: Install test browser
+        run: |
+          python -m playwright install --with-deps chromium
+          chromium_path=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          test -x "$chromium_path"
+          echo "CHROMIUM_PATH=$chromium_path" >> "$GITHUB_ENV"
+      - name: Run complete local regression
+        run: |
+          php --version
+          node --version
+          python3 --version
+          bash scripts/test-all.sh
