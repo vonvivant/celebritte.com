@@ -24,6 +24,7 @@ python3 tests/owner_publication_panel.py
 node scripts/build-guest-view.js
 node tests/guest_view.js
 node tests/guest_details_ui.js
+node tests/remember_history_ui.js
 node tests/studio_server_ui.js
 node tests/billing_panel_logic.js
 node tests/admin_panel_logic.js
