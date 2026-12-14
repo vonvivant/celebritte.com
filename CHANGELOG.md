@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.62.0 — 2026-12-14, formatos físicos y descargas autorizadas
+
+- Hojas artísticas 90×50 y 50×90 mm con QR nominal 20 mm y control geométrico; cinco presets CLI.
+- Descargas PDF/PNG/JPG de publicación pública, adaptador opcional de proceso aislado y segunda autorización con revisión/política/hash.
+- Dos hojas privadas digitales, seis descargas con opt-in independiente y grant fresco, aviso de copia no revocable e idioma ES/EN/PT negociado.
+- 945 + 1072 checks V8, 21 salidas reales de fixture reducido Chromium en dos ejecuciones, 23 checks PHP de proceso sintético, 28 de ruta pública y 38 de privada en harness reducido. Sin gates externos ni aceptación visual, NO-GO. Ver docs/87.
+
 ## v0.62.0 — 2026-12-14, exportación artística y vista privada de invitado
 
 - CLI offline de operador, PDF con enlace URI y raster de hoja artística, formatos digital vertical/cuadrado y postal; presupuesto, verificación de geometría y escritura sin sobrescribir.

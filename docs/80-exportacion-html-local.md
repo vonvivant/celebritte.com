@@ -46,4 +46,4 @@ El HTML local autónomo sigue siendo una copia privada sin QR, scripts ni enlace
 
 ## Exportador de operador distinto del HTML local
 
-scripts/artwork-export.py convierte una respuesta artística pública del release exacto a PDF, PNG o JPG sin red. No acepta el HTML descargado del Studio ni una tarjeta privada. Mantener el HTML del Studio como función independiente. Los PDF de laboratorio incluyen el enlace canónico; el raster digital requiere compartir el enlace por separado. [87](87-exportacion-arte-y-tarjeta-privada.md).
+scripts/artwork-export.py convierte una respuesta artística pública del release exacto a PDF, PNG o JPG sin red, y admite tarjeta privada digital sólo con --private-guest y proyección exacta. No acepta HTML descargado del Studio ni fuentes desconocidas. La opción no sustituye autorización; las rutas HTTP revalidan después del render. Mantener el HTML del Studio como función independiente. Los PDF de laboratorio incluyen el enlace canónico; el raster digital requiere compartir el enlace por separado. [87](87-exportacion-arte-y-tarjeta-privada.md).

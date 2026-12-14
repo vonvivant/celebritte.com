@@ -222,4 +222,4 @@ Dos representaciones artísticas públicas de laboratorio, /card/artwork y /card
 
 ## Incremento 2026-12-14
 
-El futuro exportador descrito en requisitos tiene ahora un CLI de operador de laboratorio para tres formatos y dos proporciones digitales web. El PDF comprueba un enlace URI real y una página; JPG/PNG no incorporan enlace clicable. La tarjeta privada de invitado sólo ofrece vista web con grant vigente y retorno al micrositio de invitados. La descarga en la interfaz, tarjetas artísticas físicas 90×50/50×90 y entrega autorizada siguen pendientes. [87](87-exportacion-arte-y-tarjeta-privada.md).
+El exportador de laboratorio admite cinco hojas públicas y dos privadas digitales; las compactas 90×50/50×90 usan QR nominal 20 mm. El PDF comprueba enlace URI y una página; JPG/PNG no son clicables. Descarga HTTP opcional y doble autorización, con advertencia de copia privada no revocable. Pendientes entrega por correo, aceptación real, montaje, fuentes, papel y escaneo. [87](87-exportacion-arte-y-tarjeta-privada.md).

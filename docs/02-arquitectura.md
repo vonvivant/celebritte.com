@@ -332,6 +332,6 @@ build-guest-view.js extrae una sola fuente de arte, CSS y validación de Studio;
 
 ## Continuación — salidas artísticas
 
-El renderer de release se reutiliza en dos hojas digitales públicas y en el exportador Python offline. El montaje privado usa una capacidad GuestArtworkBackend separada, PdoPublishedEventReader con grant y proyección mínima, y el mismo shell con modo guest. No se incorpora Chromium a PHP/Hostinger ni un endpoint que ejecute el CLI.
+El renderer de release se reutiliza en dos hojas digitales públicas y en el exportador Python offline. El montaje privado usa una capacidad GuestArtworkBackend separada, PdoPublishedEventReader con grant y proyección mínima, y el mismo shell con modo guest. El estado anterior era sólo offline. PublicationLabBootstrap admite ahora puertos ArtworkExporter y PrivateArtworkExporter separados, nulos por defecto; ProcessArtworkExporter delega a CLI por argumentos fijos y spool privado. Los routers revalidan después de renderizar sin confiar en el proceso como autoridad. El adaptador no está montado ni aceptado en Hostinger.
 
 Ver [87](87-exportacion-arte-y-tarjeta-privada.md).

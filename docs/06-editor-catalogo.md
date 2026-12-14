@@ -359,3 +359,5 @@ La tarjeta artística pública reutiliza geometría, overrides, copias, colores,
 El catálogo permanece en 50 bases y 150 combinaciones. Hojas públicas 9:16/1:1 comparten la geometría del renderer; CLI produce PDF/PNG/JPG de hojas nominales, no una nueva plantilla ni aprobación visual. Conservar revisión individual, fuente final y fidelidad entre Studio, web e impresión.
 
 Ver [87](87-exportacion-arte-y-tarjeta-privada.md).
+
+Las cinco hojas públicas y dos privadas digitales no son nuevas bases. El exportador comparte el renderer de release y rechaza contenido que desborda; las compactas requieren aprobación de legibilidad/QR y papel por separado. No se certifican fuentes, DPI físico ni apariencia por las pruebas sintéticas.

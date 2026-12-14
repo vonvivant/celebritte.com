@@ -369,6 +369,6 @@ PdoPublicationSnapshot::clock consulta UNIX_TIMESTAMP dentro de la transacción.
 
 ## Extensión 2026-12-14
 
-PublicEventRouter añade artwork-portrait y artwork-square, con el mismo contrato PUBLIC. La tarjeta de invitados privada se sirve desde /guest-event-lab/{workspace}/{event}/card/artwork con sesión de invitado, PRIVATE/INVITE_ONLY, grant y snapshot vigentes; el backend ordinario no se usa como fallback. El indicador privateArtwork de la lectura de invitado habilita el enlace, no una autorización reutilizable. CLI offline consume exclusivamente la representación pública; no otorga derecho de publicación.
+PublicEventRouter añade artwork-portrait y artwork-square, con el mismo contrato PUBLIC. La tarjeta de invitados privada se sirve desde /guest-event-lab/{workspace}/{event}/card/artwork con sesión de invitado, PRIVATE/INVITE_ONLY, grant y snapshot vigentes; el backend ordinario no se usa como fallback. El indicador privateArtwork de la lectura de invitado habilita el enlace, no una autorización reutilizable. CLI offline admite proyección pública por defecto y privada digital con opt-in explícito; no otorga derecho de publicación. Los endpoints opcionales requieren una segunda lectura autorizada tras render, comparan ámbito/evento/revisión/política/hash, rechazan revocación o cambios, sin fallback público en privado. El backend autorizado, no el proceso ni el ID de retorno, decide acceso. Queda pendiente la carrera posterior a la última lectura.
 
 Ver [87](87-exportacion-arte-y-tarjeta-privada.md).

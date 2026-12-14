@@ -322,3 +322,7 @@ La vista artística reutiliza únicamente el snapshot autorizado publicado PUBLI
 ## Exportación artística y tarjeta privada (2026-12-14)
 
 El CLI acepta una proyección pública guardada con shell exacto del release y reconstruye el renderer confiable sin red; esa comprobación no acredita autenticidad de datos ni vigencia de autorización. Uso exclusivo del operador con fuente recién autorizada, sin archivos privados ni publicación automática. Escritura acotada, atómica y sin sobrescribir. Vista privada requiere grant de invitado, no-store/noindex, sin bearer, QR o recursos remotos; no promete impedir copias ni revocación instantánea de una página ya abierta. Ver [87](docs/87-exportacion-arte-y-tarjeta-privada.md).
+
+## Descargas de arte público y privado — 2026-12-14
+
+Opt-in independiente, cuota previa a snapshot y segunda autorización tras render, comparación de revisión/política/ámbito/hash. Adjunto acotado sin caché; no bearer ni QR privado. El proceso utiliza spool y lock privados, args fijos, timeout y entorno limitado, nunca opt-out de sandbox. Verificar cgroup/descendientes, UID, padres/ACL, descriptores, límites y limpieza tras crash antes de montaje; no afirmar aislamiento de OS por el adaptador. Copia local no revocable, sin entrega automática. [87](docs/87-exportacion-arte-y-tarjeta-privada.md).

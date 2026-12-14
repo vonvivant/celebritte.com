@@ -215,3 +215,5 @@ ProfileSlug rechaza mail-preferences-lab para nuevas altas y usos de slug; evita
 La ruta artística usa la cookie del invitado del evento correspondiente, no la cookie de propietario. No aceptar identificadores de ámbito como credenciales. Se revalida la concesión en lectura específica y se devuelve 404 ante ausencia/denegación; la interfaz sólo enlaza tras recibir privateArtwork=true. QA de revocación, concurrencia SQL y montaje integral pendientes.
 
 Ver [87](87-exportacion-arte-y-tarjeta-privada.md).
+
+Las descargas de invitados exigen opt-in de PrivateArtworkExporter, no el adaptador público. La sesión/grant se comprueba antes y después de generar, se compara revisión y política, sin fallback. No se expone bearer en PDF ni raster. Las copias descargadas no se revocan; sólo el acceso posterior. QA concurrente real pendiente.

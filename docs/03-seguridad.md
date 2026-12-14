@@ -286,3 +286,7 @@ GET exacto, cuota previa a DB, PUBLIC vigente/noindex y canonical exacta, sin co
 ## Tarjeta privada de invitado y exportación offline
 
 Separar representación PUBLIC (slug/canonical) de representación privada (ámbito e ID de evento, sesión, grant, snapshot, sin fallback público). La URL privada no es una capacidad; BFCache se limpia y revalida, sin garantía de borrar copias o impedir captura. CLI offline no es autoridad de publicación: el operador obtiene y custodia la respuesta pública autorizada, verifica release exacto y no trata fuentes de usuarios como autorizadas. No montar el CLI en webroot ni usarlo como servicio público. [87](87-exportacion-arte-y-tarjeta-privada.md).
+
+## Descargas artísticas opcionales
+
+Doble autorización, identidad y hash del documento; descargas privadas por capacidad separada y grant vigente, no por slug ni token en URL. Validar backend nuevamente después del trabajo. El proceso no recibe secretos ambientales ni comandos del cliente, y opera con lock, presupuesto y timeout; falta aislamiento OS real, límites y crash cleanup. La copia descargada no se revoca. [87](87-exportacion-arte-y-tarjeta-privada.md).

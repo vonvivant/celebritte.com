@@ -4,7 +4,7 @@
 
 ## Exportación artística y tarjeta privada — laboratorio
 
-Formatos artísticos 9:16 y 1:1 con control de desbordamiento; exportación de operador PDF/PNG/JPG desde HTML público obtenido con autorización; tarjeta privada web con sesión y concesión vigentes. No hay descarga raster/PDF integrada para el usuario, exportación privada ni entrega. NO-GO. Ver [contrato y ejecución](docs/87-exportacion-arte-y-tarjeta-privada.md).
+Cinco hojas artísticas (9:16, 1:1, 100×150, 90×50 y 50×90 mm), CLI PDF/PNG/JPG y descargas HTTP públicas opcionales. Invitado privado: dos hojas digitales y seis descargas con opt-in independiente, sesión/grant y doble lectura de autorización. Sin QR privado ni entrega por correo. Montaje y worker real pendientes; NO-GO. Ver [contrato y ejecución](docs/87-exportacion-arte-y-tarjeta-privada.md).
 
 ## Tarjetas artísticas publicadas — intervención anterior
 

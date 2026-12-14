@@ -2,7 +2,13 @@
 
 **2026-12-14 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
-## Última intervención — exportación artística y tarjeta privada
+## Última intervención — formatos físicos y descargas autorizadas
+
+- Cinco hojas artísticas públicas y CLI PDF/PNG/JPG; dos compactas físicas 90×50/50×90 mm con QR de 20 mm. Descarga HTTP pública opcional, nueva autorización tras render y comparación de identidad/revisión/política/hash. Dos hojas digitales privadas y seis descargas con opt-in independiente y grant vigente, sin QR ni bearer en retorno, advertencia de copia no revocable; idioma de tarjeta ES/EN/PT.
+- Evidencia final: 945 artwork + 1072 guest V8 con DOM/base64 simulados; 21 archivos de fixture reducido Chromium en dos ejecuciones (15 públicos/6 privados); 23 checks de proceso PHP con hijo sintético, 28 de descarga pública y 38 de arte/descarga privada en harness reducido con dobles y fragmentos cotejados. No runtime completo, QR real, impresión, PHP 8.5, MariaDB ni hosting. [87](87-exportacion-arte-y-tarjeta-privada.md).
+- 61 DT abiertas, 50 bases/150 combinaciones, 0 aprobadas; índice público y migraciones activos intactos. Sigue entrega autorizada de invitaciones, revisión visual/licencias, instalación y QA del worker, concurrencia y gates restantes. No agotados los pendientes ejecutables. NO-GO.
+
+## Intervención anterior — exportación artística y tarjeta privada
 
 - Formatos artísticos 9:16 y 1:1 con control de desbordamiento; exportación de operador PDF/PNG/JPG desde HTML público obtenido con autorización; tarjeta privada web con sesión y concesión vigentes. No hay descarga raster/PDF integrada para el usuario, exportación privada ni entrega. NO-GO.
 - Evidencia final: 942 checks de artwork y 1069 de invitados en V8 con DOM simulado y base64 mediante dobles (incluyen regresiones); dos generaciones HTML cotejadas. Fixture reducido Chromium: nueve archivos reales (tres PDF de una página con dimensiones y enlace URI verificados, tres PNG y tres JPG), formatos y casos negativos. Otros 27 checks de Chromium reducido sobre geometría y PDF, no catálogo completo. Suites PHP y navegador del checkout completo preparadas, no ejecutadas. No PHP 8.5, MariaDB ni hosting.

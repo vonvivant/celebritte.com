@@ -229,3 +229,7 @@ Además de extensión cURL, comprobar libcurl >= 7.85.0 y disponibilidad de CURL
 ## Requisitos QR y sitemap vigentes
 
 El encoder QR local ahora requiere PHP/zlib (ya incluido en preflight), no GD/Endroid/Composer para QR. Mantener GD/Imagick como evaluación de otras necesidades de media. Las dependencias Python y libzbar son sólo del entorno de QA, no instalar en hosting por este cambio. El sitemap requiere MariaDB aceptada, lectura consistente y permisos mínimos; sandbox y política apagada devuelven vacío. Sin instalación ni montaje en Hostinger.
+
+## Worker artístico opcional (no habilitado)
+
+No asumir Chromium ni proc_open disponibles en plan compartido. Antes de inyectar ArtworkExporter o PrivateArtworkExporter verificar servicio aislado dedicado, sandbox Chromium, Python y dependencias exactas, rutas y permisos del spool/lock, cgroup y cuotas de CPU/RAM/disco, red, descriptores, recuperación de crash y timeouts FPM/proxy. No habilitar rutas por la mera disponibilidad del CLI. [87](87-exportacion-arte-y-tarjeta-privada.md).

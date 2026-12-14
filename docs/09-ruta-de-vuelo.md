@@ -429,3 +429,7 @@ DT-041 avanza con motor compartido y postal QR. Siguiente dependencia: validar r
 4. Entrega privada autorizada y aceptación comercial; preservar dependencia de identidad, publicación/pagos, correo y gates de hosting. Los demás pendientes de la ruta de vuelo y 61 DT siguen vigentes.
 
 Ver [87](87-exportacion-arte-y-tarjeta-privada.md).
+
+## Dependencias operativas — descarga artística
+
+F2/F3: hojas y rutas de descarga de laboratorio implementadas; no activar adaptadores hasta verificar sandbox, límites de recursos/descendientes, spool y limpieza, PHP 8.5/MariaDB, cuotas y revocación concurrente. En paralelo, continuar revisión individual de 50 diseños y licencias. Después, entrega autorizada de invitaciones, proveedores SMTP/OAuth/pago e integraciones pendientes; F6 sólo con gates íntegros. [87](87-exportacion-arte-y-tarjeta-privada.md).

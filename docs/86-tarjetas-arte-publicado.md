@@ -29,3 +29,7 @@ Pendientes: validación integral del renderer en navegador, revisión artística
 ## Continuación 2026-12-14
 
 Las dos rutas originales se conservan; se añaden artwork-portrait y artwork-square. La vista de invitados se regenera ahora intencionalmente para enlazar la nueva tarjeta privada cuando el servidor concede acceso. La descripción previa de dos rutas y generación de invitados idéntica corresponde al incremento anterior. El CLI de operador acepta exclusivamente el contrato público; no convierte la vista privada. Formatos artísticos 9:16 y 1:1 con control de desbordamiento; exportación de operador PDF/PNG/JPG desde HTML público obtenido con autorización; tarjeta privada web con sesión y concesión vigentes. No hay descarga raster/PDF integrada para el usuario, exportación privada ni entrega. NO-GO. [87](87-exportacion-arte-y-tarjeta-privada.md).
+
+## Continuación vigente
+
+Los apartados anteriores describen el incremento original. [87](87-exportacion-arte-y-tarjeta-privada.md) amplía a cinco hojas públicas, incluyendo QR nominal 20 mm en compactas, descargas PDF/PNG/JPG opcionales y representación privada digital separada. La vista de invitados se regeneró para los enlaces privados. Las hojas físicas no se consideran aprobadas por impresión o escaneo.
