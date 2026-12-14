@@ -61,6 +61,7 @@ function render(data){
  renderEventTiming(s,d.eventTiming);
  renderRemember(data.rememberCsrf,d.schedule.items,d.eventTiming,d.rememberRules);
  renderRememberConsent(by('remember'),d.rememberConsent);
+ renderRememberHistory(by('remember'),d.rememberHistory);
  const w=by('wishlist');w.replaceChildren();if(!d.wishlist.length)empty('wishlist','Sin regalos.');for(const x of d.wishlist){item(w,x.title,x.quantity+' unidades · '+x.status+'\n'+x.description);contentForm(w,'wishlist',x)}if(contentCsrf)contentForm(w,'wishlist');if(endpoint){const csv=make('a','Descargar regalos (.csv)');csv.href=endpoint+'/wishlist.csv';csv.referrerPolicy='no-referrer';const note=make('p','Incluye títulos y descripciones privadas, sin enlaces. Guardalo de forma privada.');note.className='muted';w.append(csv,note);}
  const inbox=by('inbox');inbox.replaceChildren();inbox.append(make('p',d.inbox.unread+' sin leer'));const inboxRecords=[];for(const x of d.inbox.items){const group=make('div');group.className='organizer-record';item(group,x.kind==='wish'?'Deseo':'Mensaje',x.body);const date=organizerInboxDate(x.createdAt);const moderation={pending:'Pendiente',approved:'Aprobado',rejected:'Rechazado'}[x.moderation]||'Estado desconocido';const meta=make('p',[date,moderation,x.read?'Leído':'Sin leer',x.archived?'Archivado':'Activo'].filter(Boolean).join(' · '));meta.className='muted';group.append(meta);contentForm(group,'inbox',x);inbox.append(group);inboxRecords.push({node:group,search:organizerSearchKey(x.body),kind:x.kind,moderation:x.moderation,read:x.read?'read':'unread',archive:x.archived?'archived':'active'})}organizerFilters(inbox,inboxRecords,'inbox');
 }
@@ -83,7 +84,7 @@ function renderEventTiming(parent,timing){
 }
 function renderRemember(token,items,timing,rules){
  const parent=by('remember');parent.replaceChildren();if(typeof token!=='string'||!endpoint)return;
- const wrap=make('div');wrap.className='item content-form';wrap.append(make('strong','Remember · previsualización'),make('p','Calculá fechas y horarios. Las reglas guardadas son privadas; no programan envíos.'));
+ const wrap=make('div');wrap.className='item content-form';wrap.append(make('strong','Remember · previsualización'),make('p','Calculá fechas y horarios. Las reglas guardadas son privadas. Esta pantalla no ejecuta envíos.'));
  const fields={};function field(key,label,value,options=null){const l=make('label',label),el=make(options?'select':'input');if(options){for(const [v,t] of options){const o=make('option',t);o.value=v;el.append(o)}}else{el.type='text';el.maxLength=80}el.value=value;el.setAttribute('aria-label',label);l.append(el);wrap.append(l);fields[key]=el;return l;}
  const canSave=Array.isArray(rules)&&!!contentCsrf&&!!path;let editing=null;
  if(canSave)field('label','Nombre del recordatorio','');
@@ -116,9 +117,18 @@ function renderRememberConsent(parent,choice){
  if(!contentCsrf||!path||!choice||typeof choice.enabled!=='boolean'||typeof choice.version!=='string'||!/^(0|[1-9][0-9]{0,17})$/.test(choice.version))return;
  const wrap=make('div');wrap.className='item content-form';const select=make('select');select.setAttribute('aria-label','Recordatorios Remember por correo');
  for(const [v,t] of [['0','No autorizados'],['1','Autorizados']]){const o=make('option',t);o.value=v;select.append(o)}select.value=choice.enabled?'1':'0';
- const label=make('label','Recordatorios Remember por correo');label.append(select);const note=make('p','Consentimiento separado para recordatorios futuros al correo verificado de tu cuenta. No se realiza ningún envío en este laboratorio. Podés desautorizarlo.');
+ const label=make('label','Recordatorios Remember por correo');label.append(select);const note=make('p','Consentimiento separado para recordatorios futuros al correo verificado de tu cuenta. El envío requiere un proceso de laboratorio separado y una publicación vigente. Podés desautorizarlo.');
  const save=make('button','Guardar autorización Remember');save.type='button';save.onclick=()=>editContent('remember-email',path[2],choice.version==='0'?'create':'update',choice.version,{enabled:select.value});
  wrap.append(label,note,save);parent.append(wrap);
+}
+// History is an owner-only projection; acceptance by SMTP is not delivery to an inbox.
+function renderRememberHistory(parent,history){
+ if(!history||!Array.isArray(history.items)||history.items.length>100||typeof history.hasMore!=='boolean')return;
+ const wrap=make('div');wrap.className='item';wrap.append(make('strong','Historial reciente de Remember'),make('p','Aceptado por SMTP no significa recibido. Un resultado incierto no se reenvía automáticamente.'));
+ const labels={MATERIALIZED:'Registrado, no encolado',PENDING:'En espera',LEASED:'En procesamiento',SMTP_ACCEPTED:'Aceptado por SMTP',FAILED:'Fallo definitivo',AMBIGUOUS:'Resultado incierto',SUPPRESSED:'Suprimido'};
+ if(!history.items.length)wrap.append(make('p','Todavía no hay ocurrencias registradas.'));
+ for(const row of history.items){if(!row||typeof row.label!=='string'||typeof row.plannedAt!=='string'||!Object.hasOwn(labels,row.state)||!Number.isInteger(row.attempts))continue;item(wrap,row.label,row.plannedAt+' · '+labels[row.state]+' · Intentos: '+row.attempts)}
+ if(history.hasMore)wrap.append(make('p','Se muestran las últimas 100 ocurrencias.'));parent.append(wrap);
 }
 // The settings resource has the event ID, not a random item ID. Version zero means absent.
 function renderSettings(parent,settings){
