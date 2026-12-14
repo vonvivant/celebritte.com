@@ -49,7 +49,7 @@ final class PdoRememberRules
             } else {
                 if ($old===false||!array_key_exists('rule_json',$old)||$old['rule_json']===null) return $this->finish('DENIED');
                 if ($current!==$version) return $this->finish('CONFLICT');
-                if ($current===RememberRule::MAX_VERSION) return $this->finish('LIMIT');
+                if ($current>=RememberRule::MAX_VERSION||($op==='update'&&$current===RememberRule::MAX_VERSION-1)) return $this->finish('LIMIT');
                 if (!is_string($old['rule_json'])) throw new \RuntimeException('Invalid prior rule');
                 RememberRule::decode($old['rule_json']);
             }
