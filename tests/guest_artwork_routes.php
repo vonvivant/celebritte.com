@@ -38,4 +38,30 @@ foreach([[['REQUEST_METHOD'=>'POST'],405],[['HTTP_SEC_FETCH_SITE'=>'cross-site']
 ck($b->artReads===$before);
 $q->allowed=false;ck($send($cookie)->status===429&&$b->artReads===$before);$q->allowed=true;
 $good=$b->data;$b->data=null;ck($send($cookie)->status===404);$b->data=array_replace($good,['privateArtwork'=>false]);ck($send($cookie)->status===503);$b->data=array_replace($good,['indexable'=>true]);ck($send($cookie)->status===503);
+
+final class PrivateExportFixture implements \Celebritte\Sharing\PrivateArtworkExporter {
+    public int $calls=0;public ?Closure $after=null;public string $output="%PDF-1.7\nsynthetic fixture only, no real PDF\n%%EOF\n";
+    public function renderPrivate(string $html,string $preset,string $kind):string {
+        ++$this->calls;
+        if (!in_array($preset,['portrait','square'],true)||!str_contains($html,'"guest":true')||str_contains($html,str_repeat('c',64))) throw new RuntimeException('Unexpected projection');
+        if($this->after!==null)($this->after)();
+        return $this->output;
+    }
+}
+$x=new PrivateExportFixture();$router2=new GuestEventRouter($b,new GuestThrottle($q,str_repeat('q',32)),privateExporter:$x);
+$send2=function(array $changes=[])use($router2,$base):GuestEventResponse{$in=fopen('php://temp','w+b');try{return $router2->route(array_replace($base,['REQUEST_URI'=>$base['REQUEST_URI'].'-square/download.pdf'],$changes),$in,1000);}finally{fclose($in);}};
+$authorized=$good+['workspace'=>$w,'event'=>$e,'revisionId'=>str_repeat('f',32),'policyVersion'=>1];$b->data=$authorized;
+ck($send2()->status===404&&$x->calls===0);
+ck($send2(['HTTP_COOKIE'=>$name.'='.str_repeat('d',64)])->status===404&&$x->calls===0);
+ck($send2($cookie+['HTTP_SEC_FETCH_SITE'=>'cross-site'])->status===403&&$x->calls===0);
+ck($send2($cookie+['REQUEST_URI'=>$base['REQUEST_URI'].'-postcard/download.pdf'])->status===404&&$x->calls===0);
+ck($send2($cookie+['REQUEST_URI'=>$base['REQUEST_URI'].'-square/download.pdf?token=x'])->status===404&&$x->calls===0);
+$before=$b->artReads;$ok=$send2($cookie);ck($ok->status===200&&$ok->body()===$x->output&&$b->artReads===$before+2&&$x->calls===1&&$b->reads===0);
+$h=array_column($ok->headers(),1,0);ck($h['Content-Type']==='application/pdf'&&$h['Cache-Control']==='no-store'&&$h['Content-Disposition']==='attachment; filename="celebritte-card.pdf"');
+$x->after=function()use($b){$b->data=null;};ck($send2($cookie)->status===404);
+foreach(['revisionId'=>str_repeat('9',32),'policyVersion'=>2] as $field=>$value){$b->data=$authorized;$x->after=function()use($b,$field,$value){$b->data[$field]=$value;};ck($send2($cookie)->status===409);}
+$b->data=$authorized;$x->after=function()use($b){$b->data['project']['title']='changed';};ck($send2($cookie)->status===409);
+$b->data=$authorized;$b->data['event']=str_repeat('9',32);$x->after=null;$before=$x->calls;ck($send2($cookie)->status===503&&$x->calls===$before);
+$b->data=$authorized;$x->output='invalid';ck($send2($cookie)->status===503);
+ck($b->reads===0);
 echo "$n private artwork route checks passed\n";
