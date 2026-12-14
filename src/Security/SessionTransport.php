@@ -11,7 +11,7 @@ final class SessionTransport
     public const ADMIN = '__Host-celebritte_admin';
     public const PREAUTH = '__Host-celebritte_preauth';
     private const PREAUTH_ACTIONS = ['login','register','verify_issue','verify_consume','reset_request','reset_consume','oidc_begin'];
-    private const SESSION_ACTIONS = ['logout','organizer_rsvp_update','organizer_content_update','organizer_remember_preview','owner_event_mutation','owner_guest_mutation','owner_studio_mutation','owner_publication_mutation','owner_billing_mutation','admin_elevate','oidc_link'];
+    private const SESSION_ACTIONS = ['logout','organizer_rsvp_update','organizer_content_update','organizer_remember_preview','owner_event_mutation','owner_guest_mutation','owner_studio_mutation','owner_publication_mutation','owner_published_timing','owner_invitation_delivery','owner_invitation_recovery','owner_billing_mutation','admin_elevate','oidc_link'];
     private const ADMIN_ACTIONS=['admin_prices_mutation','admin_offers_mutation','admin_moderation_mutation','admin_logout'];
     private const CSRF_TTL = 600;
 

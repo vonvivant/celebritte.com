@@ -21,7 +21,7 @@ foreach ([T::SESSION=>43200,T::PREAUTH=>600] as $name=>$limit) {
     foreach (['',$name,$name.'='.$a.'; '.$name.'='.$b,$name.'='.$a.'; '.$name,$name.' ='.$a,$name.'='.$a.'%00',$name.'='.str_repeat('A',64),$name.'='.$a."\r\n",str_repeat('x',8193)] as $bad) { transportCheck(T::readCookie($bad,$name)===null); }
 }
 transportReject(fn()=>T::cookie('session',$a,10)); transportReject(fn()=>T::clear('session')); transportReject(fn()=>T::readCookie('','session'));
-foreach ([T::PREAUTH=>['login','register','verify_issue','verify_consume','reset_request','reset_consume'],T::SESSION=>['logout','organizer_rsvp_update','organizer_content_update','owner_event_mutation']] as $name=>$actions) {
+foreach ([T::PREAUTH=>['login','register','verify_issue','verify_consume','reset_request','reset_consume'],T::SESSION=>['logout','organizer_rsvp_update','organizer_content_update','organizer_remember_preview','owner_event_mutation','owner_guest_mutation','owner_studio_mutation','owner_publication_mutation','owner_published_timing','owner_invitation_delivery','owner_invitation_recovery','owner_billing_mutation','admin_elevate','oidc_link']] as $name=>$actions) {
     foreach ($actions as $action) {
         $token=$t->csrf($name,$a,$action,$now);
         $ok=fn(string $method='POST',?string $origin='https://celebritte.com',?string $site='same-origin',?string $cookie=null,?string $csrf=null,?int $time=null)=>$t->permits($method,$origin,$site,$name,$cookie??$a,$action,$csrf??$token,$time??$now);
@@ -39,4 +39,11 @@ foreach ([T::PREAUTH=>['login','register','verify_issue','verify_consume','reset
 }
 transportReject(fn()=>$t->csrf(T::PREAUTH,$a,'logout',$now)); transportReject(fn()=>$t->csrf(T::SESSION,$a,'login',$now));
 transportReject(fn()=>$t->csrf(T::SESSION,'bad','logout',$now)); transportReject(fn()=>$t->csrf(T::SESSION,$a,'logout',PHP_INT_MAX));
+// The new owner operations are not valid for anonymous/admin or guest cookies.
+foreach (['owner_published_timing','owner_invitation_delivery','owner_invitation_recovery'] as $action) {
+    foreach ([T::PREAUTH,T::ADMIN,'__Host-celebritte_guest_'.str_repeat('a',32)] as $name) {
+        transportReject(fn()=>$t->csrf($name,$a,$action,$now));
+        transportCheck(!$t->permits('POST','https://celebritte.com','same-origin',$name,$a,$action,$t->csrf(T::SESSION,$a,$action,$now),$now));
+    }
+}
 echo "OK: $n session transport assertions\n";
