@@ -69,7 +69,7 @@ final class PdoGuestInvitationDelivery implements GuestInvitationDeliveryStore
             return $items;
         });
     }
-    private function authorized(string $owner,string $workspace,string $event,array $scope,string $digest):?array
+    private function authorized(#[\SensitiveParameter] string $owner,string $workspace,string $event,array $scope,#[\SensitiveParameter] string $digest):?array
     {
         if (!$this->owner($owner,$scope)) return null;
         $s=$this->publication->withinTransaction($workspace,$event);
@@ -78,7 +78,7 @@ final class PdoGuestInvitationDelivery implements GuestInvitationDeliveryStore
         if ($grant===false||$grant['scope']!==$s['event']->visibility->value||self::number($grant['policy_version'])!==$s['event']->policyVersion) return null;
         $s['grantUntil']=self::number($grant['expires_at']);return $s;
     }
-    private function owner(string $digest,array $scope):bool
+    private function owner(#[\SensitiveParameter] string $digest,array $scope):bool
     {
         return $this->q("SELECT e.id FROM events e JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=e.owner_user_id JOIN users u ON u.id=m.user_id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND m.role='OWNER' AND m.state='ACTIVE' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) FOR UPDATE",[$scope[0],$scope[1],$digest])->fetchColumn()===$scope[1];
     }
@@ -86,7 +86,7 @@ final class PdoGuestInvitationDelivery implements GuestInvitationDeliveryStore
     private function hasTime(array $s,int $now):bool{return min($s['activeUntil'],$s['grantUntil'])>$now+60;}
     private static function id(string $id):string{if(preg_match('/\A[0-9a-f]{32}\z/D',$id)!==1)throw new \InvalidArgumentException('Invalid mail scope');return hex2bin($id);}
     private static function scope(string $workspace,string $event,string $grant):array{return [self::id($workspace),self::id($event),self::id($grant)];}
-    private static function digests(string $owner,string $token):void{if(strlen($owner)!==32||strlen($token)!==32)throw new \InvalidArgumentException('Invalid mail context');}
+    private static function digests(#[\SensitiveParameter] string $owner,#[\SensitiveParameter] string $token):void{if(strlen($owner)!==32||strlen($token)!==32)throw new \InvalidArgumentException('Invalid mail context');}
     private static function number(mixed $v):int{if((!is_int($v)&&!is_string($v))||preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',(string)$v)!==1)throw new \RuntimeException('Invalid mail number');return (int)$v;}
     private function q(string $sql,#[\SensitiveParameter] array $params):\PDOStatement{$s=$this->pdo->prepare($sql);if(!$s->execute($params))throw new \RuntimeException('Mail operation unconfirmed');return $s;}
     private function one(string $sql,#[\SensitiveParameter] array $params):void{if($this->q($sql,$params)->rowCount()!==1)throw new \RuntimeException('Mail reservation unconfirmed');}

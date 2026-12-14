@@ -5,16 +5,17 @@ from playwright.sync_api import sync_playwright
 
 html=(Path(__file__).resolve().parents[1]/'studio/publication.html').read_text(encoding='utf-8')
 fixture=r'''<script>
-const fake={calls:[],fail:null,version:'9007199254740993',revision:'a'.repeat(32),policy:'8',visibility:'PRIVATE',lifecycle:'PUBLISHED',indexOptIn:false,grants:[]};
+const fake={calls:[],fail:null,version:'9007199254740993',revision:'a'.repeat(32),policy:'8',visibility:'PRIVATE',lifecycle:'PUBLISHED',indexOptIn:false,grants:[],mailAttempts:[]};
 window.fetch=async (url,options={})=>{
  const op=url.split('/').pop();const method=options.method||'GET';const body=options.body?JSON.parse(options.body):null;fake.calls.push({op,method,body,headers:options.headers});
  if(fake.fail===op)return new Response('',{status:403});
- if(op==='grants')return Response.json({grants:fake.grants,canIssue:fake.lifecycle==='PUBLISHED'&&fake.visibility!=='PUBLIC',visibility:fake.visibility,lifecycle:fake.lifecycle,policyVersion:fake.policy,activeUntil:1800003600,indexOptIn:fake.indexOptIn,revisionId:fake.lifecycle==='PUBLISHED'?fake.revision:null,csrf:'grant'});
+ if(op==='grants')return Response.json({grants:fake.grants,canIssue:fake.lifecycle==='PUBLISHED'&&fake.visibility!=='PUBLIC',visibility:fake.visibility,lifecycle:fake.lifecycle,policyVersion:fake.policy,activeUntil:1800003600,indexOptIn:fake.indexOptIn,revisionId:fake.lifecycle==='PUBLISHED'?fake.revision:null,csrf:'grant',deliveryCsrf:'mail',mailAttempts:fake.mailAttempts});
  if(op==='draft'&&method==='GET')return Response.json({version:fake.version,revisionId:fake.revision,project:{title:'Demo'},csrf:'draft',publicationCsrf:'publish'});
  if(op==='draft'){fake.version=String(BigInt(fake.version)+1n);fake.revision='b'.repeat(32);return Response.json({result:'SAVED'});}
  if(op==='publish'){fake.visibility=body.visibility;fake.indexOptIn=body.indexOptIn;fake.policy=String(BigInt(fake.policy)+1n);fake.lifecycle='PUBLISHED';return Response.json({result:'PUBLISHED'});}
  if(op==='unpublish'){fake.lifecycle='UNPUBLISHED';fake.policy=String(BigInt(fake.policy)+1n);return Response.json({result:'UNPUBLISHED'});}
  if(op==='issue'){fake.grants.push({id:'c'.repeat(32),invitationId:body.invitationId,status:'PENDING',expiresAt:1800003500});return Response.json({id:'c'.repeat(32),token:'d'.repeat(64),expiresAt:1800003500});}
+ if(op==='deliver'){if(body.token!=='d'.repeat(64)||body.consent!==true||options.headers['X-Celebritte-CSRF']!=='mail')throw Error('bad delivery');fake.mailAttempts.push({id:body.id,status:'SMTP_ACCEPTED',reservedAt:1800000000,finishedAt:1800000001});return Response.json({result:'SMTP_ACCEPTED'});}
  if(op==='revoke'){fake.grants[0].status='REVOKED';return Response.json({result:'REVOKED'});}
  throw Error('unexpected API');
 };
@@ -38,7 +39,10 @@ with sync_playwright() as p:
     page.locator('#invitation').fill('e'*32);page.locator('#issue').click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert page.locator('#bearer').input_value()=='d'*64
     assert page.locator('#private-share').input_value()=='https://celebritte.com/guest-view-lab/'+'a'*32+'/'+ 'b'*32+'#access='+'d'*64
     assert page.locator('#private-share').get_attribute('readonly') is not None
-    page.locator('#dismiss').click();assert page.locator('#secret').is_hidden() and page.locator('#bearer').input_value()=='' and page.locator('#private-share').input_value()==''
+    assert page.locator('#mail-panel').is_visible() and page.locator('#send-mail').is_disabled()
+    page.locator('#mail-address').fill('guest@example.invalid');page.locator('#mail-consent').check();page.locator('#send-mail').click();page.get_by_text('Aceptado por SMTP. Revisá el historial antes de cualquier nueva acción.',exact=True).wait_for()
+    assert page.locator('#secret').is_hidden() and page.locator('#bearer').input_value()=='' and page.locator('#private-share').input_value()=='' and page.locator('#mail-address').input_value()==''
+    assert page.locator('#mail-history').get_by_text('Aceptado por SMTP',exact=True).is_visible() and 'guest@example.invalid' not in page.locator('#mail-history').inner_text()
     page.locator('#filter').select_option('PENDING');page.get_by_role('button',name='Revocar',exact=True).click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert page.locator('#grant-list').get_by_text('Sin credenciales para este filtro.').is_visible()
     page.locator('#filter').select_option('REVOKED');assert page.locator('#grant-list').get_by_text('Revocada',exact=True).is_visible()
     page.locator('#withdraw').click();page.get_by_text('Operación confirmada.',exact=True).wait_for();assert page.locator('#issue').is_disabled() and page.locator('#guest-link-row').is_hidden()

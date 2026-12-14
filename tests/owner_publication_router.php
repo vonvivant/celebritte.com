@@ -61,3 +61,26 @@ $bad=json_encode(['revisionId'=>$id,'draftVersion'=>1]);ck(send($r,$post('restor
 $history->result='CONFLICT';ck(send($r,$post('restore',$restore,$data['csrf']),$restore)->status===409);
 $history->result='DENIED';ck(send($r,$post('restore',$restore,$data['csrf']),$restore)->status===404);
 echo "$n owner Studio history router checks passed\n";
+
+require_once __DIR__.'/../src/Event/GuestInvitationDelivery.php';
+final class OwnerMailStore implements \Celebritte\Event\GuestInvitationDeliveryStore{
+    public int $reserves=0;public bool $allowed=true;
+    public function reserve(string $owner,string $workspace,string $event,string $grant,string $tokenDigest):?string{$this->reserves++;return $this->allowed?str_repeat('f',32):null;}
+    public function eligible(string $owner,string $workspace,string $event,string $grant,string $tokenDigest,string $claim):bool{return true;}
+    public function complete(string $workspace,string $event,string $grant,string $claim,string $status):bool{return true;}
+    public function history(string $owner,string $workspace,string $event):?array{return [];}
+}
+final class OwnerMailTransport implements \Celebritte\Event\OrganizerMailTransport{
+    public int $sends=0;public function send(string $address,string $subject,string $body):string{++$this->sends;return 'accepted';}
+}
+$n=0;$b=new OwnerBackend;$q=new OwnerQuota;$ms=new OwnerMailStore;$mt=new OwnerMailTransport;
+$mr=new OwnerPublicationRouter($b,$t,new OrganizerThrottle($q,str_repeat('l',32)),delivery:new \Celebritte\Event\GuestInvitationDelivery($ms,$mt));
+$grants=send($mr,$base);$grantData=json_decode($grants->body(),true);ck($grants->status===200&&$grantData['mailAttempts']===[]&&is_string($grantData['deliveryCsrf']));
+$mail=json_encode(['id'=>$id,'token'=>str_repeat('9',64),'address'=>'guest@example.invalid','locale'=>'pt','consent'=>true]);
+ck(send($mr,$post('deliver',$mail,$grantData['csrf']),$mail)->status===403&&$ms->reserves===0);
+$bad=str_replace('true','false',$mail);ck(send($mr,$post('deliver',$bad,$grantData['deliveryCsrf']),$bad)->status===400&&$ms->reserves===0);
+$q->allowed=false;ck(send($mr,$post('deliver',$mail,$grantData['deliveryCsrf']),$mail)->status===429&&$ms->reserves===0);$q->allowed=true;
+$response=send($mr,$post('deliver',$mail,$grantData['deliveryCsrf']),$mail);ck($response->status===200&&json_decode($response->body(),true)===['result'=>'SMTP_ACCEPTED']&&$ms->reserves===1&&$mt->sends===1);
+ck(array_column(end($q->rules),1)===[6,3,3,3]);
+$ms->allowed=false;ck(send($mr,$post('deliver',$mail,$grantData['deliveryCsrf']),$mail)->status===404&&$mt->sends===1);
+echo "$n owner invitation mail router checks passed\n";

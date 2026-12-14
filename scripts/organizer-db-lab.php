@@ -44,6 +44,7 @@ try {
     foreach ([
         ['024_organizer_mail_suppression.sql','e05b90bbaba9a6302c144fa9a8a830902966b84c','organizer_mail_suppression'],
         ['025_organizer_mail_unsubscribe.sql','36c827c7515edd955fb0ddde21d5ee4d4cd51355','organizer_mail_unsubscribe_tokens'],
+        ['026_guest_invitation_mail.sql','c4e49aebccf21ceb0f1bd10ca4036efd9c38e3aa','guest_invitation_mail_attempts'],
     ] as [$name,$hash,$table]) {
         $draft=file_get_contents($root.'/database/drafts/'.$name);
         expect(is_string($draft)&&sha1('blob '.strlen($draft)."\0".$draft)===$hash);
