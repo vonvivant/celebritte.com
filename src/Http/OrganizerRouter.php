@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter,OwnerEventBackend,OwnerEvents,OrganizerRsvpCsv,OrganizerWishlistCsv,RememberPlanner,EventTiming};
+use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,PdoOrganizerContentWriter,OwnerEventBackend,OwnerEvents,OrganizerRsvpCsv,OrganizerWishlistCsv,RememberPlanner,EventTiming,RememberRule};
 use Celebritte\Identity\Credentials;
 use Celebritte\Sharing\OrganizerCalendar;
 use Celebritte\Security\{OrganizerThrottle,SessionTransport};
@@ -82,7 +82,7 @@ final class OrganizerRouter
                 if (!$rememberRoute) $calendarRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/calendar\.ics\z~D',$uri,$path)===1;
                 if (!$rememberRoute && !$calendarRoute) $rsvpExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/rsvp\.csv\z~D',$uri,$path)===1;
                 if (!$rememberRoute && !$calendarRoute && !$rsvpExportRoute) $wishlistExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/wishlist\.csv\z~D',$uri,$path)===1;
-                if (!$rememberRoute && !$calendarRoute && !$rsvpExportRoute && !$wishlistExportRoute && !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals|event-timing)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
+                if (!$rememberRoute && !$calendarRoute && !$rsvpExportRoute && !$wishlistExportRoute && !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals|event-timing|remember-rule)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
                 if (in_array($path[3]??null,['settings','notifications','money-goals','event-timing'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
                 $mutation=$rememberRoute||isset($path[4]); $content=$mutation && !$rememberRoute && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
                 if (($server['REQUEST_METHOD']??null)!==$method) return OrganizerResponse::error(405,$method);
@@ -265,6 +265,7 @@ final class OrganizerRouter
             'invitation'=>['capacity'=>7],
             'settings'=>['guestTarget'=>7,'shareWishes'=>1],
             'notifications'=>['enabled'=>1],
+            'remember-rule'=>RememberRule::FIELDS,
             'event-timing'=>['start'=>20,'end'=>20,'zone'=>80],
             'money-goals'=>['currency'=>3,'fundTarget'=>13,'fundDeclared'=>13,'cardUnit'=>13,'cardQuantity'=>7,'cardDeclared'=>13,'cardBasis'=>6],
         };
@@ -289,6 +290,7 @@ final class OrganizerRouter
             $fields['guestTarget']=$fields['guestTarget']===''?null:(int)$fields['guestTarget'];
             $fields['shareWishes']=$fields['shareWishes']==='1';
         }
+        if ($kind==='remember-rule' && (int)$version>RememberRule::MAX_VERSION) throw new OrganizerBadRequest('Invalid rule version');
         if ($kind==='event-timing' && (int)$version>EventTiming::MAX_VERSION) throw new OrganizerBadRequest('Invalid timing version');
         if ($kind==='money-goals') {
             if ((int)$version>10000) throw new OrganizerBadRequest('Invalid goal version');

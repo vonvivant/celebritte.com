@@ -51,6 +51,10 @@ final class OrganizerDashboard
                 || !preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',$n['version']) || ($n['version']==='0' && $n['enabled'])) throw new \InvalidArgumentException('Invalid notification snapshot');
             $dashboard['notifications']=['enabled'=>$n['enabled'],'version'=>$n['version']];
         }
+        if (array_key_exists('rememberRules',$snapshot)) {
+            if (!is_array($snapshot['rememberRules'])) throw new \InvalidArgumentException('Invalid reminder rules');
+            $dashboard['rememberRules']=RememberRule::projection($snapshot['rememberRules']);
+        }
         if (array_key_exists('eventTiming',$snapshot)) {
             if (!is_array($snapshot['eventTiming'])) throw new \InvalidArgumentException('Invalid timing snapshot');
             $dashboard['eventTiming']=EventTiming::normalize($snapshot['eventTiming']);
