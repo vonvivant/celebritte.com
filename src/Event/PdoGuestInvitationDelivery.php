@@ -7,7 +7,7 @@ use Celebritte\Publication\{PdoPublicationSnapshot,Policy,Visibility};
 require_once __DIR__.'/GuestInvitationDelivery.php';
 
 /** Draft 026. Serialized by event lock; no DB transaction spans SMTP. */
-final class PdoGuestInvitationDelivery implements GuestInvitationDeliveryStore
+final class PdoGuestInvitationDelivery implements GuestInvitationDeliveryStore,GuestInvitationMailRecovery
 {
     private readonly PdoPublicationSnapshot $publication;
     public function __construct(private readonly \PDO $pdo,string $merchant,string $environment)
@@ -49,6 +49,27 @@ final class PdoGuestInvitationDelivery implements GuestInvitationDeliveryStore
             $n=$this->q("UPDATE guest_invitation_mail_attempts SET status=?,finished_at=UNIX_TIMESTAMP() WHERE workspace_id=? AND event_id=? AND grant_id=? AND claim_id=? AND status='RESERVED' AND reserved_at<=UNIX_TIMESTAMP()",[$status,...$scope,$claim])->rowCount();
             if ($n>1) throw new \RuntimeException('Invitation completion scope mismatch');
             return $n===1;
+        });
+    }
+    /** Explicit owner recovery, never proof of SMTP acceptance. The one-attempt tombstone is permanent. */
+    public function markUncertain(#[\SensitiveParameter] string $owner,string $workspace,string $event,string $grant,int $reservedAt):string
+    {
+        $scope=self::scope($workspace,$event,$grant);
+        if (strlen($owner)!==32||$reservedAt<1||$reservedAt>253402300799) throw new \InvalidArgumentException('Invalid mail recovery');
+        return $this->transaction(function()use($owner,$scope,$reservedAt):string{
+            if (!$this->owner($owner,$scope)) return 'DENIED';
+            $row=$this->q('SELECT status,reserved_at,finished_at FROM guest_invitation_mail_attempts WHERE workspace_id=? AND event_id=? AND grant_id=? FOR UPDATE',$scope)->fetch(\PDO::FETCH_ASSOC);
+            if ($row===false) return 'DENIED';
+            if (self::number($row['reserved_at'])!==$reservedAt) return 'CONFLICT';
+            if ($row['status']==='UNCERTAIN'&&$row['finished_at']!==null) return 'UNCHANGED';
+            if ($row['status']!=='RESERVED'||$row['finished_at']!==null) return 'CONFLICT';
+            if (!$this->owner($owner,$scope)) return 'DENIED';
+            $now=$this->publication->clock();
+            // Fifteen minutes is intentionally much longer than the normal 60 s eligibility and 45 s SMTP budgets.
+            // A paused worker may still resume: preserve uncertainty and never issue a replacement reservation.
+            if ($now<$reservedAt||$now-$reservedAt<900) return 'CONFLICT';
+            $this->one("UPDATE guest_invitation_mail_attempts SET status='UNCERTAIN',finished_at=? WHERE workspace_id=? AND event_id=? AND grant_id=? AND status='RESERVED' AND reserved_at=? AND finished_at IS NULL",[$now,...$scope,$reservedAt]);
+            return 'UNCERTAIN';
         });
     }
     public function history(#[\SensitiveParameter] string $owner,string $workspace,string $event):?array

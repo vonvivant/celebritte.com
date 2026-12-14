@@ -37,6 +37,7 @@ final class OwnerPublicationRouter
     private const GRANT_ACTION='owner_guest_mutation';
     private const TIMING_ACTION='owner_published_timing';
     private const MAIL_ACTION='owner_invitation_delivery';
+    private const MAIL_RECOVERY_ACTION='owner_invitation_recovery';
     private const DRAFT_ACTION='owner_studio_mutation';
     private const PUB_ACTION='owner_publication_mutation';
     public function __construct(private readonly OwnerPublicationBackend $backend,private readonly SessionTransport $transport,private readonly OrganizerThrottle $quota,private readonly ?StudioRevisionBackend $revisions=null,private readonly ?GuestInvitationDelivery $delivery=null,private readonly ?OwnerPublishedTimingBackend $timing=null) {}
@@ -46,7 +47,7 @@ final class OwnerPublicationRouter
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/owner-publication-lab/([0-9a-f]{32})/([0-9a-f]{32})/(grants|issue|revoke|draft|history|restore|publish|unpublish|deliver|timing)\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            if (!is_string($uri)||!preg_match('~\A/owner-publication-lab/([0-9a-f]{32})/([0-9a-f]{32})/(grants|issue|revoke|draft|history|restore|publish|unpublish|deliver|recover-mail|timing)\z~D',$uri,$p)) return GuestEventResponse::error(404);
             $op=$p[3];$method=$server['REQUEST_METHOD']??null;$allowed=match($op){'grants','history'=>['GET'],'draft','timing'=>['GET','POST'],default=>['POST']};
             if (!in_array($method,$allowed,true)) return GuestEventResponse::error(405,implode(', ',$allowed));
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
@@ -67,6 +68,7 @@ final class OwnerPublicationRouter
                 if ($op==='grants'&&$this->delivery!==null) {
                     $attempts=$this->delivery->history($digest,$w,$e);if ($attempts===null) return GuestEventResponse::error(404);
                     $data['mailAttempts']=$attempts;$data['deliveryCsrf']=$this->transport->csrf(SessionTransport::SESSION,$token,self::MAIL_ACTION,$now);
+                    if ($this->delivery->canRecover()) $data['mailRecoveryCsrf']=$this->transport->csrf(SessionTransport::SESSION,$token,self::MAIL_RECOVERY_ACTION,$now);
                 }
                 if ($op==='draft') {
                     // Avoid double-escaping the canonical project inside a JSON string. Preserve empty maps.
@@ -75,7 +77,7 @@ final class OwnerPublicationRouter
                 }
                 return GuestEventResponse::project($data);
             }
-            $action=match($op){'issue','revoke'=>self::GRANT_ACTION,'deliver'=>self::MAIL_ACTION,'timing'=>self::TIMING_ACTION,'draft','restore'=>self::DRAFT_ACTION,default=>self::PUB_ACTION};
+            $action=match($op){'issue','revoke'=>self::GRANT_ACTION,'deliver'=>self::MAIL_ACTION,'recover-mail'=>self::MAIL_RECOVERY_ACTION,'timing'=>self::TIMING_ACTION,'draft','restore'=>self::DRAFT_ACTION,default=>self::PUB_ACTION};
             $csrf=$server['HTTP_X_CELEBRITTE_CSRF']??null;
             if (!is_string($csrf)||!$this->transport->permits('POST',$origin,$site,SessionTransport::SESSION,$token,$action,$csrf,$now)) return GuestEventResponse::error(403);
             if (($server['CONTENT_TYPE']??null)!=='application/json') return GuestEventResponse::error(415);
@@ -114,6 +116,13 @@ final class OwnerPublicationRouter
                 if ($share>2147483647||($timing!==null&&($timing>10000||$f['revisionId']===null))) return GuestEventResponse::error(400);
                 try {$out=$this->timing->set($digest,$w,$e,$policy,$f['revisionId'],$share,$timing);}catch (\InvalidArgumentException){return GuestEventResponse::error(400);}
                 return self::result($out,['SHARED','WITHDRAWN','UNCHANGED']);
+            }
+            if ($op==='recover-mail') {
+                if ($this->delivery===null||!$this->delivery->canRecover()) return GuestEventResponse::error(404);
+                if (array_keys($f)!==['id','reservedAt']||!self::id($f['id'])||!is_int($f['reservedAt'])||$f['reservedAt']<1||$f['reservedAt']>253402300799) return GuestEventResponse::error(400);
+                try {$result=$this->delivery->markUncertain($digest,$w,$e,$f['id'],$f['reservedAt']);}
+                catch (\InvalidArgumentException){return GuestEventResponse::error(400);}
+                return self::result(['result'=>$result],['UNCERTAIN','UNCHANGED']);
             }
             if ($op==='deliver') {
                 if ($this->delivery===null) return GuestEventResponse::error(404);

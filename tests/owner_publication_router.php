@@ -63,7 +63,9 @@ $history->result='DENIED';ck(send($r,$post('restore',$restore,$data['csrf']),$re
 echo "$n owner Studio history router checks passed\n";
 
 require_once __DIR__.'/../src/Event/GuestInvitationDelivery.php';
-final class OwnerMailStore implements \Celebritte\Event\GuestInvitationDeliveryStore{
+final class OwnerMailStore implements \Celebritte\Event\GuestInvitationDeliveryStore,\Celebritte\Event\GuestInvitationMailRecovery{
+    public array $recovered=[];public string $recoveryResult='UNCERTAIN';
+    public function markUncertain(string $owner,string $workspace,string $event,string $grant,int $reservedAt):string{$this->recovered[]=func_get_args();return $this->recoveryResult;}
     public int $reserves=0;public bool $allowed=true;
     public function reserve(string $owner,string $workspace,string $event,string $grant,string $tokenDigest):?string{$this->reserves++;return $this->allowed?str_repeat('f',32):null;}
     public function eligible(string $owner,string $workspace,string $event,string $grant,string $tokenDigest,string $claim):bool{return true;}
@@ -83,6 +85,12 @@ $q->allowed=false;ck(send($mr,$post('deliver',$mail,$grantData['deliveryCsrf']),
 $response=send($mr,$post('deliver',$mail,$grantData['deliveryCsrf']),$mail);ck($response->status===200&&json_decode($response->body(),true)===['result'=>'SMTP_ACCEPTED']&&$ms->reserves===1&&$mt->sends===1);
 ck(array_column(end($q->rules),1)===[6,3,3,3]);
 $ms->allowed=false;ck(send($mr,$post('deliver',$mail,$grantData['deliveryCsrf']),$mail)->status===404&&$mt->sends===1);
+$recovery=json_encode(['id'=>$id,'reservedAt'=>1800000000]);
+ck(is_string($grantData['mailRecoveryCsrf']));
+ck(send($mr,$post('recover-mail',$recovery,$grantData['deliveryCsrf']),$recovery)->status===403&&!$ms->recovered);
+ck(send($mr,$post('recover-mail',$recovery,$grantData['mailRecoveryCsrf']),$recovery)->status===200&&$ms->recovered===[[$digest,$w,$e,$id,1800000000]]&&$mt->sends===1);
+$ms->recoveryResult='CONFLICT';ck(send($mr,$post('recover-mail',$recovery,$grantData['mailRecoveryCsrf']),$recovery)->status===409);
+$bad=json_encode(['id'=>$id,'reservedAt'=>'1800000000']);ck(send($mr,$post('recover-mail',$bad,$grantData['mailRecoveryCsrf']),$bad)->status===400&&count($ms->recovered)===2);
 echo "$n owner invitation mail router checks passed\n";
 
 require_once __DIR__.'/../src/Publication/PdoPublishedTiming.php';

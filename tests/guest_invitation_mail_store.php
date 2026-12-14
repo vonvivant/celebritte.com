@@ -56,4 +56,16 @@ $update[3]=0;$db=new SnapshotPdo([$auto,$update]);ck(!$store($db)->complete($w,$
 $list=[['SELECT LOWER(HEX(grant_id))','LIMIT 10001'],[['grant_id'=>$id,'status'=>'RESERVED','reserved_at'=>(string)$now,'finished_at'=>null]],[$wb,$eb],0];
 $db=new SnapshotPdo([$auto,$owner,$list,$owner]);$out=$store($db)->history($digest,$w,$e);ck($out===[['id'=>$id,'status'=>'RESERVED','reservedAt'=>$now,'finishedAt'=>null]]&&!$db->steps);
 $denied=$owner;$denied[1]=false;$db=new SnapshotPdo([$auto,$denied]);ck($store($db)->history($digest,$w,$e)===null&&!$db->steps);
+$recover=fn(SnapshotPdo $db)=>$store($db)->markUncertain($digest,$w,$e,$id,$now);
+$record=[['SELECT status,reserved_at,finished_at','FOR UPDATE'],['status'=>'RESERVED','reserved_at'=>(string)$now,'finished_at'=>null],[$wb,$eb,$gb],0];
+$expired=$clock;$expired[1]=$now+900;
+$mark=[['UPDATE guest_invitation_mail_attempts',"status='UNCERTAIN'","status='RESERVED'",'reserved_at=?'],false,[$now+900,$wb,$eb,$gb,$now],1];
+$db=new SnapshotPdo([$auto,$owner,$record,$owner,$expired,$mark]);ck($recover($db)==='UNCERTAIN'&&!$db->steps);
+$early=$expired;$early[1]--; $db=new SnapshotPdo([$auto,$owner,$record,$owner,$early]);ck($recover($db)==='CONFLICT'&&!$db->steps);
+$db=new SnapshotPdo([$auto,$denied]);ck($recover($db)==='DENIED'&&!$db->steps);
+$wrong=$record;$wrong[1]['reserved_at']=(string)($now-1);$db=new SnapshotPdo([$auto,$owner,$wrong]);ck($recover($db)==='CONFLICT'&&!$db->steps);
+$closed=$record;$closed[1]['status']='SMTP_ACCEPTED';$closed[1]['finished_at']=(string)($now+2);$db=new SnapshotPdo([$auto,$owner,$closed]);ck($recover($db)==='CONFLICT'&&!$db->steps);
+$closed[1]['status']='UNCERTAIN';$db=new SnapshotPdo([$auto,$owner,$closed]);ck($recover($db)==='UNCHANGED'&&!$db->steps);
+$db=new SnapshotPdo([$auto,$owner,$record,$denied]);ck($recover($db)==='DENIED'&&!$db->steps);
+$db=new SnapshotPdo([$auto,$owner,$record,$owner,$expired,$mark],false);try{$recover($db);throw new LogicException('Expected failure');}catch(RuntimeException){ck(end($db->log)==='rollback'&&!$db->steps);}
 echo "$n invitation mail persistence checks passed (PDO statements simulated)\n";

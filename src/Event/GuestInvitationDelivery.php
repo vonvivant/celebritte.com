@@ -14,10 +14,24 @@ interface GuestInvitationDeliveryStore
     public function history(#[\SensitiveParameter] string $owner,string $workspace,string $event):?array;
 }
 
+/** Optional recovery port. It cannot release an attempt or invoke the mail transport. */
+interface GuestInvitationMailRecovery
+{
+    public function markUncertain(#[\SensitiveParameter] string $owner,string $workspace,string $event,string $grant,int $reservedAt):string;
+}
+
 /** Explicit owner-initiated send. A committed reservation is never reused, including on SMTP failure. */
 final readonly class GuestInvitationDelivery
 {
     public function __construct(private GuestInvitationDeliveryStore $store,private OrganizerMailTransport $transport,private InvitationRecipientPolicy $recipientPolicy){}
+
+    public function canRecover():bool{return $this->store instanceof GuestInvitationMailRecovery;}
+
+    public function markUncertain(#[\SensitiveParameter] string $owner,string $workspace,string $event,string $grant,int $reservedAt):string
+    {
+        if (!$this->store instanceof GuestInvitationMailRecovery) return 'DENIED';
+        return $this->store->markUncertain($owner,$workspace,$event,$grant,$reservedAt);
+    }
 
     public function history(#[\SensitiveParameter] string $owner,string $workspace,string $event):?array
     {return $this->store->history($owner,$workspace,$event);}

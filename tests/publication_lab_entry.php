@@ -66,4 +66,7 @@ foreach(['/qr.png','/calendar.ics','/card/digital-square','/card/print-postcard'
 $start=$calls;ck($send(array_replace($base,['REQUEST_URI'=>$publicPath.'/card/artwork-square/download.pdf','REQUEST_METHOD'=>'POST']))->status===405&&$calls===$start);
 ck($send(array_replace($base,['REQUEST_URI'=>$publicPath.'/card/artwork-square/download.pdf']))->status===404&&$calls===$start+1);
 $start=$calls;ck($send(array_replace($base,['REQUEST_URI'=>$publicPath.'/card/unknown']))->status===404&&$calls===$start);
+$recovery="/owner-publication-lab/$w/$e/recover-mail";$start=$calls;
+ck($send(array_replace($base,['REQUEST_URI'=>$recovery]+$cookie))->status===405&&$calls===$start);
+ck($send(array_replace($base,['REQUEST_URI'=>$recovery,'REQUEST_METHOD'=>'POST','HTTP_ORIGIN'=>'https://celebritte.com','HTTP_SEC_FETCH_SITE'=>'same-origin']))->status===403&&$calls===$start);
 echo "$n publication lab entry checks passed\n";
