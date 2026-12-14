@@ -5,7 +5,7 @@ namespace Celebritte\Event;
 /** Pure outbox intent; authorization, transaction, lease and delivery belong to the caller. */
 final class NotificationIntent
 {
-    private const KINDS = ['rsvp.confirmed','rsvp.changed','message.received','wish.received'];
+    private const KINDS = ['rsvp.confirmed','rsvp.changed','message.received','wish.received','remember.due'];
 
     private static function id(string $value): string
     {

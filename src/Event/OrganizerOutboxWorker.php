@@ -27,7 +27,7 @@ interface OrganizerMailTransport
 final class OrganizerOutboxWorker
 {
     public function __construct(private readonly OrganizerOutboxStore $store,
-        private readonly OrganizerRecipientResolver $recipients,private readonly OrganizerMailTransport $mail) {}
+        private readonly OrganizerRecipientResolver $recipients,private readonly OrganizerMailTransport $mail,private readonly bool $rememberOnly=false) {}
 
     /** One bounded batch. Never continue after an unconfirmed claim or completion. */
     public function run(int $limit=20): array
@@ -39,6 +39,7 @@ final class OrganizerOutboxWorker
             $lease=$this->store->claim();
             if ($lease===null) break;
             $intent=self::intent($lease);
+            if (($intent['kind']==='remember.due')!==$this->rememberOnly) throw new \RuntimeException('Wrong worker delivery category');
             $fence=[$lease['key'],$lease['generation'],$lease['attempt']];
             ++$counts['claimed'];
             $result=$this->deliver($intent,$fence);
@@ -91,11 +92,15 @@ final class OrganizerOutboxWorker
     private static function message(string $kind,string $locale): array
     {
         $subjects=[
-            'es'=>['rsvp.confirmed'=>'Nueva confirmación de asistencia','rsvp.changed'=>'Cambio de asistencia','message.received'=>'Nuevo mensaje','wish.received'=>'Nuevo buen deseo'],
-            'en'=>['rsvp.confirmed'=>'New attendance confirmation','rsvp.changed'=>'Attendance update','message.received'=>'New message','wish.received'=>'New well wish'],
-            'pt'=>['rsvp.confirmed'=>'Nova confirmação de presença','rsvp.changed'=>'Atualização de presença','message.received'=>'Nova mensagem','wish.received'=>'Novo desejo'],
+            'es'=>['rsvp.confirmed'=>'Nueva confirmación de asistencia','rsvp.changed'=>'Cambio de asistencia','message.received'=>'Nuevo mensaje','wish.received'=>'Nuevo buen deseo','remember.due'=>'Recordatorio de tu evento'],
+            'en'=>['rsvp.confirmed'=>'New attendance confirmation','rsvp.changed'=>'Attendance update','message.received'=>'New message','wish.received'=>'New well wish','remember.due'=>'Your event reminder'],
+            'pt'=>['rsvp.confirmed'=>'Nova confirmação de presença','rsvp.changed'=>'Atualização de presença','message.received'=>'Nova mensagem','wish.received'=>'Novo desejo','remember.due'=>'Lembrete do seu evento'],
         ];
-        $body=match($locale) {
+        $body=$kind==='remember.due'?match($locale) {
+            'es'=>'Tenés un recordatorio pendiente. Ingresá a Celebritte para consultar tu panel privado y gestionar tus preferencias de Remember.',
+            'en'=>'You have an event reminder. Sign in to Celebritte to view your private dashboard and manage your Remember preferences.',
+            'pt'=>'Você tem um lembrete de evento. Entre na Celebritte para consultar seu painel privado e gerenciar suas preferências de Remember.',
+        }:match($locale) {
             'es'=>'Hay una novedad en tu evento. Ingresá a Celebritte para consultar tu panel privado.',
             'en'=>'There is an update to your event. Sign in to Celebritte to view your private dashboard.',
             'pt'=>'Há uma atualização no seu evento. Entre na Celebritte para consultar seu painel privado.',
