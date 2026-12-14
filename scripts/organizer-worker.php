@@ -7,7 +7,7 @@ ini_set('display_errors','0'); ini_set('log_errors','0'); ini_set('zend.exceptio
 if ($argc!==5 || !in_array($argv[1]??'',['--check-config','--send-authorized'],true)) {
     fwrite(STDERR,"Usage: organizer-worker.php --check-config|--send-authorized DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT\n"); exit(2);
 }
-use Celebritte\Event\{PdoOrganizerOutbox,PdoOrganizerNotificationConsent,QuotaLimitedOrganizerOutbox,OrganizerOutboxWorker};
+use Celebritte\Event\{PdoOrganizerMailSuppression,SuppressedOrganizerRecipient,PdoOrganizerOutbox,PdoOrganizerNotificationConsent,QuotaLimitedOrganizerOutbox,OrganizerOutboxWorker};
 use Celebritte\Infrastructure\{DatabaseConfig,PhpRuntime,SmtpWorkerConfig};
 use Celebritte\Security\FileRateLimitStore;
 try {
@@ -26,13 +26,14 @@ try {
         // Verify availability of the required draft columns before any claim/quarantine. Not a schema/grant audit.
         foreach ([
             'SELECT dedupe_key,workspace_id,event_id,occurrence_id,recipient_id,kind,locale,state,attempts,lease_generation,lease_until,available_at,created_at FROM organizer_outbox LIMIT 0',
+            'SELECT email_digest,reason,blocked,version,changed_at FROM organizer_mail_suppression LIMIT 0',
             'SELECT workspace_id,event_id,recipient_id,email_digest,verified_at,enabled,enabled_at,version FROM organizer_notification_consent LIMIT 0',
             'SELECT id,email_key,email_verified_at,state FROM users LIMIT 0',
             'SELECT id,workspace_id,owner_user_id,lifecycle FROM events LIMIT 0',
             'SELECT workspace_id,user_id,role,state FROM memberships LIMIT 0',
         ] as $sql) if ($pdo->query($sql)===false) throw new RuntimeException('Worker schema unavailable');
         $store=new QuotaLimitedOrganizerOutbox(new PdoOrganizerOutbox($pdo),new FileRateLimitStore($config->quotaDirectory()),$config->perMinute,$config->perQuarterHour);
-        $worker=new OrganizerOutboxWorker($store,new PdoOrganizerNotificationConsent($pdo),$config->transport());
+        $worker=new OrganizerOutboxWorker($store,new SuppressedOrganizerRecipient(new PdoOrganizerNotificationConsent($pdo),new PdoOrganizerMailSuppression($pdo)),$config->transport());
         return $worker->run($config->batchLimit)+['quotaLimited'=>$store->limited()];
     });
     echo json_encode($result,JSON_THROW_ON_ERROR)."\n";

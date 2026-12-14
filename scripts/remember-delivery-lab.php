@@ -8,7 +8,7 @@ if ($argc!==9||!in_array($argv[1]??'',['--check-config','--enqueue-lab','--send-
     fwrite(STDERR,"Usage: remember-delivery-lab.php --check-config|--enqueue-lab|--send-authorized-lab DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT SANDBOX_MERCHANT WORKSPACE_ID EVENT_ID --activities-only|--with-main-date\n");exit(2);
 }
 use Celebritte\Infrastructure\{DatabaseConfig,PhpRuntime,SmtpWorkerConfig};
-use Celebritte\Event\{OwnerEvents,PdoRememberDelivery,OrganizerOutboxWorker,QuotaLimitedOrganizerOutbox};
+use Celebritte\Event\{PdoOrganizerMailSuppression,SuppressedOrganizerRecipient,OwnerEvents,PdoRememberDelivery,OrganizerOutboxWorker,QuotaLimitedOrganizerOutbox};
 use Celebritte\Security\FileRateLimitStore;
 use Celebritte\Billing\PaymentReconciliation;
 try {
@@ -32,6 +32,7 @@ try {
             'SELECT occurrence_id,dedupe_key,merchant,environment,locale,state,attempts,lease_generation,available_at,lease_until,created_at FROM organizer_remember_delivery LIMIT 0',
             'SELECT workspace_id,event_id,rule_id,ordinal,occurrence_id,rule_version,recipient_id,consent_version,planned_at,anchor_at,created_at FROM organizer_remember_occurrences LIMIT 0',
             'SELECT workspace_id,event_id,rule_id,version,rule_json,created_at FROM organizer_remember_rule_revisions LIMIT 0',
+            'SELECT email_digest,reason,blocked,version,changed_at FROM organizer_mail_suppression LIMIT 0',
             'SELECT workspace_id,event_id,recipient_id,version,enabled,enabled_at,email_digest,verified_at FROM organizer_remember_consent LIMIT 0',
             'SELECT workspace_id,event_id,id,starts_at,remember_changed_at FROM organizer_schedule LIMIT 0',
             'SELECT workspace_id,event_id,revision_id,published_at FROM event_publications LIMIT 0',
@@ -47,7 +48,7 @@ try {
         // Never implicitly enqueue or materialize in the send command. Same global quota/lock as ordinary worker
         // when using the same private directory; operator must not allocate independent quota directories.
         $limited=new QuotaLimitedOrganizerOutbox($queue,new FileRateLimitStore($config->quotaDirectory()),$config->perMinute,$config->perQuarterHour);
-        $worker=new OrganizerOutboxWorker($limited,$queue,$config->transport(),true);
+        $worker=new OrganizerOutboxWorker($limited,new SuppressedOrganizerRecipient($queue,new PdoOrganizerMailSuppression($pdo)),$config->transport(),true);
         return $worker->run($config->batchLimit)+['quotaLimited'=>$limited->limited(),'expiredPending'=>$queue->expiredPending(),'obsoletePending'=>$queue->obsoletePending()];
     });
     echo json_encode($result,JSON_THROW_ON_ERROR)."\n";

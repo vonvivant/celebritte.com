@@ -7,7 +7,7 @@ if ($argc!==8||!in_array($argv[1]??'',['--check-config','--plan-lab','--send-aut
     fwrite(STDERR,"Usage: remember-tick-lab.php --check-config|--plan-lab|--send-authorized-lab DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT SANDBOX_MERCHANT MAX_EVENTS --activities-only|--with-main-date\n");exit(2);
 }
 use Celebritte\Infrastructure\{DatabaseConfig,PhpRuntime,SmtpWorkerConfig};
-use Celebritte\Event\{PdoRememberScan,PdoRememberMaterializer,PdoRememberDelivery,OrganizerOutboxWorker,QuotaLimitedOrganizerOutbox};
+use Celebritte\Event\{PdoOrganizerMailSuppression,SuppressedOrganizerRecipient,PdoRememberScan,PdoRememberMaterializer,PdoRememberDelivery,OrganizerOutboxWorker,QuotaLimitedOrganizerOutbox};
 use Celebritte\Security\FileRateLimitStore;
 use Celebritte\Billing\PaymentReconciliation;
 try {
@@ -26,6 +26,7 @@ try {
             'SELECT occurrence_id,dedupe_key,merchant,environment,state,locale,attempts,lease_generation,available_at,lease_until,created_at FROM organizer_remember_delivery LIMIT 0',
             'SELECT workspace_id,event_id,rule_id,ordinal,occurrence_id,rule_version,recipient_id,consent_version,planned_at,anchor_at,created_at FROM organizer_remember_occurrences LIMIT 0',
             'SELECT workspace_id,event_id,rule_id,version,rule_json,created_at FROM organizer_remember_rule_revisions LIMIT 0',
+            'SELECT email_digest,reason,blocked,version,changed_at FROM organizer_mail_suppression LIMIT 0',
             'SELECT workspace_id,event_id,recipient_id,version,enabled,enabled_at,email_digest,verified_at FROM organizer_remember_consent LIMIT 0',
             'SELECT workspace_id,event_id,id,starts_at,remember_changed_at FROM organizer_schedule LIMIT 0',
             'SELECT workspace_id,event_id,revision_id,published_at FROM event_publications LIMIT 0',
@@ -48,7 +49,7 @@ try {
             if ($send&&$queue->hasDue()) {
                 $limited=new QuotaLimitedOrganizerOutbox($queue,$quota,$config->perMinute,$config->perQuarterHour);
                 // One lease per event per pass, to avoid a single event exhausting all capacity.
-                $r=(new OrganizerOutboxWorker($limited,$queue,$config->transport(),true))->run(1);
+                $r=(new OrganizerOutboxWorker($limited,new SuppressedOrganizerRecipient($queue,new PdoOrganizerMailSuppression($pdo)),$config->transport(),true))->run(1);
                 foreach (['claimed','accepted','transient_failure','permanent_failure','uncertain','suppressed','quarantined'] as $k) $counts[$k]+=$r[$k];
                 $counts['quotaLimited']=$limited->limited();
             } else $counts['quarantined']+=$queue->quarantineExpired();
