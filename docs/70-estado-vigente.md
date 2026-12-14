@@ -11,6 +11,10 @@
 
 [Contrato y pruebas](89-calendario-publicado.md).
 
+## Complemento de QA — calendario principal
+
+Runner `scripts/published-timing-db-lab.php` publicado con preflight de seis blobs, aislamiento de esquema, dos conexiones y casos de CAS/lock/FK/CHECK/retirada. Verificados hash y orden de DDL, lint y dos guardas de uso. SQL no ejecutado. Se mantienen 2182 comprobaciones funcionales focalizadas y NO-GO.
+
 ## Intervención anterior — entrega de invitaciones y calendario
 
 - Entrega manual por enlace de fragmento con canje POST explícito y opción de código separado; reloj final para emisión/canje; acciones Google Calendar/Outlook/Microsoft 365 sobre agenda compartida y descarga ICS. Envío único de invitación privada por correo opcional: propietario, CSRF propio, consentimiento declarado, doble autorización, reserva persistente y fencing, cuotas específicas, historial sin dirección/bearer y sin retry automático. 026 sólo borrador; SMTP, SQL y montaje reales pendientes. No adjunta tarjetas ni publica el horario principal privado. NO-GO.

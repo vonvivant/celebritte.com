@@ -432,3 +432,7 @@ Evidencia final: 942 checks de artwork y 1069 de invitados en V8 con DOM simulad
 - 61 DT abiertas, 50 bases/150 variantes/0 aprobación comercial; índice público y migraciones activas intactos. NO-GO. Pendientes ejecutables y auditoría exhaustiva no agotados.
 
 Ejecutar las suites nuevas de persistencia, ICS, rutas/entrada y UI mediante los runners versionados en checkout completo PHP 8.5. Verificar dos conexiones para CAS/withdraw/publicación/revocar derechos, y SMTP no invocado ante supresión/error. Los checks de V8 no son Chromium real; los PDO simulados no acreditan FKs ni locking. [89](89-calendario-publicado.md).
+
+## Runner aislado de fecha principal
+
+Disponible `scripts/published-timing-db-lab.php --disposable DB_CONFIG WEB_ROOT`, exclusivamente esquema nuevo desechable con 001 aceptada y auditada. Seis blobs cotejados y orden de tablas verificado antes de DDL; lint PHP 8.4.24 y dos guardas CLI (exit 2) ejecutadas con script exacto. Casos SQL con dos conexiones listos, no ejecutados. Ver [89](89-calendario-publicado.md).

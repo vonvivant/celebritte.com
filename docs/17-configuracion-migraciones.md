@@ -240,3 +240,7 @@ guest_invitation_mail_attempts, PK compuesta por ámbito/evento/grant, FK al eve
 ## Borrador 027
 
 `event_published_timing`: PK ámbito/evento, FK a evento, revisión Studio y revisión horaria; selección completa o tombstone sin referencias, contador monotónico hasta 2147483647 y último valor reservado a retirada. Requiere 018, revisión/publicación 008 y derechos aplicables. No forma parte de migraciones activas. La entrega de invitaciones exige además 024 junto a 026. Aceptar DDL, CHECK/FK, concurrencia y recuperación en MariaDB desechable antes de migrar. [89](89-calendario-publicado.md).
+
+## Ejercicio desechable 027
+
+El runner `scripts/published-timing-db-lab.php` fija 005–008/018/027, comprueba todas las fuentes antes de DDL, exige esquema aislado con 001 aceptada y conserva filas sintéticas. No es migrador ni ejecución aceptada; requiere PHP 8.5 y MariaDB real.

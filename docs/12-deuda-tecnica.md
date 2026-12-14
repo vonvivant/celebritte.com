@@ -897,3 +897,5 @@ DT-005/006/026: reloj final de emisión/canje, fragmento con limpieza y POST exp
 ## Actualización — fecha principal y supresión de invitaciones
 
 DT-005/006/015/042: selección explícita con CAS, ICS y acciones confirmadas, sin exponer fecha privada actual; resta SQL, montaje HTTP, clientes reales y revocación concurrente. DT-004/027/029: 027 borrador, no aplicado, verificar FKs, límites, rollback y dos conexiones. DT-016/043/052/058: supresión 024 obligatoria previa a SMTP; quedan consentimiento verificable, retención, abuso multi-host y proveedor. DT-017/061: 2182 comprobaciones focalizadas incluyendo regresiones; runners nuevos versionados, falta ejecución integral PHP 8.5. DT-018: UI y traducciones nuevas parciales; no cobertura ES/EN/PT completa. 61 IDs abiertos, ninguno cerrado. [89](89-calendario-publicado.md).
+
+DT-004/017/027/029 — Runner desechable de dos conexiones para selección de fecha principal versionado; hash/orden de seis DDL, lint y guardas CLI comprobados. Falta ejecutar SQL real, validar permisos mínimos y recuperación de commit ambiguo. Sin cierre.
