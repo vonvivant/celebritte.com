@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Sharing;
 
-/** A separate art-faithful public lab preview. No private state or section content is embedded. */
+/** A public lab preview using the authored vector engine, with optional postcard QR. No private state or section content is embedded. */
 final class PublishedArtworkCard
 {
     private const MARKER='__CELEBRITTE_ARTWORK_PAYLOAD__';

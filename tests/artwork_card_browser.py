@@ -28,6 +28,7 @@ with sync_playwright() as p:
             payload["print"] = {"format": "postcard", "qr": qr}
         encoded = json.dumps(payload, ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
         assert SHELL.count("__CELEBRITTE_ARTWORK_PAYLOAD__") == 1
+        page.goto('about:blank')
         page.set_content(SHELL.replace("__CELEBRITTE_ARTWORK_PAYLOAD__", encoded))
         page.wait_for_function("document.querySelector('#status').hidden")
     for project in projects:
@@ -38,6 +39,12 @@ with sync_playwright() as p:
             assert page.locator(".invite-card button").count() == 0
             assert page.locator(".opening-art").count() == (0 if density == "minimal" else 1)
             assert page.locator(".invite-card").evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
+    page.set_viewport_size({"width": 360, "height": 800})
+    for project in projects:
+        load(project)
+        assert page.locator(".invite-card").evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
+        assert page.locator(".invite-card h1").is_visible()
+    page.set_viewport_size({"width": 1280, "height": 900})
     base = {**projects[0], "title": "Ana & Mateo", "intro": "Te esperamos", "date": "12 diciembre", "place": "Buenos Aires", "density": "minimal", "cardPhoto": "off"}
     # cardPhoto is present only inside optional media, not the public root.
     del base["cardPhoto"]

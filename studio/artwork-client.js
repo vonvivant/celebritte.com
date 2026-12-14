@@ -48,7 +48,7 @@ function setupPostcard(page,card,print,locale){
  };
  img.addEventListener('load',refreshPrintFit);img.addEventListener('error',refreshPrintFit);
  const photo=card.querySelector('img');if(photo){photo.addEventListener('load',refreshPrintFit);photo.addEventListener('error',refreshPrintFit);}
- window.addEventListener('resize',refreshPrintFit);window.addEventListener('beforeprint',refreshPrintFit);
+ window.addEventListener('resize',refreshPrintFit);window.addEventListener('beforeprint',refreshPrintFit);window.addEventListener('afterprint',refreshPrintFit);
  if(document.fonts)document.fonts.ready.then(refreshPrintFit);
  button.onclick=()=>{refreshPrintFit();if(!button.disabled)window.print();};
 }

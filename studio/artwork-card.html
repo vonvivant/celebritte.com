@@ -656,14 +656,14 @@ body.artwork-body{margin:0;background:#eae8e4}main.artwork-main{display:block;mi
 .artwork-body.print-postcard .artwork-main{width:100%;max-width:none}
 .artwork-body.print-postcard .artwork-main .canvas{width:100mm;max-width:none;overflow:visible}
 .artwork-body.print-postcard .artwork-main .page{width:100mm;max-width:none;height:150mm;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;overflow:visible}
-.artwork-body.print-postcard .artwork-main .invite-card{flex:1 1 auto;min-height:0!important;height:auto;box-sizing:border-box;padding:4mm!important;margin:0!important;align-content:center;justify-content:stretch;overflow:visible;gap:1mm}
+.artwork-body.print-postcard .artwork-main .invite-card{flex:1 1 auto;min-height:0!important;height:auto;box-sizing:border-box;padding:4mm!important;margin:0!important;align-content:center;justify-content:stretch;overflow:hidden;gap:1mm}
 .artwork-body.print-postcard .artwork-main .invite-card h1{font-size:clamp(18px,6cqw,26px);margin:1mm 0!important}
 .artwork-body.print-postcard .artwork-main .invite-card p{font-size:12px;margin:1mm 0!important;max-width:100%}
 .artwork-body.print-postcard .artwork-main .invite-card .opening-art{width:min(90px,36%);max-height:25mm;margin:0!important}
 .artwork-body.print-postcard .artwork-main .invite-card .invitation-photo{width:min(100%,34mm);max-height:28mm;margin:0}
 .artwork-body.print-postcard .artwork-main .invite-card .invitation-photo img{max-height:28mm}
 .artwork-body.print-postcard .artwork-main .invite-card .open-invite{font-size:11px;margin:1mm 0!important;padding:1mm 2mm!important}
-.artwork-body.print-postcard .artwork-qr{flex:0 0 auto;box-sizing:border-box;display:grid;justify-items:center;gap:1mm;padding:2mm;background:white;color:#222;font:9px/1.25 system-ui,sans-serif;text-align:center}
+.artwork-body.print-postcard .artwork-qr{position:relative;z-index:1;isolation:isolate;flex:0 0 auto;box-sizing:border-box;display:grid;justify-items:center;gap:1mm;padding:2mm;background:white;color:#222;font:9px/1.25 system-ui,sans-serif;text-align:center}
 .artwork-qr img{display:block;width:30mm;height:30mm;max-width:none;background:white}
 .artwork-body.print-postcard .artwork-qr p{margin:0}
 .artwork-body.print-postcard .artwork-note{max-width:640px;margin-inline:auto}
@@ -1743,7 +1743,7 @@ function setupPostcard(page,card,print,locale){
  };
  img.addEventListener('load',refreshPrintFit);img.addEventListener('error',refreshPrintFit);
  const photo=card.querySelector('img');if(photo){photo.addEventListener('load',refreshPrintFit);photo.addEventListener('error',refreshPrintFit);}
- window.addEventListener('resize',refreshPrintFit);window.addEventListener('beforeprint',refreshPrintFit);
+ window.addEventListener('resize',refreshPrintFit);window.addEventListener('beforeprint',refreshPrintFit);window.addEventListener('afterprint',refreshPrintFit);
  if(document.fonts)document.fonts.ready.then(refreshPrintFit);
  button.onclick=()=>{refreshPrintFit();if(!button.disabled)window.print();};
 }
