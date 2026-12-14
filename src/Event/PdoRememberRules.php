@@ -68,6 +68,14 @@ final class PdoRememberRules
         }
     }
 
+    /** Trusted materializer only; the caller owns an event-locked transaction. */
+    public function resolveCurrentAnchor(string $workspace,string $event,array $fields):?string
+    {
+        if (!$this->pdo->inTransaction()) throw new \LogicException('Event lock required');
+        $f=RememberRule::values($fields);
+        return $f['mode']==='relative'?$this->anchor(self::scope($workspace,$event),$f):null;
+    }
+
     private function anchor(array $scope,array $f):?string
     {
         if ($f['anchorId']==='event') {
