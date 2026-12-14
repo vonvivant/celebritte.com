@@ -4,7 +4,7 @@ namespace Celebritte\Http;
 
 use Celebritte\Publication\{PdoGuestAccess,PdoPublishedEventReader};
 use Celebritte\Security\{GuestThrottle,SessionTransport};
-use Celebritte\Sharing\{PublishedArtworkCard,PrivateArtworkExporter};
+use Celebritte\Sharing\{PublishedArtworkCard,PrivateArtworkExporter,PublishedEventCalendar};
 use Celebritte\Event\{GuestRsvpBackend,GuestInboxBackend,GuestInbox,GuestDetailsBackend,GuestAgendaBackend};
 
 interface GuestEventBackend
@@ -78,18 +78,18 @@ final readonly class GuestEventResponse
         return new self(200,$png,null,null,false,false,false,'qr');
     }
     /** Trusted guest agenda renderer only, after fresh authorization. */
-    public static function guestCalendar(#[\SensitiveParameter] string $ics):self
+    public static function guestCalendar(#[\SensitiveParameter] string $ics,bool $main=false):self
     {
         if (strlen($ics)>524288||!str_starts_with($ics,"BEGIN:VCALENDAR\r\n")||!str_ends_with($ics,"END:VCALENDAR\r\n")||preg_match('//u',$ics)!==1||str_contains($ics,"\0")) throw new \InvalidArgumentException('Invalid guest calendar');
-        return new self(200,$ics,null,null,false,false,false,'agenda');
+        return new self(200,$ics,null,null,false,false,false,$main?'event-calendar':'agenda');
     }
     public function body(): string {return $this->payload;}
     public function headers(): array
     {
-        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->artwork?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'":($this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"))],['Content-Type',match($this->download){'qr'=>'image/png','agenda'=>'text/calendar; charset=UTF-8','artwork-pdf'=>'application/pdf','artwork-png'=>'image/png','artwork-jpg'=>'image/jpeg',default=>$this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8'}],['Content-Length',(string)strlen($this->payload)]];
+        $h=[['Cache-Control','no-store'],['X-Robots-Tag','noindex, nofollow'],['Referrer-Policy','no-referrer'],['X-Content-Type-Options','nosniff'],['Content-Security-Policy',$this->artwork?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'":($this->static?"default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":($this->html?"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ".($this->studio?"img-src data:; ":"")."connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"))],['Content-Type',match($this->download){'qr'=>'image/png','agenda','event-calendar'=>'text/calendar; charset=UTF-8','artwork-pdf'=>'application/pdf','artwork-png'=>'image/png','artwork-jpg'=>'image/jpeg',default=>$this->html?'text/html; charset=UTF-8':'application/json; charset=UTF-8'}],['Content-Length',(string)strlen($this->payload)]];
         // 204 has no message body and must not advertise Content-Length or a representation type.
         if ($this->status===204) $h=array_values(array_filter($h,static fn(array $header):bool=>!in_array($header[0],['Content-Length','Content-Type'],true)));
-        if ($this->download!==null) $h[]=['Content-Disposition',match($this->download){'qr'=>'attachment; filename="celebritte-qr.png"','agenda'=>'attachment; filename="celebritte-agenda.ics"','artwork-pdf'=>'attachment; filename="celebritte-card.pdf"','artwork-png'=>'attachment; filename="celebritte-card.png"','artwork-jpg'=>'attachment; filename="celebritte-card.jpg"'}];
+        if ($this->download!==null) $h[]=['Content-Disposition',match($this->download){'qr'=>'attachment; filename="celebritte-qr.png"','agenda'=>'attachment; filename="celebritte-agenda.ics"','event-calendar'=>'attachment; filename="celebritte-event.ics"','artwork-pdf'=>'attachment; filename="celebritte-card.pdf"','artwork-png'=>'attachment; filename="celebritte-card.png"','artwork-jpg'=>'attachment; filename="celebritte-card.jpg"'}];
         if ($this->cookie!==null) $h[]=['Set-Cookie',$this->cookie];if ($this->allow!==null) $h[]=['Allow',$this->allow];return $h;
     }
     public function __debugInfo(): array {return ['status'=>$this->status,'response'=>'[redacted]'];}
@@ -106,10 +106,10 @@ final class GuestEventRouter
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/details|/agenda\.ics|/card/artwork(?:-(?:portrait|square)(?:/download\.(?:pdf|png|jpg))?)?|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            if (!is_string($uri)||!preg_match('~\A/guest-event-lab/([0-9a-f]{32})/([0-9a-f]{32})(/redeem|/leave|/rsvp|/details|/agenda\.ics|/calendar\.ics|/card/artwork(?:-(?:portrait|square)(?:/download\.(?:pdf|png|jpg))?)?|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$p)) return GuestEventResponse::error(404);
             $rsvpRoute=($p[3]??null)==='/rsvp';$inboxRoute=str_starts_with($p[3]??'','/inbox');$method=$server['REQUEST_METHOD']??null;
             $artworkRoute=str_starts_with($p[3]??'','/card/artwork');
-            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute||$artworkRoute||in_array($p[3]??null,['/details','/agenda.ics'],true)?['GET']:(isset($p[3])?['POST']:['GET']));
+            $allowed=($rsvpRoute||($inboxRoute&&!isset($p[4])))?['GET','POST']:($inboxRoute||$artworkRoute||in_array($p[3]??null,['/details','/agenda.ics','/calendar.ics'],true)?['GET']:(isset($p[3])?['POST']:['GET']));
             if (!in_array($method,$allowed,true)) return GuestEventResponse::error(405,implode(', ',$allowed));
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             if (($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com')) return GuestEventResponse::error(403);
@@ -187,6 +187,11 @@ final class GuestEventRouter
                 $result['privateArtwork']=true;
                 if ($this->privateExporter!==null&&$this->backend instanceof GuestArtworkBackend) $result['privateArtworkDownloads']=true;
             }
+            if (($p[3]??null)==='/calendar.ics') {
+                if (!isset($out['mainTiming'])) return GuestEventResponse::error(404);
+                return GuestEventResponse::guestCalendar(PublishedEventCalendar::render($p[1],$p[2],$out['project']['title'],$out['mainTiming'],($out['privateArtwork']??false)===true),true);
+            }
+            if (isset($out['mainTiming'])) $result['mainTiming']=PublishedEventCalendar::projection($out['project']['title'],$out['mainTiming']);
             return GuestEventResponse::project($result);
         } catch (\Throwable) {return GuestEventResponse::error(503);}
     }

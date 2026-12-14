@@ -4,7 +4,7 @@ namespace Celebritte\Http;
 
 use Celebritte\Identity\Credentials;
 use Celebritte\Event\GuestInvitationDelivery;
-use Celebritte\Publication\{PdoGuestAccess,PdoEventPublication,Visibility};
+use Celebritte\Publication\{PdoGuestAccess,PdoEventPublication,Visibility,OwnerPublishedTimingBackend};
 use Celebritte\Studio\{PdoStudioDraftStore,StudioRevisionBackend};
 use Celebritte\Security\{SessionTransport,OrganizerThrottle};
 
@@ -35,18 +35,19 @@ final class OwnerPublicationRouter
 {
     private const MAX_PROJECT=2097152;
     private const GRANT_ACTION='owner_guest_mutation';
+    private const TIMING_ACTION='owner_published_timing';
     private const MAIL_ACTION='owner_invitation_delivery';
     private const DRAFT_ACTION='owner_studio_mutation';
     private const PUB_ACTION='owner_publication_mutation';
-    public function __construct(private readonly OwnerPublicationBackend $backend,private readonly SessionTransport $transport,private readonly OrganizerThrottle $quota,private readonly ?StudioRevisionBackend $revisions=null,private readonly ?GuestInvitationDelivery $delivery=null) {}
+    public function __construct(private readonly OwnerPublicationBackend $backend,private readonly SessionTransport $transport,private readonly OrganizerThrottle $quota,private readonly ?StudioRevisionBackend $revisions=null,private readonly ?GuestInvitationDelivery $delivery=null,private readonly ?OwnerPublishedTimingBackend $timing=null) {}
     public function route(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now): GuestEventResponse
     {
         try {
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/owner-publication-lab/([0-9a-f]{32})/([0-9a-f]{32})/(grants|issue|revoke|draft|history|restore|publish|unpublish|deliver)\z~D',$uri,$p)) return GuestEventResponse::error(404);
-            $op=$p[3];$method=$server['REQUEST_METHOD']??null;$allowed=match($op){'grants','history'=>['GET'],'draft'=>['GET','POST'],default=>['POST']};
+            if (!is_string($uri)||!preg_match('~\A/owner-publication-lab/([0-9a-f]{32})/([0-9a-f]{32})/(grants|issue|revoke|draft|history|restore|publish|unpublish|deliver|timing)\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            $op=$p[3];$method=$server['REQUEST_METHOD']??null;$allowed=match($op){'grants','history'=>['GET'],'draft','timing'=>['GET','POST'],default=>['POST']};
             if (!in_array($method,$allowed,true)) return GuestEventResponse::error(405,implode(', ',$allowed));
             $origin=$server['HTTP_ORIGIN']??null;$site=$server['HTTP_SEC_FETCH_SITE']??null;
             if (($origin!==null&&$origin!=='https://celebritte.com')||($site!==null&&!in_array($site,$method==='POST'?['same-origin']:['same-origin','none'],true))||($method==='POST'&&$origin!=='https://celebritte.com')) return GuestEventResponse::error(403);
@@ -59,9 +60,9 @@ final class OwnerPublicationRouter
                 $byte=@fread($input,1);if ($byte===false||($byte===''&&!feof($input))) return GuestEventResponse::error(503);
                 if ($byte!==''||!in_array($server['CONTENT_LENGTH']??'0',['','0'],true)) return GuestEventResponse::error(400);
                 if (!$this->quota->allow('GET',$peer,$digest)) return GuestEventResponse::error(429);
-                $data=match($op){'grants'=>$this->backend->grants($digest,$w,$e),'history'=>$this->revisions?->history($digest,$w,$e),default=>$this->backend->load($digest,$w,$e)};
+                $data=match($op){'grants'=>$this->backend->grants($digest,$w,$e),'history'=>$this->revisions?->history($digest,$w,$e),'timing'=>$this->timing?->view($digest,$w,$e),default=>$this->backend->load($digest,$w,$e)};
                 if ($data===null) return GuestEventResponse::error(404);
-                $data['csrf']=$this->transport->csrf(SessionTransport::SESSION,$token,$op==='grants'?self::GRANT_ACTION:self::DRAFT_ACTION,$now);
+                $data['csrf']=$this->transport->csrf(SessionTransport::SESSION,$token,match($op){'grants'=>self::GRANT_ACTION,'timing'=>self::TIMING_ACTION,default=>self::DRAFT_ACTION},$now);
                 if ($op==='grants'&&$this->delivery!==null) {
                     $attempts=$this->delivery->history($digest,$w,$e);if ($attempts===null) return GuestEventResponse::error(404);
                     $data['mailAttempts']=$attempts;$data['deliveryCsrf']=$this->transport->csrf(SessionTransport::SESSION,$token,self::MAIL_ACTION,$now);
@@ -73,7 +74,7 @@ final class OwnerPublicationRouter
                 }
                 return GuestEventResponse::project($data);
             }
-            $action=match($op){'issue','revoke'=>self::GRANT_ACTION,'deliver'=>self::MAIL_ACTION,'draft','restore'=>self::DRAFT_ACTION,default=>self::PUB_ACTION};
+            $action=match($op){'issue','revoke'=>self::GRANT_ACTION,'deliver'=>self::MAIL_ACTION,'timing'=>self::TIMING_ACTION,'draft','restore'=>self::DRAFT_ACTION,default=>self::PUB_ACTION};
             $csrf=$server['HTTP_X_CELEBRITTE_CSRF']??null;
             if (!is_string($csrf)||!$this->transport->permits('POST',$origin,$site,SessionTransport::SESSION,$token,$action,$csrf,$now)) return GuestEventResponse::error(403);
             if (($server['CONTENT_TYPE']??null)!=='application/json') return GuestEventResponse::error(415);
@@ -103,6 +104,15 @@ final class OwnerPublicationRouter
                 if (array_keys($f)!==['invitationId','ttl']||($f['invitationId']!==null&&!self::id($f['invitationId']))||!is_int($f['ttl'])||$f['ttl']<1||$f['ttl']>2592000) return GuestEventResponse::error(400);
                 $out=$this->backend->issue($digest,$w,$e,$f['invitationId'],$f['ttl']);
                 return $out===null?GuestEventResponse::error(404):GuestEventResponse::project(['id'=>$out['id'],'token'=>$out['token'],'expiresAt'=>$out['expiresAt']]);
+            }
+            if ($op==='timing') {
+                if ($this->timing===null) return GuestEventResponse::error(404);
+                if (array_keys($f)!==['policyVersion','revisionId','shareVersion','timingVersion']||($f['revisionId']!==null&&!self::id($f['revisionId']))) return GuestEventResponse::error(400);
+                $policy=self::version($f['policyVersion']);$share=self::version($f['shareVersion'],true);
+                $timing=$f['timingVersion']===null?null:self::version($f['timingVersion']);
+                if ($share>2147483647||($timing!==null&&($timing>10000||$f['revisionId']===null))) return GuestEventResponse::error(400);
+                try {$out=$this->timing->set($digest,$w,$e,$policy,$f['revisionId'],$share,$timing);}catch (\InvalidArgumentException){return GuestEventResponse::error(400);}
+                return self::result($out,['SHARED','WITHDRAWN','UNCHANGED']);
             }
             if ($op==='deliver') {
                 if ($this->delivery===null) return GuestEventResponse::error(404);

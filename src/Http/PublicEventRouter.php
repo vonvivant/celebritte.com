@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Sharing\{PublicEventUrl,ShareMetadata,LocalQrEncoder,PublicCardDocument,PublishedArtworkCard,ArtworkExporter};
+use Celebritte\Sharing\{PublicEventUrl,ShareMetadata,LocalQrEncoder,PublicCardDocument,PublishedArtworkCard,ArtworkExporter,PublishedEventCalendar};
 use Celebritte\Publication\{PublicEventBackend,PublicEventHtml};
 use Celebritte\Security\GuestThrottle;
 
@@ -16,7 +16,7 @@ final class PublicEventRouter
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
-            if (!is_string($uri)||!preg_match('~\A/public-event-lab/([a-z0-9-]{3,30})/([a-z0-9-]{1,80})(?:/(qr\.png|card/(artwork|artwork-print|artwork-portrait|artwork-square|artwork-print-landscape|artwork-print-portrait|digital-portrait|digital-square|print-landscape|print-portrait|print-postcard)(?:/download\.(pdf|png|jpg))?))?\z~D',$uri,$p)) return GuestEventResponse::error(404);
+            if (!is_string($uri)||!preg_match('~\A/public-event-lab/([a-z0-9-]{3,30})/([a-z0-9-]{1,80})(?:/(qr\.png|calendar\.ics|card/(artwork|artwork-print|artwork-portrait|artwork-square|artwork-print-landscape|artwork-print-portrait|digital-portrait|digital-square|print-landscape|print-portrait|print-postcard)(?:/download\.(pdf|png|jpg))?))?\z~D',$uri,$p)) return GuestEventResponse::error(404);
             $download=$p[5]??null;
             $preset=match($p[4]??null){'artwork-portrait'=>'portrait','artwork-square'=>'square','artwork-print'=>'postcard','artwork-print-landscape'=>'print-landscape','artwork-print-portrait'=>'print-portrait',default=>null};
             if ($download!==null&&($this->exporter===null||$preset===null)) return GuestEventResponse::error(404);
@@ -33,6 +33,10 @@ final class PublicEventRouter
             // All representations share the same fresh public snapshot, never the draft or a guest grant.
             if (!$meta instanceof ShareMetadata||!$meta->publicEvent||$meta->indexable||$meta->url!==$canonical) return GuestEventResponse::error(503);
             if (($p[3]??null)==='qr.png') return GuestEventResponse::publicQr((new LocalQrEncoder())->encode($canonical));
+            if (($p[3]??null)==='calendar.ics') {
+                if (!isset($out['mainTiming'])) return GuestEventResponse::error(404);
+                return GuestEventResponse::guestCalendar(PublishedEventCalendar::render($out['workspace'],$out['event'],$out['project']['title'],$out['mainTiming'],false),true);
+            }
             $artwork=$p[4]??null;
             if (in_array($artwork,['artwork','artwork-print','artwork-portrait','artwork-square','artwork-print-landscape','artwork-print-portrait'],true)) {
                 $digital=match($artwork){'artwork-portrait'=>'portrait','artwork-square'=>'square',default=>null};
@@ -51,7 +55,7 @@ final class PublicEventRouter
                 return GuestEventResponse::artworkDownload($bytes,$download);
             }
             if (isset($p[4])) return GuestEventResponse::publicPage(PublicCardDocument::render($meta,$p[4],$out['project']));
-            return GuestEventResponse::publicPage(PublicEventHtml::render($meta,$out['project'],$out['workspace'],$out['event'],$this->exporter!==null));
+            return GuestEventResponse::publicPage(PublicEventHtml::render($meta,$out['project'],$out['workspace'],$out['event'],$this->exporter!==null,isset($out['mainTiming'])));
         } catch (\Throwable) {return GuestEventResponse::error(503);}
     }
 

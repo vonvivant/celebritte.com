@@ -18,7 +18,7 @@ final class PdoPublishedEventReader implements PublicEventBackend
 {
     private readonly PdoPublicationSnapshot $publication;
     private readonly PdoGuestAccess $guests;
-    public function __construct(private readonly \PDO $pdo,private readonly StudioProjectValidator $validator,string $merchant,string $environment,bool $indexPolicyAllows=false)
+    public function __construct(private readonly \PDO $pdo,private readonly StudioProjectValidator $validator,string $merchant,string $environment,bool $indexPolicyAllows=false,private readonly ?PdoPublishedTiming $timing=null)
     {
         $this->publication=new PdoPublicationSnapshot($pdo,$merchant,$environment,$indexPolicyAllows);
         $this->guests=new PdoGuestAccess($pdo,$merchant,$environment);
@@ -36,9 +36,11 @@ final class PdoPublishedEventReader implements PublicEventBackend
             $grant=$session!==null && $s['event']->visibility!==Visibility::Public?$this->guests->resolve($workspace,$event,$session,$s):null;
             if (!Policy::guestMayRead($s['event'],new \DateTimeImmutable('@'.$s['asOf']),$grant)) return $this->finish(null);
             $project=$this->projectWithin($workspace,$event,$s);
+            $mainTiming=$privateArtworkOnly?null:$this->timing?->readWithin($workspace,$event,$s);
             if (!$this->publication->stillReadable($s,$grant)) return $this->finish(null);
             $out=['project'=>$project,'indexable'=>Policy::mayIndex($s['event'])];
             if ($grant!==null) $out['privateArtwork']=true;
+            if ($mainTiming!==null) $out['mainTiming']=$mainTiming;
             if ($privateArtworkOnly) {
                 $out['workspace']=$workspace;$out['event']=$event;$out['revisionId']=$s['revisionId'];$out['policyVersion']=$s['event']->policyVersion;
             }
@@ -64,8 +66,11 @@ final class PdoPublishedEventReader implements PublicEventBackend
             $project=$this->projectWithin($workspace,$event,$s);
             $title=self::metadataText($project['title'],120);$intro=self::metadataText($project['intro'],300);
             $meta=ShareMetadata::event($s['event'],$profile,$slug,$title,$intro,null,'',$row['locale']);
+            $mainTiming=$this->timing?->readWithin($workspace,$event,$s);
             if (!$this->publication->stillReadable($s)) return $this->finish(null);
-            return $this->finish(['project'=>$project,'metadata'=>$meta,'workspace'=>$workspace,'event'=>$event,'revisionId'=>$s['revisionId'],'policyVersion'=>$s['event']->policyVersion]);
+            $out=['project'=>$project,'metadata'=>$meta,'workspace'=>$workspace,'event'=>$event,'revisionId'=>$s['revisionId'],'policyVersion'=>$s['event']->policyVersion];
+            if ($mainTiming!==null) $out['mainTiming']=$mainTiming;
+            return $this->finish($out);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
             throw new \RuntimeException('Public read unavailable');

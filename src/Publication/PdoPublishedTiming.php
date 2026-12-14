@@ -30,7 +30,7 @@ final class PdoPublishedTiming implements OwnerPublishedTimingBackend
         if (!$this->pdo->inTransaction()) throw new \LogicException('Authorized publication snapshot required');
         if ($snapshot['event']->id!==$event||!Policy::isLive($snapshot['event'])) return null;
         $revision=$snapshot['revisionId'];PriceQuote::identifier($revision);
-        $row=$this->q("SELECT s.version,s.changed_at,t.version AS timing_version,DATE_FORMAT(t.starts_at,'%Y-%m-%dT%H:%i:%sZ') AS start,DATE_FORMAT(t.ends_at,'%Y-%m-%dT%H:%i:%sZ') AS end,t.time_zone AS zone FROM event_published_timing s JOIN organizer_event_timing_revisions t ON t.workspace_id=s.workspace_id AND t.event_id=s.event_id AND t.version=s.timing_version WHERE s.workspace_id=? AND s.event_id=? AND s.policy_version=? AND s.revision_id=?",[...$scope,$snapshot['event']->policyVersion,hex2bin($revision)])->fetch(\PDO::FETCH_ASSOC);
+        $row=$this->q("SELECT s.version,s.changed_at,t.version AS timing_version,DATE_FORMAT(t.starts_at,'%Y-%m-%dT%H:%i:%sZ') AS `start`,DATE_FORMAT(t.ends_at,'%Y-%m-%dT%H:%i:%sZ') AS `end`,t.time_zone AS zone FROM event_published_timing s JOIN organizer_event_timing_revisions t ON t.workspace_id=s.workspace_id AND t.event_id=s.event_id AND t.version=s.timing_version WHERE s.workspace_id=? AND s.event_id=? AND s.policy_version=? AND s.revision_id=?",[...$scope,$snapshot['event']->policyVersion,hex2bin($revision)])->fetch(\PDO::FETCH_ASSOC);
         if ($row===false) return null;
         $sequence=self::number($row['version'],self::MAX_VERSION);$stamp=self::number($row['changed_at'],253402300799);
         $timingVersion=self::number($row['timing_version'],EventTiming::MAX_VERSION);

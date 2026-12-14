@@ -8,7 +8,7 @@ use Celebritte\Studio\StudioPng;
 /** Accessible server-rendered public invitation; full authored vector art remains in the interactive view. */
 final class PublicEventHtml
 {
-    public static function render(ShareMetadata $meta,array $project,string $workspace,string $event,bool $downloads=false): string
+    public static function render(ShareMetadata $meta,array $project,string $workspace,string $event,bool $downloads=false,bool $hasCalendar=false): string
     {
         if (!$meta->publicEvent||$meta->indexable||!preg_match('/\A[0-9a-f]{32}\z/D',$workspace)||!preg_match('/\A[0-9a-f]{32}\z/D',$event)) throw new \InvalidArgumentException('Invalid public laboratory page');
         $e=ShareMetadata::escape(...);$locale=$meta->locale;
@@ -50,6 +50,10 @@ final class PublicEventHtml
                 foreach (['pdf','png','jpg'] as $kind) $nav.='<a href="'.$e($exports.'/card/'.$format.'/download.'.$kind).'">'.$e($downloadLabel.' '.strtoupper($kind)).'</a> ';
                 $nav.='</p>';
             }
+        }
+        if ($hasCalendar) {
+            $calendarLabel=match($locale){'en'=>'Add event to calendar (.ics)','pt'=>'Adicionar evento ao calendário (.ics)',default=>'Agregar evento al calendario (.ics)'};
+            $nav.='<p><a href="'.$e($exports.'/calendar.ics').'">'.$e($calendarLabel).'</a></p>';
         }
         $nav.='</nav>';
         $css='*{box-sizing:border-box}body{margin:0;background:'.$color['bg'].';color:'.$color['ink'].';font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px}header,section{padding:clamp(20px,5vw,48px);margin:16px 0;background:'.$color['paper'].';border:1px solid '.$color['accent'].';border-radius:12px;overflow-wrap:anywhere}header{text-align:center}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:clamp(2rem,8vw,4rem)}p{white-space:pre-wrap}img{display:block;max-width:100%;height:auto;margin:20px auto;border-radius:8px}a{display:inline-block;padding:12px 20px;border:1px solid currentColor;border-radius:8px;color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.eyebrow{letter-spacing:.1em;text-transform:uppercase}footer{text-align:center;padding:20px}';
