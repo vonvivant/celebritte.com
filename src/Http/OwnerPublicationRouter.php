@@ -81,6 +81,7 @@ final class OwnerPublicationRouter
             if (!is_string($length)||!preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D',$length)) return GuestEventResponse::error(400);
             $max=$op==='draft'?self::MAX_PROJECT:512;if ((int)$length>$max) return GuestEventResponse::error(413);
             if (!$this->quota->allow('POST',$peer,$digest)) return GuestEventResponse::error(429);
+            if ($op==='deliver'&&$this->delivery!==null&&!$this->quota->allowInvitationMail($peer,$digest,$e)) return GuestEventResponse::error(429);
             $body=@stream_get_contents($input,$max+1);if ($body===false) return GuestEventResponse::error(503);
             if (strlen($body)>$max) return GuestEventResponse::error(413);
             if (strlen($body)!==(int)$length) return GuestEventResponse::error(400);

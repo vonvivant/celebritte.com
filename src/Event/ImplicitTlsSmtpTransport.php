@@ -22,7 +22,7 @@ final class ImplicitTlsSmtpTransport implements OrganizerMailTransport
     public function __serialize(): array { throw new \LogicException('SMTP transport cannot be serialized'); }
 
     /** Only a final positive DATA reply constitutes acceptance. After DATA starts, unknown results are ambiguous. */
-    public function send(#[\SensitiveParameter] string $address,string $subject,string $body): string
+    public function send(#[\SensitiveParameter] string $address,string $subject,#[\SensitiveParameter] string $body): string
     {
         if (!self::mailbox($address) || strlen($subject)<1 || strlen($subject)>160 || preg_match('//u',$subject)!==1
             || preg_match('/[\x00-\x1f\x7f]/',$subject) || strlen($body)>8192 || preg_match('//u',$body)!==1 || str_contains($body,"\0")) return 'permanent_failure';
@@ -92,7 +92,7 @@ final class ImplicitTlsSmtpTransport implements OrganizerMailTransport
         }
         throw new \RuntimeException('SMTP reply limit');
     }
-    private function message(string $address,string $subject,string $body): string
+    private function message(string $address,string $subject,#[\SensitiveParameter] string $body): string
     {
         // RFC 2047 encoded words stay below 75 characters without splitting UTF-8 characters.
         $words=[]; $chunk='';

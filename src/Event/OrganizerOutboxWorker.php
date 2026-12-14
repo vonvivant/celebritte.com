@@ -20,7 +20,7 @@ interface OrganizerRecipientResolver
 /** Return accepted/transient_failure/permanent_failure/uncertain, or suppressed only before any SMTP attempt; throw only on unknown outcome. */
 interface OrganizerMailTransport
 {
-    public function send(#[\SensitiveParameter] string $address,string $subject,string $body): string;
+    public function send(#[\SensitiveParameter] string $address,string $subject,#[\SensitiveParameter] string $body): string;
 }
 
 /** Bounded delivery orchestration; no scheduler, implicit recipient or network transport. */
