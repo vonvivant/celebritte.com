@@ -12,7 +12,7 @@ import tempfile
 MARKER = '__CELEBRITTE_ARTWORK_PAYLOAD__'
 FORMATS = {'portrait': (540, 960, 2), 'square': (540, 540, 2),
            'postcard': (100 * 96 / 25.4, 150 * 96 / 25.4, 3.125)}
-URL = re.compile(r'https://celebritte\.com/[a-z0-9-]{3,30}/[a-z0-9-]{1,80}\Z')
+URL = re.compile(r'https://celebritte\.com/[a-z0-9][a-z0-9-]{1,28}[a-z0-9]/[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?\Z')
 MAX_INPUT = 4 * 1024 * 1024
 MAX_OUTPUT = 32 * 1024 * 1024
 
@@ -47,14 +47,20 @@ def extract_payload(shell, source, preset):
         raise ValueError('Payload exceeds budget')
     payload = json.loads(raw, object_pairs_hook=unique_object)
     keys = {'project', 'url', 'locale'} | ({'print'} if preset == 'postcard' else set())
+    if isinstance(payload, dict) and preset != 'postcard' and 'digital' in payload:
+        keys.add('digital')
+        if payload['digital'] != preset:
+            raise ValueError('Digital sheet does not match requested preset')
     if (not isinstance(payload, dict) or set(payload) != keys
             or not isinstance(payload['project'], dict) or not isinstance(payload['url'], str)
-            or not URL.fullmatch(payload['url']) or payload['locale'] not in ('es', 'en', 'pt')):
+            or not URL.fullmatch(payload['url']) or '--' in payload['url'] or payload['locale'] not in ('es', 'en', 'pt')):
         raise ValueError('Invalid public artwork projection or preset')
     if preset == 'postcard':
         pr = payload['print']
         if not isinstance(pr, dict) or set(pr) != {'format', 'qr'} or pr['format'] != 'postcard':
             raise ValueError('Postcard requires its authorized QR projection')
+    else:
+        payload['digital'] = preset
     # Reconstruct from release code; never execute HTML/scripts supplied by the input file.
     encoded = json.dumps(payload, ensure_ascii=True, allow_nan=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
     return shell.replace(MARKER, encoded), payload['url']
@@ -69,12 +75,9 @@ body.print-postcard .artwork-main{margin:0!important;padding:0!important;width:1
 @page artwork-postcard{size:100mm 150mm;margin:0}'''
     w, h, _ = FORMATS[preset]
     return f'''html,body.artwork-body{{margin:0!important;padding:0!important;width:{w}px;height:{h}px}}
-body.artwork-body .artwork-main{{width:{w}px;height:{h}px;margin:0;padding:0;display:flex;flex-direction:column;max-width:none}}
-.artwork-main #notice{{flex:0 0 auto;margin:0;padding:6px 12px;font-size:12px}}
-.artwork-main .canvas{{flex:1 1 0;min-height:0;width:100%;margin:0;overflow:hidden}}
-.artwork-main #preview{{height:100%;display:flex;flex-direction:column}}
-.artwork-main #preview .invite-card{{flex:1 1 0;min-height:0!important;margin:0!important}}
-.artwork-main #print-fit,.artwork-main #print-action,.artwork-main #status{{display:none!important}}
+body.digital-artwork .artwork-main,body.digital-artwork .artwork-main .canvas{{width:{w}px!important;max-width:none!important;margin:0!important;padding:0!important}}
+body.digital-artwork .artwork-main #preview{{width:{w}px;height:{h}px}}
+.artwork-main #notice,.artwork-main #print-fit,.artwork-main #print-action,.artwork-main #status{{display:none!important}}
 @page{{size:{w}px {h}px;margin:0}}'''
 
 
@@ -85,8 +88,9 @@ FIT = '''(preset) => {
  const within=(a,b)=>a.width>0&&a.height>0&&[a.top,a.right,a.bottom,a.left,b.top,b.right,b.bottom,b.left].every(Number.isFinite)&&a.top>=b.top-1&&a.left>=b.left-1&&a.right<=b.right+1&&a.bottom<=b.bottom+1;
  const fits=n=>n.clientWidth>0&&n.clientHeight>0&&n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1;
  if(!within(page.getBoundingClientRect(),main.getBoundingClientRect())||!within(card.getBoundingClientRect(),page.getBoundingClientRect())||!fits(main)||!fits(page))return false;
- if(preset!=='postcard'&&(!fits(notice)||!within(notice.getBoundingClientRect(),main.getBoundingClientRect())))return false;
- if(preset==='postcard'&&(!page.classList.contains('print-fit-ok')||document.querySelector('#print-action')?.disabled!==false))return false;
+ if(!page.classList.contains('print-fit-ok')||document.querySelector('#print-action')?.disabled!==false)return false;
+ const footer=page.querySelector(preset==='postcard'?'.artwork-qr':'.artwork-digital-label');
+ if(!footer||!fits(footer)||!within(footer.getBoundingClientRect(),page.getBoundingClientRect())||card.getBoundingClientRect().bottom>footer.getBoundingClientRect().top+1)return false;
  const foreground=Array.from(card.children).filter(n=>['H1','P','SPAN','FIGURE','A'].includes(n.tagName));
  if(!foreground.some(n=>n.tagName==='H1')||!foreground.some(n=>n.tagName==='A'))return false;
  return foreground.every(n=>within(n.getBoundingClientRect(),card.getBoundingClientRect())&&fits(n))&&Array.from(page.querySelectorAll('img')).every(n=>n.complete&&n.naturalWidth>0);
@@ -160,7 +164,7 @@ def render(shell, source, preset, kind, chromium, no_sandbox=False):
                 data = page.pdf(width=f'{w}px', height=f'{h}px', print_background=True,
                                 display_header_footer=False, margin={'top':'0','bottom':'0','left':'0','right':'0'})
             else:
-                target = page.locator('#preview' if preset == 'postcard' else '.artwork-main')
+                target = page.locator('#preview')
                 options = {'type': 'png'} if kind == 'png' else {'type': 'jpeg', 'quality': 95}
                 data = target.screenshot(animations='disabled', **options)
             if blocked or errors or not page.evaluate(FIT, preset):

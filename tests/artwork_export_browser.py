@@ -32,6 +32,8 @@ for preset in export.FORMATS:
                'url': 'https://celebritte.com/test-user/event', 'locale': 'es'}
     if preset == 'postcard':
         payload['print'] = {'format': 'postcard', 'qr': qr}
+    if preset != 'postcard':
+        payload['digital'] = preset
     source = shell.replace(export.MARKER, json.dumps(payload, ensure_ascii=True))
     for kind in ('pdf', 'png', 'jpg'):
         data = export.render(shell, source, preset, kind, chromium, no_sandbox)
