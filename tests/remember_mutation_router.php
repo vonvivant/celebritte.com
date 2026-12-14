@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OwnerEvents','Event/OrganizerBackend','Event/RememberPlanner','Event/EventTiming','Event/RememberRule','Event/PdoOrganizerContentWriter','Sharing/OrganizerCalendar','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OwnerEvents','Event/OrganizerBackend','Event/RememberPlanner','Event/EventTiming','Event/RememberRule','Event/PdoRememberConsent','Event/PdoOrganizerContentWriter','Sharing/OrganizerCalendar','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
 use Celebritte\Event\{OrganizerBackend,OrganizerContentBackend,RememberRule,EventTiming};
 use Celebritte\Http\OrganizerRouter;
 use Celebritte\Security\{OrganizerThrottle,RateLimitStore,SessionTransport};
@@ -60,4 +60,14 @@ $backend->result='UPDATED';ck(submit($r,$timingPost,['csrf'=>$csrf,'op'=>'update
 ck(send($r,array_replace($cal,['HTTP_COOKIE'=>'']))->status===403);
 ck(send($r,array_replace($cal,['REQUEST_METHOD'=>'POST']))->status===405);
 ck(send($r,array_replace($cal,['REQUEST_URI'=>$cal['REQUEST_URI'].'?x=1']))->status===404);
+$consentPost=array_replace($timingPost,['REQUEST_URI'=>$base['REQUEST_URI'].'/remember-email/'.$e]);
+$consent=['csrf'=>$csrf,'op'=>'create','version'=>'0','enabled'=>'1'];
+$backend->result='CREATED';ck(submit($r,$consentPost,$consent)->status===200);
+ck(end($backend->calls)[4]==='remember-email'&&end($backend->calls)[7]===['enabled'=>true]);
+$before=count($backend->calls);
+foreach ([['enabled'=>'true'],['enabled'=>'2'],['address'=>'someone@example.invalid'],['op'=>'delete'],['csrf'=>$dashboard['rememberCsrf']]] as $bad)ck(submit($r,$consentPost,array_replace($consent,$bad))->status===($bad===['csrf'=>$dashboard['rememberCsrf']]?403:400));
+ck(submit($r,array_replace($consentPost,['REQUEST_URI'=>$base['REQUEST_URI'].'/remember-email/'.$id]),$consent)->status===404);
+ck(count($backend->calls)===$before);
+$backend->result='UPDATED';ck(submit($r,$consentPost,array_replace($consent,['op'=>'update','version'=>'1','enabled'=>'0']))->status===200);
+ck(end($backend->calls)[7]===['enabled'=>false]);
 echo "$n private planning mutation and calendar router checks passed\n";
