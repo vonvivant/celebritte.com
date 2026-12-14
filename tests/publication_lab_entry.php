@@ -59,7 +59,7 @@ ck($r->status===200&&str_contains($r->body(),$studioPage)&&str_contains($r->body
 ck(str_contains(implode(' ',array_column($r->headers(),1)),"img-src data:"));
 ck($send(array_replace($base,['REQUEST_URI'=>$studioPage]+$cookie),'',true,null,fn()=>'<body data-lab-path=""></body>')->status===503);
 $publicPath='/public-event-lab/valentina/boda';
-foreach(['/qr.png','/card/digital-square','/card/print-postcard','/card/artwork','/card/artwork-print','/card/artwork-portrait','/card/artwork-square','/card/artwork-print-landscape','/card/artwork-print-portrait'] as $suffix){
+foreach(['/qr.png','/calendar.ics','/card/digital-square','/card/print-postcard','/card/artwork','/card/artwork-print','/card/artwork-portrait','/card/artwork-square','/card/artwork-print-landscape','/card/artwork-print-portrait'] as $suffix){
     $start=$calls;ck($send(array_replace($base,['REQUEST_URI'=>$publicPath.$suffix,'REQUEST_METHOD'=>'POST']))->status===405&&$calls===$start);
     ck($send(array_replace($base,['REQUEST_URI'=>$publicPath.$suffix,'HTTP_SEC_FETCH_SITE'=>'cross-site']))->status===404&&$calls===$start+1);
 }

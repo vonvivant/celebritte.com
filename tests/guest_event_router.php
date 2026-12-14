@@ -51,3 +51,18 @@ ck(send($router,$detailRoute,'x')->status===400&&count($details->calls)===$befor
 $q->allowed=false;ck(send($router,$detailRoute)->status===429&&count($details->calls)===$before);$q->allowed=true;
 $details->data=null;ck(send($router,$detailRoute)->status===404);
 echo "$n guest details router checks passed\n";
+
+foreach(['Event/RememberPlanner','Event/EventTiming','Sharing/PublishedEventCalendar'] as $file) require_once __DIR__.'/../src/'.$file.'.php';
+$n=0;$backend->fail=false;$router=new GuestEventRouter($backend,$throttle);$calendarRoute=array_replace($base,['REQUEST_URI'=>$base['REQUEST_URI'].'/calendar.ics']);
+$t=['start'=>'2027-06-15T21:30:00Z','end'=>'2027-06-16T01:00:00Z','zone'=>'UTC','sequence'=>1,'updatedAt'=>1797150000];
+$backend->project=['project'=>['title'=>'Demo'],'indexable'=>false,'privateArtwork'=>true,'mainTiming'=>$t+['internal'=>'secret']];
+$response=send($router,$base+['HTTP_COOKIE'=>$name.'='.$session]);$project=json_decode($response->body(),true);
+ck($response->status===200&&$project['mainTiming']===['title'=>'Demo','start'=>$t['start'],'end'=>$t['end'],'zone'=>'UTC']&&!str_contains($response->body(),'internal'));
+$response=send($router,$calendarRoute+['HTTP_COOKIE'=>$name.'='.$session]);ck($response->status===200&&str_contains($response->body(),"CLASS:PRIVATE\r\n")&&in_array(['Content-Disposition','attachment; filename="celebritte-event.ics"'],$response->headers(),true)&&end($backend->calls)===[$w,$e,$session]);
+ck(send($router,$calendarRoute)->status===503); // backend must not return a private grant without a session
+$backend->project=['project'=>['title'=>'Demo'],'indexable'=>false,'mainTiming'=>$t];ck(send($router,$calendarRoute)->status===200);
+$backend->project=null;ck(send($router,$calendarRoute)->status===404);
+$backend->project=['project'=>['title'=>'Demo'],'indexable'=>false];ck(send($router,$calendarRoute)->status===404);
+$before=count($backend->calls);ck(send($router,array_replace($calendarRoute,['REQUEST_METHOD'=>'POST']))->status===405&&count($backend->calls)===$before);
+$q->allowed=false;ck(send($router,$calendarRoute)->status===429&&count($backend->calls)===$before);
+echo "$n guest main calendar router checks passed\n";

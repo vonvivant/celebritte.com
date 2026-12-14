@@ -81,6 +81,8 @@ bash scripts/php-strict.sh tests/organizer_rsvp_csv.php
 bash scripts/php-strict.sh tests/event_schedule.php
 bash scripts/php-strict.sh tests/event_timing.php
 bash scripts/php-strict.sh tests/event_timing_calendar.php
+bash scripts/php-strict.sh tests/published_event_calendar.php
+bash scripts/php-strict.sh tests/published_event_timing.php
 bash scripts/php-strict.sh tests/remember_planner.php
 bash scripts/php-strict.sh tests/remember_rules.php
 bash scripts/php-strict.sh tests/remember_consent.php

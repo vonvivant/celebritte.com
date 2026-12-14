@@ -84,3 +84,20 @@ $response=send($mr,$post('deliver',$mail,$grantData['deliveryCsrf']),$mail);ck($
 ck(array_column(end($q->rules),1)===[6,3,3,3]);
 $ms->allowed=false;ck(send($mr,$post('deliver',$mail,$grantData['deliveryCsrf']),$mail)->status===404&&$mt->sends===1);
 echo "$n owner invitation mail router checks passed\n";
+
+require_once __DIR__.'/../src/Publication/PdoPublishedTiming.php';
+final class OwnerTimingFixture implements \Celebritte\Publication\OwnerPublishedTimingBackend {
+ public array $calls=[];public string $result='SHARED';
+ public function view(string $digest,string $workspace,string $event):?array{return ['shareVersion'=>'0','policyVersion'=>'8','revisionId'=>str_repeat('c',32),'current'=>['version'=>'1','fields'=>null],'shared'=>null,'status'=>'NONE','canShare'=>false];}
+ public function set(string $digest,string $workspace,string $event,int $policyVersion,?string $revision,int $shareVersion,?int $timingVersion):array{$this->calls[]=func_get_args();return ['result'=>$this->result];}
+}
+$n=0;$timing=new OwnerTimingFixture;$tr=new OwnerPublicationRouter($b,$t,new OrganizerThrottle($q,str_repeat('l',32)),timing:$timing);
+$view=send($tr,array_replace($base,['REQUEST_URI'=>$root.'/timing']));$v=json_decode($view->body(),true);
+ck($view->status===200&&$v['shareVersion']==='0'&&is_string($v['csrf'])&&json_decode(send($tr,$base)->body(),true)['timingAvailable']===true);
+$payload=json_encode(['policyVersion'=>'8','revisionId'=>$id,'shareVersion'=>'0','timingVersion'=>'1']);
+ck(send($tr,$post('timing',$payload,$g['csrf']),$payload)->status===403&&!$timing->calls);
+ck(send($tr,$post('timing',$payload,$v['csrf']),$payload)->status===200&&$timing->calls===[[$digest,$w,$e,8,$id,0,1]]);
+foreach(['10001',1] as $bad){$raw=json_encode(['policyVersion'=>'8','revisionId'=>$id,'shareVersion'=>'0','timingVersion'=>$bad]);ck(send($tr,$post('timing',$raw,$v['csrf']),$raw)->status===400);}
+$timing->result='CONFLICT';ck(send($tr,$post('timing',$payload,$v['csrf']),$payload)->status===409);
+$timing->result='WITHDRAWN';$raw=json_encode(['policyVersion'=>'8','revisionId'=>null,'shareVersion'=>'1','timingVersion'=>null]);ck(send($tr,$post('timing',$raw,$v['csrf']),$raw)->status===200&&end($timing->calls)===[$digest,$w,$e,8,null,1,null]);
+echo "$n owner main calendar route checks passed\n";
