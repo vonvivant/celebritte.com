@@ -6,7 +6,7 @@ namespace Celebritte\Sharing;
 final class PublishedArtworkCard
 {
     private const MARKER='__CELEBRITTE_ARTWORK_PAYLOAD__';
-    public static function render(ShareMetadata $meta,array $project):string
+    public static function render(ShareMetadata $meta,array $project,bool $print=false):string
     {
         if (!$meta->publicEvent||$meta->indexable) throw new \InvalidArgumentException('Public laboratory card required');
         PublicEventUrl::validate($meta->url);
@@ -26,7 +26,9 @@ final class PublishedArtworkCard
                 $p['media']['blocks']=[];
             }
         }
-        $json=json_encode(['project'=>$p,'url'=>$meta->url,'locale'=>$meta->locale],JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+        $payload=['project'=>$p,'url'=>$meta->url,'locale'=>$meta->locale];
+        if ($print) $payload['print']=['format'=>'postcard','qr'=>'data:image/png;base64,'.base64_encode((new LocalQrEncoder())->encode($meta->url))];
+        $json=json_encode($payload,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
         $shell=file_get_contents(__DIR__.'/../../studio/artwork-card.html',false,null,0,524289);
         if (!is_string($shell)||strlen($shell)>524288||substr_count($shell,self::MARKER)!==1||strlen($json)>3145728) throw new \RuntimeException('Artwork shell unavailable or exceeds budget');
         return str_replace(self::MARKER,$json,$shell);

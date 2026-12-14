@@ -1,7 +1,8 @@
 // Public, single-card renderer. The server supplies only the authorized card projection.
 // No remote assets, editor state persistence or guest requests.
 function renderArtwork(payload){
- projectRecord(payload,['project','url','locale']);
+ const printing=Object.hasOwn(payload,'print');projectRecord(payload,['project','url','locale',...(printing?['print']:[])]);
+ if(printing)validatePrint(payload.print);
  if(!['es','en','pt'].includes(payload.locale)||typeof payload.url!=='string'||!/^https:\/\/celebritte\.com\/[a-z0-9-]{3,30}\/[a-z0-9-]{1,80}$/.test(payload.url))projectFail();
  state=guestState(payload.project);state.motion='off';state.scrollEffects='off';
  const labels={es:['Vista de laboratorio. La dirección canónica aún no está activa.','Abrir invitación','Tarjeta de invitación'],en:['Laboratory preview. The canonical invitation address is not active yet.','Open invitation','Invitation card'],pt:['Prévia de laboratório. O endereço canônico ainda não está ativo.','Abrir convite','Cartão de convite']}[payload.locale];
@@ -12,12 +13,48 @@ function renderArtwork(payload){
  const button=card.querySelector('button.open-invite');if(!button)projectFail();
  const link=el('a',labels[1]);link.className='open-invite';link.href=payload.url;link.rel='noopener noreferrer';button.replaceWith(link);
  const photo=card.querySelector('img');if(photo)photo.alt={es:'Fotografía de portada',en:'Cover photograph',pt:'Foto de capa'}[payload.locale];
- p.append(card);applyTypography(p);
+ p.append(card);if(printing)setupPostcard(p,card,payload.print,payload.locale);applyTypography(p);
+ if(printing)refreshPrintFit();
  document.documentElement.lang=payload.locale;document.title='Celebritte · '+state.title;by('notice').textContent=labels[0];by('status').hidden=true;
+}
+// Print layout is intentionally separate from digital preview. QR is produced locally by the trusted server.
+function validatePrint(raw){
+ projectRecord(raw,['format','qr']);
+ if(raw.format!=='postcard'||typeof raw.qr!=='string'||raw.qr.length>1400000||!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(raw.qr))projectFail();
+ const info=projectImage(raw.qr);if(!info||info.w!==info.h||info.w<444||info.w>684)projectFail();
+}
+let printCheck=null;
+function postcardFits(page,card,qr){
+ if(!page||!card||!qr||!page.clientWidth||!page.clientHeight)return false;
+ const outer=page.getBoundingClientRect(),inside=card.getBoundingClientRect(),code=qr.getBoundingClientRect();
+ if(![outer,inside,code].every(r=>[r.top,r.bottom,r.left,r.right].every(Number.isFinite)))return false;
+ const within=(r,b)=>r.top>=b.top-1&&r.left>=b.left-1&&r.bottom<=b.bottom+1&&r.right<=b.right+1;
+ if(!within(inside,outer)||!within(code,outer)||inside.bottom>code.top+1||page.scrollWidth>page.clientWidth+1||page.scrollHeight>page.clientHeight+1)return false;
+ // Authored background art may intentionally extend beyond the card. Foreground content may not.
+ return Array.from(card.children).filter(n=>['H1','P','SPAN','FIGURE','A'].includes(n.tagName)).every(n=>within(n.getBoundingClientRect(),inside)&&n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1);
+}
+function refreshPrintFit(){if(printCheck)printCheck();}
+function setupPostcard(page,card,print,locale){
+ document.body.classList.add('print-postcard');
+ const box=el('div');box.className='artwork-qr';
+ const img=el('img');img.src=print.qr;img.alt='QR';img.width=114;img.height=114;
+ const labels={es:['Postal de laboratorio · URL aún no activa','El contenido no cabe en 100 × 150 mm. Acortá los textos o usá la tarjeta digital. No se imprimirá una postal recortada.','Postal 100 × 150 mm: lista para vista previa de impresión. Verificá escala 100 % y escaneá el QR.'],en:['Laboratory postcard · URL not active','Content does not fit 100 × 150 mm. Shorten the text or use the digital card. The postcard will not be printed cropped.','100 × 150 mm postcard: print preview ready. Verify 100% scale and scan the QR.'],pt:['Postal de laboratório · URL não ativa','O conteúdo não cabe em 100 × 150 mm. Reduza os textos ou use o cartão digital. O postal não será impresso cortado.','Postal 100 × 150 mm: pronto para prévia de impressão. Verifique a escala de 100% e leia o QR.']}[locale];
+ box.append(img,el('p',labels[0]));page.append(box);
+ const status=by('print-fit'),button=by('print-action');status.hidden=false;button.hidden=false;
+ printCheck=()=>{
+  const photo=card.querySelector('img');
+  const ready=img.complete&&img.naturalWidth>0&&(!photo||(photo.complete&&photo.naturalWidth>0))&&postcardFits(page,card,box);
+  page.classList.toggle('print-fit-ok',ready);document.body.classList.toggle('print-ready',ready);button.disabled=!ready;status.textContent=ready?labels[2]:labels[1];
+ };
+ img.addEventListener('load',refreshPrintFit);img.addEventListener('error',refreshPrintFit);
+ const photo=card.querySelector('img');if(photo){photo.addEventListener('load',refreshPrintFit);photo.addEventListener('error',refreshPrintFit);}
+ window.addEventListener('resize',refreshPrintFit);window.addEventListener('beforeprint',refreshPrintFit);
+ if(document.fonts)document.fonts.ready.then(refreshPrintFit);
+ button.onclick=()=>{refreshPrintFit();if(!button.disabled)window.print();};
 }
 function initArtwork(){
  const data=by('artwork-data');
  try{const payload=JSON.parse(data.textContent);data.textContent='';renderArtwork(payload);}
- catch{data.textContent='';by('preview').replaceChildren();by('status').hidden=false;}
+ catch{data.textContent='';by('preview').replaceChildren();by('status').hidden=false;by('print-action').hidden=true;by('print-action').disabled=true;}
 }
 initArtwork();

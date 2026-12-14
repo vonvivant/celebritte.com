@@ -21,7 +21,7 @@ final class PublicationLabEntry
             $uri=$server['REQUEST_URI']??null;$method=$server['REQUEST_METHOD']??null;
             if (!is_string($uri)) return GuestEventResponse::error(404);
             $page=preg_match('~\A/(guest-view-lab|owner-publication-panel-lab|owner-studio-lab)/[0-9a-f]{32}/[0-9a-f]{32}\z~D',$uri,$p)===1;
-            $public=!$page&&preg_match('~\A/public-event-lab/[a-z0-9-]{3,30}/[a-z0-9-]{1,80}(?:/qr\.png|/card/(?:artwork|digital-portrait|digital-square|print-landscape|print-portrait|print-postcard))?\z~D',$uri)===1;
+            $public=!$page&&preg_match('~\A/public-event-lab/[a-z0-9-]{3,30}/[a-z0-9-]{1,80}(?:/qr\.png|/card/(?:artwork|artwork-print|digital-portrait|digital-square|print-landscape|print-portrait|print-postcard))?\z~D',$uri)===1;
             $guest=!$page&&!$public&&preg_match('~\A/guest-event-lab/[0-9a-f]{32}/[0-9a-f]{32}(/redeem|/leave|/rsvp|/details|/agenda\.ics|/inbox(?:/page/([1-9]))?)?\z~D',$uri,$g)===1;
             $owner=!$page&&!$public&&!$guest&&preg_match('~\A/owner-publication-lab/[0-9a-f]{32}/[0-9a-f]{32}/(grants|draft|history|restore|issue|revoke|publish|unpublish)\z~D',$uri,$o)===1;
             if (!$page&&!$public&&!$guest&&!$owner) return GuestEventResponse::error(404);
