@@ -36,6 +36,14 @@ final class PdoRememberDelivery implements OrganizerOutboxStore,OrganizerRecipie
         } catch (\Throwable) {$this->fail('Remember enqueue not confirmed');}
     }
 
+    /** Cheap scoped check before charging a global claim quota during a multi-event sweep. */
+    public function hasDue():bool
+    {
+        $this->independent();
+        $v=$this->stmt("SELECT 1 FROM organizer_remember_delivery d JOIN organizer_remember_occurrences o ON o.occurrence_id=d.occurrence_id WHERE o.workspace_id=? AND o.event_id=? AND d.merchant=? AND d.environment=? AND d.state='PENDING' AND d.attempts<6 AND d.available_at<=UTC_TIMESTAMP(6) AND o.planned_at>UTC_TIMESTAMP(6)-INTERVAL 850 SECOND AND o.planned_at<=UTC_TIMESTAMP(6) LIMIT 1",[...$this->scope,$this->merchant,$this->environment])->fetchColumn();
+        return $v===1||$v==='1';
+    }
+
     public function claim():?array
     {
         $this->independent();
