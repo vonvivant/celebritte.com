@@ -4,11 +4,11 @@ declare(strict_types=1);
 // Explicit one-event sandbox worker. No installation, migration, cron or public dispatch.
 if (PHP_SAPI!=='cli') {http_response_code(404);exit(1);}
 ini_set('display_errors','0');ini_set('log_errors','0');ini_set('zend.exception_ignore_args','1');
-if ($argc!==9||!in_array($argv[1]??'',['--check-config','--enqueue-lab','--send-authorized-lab'],true)||!in_array($argv[8]??'',['--activities-only','--with-main-date'],true)) {
-    fwrite(STDERR,"Usage: remember-delivery-lab.php --check-config|--enqueue-lab|--send-authorized-lab DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT SANDBOX_MERCHANT WORKSPACE_ID EVENT_ID --activities-only|--with-main-date\n");exit(2);
+if ($argc!==9||!in_array($argv[1]??'',['--check-config','--enqueue-lab','--send-authorized-lab','--send-authorized-with-unsubscribe-lab'],true)||!in_array($argv[8]??'',['--activities-only','--with-main-date'],true)) {
+    fwrite(STDERR,"Usage: remember-delivery-lab.php --check-config|--enqueue-lab|--send-authorized-lab|--send-authorized-with-unsubscribe-lab DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT SANDBOX_MERCHANT WORKSPACE_ID EVENT_ID --activities-only|--with-main-date\n");exit(2);
 }
 use Celebritte\Infrastructure\{DatabaseConfig,PhpRuntime,SmtpWorkerConfig};
-use Celebritte\Event\{PdoOrganizerMailSuppression,SuppressedOrganizerRecipient,OwnerEvents,PdoRememberDelivery,OrganizerOutboxWorker,QuotaLimitedOrganizerOutbox};
+use Celebritte\Event\{PdoOrganizerUnsubscribe,UnsubscribeLinkMailTransport,PdoOrganizerMailSuppression,SuppressedOrganizerRecipient,OwnerEvents,PdoRememberDelivery,OrganizerOutboxWorker,QuotaLimitedOrganizerOutbox};
 use Celebritte\Security\FileRateLimitStore;
 use Celebritte\Billing\PaymentReconciliation;
 try {
@@ -43,12 +43,20 @@ try {
         ];
         if ($main) $queries[]='SELECT workspace_id,event_id,version,starts_at,time_zone,created_at FROM organizer_event_timing_revisions LIMIT 0';
         foreach ($queries as $sql) {$s=$pdo->query($sql);if ($s===false) throw new RuntimeException('Draft schema unavailable');$s->closeCursor();}
+        $mail=$config->transport();
+        if ($argv[1]==='--send-authorized-with-unsubscribe-lab') {
+            // Explicit operator assertion that the lab preference route is mounted and tested.
+            $s=$pdo->query('SELECT token_digest,email_digest,issued_at,expires_at FROM organizer_mail_unsubscribe_tokens LIMIT 0');
+            if ($s===false) throw new RuntimeException('Unsubscribe draft unavailable');
+            $s->closeCursor();
+            $mail=new UnsubscribeLinkMailTransport($mail,new PdoOrganizerUnsubscribe($pdo),new PdoOrganizerMailSuppression($pdo));
+        }
         $queue=new PdoRememberDelivery($pdo,$argv[6],$argv[7],$argv[5],'sandbox',$main,true);
         if ($argv[1]==='--enqueue-lab') return ['enqueued'=>$queue->enqueue()];
         // Never implicitly enqueue or materialize in the send command. Same global quota/lock as ordinary worker
         // when using the same private directory; operator must not allocate independent quota directories.
         $limited=new QuotaLimitedOrganizerOutbox($queue,new FileRateLimitStore($config->quotaDirectory()),$config->perMinute,$config->perQuarterHour);
-        $worker=new OrganizerOutboxWorker($limited,new SuppressedOrganizerRecipient($queue,new PdoOrganizerMailSuppression($pdo)),$config->transport(),true);
+        $worker=new OrganizerOutboxWorker($limited,new SuppressedOrganizerRecipient($queue,new PdoOrganizerMailSuppression($pdo)),$mail,true);
         return $worker->run($config->batchLimit)+['quotaLimited'=>$limited->limited(),'expiredPending'=>$queue->expiredPending(),'obsoletePending'=>$queue->obsoletePending()];
     });
     echo json_encode($result,JSON_THROW_ON_ERROR)."\n";

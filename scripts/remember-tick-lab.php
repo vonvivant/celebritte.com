@@ -3,11 +3,11 @@ declare(strict_types=1);
 // Explicit one-batch sandbox sweep. Never installed as a cron job by the application.
 if (PHP_SAPI!=='cli') {http_response_code(404);exit(1);}
 ini_set('display_errors','0');ini_set('log_errors','0');ini_set('zend.exception_ignore_args','1');
-if ($argc!==8||!in_array($argv[1]??'',['--check-config','--plan-lab','--send-authorized-lab'],true)||!preg_match('/\A(?:[1-9]|1[0-9]|20)\z/D',$argv[6]??'')||!in_array($argv[7]??'',['--activities-only','--with-main-date'],true)) {
-    fwrite(STDERR,"Usage: remember-tick-lab.php --check-config|--plan-lab|--send-authorized-lab DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT SANDBOX_MERCHANT MAX_EVENTS --activities-only|--with-main-date\n");exit(2);
+if ($argc!==8||!in_array($argv[1]??'',['--check-config','--plan-lab','--send-authorized-lab','--send-authorized-with-unsubscribe-lab'],true)||!preg_match('/\A(?:[1-9]|1[0-9]|20)\z/D',$argv[6]??'')||!in_array($argv[7]??'',['--activities-only','--with-main-date'],true)) {
+    fwrite(STDERR,"Usage: remember-tick-lab.php --check-config|--plan-lab|--send-authorized-lab|--send-authorized-with-unsubscribe-lab DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT SANDBOX_MERCHANT MAX_EVENTS --activities-only|--with-main-date\n");exit(2);
 }
 use Celebritte\Infrastructure\{DatabaseConfig,PhpRuntime,SmtpWorkerConfig};
-use Celebritte\Event\{PdoOrganizerMailSuppression,SuppressedOrganizerRecipient,PdoRememberScan,PdoRememberMaterializer,PdoRememberDelivery,OrganizerOutboxWorker,QuotaLimitedOrganizerOutbox};
+use Celebritte\Event\{PdoOrganizerUnsubscribe,UnsubscribeLinkMailTransport,PdoOrganizerMailSuppression,SuppressedOrganizerRecipient,PdoRememberScan,PdoRememberMaterializer,PdoRememberDelivery,OrganizerOutboxWorker,QuotaLimitedOrganizerOutbox};
 use Celebritte\Security\FileRateLimitStore;
 use Celebritte\Billing\PaymentReconciliation;
 try {
@@ -37,10 +37,18 @@ try {
         ] as $sql) {$s=$pdo->query($sql);if ($s===false) throw new RuntimeException('Draft schema unavailable');$s->closeCursor();}
         $main=$argv[7]==='--with-main-date';
         if ($main) {$s=$pdo->query('SELECT workspace_id,event_id,version,starts_at,time_zone,created_at FROM organizer_event_timing_revisions LIMIT 0');if ($s===false) throw new RuntimeException('Timing draft unavailable');$s->closeCursor();}
-        $send=$argv[1]==='--send-authorized-lab';$merchant=$argv[5];$quota=new FileRateLimitStore($config->quotaDirectory());
+        $mail=$config->transport();
+        if ($argv[1]==='--send-authorized-with-unsubscribe-lab') {
+            // Explicit operator assertion that the lab preference route is mounted and tested.
+            $s=$pdo->query('SELECT token_digest,email_digest,issued_at,expires_at FROM organizer_mail_unsubscribe_tokens LIMIT 0');
+            if ($s===false) throw new RuntimeException('Unsubscribe draft unavailable');
+            $s->closeCursor();
+            $mail=new UnsubscribeLinkMailTransport($mail,new PdoOrganizerUnsubscribe($pdo),new PdoOrganizerMailSuppression($pdo));
+        }
+        $send=in_array($argv[1],['--send-authorized-lab','--send-authorized-with-unsubscribe-lab'],true);$merchant=$argv[5];$quota=new FileRateLimitStore($config->quotaDirectory());
         $counts=['materialized'=>0,'enqueued'=>0,'claimed'=>0,'accepted'=>0,'transient_failure'=>0,'permanent_failure'=>0,'uncertain'=>0,'suppressed'=>0,'quarantined'=>0,'expiredPending'=>0,'obsoletePending'=>0,'quotaLimited'=>false];
         $scan=new PdoRememberScan($pdo,$merchant,'sandbox');
-        $page=$scan->run(static function(string $w,string $e,bool $plan) use ($pdo,$config,$main,$merchant,$quota,$send,&$counts):bool {
+        $page=$scan->run(static function(string $w,string $e,bool $plan) use ($pdo,$config,$main,$merchant,$quota,$send,$mail,&$counts):bool {
             $queue=new PdoRememberDelivery($pdo,$w,$e,$merchant,'sandbox',$main,true);
             if ($plan) {
                 $m=(new PdoRememberMaterializer($pdo,$main))->materializeEvent($w,$e);$counts['materialized']+=$m['created'];
@@ -49,7 +57,7 @@ try {
             if ($send&&$queue->hasDue()) {
                 $limited=new QuotaLimitedOrganizerOutbox($queue,$quota,$config->perMinute,$config->perQuarterHour);
                 // One lease per event per pass, to avoid a single event exhausting all capacity.
-                $r=(new OrganizerOutboxWorker($limited,new SuppressedOrganizerRecipient($queue,new PdoOrganizerMailSuppression($pdo)),$config->transport(),true))->run(1);
+                $r=(new OrganizerOutboxWorker($limited,new SuppressedOrganizerRecipient($queue,new PdoOrganizerMailSuppression($pdo)),$mail,true))->run(1);
                 foreach (['claimed','accepted','transient_failure','permanent_failure','uncertain','suppressed','quarantined'] as $k) $counts[$k]+=$r[$k];
                 $counts['quotaLimited']=$limited->limited();
             } else $counts['quarantined']+=$queue->quarantineExpired();

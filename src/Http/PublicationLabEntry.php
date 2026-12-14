@@ -3,17 +3,21 @@ declare(strict_types=1);
 namespace Celebritte\Http;
 
 use Celebritte\Infrastructure\PublicationLabRoutes;
-use Celebritte\Security\SessionTransport;
+use Celebritte\Security\{SessionTransport,UnsubscribeThrottle};
 
 /** Private mounting boundary. The public index never calls this class. */
 final class PublicationLabEntry
 {
-    public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $pageLoader=null): GuestEventResponse
+    public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $pageLoader=null,?UnsubscribeThrottle $unsubscribeQuota=null,?callable $unsubscribeFactory=null): GuestEventResponse
     {
         if (!$enabled) return GuestEventResponse::error(503);
         try {
             if (($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com') return GuestEventResponse::error(403);
             foreach ($server as $key=>$value) if (is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true))) return GuestEventResponse::error(400);
+            if (($server['REQUEST_URI']??null)===OrganizerUnsubscribeLab::PATH) {
+                if ($unsubscribeQuota===null||$unsubscribeFactory===null) return GuestEventResponse::error(404);
+                return OrganizerUnsubscribeLab::dispatch(true,$server,$input,$unsubscribeQuota,$unsubscribeFactory);
+            }
             $uri=$server['REQUEST_URI']??null;$method=$server['REQUEST_METHOD']??null;
             if (!is_string($uri)) return GuestEventResponse::error(404);
             $page=preg_match('~\A/(guest-view-lab|owner-publication-panel-lab|owner-studio-lab)/[0-9a-f]{32}/[0-9a-f]{32}\z~D',$uri,$p)===1;

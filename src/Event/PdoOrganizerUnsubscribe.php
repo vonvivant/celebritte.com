@@ -4,13 +4,18 @@ namespace Celebritte\Event;
 
 use Celebritte\Identity\Credentials;
 
+interface OrganizerUnsubscribeIssuer
+{
+    public function issue(#[\SensitiveParameter] string $address):string;
+}
+
 interface OrganizerUnsubscribeBackend
 {
     public function unsubscribe(#[\SensitiveParameter] string $token):void;
 }
 
 /** Revocation-only capability; reusable until expiry to make a lost HTTP reply harmless. */
-final class PdoOrganizerUnsubscribe implements OrganizerUnsubscribeBackend
+final class PdoOrganizerUnsubscribe implements OrganizerUnsubscribeBackend,OrganizerUnsubscribeIssuer
 {
     public const TTL_DAYS=90;
     private readonly PdoOrganizerMailSuppression $suppression;
