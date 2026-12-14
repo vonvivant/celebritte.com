@@ -44,4 +44,4 @@ with sync_playwright() as p:
     assert page.locator('.section').count() == 8
     assert not errors and not external, (errors, external)
     browser.close()
-print('OK: 72 card/microsite checks, shared edits, focus, reduced motion and isolation')
+print(f'OK: {PILOT_COUNT * 3 * 2} card/microsite combinations, shared edits, focus, reduced motion and isolation')
