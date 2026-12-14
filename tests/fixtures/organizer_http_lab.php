@@ -9,7 +9,7 @@ if (PHP_SAPI!=='cli-server' || $root===false || realpath($root)!==$root || !is_d
     || ($_SERVER['REMOTE_ADDR']??'')!=='127.0.0.1' || ($_SERVER['DOCUMENT_ROOT']??'')!==$root.'/web') exit(1);
 $host='127.0.0.1:'.($_SERVER['SERVER_PORT']??'');
 if (($_SERVER['HTTP_HOST']??'')!==$host) { http_response_code(403); exit; }
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerAccess','Event/RsvpSummary','Event/OrganizerRsvpCsv','Event/GoalProgress','Event/OrganizerMoneyGoals','Event/OwnerEvents','Event/EventSchedule','Event/RememberPlanner','Sharing/OrganizerCalendar','Event/Wishlist','Event/OrganizerWishlistCsv','Event/GuestInbox','Event/OrganizerSettings','Event/OrganizerDashboard','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require_once __DIR__.'/../../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerAccess','Event/RsvpSummary','Event/OrganizerRsvpCsv','Event/GoalProgress','Event/OrganizerMoneyGoals','Event/OwnerEvents','Event/EventSchedule','Event/RememberPlanner','Event/EventTiming','Sharing/OrganizerCalendar','Event/Wishlist','Event/OrganizerWishlistCsv','Event/GuestInbox','Event/OrganizerSettings','Event/OrganizerDashboard','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require_once __DIR__.'/../../src/'.$file.'.php';
 
 final class LabQuota implements RateLimitStore
 {
@@ -60,6 +60,7 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend, O
         $settings=$this->settings();
         $snapshot=$scope+['guestTarget'=>$settings['guestTarget'],'settings'=>$settings,'invitations'=>array_map(static fn($row)=>$scope+$row,$rows)];
         $snapshot['moneyGoals']=$this->moneyGoals();
+        $snapshot['eventTiming']=$this->eventTiming();
         foreach ($this->content() as $kind=>$rows) $snapshot[$kind]=array_map(static fn($item)=>$scope+$item,$rows);
         return OrganizerDashboard::build(new OrganizerAccess($a,$workspaceId,$a,$workspaceId,$eventId,true,true,true,true,'DRAFT'),$workspaceId,$eventId,$snapshot);
     }
@@ -77,6 +78,11 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend, O
         $json=json_encode($rows,JSON_THROW_ON_ERROR);
         if (file_put_contents($path,$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
         return 'UPDATED';
+    }
+    private function eventTiming():array
+    {
+        $path=$this->root.'/event-timing.json';
+        return is_file($path)?json_decode(file_get_contents($path),true,8,JSON_THROW_ON_ERROR):['version'=>'0','fields'=>null];
     }
     private function moneyGoals(): array
     {
@@ -96,6 +102,16 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend, O
     {
         if (!$this->scope($digest,$workspaceId,$eventId)) return 'DENIED';
         PdoOrganizerContentWriter::values($kind,$id,$operation,$fields);
+        if ($kind==='event-timing') {
+            if ($id!==$eventId) return 'DENIED';
+            $current=$this->eventTiming();
+            if ((int)$current['version']!==$version) return 'CONFLICT';
+            if ($version>=10000) return 'LIMIT';
+            $next=\Celebritte\Event\EventTiming::projection($fields,$version+1);
+            $json=json_encode($next,JSON_THROW_ON_ERROR);
+            if (file_put_contents($this->root.'/event-timing.json',$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
+            return $operation==='create'?'CREATED':'UPDATED';
+        }
         if ($kind==='money-goals') {
             if ($id!==$eventId) return 'DENIED';
             $current=$this->moneyGoals();

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerBackend','Event/RememberPlanner','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerBackend','Event/RememberPlanner','Event/EventTiming','Http/OrganizerRouter'] as $file) require __DIR__.'/../src/'.$file.'.php';
 use Celebritte\Event\OrganizerBackend;
 use Celebritte\Http\OrganizerRouter;
 use Celebritte\Security\{OrganizerThrottle,RateLimitStore,SessionTransport};
@@ -12,11 +12,12 @@ final class PreviewBackend implements OrganizerBackend {
     public int $reads=0;
     public bool $deny=false;
     public bool $fail=false;
+    public ?array $timing=null;
     public function dashboard(string $digest,string $workspaceId,string $eventId):?array {
         ++$this->reads;
         if($this->fail)throw new RuntimeException('private error');
         if($this->deny||$workspaceId!==str_repeat('b',32)||$eventId!==str_repeat('c',32))return null;
-        return ['schedule'=>['items'=>[['id'=>str_repeat('d',32),'start'=>'2027-04-01T18:00:00Z','title'=>'Private title']]],'inbox'=>['secret']];
+        return ['schedule'=>['items'=>[['id'=>str_repeat('d',32),'start'=>'2027-04-01T18:00:00Z','title'=>'Private title']]],'inbox'=>['secret']]+($this->timing===null?[]:['eventTiming'=>$this->timing]);
     }
     public function rsvp(string $digest,string $workspaceId,string $eventId,string $invitationId,int $version,string $status,int $confirmed):string{throw new LogicException('preview must not write');}
 }
@@ -53,6 +54,12 @@ check($backend->reads===$before);
 check(submit($r,$post,array_replace($rel,['anchorId'=>str_repeat('f',32)]))->status===404);
 check(submit($r,array_replace($post,['REQUEST_URI'=>"/organizer/$w/".str_repeat('f',32).'/remember-preview']),$abs)->status===404);
 foreach ([['count'=>'367'],['interval'=>'0'],['local'=>'2027-02-30T15:00:00'],['zone'=>'-03:00'],['quietStart'=>'15:00'],['fold'=>'invalid']] as $x)check(submit($r,$post,array_replace($abs,$x))->status===400);
+$main=array_replace($rel,['anchorId'=>'event']);
+check(submit($r,$post,$main)->status===404);
+$backend->timing=['version'=>'1','fields'=>['start'=>'2027-06-15T21:30:00Z','end'=>'2027-06-16T01:00:00Z','zone'=>$common['zone']]];
+$out=submit($r,$post,$main);check($out->status===200&&json_decode($out->body(),true)['occurrences'][0]['utc']==='2027-06-14T21:30:00Z');
+check(submit($r,$post,array_replace($main,['zone'=>'UTC']))->status===400);
+$backend->timing=['version'=>'2','fields'=>null];check(submit($r,$post,$main)->status===404);
 $backend->deny=true;check(submit($r,$post,$abs)->status===404);$backend->deny=false;
 $backend->fail=true;$out=submit($r,$post,$abs);check($out->status===503&&$out->body()==='');
 echo "$n Remember preview router checks passed\n";
