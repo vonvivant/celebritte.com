@@ -51,6 +51,10 @@ final class OrganizerDashboard
                 || !preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',$n['version']) || ($n['version']==='0' && $n['enabled'])) throw new \InvalidArgumentException('Invalid notification snapshot');
             $dashboard[$consentKey]=['enabled'=>$n['enabled'],'version'=>$n['version']];
         }
+        if (array_key_exists('mailSuppressed',$snapshot)) {
+            if (!is_bool($snapshot['mailSuppressed'])) throw new \InvalidArgumentException('Invalid mail suppression state');
+            $dashboard['mailSuppressed']=$snapshot['mailSuppressed'];
+        }
         if (array_key_exists('rememberHistory',$snapshot)) {
             if (!is_array($snapshot['rememberHistory'])) throw new \InvalidArgumentException('Invalid reminder history');
             $dashboard['rememberHistory']=RememberHistory::project($workspaceId,$eventId,$access->ownerId,$snapshot['rememberHistory']);

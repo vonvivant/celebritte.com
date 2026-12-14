@@ -85,5 +85,5 @@ $read=[['SELECT reason,blocked,version'],false,[$key],0,false,false];
 $db=new UnsubscribePdo([$read]);$mail=new UnsubscribeMail();$wrapper=new UnsubscribeLinkMailTransport($mail,$backend,new S($db));
 ck($wrapper->send($address,'Reminder','Body')==='accepted'&&$db->queue===[]&&count($mail->calls)===1&&str_contains($mail->calls[0][2],Lab::link($t)));
 $backend->fail=true;$db=new UnsubscribePdo([]);$mail=new UnsubscribeMail();ck((new UnsubscribeLinkMailTransport($mail,$backend,new S($db)))->send($address,'Reminder','Body')==='transient_failure'&&$mail->calls===[]);$backend->fail=false;
-$blocked=$read;$blocked[1]=['reason'=>'unsubscribe','blocked'=>1,'version'=>'1'];$db=new UnsubscribePdo([$blocked]);$mail=new UnsubscribeMail();ck((new UnsubscribeLinkMailTransport($mail,$backend,new S($db)))->send($address,'Reminder','Body')==='permanent_failure'&&$mail->calls===[]);
+$blocked=$read;$blocked[1]=['reason'=>'unsubscribe','blocked'=>1,'version'=>'1'];$db=new UnsubscribePdo([$blocked]);$mail=new UnsubscribeMail();ck((new UnsubscribeLinkMailTransport($mail,$backend,new S($db)))->send($address,'Reminder','Body')==='suppressed'&&$mail->calls===[]);
 echo "$n unsubscribe route, retention and transport checks passed\n";

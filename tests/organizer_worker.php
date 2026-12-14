@@ -35,7 +35,7 @@ foreach (['es','en','pt'] as $locale) foreach (['rsvp.confirmed','rsvp.changed',
     $message=implode(' ',array_slice($f->log[5],2));
     check(str_contains($message,'https://celebritte.com/') && !str_contains($message,$lease['eventId']) && !str_contains($message,$lease['key']));
 }
-foreach (['accepted','transient_failure','permanent_failure','uncertain','invalid'] as $outcome) {
+foreach (['accepted','transient_failure','permanent_failure','uncertain','suppressed','invalid'] as $outcome) {
     $f=fixture(); $f->result=$outcome; $expected=$outcome==='invalid'?'uncertain':$outcome;
     check(run($f)[$expected]===1 && end($f->log)[4]===$expected);
 }

@@ -47,4 +47,7 @@ foreach ($bad as $x) {
     try { OrganizerDashboard::build($access,$w,$e,$x); throw new RuntimeException('Expected rejection'); }
     catch (InvalidArgumentException $ex) { check(true); }
 }
+foreach ([true,false] as $suppressed) check(OrganizerDashboard::build($access,$w,$e,$s+['mailSuppressed'=>$suppressed])['mailSuppressed']===$suppressed);
+check(!array_key_exists('mailSuppressed',$r));
+foreach ([null,1,'1',[]] as $bad) {try {OrganizerDashboard::build($access,$w,$e,$s+['mailSuppressed'=>$bad]);throw new RuntimeException('Expected rejection');}catch(InvalidArgumentException){check(true);}}
 echo "$n organizer dashboard checks passed\n";

@@ -5,7 +5,7 @@ namespace Celebritte\Event;
 /** Experimental read-only adapter for the organizer schema draft; never dispatch HTTP here. */
 final class PdoOrganizerReadStore
 {
-    public function __construct(private readonly \PDO $pdo,private readonly bool $notifications=false,private readonly bool $moneyGoals=false,private readonly bool $eventTiming=false,private readonly bool $rememberRules=false,private readonly bool $rememberConsent=false,private readonly bool $rememberHistory=false)
+    public function __construct(private readonly \PDO $pdo,private readonly bool $notifications=false,private readonly bool $moneyGoals=false,private readonly bool $eventTiming=false,private readonly bool $rememberRules=false,private readonly bool $rememberConsent=false,private readonly bool $rememberHistory=false,private readonly bool $mailSuppression=false)
     {
         if ($pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql'
             || $pdo->getAttribute(\PDO::ATTR_ERRMODE)!==\PDO::ERRMODE_EXCEPTION
@@ -74,6 +74,11 @@ final class PdoOrganizerReadStore
             }
             $snapshot=['workspaceId'=>$workspaceId,'eventId'=>$eventId,'guestTarget'=>$settingsState['guestTarget'],'settings'=>$settingsState,
                 'invitations'=>$invitations,'schedule'=>$schedule,'wishlist'=>$wishlist,'inbox'=>$inbox];
+            if ($this->mailSuppression) {
+                $mail=$this->rows("SELECT COALESCE(b.blocked,0) AS blocked FROM users u LEFT JOIN organizer_mail_suppression b ON b.email_digest=UNHEX(SHA2(LOWER(CONVERT(u.email_key USING ascii)),256)) WHERE u.id=? AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL LIMIT 1",[hex2bin($owner[0]['ownerId'])]);
+                if (count($mail)!==1||!in_array($mail[0]['blocked']??null,[0,1,'0','1'],true)) throw new \RuntimeException('Invalid mail suppression snapshot');
+                $snapshot['mailSuppressed']=(int)$mail[0]['blocked']===1;
+            }
             if ($this->rememberHistory) {
                 // Fetch only the current owner's records. The dashboard validates scope and minimizes projection.
                 $snapshot['rememberHistory']=$this->rows("SELECT LOWER(HEX(o.workspace_id)) AS workspaceId,LOWER(HEX(o.event_id)) AS eventId,LOWER(HEX(o.recipient_id)) AS recipientId,LOWER(HEX(o.occurrence_id)) AS occurrenceId,LOWER(HEX(o.rule_id)) AS ruleId,o.ordinal,o.rule_version AS ruleVersion,DATE_FORMAT(o.planned_at,'%Y-%m-%d %H:%i:%s.%f') AS plannedAt,r.rule_json AS ruleJson,d.state AS deliveryState,d.attempts FROM organizer_remember_occurrences o JOIN organizer_remember_rule_revisions r ON r.workspace_id=o.workspace_id AND r.event_id=o.event_id AND r.rule_id=o.rule_id AND r.version=o.rule_version LEFT JOIN organizer_remember_delivery d ON d.occurrence_id=o.occurrence_id WHERE o.workspace_id=? AND o.event_id=? AND o.recipient_id=? ORDER BY o.planned_at DESC,o.occurrence_id DESC LIMIT 101",[...$scope,OwnerEvents::id($owner[0]['ownerId'])]);

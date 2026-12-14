@@ -100,4 +100,11 @@ catch (RuntimeException $ex) { check($db->log===['SELECT @@autocommit']); }
 $db=new ScriptedPdo([]); $db->active=true;
 try { (new PdoOrganizerReadStore($db))->load($digest,$w,$e); throw new RuntimeException('Expected rejection'); }
 catch (LogicException $ex) { check($db->log===[]); }
+foreach (['0','1'] as $flag) {
+    $db=new ScriptedPdo([...$queue,['LEFT JOIN organizer_mail_suppression',[['blocked'=>$flag]],[hex2bin($a)]]]);
+    $r=(new PdoOrganizerReadStore($db,false,false,false,false,false,false,true))->load($digest,$w,$e);
+    check($r['snapshot']['mailSuppressed']===($flag==='1')&&$db->queue===[]&&end($db->log)==='commit');
+}
+$db=new ScriptedPdo([...$queue,['LEFT JOIN organizer_mail_suppression',[['blocked'=>2]],[hex2bin($a)]]]);
+try{(new PdoOrganizerReadStore($db,false,false,false,false,false,false,true))->load($digest,$w,$e);throw new LogicException('Expected failure');}catch(RuntimeException $ex){check($ex->getMessage()==='Organizer snapshot unavailable'&&end($db->log)==='rollback');}
 echo "$n scripted organizer read checks passed\n";

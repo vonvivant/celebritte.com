@@ -16,7 +16,7 @@ final class UnsubscribeLinkMailTransport implements OrganizerMailTransport
             $body.="\nPreferencias / Email preferences / Preferências:\n".OrganizerUnsubscribeLab::link($token)."\n";
             unset($token);
             if (strlen($body)>8192) return 'permanent_failure';
-            if (!$this->suppression->permits($address)) return 'permanent_failure';
+            if (!$this->suppression->permits($address)) return 'suppressed';
             // The resolver's 4s budget + this 1s budget fit its conservative 50s lease margin
             // and the 45s SMTP transport deadline. OS/network stalls still require acceptance tests.
             if (hrtime(true)-$started>=1000000000) return 'transient_failure';

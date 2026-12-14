@@ -4,10 +4,10 @@ declare(strict_types=1);
 // Explicit offline CLI entry. Never install under webroot or enable automatically.
 if (PHP_SAPI!=='cli') { http_response_code(404); exit(1); }
 ini_set('display_errors','0'); ini_set('log_errors','0'); ini_set('zend.exception_ignore_args','1');
-if ($argc!==5 || !in_array($argv[1]??'',['--check-config','--send-authorized'],true)) {
-    fwrite(STDERR,"Usage: organizer-worker.php --check-config|--send-authorized DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT\n"); exit(2);
+if ($argc!==5 || !in_array($argv[1]??'',['--check-config','--send-authorized','--send-authorized-with-unsubscribe-lab'],true)) {
+    fwrite(STDERR,"Usage: organizer-worker.php --check-config|--send-authorized|--send-authorized-with-unsubscribe-lab DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT\n"); exit(2);
 }
-use Celebritte\Event\{PdoOrganizerMailSuppression,SuppressedOrganizerRecipient,PdoOrganizerOutbox,PdoOrganizerNotificationConsent,QuotaLimitedOrganizerOutbox,OrganizerOutboxWorker};
+use Celebritte\Event\{PdoOrganizerUnsubscribe,UnsubscribeLinkMailTransport,PdoOrganizerMailSuppression,SuppressedOrganizerRecipient,PdoOrganizerOutbox,PdoOrganizerNotificationConsent,QuotaLimitedOrganizerOutbox,OrganizerOutboxWorker};
 use Celebritte\Infrastructure\{DatabaseConfig,PhpRuntime,SmtpWorkerConfig};
 use Celebritte\Security\FileRateLimitStore;
 try {
@@ -20,7 +20,12 @@ try {
     $database=DatabaseConfig::load($argv[2],$argv[4],$root);
     $config=SmtpWorkerConfig::load($argv[3],$argv[4],$root);
     if ($argv[1]==='--check-config') { echo "WORKER_CONFIG_OK; no connection or send performed\n"; exit(0); }
-    $result=$config->exclusively(static function() use ($database,$config): array {
+    $links=$argv[1]==='--send-authorized-with-unsubscribe-lab';
+    if ($links) {
+        if (!preg_match('/\Acelebritte_lab_[a-z0-9_]{1,40}\z/D',$database->database)) throw new RuntimeException('Laboratory database required');
+        require_once $root.'/src/publication-runtime.php';
+    }
+    $result=$config->exclusively(static function() use ($database,$config,$links): array {
         $pdo=$database->connect();
         if ($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database->database || !str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB')) throw new RuntimeException('Unexpected worker database');
         // Verify availability of the required draft columns before any claim/quarantine. Not a schema/grant audit.
@@ -32,8 +37,15 @@ try {
             'SELECT id,workspace_id,owner_user_id,lifecycle FROM events LIMIT 0',
             'SELECT workspace_id,user_id,role,state FROM memberships LIMIT 0',
         ] as $sql) if ($pdo->query($sql)===false) throw new RuntimeException('Worker schema unavailable');
+        $mail=$config->transport();
+        if ($links) {
+            $s=$pdo->query('SELECT token_digest,email_digest,issued_at,expires_at FROM organizer_mail_unsubscribe_tokens LIMIT 0');
+            if ($s===false) throw new RuntimeException('Unsubscribe draft unavailable');
+            $s->closeCursor();
+            $mail=new UnsubscribeLinkMailTransport($mail,new PdoOrganizerUnsubscribe($pdo),new PdoOrganizerMailSuppression($pdo));
+        }
         $store=new QuotaLimitedOrganizerOutbox(new PdoOrganizerOutbox($pdo),new FileRateLimitStore($config->quotaDirectory()),$config->perMinute,$config->perQuarterHour);
-        $worker=new OrganizerOutboxWorker($store,new SuppressedOrganizerRecipient(new PdoOrganizerNotificationConsent($pdo,true),new PdoOrganizerMailSuppression($pdo)),$config->transport());
+        $worker=new OrganizerOutboxWorker($store,new SuppressedOrganizerRecipient(new PdoOrganizerNotificationConsent($pdo,true),new PdoOrganizerMailSuppression($pdo)),$mail);
         return $worker->run($config->batchLimit)+['quotaLimited'=>$store->limited()];
     });
     echo json_encode($result,JSON_THROW_ON_ERROR)."\n";

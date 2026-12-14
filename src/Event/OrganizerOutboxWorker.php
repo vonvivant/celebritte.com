@@ -17,7 +17,7 @@ interface OrganizerRecipientResolver
     public function resolve(array $lease): ?string;
 }
 
-/** Return accepted/transient_failure/permanent_failure/uncertain; throw only on unknown outcome. */
+/** Return accepted/transient_failure/permanent_failure/uncertain, or suppressed only before any SMTP attempt; throw only on unknown outcome. */
 interface OrganizerMailTransport
 {
     public function send(#[\SensitiveParameter] string $address,string $subject,string $body): string;
@@ -65,7 +65,7 @@ final class OrganizerOutboxWorker
         } catch (\Throwable) { return 'transient_failure'; }
         try {
             $result=$this->mail->send($address,$subject,$body);
-            return in_array($result,['accepted','transient_failure','permanent_failure','uncertain'],true)?$result:'uncertain';
+            return in_array($result,['accepted','transient_failure','permanent_failure','uncertain','suppressed'],true)?$result:'uncertain';
         } catch (\Throwable) { return 'uncertain'; }
     }
 

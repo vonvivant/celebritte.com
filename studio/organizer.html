@@ -44,6 +44,7 @@ function render(data){
  for(const [key,label] of [['invited','Personas invitadas'],['confirmed','Confirmadas'],['pending','Pendientes'],['declined','Rechazadas']]){const m=make('div');m.className='metric';m.append(make('span',label),make('strong',d.rsvp[key]));by('metrics').append(m)}
  const g=d.guestGoal;by('goal').replaceChildren();if(g&&Number.isFinite(g.basisPoints)){const progress=make('progress');progress.max=10000;progress.value=g.basisPoints;progress.setAttribute('aria-label','Progreso de asistencia');by('goal').append(make('p',(g.basisPoints/100).toFixed(1)+'% de la meta'),progress)}else by('goal').append(make('p','Sin meta definida'));
  renderSettings(by('goal'),d.settings);
+ renderMailSuppression(by('goal'),d.mailSuppressed);
  renderNotificationConsent(by('goal'),d.notifications);
  renderMoneyGoals(by('goal'),d.moneyGoals);
  const list=by('invitations');list.replaceChildren();if(!d.invitations.length)empty('invitations','No hay invitaciones.');if(endpoint){const csv=make('a','Descargar asistencia (.csv)');csv.href=endpoint+'/rsvp.csv';csv.referrerPolicy='no-referrer';const note=make('p','Cupos y asistencia por invitación, sin datos de contacto. Archivo privado.');note.className='muted';list.append(csv,note);}
@@ -60,6 +61,7 @@ function render(data){
  const s=by('schedule');s.replaceChildren();if(!d.schedule.items.length)empty('schedule','Sin actividades.');for(const x of d.schedule.items){item(s,x.title,x.start+' → '+x.end+' · '+(x.visibility==='private'?'Privado':'Invitados'));contentForm(s,'schedule',x)}if(contentCsrf)contentForm(s,'schedule');if(d.schedule.items.length&&endpoint){const download=make('a','Descargar cronograma (.ics)');download.href=endpoint+'/calendar.ics';download.referrerPolicy='no-referrer';const note=make('p','Incluye actividades privadas. Guardalo en un calendario personal; no se sincroniza automáticamente.');note.className='muted';s.append(download,note);}
  renderEventTiming(s,d.eventTiming);
  renderRemember(data.rememberCsrf,d.schedule.items,d.eventTiming,d.rememberRules);
+ renderMailSuppression(by('remember'),d.mailSuppressed);
  renderRememberConsent(by('remember'),d.rememberConsent);
  renderRememberHistory(by('remember'),d.rememberHistory);
  const w=by('wishlist');w.replaceChildren();if(!d.wishlist.length)empty('wishlist','Sin regalos.');for(const x of d.wishlist){item(w,x.title,x.quantity+' unidades · '+x.status+'\n'+x.description);contentForm(w,'wishlist',x)}if(contentCsrf)contentForm(w,'wishlist');if(endpoint){const csv=make('a','Descargar regalos (.csv)');csv.href=endpoint+'/wishlist.csv';csv.referrerPolicy='no-referrer';const note=make('p','Incluye títulos y descripciones privadas, sin enlaces. Guardalo de forma privada.');note.className='muted';w.append(csv,note);}
@@ -122,6 +124,10 @@ function renderRememberConsent(parent,choice){
  wrap.append(label,note,save);parent.append(wrap);
 }
 // History is an owner-only projection; acceptance by SMTP is not delivery to an inbox.
+function renderMailSuppression(parent,blocked){
+ if(blocked!==true)return;
+ const note=make('p','El correo verificado tiene una baja o un bloqueo global de avisos opcionales. Las preferencias por evento no levantan ese bloqueo.');note.setAttribute('role','status');note.className='item';parent.append(note);
+}
 function renderRememberHistory(parent,history){
  if(!history||!Array.isArray(history.items)||history.items.length>100||typeof history.hasMore!=='boolean')return;
  const wrap=make('div');wrap.className='item';wrap.append(make('strong','Historial reciente de Remember'),make('p','Aceptado por SMTP no significa recibido. Un resultado incierto no se reenvía automáticamente.'));
