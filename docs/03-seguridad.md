@@ -270,3 +270,7 @@ Reloj final de DB estricto en lectores de publicación/detalles/sitemap, con fal
 ## Incremento — fecha y Remember
 
 Ámbito y propietario revalidados bajo transacción, CAS de revisiones, CSRF de contenido, rechazo de campos extra y anclas ajenas, hash de correo verificado con consentimiento específico y versión. Nunca heredar autorización de otra categoría. La materialización no otorga permiso de entrega; futuras bajas, supresión, cancelación y revalidación antes de SMTP requieren pruebas reales. La última revisión de fecha/regla y último paso de consentimiento se reservan para revocar/limpiar. Ver [83](83-remember-persistencia.md).
+
+## Incremento — revalidación de entrega Remember
+
+La última resolución de dirección comprueba evento/propietario, derecho actual, merchant/environment, fence/lease, consentimiento vinculado a correo verificado y versión, regla vigente, publicación posterior al borrador y ancla no modificada después de vencimiento. Se reserva margen de 50 s de lease/ventana/derecho, no se mantiene lock durante SMTP y subsiste carrera residual tras commit. La supresión anticipada afecta sólo pendientes, no altera enviados ni inciertos. Los workers rechazan categorías cruzadas. No hay baja externa, bounce/queja o validación real aún. [84](84-remember-entrega.md).

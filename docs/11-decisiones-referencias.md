@@ -231,3 +231,7 @@ Se reemplaza la propuesta Endroid 6.x/GD por encoder PHP/zlib de alcance limitad
 ## Decisiones de planificación Remember — laboratorio
 
 Instantes UTC autoritativos con zona civil IANA, sin interpretar fechas decorativas. Reglas de planificación no contienen direcciones; consentimiento de propietario separado. Límites de revisión reservan último paso para eliminación/revocación. Ledger conserva identidad por ámbito/regla/ordinal aunque cambie versión o destinatario, sin backfill más allá de 15 min: evita rematerializar una ocurrencia, pero puede omitir avisos tras indisponibilidad. No confundir registro con entrega ni prometer exactamente una vez. Estas políticas conservadoras deben revisarse antes del lanzamiento. Ver [83](83-remember-persistencia.md).
+
+## Decisiones de entrega Remember — laboratorio
+
+Sólo propietario con consentimiento específico y publicación vigente; no se envían borradores. Revisión de publicación nueva invalida ocurrencias anteriores; cambio de ancla posterior al instante debido invalida incluso retorno a la fecha previa. El margen de 50 s reduce ventana útil de 900 a 850 s antes de comenzar transporte; retry sólo de fallo conocido y dentro de ventana. Aceptación SMTP no equivale a entrega. Cursor compartido por merchant/environment entre modos plan y send, una entrega por evento/pasada, pausa por cuota y presupuesto blando entre eventos, abortar ante operación incierta. Políticas conservadoras de laboratorio, requieren calibración/aceptación comercial.

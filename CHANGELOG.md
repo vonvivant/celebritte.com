@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.62.0 — 2026-12-13, entrega Remember de laboratorio
+
+- Cola separada, encolado explícito, comercio/ambiente, fencing, supresión de pendientes y cuarentena de leases vencidos.
+- Revalidación de derecho publicado, propietario, consentimiento, versión de regla, fecha de publicación y cambios de ancla antes de resolver dirección. Reserva temporal de 50 s.
+- Worker exclusivo de categoría Remember con textos ES/EN/PT, historial privado, CLI de evento y barrido con cursor durable y cuotas compartidas.
+- 022–023 borradores; 415 comprobaciones focalizadas aprobadas, sin correo real ni SQL. NO-GO.
+
 ## v0.62.0 — 2026-12-13, fecha principal y planificación persistente de Remember
 
 - Fecha privada estructurada, edición/limpieza versionada y ancla Remember; ICS privado de evento separado del cronograma.

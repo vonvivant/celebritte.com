@@ -869,3 +869,7 @@ DT-012/040: índice de 256 particiones y router XML con cuota; queda aceptación
 ## Incremento — fecha y Remember persistente
 
 DT-011: fecha/zonas, reglas versionadas, consentimiento propio del dueño y dedupe materializado implementados en laboratorio; faltan revalidación/cancelación de entrega, destinatarios invitados y baja/supresión, leases/retry, cron y SMTP real. DT-042/059: fecha principal estructurada e ICS privado implementados, no publicación ni sincronización; importación real y concurrencia pendientes. DT-057/058: panel y consentimiento separados, sin entrega comercial. DT-017: 433 checks focalizados (incluyen regresiones); falta PHP 8.5, runner integral y navegador. DT-004: DDL 018–021 sin aplicar, falta motor real y pruebas FK/A-B. No se cierra ningún ID: 61 abiertos. Ver [83](83-remember-persistencia.md).
+
+## Incremento — entrega Remember
+
+DT-011: cola aislada, revalidación, supresión, retries/fencing, historial y barrido durable implementados en código de laboratorio. Faltan SQL/concurrencia, SMTP/cron real, carga, audiencia de invitados, baja externa/bounce/queja, retención y observabilidad. DT-004/027/029: 022–023 sólo borradores; verificar FK, índices, timestamp de ancla, CAS/GET_LOCK en motor real. DT-057/058: historial y categorías separadas, QA de panel y SMTP pendiente. DT-017: 415 checks focalizados con regresiones y dobles; no suite integral PHP 8.5. DT-018: textos fijos de recordatorio ES/EN/PT, no localización integral. 61 IDs abiertos, ninguno cerrado. Ver [84](84-remember-entrega.md).

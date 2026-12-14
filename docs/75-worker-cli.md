@@ -32,3 +32,7 @@ Un único host y directorio compartido por los procesos del mismo worker; otro d
 ## Evidencia
 
 51 comprobaciones PHP 8.4.24 de configuración, permisos/enlaces, exclusión mutua, redacción, cuota previa a claim y persistencia de presupuesto en archivos reales; blobs nuevos y dependencias FixedWindow/FileRateLimitStore cotejados. Lint de los tres PHP y rechazo CLI sin argumentos exit 2. No ejecución del worker contra DB o SMTP externo, ni aceptación 8.5. Suite `tests/smtp_worker_config.php` incorporada al runner estricto. DT-058 sigue abierto.
+
+## CLI Remember
+
+remember-delivery-lab.php admite --check-config, --enqueue-lab y --send-authorized-lab para un evento. remember-tick-lab.php admite --check-config, --plan-lab y --send-authorized-lab para hasta 20 eventos, cursor durable por merchant/environment, lock MariaDB y directorio privado compartido. Plan puede materializar, encolar y recuperar estados, no envía. Send de tick también planifica explícitamente; send de un evento no encola. No instalar en webroot ni automatizar antes de aceptación. Sintaxis y límites en [84](84-remember-entrega.md).

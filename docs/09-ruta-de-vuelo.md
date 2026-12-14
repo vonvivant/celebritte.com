@@ -408,3 +408,7 @@ Segmentación sitemap, verificación final de expiración, corrección de adjunt
 ## Actualización F3/F5 — fecha y Remember
 
 Fecha principal privada, reglas versionadas, consentimiento específico de propietario y materialización de laboratorio implementados en código; 018–021 pendientes de aceptación SQL. Siguiente dependencia: resolver elegibilidad de entrega de una ocurrencia contra estado actual, definir cancelación y retención, integrar outbox/leases/SMTP con reintentos seguros y baja, luego scheduler limitado y aceptación real. Los invitados requieren un consentimiento y destinatarios propios. Ningún gate se cierra.
+
+## F5 — dependencia de entrega Remember
+
+En laboratorio están implementados revalidación, supresión, cola/leases/reintentos, historial y tick acotado con cursor. Siguiente cadena: aceptación DDL 018–023 y derechos/concurrencia → validación SMTP, cuotas y cron real → contactos y segmentos de invitados, baja/supresión externa, plantillas ES/EN/PT completas, retención y observabilidad → aceptación integral. Ningún gate de lanzamiento se cierra.

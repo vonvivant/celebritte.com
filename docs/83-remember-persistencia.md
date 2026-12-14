@@ -1,6 +1,6 @@
 # 83 — Fecha principal y planificación persistente Remember
 
-Estado: laboratorio, producción NO-GO. SQL 018–021 son borradores sin aplicar. No existe scheduler ni entrega de Remember. La previsualización de [82](82-remember-preview.md) no muta estado.
+Estado: laboratorio, producción NO-GO. SQL 018–021 son borradores sin aplicar. El contrato de planificación se conserva; entrega y barrido de laboratorio se documentan en [84](84-remember-entrega.md), sin activación real. La previsualización de [82](82-remember-preview.md) no muta estado.
 
 ## Fecha principal
 
@@ -36,3 +36,7 @@ Alternativa --activities-only. Configuración privada y PHP 8.5 exigidos; sólo 
 PHP CLI 8.4.24 E_ALL: 63 fecha principal/almacén, 58 reglas/almacén, 31 ICS principal, 31 preview HTTP, 47 mutaciones HTTP y consentimiento, 76 planificador, 35 materialización, 27 consentimiento/almacén (368 comprobaciones). Python/servidor PHP loopback: 65 checks de emisión de adjuntos sintéticos; total 433, incluidas regresiones. Fuentes de dominio, stores y suites cotejadas por SHA de blob; harness HTTP reducido con interfaces y dobles PDO/backend/cuota, secciones de route/preview, parsers y values cotejadas por longitud/FNV sin comentarios y whitespace; descriptor y emisor cotejados exactos. JavaScript completo de organizer.html compilado en V8, sin prueba de navegador integral. No se ejecuta runner completo ni SQL real, PHP 8.5, proveedores, cron, SMTP, clientes de calendario o hosting.
 
 Pendientes: migraciones reales y carreras, autorización final de entrega y cancelación de ocurrencias obsoletas, supresión/baja, retención, destinatarios invitados, outbox/lease/retry y SMTP, cron y métricas, aceptación integral. Los 61 DT permanecen abiertos. [Estado vigente](70-estado-vigente.md).
+
+## Evolución del contrato de entrega
+
+El ledger 021 sigue sin autorizar SMTP por sí mismo. Se incorpora 022 con cola separada y verificación temporal de ancla; 023 cursor durable de barrido. La planificación puede registrar ocurrencias que posteriormente se suprimen por regla, consentimiento, publicación, derecho o ancla obsoletos. No se habilita correo real ni cron. Ver [84](84-remember-entrega.md).

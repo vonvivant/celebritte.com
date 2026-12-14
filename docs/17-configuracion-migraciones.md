@@ -224,3 +224,7 @@ Preflight de PHP 8.5.x incluye ahora libcurl >= 7.85.0 y las dos opciones *_PROT
 ## Borradores 018–021
 
 018 fecha principal privada, 019 revisiones Remember, 020 consentimiento de propietario, 021 ledger de ocurrencias. Sólo database/drafts, no se añaden al inventario activo ni se aplican. 021 requiere 001, 019 y 020; 018 para ancla de fecha principal, 002 para actividades. CLI materializador requiere configuración privada, PHP 8.5 y MariaDB de nombre celebritte_lab_*; no automatizar ni usar en producción. Ver [83](83-remember-persistencia.md).
+
+## Borradores 022–023
+
+022 añade remember_changed_at a organizer_schedule y cola organizer_remember_delivery con merchant/environment y FK al ledger; 023 añade organizer_remember_scan con cursor compuesto y versión. Sólo database/drafts, requiere 002, 018–021 y contratos de publicación/billing aplicables; no se agrega al inventario activo. MariaDB real debe verificar semántica UTC, ON UPDATE, SQL nativo, locks, grants mínimos, índices y recuperación parcial. No aplicar en vivo. CLI sandbox exige base celebritte_lab_* y directorio privado de worker compartido.

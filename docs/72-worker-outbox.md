@@ -32,3 +32,7 @@ Ver [74](74-consentimiento-avisos.md). 35 comprobaciones de consentimiento y res
 
 
 CLI y cuota global durable: [75](75-worker-cli.md).
+
+## Worker Remember — categoría y almacén distintos
+
+OrganizerOutboxWorker exige rememberOnly=true para remember.due y lo rechaza en modo ordinario. PdoRememberDelivery usa cola 022, no organizer_outbox, y revalida consentimiento específico/entitlement/ocurrencia antes de SMTP. Lease 120 s, margen 50 s; retry conocido sólo dentro de ventana y cuarentena incierta. Un mismo directorio privado de worker comparte lock y cuotas entre categorías. Barrido 023 no equivale a cron instalado. [84](84-remember-entrega.md).
