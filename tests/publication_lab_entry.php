@@ -69,4 +69,14 @@ $start=$calls;ck($send(array_replace($base,['REQUEST_URI'=>$publicPath.'/card/un
 $recovery="/owner-publication-lab/$w/$e/recover-mail";$start=$calls;
 ck($send(array_replace($base,['REQUEST_URI'=>$recovery]+$cookie))->status===405&&$calls===$start);
 ck($send(array_replace($base,['REQUEST_URI'=>$recovery,'REQUEST_METHOD'=>'POST','HTTP_ORIGIN'=>'https://celebritte.com','HTTP_SEC_FETCH_SITE'=>'same-origin']))->status===403&&$calls===$start);
+// Consent transport is optional and independently authorized.
+$consentPath=$guest.'/mail-consent';$start=$calls;
+ck($send(array_replace($base,['REQUEST_URI'=>$consentPath,'REQUEST_METHOD'=>'PUT']))->status===405&&$calls===$start);
+ck($send(array_replace($base,['REQUEST_URI'=>$consentPath,'REQUEST_METHOD'=>'POST','HTTP_SEC_FETCH_SITE'=>'cross-site','HTTP_ORIGIN'=>'https://celebritte.com']))->status===403&&$calls===$start);
+ck($send(array_replace($base,['REQUEST_URI'=>$consentPath]))->status===404&&$calls===$start+1);
+ck($send(array_replace($base,['REQUEST_URI'=>$consentPath,'REQUEST_METHOD'=>'POST','HTTP_ORIGIN'=>'https://celebritte.com','HTTP_SEC_FETCH_SITE'=>'same-origin']+$cookie))->status===404&&$calls===$start+2);
+$noMail=new class implements \Celebritte\Event\OrganizerMailTransport {
+    public function send(string $address,string $subject,string $body):string {throw new RuntimeException('unexpected SMTP');}
+};
+try {PublicationLabBootstrap::assemble(new LabPdo(),new StudioProjectValidator($fixture['manifest']),$transport,$gq,$oq,'merchant',invitationMail:$noMail);ck(false);}catch(InvalidArgumentException){ck(true);}
 echo "$n publication lab entry checks passed\n";
