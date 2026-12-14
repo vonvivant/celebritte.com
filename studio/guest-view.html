@@ -1797,6 +1797,26 @@ function discardInbox(){
  if(!pendingInbox||busy)return;if(!confirm('El envío podría haber sido recibido. ¿Descartar este intento?'))return;
  pendingInbox=null;by('inbox-body').value='';by('inbox-request-id').value='';if(inbox)renderInbox();controls();status('Intento descartado.');
 }
+// Provider links contain only the explicitly shared activity title and UTC instants.
+// Do not embed guest session, event IDs, source URLs or private fields.
+function guestCalendarLinks(row){
+ if(typeof row.title!=='string'||row.title.length<1||row.title.length>400||/[\x00-\x1f\x7f-\x9f]/.test(row.title)||!validGuestInstant(row.start)||!validGuestInstant(row.end)||row.start>=row.end)throw Error('Invalid activity');
+ const query=values=>Object.entries(values).map(([key,value])=>encodeURIComponent(key)+'='+encodeURIComponent(value)).join('&');
+ const dates=[row.start,row.end].map(v=>v.replace(/[-:]/g,'')).join('/');
+ const google='https://calendar.google.com/calendar/render?'+query({action:'TEMPLATE',text:row.title,dates});
+ const outlook=query({path:'/calendar/action/compose',rru:'addevent',subject:row.title,startdt:row.start,enddt:row.end});
+ return {google,outlook:'https://outlook.live.com/calendar/0/deeplink/compose?'+outlook,outlook365:'https://outlook.office.com/calendar/0/deeplink/compose?'+outlook};
+}
+function guestCalendarActions(row){
+ const urls=guestCalendarLinks(row),wrap=el('div');wrap.className='tools';
+ for(const [key,label] of [['google','Google Calendar'],['outlook','Outlook.com'],['outlook365','Microsoft 365']]){
+  const button=el('button',label);button.type='button';
+  // Explicit user choice: a provider receives title/time only after confirmation.
+  button.onclick=()=>{if(busy||!state||showCard||!confirm('Se compartirán el título y el horario de esta actividad con '+label+'. ¿Continuar?'))return;window.open(urls[key],'_blank','noopener,noreferrer');};
+  wrap.append(button);
+ }
+ return wrap;
+}
 // Fetch current guest-visible rows on explicit request; never retain them across a render or access reload.
 async function detailsAction(type,output){
  if(busy||!endpoint||!state||showCard||!['agenda','gifts'].includes(type))return;
@@ -1814,7 +1834,7 @@ async function detailsAction(type,output){
    if(type==='agenda'){
     projectRecord(row,['title','start','end']);
     if(typeof row.title!=='string'||!validGuestInstant(row.start)||!validGuestInstant(row.end)||row.start>=row.end)throw Error('Invalid schedule');
-    article.append(el('strong',row.title),el('p',row.start.slice(0,10)+' '+row.start.slice(11,16)+' – '+row.end.slice(0,10)+' '+row.end.slice(11,16)+' (UTC)'));
+    article.append(el('strong',row.title),el('p',row.start.slice(0,10)+' '+row.start.slice(11,16)+' – '+row.end.slice(0,10)+' '+row.end.slice(11,16)+' (UTC)'),guestCalendarActions(row));
    }else{
     projectRecord(row,['title','description','quantity','status','link']);
     if(typeof row.title!=='string'||typeof row.description!=='string'||!Number.isInteger(row.quantity)||row.quantity<1||row.quantity>10000||!['desired','reserved','received'].includes(row.status))throw Error('Invalid gift');
@@ -1829,7 +1849,7 @@ async function detailsAction(type,output){
    return article;
   });
   if(type==='agenda'&&nodes.length){
-   const download=el('a','Descargar cronograma (.ics)');download.href=endpoint+'/agenda.ics';download.download='celebritte-agenda.ics';
+   const download=el('a','Descargar cronograma (.ics) · Apple Calendar y otros');download.href=endpoint+'/agenda.ics';download.download='celebritte-agenda.ics';
    nodes.push(download,el('p','Es una copia del cronograma compartido, no una suscripción a cambios. No la compartas sin autorización.'));
   }
   output.replaceChildren(...(nodes.length?nodes:[el('p','No hay elementos compartidos por el anfitrión.')]));
