@@ -60,6 +60,7 @@ function render(data){
  const s=by('schedule');s.replaceChildren();if(!d.schedule.items.length)empty('schedule','Sin actividades.');for(const x of d.schedule.items){item(s,x.title,x.start+' → '+x.end+' · '+(x.visibility==='private'?'Privado':'Invitados'));contentForm(s,'schedule',x)}if(contentCsrf)contentForm(s,'schedule');if(d.schedule.items.length&&endpoint){const download=make('a','Descargar cronograma (.ics)');download.href=endpoint+'/calendar.ics';download.referrerPolicy='no-referrer';const note=make('p','Incluye actividades privadas. Guardalo en un calendario personal; no se sincroniza automáticamente.');note.className='muted';s.append(download,note);}
  renderEventTiming(s,d.eventTiming);
  renderRemember(data.rememberCsrf,d.schedule.items,d.eventTiming,d.rememberRules);
+ renderRememberConsent(by('remember'),d.rememberConsent);
  const w=by('wishlist');w.replaceChildren();if(!d.wishlist.length)empty('wishlist','Sin regalos.');for(const x of d.wishlist){item(w,x.title,x.quantity+' unidades · '+x.status+'\n'+x.description);contentForm(w,'wishlist',x)}if(contentCsrf)contentForm(w,'wishlist');if(endpoint){const csv=make('a','Descargar regalos (.csv)');csv.href=endpoint+'/wishlist.csv';csv.referrerPolicy='no-referrer';const note=make('p','Incluye títulos y descripciones privadas, sin enlaces. Guardalo de forma privada.');note.className='muted';w.append(csv,note);}
  const inbox=by('inbox');inbox.replaceChildren();inbox.append(make('p',d.inbox.unread+' sin leer'));const inboxRecords=[];for(const x of d.inbox.items){const group=make('div');group.className='organizer-record';item(group,x.kind==='wish'?'Deseo':'Mensaje',x.body);const date=organizerInboxDate(x.createdAt);const moderation={pending:'Pendiente',approved:'Aprobado',rejected:'Rechazado'}[x.moderation]||'Estado desconocido';const meta=make('p',[date,moderation,x.read?'Leído':'Sin leer',x.archived?'Archivado':'Activo'].filter(Boolean).join(' · '));meta.className='muted';group.append(meta);contentForm(group,'inbox',x);inbox.append(group);inboxRecords.push({node:group,search:organizerSearchKey(x.body),kind:x.kind,moderation:x.moderation,read:x.read?'read':'unread',archive:x.archived?'archived':'active'})}organizerFilters(inbox,inboxRecords,'inbox');
 }
@@ -109,6 +110,15 @@ function renderRemember(token,items,timing,rules){
   wrap.append(save,reset,saved);
  }
  parent.append(wrap);
+}
+// Separate opt-in: ordinary organizer updates do not authorize Remember.
+function renderRememberConsent(parent,choice){
+ if(!contentCsrf||!path||!choice||typeof choice.enabled!=='boolean'||typeof choice.version!=='string'||!/^(0|[1-9][0-9]{0,17})$/.test(choice.version))return;
+ const wrap=make('div');wrap.className='item content-form';const select=make('select');select.setAttribute('aria-label','Recordatorios Remember por correo');
+ for(const [v,t] of [['0','No autorizados'],['1','Autorizados']]){const o=make('option',t);o.value=v;select.append(o)}select.value=choice.enabled?'1':'0';
+ const label=make('label','Recordatorios Remember por correo');label.append(select);const note=make('p','Consentimiento separado para recordatorios futuros al correo verificado de tu cuenta. No se realiza ningún envío en este laboratorio. Podés desautorizarlo.');
+ const save=make('button','Guardar autorización Remember');save.type='button';save.onclick=()=>editContent('remember-email',path[2],choice.version==='0'?'create':'update',choice.version,{enabled:select.value});
+ wrap.append(label,note,save);parent.append(wrap);
 }
 // The settings resource has the event ID, not a random item ID. Version zero means absent.
 function renderSettings(parent,settings){

@@ -45,11 +45,11 @@ final class OrganizerDashboard
                 || $settings['guestTarget']!==$target) throw new \InvalidArgumentException('Invalid settings snapshot');
             $dashboard['settings']=OrganizerSettings::projection(['guestTarget'=>$target,'shareWishes'=>$settings['shareWishes']],$settings['version']);
         }
-        if (array_key_exists('notifications',$snapshot)) {
-            $n=$snapshot['notifications'];
+        foreach (['notifications','rememberConsent'] as $consentKey) if (array_key_exists($consentKey,$snapshot)) {
+            $n=$snapshot[$consentKey];
             if (!is_array($n) || count($n)!==2 || !is_bool($n['enabled']??null) || !is_string($n['version']??null)
                 || !preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',$n['version']) || ($n['version']==='0' && $n['enabled'])) throw new \InvalidArgumentException('Invalid notification snapshot');
-            $dashboard['notifications']=['enabled'=>$n['enabled'],'version'=>$n['version']];
+            $dashboard[$consentKey]=['enabled'=>$n['enabled'],'version'=>$n['version']];
         }
         if (array_key_exists('rememberRules',$snapshot)) {
             if (!is_array($snapshot['rememberRules'])) throw new \InvalidArgumentException('Invalid reminder rules');

@@ -5,7 +5,7 @@ namespace Celebritte\Event;
 /** Experimental read-only adapter for the organizer schema draft; never dispatch HTTP here. */
 final class PdoOrganizerReadStore
 {
-    public function __construct(private readonly \PDO $pdo,private readonly bool $notifications=false,private readonly bool $moneyGoals=false,private readonly bool $eventTiming=false,private readonly bool $rememberRules=false)
+    public function __construct(private readonly \PDO $pdo,private readonly bool $notifications=false,private readonly bool $moneyGoals=false,private readonly bool $eventTiming=false,private readonly bool $rememberRules=false,private readonly bool $rememberConsent=false)
     {
         if ($pdo->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql'
             || $pdo->getAttribute(\PDO::ATTR_ERRMODE)!==\PDO::ERRMODE_EXCEPTION
@@ -74,6 +74,7 @@ final class PdoOrganizerReadStore
             }
             $snapshot=['workspaceId'=>$workspaceId,'eventId'=>$eventId,'guestTarget'=>$settingsState['guestTarget'],'settings'=>$settingsState,
                 'invitations'=>$invitations,'schedule'=>$schedule,'wishlist'=>$wishlist,'inbox'=>$inbox];
+            if ($this->rememberConsent) $snapshot['rememberConsent']=(new PdoRememberConsent($this->pdo))->snapshot($workspaceId,$eventId,$owner[0]['ownerId']);
             if ($this->rememberRules) $snapshot['rememberRules']=(new PdoRememberRules($this->pdo,$this->eventTiming))->snapshot($workspaceId,$eventId);
             if ($this->eventTiming) {
                 $snapshot['eventTiming']=(new PdoEventTiming($this->pdo))->snapshot($workspaceId,$eventId);

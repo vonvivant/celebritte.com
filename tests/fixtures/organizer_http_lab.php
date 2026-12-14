@@ -9,7 +9,7 @@ if (PHP_SAPI!=='cli-server' || $root===false || realpath($root)!==$root || !is_d
     || ($_SERVER['REMOTE_ADDR']??'')!=='127.0.0.1' || ($_SERVER['DOCUMENT_ROOT']??'')!==$root.'/web') exit(1);
 $host='127.0.0.1:'.($_SERVER['SERVER_PORT']??'');
 if (($_SERVER['HTTP_HOST']??'')!==$host) { http_response_code(403); exit; }
-foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerAccess','Event/RsvpSummary','Event/OrganizerRsvpCsv','Event/GoalProgress','Event/OrganizerMoneyGoals','Event/OwnerEvents','Event/EventSchedule','Event/RememberPlanner','Event/EventTiming','Event/RememberRule','Sharing/OrganizerCalendar','Event/Wishlist','Event/OrganizerWishlistCsv','Event/GuestInbox','Event/OrganizerSettings','Event/OrganizerDashboard','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require_once __DIR__.'/../../src/'.$file.'.php';
+foreach (['Identity/Credentials','Security/AuthThrottle','Security/SessionTransport','Security/OrganizerThrottle','Event/OrganizerAccess','Event/RsvpSummary','Event/OrganizerRsvpCsv','Event/GoalProgress','Event/OrganizerMoneyGoals','Event/OwnerEvents','Event/EventSchedule','Event/RememberPlanner','Event/EventTiming','Event/RememberRule','Event/PdoRememberConsent','Sharing/OrganizerCalendar','Event/Wishlist','Event/OrganizerWishlistCsv','Event/GuestInbox','Event/OrganizerSettings','Event/OrganizerDashboard','Event/PdoOrganizerContentWriter','Event/OrganizerBackend','Http/OrganizerRouter'] as $file) require_once __DIR__.'/../../src/'.$file.'.php';
 
 final class LabQuota implements RateLimitStore
 {
@@ -62,6 +62,7 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend, O
         $snapshot['moneyGoals']=$this->moneyGoals();
         $snapshot['eventTiming']=$this->eventTiming();
         $snapshot['eventTitle']='Evento sintético';
+        $snapshot['rememberConsent']=$this->rememberConsent();
         $snapshot['rememberRules']=array_values(array_filter($this->rememberRules(),static fn($row)=>$row['fields']!==null));
         foreach ($this->content() as $kind=>$rows) $snapshot[$kind]=array_map(static fn($item)=>$scope+$item,$rows);
         return OrganizerDashboard::build(new OrganizerAccess($a,$workspaceId,$a,$workspaceId,$eventId,true,true,true,true,'DRAFT'),$workspaceId,$eventId,$snapshot);
@@ -80,6 +81,11 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend, O
         $json=json_encode($rows,JSON_THROW_ON_ERROR);
         if (file_put_contents($path,$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
         return 'UPDATED';
+    }
+    private function rememberConsent():array
+    {
+        $path=$this->root.'/remember-consent.json';
+        return is_file($path)?json_decode(file_get_contents($path),true,8,JSON_THROW_ON_ERROR):['version'=>'0','enabled'=>false];
     }
     private function rememberRules():array
     {
@@ -109,6 +115,14 @@ final class LabOrganizer implements OrganizerBackend, OrganizerContentBackend, O
     {
         if (!$this->scope($digest,$workspaceId,$eventId)) return 'DENIED';
         PdoOrganizerContentWriter::values($kind,$id,$operation,$fields);
+        if ($kind==='remember-email') {
+            if ($id!==$eventId) return 'DENIED';
+            $current=$this->rememberConsent();
+            if ((int)$current['version']!==$version) return 'CONFLICT';
+            $json=json_encode(['enabled'=>$fields['enabled'],'version'=>(string)($version+1)],JSON_THROW_ON_ERROR);
+            if (file_put_contents($this->root.'/remember-consent.json',$json,LOCK_EX)!==strlen($json)) throw new RuntimeException('Fixture write failed');
+            return $operation==='create'?'CREATED':'UPDATED';
+        }
         if ($kind==='remember-rule') {
             $rows=$this->rememberRules();$index=null;
             foreach ($rows as $i=>$row) if ($row['id']===$id) {$index=$i;break;}

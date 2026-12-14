@@ -15,9 +15,9 @@ final class OrganizerBootstrap
         return self::assemble($pdo,new SessionTransport($identity->csrfKey()),new OrganizerThrottle(new FileRateLimitStore($identity->quotaDirectory()),$identity->quotaKey()));
     }
 
-    /** One request/operation; discard after uncertainty. Opt in to draft 003, draft 004, owner events, Remember preview and drafts 018/019 independently in an explicitly prepared lab. */
-    public static function assemble(\PDO $pdo,SessionTransport $transport,OrganizerThrottle $throttle,bool $notifications=false,bool $moneyGoals=false,bool $ownerEvents=false,bool $rememberPreview=false,bool $eventTiming=false,bool $rememberRules=false): OrganizerRouter
+    /** One request/operation; discard after uncertainty. Opt in to draft 003, draft 004, owner events, Remember preview and drafts 018/019/020 independently in an explicitly prepared lab. */
+    public static function assemble(\PDO $pdo,SessionTransport $transport,OrganizerThrottle $throttle,bool $notifications=false,bool $moneyGoals=false,bool $ownerEvents=false,bool $rememberPreview=false,bool $eventTiming=false,bool $rememberRules=false,bool $rememberConsent=false): OrganizerRouter
     {
-        return new OrganizerRouter(new PdoOrganizerBackend(new PdoOrganizerReadStore($pdo,$notifications,$moneyGoals,$eventTiming,$rememberRules),new PdoOrganizerRsvpWriter($pdo),new PdoOrganizerContentWriter($pdo,$notifications,$moneyGoals,$eventTiming,$rememberRules)),$transport,$throttle,$ownerEvents?new PdoOwnerEvents($pdo):null,$rememberPreview);
+        return new OrganizerRouter(new PdoOrganizerBackend(new PdoOrganizerReadStore($pdo,$notifications,$moneyGoals,$eventTiming,$rememberRules,$rememberConsent),new PdoOrganizerRsvpWriter($pdo),new PdoOrganizerContentWriter($pdo,$notifications,$moneyGoals,$eventTiming,$rememberRules,$rememberConsent)),$transport,$throttle,$ownerEvents?new PdoOwnerEvents($pdo):null,$rememberPreview);
     }
 }

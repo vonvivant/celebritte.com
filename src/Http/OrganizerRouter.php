@@ -89,8 +89,8 @@ final class OrganizerRouter
                 if (!$rememberRoute && !$eventCalendarRoute) $calendarRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/calendar\.ics\z~D',$uri,$path)===1;
                 if (!$rememberRoute && !$eventCalendarRoute && !$calendarRoute) $rsvpExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/rsvp\.csv\z~D',$uri,$path)===1;
                 if (!$rememberRoute && !$eventCalendarRoute && !$calendarRoute && !$rsvpExportRoute) $wishlistExportRoute=preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})/wishlist\.csv\z~D',$uri,$path)===1;
-                if (!$rememberRoute && !$eventCalendarRoute && !$calendarRoute && !$rsvpExportRoute && !$wishlistExportRoute && !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals|event-timing|remember-rule)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
-                if (in_array($path[3]??null,['settings','notifications','money-goals','event-timing'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
+                if (!$rememberRoute && !$eventCalendarRoute && !$calendarRoute && !$rsvpExportRoute && !$wishlistExportRoute && !preg_match('~\A/organizer/([0-9a-f]{32})/([0-9a-f]{32})(?:/(rsvp|schedule|wishlist|inbox|invitation|settings|notifications|money-goals|event-timing|remember-rule|remember-email)/([0-9a-f]{32}))?\z~D',$uri,$path)) return OrganizerResponse::error(404);
+                if (in_array($path[3]??null,['settings','notifications','money-goals','event-timing','remember-email'],true) && $path[4]!==$path[2]) return OrganizerResponse::error(404);
                 $mutation=$rememberRoute||isset($path[4]); $content=$mutation && !$rememberRoute && $path[3]!=='rsvp'; $method=$mutation?'POST':'GET';
                 if (($server['REQUEST_METHOD']??null)!==$method) return OrganizerResponse::error(405,$method);
             }
@@ -278,14 +278,14 @@ final class OrganizerRouter
             'inbox'=>['moderation'=>8,'read'=>1,'archived'=>1],
             'invitation'=>['capacity'=>7],
             'settings'=>['guestTarget'=>7,'shareWishes'=>1],
-            'notifications'=>['enabled'=>1],
+            'notifications','remember-email'=>['enabled'=>1],
             'remember-rule'=>RememberRule::FIELDS,
             'event-timing'=>['start'=>20,'end'=>20,'zone'=>80],
             'money-goals'=>['currency'=>3,'fundTarget'=>13,'fundDeclared'=>13,'cardUnit'=>13,'cardQuantity'=>7,'cardDeclared'=>13,'cardBasis'=>6],
         };
         $fields=self::fields($body,$base+$extra,false);
         $op=$fields['op']??''; $version=$fields['version']??''; $csrf=$fields['csrf']??null;
-        if ($csrf===null || !in_array($op,['create','update','delete'],true) || ($kind==='inbox' && $op!=='update') || (in_array($kind,['settings','notifications','money-goals','event-timing'],true) && $op==='delete')
+        if ($csrf===null || !in_array($op,['create','update','delete'],true) || ($kind==='inbox' && $op!=='update') || (in_array($kind,['settings','notifications','money-goals','event-timing','remember-email'],true) && $op==='delete')
             || !preg_match('/\A(?:0|[1-9][0-9]{0,17})\z/D',$version) || (int)$version>=999999999999999999
             || ($op==='create'?$version!=='0':$version==='0')) throw new OrganizerBadRequest('Invalid mutation');
         unset($fields['csrf'],$fields['op'],$fields['version']);
@@ -314,7 +314,7 @@ final class OrganizerRouter
                 $fields[$key]=(int)$fields[$key];
             }
         }
-        if ($kind==='notifications') {
+        if (in_array($kind,['notifications','remember-email'],true)) {
             if (!in_array($fields['enabled'],['0','1'],true)) throw new OrganizerBadRequest('Invalid notification flag');
             $fields['enabled']=$fields['enabled']==='1';
         }
