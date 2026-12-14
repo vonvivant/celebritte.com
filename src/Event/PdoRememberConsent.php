@@ -47,6 +47,7 @@ final class PdoRememberConsent
                 $changed=$this->statement('INSERT INTO organizer_remember_consent (workspace_id,event_id,recipient_id,email_digest,verified_at,enabled,enabled_at,version) VALUES (?,?,?,?,?,?,IF(?=1,UTC_TIMESTAMP(6),NULL),1)',[...$scope,...$binding]);
             } else {
                 if ($old===false || $old!==$version) return $this->finish('CONFLICT');
+                if ($version===self::MAX_VERSION-1&&$enabled===1) return $this->finish('LIMIT');
                 $changed=$this->statement('UPDATE organizer_remember_consent SET recipient_id=?,email_digest=?,verified_at=?,enabled=?,enabled_at=IF(?=1,UTC_TIMESTAMP(6),NULL),version=version+1 WHERE workspace_id=? AND event_id=? AND version=?',[...$binding,...$scope,$version]);
             }
             if ($changed->rowCount()!==1) throw new \RuntimeException('Mutation not confirmed');
@@ -75,7 +76,7 @@ final class PdoRememberConsent
     {
         if ($this->pdo->inTransaction()) throw new \LogicException('Independent Remember consent connection required');
         try { if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1) throw new \RuntimeException('Autocommit required'); }
-        catch (\Throwable) { throw new \RuntimeException('Notification connection unavailable'); }
+        catch (\Throwable) { throw new \RuntimeException('Remember consent connection unavailable'); }
     }
     private function statement(string $sql,#[\SensitiveParameter] array $parameters): \PDOStatement
     {

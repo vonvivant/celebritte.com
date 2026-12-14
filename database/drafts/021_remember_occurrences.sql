@@ -1,5 +1,5 @@
 -- DESIGN DRAFT ONLY. Requires 001, 019 and 020; optional 018 for the main event anchor.
--- No worker reads this ledger for delivery. READY means materialized planning only.
+-- No worker reads this ledger for delivery. A row means materialized planning only.
 CREATE TABLE organizer_remember_occurrences (
     workspace_id BINARY(16) NOT NULL,
     event_id BINARY(16) NOT NULL,
