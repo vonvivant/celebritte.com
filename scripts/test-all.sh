@@ -26,6 +26,7 @@ node tests/guest_view.js
 node tests/artwork_card.js
 python3 tests/artwork_card_browser.py
 python3 tests/artwork_export_fixture.py
+bash scripts/php-strict.sh tests/artwork_export_process.php
 python3 tests/artwork_export_browser.py
 node tests/guest_details_ui.js
 node tests/remember_history_ui.js

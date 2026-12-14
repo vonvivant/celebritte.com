@@ -29,6 +29,7 @@ bash scripts/php-strict.sh tests/publication_clock.php
 bash scripts/php-strict.sh tests/public_event_html.php
 bash scripts/php-strict.sh tests/public_card_routes.php
 bash scripts/php-strict.sh tests/artwork_card_routes.php
+bash scripts/php-strict.sh tests/artwork_download_routes.php
 bash scripts/php-strict.sh tests/guest_artwork_routes.php
 bash scripts/php-strict.sh tests/guest_details_projection.php
 bash scripts/php-strict.sh tests/guest_event_router.php
