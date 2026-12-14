@@ -19,7 +19,7 @@ final class RememberHistory
             $seen[$id]=true;
             $time=RememberOccurrence::clock($row['plannedAt']??'');
             $sort=[$row['plannedAt'],$id];
-            if ($previous!==null&&$sort>=$previous) throw new \InvalidArgumentException('Invalid history ordering');
+            if ($previous!==null&&(strcmp($sort[0],$previous[0])>0||($sort[0]===$previous[0]&&strcmp($sort[1],$previous[1])>=0))) throw new \InvalidArgumentException('Invalid history ordering');
             $previous=$sort;
             $f=RememberRule::decode($row['ruleJson']??'');
             if (!array_key_exists('deliveryState',$row)||!array_key_exists('attempts',$row)) throw new \InvalidArgumentException('Incomplete delivery state');
