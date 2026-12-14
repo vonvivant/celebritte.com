@@ -282,3 +282,7 @@ La última resolución de dirección comprueba evento/propietario, derecho actua
 ## Tarjeta artística de laboratorio
 
 GET exacto, cuota previa a DB, PUBLIC vigente/noindex y canonical exacta, sin cookies para autorización. Sólo datos de tarjeta, foto PNG validada y arte de catálogo; JSON_HEX_TAG/AMP/APOS/QUOT impide cierre del elemento JSON. CSP sin red ni formularios, no-store/no-referrer/noindex. No es exportación privada ni concede acceso. Reservado mail-preferences-lab en ProfileSlug; falta auditoría de colisiones previas y de runtime real. [86](86-tarjetas-arte-publicado.md).
+
+## Tarjeta privada de invitado y exportación offline
+
+Separar representación PUBLIC (slug/canonical) de representación privada (ámbito e ID de evento, sesión, grant, snapshot, sin fallback público). La URL privada no es una capacidad; BFCache se limpia y revalida, sin garantía de borrar copias o impedir captura. CLI offline no es autoridad de publicación: el operador obtiene y custodia la respuesta pública autorizada, verifica release exacto y no trata fuentes de usuarios como autorizadas. No montar el CLI en webroot ni usarlo como servicio público. [87](87-exportacion-arte-y-tarjeta-privada.md).

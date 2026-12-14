@@ -219,3 +219,7 @@ Se incorpora descarga privada puntual GET /organizer/{workspace}/{event}/event-c
 ## Tarjetas artísticas publicadas y postal QR de laboratorio
 
 Dos representaciones artísticas públicas de laboratorio, /card/artwork y /card/artwork-print, reutilizan el motor de las 50 bases de Studio (tres densidades), tipografía local/fallback, capas, copias, transformaciones, ornamentos y foto de tarjeta. Mantienen autorización fresca de publicación pública y no indexable; no exponen borradores, IDs de ámbito, secciones de micrositio ni fotos de sección. La postal propone 100 × 150 mm con QR local de URL canónica, margen blanco y control de desbordamiento. No es PDF certificado ni diseño comercial aprobado. La vista de invitados generada permanece idéntica. Se reserva el slug mail-preferences-lab. Se mantienen las cinco salidas SSR previas. No confundir vista web con raster, PDF listo para imprenta o enlace privado. [86](86-tarjetas-arte-publicado.md).
+
+## Incremento 2026-12-14
+
+El futuro exportador descrito en requisitos tiene ahora un CLI de operador de laboratorio para tres formatos y dos proporciones digitales web. El PDF comprueba un enlace URI real y una página; JPG/PNG no incorporan enlace clicable. La tarjeta privada de invitado sólo ofrece vista web con grant vigente y retorno al micrositio de invitados. La descarga en la interfaz, tarjetas artísticas físicas 90×50/50×90 y entrega autorizada siguen pendientes. [87](87-exportacion-arte-y-tarjeta-privada.md).

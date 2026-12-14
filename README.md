@@ -1,8 +1,12 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.62.0 — 2026-12-13. Desarrollo parcial. Producción NO-GO.**
+**Versión 0.62.0 — 2026-12-14. Desarrollo parcial. Producción NO-GO.**
 
-## Tarjetas artísticas publicadas — laboratorio
+## Exportación artística y tarjeta privada — laboratorio
+
+Formatos artísticos 9:16 y 1:1 con control de desbordamiento; exportación de operador PDF/PNG/JPG desde HTML público obtenido con autorización; tarjeta privada web con sesión y concesión vigentes. No hay descarga raster/PDF integrada para el usuario, exportación privada ni entrega. NO-GO. Ver [contrato y ejecución](docs/87-exportacion-arte-y-tarjeta-privada.md).
+
+## Tarjetas artísticas publicadas — intervención anterior
 
 Dos representaciones artísticas públicas de laboratorio, /card/artwork y /card/artwork-print, reutilizan el motor de las 50 bases de Studio (tres densidades), tipografía local/fallback, capas, copias, transformaciones, ornamentos y foto de tarjeta. Mantienen autorización fresca de publicación pública y no indexable; no exponen borradores, IDs de ámbito, secciones de micrositio ni fotos de sección. La postal propone 100 × 150 mm con QR local de URL canónica, margen blanco y control de desbordamiento. No es PDF certificado ni diseño comercial aprobado. La vista de invitados generada permanece idéntica. Se reserva el slug mail-preferences-lab. Ver [contrato de tarjetas artísticas](docs/86-tarjetas-arte-publicado.md).
 

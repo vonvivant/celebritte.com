@@ -43,3 +43,7 @@ Tiradores grupales: cuadrado escala uniforme y círculo gira la selección de do
 ## Distinción de la vista artística publicada
 
 El HTML local autónomo sigue siendo una copia privada sin QR, scripts ni enlaces activos. Las nuevas vistas artwork/artwork-print son respuestas de laboratorio de una publicación PUBLIC autorizada, con renderer compartido, CSP sin red y enlace/QR canónicos. La postal puede abrir la vista de impresión si cabe; no es el exportador local ni un PDF certificado. [86](86-tarjetas-arte-publicado.md).
+
+## Exportador de operador distinto del HTML local
+
+scripts/artwork-export.py convierte una respuesta artística pública del release exacto a PDF, PNG o JPG sin red. No acepta el HTML descargado del Studio ni una tarjeta privada. Mantener el HTML del Studio como función independiente. Los PDF de laboratorio incluyen el enlace canónico; el raster digital requiere compartir el enlace por separado. [87](87-exportacion-arte-y-tarjeta-privada.md).

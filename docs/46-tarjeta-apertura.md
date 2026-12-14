@@ -108,3 +108,7 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 ## Actualización — salida artística publicada
 
 El renderer público /card/artwork comparte la composición de la tarjeta de Studio, con foto, capas, tres niveles y enlace canónico en lugar del botón transitorio de apertura. /card/artwork-print agrega QR y formato nominal de postal. Estas vistas no editan el proyecto, no registran RSVP y no habilitan publicación. Las limitaciones de la versión 0.37.0 descritas arriba son históricas. [86](86-tarjetas-arte-publicado.md).
+
+## Incremento 2026-12-14
+
+La apertura de la tarjeta privada usa la ruta del micrositio de invitados, sin credencial en URL, con revalidación de sesión y grant al cargar. No habilita RSVP desde la propia tarjeta ni exportación privada. Las presentaciones públicas vertical/cuadrada reutilizan la misma composición y bloquean impresión cuando no cabe. [87](87-exportacion-arte-y-tarjeta-privada.md).

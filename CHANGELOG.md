@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.62.0 — 2026-12-14, exportación artística y vista privada de invitado
+
+- CLI offline de operador, PDF con enlace URI y raster de hoja artística, formatos digital vertical/cuadrado y postal; presupuesto, verificación de geometría y escritura sin sobrescribir.
+- Dos rutas públicas con proporciones 9:16/1:1 y opción de impresión; renderer compartido con CLI.
+- Ruta artística privada de invitado con grant vigente y proyección mínima, sin QR ni exportación privada; enlace en vista de invitado sólo tras autorización.
+- 942 + 1069 comprobaciones V8 focalizadas, nueve archivos de fixture Chromium y 27 comprobaciones de maqueta reducida; QA integral pendiente. NO-GO. Ver docs/87.
+
 ## v0.62.0 — 2026-12-13, arte publicado y postal con QR
 
 - Generador compartido de Studio/guest/artwork, dos rutas artísticas públicas de laboratorio con proyección minimizada y CSP sin red.
