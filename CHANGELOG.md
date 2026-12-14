@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.62.0 — 2026-12-13, arte publicado y postal con QR
+
+- Generador compartido de Studio/guest/artwork, dos rutas artísticas públicas de laboratorio con proyección minimizada y CSP sin red.
+- Postal nominal 100 × 150 mm, QR local, comprobación de dimensiones/desbordamiento y advertencia al imprimir; no sustituye formatos HTML anteriores.
+- Regresiones de 150 variantes, rutas, impresión y reserva mail-preferences-lab; corregido contador de combinaciones de tarjeta/preview.
+- 961 comprobaciones focalizadas con alcance indicado en docs/86. Sin nuevos diseños ni aceptación comercial. NO-GO.
+
 ## v0.62.0 — 2026-12-13, supresión y baja externa de correo opcional
 
 - Registro global 024, precedencia conservadora de motivos, CAS de liberación operativa, corte de avisos antiguos y comprobación final antes de SMTP.

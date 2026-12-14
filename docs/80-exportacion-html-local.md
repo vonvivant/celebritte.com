@@ -39,3 +39,7 @@ Sueños de tinta (28 wrappers), Satín eléctrico (29 wrappers), Aurora real (25
 ## Incremento: transformación grupal directa
 
 Tiradores grupales: cuadrado escala uniforme y círculo gira la selección de dos o más objetos desbloqueados dentro de un único SVG. Pivotes locales congelados, Shift cuantiza a 15°, límites atómicos, borrador inválido restaura todos; un gesto válido produce una entrada de historial, cancelación no escribe. Atlas derecho usa matriz local; selección entre atlas conserva botones/arrastre sin tirador común. El exportador HTML elimina los controles. 13 comprobaciones de aritmética ejecutadas en V8 sobre funciones exactas y compilación JS completa; aceptación de interacción Chromium pendiente. DT-013/014/041 siguen abiertas.
+
+## Distinción de la vista artística publicada
+
+El HTML local autónomo sigue siendo una copia privada sin QR, scripts ni enlaces activos. Las nuevas vistas artwork/artwork-print son respuestas de laboratorio de una publicación PUBLIC autorizada, con renderer compartido, CSP sin red y enlace/QR canónicos. La postal puede abrir la vista de impresión si cabe; no es el exportador local ni un PDF certificado. [86](86-tarjetas-arte-publicado.md).

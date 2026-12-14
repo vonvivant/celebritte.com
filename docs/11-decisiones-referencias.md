@@ -239,3 +239,7 @@ Sólo propietario con consentimiento específico y publicación vigente; no se e
 ## Decisiones — preferencias globales de correo
 
 La baja afecta avisos opcionales de ambos workers para el email canónico en una DB de despliegue. No afecta cuenta ni comunicaciones esenciales de identidad. Motivos con precedencia operador < unsubscribe < hard_bounce < complaint; sólo bloqueo operativo liberable mediante CAS, avisos anteriores al cambio no recuperados. Capacidad de revocación reusable hasta 90 días, sin token plano persistido, GET sin efecto. Política conservadora de re-suscripción y retención pendiente de aceptación. No confundir POST de confirmación web con RFC 8058. [85](85-correo-supresion-baja.md).
+
+## Decisiones — tarjeta publicada y postal artística
+
+No duplicar ilustraciones en PHP ni sustituir las cinco tarjetas SSR anteriores: ofrecer vistas artísticas separadas con renderer común y modelo publicado mínimo. La tarjeta digital es responsive, no formato raster fijo. La postal 100 × 150 mm conserva arte dentro de su área y QR en blanco separado de 30 mm; ante desbordamiento rechazar impresión de la postal en vez de truncar texto. Tipografías de biblioteca no embebidas; fallback conocido. No afirmar certificación de PDF/impresora ni calidad comercial. [86](86-tarjetas-arte-publicado.md).

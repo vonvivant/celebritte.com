@@ -205,3 +205,7 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 
 OwnerEventBackend y su adaptador PDO resuelven sesión, propietario, membresía y workspace actuales; listado privado y escrituras revalidadas. `ProfileSlug` reserva organizer, organizer-lab, owner-events, owner-events-lab para altas futuras. No implica migración de perfiles existentes ni permiso de colaborador. [77](77-eventos-propios.md).
+
+## Reserva adicional
+
+ProfileSlug rechaza mail-preferences-lab para nuevas altas y usos de slug; evita colisión con ruta de laboratorio de baja opcional. Auditar reservas y colisiones existentes en DB antes del montaje; no se modificaron registros ni migraciones.

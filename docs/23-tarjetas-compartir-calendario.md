@@ -215,3 +215,7 @@ El cronograma ICS invitado se descarga desde su agenda con sesión y permisos ac
 ## Fecha principal privada del organizador
 
 Se incorpora descarga privada puntual GET /organizer/{workspace}/{event}/event-calendar.ics con fecha estructurada (UTC e IANA), título autorizado, UID separado de agenda y SEQUENCE de revisión temporal. No se altera fecha decorativa de la invitación, no se publica la fecha privada ni se emite iTIP/cancelación. No es feed ni integración de proveedor. Ver [79](79-cronograma-ics.md) y [83](83-remember-persistencia.md).
+
+## Tarjetas artísticas publicadas y postal QR de laboratorio
+
+Dos representaciones artísticas públicas de laboratorio, /card/artwork y /card/artwork-print, reutilizan el motor de las 50 bases de Studio (tres densidades), tipografía local/fallback, capas, copias, transformaciones, ornamentos y foto de tarjeta. Mantienen autorización fresca de publicación pública y no indexable; no exponen borradores, IDs de ámbito, secciones de micrositio ni fotos de sección. La postal propone 100 × 150 mm con QR local de URL canónica, margen blanco y control de desbordamiento. No es PDF certificado ni diseño comercial aprobado. La vista de invitados generada permanece idéntica. Se reserva el slug mail-preferences-lab. Se mantienen las cinco salidas SSR previas. No confundir vista web con raster, PDF listo para imprenta o enlace privado. [86](86-tarjetas-arte-publicado.md).

@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-13. Desarrollo parcial. Producción NO-GO.**
 
+## Tarjetas artísticas publicadas — laboratorio
+
+Dos representaciones artísticas públicas de laboratorio, /card/artwork y /card/artwork-print, reutilizan el motor de las 50 bases de Studio (tres densidades), tipografía local/fallback, capas, copias, transformaciones, ornamentos y foto de tarjeta. Mantienen autorización fresca de publicación pública y no indexable; no exponen borradores, IDs de ámbito, secciones de micrositio ni fotos de sección. La postal propone 100 × 150 mm con QR local de URL canónica, margen blanco y control de desbordamiento. No es PDF certificado ni diseño comercial aprobado. La vista de invitados generada permanece idéntica. Se reserva el slug mail-preferences-lab. Ver [contrato de tarjetas artísticas](docs/86-tarjetas-arte-publicado.md).
+
 ## Preferencias de correo y bajas de laboratorio
 
 Supresión global de avisos opcionales de organizador y Remember por dirección canónica, sin almacenar dirección en claro en el registro. Bloqueos por baja, rebote duro, queja y operador; liberación sólo de bloqueo operativo con CAS y corte de backlog. Los tres CLI de entrega requieren 024 y verifican la supresión; modo explícito de laboratorio con enlace de baja, 025, capacidad aleatoria de 256 bits, TTL 90 días, GET inerte, POST confirmado, cuota separada y respuesta uniforme. Panel propietario muestra bloqueo global independiente del consentimiento de evento. Purga de capacidades expiradas y CLI operador de laboratorio. No hay montaje público, SMTP real ni migración aplicada. Ver [contrato de correo](docs/85-correo-supresion-baja.md) y [QA](docs/10-qa-operaciones.md).

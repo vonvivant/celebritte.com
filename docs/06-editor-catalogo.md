@@ -349,3 +349,7 @@ Vista de invitado generada desde Studio implementada en laboratorio; [contrato y
 ## Tarjetas derivadas del tema publicado
 
 PublishedCardTheme valida bg/ink/accent/paper como colores hex y mark/kicker/date/place como texto UTF-8 acotado; PublicCardDocument usa la revisión publicada, título y descripción autorizados en cinco formatos de laboratorio. No incorpora todavía las capas vectoriales, fuentes completas, fotos/encuadres ni edición independiente de tarjeta en la exportación. No se considera aprobación artística ni prueba de dimensiones físicas. El objetivo vigente es 50 diseños base; las referencias antiguas a 310 son históricas.
+
+## Incremento — coherencia artística del publicado
+
+La tarjeta artística pública reutiliza geometría, overrides, copias, colores, densidad, tipografía/fallback y foto del renderer de Studio. Las 50 bases codificadas y sus 150 variantes existentes se ejercitan con DOM simulado; no se añaden nuevas bases ni se aprueba calidad por conteo. Postal QR separada con formato nominal 100 × 150 mm y control de desbordamiento. El PDF final, impresión real y fidelidad visual frente a referencias permanecen pendientes. [86](86-tarjetas-arte-publicado.md).

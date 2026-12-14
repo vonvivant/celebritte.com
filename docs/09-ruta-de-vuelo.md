@@ -416,3 +416,7 @@ En laboratorio están implementados revalidación, supresión, cola/leases/reint
 ## Actualización F5 — baja de avisos opcionales
 
 Código de 024/025, supresión y baja desde enlace implementados en laboratorio; pruebas de motor y montaje pendientes. Dependencias siguientes: aceptación de DDL/grants y carreras → montaje y SMTP sintético → proveedor autenticado bounce/complaint y requisitos de baja comercial → scheduler/capacidad/alertas y aceptación de audiencia. No cerrar gates de lanzamiento.
+
+## Actualización — salida artística de tarjeta publicada
+
+DT-041 avanza con motor compartido y postal QR. Siguiente dependencia: validar rutas PHP 8.5 y navegador completo 150 variantes → revisar visualmente 50 bases y los tres niveles → exportación PDF/raster con medidas y escaneo físicos → entrega privada/autorizada y aceptación. No liberar la rama comercial ni contar aprobación por DOM simulado.

@@ -278,3 +278,7 @@ La última resolución de dirección comprueba evento/propietario, derecho actua
 ## Correo opcional: bloqueo global y capacidad de revocación
 
 024 bloquea por digest de email canónico en toda la DB de despliegue, sin conceder ningún permiso al levantar el bloqueo. Queja/rebote/baja no se liberan por CLI; operador puede liberar sólo con versión exacta y excluir backlog anterior. 025 token aleatorio, digest persistido, 90 días, replay de baja idempotente, sin exposición de dirección o existencia. Origen directo HTTPS, POST exacto, cuota independiente, GET sin efectos. No registrar token ni cuerpo. Carrera final con SMTP, grants, retención y proveedor real pendientes. [85](85-correo-supresion-baja.md).
+
+## Tarjeta artística de laboratorio
+
+GET exacto, cuota previa a DB, PUBLIC vigente/noindex y canonical exacta, sin cookies para autorización. Sólo datos de tarjeta, foto PNG validada y arte de catálogo; JSON_HEX_TAG/AMP/APOS/QUOT impide cierre del elemento JSON. CSP sin red ni formularios, no-store/no-referrer/noindex. No es exportación privada ni concede acceso. Reservado mail-preferences-lab en ProfileSlug; falta auditoría de colisiones previas y de runtime real. [86](86-tarjetas-arte-publicado.md).

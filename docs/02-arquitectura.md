@@ -325,3 +325,7 @@ Remember incorpora una cola separada de entrega al propietario, encolado explíc
 ## Incremento — supresión transversal de correo
 
 Registro 024 compartido por workers opcionales, separado de consentimiento por evento y autenticación. 025 capacidades de baja y retención acotada. Resolver de categoría verifica lease/consentimiento y corte de backlog; decorador independiente reconsulta bloqueo y presupuesto, transporte opcional de laboratorio añade capacidad de baja. El panel sólo consume booleano mailSuppressed en snapshot propietario. [85](85-correo-supresion-baja.md).
+
+## Incremento — renderizador compartido de tarjeta publicada
+
+build-guest-view.js extrae una sola fuente de arte, CSS y validación de Studio; genera guest-view.html sin drift y artwork-card.html sin cliente de sesión, networking ni editor. PublishedArtworkCard minimiza proyección y embebe JSON escapado en shell confiable; PublicEventRouter reautoriza el recurso y GuestEventResponse emite CSP separada. Postal opcional usa LocalQrEncoder y geometría en navegador. [86](86-tarjetas-arte-publicado.md).

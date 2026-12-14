@@ -362,3 +362,7 @@ GET /public-event-lab/{profile}/{event}/card/{digital-portrait|digital-square|pr
 ## Incremento — expiración final de lectura
 
 PdoPublicationSnapshot::clock consulta UNIX_TIMESTAMP dentro de la transacción. stillReadable rechaza reloj inválido/regresivo, derecho vencido (límite exclusivo) y concesión expirada según Policy. Los lectores de revisión por ID/slug y detalles de invitados (JSON/ICS) vuelven a comprobar antes de entregar; las tarjetas/QR reutilizan el lector público. Sitemap comprueba reloj final respecto de cada candidato elegible. No sustituye snapshot por bloqueo global, ni prueba cambios concurrentes posteriores. El índice fijo y los shards no alteran permisos ni se montan en producción.
+
+## Tarjetas artísticas de laboratorio
+
+/card/artwork y /card/artwork-print bajo el mismo lector público por slug. Reautorizar cada petición; no usar grant, cookie o borrador. Proyección mínima de tarjeta, QR local sólo canónico, CSP sin conexión, no-store/noindex. Nunca montar shell directamente en webroot. URL canónica todavía no activa y no hay entrega privada. [86](86-tarjetas-arte-publicado.md).

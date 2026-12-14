@@ -877,3 +877,7 @@ DT-011: cola aislada, revalidación, supresión, retries/fencing, historial y ba
 ## Incremento — supresión y baja opcional
 
 DT-011/058: supresión compartida y baja externa por capacidad de laboratorio implementadas; faltan ingesta proveedor autenticada, re-suscripción y requisitos de baja comercial, SMTP/cron reales, audiencia invitada, observabilidad y aceptación. DT-004/027/029: 024–025 borradores, ejercicio real ampliado sin ejecutar. DT-016: política conservadora de retención de tokens, pendiente retención de supresiones, derechos y auditoría legal. DT-057: aviso global en panel, QA integral pendiente. DT-017: 89 comprobaciones focalizadas, no runner integral. 61 IDs abiertos; ninguno cerrado. [85](85-correo-supresion-baja.md).
+
+## Incremento — tarjetas artísticas y postal QR
+
+DT-010/014/041: nuevo renderer compartido y postal QR nominal con control de desbordamiento; 50 pilotos/0 aprobados, no nuevos diseños ni aceptación visual. Falta PDF/raster, formatos artísticos 9:16/1:1 y 90×50/50×90, tipografía final, pruebas de impresión/escaneo y entrega privada. DT-005/006/040: rutas PUBLIC/noindex con proyección mínima, pendientes concurrencia/montaje/hosting. DT-025: slug mail-preferences-lab reservado, falta auditar colisiones previas y política completa. DT-017: 961 checks focalizados, no runner integral. Se mantienen 61 IDs abiertos. [86](86-tarjetas-arte-publicado.md).

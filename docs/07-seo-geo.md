@@ -236,3 +236,7 @@ GET /public-event-lab/{perfil}/{evento} resuelve slugs, propietario activo/verif
 ## Incremento — sitemap index y particiones
 
 SitemapIndex enumera los 256 prefijos hexadecimales de un byte de ID binario (00–ff), incluso particiones vacías, sin consultar eventos para el índice. Cada shard usa rango binario inclusivo y valida que las filas pertenecen al prefijo; límite 500 candidatos, 32 MiB acumulados de revisión, sin salida parcial si se excede. El router acepta GET exacto de /sitemap.xml y /sitemap-events-xx.xml, sin query; no-store, MIME XML, cuota global 24/min e IP 8/min, Retry-After 60 ante 429. Sandbox/política apagada dan índice y shards vacíos. No confundir capacidad teórica de particiones con volumen certificado; concentración de IDs puede saturar un shard. Pendientes EXPLAIN, cardinalidad real, estrategia de partición adicional, montaje, crawler y aceptación SSR/CMS.
+
+## Tarjetas artísticas y SEO
+
+Nuevos enlaces de laboratorio desde SSR /public-event-lab/{perfil}/{evento}: card/artwork y card/artwork-print. No-index/no-store, origen canónico fijo aún inactivo y QR sólo para PUBLIC vigente. No añadir variantes de tarjeta al sitemap ni indexar copias como páginas de contenido. No modificar política SEO ni URL canónica. [86](86-tarjetas-arte-publicado.md).
