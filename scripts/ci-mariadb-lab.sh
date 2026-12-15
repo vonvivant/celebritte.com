@@ -27,7 +27,7 @@ cleanup() {
 }
 trap cleanup EXIT
 # Local loopback only, distinct ephemeral container and port, no host database or data volume.
-docker run --rm -d --name "$name" --network host -e MARIADB_ROOT_PASSWORD mariadb:11.4 \
+docker run --rm -d --name "$name" --network host -e MARIADB_ROOT_PASSWORD mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476 \
   --bind-address=127.0.0.1 --port="$port" --skip-name-resolve >/dev/null
 docker inspect --format 'MariaDB image ID: {{.Image}}' "$name"
 sql() {
@@ -69,6 +69,9 @@ run_lab() {
       make_config "$work/login.json" "$db" "$login" "$login_secret" || return 1
       bash scripts/php-strict.sh scripts/mariadb-lab.php exercise --disposable "$work/$kind.json" "$work/login.json" "$root/public" || code=$?
       ;;
+    lifecycle)
+      bash scripts/php-strict.sh scripts/identity-lifecycle-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
+      ;;
     organizer)
       bash scripts/php-strict.sh scripts/organizer-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
       ;;
@@ -79,7 +82,7 @@ run_lab() {
   esac
   return "$code"
 }
-for kind in identity organizer timing; do
+for kind in identity lifecycle organizer timing; do
   printf '\n=== Disposable MariaDB %s ===\n' "$kind"
   if run_lab "$kind"; then
     echo "PASS SQL: $kind"
