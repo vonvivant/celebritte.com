@@ -169,11 +169,23 @@ try {
     expect($mail2->markUncertain($d,$w,$e,$g3['id'],$reserved)==='UNCERTAIN');
     expect($mail->markUncertain($d,$w,$e,$g3['id'],$reserved)==='UNCHANGED');
     expect($mail->reserve($d,$w,$e,$g3['id'],Credentials::tokenDigest($g3['token']))===null);
+    $stage='concurrent-guest';require_once __DIR__.'/guest-race-fixture.php';
+    $raceGrant=$ga->issue($d,$w,$e,$families['a'],1800);expect(is_array($raceGrant));
+    $race=['w'=>$w,'e'=>$e,'token'=>$raceGrant['token'],'op'=>'redeem'];
+    expect(raceGuest($db,$argv[2],$argv[3],$race,$race)===['DENIED','REDEEMED']);
+    expect($ga2->redeem($w,$e,$raceGrant['token'])===null);
+    $raceSession=$ga->redeem($w,$e,$g3['token']);expect(is_array($raceSession));
+    $race=['w'=>$w,'e'=>$e,'token'=>$raceSession['session'],'op'=>'rsvp','version'=>2,'confirmed'=>1];
+    expect(raceGuest($db,$argv[2],$argv[3],$race,array_replace($race,['confirmed'=>3]))===['CONFLICT','UPDATED']);
+    $final=$rsvp->read($w,$e,$raceSession['session']);expect($final['version']==='3'&&in_array($final['confirmed'],[1,3],true));
+    $race=['w'=>$w,'e'=>$e,'token'=>$raceSession['session'],'op'=>'inbox','request'=>bin2hex(random_bytes(16))];
+    expect(raceGuest($db,$argv[2],$argv[3],$race,$race)===['ALREADY_SUBMITTED','SUBMITTED']);
+    expect((int)$db->query('SELECT COUNT(*) FROM organizer_outbox')->fetchColumn()===5);
     $stage='cascade';writeRow($db,'DELETE FROM organizer_invitations WHERE workspace_id=? AND event_id=? AND id=?',[...$scope,hex2bin($families['a'])]);
     expect((int)$db->query('SELECT COUNT(*) FROM event_guest_grants')->fetchColumn()===0);
     expect((int)$db->query('SELECT COUNT(*) FROM guest_inbox_receipts')->fetchColumn()===0);
     expect((int)$db->query('SELECT COUNT(*) FROM guest_invitation_mail_attempts')->fetchColumn()===2);
-    expect((int)$db->query('SELECT COUNT(*) FROM organizer_inbox')->fetchColumn()===2);
+    expect((int)$db->query('SELECT COUNT(*) FROM organizer_inbox')->fetchColumn()===3);
     $ok=true;
 } catch(Throwable) {fwrite(STDERR,"Guest DB lab not confirmed at ".$stage."; discard isolated schema; no mail or deploy\n");}
 finally {
