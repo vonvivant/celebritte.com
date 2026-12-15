@@ -57,3 +57,23 @@ jobs:
           node --version
           python3 --version
           bash scripts/test-all.sh
+
+  disposable-mariadb:
+    # Independent from browser failures, no external credentials, no deployment.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PHP_BIN: php
+    steps:
+      - name: Checkout immutable test input
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install PHP 8.5
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        with:
+          php-version: '8.5'
+          extensions: pdo_mysql, mbstring, intl, openssl, curl, fileinfo, sodium, zlib, ctype
+          coverage: none
+      - name: Run disposable MariaDB integration labs
+        run: bash scripts/ci-mariadb-lab.sh --disposable-ci
