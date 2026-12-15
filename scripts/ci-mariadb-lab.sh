@@ -75,6 +75,9 @@ run_lab() {
     organizer)
       bash scripts/php-strict.sh scripts/organizer-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
       ;;
+    billing)
+      bash scripts/php-strict.sh scripts/billing-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
+      ;;
     remember)
       bash scripts/php-strict.sh scripts/remember-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
       ;;
@@ -85,7 +88,7 @@ run_lab() {
   esac
   return "$code"
 }
-for kind in identity lifecycle organizer timing remember; do
+for kind in identity lifecycle organizer timing remember billing; do
   printf '\n=== Disposable MariaDB %s ===\n' "$kind"
   if run_lab "$kind"; then
     echo "PASS SQL: $kind"
