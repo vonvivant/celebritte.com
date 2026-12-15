@@ -45,11 +45,13 @@ final class PdoGuestInbox implements GuestInboxBackend
             PriceQuote::identifier($owner['owner_id']);if (!in_array($owner['locale'],['es','en','pt'],true)) throw new \RuntimeException('Invalid owner locale');
             $s=$this->publication->withinTransaction($workspace,$event);
             if ($s===null || !Policy::isLive($s['event'])) return $this->finish(null);
-            $grant=null;
+            $grant=null;$until=$s['activeUntil'];
             if ($s['event']->visibility!==Visibility::Public) {
                 if ($digest===null) return $this->finish(null);
-                $grant=$this->q('SELECT id FROM event_guest_grants WHERE workspace_id=? AND event_id=? AND session_digest=? AND scope=? AND policy_version=? AND redeemed_at IS NOT NULL AND revoked_at IS NULL AND expires_at>? AND session_expires_at>? FOR UPDATE',[...$scope,$digest,$s['event']->visibility->value,$s['event']->policyVersion,$s['asOf'],$s['asOf']])->fetchColumn();
-                if ($grant===false) return $this->finish(null);
+                $row=$this->q('SELECT id,LEAST(expires_at,session_expires_at) AS grant_until FROM event_guest_grants WHERE workspace_id=? AND event_id=? AND session_digest=? AND scope=? AND policy_version=? AND redeemed_at IS NOT NULL AND revoked_at IS NULL AND expires_at>? AND session_expires_at>? FOR UPDATE',[...$scope,$digest,$s['event']->visibility->value,$s['event']->policyVersion,$s['asOf'],$s['asOf']])->fetch(\PDO::FETCH_ASSOC);
+                if ($row===false) return $this->finish(null);
+                $grant=$row['id'];$until=self::number($row['grant_until']);
+                if($until<=$s['asOf']||$until>253402300799)throw new \RuntimeException('Invalid grant deadline');
                 if (!is_string($grant)||strlen($grant)!==16) throw new \RuntimeException('Invalid inbox grant');
             }
             if ($requestId===null) {
@@ -63,22 +65,22 @@ final class PdoGuestInbox implements GuestInboxBackend
                     $hasMore=count($rows)>self::PAGE_SIZE && $page<9;
                     foreach (array_slice($rows,0,self::PAGE_SIZE) as $row) {$created=self::number($row['created_at']);if ($created<1||$created>253402300799) throw new \RuntimeException('Invalid wish time');$items[]=['body'=>GuestInbox::body($row['body']),'createdAt'=>$created];}
                 }
-                return $this->finish(['canSend'=>$grant!==null,'wishes'=>$items,'page'=>$page,'hasMore'=>$hasMore]);
+                return $this->finishAuthorized($s,$until,['canSend'=>$grant!==null,'wishes'=>$items,'page'=>$page,'hasMore'=>$hasMore]);
             }
             if ($grant===null) return $this->finish(null);
             $req=hex2bin($requestId);$hash=hash('sha256',$kind."\0".$body,true);
             $receipt=$this->q('SELECT payload_hash FROM guest_inbox_receipts WHERE workspace_id=? AND event_id=? AND grant_id=? AND request_id=? FOR UPDATE',[...$scope,$grant,$req])->fetchColumn();
             if ($receipt!==false) {
                 if (!is_string($receipt)||strlen($receipt)!==32) throw new \RuntimeException('Invalid inbox receipt');
-                return $this->finish(['result'=>hash_equals($receipt,$hash)?'ALREADY_SUBMITTED':'CONFLICT']);
+                return $this->finishAuthorized($s,$until,['result'=>hash_equals($receipt,$hash)?'ALREADY_SUBMITTED':'CONFLICT']);
             }
             // Lifetime quota per grant plus the dashboard's existing event-wide cap. Serialized by the event lock.
-            if (self::number($this->q('SELECT COUNT(*) FROM guest_inbox_receipts WHERE workspace_id=? AND event_id=? AND grant_id=?',[...$scope,$grant])->fetchColumn())>=self::MAX_PER_GRANT || self::number($this->q('SELECT COUNT(*) FROM organizer_inbox WHERE workspace_id=? AND event_id=?',$scope)->fetchColumn())>=self::MAX_ROWS) return $this->finish(['result'=>'LIMIT']);
+            if (self::number($this->q('SELECT COUNT(*) FROM guest_inbox_receipts WHERE workspace_id=? AND event_id=? AND grant_id=?',[...$scope,$grant])->fetchColumn())>=self::MAX_PER_GRANT || self::number($this->q('SELECT COUNT(*) FROM organizer_inbox WHERE workspace_id=? AND event_id=?',$scope)->fetchColumn())>=self::MAX_ROWS) return $this->finishAuthorized($s,$until,['result'=>'LIMIT']);
             $id=random_bytes(16);$intent=NotificationIntent::build($workspace,$event,bin2hex($id),$owner['owner_id'],$kind==='wish'?'wish.received':'message.received',$owner['locale']);
             $this->one("INSERT INTO organizer_inbox (workspace_id,event_id,id,kind,body,moderation,is_read,archived,created_at,version) VALUES (?,?,?,?,?,'pending',0,0,?,1)",[...$scope,$id,$kind,$body,$s['asOf']]);
             $this->one('INSERT INTO guest_inbox_receipts (workspace_id,event_id,grant_id,request_id,message_id,payload_hash) VALUES (?,?,?,?,?,?)',[...$scope,$grant,$req,$id,$hash]);
             $this->one("INSERT INTO organizer_outbox (dedupe_key,workspace_id,event_id,occurrence_id,recipient_id,kind,locale,state,available_at,created_at) VALUES (?,?,?,?,?,?,?,'PENDING',UTC_TIMESTAMP(6),UTC_TIMESTAMP(6))",[hex2bin($intent['key']),...$scope,$id,hex2bin($owner['owner_id']),$intent['kind'],$owner['locale']]);
-            return $this->finish(['result'=>'SUBMITTED']);
+            return $this->finishAuthorized($s,$until,['result'=>'SUBMITTED']);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
             throw new \RuntimeException('Guest inbox not confirmed; reuse the same request ID');
@@ -90,6 +92,20 @@ final class PdoGuestInbox implements GuestInboxBackend
     { $s=$this->pdo->prepare($sql);if (!$s->execute($params)) throw new \RuntimeException('Inbox query unavailable');return $s; }
     private function one(string $sql,#[\SensitiveParameter] array $params): void
     { if ($this->q($sql,$params)->rowCount()!==1) throw new \RuntimeException('Inbox write unconfirmed'); }
+    /** Recheck elapsed deadlines immediately before returning or committing protected data.
+     * Roll back any uncommitted writes if the paid right or guest session expired during the operation.
+     * Event/grant locks preserve state; they do not stop the database clock.
+     */
+    private function finishAuthorized(array $snapshot,int $until,array $value):?array
+    {
+        $now=$this->publication->clock();
+        if($now<$snapshot['asOf'])throw new \RuntimeException('Publication clock moved backwards');
+        if($now>=min($snapshot['activeUntil'],$until)){
+            if(!$this->pdo->rollBack())throw new \RuntimeException('Expired guest transaction rollback unconfirmed');
+            return null;
+        }
+        return $this->finish($value);
+    }
     private function finish(?array $value): ?array
     { if (!$this->pdo->commit()) throw new \RuntimeException('Commit unconfirmed');return $value; }
 }

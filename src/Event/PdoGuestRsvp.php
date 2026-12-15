@@ -44,21 +44,23 @@ final class PdoGuestRsvp implements GuestRsvpBackend
             $s=$this->publication->withinTransaction($workspace,$event);
             if ($s===null || !Policy::isLive($s['event']) || $s['event']->visibility!==Visibility::InviteOnly) return $this->finish(null);
             // Lock the exact redeemed grant and its invitation. A private read grant cannot mutate RSVP.
-            $r=$this->q("SELECT i.id,i.capacity,i.confirmed,i.status,i.version FROM event_guest_grants g JOIN organizer_invitations i ON i.workspace_id=g.workspace_id AND i.event_id=g.event_id AND i.id=g.invitation_id WHERE g.workspace_id=? AND g.event_id=? AND g.session_digest=? AND g.scope='INVITE_ONLY' AND g.policy_version=? AND g.redeemed_at IS NOT NULL AND g.revoked_at IS NULL AND g.expires_at>? AND g.session_expires_at>? FOR UPDATE",[...$scope,$digest,$s['event']->policyVersion,$s['asOf'],$s['asOf']])->fetch(\PDO::FETCH_ASSOC);
+            $r=$this->q("SELECT i.id,i.capacity,i.confirmed,i.status,i.version,LEAST(g.expires_at,g.session_expires_at) AS grant_until FROM event_guest_grants g JOIN organizer_invitations i ON i.workspace_id=g.workspace_id AND i.event_id=g.event_id AND i.id=g.invitation_id WHERE g.workspace_id=? AND g.event_id=? AND g.session_digest=? AND g.scope='INVITE_ONLY' AND g.policy_version=? AND g.redeemed_at IS NOT NULL AND g.revoked_at IS NULL AND g.expires_at>? AND g.session_expires_at>? FOR UPDATE",[...$scope,$digest,$s['event']->policyVersion,$s['asOf'],$s['asOf']])->fetch(\PDO::FETCH_ASSOC);
             if ($r===false) return $this->finish(null);
             if (!is_string($r['id']) || strlen($r['id'])!==16) throw new \RuntimeException('Invalid invitation snapshot');
+            $until=self::number($r['grant_until']);
+            if($until<=$s['asOf']||$until>253402300799)throw new \RuntimeException('Invalid grant deadline');
             $cap=self::number($r['capacity']);$old=self::number($r['confirmed']);$current=self::number($r['version']);
             if (!self::validResponse($cap,$r['status'],$old) || $current<1 || $current>Policy::MAX_POLICY_VERSION) throw new \RuntimeException('Invalid RSVP snapshot');
             $view=['capacity'=>$cap,'confirmed'=>$old,'status'=>$r['status'],'version'=>(string)$current];
-            if ($version===null) return $this->finish($view);
-            if ($version!==$current) return $this->finish(['result'=>'CONFLICT']);
-            if (!self::validResponse($cap,$status,$confirmed)) return $this->finish(['result'=>'INVALID_CAPACITY']);
-            if ($status===$r['status'] && $confirmed===$old) return $this->finish(['result'=>'UNCHANGED']);
+            if ($version===null) return $this->finishAuthorized($s,$until,$view);
+            if ($version!==$current) return $this->finishAuthorized($s,$until,['result'=>'CONFLICT']);
+            if (!self::validResponse($cap,$status,$confirmed)) return $this->finishAuthorized($s,$until,['result'=>'INVALID_CAPACITY']);
+            if ($status===$r['status'] && $confirmed===$old) return $this->finishAuthorized($s,$until,['result'=>'UNCHANGED']);
             $kind=$status==='confirmed' && $r['status']!=='confirmed'?'rsvp.confirmed':'rsvp.changed';
             $intent=NotificationIntent::build($workspace,$event,bin2hex(random_bytes(16)),$owner['owner_id'],$kind,$owner['locale']);
             $this->one('UPDATE organizer_invitations SET status=?,confirmed=?,version=version+1 WHERE workspace_id=? AND event_id=? AND id=? AND version=?',[$status,$confirmed,...$scope,$r['id'],$version]);
             $this->one("INSERT INTO organizer_outbox (dedupe_key,workspace_id,event_id,occurrence_id,recipient_id,kind,locale,state,available_at,created_at) VALUES (?,?,?,?,?,?,?,'PENDING',UTC_TIMESTAMP(6),UTC_TIMESTAMP(6))",[hex2bin($intent['key']),...$scope,hex2bin($intent['occurrenceId']),hex2bin($owner['owner_id']),$kind,$owner['locale']]);
-            return $this->finish(['result'=>'UPDATED']);
+            return $this->finishAuthorized($s,$until,['result'=>'UPDATED']);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
             throw new \RuntimeException('Guest RSVP not confirmed; reload before retry');
@@ -72,6 +74,20 @@ final class PdoGuestRsvp implements GuestRsvpBackend
     { $s=$this->pdo->prepare($sql);if (!$s->execute($params)) throw new \RuntimeException('Guest RSVP query unavailable');return $s; }
     private function one(string $sql,#[\SensitiveParameter] array $params): void
     { if ($this->q($sql,$params)->rowCount()!==1) throw new \RuntimeException('Guest RSVP write unconfirmed'); }
+    /** Recheck elapsed deadlines immediately before returning or committing protected data.
+     * Roll back any uncommitted writes if the paid right or guest session expired during the operation.
+     * Event/grant locks preserve state; they do not stop the database clock.
+     */
+    private function finishAuthorized(array $snapshot,int $until,array $value):?array
+    {
+        $now=$this->publication->clock();
+        if($now<$snapshot['asOf'])throw new \RuntimeException('Publication clock moved backwards');
+        if($now>=min($snapshot['activeUntil'],$until)){
+            if(!$this->pdo->rollBack())throw new \RuntimeException('Expired guest transaction rollback unconfirmed');
+            return null;
+        }
+        return $this->finish($value);
+    }
     private function finish(?array $value): ?array
     { if (!$this->pdo->commit()) throw new \RuntimeException('Commit unconfirmed');return $value; }
 }
