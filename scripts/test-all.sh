@@ -32,6 +32,7 @@ run_case identity_router_http.sh bash tests/identity_router_http.sh
 run_case identity_bootstrap_http.py python3 tests/identity_bootstrap_http.py
 run_case locked_entry_http.py python3 tests/locked_entry_http.py
 run_case organizer_timezone.py python3 tests/organizer_timezone.py
+run_case organizer_main_date_browser.py python3 tests/organizer_main_date_browser.py
 run_case organizer_filters.py python3 tests/organizer_filters.py
 run_case organizer_attachment_http.py python3 tests/organizer_attachment_http.py
 run_case organizer_http.py python3 tests/organizer_http.py
