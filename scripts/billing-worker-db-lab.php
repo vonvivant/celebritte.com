@@ -5,8 +5,10 @@ declare(strict_types=1);
 if(PHP_SAPI!=='cli'){http_response_code(404);exit(1);}
 ini_set('display_errors','0');ini_set('log_errors','0');ini_set('zend.exception_ignore_args','1');
 if($argc!==6||$argv[1]!=='--disposable'){fwrite(STDERR,"Usage: billing-worker-db-lab.php --disposable FIXTURE HOOK WORKER WEB_ROOT\n");exit(2);}
-use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab,PdoSchemaSecurity};
-use Celebritte\Billing\{PdoBillingCheckout,PdoBillingDispatch,PdoMercadoPagoInbox,PdoMercadoPagoReconcileTarget,MercadoPagoInboxWorker,MercadoPago,MercadoPagoTransport};
+use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab,PdoSchemaSecurity,BillingLabBootstrap};
+use Celebritte\Http\BillingLabEntry;
+use Celebritte\Security\RateLimitStore;
+use Celebritte\Billing\{PdoBillingCheckout,PdoBillingDispatch,PdoMercadoPagoInbox,PdoMercadoPagoReconcileTarget,MercadoPagoInboxWorker,MercadoPago,MercadoPagoTransport,MercadoPagoWebhook};
 $n=0;$stage='load';$db=null;$held=false;$lock=null;$ok=false;
 function expect(bool $ok):void{global $n;if(!$ok)throw new RuntimeException('Billing worker assertion failed');++$n;}
 function denied(PDO $pdo,string $sql):void{
@@ -49,7 +51,26 @@ try{
     };
     $service=new MercadoPagoInboxWorker($queue,new MercadoPago($transport,$merchant,'sandbox'),new PdoMercadoPagoReconcileTarget($worker,$merchant,'sandbox'));
     $stage='grant';
-    expect($receiver->accept('worker-approve',$pid)&&$receiver->accept('worker-approve',$pid)&&!$receiver->accept('worker-approve','1000998'));
+    $secret=bin2hex(random_bytes(32));$verifier=new MercadoPagoWebhook($secret);
+    $quota=new class implements RateLimitStore{public bool $allow=true;public function consume(array $rules):bool{return $this->allow;}};
+    $connects=0;$ownerCalls=0;
+    $connect=function()use(&$connects,$hook){++$connects;return $hook;};
+    $ownerFactory=function()use(&$ownerCalls){++$ownerCalls;throw new RuntimeException('Unexpected checkout factory');};
+    $hookFactory=fn()=>BillingLabBootstrap::assembleWebhook($connect,$verifier,$merchant,$quota,random_bytes(32));
+    $send=function(string $request,string $payment,string $bodyId,bool $signed=true,?callable $factory=null)use($now,$secret,$verifier,$ownerFactory,$hookFactory):int{
+        $body=json_encode(['type'=>'payment','data'=>['id'=>$bodyId]],JSON_THROW_ON_ERROR);
+        $sig='ts='.$now.',v1='.hash_hmac('sha256','id:'.$payment.';request-id:'.$request.';ts:'.$now.';',$secret);
+        $s=['HTTPS'=>'on','HTTP_HOST'=>'celebritte.com','REQUEST_METHOD'=>'POST','REQUEST_URI'=>'/mercadopago-webhook-lab?data.id='.$payment.'&type=payment','HTTP_X_REQUEST_ID'=>$request,'HTTP_X_SIGNATURE'=>$signed?$sig:'bad','REMOTE_ADDR'=>'192.0.2.1','CONTENT_TYPE'=>'application/json','CONTENT_LENGTH'=>(string)strlen($body)];
+        $input=fopen('php://temp','w+b');fwrite($input,$body);rewind($input);
+        try{return BillingLabEntry::dispatch(true,$s,$input,$now,$ownerFactory,preflightVerifier:$verifier,webhookFactory:$factory??$hookFactory)->status;}finally{fclose($input);}
+    };
+    expect($send('worker-approve',$pid,$pid,false)===403&&$connects===0&&$ownerCalls===0);
+    expect($send('worker-approve',$pid,'1000998')===400&&$connects===0&&$ownerCalls===0);
+    $quota->allow=false;expect($send('worker-approve',$pid,$pid)===429&&$connects===0&&$ownerCalls===0);$quota->allow=true;
+    expect($send('worker-approve',$pid,$pid, true,fn()=>null)===503&&$connects===0&&$ownerCalls===0);
+    expect($send('worker-approve',$pid,$pid)===200&&$connects===1&&$ownerCalls===0);
+    expect($send('worker-approve',$pid,$pid)===200&&$connects===2&&$ownerCalls===0);
+    expect($send('worker-approve','1000998','1000998')===409&&$connects===3&&$ownerCalls===0);
     expect($service->once()==='GRANT_ONCE'&&$transport->calls===1);
     expect($service->once()==='IDLE'&&$transport->calls===1);
     $q=$db->prepare('SELECT granted_at,expires_at,revoked_at FROM billing_entitlements WHERE order_id=?');expect($q->execute([hex2bin($order['id'])]));$right=$q->fetch(PDO::FETCH_ASSOC);expect(is_array($right)&&$right['revoked_at']===null);

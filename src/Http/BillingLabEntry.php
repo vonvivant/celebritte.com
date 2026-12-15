@@ -9,7 +9,7 @@ use Celebritte\Security\SessionTransport;
 /** Explicit private sandbox mount; production index does not load this entry. */
 final class BillingLabEntry
 {
-    public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $loader=null,?MercadoPagoWebhook $preflightVerifier=null):GuestEventResponse
+    public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $loader=null,?MercadoPagoWebhook $preflightVerifier=null,?callable $webhookFactory=null):GuestEventResponse
     {
         if(!$enabled)return GuestEventResponse::error(503);
         try{
@@ -42,6 +42,12 @@ final class BillingLabEntry
                 if(!is_string($length)||!preg_match('/\A[1-9][0-9]{0,8}\z/D',$length))return GuestEventResponse::error(400);
                 if((int)$length>16384)return GuestEventResponse::error(413);
                 if(!in_array($server['CONTENT_TYPE']??null,['application/json','application/json; charset=utf-8','application/json;charset=UTF-8'],true))return GuestEventResponse::error(415);
+            }
+            // No owner checkout credential or provider POST transport is needed for receipt intake.
+            if($hook&&$webhookFactory!==null){
+                $router=$webhookFactory();
+                if(!$router instanceof MercadoPagoWebhookRouter)return GuestEventResponse::error(503);
+                return GuestEventResponse::error($router->route($server,$input,$now));
             }
             $routes=$factory();if(!$routes instanceof BillingLabRoutes)return GuestEventResponse::error(503);
             if($owner)return $routes->owner->route($server,$input,$now);
