@@ -865,3 +865,7 @@ Config privada sandbox disjunta, claves cifrado/cuota distintas de identidad, pe
 ## Corrección Remember — límites UTC
 
 Validación de año UTC después de resolver la zona, antes de quiet hours; se conserva el rango civil y el contrato de rechazo. 13 comprobaciones nuevas aprobadas con PHP 8.4.24, lint y reproducción previa del fallo. Suite estricta actualizada; aceptación integral pendiente. Sin despliegue.
+
+## Contención del lock de cuotas
+
+FileRateLimitStore espera hasta 1 s monotónico en lugar de 100 ms nominales para el lock exclusivo; conserva fail-closed, fsync, reemplazo atómico y cuotas. Prueba real de contención 300 ms y rechazo sin mutación bajo lock retenido: 9/9 PASS local PHP 8.4.24. Se integra al runner y se mejora diagnóstico de hijos sintéticos. Sin certificación PHP 8.5 ni despliegue.
