@@ -21,21 +21,21 @@ with sync_playwright() as p:
     for option in options:
         page.locator('#template').select_option(option)
         compositions.add(page.locator('#preview').get_attribute('class'))
-        titles.add(page.locator('#preview h1').inner_text())
+        titles.add(page.locator('#preview h1').text_content())
         orders.add(tuple(page.locator('.section').evaluate_all('(nodes) => nodes.map(n => n.dataset.type)')))
         assert page.locator('.section').count() == 8
         for mode in ['mobile', 'desktop']:
             page.locator('#'+mode).click()
             assert page.locator('#preview').evaluate('(e) => e.scrollWidth <= e.clientWidth+1')
             assert page.locator('#preview h1').is_visible()
-    assert len(compositions) == len(titles) == len(orders) == PILOT_COUNT
+    assert len(compositions) == len(titles) == len(orders) == PILOT_COUNT, (len(compositions), len(titles), len(orders))
     page.locator('#template').select_option(options[0])
     title = page.get_by_label('Título principal', exact=True)
     title.fill('<script>literal</script>'); title.blur()
-    assert page.locator('#preview h1').inner_text() == '<script>literal</script>'
+    assert page.locator('#preview h1').text_content() == '<script>literal</script>'
     assert page.locator('#preview script').count() == 0
-    page.locator('#undo').click(); assert page.locator('#preview h1').inner_text() == 'Valentina & Mateo'
-    page.locator('#redo').click(); assert page.locator('#preview h1').inner_text() == '<script>literal</script>'
+    page.locator('#undo').click(); assert page.locator('#preview h1').text_content() == 'Valentina & Mateo'
+    page.locator('#redo').click(); assert page.locator('#preview h1').text_content() == '<script>literal</script>'
     page.get_by_label('Fondo', exact=True).fill('#123456'); page.get_by_label('Fondo', exact=True).blur()
     assert page.locator('#preview').evaluate('(e) => e.style.getPropertyValue("--bg")') == '#123456'
     page.locator('#blocks details').first.locator('summary').click()

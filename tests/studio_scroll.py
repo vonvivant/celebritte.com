@@ -27,7 +27,8 @@ with sync_playwright() as p:
             section.scroll_into_view_if_needed()
             if reduced == 'no-preference':
                 section.evaluate("(e) => e.scrollIntoView({block:'center'})")
-                page.wait_for_function("document.querySelector('.section:last-child').classList.contains('section-arrived')")
+                # Observe class via locator; CSP must remain free of unsafe-eval.
+                page.locator('.section:last-child.section-arrived').wait_for(state='visible')
             else:
                 assert page.locator('.section-arrived').count() == 0
             assert section.is_visible()

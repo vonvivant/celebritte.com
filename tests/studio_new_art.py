@@ -25,6 +25,7 @@ with sync_playwright() as p:
     page.on('request', lambda request: external.append(request.url) if request.url.startswith(('http:', 'https:')) else None)
     page.set_content('<style>body{margin:0;background:#fff9e9;color:#9f6526;--paper:#fffefb}svg{display:block;width:min(100%,620px);height:auto;margin:auto}</style>')
     page.evaluate('()=>{' + factory + ';window.draw=draw;}')
+    bounds_failures = []
     for style, count in [('limone', 32), ('atelier', 23), ('origami', 22), ('estancia', 29), ('obsidian', 20), ('meridian', 43), ('pearlsea', 28), ('vinyl', 27), ('pocketwoods', 22), ('firstdrop', 18), ('terracotta', 22), ('papercircus', 18), ('reef', 23), ('olivecourt', 20), ('crown', 30), ('dovewater', 17), ('memoryalbum', 14), ('secretgarden', 21), ('opaljewel', 25), ('fossilmap', 25), ('futureplan', 32), ('provence', 20), ('cloudballet', 21), ('candyrail', 31), ('linennest', 25), ('wheatfrieze', 28), ('inkdream', 28), ('electricdisco', 29), ('gothicdawn', 25), ('haremeadow', 22), ('littlesun', 27), ('linenchapel', 26), ('faithgarden', 25), ('twinrings', 18), ('lastfolio', 28), ('materialforms', 21), ('solsticeorbit', 23), ('venetianmask', 25)]:
         assert page.evaluate('(style)=>draw(style)', style) == count
         for width in (320, 1100):
@@ -32,7 +33,9 @@ with sync_playwright() as p:
             result = page.evaluate('''()=>{const svg=document.querySelector('svg'),b=svg.getBBox(),nodes=[...svg.children];return {bounds:[b.x,b.y,b.x+b.width,b.y+b.height],ids:nodes.map(n=>n.getAttribute('data-art-object')),finite:nodes.every(n=>{const a=n.getBBox();return [a.x,a.y,a.width,a.height].every(Number.isFinite)&&a.width>0&&a.height>=0}),overflow:document.documentElement.scrollWidth>innerWidth};}''')
             assert len(set(result['ids'])) == count and result['finite'] and not result['overflow'], (style, result)
             x,y,r,b = result['bounds']
-            assert x>=-1 and y>=-1 and r<=321 and b<=181, (style, result['bounds'])
+            if not (x>=-1 and y>=-1 and r<=321 and b<=181):
+                bounds_failures.append((style, width, result['bounds']))
         print(f'OK {style}: {count} original SVG wrappers, 320/1100px')
+    assert not bounds_failures, bounds_failures
     assert not errors and not external, (errors, external)
     browser.close()
