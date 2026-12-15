@@ -907,3 +907,7 @@ DT-003/005/006: ámbitos CSRF de correo, recuperación y fecha principal corregi
 ## Remember: límite UTC del planificador
 
 Corregida la discrepancia entre cálculo civil y rango UTC del ledger; regresión focalizada 13/13. Mantener abiertos los gates de persistencia y entrega: revisar reglas absolutas preexistentes inválidas, ejecutar SQL y runner 8.5, validar materialización y barrido. Sin cierre de deuda global.
+
+## Contención del lock de cuotas
+
+DT-044/017: corregida fragilidad de presupuesto de espera del lock bajo contención, sin relajación de cuotas; 9 comprobaciones nuevas con procesos/FS reales locales. El fallo de CI anterior en la aserción 62 no incluye causa del hijo; se incorpora diagnóstico de fixture y verificación de waitpid. Pendientes CI verde, carga FPM, saturación, recuperación, almacenamiento y seguridad del hosting. Sin cierre de IDs.
