@@ -17,7 +17,14 @@ final class PdoMercadoPagoInbox implements MercadoPagoInbox
         $this->independent();
         try{
             $this->begin();
-            $this->q("INSERT INTO billing_provider_inbox(merchant,environment,receipt_key,payment_id,received_at,available_at) VALUES(?,?,?,?,UNIX_TIMESTAMP(),UNIX_TIMESTAMP()) ON DUPLICATE KEY UPDATE receipt_key=receipt_key",[$this->merchant,$this->environment,$key,$paymentId]);
+            // The receiver must never have UPDATE on an immutable receipt identity.
+            // A duplicate PK is the only tolerated statement failure; the locked read below proves replay.
+            try{
+                $insert=$this->q("INSERT INTO billing_provider_inbox(merchant,environment,receipt_key,payment_id,received_at,available_at) VALUES(?,?,?,?,UNIX_TIMESTAMP(),UNIX_TIMESTAMP())",[$this->merchant,$this->environment,$key,$paymentId]);
+                if($insert->rowCount()!==1)throw new \RuntimeException('Receipt insert unconfirmed');
+            }catch(\PDOException $duplicate){
+                if((int)($duplicate->errorInfo[1]??0)!==1062||!$this->pdo->inTransaction())throw $duplicate;
+            }
             $stored=$this->q('SELECT payment_id FROM billing_provider_inbox WHERE merchant=? AND environment=? AND receipt_key=? FOR UPDATE',[$this->merchant,$this->environment,$key])->fetchColumn();
             if(!is_string($stored))throw new \RuntimeException('Missing receipt');
             $this->commit();return hash_equals($stored,$paymentId);

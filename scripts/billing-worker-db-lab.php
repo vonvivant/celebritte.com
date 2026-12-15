@@ -55,9 +55,11 @@ try{
     // Do not expose SQL text, credentials, identifiers, or raw provider/PDO messages.
     try{
         expect($hook->beginTransaction());
-        $q=$hook->prepare("INSERT INTO billing_provider_inbox(merchant,environment,receipt_key,payment_id,received_at,available_at) VALUES(?,?,?,?,UNIX_TIMESTAMP(),UNIX_TIMESTAMP()) ON DUPLICATE KEY UPDATE receipt_key=receipt_key");
+        $q=$hook->prepare("INSERT INTO billing_provider_inbox(merchant,environment,receipt_key,payment_id,received_at,available_at) VALUES(?,?,?,?,UNIX_TIMESTAMP(),UNIX_TIMESTAMP())");
         $probeKey=random_bytes(32);
-        foreach([1,2] as $_)expect($q->execute([$merchant,'sandbox',$probeKey,$pid]));
+        expect($q->execute([$merchant,'sandbox',$probeKey,$pid])&&$q->rowCount()===1);
+        $duplicate=false;try{$q->execute([$merchant,'sandbox',$probeKey,$pid]);}catch(PDOException $e){$duplicate=(int)($e->errorInfo[1]??0)===1062;}
+        expect($duplicate&&$hook->inTransaction());
         $stage='receipt-locking-read';
         $q=$hook->prepare('SELECT payment_id FROM billing_provider_inbox WHERE merchant=? AND environment=? AND receipt_key=? FOR UPDATE');
         expect($q->execute([$merchant,'sandbox',$probeKey])&&$q->fetchColumn()===$pid);
@@ -98,7 +100,7 @@ try{
     expect($receiver->accept('worker-refund-replay',$pid)&&$service->once()==='REPLAY'&&$service->once()==='IDLE');
     $q=$db->prepare('SELECT policy_version FROM events WHERE id=?');expect($q->execute([$eid])&&(int)$q->fetchColumn()===2);
     $stage='denials';
-    foreach(['SELECT quote_json FROM billing_orders LIMIT 0','UPDATE billing_provider_inbox SET state=state WHERE 1=0','UPDATE billing_provider_inbox SET payment_id=payment_id WHERE 1=0','DELETE FROM billing_provider_inbox WHERE 1=0','SELECT * FROM users LIMIT 0'] as $sql)denied($hook,$sql);
+    foreach(['SELECT quote_json FROM billing_orders LIMIT 0','UPDATE billing_provider_inbox SET receipt_key=receipt_key WHERE 1=0','UPDATE billing_provider_inbox SET state=state WHERE 1=0','UPDATE billing_provider_inbox SET payment_id=payment_id WHERE 1=0','DELETE FROM billing_provider_inbox WHERE 1=0','SELECT * FROM users LIMIT 0'] as $sql)denied($hook,$sql);
     foreach(['SELECT password_hash FROM users LIMIT 0','SELECT * FROM sessions LIMIT 0','UPDATE billing_orders SET total_minor=total_minor WHERE 1=0','UPDATE billing_entitlements SET expires_at=expires_at WHERE 1=0','DELETE FROM billing_payment_ledger WHERE 1=0','UPDATE billing_payment_ledger SET decision=decision WHERE 1=0','UPDATE billing_provider_inbox SET payment_id=payment_id WHERE 1=0','UPDATE events SET title=title WHERE 1=0'] as $sql)denied($worker,$sql);
     expect(!$hook->inTransaction()&&!$worker->inTransaction());$ok=true;
 }catch(Throwable){fwrite(STDERR,"Billing worker lab not confirmed at ".$stage."; assertion ".($n+1)."; discard isolated schema\n");}

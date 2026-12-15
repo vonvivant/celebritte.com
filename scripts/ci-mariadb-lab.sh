@@ -231,7 +231,7 @@ run_lab() {
         hook_secret=$(hex 32) || return 1
         if ! {
           printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$hook_user" "$hook_secret"
-          printf "GRANT SELECT (merchant,environment,receipt_key,payment_id), INSERT (merchant,environment,receipt_key,payment_id,received_at,available_at), UPDATE (receipt_key) ON \x60%s\x60.billing_provider_inbox TO '%s'@'127.0.0.1';\n" "$db" "$hook_user"
+          printf "GRANT SELECT (merchant,environment,receipt_key,payment_id), INSERT (merchant,environment,receipt_key,payment_id,received_at,available_at) ON \x60%s\x60.billing_provider_inbox TO '%s'@'127.0.0.1';\n" "$db" "$hook_user"
         } | sql >/dev/null 2>&1; then
           echo 'Synthetic mp_webhook grants failed' >&2; return 1
         fi

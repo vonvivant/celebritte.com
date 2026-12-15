@@ -56,7 +56,7 @@ final class SchemaSecurity
     /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles. */
     private const COLUMN_ROLES=[
         'mp_webhook'=>[
-            'billing_provider_inbox'=>['SELECT'=>['merchant','environment','receipt_key','payment_id'],'INSERT'=>['merchant','environment','receipt_key','payment_id','received_at','available_at'],'UPDATE'=>['receipt_key']],
+            'billing_provider_inbox'=>['SELECT'=>['merchant','environment','receipt_key','payment_id'],'INSERT'=>['merchant','environment','receipt_key','payment_id','received_at','available_at']],
         ],
         'mp_reconcile'=>[
             'billing_provider_inbox'=>['SELECT'=>['merchant','environment','receipt_key','payment_id','state','attempts','available_at','lease_until','outcome'],'UPDATE'=>['state','attempts','available_at','lease_until','outcome']],
