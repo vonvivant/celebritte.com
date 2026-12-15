@@ -47,9 +47,10 @@ try{
     $stage='reader-http';
     // No writer factory may run in this anonymous request. Quota is a test double; route/PDO are real.
     $quota=new GuestThrottle(new class implements RateLimitStore{public function consume(array $rules):bool{return true;}},random_bytes(32));
-    $writerCalls=0;$readerCalls=0;
+    $writerCalls=0;$readerCalls=0;$connectCalls=0;
     $factory=function()use(&$writerCalls){++$writerCalls;throw new RuntimeException('Unexpected writer');};
-    $publicFactory=function()use(&$readerCalls,$ro,$quota){++$readerCalls;return PublicationLabBootstrap::assemblePublic($ro,StudioProjectValidator::fromCatalog(),$quota,'lab');};
+    $connect=function()use(&$connectCalls,$ro){++$connectCalls;return $ro;};
+    $publicFactory=function()use(&$readerCalls,$connect,$quota){++$readerCalls;return PublicationLabBootstrap::assemblePublic($connect,StudioProjectValidator::fromCatalog(),$quota,'lab');};
     $profile=$a!==null?'lab-owner-a':'lab-owner-b';$path='/public-event-lab/'.$profile.'/lab-race';
     $request=static function(string $uri,string $method='GET',?callable $reader=null)use($factory,$publicFactory):GuestEventResponse{
         $stream=fopen('php://temp','r+b');if(!is_resource($stream))throw new RuntimeException('Fixture stream failed');
@@ -59,9 +60,14 @@ try{
     $qr=$request($path.'/qr.png');expect($qr->status===200&&str_starts_with($qr->body(),"\x89PNG\r\n\x1a\n"));
     expect($request($path.'/card/artwork-square')->status===200);
     expect($request('/public-event-lab/'.$profile.'/lab-event')->status===404);
-    expect($request($path,'POST')->status===405&&$writerCalls===0&&$readerCalls===4);
+    expect($request($path,'POST')->status===405&&$writerCalls===0&&$readerCalls===4&&$connectCalls===4);
     expect($request($path,'GET',fn()=>null)->status===503&&$writerCalls===0);
     expect($request($path,'GET',fn()=>throw new RuntimeException('Reader unavailable'))->status===503&&$writerCalls===0);
+    // Malformed requests and quota rejection must not acquire SQL credentials or audit metadata.
+    $denyQuota=new GuestThrottle(new class implements RateLimitStore{public function consume(array $rules):bool{return false;}},random_bytes(32));
+    expect($request($path,'GET',fn()=>PublicationLabBootstrap::assemblePublic($connect,StudioProjectValidator::fromCatalog(),$denyQuota,'lab'))->status===429&&$connectCalls===4);
+    expect($request($path.'/unknown')->status===404&&$connectCalls===4&&$writerCalls===0);
+    expect($request($path,'GET',fn()=>PublicationLabBootstrap::assemblePublic(fn()=>null,StudioProjectValidator::fromCatalog(),$quota,'lab'))->status===503&&$writerCalls===0);
     $stage='denials';
     foreach(['SELECT password_hash FROM users LIMIT 0','SELECT email_key FROM users LIMIT 0','SELECT token_digest FROM sessions LIMIT 0','SELECT quote_json FROM billing_orders LIMIT 0','SELECT * FROM event_drafts LIMIT 0','SELECT * FROM event_guest_grants LIMIT 0','SELECT * FROM admin_sessions LIMIT 0','UPDATE events SET lifecycle=lifecycle WHERE 1=0','DELETE FROM event_publications WHERE 1=0','INSERT INTO event_publications(workspace_id,event_id,revision_id) SELECT workspace_id,event_id,revision_id FROM event_publications WHERE 1=0'] as $sql)denied($ro,$sql);
     expect(!$ro->inTransaction());

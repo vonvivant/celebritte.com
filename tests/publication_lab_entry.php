@@ -79,4 +79,20 @@ $noMail=new class implements \Celebritte\Event\OrganizerMailTransport {
     public function send(string $address,string $subject,string $body):string {throw new RuntimeException('unexpected SMTP');}
 };
 try {PublicationLabBootstrap::assemble(new LabPdo(),new StudioProjectValidator($fixture['manifest']),$transport,$gq,$oq,'merchant',invitationMail:$noMail);ck(false);}catch(InvalidArgumentException){ck(true);}
+$writerCalls=0;$connectCalls=0;
+$writer=function()use(&$writerCalls){++$writerCalls;throw new RuntimeException('Writer must not be initialized');};
+$connect=function()use(&$connectCalls){++$connectCalls;throw new RuntimeException('Reader unavailable');};
+$validator=new StudioProjectValidator($fixture['manifest']);
+$reader=fn()=>PublicationLabBootstrap::assemblePublic($connect,$validator,$gq,'merchant');
+$deniedQuota=new GuestThrottle(new class implements \Celebritte\Security\RateLimitStore{public function consume(array $rules):bool{return false;}},str_repeat('q',32));
+$deniedReader=fn()=>PublicationLabBootstrap::assemblePublic($connect,$validator,$deniedQuota,'merchant');
+$separate=static function(array $s,callable $f,bool $enabled=true)use($writer):GuestEventResponse{
+    $input=fopen('php://temp','r+b');try{return PublicationLabEntry::dispatch($enabled,$s,$input,1000,$writer,publicFactory:$f);}finally{fclose($input);}
+};
+$request=array_replace($base,['REQUEST_URI'=>$publicPath]);
+ck($separate($request,$reader,false)->status===503&&$connectCalls===0&&$writerCalls===0);
+ck($separate(array_replace($request,['REQUEST_METHOD'=>'POST']),$reader)->status===405&&$connectCalls===0&&$writerCalls===0);
+ck($separate($request,$deniedReader)->status===429&&$connectCalls===0&&$writerCalls===0);
+ck($separate($request,$reader)->status===503&&$connectCalls===1&&$writerCalls===0);
+ck($separate($request,fn()=>null)->status===503&&$connectCalls===1&&$writerCalls===0);
 echo "$n publication lab entry checks passed\n";
