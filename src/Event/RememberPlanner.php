@@ -92,6 +92,8 @@ final class RememberPlanner
     private static function resolved(int $ordinal,string $local,int $instant,?array $quiet):array
     {
         self::year((int)substr($local,0,4));
+        // A valid civil year can cross a UTC year boundary; the ledger requires both in range.
+        self::year((int)gmdate('Y',$instant));
         if ($quiet!==null) {
             $time=substr($local,11,5);[$start,$end]=[$quiet['start'],$quiet['end']];
             if ($start<$end?($time>=$start&&$time<$end):($time>=$start||$time<$end)) return self::skipped($ordinal,$local,'quiet-hours');
