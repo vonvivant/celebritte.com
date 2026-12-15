@@ -869,3 +869,9 @@ Validación de año UTC después de resolver la zona, antes de quiet hours; se c
 ## Contención del lock de cuotas
 
 FileRateLimitStore espera hasta 1 s monotónico en lugar de 100 ms nominales para el lock exclusivo; conserva fail-closed, fsync, reemplazo atómico y cuotas. Prueba real de contención 300 ms y rechazo sin mutación bajo lock retenido: 9/9 PASS local PHP 8.4.24. Se integra al runner y se mejora diagnóstico de hijos sintéticos. Sin certificación PHP 8.5 ni despliegue.
+
+## Correcciones QA 8.5 y ciclo de panel privado — 2026-12-15
+
+- CI 49457866826 confirma 91 cuotas (16 procesos), 9 contención, 13 límites Remember y runner PHP 8.5.13 completo; termina FAIL posterior en selector ambiguo Archivado. Se corrige selector y se conserva comprobación de lifecycle.
+- Mis eventos y Organizador: invalidación por época, limpieza de datos y CSRF en pagehide, recarga en pageshow persistido, fencing de lecturas/POST/preview. Test Chromium con respuestas controladas agregado.
+- Runner integral informa fallos independientes y conserva salida no cero; 5 checks sintéticos locales aprobados con blob exacto. Sin aceptación global, SQL real ni activación pública.
