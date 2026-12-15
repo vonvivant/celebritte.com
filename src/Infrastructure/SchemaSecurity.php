@@ -52,4 +52,45 @@ final class SchemaSecurity
         ksort($actual,SORT_STRING);
         if ($actual!==$expected) { throw new \RuntimeException('Login account grants differ'); }
     }
+
+    /** Exact column-level contract for the anonymous lab renderer without published timing.
+     * This is not row-level security. No role, wildcard, table-wide grant, writes or delegation.
+     */
+    public static function publicationReaderGrants(string $database,string $account,mixed $role,#[\SensitiveParameter] array $grants):void
+    {
+        if(!preg_match('/\A[A-Za-z0-9_]{1,64}\z/D',$database)||!preg_match('/\A([A-Za-z0-9_]{1,80})@(localhost|127\.0\.0\.1)\z/D',$account,$m)||$role!==null||!array_is_list($grants)||count($grants)!==11)throw new \RuntimeException('Reader grant contract differs');
+        $expected=[
+            'profiles'=>['user_id','workspace_id','slug'],
+            'users'=>['id','state','email_verified_at','locale'],
+            'events'=>['workspace_id','id','owner_user_id','slug','lifecycle','visibility','index_opt_in','policy_version'],
+            'memberships'=>['workspace_id','user_id','role','state'],
+            'event_publications'=>['workspace_id','event_id','revision_id'],
+            'event_revisions'=>['workspace_id','event_id','id','schema_version','payload_json','payload_hash'],
+            'billing_entitlements'=>['workspace_id','event_id','order_id','expires_at','revoked_at','granted_at'],
+            'billing_orders'=>['id','workspace_id','event_id','merchant','environment','state','total_minor','owner_user_id'],
+            'billing_payment_bindings'=>['order_id','merchant','environment','observed_status','refunded_minor'],
+            'billing_free_grants'=>['order_id','workspace_id','event_id','owner_user_id'],
+        ];
+        $suffix=' TO '.chr(96).$m[1].chr(96).'@'.chr(96).$m[2].chr(96);
+        $base='GRANT USAGE ON *.*'.$suffix;$usage=false;$actual=[];
+        foreach($grants as $grant){
+            if(!is_string($grant)||strlen($grant)>2048||preg_match('/[\x00-\x1f\x7f]/',$grant))throw new \RuntimeException('Unexpected reader metadata');
+            if($grant===$base||preg_match('/\A'.preg_quote($base,'/')." IDENTIFIED BY PASSWORD '\\*[0-9A-F]{40}'\z/D",$grant)){
+                if($usage)throw new \RuntimeException('Duplicate usage');$usage=true;continue;
+            }
+            if(!str_ends_with($grant,$suffix))throw new \RuntimeException('Unexpected reader principal');
+            $body=substr($grant,0,-strlen($suffix));
+            $pattern='/\AGRANT SELECT \(([^()]+)\) ON '.preg_quote(chr(96).$database.chr(96).'.','/').'\x60([a-z_]+)\x60\z/D';
+            if(!preg_match($pattern,$body,$p)||!isset($expected[$p[2]])||isset($actual[$p[2]]))throw new \RuntimeException('Unexpected reader scope');
+            $cols=[];
+            foreach(explode(', ',$p[1]) as $col){
+                if(!preg_match('/\A(?:\x60([a-z_]+)\x60|([a-z_]+))\z/D',$col,$v))throw new \RuntimeException('Unexpected reader column');
+                $cols[]=$v[1]!==''?$v[1]:$v[2];
+            }
+            sort($cols,SORT_STRING);$actual[$p[2]]=$cols;
+        }
+        foreach($expected as &$cols)sort($cols,SORT_STRING);unset($cols);
+        ksort($expected,SORT_STRING);ksort($actual,SORT_STRING);
+        if(!$usage||$actual!==$expected)throw new \RuntimeException('Reader columns differ');
+    }
 }

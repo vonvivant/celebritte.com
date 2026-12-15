@@ -125,3 +125,5 @@ jobs:
           bash scripts/php-strict.sh tests/billing_checkout.php
           bash scripts/php-strict.sh tests/billing_dispatch.php
           bash scripts/php-strict.sh tests/free_publication.php
+          bash scripts/php-strict.sh tests/schema_security.php
+          bash scripts/php-strict.sh tests/publication_lab_entry.php

@@ -5,7 +5,9 @@ declare(strict_types=1);
 if(PHP_SAPI!=='cli'){http_response_code(404);exit(1);}
 ini_set('display_errors','0');ini_set('log_errors','0');ini_set('zend.exception_ignore_args','1');
 if($argc!==5||($argv[1]??'')!=='--disposable'){fwrite(STDERR,"Usage: publication-reader-db-lab.php --disposable FIXTURE_CONFIG READER_CONFIG WEB_ROOT\n");exit(2);}
-use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab};
+use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab,PdoSchemaSecurity,PublicationLabBootstrap};
+use Celebritte\Security\{GuestThrottle,RateLimitStore};
+use Celebritte\Http\{PublicationLabEntry,GuestEventResponse};
 use Celebritte\Publication\PdoPublishedEventReader;
 use Celebritte\Studio\StudioProjectValidator;
 $n=0;
@@ -38,6 +40,28 @@ try{
     expect($service->read($published['workspace'],$published['event'])['project']['title']==='Synthetic original');
     foreach(['lab-owner-a','lab-owner-b'] as $profile)expect($service->readPublicBySlug($profile,'lab-event')===null);
     expect($service->readPublicBySlug('lab-owner-missing','lab-race')===null);
+    $stage='grant-audit';
+    require_once $root.'/src/Infrastructure/SchemaSecurity.php';require_once $root.'/src/Infrastructure/PdoSchemaSecurity.php';
+    PdoSchemaSecurity::publicationReader($ro);expect(true);
+    $rejected=false;try{PdoSchemaSecurity::publicationReader($db);}catch(RuntimeException){$rejected=true;}expect($rejected);
+    $stage='reader-http';
+    // No writer factory may run in this anonymous request. Quota is a test double; route/PDO are real.
+    $quota=new GuestThrottle(new class implements RateLimitStore{public function consume(array $rules):bool{return true;}},random_bytes(32));
+    $writerCalls=0;$readerCalls=0;
+    $factory=function()use(&$writerCalls){++$writerCalls;throw new RuntimeException('Unexpected writer');};
+    $publicFactory=function()use(&$readerCalls,$ro,$quota){++$readerCalls;return PublicationLabBootstrap::assemblePublic($ro,StudioProjectValidator::fromCatalog(),$quota,'lab');};
+    $profile=$a!==null?'lab-owner-a':'lab-owner-b';$path='/public-event-lab/'.$profile.'/lab-race';
+    $request=static function(string $uri,string $method='GET',?callable $reader=null)use($factory,$publicFactory):GuestEventResponse{
+        $stream=fopen('php://temp','r+b');if(!is_resource($stream))throw new RuntimeException('Fixture stream failed');
+        try{return PublicationLabEntry::dispatch(true,['HTTPS'=>'on','HTTP_HOST'=>'celebritte.com','REQUEST_URI'=>$uri,'REQUEST_METHOD'=>$method,'REMOTE_ADDR'=>'192.0.2.1','CONTENT_LENGTH'=>'0'],$stream,time(),$factory,publicFactory:$reader??$publicFactory);}finally{fclose($stream);}
+    };
+    $page=$request($path);expect($page->status===200&&str_contains($page->body(),'Synthetic original'));
+    $qr=$request($path.'/qr.png');expect($qr->status===200&&str_starts_with($qr->body(),"\x89PNG\r\n\x1a\n"));
+    expect($request($path.'/card/artwork-square')->status===200);
+    expect($request('/public-event-lab/'.$profile.'/lab-event')->status===404);
+    expect($request($path,'POST')->status===405&&$writerCalls===0&&$readerCalls===4);
+    expect($request($path,'GET',fn()=>null)->status===503&&$writerCalls===0);
+    expect($request($path,'GET',fn()=>throw new RuntimeException('Reader unavailable'))->status===503&&$writerCalls===0);
     $stage='denials';
     foreach(['SELECT password_hash FROM users LIMIT 0','SELECT email_key FROM users LIMIT 0','SELECT token_digest FROM sessions LIMIT 0','SELECT quote_json FROM billing_orders LIMIT 0','SELECT * FROM event_drafts LIMIT 0','SELECT * FROM event_guest_grants LIMIT 0','SELECT * FROM admin_sessions LIMIT 0','UPDATE events SET lifecycle=lifecycle WHERE 1=0','DELETE FROM event_publications WHERE 1=0','INSERT INTO event_publications(workspace_id,event_id,revision_id) SELECT workspace_id,event_id,revision_id FROM event_publications WHERE 1=0'] as $sql)denied($ro,$sql);
     expect(!$ro->inTransaction());

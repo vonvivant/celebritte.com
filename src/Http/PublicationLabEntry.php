@@ -8,7 +8,7 @@ use Celebritte\Security\{SessionTransport,UnsubscribeThrottle};
 /** Private mounting boundary. The public index never calls this class. */
 final class PublicationLabEntry
 {
-    public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $pageLoader=null,?UnsubscribeThrottle $unsubscribeQuota=null,?callable $unsubscribeFactory=null): GuestEventResponse
+    public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $pageLoader=null,?UnsubscribeThrottle $unsubscribeQuota=null,?callable $unsubscribeFactory=null,?callable $publicFactory=null): GuestEventResponse
     {
         if (!$enabled) return GuestEventResponse::error(503);
         try {
@@ -49,6 +49,11 @@ final class PublicationLabEntry
                     $html=str_replace("connect-src 'none'","connect-src 'self'",$html);
                 }
                 return GuestEventResponse::page(str_replace('data-lab-path=""','data-lab-path="'.$uri.'"',$html),$studio||$p[1]==='guest-view-lab');
+            }
+            // A separately provisioned public reader must not initialize or fall back to the writer.
+            if($public&&$publicFactory!==null){
+                $router=$publicFactory();
+                return $router instanceof PublicEventRouter?$router->route($server,$input):GuestEventResponse::error(503);
             }
             $routes=$factory();if (!$routes instanceof PublicationLabRoutes) return GuestEventResponse::error(503);
             if ($public) return $routes->public?->route($server,$input)??GuestEventResponse::error(404);

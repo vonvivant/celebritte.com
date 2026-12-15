@@ -16,6 +16,13 @@ final readonly class PublicationLabRoutes
 }
 final class PublicationLabBootstrap
 {
+    /** Dedicated anonymous reader. No owner/guest mutation store or writer credential is constructed. */
+    public static function assemblePublic(\PDO $pdo,StudioProjectValidator $validator,GuestThrottle $quota,string $merchant,?ArtworkExporter $exporter=null):PublicEventRouter
+    {
+        require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
+        PdoSchemaSecurity::publicationReader($pdo);
+        return new PublicEventRouter(new PdoPublishedEventReader($pdo,$validator,$merchant,'sandbox',false),$quota,$exporter);
+    }
     public static function assemble(\PDO $pdo,StudioProjectValidator $validator,SessionTransport $transport,GuestThrottle $guestQuota,OrganizerThrottle $ownerQuota,string $merchant,?ArtworkExporter $exporter=null,?PrivateArtworkExporter $privateExporter=null,?OrganizerMailTransport $invitationMail=null,bool $publishedTiming=false,bool $recipientConsent=false): PublicationLabRoutes
     {
         $access=new PdoGuestAccess($pdo,$merchant,'sandbox');

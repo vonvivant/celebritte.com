@@ -24,14 +24,26 @@ try{
     $q=$db->prepare('INSERT INTO sessions(token_digest,user_id,created_at,expires_at) VALUES(?,?,UTC_TIMESTAMP(6),UTC_TIMESTAMP(6)+INTERVAL 1 HOUR)');
     expect($q->execute([$digest,$u])&&$q->rowCount()===1);
     $q=$db->prepare("INSERT INTO identity_tokens(token_digest,user_id,purpose,created_at,expires_at) VALUES(?,?,'RESET_PASSWORD',UTC_TIMESTAMP(6),UTC_TIMESTAMP(6)+INTERVAL 1 HOUR)");
-    expect($q->execute([random_bytes(32),$u])&&$q->rowCount()===1);
+    $reset=random_bytes(32);expect($q->execute([$reset,$u])&&$q->rowCount()===1);
+    $sessionStore=new PdoPasswordSessionStore($db);expect($sessionStore->resolve($digest)===bin2hex($u));
     $tables=$db->query('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE()')->fetchAll(PDO::FETCH_COLUMN);
     // Record all unrelated business-table row counts: no payment/outbox rewrite is authorized here.
     $preserved=[];
     foreach(['users','identities','memberships','event_revisions','event_drafts','billing_orders','billing_entitlements','billing_free_grants','organizer_outbox','organizer_mail_suppression','admin_audit','admin_provision_audit'] as $t)if(in_array($t,$tables,true))$preserved[$t]=(int)$db->query('SELECT COUNT(*) FROM '.$t)->fetchColumn();
+    $stage='rollback';
+    // Force the second write to fail after session revocation. Only on this disposable clone;
+    // the synthetic CHECK is removed after confirmed rollback, before the real fence is attempted.
+    expect($db->exec("ALTER TABLE identity_tokens ADD CONSTRAINT lab_restore_rollback CHECK (token_digest<>UNHEX('".bin2hex($reset)."') OR revoked_at IS NULL)")!==false);
+    $rejected=false;
+    try{PdoRestoredAccessFence::apply($db);}catch(RuntimeException $ex){$rejected=$ex->getMessage()==='Recovery fence not confirmed; discard restored clone';}
+    expect($rejected&&!$db->inTransaction()&&$sessionStore->resolve($digest)===bin2hex($u));
+    $probe=$db->prepare('SELECT revoked_at FROM identity_tokens WHERE token_digest=?');expect($probe->execute([$reset])&&$probe->fetchColumn()===null);
+    expect($db->exec('ALTER TABLE identity_tokens DROP CONSTRAINT lab_restore_rollback')!==false);
     $stage='fence';
     $out=PdoRestoredAccessFence::apply($db);expect($out['sessions']>=1&&$out['identity_tokens']>=1);
     $q=$db->prepare('SELECT revoked_at FROM sessions WHERE token_digest=?');expect($q->execute([$digest])&&is_string($q->fetchColumn()));
+    expect($sessionStore->resolve($digest)===null);
+    expect($probe->execute([$reset])&&is_string($probe->fetchColumn()));
     foreach($preserved as $t=>$count)expect((int)$db->query('SELECT COUNT(*) FROM '.$t)->fetchColumn()===$count);
     $stage='idempotence';
     $again=PdoRestoredAccessFence::apply($db);expect(array_keys($again)===array_keys($out)&&array_sum($again)===0);
