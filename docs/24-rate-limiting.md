@@ -212,3 +212,7 @@ El lock estable tiene ahora un presupuesto de espera monotónico de 1 s (antes 2
 ## Evidencia posterior en PHP 8.5
 
 CI 49457866826 confirma 91 aserciones de cuotas, 8 permitidas/8 denegadas en 16 procesos y 9 comprobaciones de contención/fail-closed. PHP 8.5.13, FS del runner GitHub. El run global falló más adelante en una prueba de UI; no acredita carga, FPM, Hostinger ni seguridad distribuida.
+
+## Reducción de I/O y diagnóstico concurrente
+
+Run 49459471308 confirmó nuevamente contención bajo carga del runner: lock unavailable, y otro hijo recibió replacement not confirmed. La prueba previa podía borrar fixture mientras otros hijos seguían activos; se corrige para recolectar todos antes de evaluar/limpiar. Sólo en estrés sintético se permiten hasta cinco intentos si falla exactamente la adquisición previa a cualquier carga; nunca reintentar escrituras inciertas. El presupuesto de aplicación sigue en 1 s y no hay retry HTTP. FileRateLimitStore omite fsync/reemplazo únicamente si la transición completa (incluido last) es idéntica; persiste reloj avanzado, cargas parciales y cualquier cambio. 9/9 nuevo test determinista con reloj aislado, 9/9 contención reejecutada localmente, PHP 8.4.24; pendiente CI 8.5 y carga real.
