@@ -19,25 +19,26 @@ with sync_playwright() as p:
         page.select_option('#template', id_)
         for density in ('minimal', 'intermediate', 'advanced'):
             page.get_by_label('Nivel de detalle', exact=True).select_option(density)
-            title = page.locator('.hero h1').inner_text()
+            # The two surfaces can have distinct CSS casing; authored text must match.
+            title = page.locator('.hero h1').text_content()
             for mode in ('desktop', 'mobile'):
                 page.click('#'+mode)
                 page.click('#cardMode')
-                assert page.locator('.invite-card h1').inner_text() == title
+                assert page.locator('.invite-card h1').text_content() == title
                 assert page.locator('.invite-card').evaluate('(e) => e.scrollWidth <= e.clientWidth + 1')
                 assert page.locator('.invite-card').evaluate('(e) => getComputedStyle(e).animationName') == 'none'
                 assert page.locator('.opening-art').count() == (0 if density == 'minimal' else 1)
                 page.get_by_role('button', name='Abrir invitación').press('Enter')
-                assert page.locator('.hero h1').inner_text() == title
+                assert page.locator('.hero h1').text_content() == title
                 assert page.locator('.hero h1').evaluate('(e) => document.activeElement === e')
                 assert page.locator('.section').count() == 8
     page.select_option('#template', ids[0])
     page.click('#cardMode')
     page.get_by_label('Título principal', exact=True).fill('Texto compartido')
     page.get_by_label('Título principal', exact=True).blur()
-    assert page.locator('.invite-card h1').inner_text() == 'Texto compartido'
+    assert page.locator('.invite-card h1').text_content() == 'Texto compartido'
     page.click('#undo')
-    assert page.locator('.invite-card h1').inner_text() == 'Valentina & Mateo'
+    assert page.locator('.invite-card h1').text_content() == 'Valentina & Mateo'
     page.get_by_label('Ilustración de portada', exact=True).select_option('off')
     assert page.locator('.opening-art').count() == 0
     page.click('#cardMode')
