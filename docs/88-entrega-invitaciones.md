@@ -44,3 +44,7 @@ La supresión 024 pasa a ser obligatoria para envío individual por medio del pu
 ## Evolución: autorización del destinatario y recuperación
 
 Consentimiento individual positivo en laboratorio: cuenta activa con correo verificado, código de invitación vigente sin canjear, selección explícita por evento, política, expiración y CAS; retirada sin código. 028 es un borrador no aplicado. SMTP de invitación exige este control y la supresión global 024 después de la reserva 026. Sin autoenvío ni consentimiento inferido; ver [90](90-consentimiento-destinatario.md). La confirmación del anfitrión sigue siendo necesaria, pero no sustituye el registro positivo del destinatario. El destinatario recibe primero el código por canal manual, lo utiliza para elegir desde su cuenta verificada sin canjearlo, y puede retirarlo posteriormente. No se admiten correos de primer contacto sin opt-in. La reserva incierta puede recuperarse mediante acción explícita del propietario tras la ventana de 900 segundos; sólo cambia historial, no reenvía. Los ámbitos CSRF de entrega y recuperación son distintos y están registrados.
+
+## Evidencia y corrección — 2026-12-15
+
+SQL real 49547890769: guest-db-lab 158 aserciones totales, incluye reserva única, recuperación incierta, conservación de historial tras eliminar concesión y separación de cuentas. Resultado de transporte simulado; ninguna conexión SMTP ni entrega real. No se autoriza retry de entrega incierta.

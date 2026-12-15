@@ -37,3 +37,7 @@ Los apartados anteriores describen el incremento original. [87](87-exportacion-a
 ## Paridad de texto y tipografía
 
 CI 49459471308 detectó un fallo al comparar innerText (que aplica text-transform) contra texto de proyecto. Pruebas de las 150 variantes y tarjeta/micrositio comparan textContent del encabezado, mantienen comprobaciones de visibilidad, desbordamiento, foco y aislamiento; en arte se verifica además uppercase en noir/vinyl/crown. No se modifica la tipografía ni el renderer generado. Pendiente reejecución Chromium; no es aprobación artística.
+
+## Evidencia y corrección — 2026-12-15
+
+Corrección de geometría wheatfrieze: desplazamiento de espigas externas hacia el interior del lienzo, sin cambiar el inventario de 28 objetos. Las vistas invitado y arte se regeneran exactamente con el generador oficial a partir de pilot.html. El test de límites acumula todos los fallos; no se amplía la tolerancia. Revalidación Chromium pendiente.

@@ -298,3 +298,7 @@ La capacidad manual en fragmento es opcional y puede quedar en servicios de mens
 ## Nuevas fronteras: horario publicado y supresión
 
 Amenazas: filtrar fecha privada al publicar, actualizar sin consentimiento mediante una edición posterior, IDOR del ICS, inyección de líneas iCalendar, replay de CAS y correo a destinatario bloqueado. Controles: selección por versión de política/revisión/fecha, lectura autorizada de snapshot, escape/folding, contador monotónico, confirmación explícita y consulta fresca 024 antes de transporte. El bloqueo concurrente posterior a la última lectura y copias importadas no son revocables; falta aceptación real. [89](89-calendario-publicado.md).
+
+## Evidencia y corrección — 2026-12-15
+
+La barrera temporal de RSVP y buzón vuelve a consultar UNIX_TIMESTAMP() antes de commit/retorno de datos; el vencimiento de derecho, concesión o sesión revierte toda la operación. Si reloj retrocede, rechazo cerrado. 32 checks RSVP y 30 buzón PASS en 49548274326/152555284235, ocho nuevos; caminos normales SQL real reejecutados. No sustituye prueba de carrera simultánea bajo locks ni revisión de todos los endpoints.

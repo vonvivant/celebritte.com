@@ -362,3 +362,7 @@ CI MariaDB usa cinco esquemas desechables independientes y digest de imagen fija
 RSVP y buzón de invitados vuelven a consultar reloj SQL inmediatamente antes de retornar datos protegidos o confirmar la transacción; límite mínimo entre derecho, concesión y sesión. Si vence, rollback incluso después de escrituras de RSVP/outbox o mensaje/recibo/outbox; si retrocede reloj, error cerrado. Ocho casos adicionales con PDO guionado; job SQL incluye ambas suites focalizadas. El recorrido SQL normal de invitados pasa en b5dd1b3; no prueba simultaneidad real durante expiración.
 
 SQL real amplía evidencia de separación tenant, canje, consentimiento, reembolso, MFA y OIDC (ver 42). No implica aceptación de permisos productivos ni protección de rama. No despliegue.
+
+## Evidencia y corrección — 2026-12-15
+
+Validación del endurecimiento temporal: 49548274326/152555284235, 32 RSVP y 30 inbox PASS, con 8 nuevas regresiones de reloj/rollback; 8/8 SQL real PASS. Sin relajación de CSP ni tolerancia artística.

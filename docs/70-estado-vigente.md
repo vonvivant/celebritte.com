@@ -12,6 +12,9 @@ RSVP y buzón de invitados vuelven a consultar reloj SQL inmediatamente antes de
 
 Inventario del run 49462508319: 575 archivos rastreados; 22 coincidencias literales en documentación, scanner y fixtures, no pendientes accionables por sí solos. No equivale a revisión semántica de cada archivo/comentario. Continúan 61 DT (60 P0/1 P1). Siguiente gate: regresión completa, HTTP persistente, permisos mínimos por subsistema, concurrencia real, restore, proveedores y hosting. Catálogo artístico y traducciones pendientes; publicación comercial bloqueada.
 
+
+CI 49548274326 (be1d407), job 152555284235: 8/8 SQL PASS de nuevo y 32/32 RSVP + 30/30 buzón PASS, incluidas las ocho nuevas regresiones de expiración y reloj. Esta evidencia ya cubre la revisión del endurecimiento temporal, no acredita carreras simultáneas en MariaDB.
+
 ## Intervención anterior — SQL real y recuperación segura de Remember
 
 - CI 49462508319 (3f5b5d8), job 152262800750: PHP 8.5.13 y MariaDB 11.4.14; cinco laboratorios reales aprobados en esquemas sintéticos independientes. Identidad básica, ciclo de cuenta (31 aserciones), organizador, fecha publicada y Remember (139 aserciones, sin SMTP). La imagen se fija al digest sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476 observado en la primera ejecución positiva 49460898895. 001 se aplica sólo en esquemas desechables; los borradores siguen fuera del ledger productivo. No acredita hosting, grants completos, proveedores, restauración ni lanzamiento.

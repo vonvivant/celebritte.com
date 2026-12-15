@@ -194,3 +194,7 @@ Sueños de tinta (28 wrappers), Satín eléctrico (29 wrappers), Aurora real (25
 ### Corrección geométrica de Materia y Pequeño sol
 
 Geometría aislada Chromium: Materia y Pequeño sol reprobaron inicialmente por y mínima -9 y -2,576; se corrigieron altura del bloque central y unión tronco/frondas, respectivamente. Cuatro combinaciones aprobadas (320/1100 px, 21/27 wrappers únicos, bounds finitos y sin overflow). Fragmento cotejado con Git 6cd63bef3dd452e0dbc2872283cbb63ebbc6e8b4. El recuento de objetos no cambia; los otros quince pilotos de los dos últimos lotes requieren ejecución de su prueba geométrica; no es QA integral ni aprobación artística.
+
+## Evidencia y corrección — 2026-12-15
+
+Se corrigen dos duplicidades de valores demo que habían escapado a QA estructural: Última página (Graduación de Clara) y Materia (orden de secciones distinto de Foro horizonte). 50 IDs, estilos, títulos y órdenes demo distintos en la fuente. No se cambia el arte de otras familias ni se concede aprobación artística. 50 pilotos/150 variantes/0 aprobadas.

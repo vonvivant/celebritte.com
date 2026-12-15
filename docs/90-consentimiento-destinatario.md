@@ -26,3 +26,7 @@ Evidencia focalizada: 949 comprobaciones de transporte CSRF PHP 8.4.24, 34 de en
 ## Gates
 
 Pendiente ejecución SQL real (FK/CHECK/rollback, concurrencia, cambio de política/verificación), montaje y navegador con cuenta real de prueba, proveedor SMTP, abuso distribuido, retención y borrado, aceptación de privacidad y traducción ES/EN/PT. El diseño requiere cuenta verificada y entrega manual previa del código; no resuelve invitaciones a personas sin cuenta. No se certifica producción, no se cierran DT.
+
+## Evidencia y corrección — 2026-12-15
+
+SQL real 49547890769: guest-db-lab 158 aserciones totales, incluye consentimiento explícito de cuenta verificada y código sin canjear, retirada CAS, cambio de versión de política y rechazo cruzado. No envía correo ni prueba entrega real. Los borradores sólo se aplicaron en esquemas desechables.
