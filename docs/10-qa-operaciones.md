@@ -486,3 +486,7 @@ RSVP y buzón de invitados vuelven a consultar reloj SQL inmediatamente antes de
 ## Evidencia y corrección — 2026-12-15
 
 CI 49548274326, 152555284235: 8/8 laboratorios SQL PASS y 32 checks RSVP + 30 checks inbox (62, ocho nuevos) PASS en el mismo job. La ejecución se independiza del tiempo de espera Chromium. No se cuenta dos veces la reejecución de aserciones SQL.
+
+## Resultado de regresión Studio — 2026-12-15
+
+Run 49546556781 / 152549256882 (eced8c7): 124/124 PHP, 42/43 Studio, 41/42 QA. Se confirman espigas (28 wrappers, 320/1100 px), scroll progresivo bajo CSP y unicidad de 50 pilotos (recorrido alcanzó el editor de color). Único fallo: selector histórico `Fondo`, ya sustituido en UI por `Fondo HEX` y aplicación explícita. 06af905 actualiza la prueba a Enter, espera el resultado del rechazo SVG e incorpora job Chromium smoke independiente; aún no acredita aceptación completa.

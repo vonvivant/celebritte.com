@@ -198,3 +198,7 @@ Geometría aislada Chromium: Materia y Pequeño sol reprobaron inicialmente por 
 ## Evidencia y corrección — 2026-12-15
 
 Se corrigen dos duplicidades de valores demo que habían escapado a QA estructural: Última página (Graduación de Clara) y Materia (orden de secciones distinto de Foro horizonte). 50 IDs, estilos, títulos y órdenes demo distintos en la fuente. No se cambia el arte de otras familias ni se concede aprobación artística. 50 pilotos/150 variantes/0 aprobadas.
+
+## Resultado de regresión Studio — 2026-12-15
+
+Run 49546556781 / 152549256882 (eced8c7): 124/124 PHP, 42/43 Studio, 41/42 QA. Se confirman espigas (28 wrappers, 320/1100 px), scroll progresivo bajo CSP y unicidad de 50 pilotos (recorrido alcanzó el editor de color). Único fallo: selector histórico `Fondo`, ya sustituido en UI por `Fondo HEX` y aplicación explícita. 06af905 actualiza la prueba a Enter, espera el resultado del rechazo SVG e incorpora job Chromium smoke independiente; aún no acredita aceptación completa.

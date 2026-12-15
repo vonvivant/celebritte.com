@@ -40,4 +40,8 @@ CI 49459471308 detectó un fallo al comparar innerText (que aplica text-transfor
 
 ## Evidencia y corrección — 2026-12-15
 
-Corrección de geometría wheatfrieze: desplazamiento de espigas externas hacia el interior del lienzo, sin cambiar el inventario de 28 objetos. Las vistas invitado y arte se regeneran exactamente con el generador oficial a partir de pilot.html. El test de límites acumula todos los fallos; no se amplía la tolerancia. Revalidación Chromium pendiente.
+Corrección de geometría wheatfrieze: desplazamiento de espigas externas hacia el interior del lienzo, sin cambiar el inventario de 28 objetos. Las vistas invitado y arte se regeneran exactamente con el generador oficial a partir de pilot.html. El test de límites acumula todos los fallos; no se amplía la tolerancia. Revalidación Chromium confirmada en 49546556781.
+
+## Resultado de regresión Studio — 2026-12-15
+
+Run 49546556781 confirma wheatfrieze: 28 wrappers SVG, 320/1100 px. La suite de geometría continúa por todas las composiciones y termina PASS. No constituye aprobación estética.

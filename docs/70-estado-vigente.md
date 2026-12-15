@@ -15,6 +15,11 @@ Inventario del run 49462508319: 575 archivos rastreados; 22 coincidencias litera
 
 CI 49548274326 (be1d407), job 152555284235: 8/8 SQL PASS de nuevo y 32/32 RSVP + 30/30 buzón PASS, incluidas las ocho nuevas regresiones de expiración y reloj. Esta evidencia ya cubre la revisión del endurecimiento temporal, no acredita carreras simultáneas en MariaDB.
 
+
+Run 49546556781 / 152549256882 (eced8c7): 124/124 PHP, 42/43 Studio, 41/42 QA. Se confirman espigas (28 wrappers, 320/1100 px), scroll progresivo bajo CSP y unicidad de 50 pilotos (recorrido alcanzó el editor de color). Único fallo: selector histórico `Fondo`, ya sustituido en UI por `Fondo HEX` y aplicación explícita. 06af905 actualiza la prueba a Enter, espera el resultado del rechazo SVG e incorpora job Chromium smoke independiente; aún no acredita aceptación completa.
+
+Inventario remoto: 10 ramas. main y las siete ramas Studio históricas son ancestros de la activa; migration/php85-strict-qa diverge por un commit histórico de gate PHP 8.5; la activa contiene política equivalente PhpRuntime y tests/php_runtime.php (10 checks). No fusionar ciegamente archivos obsoletos. Las ramas aparecen sin protección en la API; DT-001 sigue abierto, no se cambian reglas de repo. 578 archivos y 93 Markdown en árbol acc15ef; sin truncamiento. No auditoría semántica exhaustiva.
+
 ## Intervención anterior — SQL real y recuperación segura de Remember
 
 - CI 49462508319 (3f5b5d8), job 152262800750: PHP 8.5.13 y MariaDB 11.4.14; cinco laboratorios reales aprobados en esquemas sintéticos independientes. Identidad básica, ciclo de cuenta (31 aserciones), organizador, fecha publicada y Remember (139 aserciones, sin SMTP). La imagen se fija al digest sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476 observado en la primera ejecución positiva 49460898895. 001 se aplica sólo en esquemas desechables; los borradores siguen fuera del ledger productivo. No acredita hosting, grants completos, proveedores, restauración ni lanzamiento.

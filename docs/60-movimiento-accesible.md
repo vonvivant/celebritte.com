@@ -41,4 +41,8 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 
 ## Evidencia y corrección — 2026-12-15
 
-La espera de entrada de secciones usa locator CSS `.section:last-child.section-arrived` en vez de wait_for_function con evaluación textual. No se permite unsafe-eval ni se relaja CSP. Revalidación Chromium de scroll y preferencias de movimiento pendiente.
+La espera de entrada de secciones usa locator CSS `.section:last-child.section-arrived` en vez de wait_for_function con evaluación textual. No se permite unsafe-eval ni se relaja CSP. Revalidación Chromium de scroll y preferencias de movimiento PASS en 49546556781.
+
+## Resultado de regresión Studio — 2026-12-15
+
+Run 49546556781 confirma scroll progresivo, foco y controles de movimiento con la espera locator y CSP intacta.
