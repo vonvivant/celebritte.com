@@ -85,3 +85,8 @@ jobs:
           coverage: none
       - name: Run disposable MariaDB integration labs
         run: bash scripts/ci-mariadb-lab.sh --disposable-ci
+      - name: Verify guest transaction expiry contract
+        if: ${{ success() || failure() }}
+        run: |
+          bash scripts/php-strict.sh tests/guest_rsvp.php
+          bash scripts/php-strict.sh tests/guest_inbox_store.php
