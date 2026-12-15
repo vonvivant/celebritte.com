@@ -125,4 +125,43 @@ exit 0
     r,seen=exercise(['scripts/studio-manifest.py'])
     check(r.returncode==1 and 'FAILED: studio-server-parity (exit 7)' in r.stderr and 'scripts/test-studio.sh' in seen,'Pipeline failure masked')
 
+# Nested runners must also continue independent tests after their hard gates.
+with tempfile.TemporaryDirectory() as directory:
+    lab=Path(directory)
+    for sub in ('scripts','tests','bin','src','public'):
+        (lab/sub).mkdir()
+    for name in ('test.sh','test-studio.sh'):
+        shutil.copyfile(root/'scripts'/name,lab/'scripts'/name)
+    stub='''#!/bin/sh
+printf '%s\n' "$1" >> "$QA_TRACE"
+case ",$QA_FAIL," in *,"$1",*) exit 7;; esac
+exit 0
+'''
+    (lab/'scripts/php-strict.sh').write_text(stub,encoding='utf-8')
+    (lab/'tests/php_strict_runner.sh').write_text('#!/bin/sh\nexit 0\n',encoding='utf-8')
+    (lab/'tests/dummy.php').touch()
+    for name in ('studio_card.py','studio_z_fixture.py'):
+        (lab/'tests'/name).touch()
+    for name in ('python3','node'):
+        file=lab/'bin'/name
+        file.write_text('#!/bin/sh\nif [ "$1" = "-c" ]; then exec "$QA_REAL_PYTHON" "$@"; fi\nif [ "$1" = "-" ]; then cat >/dev/null; exit 0; fi\n'+stub.split('\n',1)[1],encoding='utf-8')
+        file.chmod(0o700)
+    trace=lab/'trace'
+    def nested(name,failures,args=()):
+        trace.write_text('',encoding='utf-8')
+        env=dict(os.environ,PATH=str(lab/'bin')+os.pathsep+os.environ['PATH'],QA_TRACE=str(trace),
+                 QA_FAIL=','.join(failures),QA_REAL_PYTHON=sys.executable,PYTHONOPTIMIZE='0')
+        r=run(['bash',str(lab/'scripts'/name),*args],env)
+        return r,trace.read_text(encoding='utf-8').splitlines()
+    r,seen=nested('test.sh',['tests/rate_limit.php','tests/remember_planner.php'])
+    check(r.returncode==1 and 'FAILED PHP: tests/rate_limit.php (exit 7)' in r.stderr and 'FAILED PHP: tests/remember_planner.php (exit 7)' in r.stderr,'Nested PHP failure aggregation')
+    check('scripts/migration-plan.php' in seen,'PHP suite after failures omitted')
+    r,seen=nested('test.sh',['-l'])
+    check(r.returncode!=0 and 'tests/publication_policy.php' not in seen,'PHP lint failure bypassed')
+    r,seen=nested('test-studio.sh',['tests/studio_group_scale.py','tests/studio_card.py'],('--browser',))
+    check(r.returncode==1 and 'FAILED Studio: tests/studio_group_scale.py (exit 7)' in r.stderr and 'FAILED Studio: tests/studio_card.py (exit 7)' in r.stderr,'Nested Studio failure aggregation')
+    check('tests/studio_z_fixture.py' in seen,'Studio browser suite after failure omitted')
+    r,seen=nested('test-studio.sh',[],('--browser',))
+    check(r.returncode==0 and 'Studio suites passed:' in r.stdout,'Healthy Studio runner rejected')
+
 print(f'{count} QA guard checks passed (synthetic manifest and orchestration fixtures)')
