@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Infrastructure;
 
-/** Offline authenticated backup of one explicit artifact, not a database snapshotter. */
+/** Offline authenticated backups of explicit artifacts or sets; not a database snapshotter. */
 final class BackupEnvelope
 {
     private const MAGIC = "CELEBRITTE-BACKUP-1\n";
@@ -172,10 +172,7 @@ final class BackupEnvelope
         if(count($items)<2||count($items)>self::MAX_MEMBERS+1)throw new \RuntimeException('Invalid recovery inventory');
         // Manifest is V1, but has a much tighter size budget than a general V1 artifact.
         $manifest=$directory.'/'.self::SET_MANIFEST;
-        self::source($manifest,8192,static function($in,int $size):void{
-            if(fseek($in,$size,SEEK_SET)!==0)throw new \RuntimeException('Manifest preflight failed');
-        });
-        $json=self::decrypt($keyPath,$manifest);
+        $json=self::decrypt($keyPath,$manifest,8192);
         $data=json_decode($json,true,8,JSON_THROW_ON_ERROR);
         if(!is_array($data)||array_keys($data)!==['version','members']||$data['version']!==self::SET_VERSION||!is_array($data['members'])||!array_is_list($data['members'])||count($data['members'])<1||count($data['members'])>self::MAX_MEMBERS||$json!==self::setJson($data['members']))throw new \RuntimeException('Invalid recovery manifest');
         $expected=[self::SET_MANIFEST];$previous='';
@@ -253,13 +250,13 @@ final class BackupEnvelope
         return $data;
     }
 
-    private static function decrypt(string $keyPath,string $source): string
+    private static function decrypt(string $keyPath,string $source,int $limit=self::MAX_BYTES): string
     {
         $key=self::key($keyPath);
         try {
             $header=strlen(self::MAGIC); $nonceSize=SODIUM_CRYPTO_SECRETBOX_NONCEBYTES;
             $minimum=2*$header+$nonceSize+SODIUM_CRYPTO_SECRETBOX_MACBYTES;
-            $encoded=self::read($source,self::MAX_BYTES+$minimum);
+            $encoded=self::read($source,$limit+$minimum);
             if (strlen($encoded)<$minimum || !str_starts_with($encoded,self::MAGIC)) throw new \RuntimeException('Unsupported backup');
             $plain=sodium_crypto_secretbox_open(substr($encoded,$header+$nonceSize),substr($encoded,$header,$nonceSize),$key);
             if ($plain===false || !str_starts_with($plain,self::MAGIC)) throw new \RuntimeException('Backup authentication failed');
@@ -338,7 +335,18 @@ final class BackupEnvelope
         try {
             $produce($stream);
             if (!fflush($stream) || !fsync($stream)) throw new \RuntimeException('Artifact flush failed');
+            $st=fstat($stream);
+            if($st===false||($st['mode']&0177777)!==0100600||$st['nlink']!==1)throw new \RuntimeException('Unsafe staged artifact');
+            $closed=fclose($stream);$stream=null;
+            if(!$closed)throw new \RuntimeException('Artifact close failed');
             if (!@link($temporary,$path)) throw new \RuntimeException('Exclusive publication failed');
-        } finally { fclose($stream); @unlink($temporary); }
+        } finally {
+            if(is_resource($stream))fclose($stream);
+            // Never report success with a second link left behind. Do not remove the published path;
+            // a failure after link is ambiguous and requires operator inspection.
+            if(!@unlink($temporary))throw new \RuntimeException('Private staging cleanup not confirmed');
+        }
+        clearstatcache(true,$path);$published=@lstat($path);
+        if($published===false||$published['dev']!==$st['dev']||$published['ino']!==$st['ino']||$published['size']!==$st['size']||($published['mode']&0177777)!==0100600||$published['nlink']!==1)throw new \RuntimeException('Published artifact identity not confirmed');
     }
 }

@@ -60,7 +60,7 @@ rehearse_restore() (
   dir=$(mktemp -d "$work/restore.XXXXXXXX") || exit 1
   chmod 700 "$dir" || exit 1
   umask 077 || exit 1
-  trap 'rm -f -- "$dir/source.sql" "$dir/key" "$dir/backup.enc" "$dir/recovered.sql" "$dir/redump.sql" "$dir/db.json"; rmdir -- "$dir"' EXIT
+  trap 'rm -f -- "$dir/source.sql" "$dir/key" "$dir/backup.enc" "$dir/recovered.sql" "$dir/redump.sql" "$dir/db.json" "$dir/catalog.json" "$dir/set/database.enc" "$dir/set/catalog.enc" "$dir/set/manifest.enc" "$dir/set-out/database.bin" "$dir/set-out/catalog.bin" "$dir/set-out/restore-complete.json"; if [[ -d "$dir/set" ]]; then rmdir -- "$dir/set"; fi; if [[ -d "$dir/set-out" ]]; then rmdir -- "$dir/set-out"; fi; rmdir -- "$dir"' EXIT
   dump() {
     docker exec -e MYSQL_PWD="$MARIADB_ROOT_PASSWORD" "$name" mariadb-dump --protocol=socket -uroot \
       --single-transaction --skip-lock-tables --skip-add-locks --skip-add-drop-table --skip-triggers \
@@ -73,6 +73,18 @@ rehearse_restore() (
   bash scripts/php-strict.sh scripts/backup-artifact.php verify-stream "$dir/key" "$dir/backup.enc" || exit 1
   bash scripts/php-strict.sh scripts/backup-artifact.php restore-stream "$dir/key" "$dir/backup.enc" "$dir/recovered.sql" || exit 1
   cmp -s "$dir/source.sql" "$dir/recovered.sql" || exit 1
+  if [[ "$kind" == publication-admin ]]; then
+    # Include the real versioned Studio manifest alongside the SQL artifact. This is not a media-tree snapshot.
+    cp -- "$root/studio/server-manifest.json" "$dir/catalog.json" || exit 1
+    chmod 600 "$dir/catalog.json" || exit 1
+    mkdir -m 700 "$dir/set" "$dir/set-out" || exit 1
+    bash scripts/php-strict.sh scripts/backup-artifact.php backup-set "$dir/key" "$dir/set" "database=$dir/source.sql" "catalog=$dir/catalog.json" || exit 1
+    bash scripts/php-strict.sh scripts/backup-artifact.php verify-set "$dir/key" "$dir/set" || exit 1
+    bash scripts/php-strict.sh scripts/backup-artifact.php restore-set "$dir/key" "$dir/set" "$dir/set-out" || exit 1
+    cmp -s "$dir/catalog.json" "$dir/set-out/catalog.bin" || exit 1
+    cmp -s "$dir/recovered.sql" "$dir/set-out/database.bin" || exit 1
+    echo 'RECOVERY_SET_SQL_CATALOG_OK'
+  fi
   printf "CREATE DATABASE \x60%s\x60 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\nCREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\nGRANT ALL PRIVILEGES ON \x60%s\x60.* TO '%s'@'127.0.0.1';\n" "$target" "$account" "$secret" "$target" "$account" | sql >/dev/null 2>&1 || exit 1
   # Restricted to the fresh destination, not root. Suppress SQL/client errors containing fixture data.
   docker exec -i -e MYSQL_PWD="$secret" "$name" mariadb --protocol=tcp -h127.0.0.1 -P"$port" -u"$account" "$target" < "$dir/recovered.sql" >/dev/null 2>&1 || exit 1

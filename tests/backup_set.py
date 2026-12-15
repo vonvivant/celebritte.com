@@ -60,6 +60,22 @@ with tempfile.TemporaryDirectory(prefix='celeb-set-') as tmp:
     for i,invalid in enumerate([[f'../x={db}'],[f'manifest={db}'],[f'a={db}',f'a={media}'],[f'a={db}',f'b={db}'],[f'a={db}',f'b={source/"missing"}'],[f'a={key}']]):
         empty=mkdir(root,f'invalid-{i}')
         run('backup-set',key,empty,*invalid,good=False);check(list(empty.iterdir())==[])
+    # Even a manifest sealed with the correct key must conform to the exact canonical schema.
+    malformed=[
+        b'{"version":1,"version":1,"members":[]}',
+        json.dumps(dict(version=2,members=marker['members']),separators=(',',':')).encode(),
+        json.dumps(dict(version=1,members=list(reversed(marker['members']))),separators=(',',':')).encode(),
+        json.dumps(dict(version=1,members=[dict(marker['members'][0],role='../escape')]),separators=(',',':')).encode(),
+        json.dumps(dict(version=1,members=[dict(marker['members'][0],bytes='1')]),separators=(',',':')).encode(),
+    ]
+    for i,payload in enumerate(malformed):
+        d=mkdir(root,f'forged-{i}');out=mkdir(root,f'forged-out-{i}')
+        for path in sealed.iterdir():
+            if path.name!='manifest.enc':shutil.copy2(path,d/path.name)
+        plain=source/'bad-manifest';private(plain,payload)
+        run('backup',key,plain,d/'manifest.enc')
+        run('verify-set',key,d,good=False);run('restore-set',key,d,out,good=False)
+        check(list(out.iterdir())==[])
     partial=mkdir(root,'partial');shutil.copy2(sealed/'database.enc',partial/'database.enc')
     run('verify-set',key,partial,good=False)
 print(f'{checks} backup set checks passed')

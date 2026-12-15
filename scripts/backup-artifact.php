@@ -3,6 +3,7 @@ declare(strict_types=1);
 // Offline only: use trusted, quiescent inputs in private directories; never from HTTP.
 if (PHP_SAPI!=='cli') { http_response_code(404); exit(1); }
 ini_set('display_errors','0');
+ini_set('log_errors','0');
 ini_set('zend.exception_ignore_args','1');
 require_once __DIR__.'/../src/Infrastructure/BackupEnvelope.php';
 use Celebritte\Infrastructure\BackupEnvelope;

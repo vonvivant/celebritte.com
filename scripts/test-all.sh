@@ -65,7 +65,7 @@ run_case guest_rsvp_ui.py python3 tests/guest_rsvp_ui.py
 run_case guest_inbox_ui.py python3 tests/guest_inbox_ui.py
 run_case backup_artifact.py python3 tests/backup_artifact.py
 run_case backup_stream.py python3 tests/backup_stream.py
-run_case backup_set.py python3 tests/backup_stream.py
+run_case backup_set.py python3 tests/backup_set.py
 run_case smtp_transport.py python3 tests/smtp_transport.py
 run_case test-studio.sh bash scripts/test-studio.sh --browser
 printf '\nQA suites passed: %s; failed: %s\n' "$passed" "${#failed[@]}"
