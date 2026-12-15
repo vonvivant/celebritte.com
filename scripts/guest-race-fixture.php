@@ -2,12 +2,12 @@
 declare(strict_types=1);
 
 /** Two independent PHP processes, each with its own native connection and a bounded lock wait.
- * Parent holds the event row until both workers are connected and released.
+ * Parent holds the fixture event rows until both workers are connected and released.
  * Only constant outcome labels leave the workers; credentials travel over private stdin pipes.
  */
 function raceGuest(PDO $db,string $config,string $webRoot,array $left,array $right):array
 {
-    if($db->inTransaction()||$left['w']!==$right['w']||$left['e']!==$right['e'])throw new LogicException('Invalid race fixture');
+    if($db->inTransaction())throw new LogicException('Invalid race fixture');
     $parent=(int)$db->query('SELECT CONNECTION_ID()')->fetchColumn();$children=[];$results=[];
     $read=static function($pipe):string{
         $line=fgets($pipe,128);
@@ -26,9 +26,11 @@ function raceGuest(PDO $db,string $config,string $webRoot,array $left,array $rig
         foreach($children as $child)if($read($child['pipes'][1])!=='READY')throw new RuntimeException('Worker not ready');
         if(!$db->beginTransaction())throw new RuntimeException('Fixture lock failed');
         $q=$db->prepare('SELECT id FROM events WHERE workspace_id=? AND id=? FOR UPDATE');
-        if(!$q->execute([hex2bin($left['w']),hex2bin($left['e'])])||$q->fetchColumn()!==hex2bin($left['e']))throw new RuntimeException('Fixture scope missing');
+        $scopes=[];foreach([$left,$right] as $f)$scopes[$f['w'].$f['e']]=[$f['w'],$f['e']];
+        ksort($scopes,SORT_STRING);
+        foreach($scopes as [$w,$e])if(!$q->execute([hex2bin($w),hex2bin($e)])||$q->fetchColumn()!==hex2bin($e))throw new RuntimeException('Fixture scope missing');
         foreach($children as $child)if(fwrite($child['pipes'][0],"GO\n")!==3||!fflush($child['pipes'][0]))throw new RuntimeException('Worker release failed');
-        // Both processes are live while the parent owns the common event lock.
+        // Both processes are live while the parent owns the fixture event locks.
         usleep(100000);
         foreach($children as $child)if(!proc_get_status($child['p'])['running'])throw new RuntimeException('Worker exited before lock release');
         if(!$db->commit())throw new RuntimeException('Fixture lock release failed');

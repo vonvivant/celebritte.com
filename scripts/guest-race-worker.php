@@ -7,9 +7,11 @@ ini_set('display_errors','0');ini_set('log_errors','0');ini_set('zend.exception_
 use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab};
 use Celebritte\Publication\PdoGuestAccess;
 use Celebritte\Event\{PdoGuestRsvp,PdoGuestInbox};
+use Celebritte\Identity\Credentials;
+use Celebritte\Billing\{PdoBillingCheckout,PdoFreePublication,PdoFreeCampaignSelector};
 
 try{
-    $root=dirname(__DIR__);require_once $root.'/src/identity-runtime.php';require_once $root.'/src/publication-runtime.php';
+    $root=dirname(__DIR__);require_once $root.'/src/identity-runtime.php';require_once $root.'/src/publication-runtime.php';require_once $root.'/src/billing-runtime.php';
     require_once $root.'/src/Infrastructure/MariaDbLab.php';
     $config=DatabaseConfig::load($argv[2],$argv[3],$root);MariaDbLab::target($config->database);
     $db=$config->connect();
@@ -28,8 +30,10 @@ try{
         'redeem'=>(new PdoGuestAccess($db,'lab','sandbox'))->redeem($f['w'],$f['e'],$f['token'])===null?'DENIED':'REDEEMED',
         'rsvp'=>(new PdoGuestRsvp($db,'lab','sandbox'))->update($f['w'],$f['e'],$f['token'],$f['version'],'confirmed',$f['confirmed'])['result']??'DENIED',
         'inbox'=>(new PdoGuestInbox($db,'lab','sandbox'))->submit($f['w'],$f['e'],$f['token'],$f['request'],'wish','Synthetic concurrent wish')['result']??'DENIED',
+        'checkout'=>(new PdoBillingCheckout($db,'lab','sandbox','AR','ARS',true,new PdoFreeCampaignSelector($db)))->create(Credentials::tokenDigest($f['token']),$f['w'],$f['e'],$f['request'],$f['price'],[],$f['coupon'])['result'],
+        'grant'=>(new PdoFreePublication($db,'lab','sandbox','AR','ARS',null,true,new PdoFreeCampaignSelector($db)))->grant(Credentials::tokenDigest($f['token']),$f['w'],$f['e'],$f['order']),
         default=>throw new RuntimeException('Invalid worker operation')
     };
-    if(!in_array($result,['DENIED','REDEEMED','UPDATED','CONFLICT','SUBMITTED','ALREADY_SUBMITTED'],true)||$db->inTransaction())throw new RuntimeException('Unconfirmed worker result');
+    if(!in_array($result,['DENIED','REDEEMED','UPDATED','CONFLICT','SUBMITTED','ALREADY_SUBMITTED','CREATED','COUPON_UNAVAILABLE','FREE_GRANTED','LIMIT'],true)||$db->inTransaction())throw new RuntimeException('Unconfirmed worker result');
     echo $result."\n";
 }catch(Throwable){fwrite(STDERR,"Disposable race worker failed\n");exit(1);}

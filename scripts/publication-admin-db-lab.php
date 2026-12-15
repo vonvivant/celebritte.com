@@ -111,6 +111,15 @@ try {
     expect($create($b,$paid->id,$coupon->id)['result']==='COUPON_UNAVAILABLE');
     expect($checkout->cancelDraft($a['d'],$a['w'],$a['e'],$discount['id'])['result']==='CANCELLED');
     expect($offers2->list($admin,$d,$paid->id)['coupons'][0]['used']===0);
+    $stage='coupon-race';require_once __DIR__.'/guest-race-fixture.php';
+    $race=static fn(array $x,string $op)=>['w'=>$x['w'],'e'=>$x['e'],'token'=>$x['bearer'],'op'=>$op];
+    $terms=['price'=>$paid->id,'coupon'=>$coupon->id];
+    expect(raceGuest($db,$argv[2],$argv[3],$race($a,'checkout')+$terms+['request'=>$key()],$race($b,'checkout')+$terms+['request'=>$key()])===['COUPON_UNAVAILABLE','CREATED']);
+    $rows=$db->query("SELECT LOWER(HEX(id)) AS id,LOWER(HEX(event_id)) AS event FROM billing_orders WHERE state='DRAFT_ORDER'")->fetchAll(PDO::FETCH_ASSOC);
+    expect(count($rows)===1&&$offers2->list($admin,$d,$paid->id)['coupons'][0]['used']===1);
+    $winner=$rows[0]['event']===$a['e']?$a:$b;expect($winner['e']===$rows[0]['event']);
+    expect($checkout->cancelDraft($winner['d'],$winner['w'],$winner['e'],$rows[0]['id'])['result']==='CANCELLED');
+    expect($offers2->list($admin,$d,$paid->id)['coupons'][0]['used']===0);
     expect($offers->globalFree($admin,$d,'1',false,true,'Synthetic enable')['result']==='SAVED');
     $oa=$create($a,$p->id);expect($oa['result']==='CREATED');
     expect($offers2->globalFree($admin,$d,'2',true,false,'Synthetic disable')['result']==='SAVED');
@@ -226,6 +235,26 @@ try {
     expect((int)$db->query('SELECT COUNT(*) FROM event_publications')->fetchColumn()===0);
     expect((int)$db->query('SELECT COUNT(*) FROM billing_free_grants')->fetchColumn()===2);
     expect((int)$db->query('SELECT COUNT(*) FROM billing_entitlements WHERE revoked_at IS NOT NULL')->fetchColumn()===1);
+    $stage='last-free-slot-race';
+    // Two distinct tenants, both eligible when orders are quoted; one global grant slot remains.
+    $racePrice=new PriceVersion($key(),'lab-race','AR','ARS',0,0,7,$now-60,$now+3600);
+    expect($prices->create($admin,$d,$racePrice,true,'Synthetic race price')['result']==='CREATED');
+    expect($prices->availability($admin,$d,$racePrice->id,'1',false,true,'Synthetic activation')['result']==='SAVED');
+    $last=new AdminFreeCampaign($key(),$racePrice->id,$now-30,$now+1800,1,1);
+    expect($offers->createCampaign($admin,$d,$last,'Synthetic final slot')['result']==='CREATED');
+    expect($offers2->availability($admin,$d,'campaign',$racePrice->id,$last->id,'1',false,true,'Synthetic activation')['result']==='SAVED');
+    $contestants=[];
+    foreach([$a,$b] as $x){
+        $x['bearer']=Credentials::issueToken();$x['d']=Credentials::tokenDigest($x['bearer']);$x['e']=$key();
+        writeRow($db,'INSERT INTO sessions(token_digest,user_id,created_at,expires_at) VALUES(?,?,UTC_TIMESTAMP(6),UTC_TIMESTAMP(6)+INTERVAL 1 HOUR)',[$x['d'],hex2bin($x['id'])]);
+        writeRow($db,"INSERT INTO events(id,workspace_id,owner_user_id,slug,title,lifecycle,visibility,created_at) VALUES(?,?,?,'lab-race','Synthetic race','DRAFT','PRIVATE',UTC_TIMESTAMP(6))",[hex2bin($x['e']),hex2bin($x['w']),hex2bin($x['id'])]);
+        $order=$create($x,$racePrice->id);expect($order['result']==='CREATED');
+        $contestants[]=$race($x,'grant')+['order'=>$order['id']];
+    }
+    expect(raceGuest($db,$argv[2],$argv[3],$contestants[0],$contestants[1])===['FREE_GRANTED','LIMIT']);
+    expect($offers2->list($admin,$d,$racePrice->id)['campaigns'][0]['used']===1);
+    $q=$db->prepare('SELECT COUNT(*) FROM billing_free_grants WHERE policy_id=?');expect($q->execute([hex2bin($last->id)])&&(int)$q->fetchColumn()===1);
+    expect((int)$db->query('SELECT COUNT(*) FROM billing_entitlements')->fetchColumn()===3);
     $ok=true;
 } catch(Throwable) {fwrite(STDERR,"Publication/admin DB lab not confirmed at ".$stage."; assertion ".($n+1)."; discard isolated schema; no provider call or deploy\n");}
 finally {
