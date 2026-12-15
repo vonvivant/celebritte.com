@@ -2,7 +2,15 @@
 
 **2026-12-15 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
-## Última intervención — QA 8.5 y ciclo de página privada
+## Última intervención — regresiones, SQL desechable y fecha principal
+
+- CI 49459471308 (2e9bae8) completó 37/41 pasos; 24 QA guards, owner events Chromium y ciclo de página privado en ambos paneles aprobados. Fallos: cuota concurrente (timeout, y eliminación prematura del fixture tras fallo), desbordamiento móvil del panel publicación, comparación innerText de títulos con CSS text-transform en tarjeta publicada y Studio. Las causas de presentación se abordan sin ocultar overflow ni suprimir pruebas; confirmación CI pendiente.
+- Cuota: evita fsync si la transición completa no cambia estado; se conserva high-water del reloj, carga parcial, lock de 1 s y rechazo cerrado. Test de estrés reintenta exclusivamente adquisición fallida antes de cargar (sólo fixture) y recoge todos los hijos antes de borrar. 9/9 no-op y 9/9 contención con PHP 8.4.24 local, fuentes principales y suite no-op cotejadas por blob; no prueba carga FPM.
+- Fecha principal: fold independiente por extremo, carga desde UTC, rechazo fuera del año UTC 2000–2100. 38/38 checks Intl V8 sobre fuente/suite exactas, 8 nuevos, JS completo compilado. Smoke Chromium nuevo, no confirmado. No cambia schema/contrato de mutación.
+- Runners PHP (124 pasos tras gates) y Studio recopilan errores independientes; runner global 42 pasos. Pruebas de guardas añadidas. Job disposable-mariadb monta un contenedor MariaDB 11.4 loopback efímero en runner hospedado, crea tres esquemas aislados y ejecuta scripts existentes de identidad, organizador y fecha publicada. Sin secretos ni conexión a hosting. Tag de imagen no inmutable; registra ID y versión. No confirma SQL todavía.
+- 61 DT abiertas, 50 pilotos/150 presentaciones/0 aprobaciones comerciales, sin cambio del índice público ni aplicación de migraciones en producción. NO-GO.
+
+## Intervención anterior — QA 8.5 y ciclo de página privada
 
 - CI 49457866826 (código e059ae4): PHP 8.5.13, preflight 0 faltantes, 335 archivos con lint correcto, suite PHP completada; 91 cuotas (8 aprobadas/8 denegadas concurrentes), 9 contención, 13 límites Remember. Un skip explícito del test de ausencia del driver porque PDO MySQL está instalado. 124 QR, 50 defaults de Studio aceptados por servidor, pruebas HTTP sintéticas y organizador Chromium aprobadas. No acredita MariaDB real, FPM ni proveedores. Fallo posterior: selector de Archivado ambiguo entre filtro y tarjeta en owner_events_browser.py.
 - Corregido el selector sin relajar aserciones; Mis eventos y Organizador limpian DOM, CSRF y estado privado al pagehide, ignoran respuestas de épocas antiguas y recargan al pageshow persistido. Nuevas pruebas Chromium con fetch controlado y eventos de ciclo de página sintéticos, pendientes de ejecución confirmada.
