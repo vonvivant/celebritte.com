@@ -164,4 +164,17 @@ exit 0
     r,seen=nested('test-studio.sh',[],('--browser',))
     check(r.returncode==0 and 'Studio suites passed:' in r.stdout,'Healthy Studio runner rejected')
 
+# The SQL CI launcher cannot provision anything outside an explicitly hosted disposable run.
+for env,args in (
+    (dict(os.environ,GITHUB_ACTIONS='false',RUNNER_ENVIRONMENT='github-hosted'),['--disposable-ci']),
+    (dict(os.environ,GITHUB_ACTIONS='true',RUNNER_ENVIRONMENT='self-hosted'),['--disposable-ci']),
+    (dict(os.environ,GITHUB_ACTIONS='true',RUNNER_ENVIRONMENT='github-hosted'),[]),
+    (dict(os.environ,GITHUB_ACTIONS='true',RUNNER_ENVIRONMENT='github-hosted'),['--disposable-ci','extra']),
+):
+    r=run(['bash',str(root/'scripts/ci-mariadb-lab.sh'),*args],env)
+    check(r.returncode==2 and 'Refusing: GitHub-hosted disposable CI only' in r.stderr,'Unsafe SQL CI invocation accepted')
+for name in ('test.sh','test-studio.sh','ci-mariadb-lab.sh'):
+    r=run(['bash','-n',str(root/'scripts'/name)],os.environ)
+    check(r.returncode==0,'Invalid shell syntax: '+name)
+
 print(f'{count} QA guard checks passed (synthetic manifest and orchestration fixtures)')
