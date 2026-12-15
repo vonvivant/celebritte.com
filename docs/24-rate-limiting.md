@@ -208,3 +208,7 @@ SitemapThrottle namespace HMAC independiente, 24 global/min y 8 IP/min, IPv6 /64
 ## Contención del lock de cuotas
 
 El lock estable tiene ahora un presupuesto de espera monotónico de 1 s (antes 20 intentos/100 ms nominales). Se mantiene adquisición exclusiva no bloqueante con pausas de hasta 5 ms y rechazo cerrado al agotarse el plazo: no se modifica el archivo ni se autentica por fallback. El presupuesto es provisional y exige medición de latencia y saturación en FPM/Hostinger. La nueva prueba `tests/rate_limit_contention.php` requiere pcntl en QA CLI (no en runtime web), reproduce una retención de 300 ms y verifica estado intacto al agotar el lock. La prueba original de 16 procesos conserva sus presupuestos.
+
+## Evidencia posterior en PHP 8.5
+
+CI 49457866826 confirma 91 aserciones de cuotas, 8 permitidas/8 denegadas en 16 procesos y 9 comprobaciones de contención/fail-closed. PHP 8.5.13, FS del runner GitHub. El run global falló más adelante en una prueba de UI; no acredita carga, FPM, Hostinger ni seguridad distribuida.
