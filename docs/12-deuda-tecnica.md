@@ -903,3 +903,7 @@ DT-004/017/027/029 — Runner desechable de dos conexiones para selección de fe
 ## Consentimiento de destinatario (avance, no cierre)
 
 DT-003/005/006: ámbitos CSRF de correo, recuperación y fecha principal corregidos; elección individual ligada a cuenta verificada y código vigente. DT-004/027/029: 028 borrador, probar FKs/CHECK, concurrencia y CAS con dos conexiones. DT-016/043/052/058: consentimiento positivo obligatorio antes de supresión/SMTP, queda aceptación real, retención, abuso distribuido, revocación concurrente y proveedor. DT-017/061: Evidencia focalizada: 949 comprobaciones de transporte CSRF PHP 8.4.24, 34 de envío con dobles, 21 de persistencia con PDO simulado y validadores auxiliares reducidos; 2091 comprobaciones V8 con dobles DOM/API (1072 invitado, 945 arte, 27 enlace privado, 23 fecha principal, 10 consentimiento y 14 correo). Total 3095, incluye regresiones; suites PHP focalizadas cotejadas con blobs Git. HTML invitado regenerado, HTML artístico idéntico. Nuevas pruebas de ruta y montaje versionadas; ejecución integral PHP 8.5/MariaDB/SMTP pendiente. DT-018: interfaz nueva en ES, traducciones completas pendientes. 61 IDs abiertos. [90](90-consentimiento-destinatario.md).
+
+## Remember: límite UTC del planificador
+
+Corregida la discrepancia entre cálculo civil y rango UTC del ledger; regresión focalizada 13/13. Mantener abiertos los gates de persistencia y entrega: revisar reglas absolutas preexistentes inválidas, ejecutar SQL y runner 8.5, validar materialización y barrido. Sin cierre de deuda global.
