@@ -20,6 +20,11 @@ Run 49546556781 / 152549256882 (eced8c7): 124/124 PHP, 42/43 Studio, 41/42 QA. S
 
 Inventario remoto: 10 ramas. main y las siete ramas Studio históricas son ancestros de la activa; migration/php85-strict-qa diverge por un commit histórico de gate PHP 8.5; la activa contiene política equivalente PhpRuntime y tests/php_runtime.php (10 checks). No fusionar ciegamente archivos obsoletos. Las ramas aparecen sin protección en la API; DT-001 sigue abierto, no se cambian reglas de repo. 578 archivos y 93 Markdown en árbol acc15ef; sin truncamiento. No auditoría semántica exhaustiva.
 
+
+Run 49549004616: smoke no iniciado por apt 403 en repositorio Microsoft del runner. 89932a5 usa librerías de sistema del Ubuntu hospedado y descarga sólo Chromium en smoke; no desactiva firmas ni comprobaciones. Run 49549269990, job 152558773728, Chromium 143: PASS de los 50 pilotos distintos, 100 previews, edición (HEX con Enter), reordenamiento/duplicado/eliminación, undo/redo, restricciones imagen, JSON, aislamiento y viewport 320 px. Las 43 suites Studio disponen de evidencia positiva combinando 42/43 del run 49546556781 y smoke de la revisión corregida. No equivale a un run integral 43/43 sobre la misma revisión. Job SQL del run 49549269990 también PASS. Regresión completa de la última revisión pendiente al cierre.
+
+Pendientes de cobertura SQL adicional: publicación desde proyecto real validado, moderación y revocación administrativa (016), ofertas/campañas y switch global (015), HTTP con DB y grants específicos; siguen sin autorización de lanzamiento. Avisos del runner Node 20 y url.parse provienen de herramientas externas; revisar actualizaciones fijadas en QA.
+
 ## Intervención anterior — SQL real y recuperación segura de Remember
 
 - CI 49462508319 (3f5b5d8), job 152262800750: PHP 8.5.13 y MariaDB 11.4.14; cinco laboratorios reales aprobados en esquemas sintéticos independientes. Identidad básica, ciclo de cuenta (31 aserciones), organizador, fecha publicada y Remember (139 aserciones, sin SMTP). La imagen se fija al digest sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476 observado en la primera ejecución positiva 49460898895. 001 se aplica sólo en esquemas desechables; los borradores siguen fuera del ledger productivo. No acredita hosting, grants completos, proveedores, restauración ni lanzamiento.
