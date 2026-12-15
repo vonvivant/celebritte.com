@@ -44,3 +44,8 @@ El ledger 021 sigue sin autorizar SMTP por sí mismo. Se incorpora 022 con cola 
 ## Separación de la fecha compartida
 
 018 conserva la fecha privada de planificación. 027 selecciona explícitamente una revisión inmutable para invitados; no cambia anclas Remember ni la fecha decorativa. Editar o limpiar 018 no sustituye ni retira una selección previa: el propietario debe hacerlo explícitamente en el panel de publicación. [89](89-calendario-publicado.md).
+
+## Compatibilidad de límites temporales
+
+El planificador valida tanto el año civil como el año UTC resuelto (2000–2100, inclusive), antes de aplicar horas silenciosas. Un cruce fuera del rango se rechaza; no se desplaza ni se materializa. Las reglas absolutas antiguas fuera del rango deben corregirse o archivarse antes del barrido; las relativas con ancla fuera de rango se bloquean según el contrato del materializador.
+No cambia el esquema ni la identidad de ocurrencia; no se aplicaron los borradores SQL.
