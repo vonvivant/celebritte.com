@@ -30,7 +30,7 @@ $auto=[['@@autocommit'],1,[],0];$owner=[['JOIN sessions',"m.role='OWNER'",'FOR U
 $price=[['billing_price_versions','free_allowed=1','FOR UPDATE'],1,[$pb,'AR','ARS'],0];$rule=[['billing_free_policies','enabled=1','FOR UPDATE'],['valid_from'=>(string)($now-1),'valid_until'=>(string)($now+600),'max_grants'=>'10','max_per_workspace'=>'2','used_slots'=>'3'],[$rb,$pb],0];$clock=[['UNIX_TIMESTAMP()'],$now+100,[],0];$count=[['COUNT(*) FROM billing_free_grants'],1,[$rb,$wb],0];
 $reserve=[['UPDATE billing_free_policies','used_slots=used_slots+1'],false,[$rb,3],1];$right=[['INSERT INTO billing_entitlements'],false,[$ob,$wb,$eb,$now+100,$now+100+90*86400],1];$audit=[['INSERT INTO billing_free_grants'],false,[$ob,$rb,$wb,$eb,$u,$now+100],1];$state=[["SET state='FREE_GRANTED'","state='DRAFT_ORDER'",'total_minor=0'],false,[$ob,$wb,$eb,$u,$hash],1];
 $invoke=fn(FreePdo $db,bool $enabled=true)=>(new PdoFreePublication($db,'merchant','sandbox','AR','ARS',$policy,$enabled))->grant($digest,$w,$e,$o);
-$base=[$auto,$owner,$load,$price,$rule,$clock,$count];$grant=[...$base,$reserve,$right,$audit,$state];
+$base=[$auto,$owner,$load,$price,$rule,$clock,$count];$grant=[...$base,$reserve,$right,$audit,$state,$owner,$clock];
 $db=new FreePdo($grant);ck($invoke($db)==='FREE_GRANTED');ck(!$db->steps&&!$db->active&&end($db->log)==='commit');ck(!str_contains(implode(' ',$db->log),'billing_payment_'));
 $db=new FreePdo([]);ck($invoke($db,false)==='DISABLED'&&$db->log===[]);
 $denied=$owner;$denied[1]=false;$missing=$load;$missing[1]=false;$paid=$load;$paid[1]['total_minor']='1';$pending=$load;$pending[1]['state']='PENDING';$badPrice=$price;$badPrice[1]=false;$badRule=$rule;$badRule[1]=false;$expired=$clock;$expired[1]=$now+500;$oldPolicy=$rule;$oldPolicy[1]['valid_until']=(string)($now+1);$global=$rule;$global[1]['used_slots']='10';$local=$count;$local[1]=2;
@@ -38,4 +38,10 @@ foreach([[[$auto,$denied],'DENIED'],[[$auto,$owner,$missing],'DENIED'],[[$auto,$
 $done=$load;$done[1]['state']='FREE_GRANTED';$check=[['billing_free_grants g JOIN billing_entitlements'],1,[$ob,$wb,$eb],0];$db=new FreePdo([$auto,$owner,$done,$check]);ck($invoke($db)==='ALREADY_GRANTED'&&!$db->steps);
 $noAudit=$check;$noAudit[1]=false;$corrupt=$load;$corrupt[1]['quote_hash']=str_repeat('z',32);$badReserve=$reserve;$badReserve[3]=0;$badRight=$right;$badRight[3]=0;$badAudit=$audit;$badAudit[3]=0;$badState=$state;$badState[3]=0;
 foreach([[[$auto,$owner,$done,$noAudit],true],[[$auto,$owner,$corrupt],true],[[...$base,$badReserve],true],[[...$base,$reserve,$badRight],true],[[...$base,$reserve,$right,$badAudit],true],[[...$base,$reserve,$right,$audit,$badState],true],[$grant,false]] as [$steps,$ok]){$db=new FreePdo($steps,$ok);try{$invoke($db);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck($ex->getMessage()==='Free grant not confirmed; inspect before retry'&&end($db->log)==='rollback'&&!$db->active&&!$db->steps);}}
+$late=$clock;$late[1]=$now+500;
+$db=new FreePdo([...$base,$reserve,$right,$audit,$state,$owner,$late]);ck($invoke($db)==='QUOTE_EXPIRED'&&!$db->steps&&!$db->active&&end($db->log)==='rollback');
+$db=new FreePdo([...$base,$reserve,$right,$audit,$state,$denied,$clock]);ck($invoke($db)==='DENIED'&&!$db->steps&&!$db->active&&end($db->log)==='rollback');
+$shortRule=$rule;$shortRule[1]['valid_until']=(string)($now+101);$latePolicy=$clock;$latePolicy[1]=$now+101;
+$db=new FreePdo([$auto,$owner,$load,$price,$shortRule,$clock,$count,$reserve,$right,$audit,$state,$owner,$latePolicy]);ck($invoke($db)==='POLICY_UNAVAILABLE'&&!$db->steps&&!$db->active&&end($db->log)==='rollback');
+$back=$clock;$back[1]=$now+99;$db=new FreePdo([...$base,$reserve,$right,$audit,$state,$owner,$back]);try{$invoke($db);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck(!$db->steps&&end($db->log)==='rollback'&&$ex->getMessage()==='Free grant not confirmed; inspect before retry');}
 echo "$n free publication checks passed\n";

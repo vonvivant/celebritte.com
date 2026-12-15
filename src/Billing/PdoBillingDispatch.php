@@ -27,7 +27,7 @@ final class PdoBillingDispatch implements BillingDispatchClaim
         try {
             if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || !$this->pdo->beginTransaction()) throw new \RuntimeException('Dispatch transaction unavailable');
             // Same event/identity lock order as checkout. Never dispatch an archived or suspended event.
-            $owner=$this->q("SELECT u.id FROM events e JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=e.owner_user_id JOIN users u ON u.id=m.user_id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') AND m.role='OWNER' AND m.state='ACTIVE' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) FOR UPDATE",[$w,$e,$digest])->fetchColumn();
+            $owner=$this->owner($digest,$w,$e);
             if ($owner===false) return $this->finish(['result'=>'DENIED']);
             if (!is_string($owner) || strlen($owner)!==16) throw new \RuntimeException('Invalid owner');
             $row=$this->q('SELECT state,LOWER(HEX(price_version_id)) AS price_id,LOWER(HEX(coupon_id)) AS coupon_id,total_minor,quote_json,quote_hash,created_at,quote_expires_at FROM billing_orders WHERE workspace_id=? AND event_id=? AND owner_user_id=? AND id=? AND merchant=? AND environment=? AND currency=? FOR UPDATE',[$w,$e,$owner,$o,$this->merchant,$this->environment,$this->currency])->fetch(\PDO::FETCH_ASSOC);
@@ -41,12 +41,35 @@ final class PdoBillingDispatch implements BillingDispatchClaim
             if ($now<$issued || $now>=$expires) return $this->finish(['result'=>'QUOTE_EXPIRED']);
             $change=$this->q("UPDATE billing_orders SET state='PENDING' WHERE id=? AND workspace_id=? AND event_id=? AND owner_user_id=? AND state='DRAFT_ORDER' AND quote_hash=?",[$o,$w,$e,$owner,$row['quote_hash']]);
             if ($change->rowCount()!==1) throw new \RuntimeException('Dispatch claim unconfirmed');
+            $final=$this->finalClock($digest,$w,$e,$owner,$now);
+            if($final===null||$final>=$expires){
+                if(!$this->pdo->rollBack())throw new \RuntimeException('Dispatch rollback unconfirmed');
+                return ['result'=>$final===null?'DENIED':'QUOTE_EXPIRED'];
+            }
             // Stable local reference, not a claim about a specific provider's idempotency contract.
             return $this->finish(['result'=>'CLAIMED','orderId'=>$order,'idempotencyKey'=>$order,'quote'=>$quote]);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
             throw new \RuntimeException('Dispatch not confirmed; reconcile before retry');
         }
+    }
+    private function owner(#[\SensitiveParameter] string $digest,string $w,string $e):string|false
+    {
+        $owner=$this->q("SELECT u.id FROM events e JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=e.owner_user_id JOIN users u ON u.id=m.user_id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') AND m.role='OWNER' AND m.state='ACTIVE' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) FOR UPDATE",[$w,$e,$digest])->fetchColumn();
+        if($owner!==false&&(!is_string($owner)||strlen($owner)!==16))throw new \RuntimeException('Invalid owner');
+        return $owner;
+    }
+    /** Never confirm a write authorized only by an expired session or quote.
+     * The caller still holds every row lock; rollback includes all associated counters and audit rows.
+     */
+    private function finalClock(#[\SensitiveParameter] string $digest,string $w,string $e,string $owner,int $initial):?int
+    {
+        $fresh=$this->owner($digest,$w,$e);
+        $now=self::number($this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn());
+        if($now<$initial||$now>253402300799)throw new \RuntimeException('Invalid final billing clock');
+        if($fresh===false)return null;
+        if($fresh!==$owner)throw new \RuntimeException('Owner changed inside transaction');
+        return $now;
     }
     private static function number(mixed $v): int
     {

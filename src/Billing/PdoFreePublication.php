@@ -22,7 +22,7 @@ final class PdoFreePublication
         if ($this->pdo->inTransaction()) throw new \LogicException('Independent grant transaction required');
         try {
             if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || !$this->pdo->beginTransaction()) throw new \RuntimeException('Grant transaction unavailable');
-            $owner=$this->q("SELECT u.id FROM events e JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=e.owner_user_id JOIN users u ON u.id=m.user_id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') AND m.role='OWNER' AND m.state='ACTIVE' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) FOR UPDATE",[$w,$e,$digest])->fetchColumn();
+            $owner=$this->owner($digest,$w,$e);
             if ($owner===false) return $this->finish('DENIED');
             if (!is_string($owner) || strlen($owner)!==16) throw new \RuntimeException('Invalid owner');
             $row=$this->q('SELECT state,LOWER(HEX(price_version_id)) AS price_id,LOWER(HEX(coupon_id)) AS coupon_id,total_minor,quote_json,quote_hash,created_at,quote_expires_at FROM billing_orders WHERE workspace_id=? AND event_id=? AND owner_user_id=? AND id=? AND merchant=? AND environment=? AND currency=? FOR UPDATE',[$w,$e,$owner,$o,$this->merchant,$this->environment,$this->currency])->fetch(\PDO::FETCH_ASSOC);
@@ -65,11 +65,34 @@ final class PdoFreePublication
             $this->one('INSERT INTO billing_entitlements (order_id,workspace_id,event_id,granted_at,expires_at,revoked_at) VALUES (?,?,?,?,?,NULL)',[$o,$w,$e,$now,$until]);
             $this->one('INSERT INTO billing_free_grants (order_id,policy_id,workspace_id,event_id,owner_user_id,granted_at) VALUES (?,?,?,?,?,?)',[$o,$policy,$w,$e,$owner,$now]);
             $this->one("UPDATE billing_orders SET state='FREE_GRANTED' WHERE id=? AND workspace_id=? AND event_id=? AND owner_user_id=? AND state='DRAFT_ORDER' AND total_minor=0 AND quote_hash=?",[$o,$w,$e,$owner,$row['quote_hash']]);
+            $final=$this->finalClock($digest,$w,$e,$owner,$now);
+            if($final===null||$final>=$expires||$final>=self::number($rule['valid_until'])){
+                if(!$this->pdo->rollBack())throw new \RuntimeException('Grant rollback unconfirmed');
+                return $final===null?'DENIED':($final>=$expires?'QUOTE_EXPIRED':'POLICY_UNAVAILABLE');
+            }
             return $this->finish('FREE_GRANTED');
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
             throw new \RuntimeException('Free grant not confirmed; inspect before retry');
         }
+    }
+    private function owner(#[\SensitiveParameter] string $digest,string $w,string $e):string|false
+    {
+        $owner=$this->q("SELECT u.id FROM events e JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=e.owner_user_id JOIN users u ON u.id=m.user_id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') AND m.role='OWNER' AND m.state='ACTIVE' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) FOR UPDATE",[$w,$e,$digest])->fetchColumn();
+        if($owner!==false&&(!is_string($owner)||strlen($owner)!==16))throw new \RuntimeException('Invalid owner');
+        return $owner;
+    }
+    /** Never confirm a write authorized only by an expired session or quote.
+     * The caller still holds every row lock; rollback includes all associated counters and audit rows.
+     */
+    private function finalClock(#[\SensitiveParameter] string $digest,string $w,string $e,string $owner,int $initial):?int
+    {
+        $fresh=$this->owner($digest,$w,$e);
+        $now=self::number($this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn());
+        if($now<$initial||$now>253402300799)throw new \RuntimeException('Invalid final billing clock');
+        if($fresh===false)return null;
+        if($fresh!==$owner)throw new \RuntimeException('Owner changed inside transaction');
+        return $now;
     }
     private static function number(mixed $v): int
     {
