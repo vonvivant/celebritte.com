@@ -343,3 +343,7 @@ GuestInvitationDelivery orquesta una reserva irreversible por grant, segunda aut
 ## Selección de calendario publicado
 
 `PdoPublishedTiming` separa la fecha privada append-only 018 de la selección 027, vinculada al snapshot de publicación. `PdoPublishedEventReader` incorpora únicamente la selección compatible y autorizada; `PublishedEventCalendar` genera ICS y proyección de cuatro campos. Bootstrap opt-in independiente. `InvitationRecipientPolicy` es puerto obligatorio del servicio de entrega y `PdoInvitationRecipientPolicy` reutiliza 024 sin acoplar destinatarios al worker del organizador. [89](89-calendario-publicado.md).
+
+## Límites de consistencia y acceso — 2026-12-15
+
+Checkout usa READ COMMITTED por transacción y locks explícitos; las lecturas publicadas siguen REPEATABLE READ READ ONLY con puntero, derecho y política en el mismo snapshot. Mutaciones de publicación/billing revalidan autorización y tiempo antes del commit. La cuenta candidata de lectura pública tiene SELECT por columnas, no un filtro de filas en SQL; se debe conservar la autorización de aplicación y separar conexión de edición/guest/admin. La prueba HTTP de aplicación integra el montaje con PDO y metadata sintética, no certifica FPM/TLS.

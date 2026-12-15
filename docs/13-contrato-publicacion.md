@@ -388,3 +388,7 @@ Panel laboratorio de publicación: columnas minmax(0,1fr), controles y leyendas 
 ## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
 
 guest-db-lab.php: 158 aserciones en SQL real, incluidas concesión, revocación, política, aislamiento, RSVP, agenda/wishlist y recibos. La publicación fixture no acredita validación de arte publicado ni HTTP real. RSVP y buzón de invitados vuelven a consultar reloj SQL inmediatamente antes de retornar datos protegidos o confirmar la transacción; límite mínimo entre derecho, concesión y sesión. Si vence, rollback incluso después de escrituras de RSVP/outbox o mensaje/recibo/outbox; si retrocede reloj, error cerrado. Ocho casos adicionales con PDO guionado; job SQL incluye ambas suites focalizadas. El recorrido SQL normal de invitados pasa en b5dd1b3; no prueba simultaneidad real durante expiración.
+
+## Evidencia integrada — 2026-12-15
+
+PdoEventPublication revalida dueño/sesión y plazo de derecho tras mutar, antes de commit; DENIED/RIGHT_REQUIRED revierten publicación, puntero y política. Retirar sigue permitido sin derecho. 21 checks focalizados PASS en 49562815650, cuatro nuevos. Lab publication-admin 214: proyecto real, revisión pública anterior a draft, restauración, CAS, lectura privada tras canje, revocación e invalidación de sesión por cambio de política, QR/arte, suspensión/reactivación. Montaje HTTP usa request sintético y DB real, no TLS real. Cuenta pública SELECT por columna en a5e8005 pendiente de CI; no garantiza aislamiento de filas, no habilita rutas comerciales.

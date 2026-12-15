@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.62.0 — 2026-12-15, integración de publicación y concurrencia
+
+- Laboratorio de publicación/admin con fábrica Studio, revisiones, derechos, moderación, campañas, cupones y montaje HTTP/PDO con CSRF y cookies reales de aplicación (transporte sintético).
+- Cinco carreras de procesos independientes: canje, RSVP, buzón, cupón, último grant global. Checkout usa READ COMMITTED por transacción; mantiene locks explícitos y unicidad. Barreras finales de autorización/plazo en publicación, orden, despacho y grant, con rollback de mutaciones.
+- Run 49549269990: integral 42/42, Studio 43/43, PHP 124/124. Run 49562815650: 9/9 SQL, 753 aserciones cuantificadas, 201 checks focalizados, smoke PASS. Cuenta pública de lectura por columnas agregada; CI aún pendiente. Borradores no aplicados fuera de lab, 61 DT abiertas, NO-GO.
+
 ## v0.62.0 — 2026-12-14, consentimiento positivo y corrección de integración
 
 - Consentimiento individual positivo en laboratorio: cuenta activa con correo verificado, código de invitación vigente sin canjear, selección explícita por evento, política, expiración y CAS; retirada sin código. 028 es un borrador no aplicado. SMTP de invitación exige este control y la supresión global 024 después de la reserva 026. Sin autoenvío ni consentimiento inferido; ver [90](docs/90-consentimiento-destinatario.md).

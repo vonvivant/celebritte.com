@@ -302,3 +302,7 @@ Amenazas: filtrar fecha privada al publicar, actualizar sin consentimiento media
 ## Evidencia y corrección — 2026-12-15
 
 La barrera temporal de RSVP y buzón vuelve a consultar UNIX_TIMESTAMP() antes de commit/retorno de datos; el vencimiento de derecho, concesión o sesión revierte toda la operación. Si reloj retrocede, rechazo cerrado. 32 checks RSVP y 30 buzón PASS en 49548274326/152555284235, ocho nuevos; caminos normales SQL real reejecutados. No sustituye prueba de carrera simultánea bajo locks ni revisión de todos los endpoints.
+
+## Barreras transaccionales y alcance de permisos — 2026-12-15
+
+Publicación, checkout, despacho y grant gratuito revalidan autorización final y vencimientos aplicables con reloj SQL; vencimiento revierte las mutaciones realizadas en la transacción, reloj regresivo se rechaza. Checkout READ COMMITTED por transacción conserva locks explícitos y unicidad. Cinco carreras reales en esquema desechable prueban exclusividad de canje, CAS RSVP, idempotencia de buzón, cupón y último cupo de campaña. CI 49562815650 confirma 9 labs. Nuevo ejercicio de cuenta de lectura limitada a columnas públicas y de autorización, sin sesiones/hash/cotizaciones ni escritura; su acceso a columnas de revisiones no constituye RLS. No afirmar mínimo privilegio completo ni seguridad de hosting.

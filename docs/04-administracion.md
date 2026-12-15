@@ -324,3 +324,7 @@ Evidencia de esta intervención: suite de dominio final 85/85 PASS (63 iniciales
 ## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
 
 admin-oidc-db-lab.php: 82 aserciones PASS (admin y federación combinados, 49547890769). TOTP cifrado, bloqueo replay, sesión base, rol financiero, creación y CAS de precios, rechazo de solapamiento, revocación. Relojes TOTP congelados sólo en sesión SQL sintética. No certifica moderación, campañas completas, RBAC HTTP ni operación real.
+
+## Aceptación persistente — 2026-12-15
+
+El laboratorio publication-admin usa TOTP real y adaptadores PDO de admin, catálogo, precios, ofertas y moderación sobre 001 y borradores pertinentes 013–016 aislados. Comprueba CAS, solapamiento de campaña, switch de gratuidad, revocación de derecho con retirada, suspensión y reactivación sin republicación, auditoría e inventarios. CI 49562815650: lab de 214 aserciones (incluye Studio, HTTP y billing; no son 214 exclusivamente admin). No prueba credenciales administrativas de producción, grants de escritura mínimos por rol ni MFA externa.

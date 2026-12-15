@@ -457,3 +457,7 @@ Cinco laboratorios reales pasan: 001/identidad, ciclo de cuenta, organizador, fe
 ## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
 
 Ocho laboratorios SQL pasan (ver 42 y 70). Facturación, invitados y admin/OIDC básicos dejan de depender exclusivamente de dobles PDO. Priorizar regresión Chromium completa; continuar moderación/campañas, publicación y HTTP persistente, carreras reales, grants mínimos, restore; luego aceptación proveedor/hosting. Arte premium, idiomas, SEO/CMS y media mantienen gates independientes. No aprobar fases completas por laboratorios parciales.
+
+## Dependencias tras integración SQL — 2026-12-15
+
+Los recorridos de publicación/admin, HTTP de aplicación con DB y cinco carreras tienen evidencia positiva en 49562815650. Priorizar por dependencias: (1) permisos mínimos por subsistema y gates de schema/restore; (2) montaje HTTP real y pruebas concurrentes ampliadas; (3) integración sandbox de pago, OIDC y SMTP con credenciales autorizadas; (4) medios/editor, calidad artística y revisión comercial de 50 bases, localización y CMS/SEO; (5) Hostinger, observabilidad y gates de salida. Los trabajos independientes pueden avanzar antes de disponer de terceros. Mantener NO-GO.

@@ -366,3 +366,7 @@ SQL real amplía evidencia de separación tenant, canje, consentimiento, reembol
 ## Evidencia y corrección — 2026-12-15
 
 Validación del endurecimiento temporal: 49548274326/152555284235, 32 RSVP y 30 inbox PASS, con 8 nuevas regresiones de reloj/rollback; 8/8 SQL real PASS. Sin relajación de CSP ni tolerancia artística.
+
+## Evidencia de seguridad del laboratorio — 2026-12-15
+
+CI 49562815650 confirma publicación/admin y carreras de cinco operaciones críticas, además de 201 comprobaciones focalizadas. Se añade revalidación final de sesión/derecho/cotización/política en mutaciones de publicación y billing, conservando rollback y rechazo cerrado. La cuenta candidata de lectura pública limita columnas, no filas; no es autorización para exponer acceso SQL ni poner el servicio en producción. Reportar hallazgos sin datos, tokens o secretos. Ver docs/03 y docs/70.

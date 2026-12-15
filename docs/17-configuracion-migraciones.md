@@ -248,3 +248,7 @@ El runner `scripts/published-timing-db-lab.php` fija 005–008/018/027, comprueb
 ## Borrador 028 — consentimiento de invitación
 
 Dependencias: identidad, evento y concesiones invitado (009) con publicación/derechos vigentes; para entrega conjunta 024 y 026. PK workspace/event/recipient, referencia a cuenta y evento, CAS INT acotado, campos digest/verificación/política/expiración nulos en retirada. No se almacena el código de invitación. No agregar a migraciones activas sin aceptación SQL, aislamiento, límites, conservación y estrategia de rollback. [90](90-consentimiento-destinatario.md).
+
+## Pruebas de schema aislado — 2026-12-15
+
+CI 49562815650 ejecuta nueve esquemas desechables con migración activa 001; publicación/admin valida blobs de borradores 002/005–009/013–016 antes de su DDL aislado. No cambia ledger ni promueve borradores. El launcher crea cuenta de lectura pública por columna únicamente en el contenedor efímero después de poblar fixtures; no ejecutar DDL de grants comercial a partir de este ejemplo. Separación de cuentas migradora/servicios y restore siguen pendientes.

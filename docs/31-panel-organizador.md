@@ -323,3 +323,7 @@ CI 49462508319 aprobó organizer-db-lab y remember-db-lab (139 aserciones del ú
 ## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
 
 Aceptación SQL invitados: 158 aserciones (49547890769). RSVP con CAS/cupo, buzón idempotente, deseos moderados, visibilidad agenda y wishlist, consentimiento e historial correo. RSVP y buzón de invitados vuelven a consultar reloj SQL inmediatamente antes de retornar datos protegidos o confirmar la transacción; límite mínimo entre derecho, concesión y sesión. Si vence, rollback incluso después de escrituras de RSVP/outbox o mensaje/recibo/outbox; si retrocede reloj, error cerrado. Ocho casos adicionales con PDO guionado; job SQL incluye ambas suites focalizadas. El recorrido SQL normal de invitados pasa en b5dd1b3; no prueba simultaneidad real durante expiración.
+
+## Carreras SQL — 2026-12-15
+
+En el lab guest, dos procesos con conexiones independientes compiten por el mismo código, versión RSVP y request de buzón: exactamente un canje, un UPDATED frente a CONFLICT, un SUBMITTED frente a ALREADY_SUBMITTED. Comprueba filas y outbox, no envía correo. 166 aserciones totales de guest en 49562815650 (ocho nuevas respecto de 158). No implica carga masiva ni entrega SMTP.

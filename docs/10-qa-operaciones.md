@@ -494,3 +494,7 @@ Run 49546556781 / 152549256882 (eced8c7): 124/124 PHP, 42/43 Studio, 41/42 QA. S
 ## Revalidación del smoke — 2026-12-15
 
 Run 49549004616: smoke no iniciado por apt 403 en repositorio Microsoft del runner. 89932a5 usa librerías de sistema del Ubuntu hospedado y descarga sólo Chromium en smoke; no desactiva firmas ni comprobaciones. Run 49549269990, job 152558773728, Chromium 143: PASS de los 50 pilotos distintos, 100 previews, edición (HEX con Enter), reordenamiento/duplicado/eliminación, undo/redo, restricciones imagen, JSON, aislamiento y viewport 320 px. Las 43 suites Studio disponen de evidencia positiva combinando 42/43 del run 49546556781 y smoke de la revisión corregida. No equivale a un run integral 43/43 sobre la misma revisión. Job SQL del run 49549269990 también PASS. Regresión completa de la última revisión pendiente al cierre.
+
+## Evidencia CI integrada — 2026-12-15
+
+49549269990/152558773495: 42/42 QA, 43/43 Studio, 124/124 PHP. 49562815650/152606882786: nueve labs SQL y 201 checks focalizados; smoke 152606882798 PASS, full-regression de esa revisión pendiente. 49562170534 y 49562407687 fallaron en carrera de cupón; 2790b3e pasa manteniendo aserciones y locks, con READ COMMITTED local a checkout. Los procesos separados usan handshake/lock y espera acotada; no registrar tokens ni diagnóstico InnoDB con datos de usuarios. La generación Studio se completa antes de stdin PHP, evitando error de tubería secundario. Ejercicio de lector a5e8005 en CI pendiente.

@@ -330,3 +330,7 @@ MercadoPagoCurl verifica que la extensión cURL esté cargada antes de inicializ
 ## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
 
 billing-db-lab.php: 121 aserciones SQL PASS en 49547890769. Cupones reserva/liberación, dedupe, monto/config, preferencia local, conciliación y reembolso, derechos gratuitos, lease webhook y aislamiento. Observaciones sintéticas; no cargos ni consulta MP. Pendientes API real sandbox, contracargos extremo a extremo, carreras, grants mínimos, permisos y HTTP persistente.
+
+## Concurrencia y autorización final — 2026-12-15
+
+Checkout abre transacciones READ COMMITTED (sólo la transacción, no modifica el aislamiento global); conserva bloqueo explícito de entidad, propietario/sesión, precio y cupón, selector de campaña y constraints únicas. Evita rangos vacíos innecesariamente bloqueados. Al crear confirma nuevamente dueño, reloj, vencimiento de cotización y campaña; replay/cancelación verifican dueño antes de retornar/confirmar. Despacho comprueba dueño y plazo antes de confirmar PENDING; grant comprueba dueño, reloj, quote y política antes de confirmar FREE_GRANTED, revirtiendo contadores y auditoría al vencer. Fallo previo de carrera no diagnosticado inequívocamente como deadlock. CI 49562815650: checkout 52, despacho 40, gratuito 26; lab publication-admin 214 incluye cupón y último cupo global en dos tenants, un ganador exacto. Billing 121 PASS. Sin proveedor real ni aceptación comercial.

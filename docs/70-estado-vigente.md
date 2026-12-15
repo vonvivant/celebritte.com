@@ -2,6 +2,16 @@
 
 **2026-12-15 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
+## Intervención vigente — publicación, administración, carreras SQL y autorización final
+
+- CI 49549269990, job 152558773495, código 89932a5: 42/42 QA, 43/43 Studio, 124/124 PHP. Cierra la regresión previa de presentación en esa revisión. Smoke y SQL del mismo run aprobados.
+- CI 49562815650, job 152606882786, código 2790b3e: 9/9 laboratorios SQL; ciclo identidad 31, Remember 139, billing 121, invitados 166, admin/OIDC 82, publicación/admin 214 (753 aserciones cuantificadas; tres labs adicionales sin contador). Smoke aprobado; integral de esa revisión aún no confirmado. 201 checks focalizados (32 RSVP, 30 buzón, 21 publicación, 52 checkout, 40 despacho, 26 grant gratuito); 17 adicionales de esta intervención.
+- Publicación/admin: DDL borrador 002/005–009/013–016 sólo en esquema desechable, proyecto de fábrica Studio real, revisiones, restauración, CAS, permisos públicos/privados, moderación, revocación, suspensión/reactivación, precios/cupones, solapamiento y switch de gratuidad. Veinte aserciones adicionales recorren montaje HTTP real de aplicación/PDO, CSRF, canje, cookies, caché, QR y arte con metadatos HTTP sintéticos; no es un servidor TLS real.
+- Cinco carreras con pares de procesos PHP/PDO independientes: canje, RSVP, buzón, cupón y último cupo global de campaña. Los dos primeros runs de la nueva carrera de cupón fallaron sin identificar excepción concreta. READ COMMITTED sólo para transacciones de checkout, conservando locks de evento/identidad/orden/precio/cupón/campaña y unicidad, permitió el resultado correcto. Diagnóstico de delta de deadlocks agregado; no afirmar que el fallo anterior fuera inequívocamente un deadlock. No hay reintentos ciegos.
+- Publicación, creación/replay/cancelación de orden, despacho y grant: nuevas barreras de autorización final; comprobación de plazo donde corresponde, rollback atómico si vence y rechazo de reloj regresivo. No habilitar proveedor ni publicar comercialmente.
+- a5e8005 añade ejercicio separado con usuario de lectura por columnas, diez tablas necesarias, sin permisos de escritura, contraseña, sesión, cotización, borrador o grant invitado. La cuenta puede leer revisiones por SQL directo; el filtrado por puntero y política es responsabilidad de aplicación, no seguridad a nivel de fila. Resultado CI pendiente al registrar esta entrada.
+- Inventario inicial: diez ramas, 578 archivos y 93 Markdown; main y ramas históricas sin cambios, protección no confirmada (API informa false). 61 DT abiertas, 50 pilotos/150 variantes, 0 aprobaciones artísticas comerciales. Faltan permisos de otros subsistemas, restore, hosting/proveedores, HTTP real sobre TLS y QA de carga y concurrencia ampliada. No se agotó revisión semántica ni desarrollo ejecutable.
+
 ## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
 
 Run 49547890769, job 152553925416: PHP 8.5.13, MariaDB 11.4.14 desechable, 8/8 laboratorios PASS. Nuevos: billing 121, invitados 158 y admin/OIDC 82 aserciones (361 nuevas); identidad ciclo 31 y Remember 139 reejecutadas. No SMTP, llamadas de proveedor ni datos reales.
