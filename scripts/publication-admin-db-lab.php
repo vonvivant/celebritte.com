@@ -10,7 +10,9 @@ if ($argc!==4 || ($argv[1]??'')!=='--disposable') {
 use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab,MigrationPlan,PdoSchemaTopology,PdoSchemaColumns,PdoSchemaIntegrity,PdoSchemaSecurity};
 use Celebritte\Admin\{AdminSeedVault,AdminTotp,AdminThrottle,PdoAdminAccess,PdoAdminProvisioner,PdoAdminPrices,PdoAdminOffers,AdminCoupon,AdminFreeCampaign,PdoAdminModeration};
 use Celebritte\Identity\{Credentials,PdoPasswordSessionStore};
-use Celebritte\Security\FileRateLimitStore;
+use Celebritte\Security\{FileRateLimitStore,SessionTransport,GuestThrottle,OrganizerThrottle};
+use Celebritte\Infrastructure\PublicationLabBootstrap;
+use Celebritte\Http\{PublicationLabEntry,GuestEventResponse};
 use Celebritte\Billing\{PriceVersion,PdoBillingCheckout,PdoFreePublication,PdoFreeCampaignSelector};
 use Celebritte\Studio\{StudioProjectValidator,PdoStudioDraftStore};
 use Celebritte\Publication\{PdoEventPublication,PdoPublishedEventReader,PdoGuestAccess,PdoPublicSitemap,Visibility};
@@ -62,7 +64,7 @@ try {
     $now=(int)$db->query('SELECT UNIX_TIMESTAMP()')->fetchColumn();
     foreach([$db,$second] as $conn)expect($conn->exec('SET timestamp='.(string)$now)!==false);
     $accounts=[];foreach(['admin','a','b'] as $name){
-        [$u,$w,$e]=array_map(static fn()=>random_bytes(16),range(1,3));$digest=random_bytes(32);$pass=bin2hex(random_bytes(24));
+        [$u,$w,$e]=array_map(static fn()=>random_bytes(16),range(1,3));$bearer=Credentials::issueToken();$digest=Credentials::tokenDigest($bearer);$pass=bin2hex(random_bytes(24));
         writeRow($db,"INSERT INTO users(id,email_key,password_hash,email_verified_at,state,locale,created_at) VALUES(?,?,?,UTC_TIMESTAMP(6),'ACTIVE','es',UTC_TIMESTAMP(6))",[$u,'lab-'.bin2hex($u).'@example.invalid',Credentials::hashPassword($pass)]);
         writeRow($db,'INSERT INTO sessions(token_digest,user_id,created_at,expires_at) VALUES(?,?,UTC_TIMESTAMP(6),UTC_TIMESTAMP(6)+INTERVAL 1 HOUR)',[$digest,$u]);
         if($name!=='admin'){
@@ -71,7 +73,7 @@ try {
             writeRow($db,'INSERT INTO profiles(user_id,workspace_id,slug,public_opt_in,created_at) VALUES(?,?,?,1,UTC_TIMESTAMP(6))',[$u,$w,'lab-owner-'.$name]);
             writeRow($db,"INSERT INTO events(id,workspace_id,owner_user_id,slug,title,lifecycle,visibility,created_at) VALUES(?,?,?,'lab-event','Synthetic event','DRAFT','PRIVATE',UTC_TIMESTAMP(6))",[$e,$w,$u]);
         }
-        $accounts[$name]=['id'=>bin2hex($u),'w'=>bin2hex($w),'e'=>bin2hex($e),'d'=>$digest,'pass'=>$pass,'slug'=>'lab-owner-'.$name];
+        $accounts[$name]=['id'=>bin2hex($u),'w'=>bin2hex($w),'e'=>bin2hex($e),'d'=>$digest,'bearer'=>$bearer,'pass'=>$pass,'slug'=>'lab-owner-'.$name];
     }
     $a=$accounts['a'];$b=$accounts['b'];$operator=$accounts['admin'];$d=$operator['d'];$key=static fn()=>bin2hex(random_bytes(16));
     $stage='admin';$quotaDir=dirname($argv[2]).'/publication-lab-quota-'.bin2hex(random_bytes(12));
@@ -141,15 +143,57 @@ try {
     expect($public['project']['title']==='Synthetic original'&&$public['metadata']->indexable===false&&$public['revisionId']===$r);
     expect($publish->publish($a['d'],$a['w'],$a['e'],$r,1,2,Visibility::Public,true)['result']==='UNCHANGED');
     expect(!str_contains((new PdoPublicSitemap($second,'lab','sandbox',true,$validator))->render(),'lab-event'));
+    $stage='http-public';
+    // Exercise the actual mounting boundary, quota store, CSRF and PDO backend together.
+    // Synthetic server metadata is not evidence of a deployed TLS listener.
+    $transport=new SessionTransport(random_bytes(32));$store=new FileRateLimitStore($quotaDir);
+    $gq=new GuestThrottle($store,random_bytes(32));$oq=new OrganizerThrottle($store,random_bytes(32));
+    $factory=fn()=>PublicationLabBootstrap::assemble($second,$validator,$transport,$gq,$oq,'lab');
+    $http=static function(string $path,string $method='GET',string $cookie='',string $body='',array $headers=[])use($factory,$now):GuestEventResponse{
+        $server=array_replace(['HTTPS'=>'on','HTTP_HOST'=>'celebritte.com','REQUEST_URI'=>$path,'REQUEST_METHOD'=>$method,'REMOTE_ADDR'=>'192.0.2.1','HTTP_COOKIE'=>$cookie,'CONTENT_LENGTH'=>(string)strlen($body)],$method==='POST'?['HTTP_ORIGIN'=>'https://celebritte.com','HTTP_SEC_FETCH_SITE'=>'same-origin','CONTENT_TYPE'=>'application/json']:[],$headers);
+        $input=fopen('php://temp','w+b');if(!is_resource($input))throw new RuntimeException('Fixture stream unavailable');
+        try{if(fwrite($input,$body)!==strlen($body)||!rewind($input))throw new RuntimeException('Fixture write unavailable');return PublicationLabEntry::dispatch(true,$server,$input,$now,$factory);}finally{fclose($input);}
+    };
+    $ownerA=SessionTransport::SESSION.'='.$a['bearer'];$ownerB=SessionTransport::SESSION.'='.$b['bearer'];
+    $ownerPath='/owner-publication-lab/'.$a['w'].'/'.$a['e'];
+    $guestPath='/guest-event-lab/'.$a['w'].'/'.$a['e'];$publicPath='/public-event-lab/'.$a['slug'].'/lab-event';
+    $decode=static fn(GuestEventResponse $response)=>json_decode($response->body(),true,32,JSON_THROW_ON_ERROR);
+    $post=static fn(string $path,string $cookie,array $fields,string $csrf)=>$http($path,'POST',$cookie,json_encode($fields,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES),['HTTP_X_CELEBRITTE_CSRF'=>$csrf]);
+    expect($http($ownerPath.'/draft')->status===403&&$http($ownerPath.'/draft','GET',$ownerB)->status===404);
+    $ownerRead=$http($ownerPath.'/draft','GET',$ownerA);expect($ownerRead->status===200&&$decode($ownerRead)['project']['title']==='Synthetic original'&&in_array(['Cache-Control','no-store'],$ownerRead->headers(),true));
+    $publicationCsrf=$decode($ownerRead)['publicationCsrf'];
+    $publicPage=$http($publicPath);expect($publicPage->status===200&&str_contains($publicPage->body(),'Synthetic original')&&in_array(['X-Robots-Tag','noindex, nofollow'],$publicPage->headers(),true));
+    $qr=$http($publicPath.'/qr.png');expect($qr->status===200&&str_starts_with($qr->body(),"\x89PNG\r\n\x1a\n"));
+    expect($http($publicPath.'/card/artwork-square')->status===200);
     $stage='revision';
     $project->title='Synthetic private draft';$json2=json_encode($project,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
     $next=$draft->save($a['d'],$a['w'],$a['e'],1,$json2);expect($next['result']==='SAVED');
     expect($draft2->save($a['d'],$a['w'],$a['e'],1,$json)['result']==='CONFLICT');
     expect($reader->readPublicBySlug($a['slug'],'lab-event')['project']['title']==='Synthetic original');
     expect($publish->publish($a['d'],$a['w'],$a['e'],$r,1,2,Visibility::Private)['result']==='CONFLICT');
-    expect($publish->publish($a['d'],$a['w'],$a['e'],$next['revisionId'],2,2,Visibility::Private)['result']==='PUBLISHED');
+    $changeVisibility=['revisionId'=>$next['revisionId'],'draftVersion'=>'2','policyVersion'=>'2','visibility'=>'PRIVATE','indexOptIn'=>false];
+    expect($post($ownerPath.'/publish',$ownerA,$changeVisibility,$decode($ownerRead)['csrf'])->status===403);
+    expect($post($ownerPath.'/publish',$ownerB,$changeVisibility,$publicationCsrf)->status===403);
+    $res=$post($ownerPath.'/publish',$ownerA,$changeVisibility,$publicationCsrf);
+    expect($res->status===200&&$decode($res)['result']==='PUBLISHED');
+    expect($http($publicPath)->status===404&&$http($publicPath.'/qr.png')->status===404);
+    expect($http($guestPath)->status===404&&$http($guestPath.'/card/artwork-square')->status===404);
     expect($reader->readPublicBySlug($a['slug'],'lab-event')===null&&$reader->read($a['w'],$a['e'])===null);
-    $g=$guest->issue($a['d'],$a['w'],$a['e'],null,1800);expect(is_array($g));$gs=$guest->redeem($a['w'],$a['e'],$g['token']);expect(is_array($gs));
+    $stage='http-private';
+    $grants=$http($ownerPath.'/grants','GET',$ownerA);expect($grants->status===200);
+    $issue=$post($ownerPath.'/issue',$ownerA,['invitationId'=>null,'ttl'=>1800],$decode($grants)['csrf']);expect($issue->status===200);
+    $g=$decode($issue);$code='token='.$g['token'];
+    expect($http($guestPath.'/redeem','GET','','',[])->status===405);
+    expect($http($guestPath.'/redeem','POST','',$code,['CONTENT_TYPE'=>'application/x-www-form-urlencoded','HTTP_ORIGIN'=>'https://other.invalid'])->status===403);
+    $redeemed=$http($guestPath.'/redeem','POST','',$code,['CONTENT_TYPE'=>'application/x-www-form-urlencoded']);expect($redeemed->status===204&&$redeemed->body()==='');
+    $cookies=array_values(array_filter($redeemed->headers(),fn($h)=>$h[0]==='Set-Cookie'));expect(count($cookies)===1);
+    $cookie=$cookies[0][1];expect(str_contains($cookie,'Secure; HttpOnly; SameSite=Strict')&&str_contains($cookie,'Path=/'));
+    $guestCookie=explode(';',$cookie,2)[0];$gs=['session'=>explode('=',$guestCookie,2)[1]];
+    expect($http($guestPath.'/redeem','POST','',$code,['CONTENT_TYPE'=>'application/x-www-form-urlencoded'])->status===404);
+    $private=$http($guestPath,'GET',$guestCookie);expect($private->status===200&&$decode($private)['project']['title']==='Synthetic private draft'&&$decode($private)['privateArtwork']===true&&in_array(['Cache-Control','no-store'],$private->headers(),true));
+    expect($http($guestPath.'/card/artwork-square','GET',$guestCookie)->status===200);
+    expect($http('/guest-event-lab/'.$b['w'].'/'.$b['e'],'GET',$guestCookie)->status===404);
+    expect($http($ownerPath.'/draft','GET',$guestCookie)->status===403);
     expect($reader->read($a['w'],$a['e'],$gs['session'])['project']['title']==='Synthetic private draft');
     expect($reader->read($b['w'],$b['e'],$gs['session'])===null);
     expect($draft2->restore($a['d'],$a['w'],$a['e'],2,$r)['result']==='SAVED');
@@ -157,6 +201,7 @@ try {
     $history=$draft2->history($a['d'],$a['w'],$a['e']);expect($history['version']==='3'&&count($history['revisions'])===2);
     expect($publish->publish($a['d'],$a['w'],$a['e'],$r,3,3,Visibility::Private)['result']==='PUBLISHED');
     expect($reader->read($a['w'],$a['e'],$gs['session'])===null);
+    expect($http($guestPath,'GET',$guestCookie)->status===404);
     $stage='moderation';
     $g=$guest->issue($a['d'],$a['w'],$a['e'],null,1800);$gs=$guest->redeem($a['w'],$a['e'],$g['token']);expect(is_array($gs));
     expect($mod->revokeFree($admin,$d,$b['w'],$b['e'],$oa['id'],'Synthetic cross scope')['result']==='NOT_FOUND');
