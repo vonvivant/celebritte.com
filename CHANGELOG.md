@@ -882,3 +882,10 @@ FileRateLimitStore espera hasta 1 s monotónico en lugar de 100 ms nominales par
 - Cuota 9/9 no-op y 9/9 contención local PHP 8.4.24. Runner PHP y Studio agregan fallos independientes.
 - Fecha principal: folds separados, carga UTC a civil y validación de límites UTC; 38/38 Intl V8, 8 nuevos.
 - Job disposable-mariadb ejecuta tres laboratorios independientes en contenedor loopback sin secretos de producción; primera aprobación pendiente. No cambia renderer generado ni migraciones activas. NO-GO.
+
+## SQL real y reparación Remember — 2026-12-15
+
+- PHP 8.5.13/MariaDB 11.4.14: 5/5 laboratorios desechables PASS, ciclo de identidad 31 y Remember 139 aserciones; sin SMTP. Imagen fijada por digest observado.
+- Reparación canónica de regla absoluta antigua fuera de rango UTC, proyección privada/CAS y bloqueo de materialización/entrega sin afectar reglas válidas; 17+10 checks focalizados locales y SQL real aprobado.
+- Regresiones anteriores: 124 suites PHP, 150 variantes artísticas, 300 combinaciones Studio, panel móvil, privacidad y fecha principal PASS en run cancelado antes de terminar. Concurrencia de jobs separada.
+- Inventario de rutas y marcadores literal con prueba local y paso CI PASS. Sin cambio de migraciones productivas, NO-GO.

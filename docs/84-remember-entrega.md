@@ -42,3 +42,9 @@ Pendientes: SQL y grants mínimos, 018–023 y 001 aceptados, concurrencia/lock,
 ## Incremento — baja y supresión de destinatario
 
 024 obligatorio en los CLI, filtro de bloqueo y cutoff de ocurrencias anteriores al cambio, consulta de supresión después del resolver. 025 y modo --send-authorized-with-unsubscribe-lab agregan enlace de baja explícitamente; el tick conserva límites y cuotas compartidos. Historial sigue mostrando SUPPRESSED sin prometer envío. [85](85-correo-supresion-baja.md).
+
+## Evidencia SQL y reglas antiguas
+
+Una regla absoluta canónica anterior a la validación UTC puede permanecer editable/archivable aunque su recurrencia resuelva fuera de 2000–2100. RememberRule::decodeForRepair valida campos, bytes, canonicalización y toda la recurrencia civil; no devuelve instantes ni autoriza entrega. Alta, actualización y planificación usan validación estricta; la excepción tipada RememberUtcRangeException separa ese caso del almacenamiento corrupto. Materialización cuenta la regla como bloqueada y continúa con las demás; resolución de entrega devuelve null sólo si se confirma el payload canónico recuperable. Otros errores conservan rechazo cerrado. CAS, límites, consentimiento y autorización no se relajan. 17 checks del planificador y 10 checks focalizados de regla aprobados en PHP 8.4.24, fuente exacta cotejada; 139 aserciones del lab SQL 49462508319 incluyen recuperación y supresión.
+
+El lab 139 comprueba enqueue idempotente, lease/generación, resolución del destinatario sintético, rechazo de fence anterior, supresión global y expiración de lease con estado AMBIGUOUS; se simulan resultados de cola, no handoff SMTP ni recepción. Sweep de cursor real probado. 022/023/024 sólo aplicados en esquema desechable, no migraciones comerciales. Ver [42](42-laboratorio-mariadb.md).

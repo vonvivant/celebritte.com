@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-15. Desarrollo parcial. Producción NO-GO.**
 
+## SQL real y recuperación de reglas Remember — 2026-12-15
+
+Cinco laboratorios MariaDB reales aprobados en CI, incluidos ciclo de cuenta y Remember. Las cuatro regresiones anteriores pasan en sus pruebas específicas de PHP/Chromium; una ejecución fue cancelada antes de concluir el recorrido Studio. Reglas antiguas fuera de límite UTC ahora se pueden corregir o archivar sin permitir entrega. Inventario automático de rutas Git y marcadores literales, con pruebas y ejecución en CI. [Estado vigente](docs/70-estado-vigente.md) y [laboratorio SQL](docs/42-laboratorio-mariadb.md). Producción NO-GO.
+
 ## QA, persistencia y conversión de fecha — 2026-12-15
 
 Run 49459471308: 37/41 pasos aprobados; los paneles privados y el archivado Chromium pasan. Cuatro fallos identificados (cuota concurrente, ancho móvil de publicación, texto visual de tarjetas en dos suites). Se ajustan CSS, paridad de texto de DOM, persistencia de cuota sin escrituras redundantes y recolección de procesos de prueba. Fecha principal: elección de fold por extremo, conversión bidireccional y límites UTC. Nuevo job de MariaDB desechable ejecuta identidad, organizador y fecha publicada de forma independiente de UI; no hay aceptación SQL confirmada todavía. [Estado vigente](docs/70-estado-vigente.md).

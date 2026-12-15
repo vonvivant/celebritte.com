@@ -53,3 +53,9 @@ No cambia el esquema ni la identidad de ocurrencia; no se aplicaron los borrador
 ## UI de fecha principal
 
 Cargar fecha UTC recupera valores civiles y fold de cada extremo; conversión permite elecciones independientes, comprueba año UTC y orden real antes de cambiar campos. No modifica persistencia, revisión ni ancla hasta Guardar; limpiar requiere confirmación y CAS. Ver [81](81-horario-local-cronograma.md). 38 comprobaciones de conversor en V8 aprobadas, prueba DOM y SQL pendientes.
+
+## Recuperación de reglas absolutas anteriores al límite UTC
+
+Una regla absoluta canónica anterior a la validación UTC puede permanecer editable/archivable aunque su recurrencia resuelva fuera de 2000–2100. RememberRule::decodeForRepair valida campos, bytes, canonicalización y toda la recurrencia civil; no devuelve instantes ni autoriza entrega. Alta, actualización y planificación usan validación estricta; la excepción tipada RememberUtcRangeException separa ese caso del almacenamiento corrupto. Materialización cuenta la regla como bloqueada y continúa con las demás; resolución de entrega devuelve null sólo si se confirma el payload canónico recuperable. Otros errores conservan rechazo cerrado. CAS, límites, consentimiento y autorización no se relajan. 17 checks del planificador y 10 checks focalizados de regla aprobados en PHP 8.4.24, fuente exacta cotejada; 139 aserciones del lab SQL 49462508319 incluyen recuperación y supresión.
+
+El propietario puede editar con una regla válida o eliminar mediante tombstone y CAS. No se modifica una revisión anterior, no se reusa ordinal, no hay DDL nueva. La proyección sólo incluye campos privados ya autorizados. El lab verifica que una regla anterior bloqueada no impida materializar tres reglas vigentes ni recorrer el evento. No habilitar envío.

@@ -23,3 +23,7 @@ La previsualización sigue siendo de sólo lectura y no autoriza entrega. anchor
 ## Límites del ledger UTC
 
 El planificador valida tanto el año civil como el año UTC resuelto (2000–2100, inclusive), antes de aplicar horas silenciosas. Un cruce fuera del rango se rechaza; no se desplaza ni se materializa. Las reglas absolutas antiguas fuera del rango deben corregirse o archivarse antes del barrido; las relativas con ancla fuera de rango se bloquean según el contrato del materializador.
+
+## Rango UTC y reparación
+
+La excepción tipada distingue un instante fuera de 2000–2100 de una regla malformada. Preview y creación conservan validación estricta; la comprobación de compatibilidad sólo valida recurrencia anterior sin retornar instantes. No habilita nuevas reglas fuera de rango ni SMTP. 17 checks locales de límites, incluido el caso de que la recurrencia contenga también un año civil inválido. [83](83-remember-persistencia.md).

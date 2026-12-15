@@ -3,13 +3,13 @@
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 
-Estado 0.30.0, 2026-12-08: orquestador preparado y barreras probadas sin motor; ejecución real pendiente. No desplegar.
+Estado vigente 0.62.0, 2026-12-15: cinco laboratorios reales aprobados en GitHub-hosted CI. No desplegar. Los registros 0.30–0.62 anteriores son históricos; ver evidencia al final.
 
 ## Condiciones obligatorias
 
 Este comando es MUTANTE: crea tablas y filas sintéticas. Nunca ejecutarlo en producción, hosting con datos reales ni servidor compartido con producción. Usar un servidor MariaDB aislado y descartable, sin tráfico ni DDL/DML concurrente, autorizado por el operador, con PHP y PDO MySQL, Argon2id, configuración privada y visibilidad completa de metadatos. El operador debe verificar independientemente aislamiento, identidad del servidor, cuentas, versión y procedencia de código. El nombre de base y flag son barreras contra errores, no prueba de aislamiento.
 
-Crear previamente un esquema completamente vacío con nombre celebritte_lab_ seguido de exactamente 16 dígitos hexadecimales minúsculos. No usar el ejemplo como nombre real sin verificar. Preparar configuración de migración privada para ese esquema exclusivamente, sin privilegios sobre otros esquemas. DatabaseConfig exige host local, archivo fuera de ambas raíces y permisos privados; no enviar secretos por argumentos o logs. No automatizar CREATE DATABASE, CREATE USER, GRANT, DROP o limpieza. El operador debe aprovisionar las cuentas de forma separada y comprobar su alcance antes de ejecutar.
+Crear previamente un esquema completamente vacío con nombre celebritte_lab_ seguido de exactamente 16 dígitos hexadecimales minúsculos. No usar el ejemplo como nombre real sin verificar. Preparar configuración de migración privada para ese esquema exclusivamente, sin privilegios sobre otros esquemas. DatabaseConfig exige host local, archivo fuera de ambas raíces y permisos privados; no enviar secretos por argumentos o logs. No automatizar CREATE DATABASE, CREATE USER, GRANT, DROP o limpieza contra un servidor externo o compartido. Excepción aislada: el launcher CI crea esquemas únicamente dentro de su propio contenedor desechable; no se conecta a hosting. El operador debe aprovisionar las cuentas de forma separada y comprobar su alcance antes de ejecutar.
 
 ## Fase prepare
 
@@ -168,3 +168,9 @@ El ejercicio incluye 004: creación, actualización, CAS, cambio de moneda recha
 
 
 El ejercicio desechable incluye alta de segundo evento, slug duplicado, listado A/B, edición CAS y archivo sin borrado, con dos conexiones secuenciales. No se altera 001 ni se ejecutó el motor. [77](77-eventos-propios.md).
+
+## Evidencia vigente y ampliación del laboratorio
+
+CI 49462508319 (3f5b5d8), job 152262800750: PHP 8.5.13 y MariaDB 11.4.14; cinco laboratorios reales aprobados en esquemas sintéticos independientes. Identidad básica, ciclo de cuenta (31 aserciones), organizador, fecha publicada y Remember (139 aserciones, sin SMTP). La imagen se fija al digest sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476 observado en la primera ejecución positiva 49460898895. 001 se aplica sólo en esquemas desechables; los borradores siguen fuera del ledger productivo. No acredita hosting, grants completos, proveedores, restauración ni lanzamiento.
+
+scripts/identity-lifecycle-db-lab.php ejecuta el registro real en 001, comprueba alta de cuatro filas, rollback por email y slug duplicados, verificación con reemisión/caducidad/consumo único, dos sesiones A y una B, recuperación con tokens caducados/revocados, cambio de contraseña y revocación exclusiva A, rechazo de snapshot de hash obsoleto. Dos conexiones secuenciales; no entrega de email ni prueba de concurrencia simultánea. scripts/remember-db-lab.php verifica hashes de borradores 002/005–008/018–024 antes de DDL, usa fixtures con timestamps ajustados exclusivamente en DB desechable, dos tenants, reglas, consentimiento, materialización idempotente, legacy, sweep, enqueue/claim/fence, supresión y cuarentena. Sin SMTP; resultados uncertain/suppressed son simulados explícitamente. 31 y 139 aserciones respectivamente. No se promueven borradores ni se cambia 001.

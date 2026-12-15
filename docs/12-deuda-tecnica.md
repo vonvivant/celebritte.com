@@ -919,3 +919,7 @@ DT-017/044: CI 49457866826 confirmó suite PHP 8.5.13, 91 cuotas y 9 contención
 ## Regresiones y motor SQL CI
 
 DT-017/044: 37/41 pasos de CI anterior, cuatro fallos documentados; corrección de contención/I/O y recolección de procesos de prueba, 9/9 + 9/9 locales. DT-006/010/014/041: CSS móvil y pruebas de paridad de texto tipográfico corregidas, falta CI/aceptación visual. DT-011/059: fecha principal con folds independientes, roundtrip y rango UTC, 38/38 V8; falta DOM/SQL. DT-002/004/023/027–030/057: nuevo job real MariaDB desechable para migración 001, identidad, organizador y calendario publicado; sin evidencia de aprobación aún. Restan migraciones completas, grants de producción, concurrencia real, aislamiento y restore. Mantener 61 IDs abiertos; no confundir job preparado con validación ejecutada.
+
+## Evidencia SQL y compatibilidad de reglas
+
+DT-002/023/027–030: cinco laboratorios reales PHP 8.5.13/MariaDB 11.4.14 PASS; no sustituye Hostinger ni el despliegue. DT-031/033/037/039: 31 aserciones reales registro/verificación/reset y revocación con dos conexiones, pendiente entrega y HTTP persistente. DT-011/057–059: 139 aserciones Remember real y recuperación canónica de regla absoluta antigua, 17+10 checks locales, sin SMTP; pendientes concurrencia ampliada, cron y transporte. DT-017/044: 124/124 PHP, cuota y las tres pruebas UI anteriormente fallidas pasan en run 49460898895; cancelado antes del cierre global. Inventario automatizado por paths y marcadores, sin revisión semántica exhaustiva. Mantener 61 IDs abiertos.
