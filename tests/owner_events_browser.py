@@ -53,7 +53,9 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Archivar borrador').click()
     page.get_by_role('button',name='Confirmar archivo').click()
     page.get_by_text('Borrador archivado.',exact=True).wait_for()
-    assert page.get_by_text('Archivado',exact=True).is_visible()
+    # Scope the status to the rendered event, not the filter option with the same label.
+    assert page.locator('#events .event').get_by_text('Archivado',exact=True).is_visible()
+    assert page.evaluate("rows[0].lifecycle")=='ARCHIVED'
     assert page.get_by_role('button',name='Guardar borrador').count()==0
     page.get_by_role('button',name='Recuperar borrador').click()
     page.get_by_role('button',name='Confirmar recuperación').click()
