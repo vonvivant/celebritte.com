@@ -14,12 +14,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: celebritte-lab-qa
-  # Keep evidence from a started immutable revision even while the next one is being prepared.
-  cancel-in-progress: false
 jobs:
   full-regression:
+    # Keep started runs; SQL can advance independently of long browser suites.
+    concurrency:
+      group: celebritte-lab-browser
+      cancel-in-progress: false
     # No deployment, secrets, production database or provider credentials.
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -33,6 +33,10 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Inspect tracked source inventory
+        run: |
+          python3 tests/source_inventory.py
+          python3 scripts/source-inventory.py --list-files
       - name: Install PHP 8.5
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
         with:
@@ -60,6 +64,9 @@ jobs:
           bash scripts/test-all.sh
 
   disposable-mariadb:
+    concurrency:
+      group: celebritte-lab-sql
+      cancel-in-progress: false
     # Independent from browser failures, no external credentials, no deployment.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
