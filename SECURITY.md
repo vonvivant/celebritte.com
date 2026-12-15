@@ -346,3 +346,7 @@ Cuotas de archivo: espera monotónica acotada de 1 s por lock exclusivo; ningún
 ## Ciclo de historial de paneles privados
 
 Mis eventos y Organizador se alinean con publicación, billing, admin y vista invitada: pagehide invalida la época de I/O, retira CSRF y contenido privado; pageshow persistido revalida mediante GET. Las respuestas atrasadas y sus handlers no rehidratan una vista posterior ni liberan su busy. No se considera esta barrera una autorización, borrado de memoria del navegador ni cancelación garantizada de POST; no reemplaza no-store, revocación, CAS ni revalidación del servidor. Pruebas con eventos sintéticos preparadas; falta aceptación real de historial/navegadores.
+
+## Cuota no-op y SQL CI aislado
+
+La omisión de escritura exige igualdad estricta del estado completo tras cargar bajo lock, no sólo una denegación. Cualquier reloj avanzado o carga parcial se persiste. No cambia el fail-closed ni se añade reintento HTTP. La reejecución exclusiva de timeout previo a carga pertenece al fixture sintético. CI SQL usa contenedor efímero loopback y credenciales aleatorias privadas, exige runner GitHub-hosted y flag explícito, no acepta destino remoto ni datos productivos. Sus resultados no sustituyen grants/ACL/restore de hosting.
