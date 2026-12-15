@@ -84,4 +84,45 @@ with tempfile.TemporaryDirectory() as directory:
     r = invoke(canonical + projects_json, '--write')
     check(r.returncode == 0 and target.read_text(encoding='utf-8') == canonical, 'Explicit regeneration failed')
 
-print(f'{count} QA guard checks passed (synthetic manifest factory)')
+
+# Exercise the real orchestration in an isolated directory with harmless synthetic executables.
+# A failing independent suite must not hide a later failure, nor turn the final status green.
+with tempfile.TemporaryDirectory() as directory:
+    lab=Path(directory)
+    for sub in ('scripts','tests','bin'):
+        (lab/sub).mkdir()
+    shutil.copyfile(root/'scripts/test-all.sh',lab/'scripts/test-all.sh')
+    stub='''#!/bin/sh
+printf '%s\n' "$1" >> "$QA_TRACE"
+case ",$QA_FAIL," in *,"$1",*) exit 7;; esac
+exit 0
+'''
+    for relative in ('scripts/php-strict.sh','scripts/test.sh','scripts/test-studio.sh','tests/identity_router_http.sh'):
+        file=lab/relative
+        # The PHP adapter receives a script path; other bash suites need their own stable label.
+        file.write_text(stub if relative.endswith('php-strict.sh') else stub.replace('"$1"', '"'+relative+'"'),encoding='utf-8')
+        file.chmod(0o700)
+    for name in ('python3','node'):
+        file=lab/'bin'/name
+        # The genuine optimization gate still runs, not a fake success.
+        prefix='#!/bin/sh\nif [ "$1" = "-c" ]; then exec "$QA_REAL_PYTHON" "$@"; fi\n'
+        file.write_text(prefix+stub.split('\n',1)[1],encoding='utf-8')
+        file.chmod(0o700)
+    trace=lab/'trace'
+    def exercise(failures):
+        trace.write_text('',encoding='utf-8')
+        env=dict(os.environ,PATH=str(lab/'bin')+os.pathsep+os.environ['PATH'],QA_TRACE=str(trace),
+                 QA_FAIL=','.join(failures),QA_REAL_PYTHON=sys.executable,PYTHONOPTIMIZE='0')
+        r=run(['bash',str(lab/'scripts/test-all.sh')],env)
+        return r,trace.read_text(encoding='utf-8').splitlines()
+    r,seen=exercise([])
+    check(r.returncode==0 and 'Local PHP and Studio regressions completed' in r.stdout and 'scripts/test-studio.sh' in seen,'Healthy runner rejected')
+    r,seen=exercise(['tests/owner_events_browser.py','tests/guest_rsvp_ui.py'])
+    check(r.returncode==1 and 'FAILED: owner_events_browser.py (exit 7)' in r.stderr and 'FAILED: guest_rsvp_ui.py (exit 7)' in r.stderr,'Multiple failures not reported')
+    check('scripts/test-studio.sh' in seen and 'Local PHP and Studio regressions completed' not in r.stdout,'Independent suites skipped or false acceptance')
+    r,seen=exercise(['scripts/preflight.php'])
+    check(r.returncode==7 and 'scripts/test.sh' not in seen and 'scripts/test-studio.sh' not in seen,'Failed prerequisite was bypassed')
+    r,seen=exercise(['scripts/studio-manifest.py'])
+    check(r.returncode==1 and 'FAILED: studio-server-parity (exit 7)' in r.stderr and 'scripts/test-studio.sh' in seen,'Pipeline failure masked')
+
+print(f'{count} QA guard checks passed (synthetic manifest and orchestration fixtures)')
