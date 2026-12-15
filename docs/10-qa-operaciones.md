@@ -448,3 +448,11 @@ Evidencia focalizada: 949 comprobaciones de transporte CSRF PHP 8.4.24, 34 de en
 ## Contención del lock de cuotas
 
 Dos ejecuciones CI con PHP 8.5 (49378711249 y 49457512784) llegaron a `tests/rate_limit.php`, assertion 62, y fallaron. La excepción del hijo antes se descartaba; no se afirma causa exacta a partir de esos logs. Se reprodujo localmente el agotamiento del lock de 100 ms con otro proceso reteniéndolo 300 ms. Se amplió el presupuesto a 1 s; nueva regresión 9/9 y lint aprobados en PHP 8.4.24, con FileRateLimitStore y FixedWindow cotejados y declaración RateLimitStore aislada. Runner incorpora prueba obligatoria con pcntl; CI de la corrección y carga real pendientes.
+
+## CI 8.5 y ejecución de suites independientes — 2026-12-15
+
+Run 49457866826, e059ae4: PHP 8.5.13 CLI; preflight 0 faltantes; 335 lint correctos. Runner PHP terminó, incluida cuota 91 (8/8 concurrentes), contención 9 y límites UTC 13. Skip explícito de ausencia del driver (PDO MySQL instalado). QR 124 y paridad de 50 proyectos sin foto aprobados; HTTP loopback sintético y navegador del organizador llegaron a aprobación. El run global falló después: selector Archivado del smoke owner resolvía dos elementos. Se corrigió el ámbito del locator y se añadió comprobación del lifecycle.
+
+test-all.sh conserva optimización Python, QA guards, gate PHP y preflight como requisitos duros. Después ejecuta las 41 suites/pasos de nivel superior, registra etiqueta y exit code, continúa tras errores independientes y termina exit 1 si alguno falla. No sustituye la aceptación de pasos internos de test.sh/test-studio.sh ni vuelve verde un renderer con deriva. Cinco checks sintéticos de orquestación aprobados localmente con runner blob 0e09956da892ce32167531b89c4b44441f36ef8f: éxito, dos fallos, continuación sin mensaje de éxito, preflight fallido y pipefail. Test de ciclo privado Chromium añadido al runner, no afirmar PASS hasta disponer del log.
+
+MariaDB, TLS/FPM, restauración y proveedores reales siguen separados.
