@@ -76,7 +76,9 @@ run_lab() {
       bash scripts/php-strict.sh scripts/organizer-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
       ;;
     publication-admin)
-      python3 scripts/studio-manifest.py --projects | bash scripts/php-strict.sh scripts/publication-admin-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
+      (umask 077; python3 scripts/studio-manifest.py --projects > "$work/projects.json") || return $?
+      bash scripts/php-strict.sh scripts/publication-admin-db-lab.php --disposable "$work/$kind.json" "$root/public" < "$work/projects.json" || code=$?
+      rm -f -- "$work/projects.json"
       ;;
     admin-oidc)
       bash scripts/php-strict.sh scripts/admin-oidc-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?

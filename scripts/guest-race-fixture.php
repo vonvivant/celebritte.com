@@ -9,6 +9,8 @@ function raceGuest(PDO $db,string $config,string $webRoot,array $left,array $rig
 {
     if($db->inTransaction())throw new LogicException('Invalid race fixture');
     $parent=(int)$db->query('SELECT CONNECTION_ID()')->fetchColumn();$children=[];$results=[];
+    $deadlocks=static fn():int=>(int)$db->query("SHOW GLOBAL STATUS LIKE 'Innodb_deadlocks'")->fetchColumn(1);
+    $before=$deadlocks();
     $read=static function($pipe):string{
         $line=fgets($pipe,128);
         if(!is_string($line)||!str_ends_with($line,"\n")||stream_get_meta_data($pipe)['timed_out'])throw new RuntimeException('Worker response unavailable');
@@ -41,6 +43,10 @@ function raceGuest(PDO $db,string $config,string $webRoot,array $left,array $rig
             if($exit!==0)throw new RuntimeException('Worker exit not confirmed');
         }unset($child);
         sort($results,SORT_STRING);return $results;
+    }catch(Throwable $failure){
+        // Numeric counters only; never print InnoDB deadlock traces, SQL, or credentials.
+        fwrite(STDERR,'Race failed; InnoDB deadlock delta: '.max(0,$deadlocks()-$before)."\n");
+        throw $failure;
     }finally{
         if($db->inTransaction())$db->rollBack();
         foreach($children as $child){

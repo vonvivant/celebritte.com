@@ -28,15 +28,19 @@ final class PdoBillingCheckout
         [$w,$e,$request,$price]=array_map(hex2bin(...),[$workspace,$event,$requestKey,$priceId]);$coupon=$couponId===null?null:hex2bin($couponId);
         if ($this->pdo->inTransaction()) throw new \LogicException('Independent checkout transaction required');
         try {
-            if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || !$this->pdo->beginTransaction()) throw new \RuntimeException('Checkout transaction unavailable');
+            // Only this transaction uses READ COMMITTED. The locked event serializes its orders,
+            // while explicit price/coupon/campaign locks and unique request keys protect shared resources.
+            // Avoid next-key locks on missing order ranges of unrelated tenants under REPEATABLE READ.
+            if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || $this->pdo->exec('SET TRANSACTION ISOLATION LEVEL READ COMMITTED')===false || !$this->pdo->beginTransaction()) throw new \RuntimeException('Checkout transaction unavailable');
             // Lock current account, session, membership and event before any order/coupon mutation.
-            $owner=$this->q("SELECT u.id FROM events e JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=e.owner_user_id JOIN users u ON u.id=m.user_id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED') AND m.role='OWNER' AND m.state='ACTIVE' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) FOR UPDATE",[$w,$e,$digest])->fetchColumn();
+            $owner=$this->owner($digest,$w,$e,false);
             if ($owner===false) return $this->finish(['result'=>'DENIED']);
             if (!is_string($owner) || strlen($owner)!==16) throw new \RuntimeException('Invalid owner snapshot');
             $prior=$this->q('SELECT LOWER(HEX(id)) AS id,request_hash,quote_json,quote_hash,state FROM billing_orders WHERE workspace_id=? AND event_id=? AND owner_user_id=? AND request_key=? FOR UPDATE',[$w,$e,$owner,$request])->fetch(\PDO::FETCH_ASSOC);
             if ($prior!==false) {
                 if (!is_string($prior['request_hash']) || !hash_equals($prior['request_hash'],$fingerprint)) return $this->finish(['result'=>'CONFLICT']);
-                return $this->finish($this->existing($prior,$workspace,$event));
+                $out=$this->existing($prior,$workspace,$event);
+                return $this->finishAuthorized($digest,$w,$e,$owner,false,$out);
             }
             // A distinct request key must not create a second open order. Expiry alone is not proof of no remote charge.
             if ($this->q("SELECT id FROM billing_orders WHERE workspace_id=? AND event_id=? AND state IN ('DRAFT_ORDER','PENDING','REVIEW') LIMIT 1 FOR UPDATE",[$w,$e])->fetchColumn()!==false) return $this->finish(['result'=>'OPEN_ORDER']);
@@ -63,9 +67,11 @@ final class PdoBillingCheckout
             if ($terms!==null && $terms->expiresAt<=$now) return $this->finish(['result'=>'COUPON_UNAVAILABLE']);
             try {$quote=PriceQuote::calculate($workspace,$event,$v,$selection,$now,$terms,$this->allowFree&&self::number($p['free_allowed'])===1)->snapshot;}
             catch (\InvalidArgumentException) {return $this->finish(['result'=>'INVALID_QUOTE']);}
+            $campaignUntil=null;
             if($quote['totalMinor']===0&&$this->freeCampaigns!==null){
                 $campaign=$this->freeCampaigns->select($price,$w,$now);
                 if($campaign['result']!=='OK'||$campaign['now']>=$quote['expiresAt'])return $this->finish(['result'=>'FREE_UNAVAILABLE']);
+                $campaignUntil=$campaign['rule']['valid_until'];
             }
             $json=json_encode($quote,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES);if (strlen($json)>16384) throw new \RuntimeException('Quote exceeds budget');
             if ($coupon!==null) {
@@ -75,6 +81,13 @@ final class PdoBillingCheckout
             $id=random_bytes(16);
             $insert=$this->q("INSERT INTO billing_orders (id,workspace_id,event_id,owner_user_id,request_key,request_hash,price_version_id,coupon_id,merchant,environment,currency,total_minor,quote_json,quote_hash,state,created_at,quote_expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'DRAFT_ORDER',?,?)",[$id,$w,$e,$owner,$request,$fingerprint,$price,$coupon,$this->merchant,$this->environment,$this->currency,$quote['totalMinor'],$json,hash('sha256',$json,true),$now,$quote['expiresAt']]);
             if ($insert->rowCount()!==1) throw new \RuntimeException('Order insert unconfirmed');
+            $fresh=$this->owner($digest,$w,$e,false);
+            $final=self::number($this->pdo->query('SELECT UNIX_TIMESTAMP()')->fetchColumn());
+            if($final<$now||$final>253402300799)throw new \RuntimeException('Invalid final checkout clock');
+            if($fresh!==false&&$fresh!==$owner)throw new \RuntimeException('Owner changed inside transaction');
+            if($fresh===false)return $this->abort('DENIED');
+            if($final>=$quote['expiresAt'])return $this->abort('QUOTE_EXPIRED');
+            if($campaignUntil!==null&&$final>=$campaignUntil)return $this->abort('FREE_UNAVAILABLE');
             return $this->finish(['result'=>'CREATED','id'=>bin2hex($id),'state'=>'DRAFT_ORDER','quote'=>$quote]);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
@@ -92,7 +105,7 @@ final class PdoBillingCheckout
         try {
             if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || !$this->pdo->beginTransaction()) throw new \RuntimeException('Checkout transaction unavailable');
             // Allow cancellation of archived private events as well: an abandoned order must not trap a coupon.
-            $owner=$this->q("SELECT u.id FROM events e JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=e.owner_user_id JOIN users u ON u.id=m.user_id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=? AND m.role='OWNER' AND m.state='ACTIVE' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) FOR UPDATE",[$w,$e,$digest])->fetchColumn();
+            $owner=$this->owner($digest,$w,$e,true);
             if ($owner===false) return $this->finish(['result'=>'DENIED']);
             if (!is_string($owner) || strlen($owner)!==16) throw new \RuntimeException('Invalid owner snapshot');
             $row=$this->q('SELECT state,price_version_id,coupon_id FROM billing_orders WHERE workspace_id=? AND event_id=? AND owner_user_id=? AND id=? AND merchant=? AND environment=? AND currency=? FOR UPDATE',[$w,$e,$owner,$id,$this->merchant,$this->environment,$this->currency])->fetch(\PDO::FETCH_ASSOC);
@@ -106,13 +119,33 @@ final class PdoBillingCheckout
                 $released=$this->q('UPDATE billing_coupons SET used_slots=used_slots-1 WHERE price_version_id=? AND id=? AND used_slots>0',[$row['price_version_id'],$row['coupon_id']]);
                 if ($released->rowCount()!==1) throw new \RuntimeException('Coupon release unconfirmed');
             }
-            return $this->finish(['result'=>'CANCELLED']);
+            return $this->finishAuthorized($digest,$w,$e,$owner,true,['result'=>'CANCELLED']);
         } catch (\Throwable) {
             try {if ($this->pdo->inTransaction()) $this->pdo->rollBack();} catch (\Throwable) {}
             throw new \RuntimeException('Checkout not confirmed; reload before retry');
         }
     }
 
+    private function owner(#[\SensitiveParameter] string $digest,string $w,string $e,bool $cancel):string|false
+    {
+        $lifecycle=$cancel?"":" AND e.lifecycle IN ('DRAFT','PUBLISHED','UNPUBLISHED')";
+        $owner=$this->q("SELECT u.id FROM events e JOIN memberships m ON m.workspace_id=e.workspace_id AND m.user_id=e.owner_user_id JOIN users u ON u.id=m.user_id JOIN sessions s ON s.user_id=u.id WHERE e.workspace_id=? AND e.id=? AND s.token_digest=?".$lifecycle." AND m.role='OWNER' AND m.state='ACTIVE' AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) FOR UPDATE",[$w,$e,$digest])->fetchColumn();
+        if($owner!==false&&(!is_string($owner)||strlen($owner)!==16))throw new \RuntimeException('Invalid owner snapshot');
+        return $owner;
+    }
+    /** Recheck the session after the dependent locks; a failed fence undoes the order and coupon together. */
+    private function finishAuthorized(#[\SensitiveParameter] string $digest,string $w,string $e,string $owner,bool $cancel,array $out):array
+    {
+        $fresh=$this->owner($digest,$w,$e,$cancel);
+        if($fresh===false)return $this->abort('DENIED');
+        if($fresh!==$owner)throw new \RuntimeException('Owner changed inside transaction');
+        return $this->finish($out);
+    }
+    private function abort(string $result):array
+    {
+        if(!$this->pdo->rollBack())throw new \RuntimeException('Checkout rollback unconfirmed');
+        return ['result'=>$result];
+    }
     private function existing(array $row,string $workspace,string $event): array
     {
         PriceQuote::identifier($row['id']);$json=$row['quote_json'];

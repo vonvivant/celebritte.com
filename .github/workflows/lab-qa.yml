@@ -120,5 +120,6 @@ jobs:
           bash scripts/php-strict.sh tests/guest_rsvp.php
           bash scripts/php-strict.sh tests/guest_inbox_store.php
           bash scripts/php-strict.sh tests/event_publication.php
+          bash scripts/php-strict.sh tests/billing_checkout.php
           bash scripts/php-strict.sh tests/billing_dispatch.php
           bash scripts/php-strict.sh tests/free_publication.php
