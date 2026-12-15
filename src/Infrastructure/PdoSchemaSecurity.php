@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Infrastructure;
 
-/** Read-only checks on two separately provisioned, dedicated MariaDB connections. */
+/** Read-only checks on dedicated MariaDB connections. */
 final class PdoSchemaSecurity
 {
     private static function ready(\PDO $pdo): void
@@ -43,11 +43,16 @@ final class PdoSchemaSecurity
 
     public static function publicationReader(\PDO $pdo):void
     {
+        self::columnRole($pdo,'public');
+    }
+
+    public static function columnRole(\PDO $pdo,string $service):void
+    {
         try{
             self::ready($pdo);
             $row=$pdo->query('SELECT DATABASE() AS db,CURRENT_USER() AS account,CURRENT_ROLE() AS active_role')->fetch(\PDO::FETCH_ASSOC);
             if(!is_array($row)||!is_string($row['db']??null)||!is_string($row['account']??null)||!array_key_exists('active_role',$row))throw new \RuntimeException('Reader metadata unavailable');
-            SchemaSecurity::publicationReaderGrants($row['db'],$row['account'],$row['active_role'],$pdo->query('SHOW GRANTS')->fetchAll(\PDO::FETCH_COLUMN));
-        }catch(\Throwable){throw new \RuntimeException('Publication reader grant audit not confirmed');}
+            SchemaSecurity::columnGrants($service,$row['db'],$row['account'],$row['active_role'],$pdo->query('SHOW GRANTS')->fetchAll(\PDO::FETCH_COLUMN));
+        }catch(\Throwable){throw new \RuntimeException('Column grant audit not confirmed');}
     }
 }

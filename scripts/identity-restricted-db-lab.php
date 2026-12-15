@@ -5,7 +5,7 @@ declare(strict_types=1);
 if(PHP_SAPI!=='cli'){http_response_code(404);exit(1);}
 ini_set('display_errors','0');ini_set('log_errors','0');ini_set('zend.exception_ignore_args','1');
 if($argc!==7||$argv[1]!=='--disposable'){fwrite(STDERR,"Usage: identity-restricted-db-lab.php --disposable FIXTURE SIGNUP VERIFY RESET WEB_ROOT\n");exit(2);}
-use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab};
+use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab,PdoSchemaSecurity};
 use Celebritte\Identity\{Registration,PdoRegistrationStore,EmailVerification,PdoEmailVerificationStore,PasswordReset,PdoPasswordResetStore,Credentials,PasswordSession,PdoPasswordSessionStore};
 $n=0;$stage='load';$db=null;$lock=null;$held=false;$ok=false;
 function expect(bool $ok):void{global $n;if(!$ok)throw new RuntimeException('Identity role assertion failed');++$n;}
@@ -14,7 +14,7 @@ function denied(PDO $pdo,string $sql):void{
     throw new RuntimeException('Unexpected SQL grant');
 }
 try{
-    $root=dirname(__DIR__);require_once $root.'/src/identity-runtime.php';require_once $root.'/src/Infrastructure/MariaDbLab.php';
+    $root=dirname(__DIR__);require_once $root.'/src/identity-runtime.php';foreach(['MariaDbLab','SchemaSecurity','PdoSchemaSecurity'] as $class)require_once $root.'/src/Infrastructure/'.$class.'.php';
     foreach(['ProfileSlug','PdoRegistrationStore','EmailVerification','PdoEmailVerificationStore','PasswordReset','PdoPasswordResetStore'] as $class)require_once $root.'/src/Identity/'.$class.'.php';
     $cfg=DatabaseConfig::load($argv[2],$argv[6],$root);$signup=DatabaseConfig::load($argv[3],$argv[6],$root);$verify=DatabaseConfig::load($argv[4],$argv[6],$root);
     $resetCfg=DatabaseConfig::load($argv[5],$argv[6],$root);
@@ -29,6 +29,11 @@ try{
     expect(count(array_unique($principals))===4&&str_contains((string)$db->query('SELECT VERSION()')->fetchColumn(),'MariaDB'));
     $lock='cele:'.substr(hash('sha256',$cfg->database),0,58);$stmt=$db->prepare('SELECT GET_LOCK(?,0)');expect($stmt->execute([$lock])&&(int)$stmt->fetchColumn()===1);$held=true;
     expect((int)$db->query('SELECT COUNT(*) FROM users')->fetchColumn()===2);
+    $stage='exact-grants';
+    foreach(['signup'=>$insert,'verify'=>$check,'reset'=>$resetDb] as $role=>$connection){
+        PdoSchemaSecurity::columnRole($connection,$role);expect(true);
+        $rejected=false;try{PdoSchemaSecurity::columnRole($db,$role);}catch(RuntimeException){$rejected=true;}expect($rejected);
+    }
     $stage='signup';
     $reg=new Registration(new PdoRegistrationStore($insert));$email='restricted-'.bin2hex(random_bytes(8)).'@example.invalid';
     $password=bin2hex(random_bytes(24));$new=bin2hex(random_bytes(24));

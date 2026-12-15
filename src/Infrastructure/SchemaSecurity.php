@@ -53,44 +53,82 @@ final class SchemaSecurity
         if ($actual!==$expected) { throw new \RuntimeException('Login account grants differ'); }
     }
 
-    /** Exact column-level contract for the anonymous lab renderer without published timing.
-     * This is not row-level security. No role, wildcard, table-wide grant, writes or delegation.
-     */
+    /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles. */
+    private const COLUMN_ROLES=[
+        'public'=>[
+            'profiles'=>['SELECT'=>['user_id','workspace_id','slug']],
+            'users'=>['SELECT'=>['id','state','email_verified_at','locale']],
+            'events'=>['SELECT'=>['workspace_id','id','owner_user_id','slug','lifecycle','visibility','index_opt_in','policy_version']],
+            'memberships'=>['SELECT'=>['workspace_id','user_id','role','state']],
+            'event_publications'=>['SELECT'=>['workspace_id','event_id','revision_id']],
+            'event_revisions'=>['SELECT'=>['workspace_id','event_id','id','schema_version','payload_json','payload_hash']],
+            'billing_entitlements'=>['SELECT'=>['workspace_id','event_id','order_id','expires_at','revoked_at','granted_at']],
+            'billing_orders'=>['SELECT'=>['id','workspace_id','event_id','merchant','environment','state','total_minor','owner_user_id']],
+            'billing_payment_bindings'=>['SELECT'=>['order_id','merchant','environment','observed_status','refunded_minor']],
+            'billing_free_grants'=>['SELECT'=>['order_id','workspace_id','event_id','owner_user_id']],
+        ],
+        'signup'=>[
+            'users'=>['INSERT'=>['id','email_key','password_hash','locale','created_at']],
+            'workspaces'=>['INSERT'=>['id','created_at']],
+            'memberships'=>['INSERT'=>['workspace_id','user_id','role','state','created_at']],
+            'profiles'=>['INSERT'=>['user_id','workspace_id','slug','created_at']],
+        ],
+        'verify'=>[
+            'users'=>['SELECT'=>['id','state','email_verified_at'],'UPDATE'=>['email_verified_at']],
+            'identity_tokens'=>['SELECT'=>['token_digest','user_id','purpose','consumed_at','revoked_at','expires_at'],'INSERT'=>['token_digest','user_id','purpose','created_at','expires_at'],'UPDATE'=>['consumed_at','revoked_at']],
+        ],
+        'reset'=>[
+            'users'=>['SELECT'=>['id','state','email_verified_at','password_hash'],'UPDATE'=>['password_hash']],
+            'identity_tokens'=>['SELECT'=>['token_digest','user_id','purpose','consumed_at','revoked_at','expires_at'],'INSERT'=>['token_digest','user_id','purpose','created_at','expires_at'],'UPDATE'=>['consumed_at','revoked_at']],
+            'sessions'=>['SELECT'=>['user_id','revoked_at'],'UPDATE'=>['revoked_at']],
+        ],
+        'organizer_mail'=>[
+            'organizer_outbox'=>['SELECT'=>['dedupe_key','workspace_id','event_id','occurrence_id','recipient_id','kind','locale','state','attempts','lease_generation','lease_until','available_at','created_at'],'UPDATE'=>['state','attempts','lease_generation','lease_until','available_at']],
+            'events'=>['SELECT'=>['id','workspace_id','owner_user_id','lifecycle']],
+            'users'=>['SELECT'=>['id','email_key','email_verified_at','state']],
+            'memberships'=>['SELECT'=>['workspace_id','user_id','role','state']],
+            'organizer_notification_consent'=>['SELECT'=>['workspace_id','event_id','recipient_id','email_digest','verified_at','enabled','enabled_at','version']],
+            'organizer_mail_suppression'=>['SELECT'=>['email_digest','reason','blocked','version','changed_at']],
+        ],
+    ];
+
     public static function publicationReaderGrants(string $database,string $account,mixed $role,#[\SensitiveParameter] array $grants):void
     {
-        if(!preg_match('/\A[A-Za-z0-9_]{1,64}\z/D',$database)||!preg_match('/\A([A-Za-z0-9_]{1,80})@(localhost|127\.0\.0\.1)\z/D',$account,$m)||$role!==null||!array_is_list($grants)||count($grants)!==11)throw new \RuntimeException('Reader grant contract differs');
-        $expected=[
-            'profiles'=>['user_id','workspace_id','slug'],
-            'users'=>['id','state','email_verified_at','locale'],
-            'events'=>['workspace_id','id','owner_user_id','slug','lifecycle','visibility','index_opt_in','policy_version'],
-            'memberships'=>['workspace_id','user_id','role','state'],
-            'event_publications'=>['workspace_id','event_id','revision_id'],
-            'event_revisions'=>['workspace_id','event_id','id','schema_version','payload_json','payload_hash'],
-            'billing_entitlements'=>['workspace_id','event_id','order_id','expires_at','revoked_at','granted_at'],
-            'billing_orders'=>['id','workspace_id','event_id','merchant','environment','state','total_minor','owner_user_id'],
-            'billing_payment_bindings'=>['order_id','merchant','environment','observed_status','refunded_minor'],
-            'billing_free_grants'=>['order_id','workspace_id','event_id','owner_user_id'],
-        ];
+        self::columnGrants('public',$database,$account,$role,$grants);
+    }
+
+    /** Strict parser for MariaDB's column-list syntax; unknown representations fail closed. */
+    public static function columnGrants(string $service,string $database,string $account,mixed $role,#[\SensitiveParameter] array $grants):void
+    {
+        $expected=self::COLUMN_ROLES[$service]??null;
+        if($expected===null||!preg_match('/\A[A-Za-z0-9_]{1,64}\z/D',$database)||!preg_match('/\A([A-Za-z0-9_]{1,80})@(localhost|127\.0\.0\.1)\z/D',$account,$m)||$role!==null||!array_is_list($grants)||count($grants)!==count($expected)+1)throw new \RuntimeException('Column grant contract differs');
         $suffix=' TO '.chr(96).$m[1].chr(96).'@'.chr(96).$m[2].chr(96);
         $base='GRANT USAGE ON *.*'.$suffix;$usage=false;$actual=[];
         foreach($grants as $grant){
-            if(!is_string($grant)||strlen($grant)>2048||preg_match('/[\x00-\x1f\x7f]/',$grant))throw new \RuntimeException('Unexpected reader metadata');
+            if(!is_string($grant)||strlen($grant)>4096||preg_match('/[\x00-\x1f\x7f]/',$grant))throw new \RuntimeException('Unexpected grant metadata');
             if($grant===$base||preg_match('/\A'.preg_quote($base,'/')." IDENTIFIED BY PASSWORD '\\*[0-9A-F]{40}'\z/D",$grant)){
                 if($usage)throw new \RuntimeException('Duplicate usage');$usage=true;continue;
             }
-            if(!str_ends_with($grant,$suffix))throw new \RuntimeException('Unexpected reader principal');
+            if(!str_ends_with($grant,$suffix))throw new \RuntimeException('Unexpected principal');
             $body=substr($grant,0,-strlen($suffix));
-            $pattern='/\AGRANT SELECT \(([^()]+)\) ON '.preg_quote(chr(96).$database.chr(96).'.','/').'\x60([a-z_]+)\x60\z/D';
-            if(!preg_match($pattern,$body,$p)||!isset($expected[$p[2]])||isset($actual[$p[2]]))throw new \RuntimeException('Unexpected reader scope');
-            $cols=[];
-            foreach(explode(', ',$p[1]) as $col){
-                if(!preg_match('/\A(?:\x60([a-z_]+)\x60|([a-z_]+))\z/D',$col,$v))throw new \RuntimeException('Unexpected reader column');
-                $cols[]=$v[1]!==''?$v[1]:$v[2];
+            if(!preg_match('/\AGRANT (.+) ON '.preg_quote(chr(96).$database.chr(96).'.','/').'\x60([a-z_]+)\x60\z/D',$body,$p)||!isset($expected[$p[2]])||isset($actual[$p[2]]))throw new \RuntimeException('Unexpected grant scope');
+            $privileges=[];
+            // Split only at closing parentheses; commas within a column list are not privilege separators.
+            $parts=explode('), ',$p[1]);
+            foreach($parts as $i=>$part){
+                if($i<count($parts)-1)$part.=')';
+                if(!preg_match('/\A(SELECT|INSERT|UPDATE) \(([^()]+)\)\z/D',$part,$v)||isset($privileges[$v[1]]))throw new \RuntimeException('Unexpected column privilege');
+                $cols=[];
+                foreach(explode(', ',$v[2]) as $column){
+                    if(!preg_match('/\A(?:\x60([a-z_]+)\x60|([a-z_]+))\z/D',$column,$c))throw new \RuntimeException('Unexpected column name');
+                    $cols[]=$c[1]!==''?$c[1]:$c[2];
+                }
+                sort($cols,SORT_STRING);$privileges[$v[1]]=$cols;
             }
-            sort($cols,SORT_STRING);$actual[$p[2]]=$cols;
+            ksort($privileges,SORT_STRING);$actual[$p[2]]=$privileges;
         }
-        foreach($expected as &$cols)sort($cols,SORT_STRING);unset($cols);
+        foreach($expected as &$privileges){foreach($privileges as &$cols)sort($cols,SORT_STRING);unset($cols);ksort($privileges,SORT_STRING);}unset($privileges);
         ksort($expected,SORT_STRING);ksort($actual,SORT_STRING);
-        if(!$usage||$actual!==$expected)throw new \RuntimeException('Reader columns differ');
+        if(!$usage||$actual!==$expected)throw new \RuntimeException('Column grants differ');
     }
 }
