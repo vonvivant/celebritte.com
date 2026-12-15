@@ -124,6 +124,17 @@ try {
     expect($sessions->resolve($b['base'])===null&&$sessions->resolve($a['base'])===$a['id']);
     $linked=$federated->authenticate($microsoftId,'login',null,'es',null);
     expect($linked['result']==='AUTHENTICATED'&&$sessions->resolve(Credentials::tokenDigest($linked['token']))===$b['id']);
+    $stage='federated-expiry';
+    $unsafe=$config->connect();expect($unsafe->exec('SET autocommit=0')!==false);
+    expect(!(new PdoFederatedAccounts($unsafe))->permitsLink($a['base'],$a['pass']));$unsafe=null;
+    $expired=new OidcIdentity($google->issuer,'synthetic-expired','expired-'.bin2hex(random_bytes(8)).'@example.invalid',true,$now);
+    $before=(int)$db->query('SELECT COUNT(*) FROM users')->fetchColumn();
+    expect($federated->authenticate($expired,'signup','lab-expired','es',null)===['result'=>'DENIED']);
+    expect((int)$db->query('SELECT COUNT(*) FROM users')->fetchColumn()===$before);
+    $expiredLinked=new OidcIdentity($google->issuer,'synthetic-google-sub',null,false,$now);
+    $before=(int)$db->query('SELECT COUNT(*) FROM sessions')->fetchColumn();
+    expect($federated2->authenticate($expiredLinked,'login',null,'es',null)===['result'=>'DENIED']);
+    expect((int)$db->query('SELECT COUNT(*) FROM sessions')->fetchColumn()===$before);
     $stage='disable';
     expect($provision2->disable($a['id'],1,'Synthetic disable',1000)==='DISABLE');
     expect($prices2->list($admin,$a['base'])===null&&$prices2->availability($admin,$a['base'],$p->id,'2',true,false,'Synthetic revoked')['result']==='DENIED');

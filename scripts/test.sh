@@ -50,6 +50,7 @@ for suite in \
   tests/identity.php \
   tests/oidc_jwt.php \
   tests/oidc_flow.php \
+  tests/federated_account_fence.php \
   tests/admin_security.php \
   tests/admin_moderation.php \
   tests/admin_seed_quota.php \
