@@ -1,0 +1,73 @@
+<?php
+declare(strict_types=1);
+
+// Actual durable queue and reconciliation with two restricted SQL accounts; synthetic GET only.
+if(PHP_SAPI!=='cli'){http_response_code(404);exit(1);}
+ini_set('display_errors','0');ini_set('log_errors','0');ini_set('zend.exception_ignore_args','1');
+if($argc!==6||$argv[1]!=='--disposable'){fwrite(STDERR,"Usage: billing-worker-db-lab.php --disposable FIXTURE HOOK WORKER WEB_ROOT\n");exit(2);}
+use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab,PdoSchemaSecurity};
+use Celebritte\Billing\{PdoBillingCheckout,PdoBillingDispatch,PdoMercadoPagoInbox,PdoMercadoPagoReconcileTarget,MercadoPagoInboxWorker,MercadoPago,MercadoPagoTransport};
+$n=0;$stage='load';$db=null;$held=false;$lock=null;$ok=false;
+function expect(bool $ok):void{global $n;if(!$ok)throw new RuntimeException('Billing worker assertion failed');++$n;}
+function denied(PDO $pdo,string $sql):void{
+    try{$pdo->exec($sql);}catch(PDOException $e){expect(in_array((int)($e->errorInfo[1]??0),[1044,1142,1143],true));return;}
+    throw new RuntimeException('Unexpected SQL grant');
+}
+try{
+    $root=dirname(__DIR__);require_once $root.'/src/billing-runtime.php';
+    foreach(['MariaDbLab','SchemaSecurity','PdoSchemaSecurity'] as $class)require_once $root.'/src/Infrastructure/'.$class.'.php';
+    $cfg=DatabaseConfig::load($argv[2],$argv[5],$root);$h=DatabaseConfig::load($argv[3],$argv[5],$root);$w=DatabaseConfig::load($argv[4],$argv[5],$root);
+    MariaDbLab::target($cfg->database);
+    foreach([$h,$w] as $c)expect($c->host===$cfg->host&&$c->port===$cfg->port&&$c->database===$cfg->database);
+    $db=$cfg->connect();$hook=$h->connect();$worker=$w->connect();
+    $names=[];foreach([$db,$hook,$worker] as $p){expect($p->query('SELECT DATABASE()')->fetchColumn()===$cfg->database);$names[]=$p->query('SELECT CURRENT_USER()')->fetchColumn();}
+    expect(count(array_unique($names))===3);
+    $stage='grants';
+    PdoSchemaSecurity::columnRole($hook,'mp_webhook');PdoSchemaSecurity::columnRole($worker,'mp_reconcile');expect(true);
+    foreach([[$hook,'mp_reconcile'],[$worker,'mp_webhook'],[$db,'mp_reconcile']] as [$p,$role]){$rejected=false;try{PdoSchemaSecurity::columnRole($p,$role);}catch(RuntimeException){$rejected=true;}expect($rejected);}
+    $lock='cele:'.substr(hash('sha256',$cfg->database),0,58);$q=$db->prepare('SELECT GET_LOCK(?,0)');expect($q->execute([$lock])&&(int)$q->fetchColumn()===1);$held=true;
+    $stage='fixture';$merchant='123456789';$now=(int)$db->query('SELECT UNIX_TIMESTAMP()')->fetchColumn();
+    // Create a new independent event under an existing synthetic owner, not a previously open order.
+    $r=$db->query("SELECT e.workspace_id AS w,e.owner_user_id AS u,s.token_digest AS d FROM events e JOIN sessions s ON s.user_id=e.owner_user_id WHERE s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+    expect(is_array($r));$eid=random_bytes(16);
+    $q=$db->prepare("INSERT INTO events(id,workspace_id,owner_user_id,slug,title,created_at) VALUES(?,?,?,'lab-worker','Synthetic worker',UTC_TIMESTAMP(6))");expect($q->execute([$eid,$r['w'],$r['u']])&&$q->rowCount()===1);
+    $price=$db->query("SELECT LOWER(HEX(id)) FROM billing_price_versions WHERE plan_code='lab-paid'")->fetchColumn();expect(is_string($price));
+    $ws=bin2hex($r['w']);$event=bin2hex($eid);
+    $order=(new PdoBillingCheckout($db,$merchant,'sandbox','AR','ARS',true))->create($r['d'],$ws,$event,bin2hex(random_bytes(16)),$price,[]);
+    expect($order['result']==='CREATED');
+    expect((new PdoBillingDispatch($db,$merchant,'sandbox','AR','ARS'))->claim($r['d'],$ws,$event,$order['id'])['result']==='CLAIMED');
+    $pid='1000999';$receiver=new PdoMercadoPagoInbox($hook,$merchant,'sandbox');$queue=new PdoMercadoPagoInbox($worker,$merchant,'sandbox');
+    $transport=new class($order['id'],$order['quote']['totalMinor'],$now) implements MercadoPagoTransport{
+        public int $calls=0;public bool $fail=false;public string $status='approved';
+        public function __construct(private string $order,private int $amount,private int $now){}
+        public function request(string $method,string $path,?string $body=null):array{
+            if($method!=='GET'||$path!=='/v1/payments/1000999'||$body!==null)throw new LogicException('Unexpected provider operation');
+            ++$this->calls;if($this->fail)throw new RuntimeException('Synthetic timeout');
+            $refund=$this->status==='refunded';
+            return ['id'=>1000999,'collector_id'=>123456789,'external_reference'=>$this->order,'currency_id'=>'ARS','live_mode'=>false,'transaction_amount'=>$this->amount/100,'transaction_amount_refunded'=>$refund?$this->amount/100:0,'status'=>$this->status,'date_last_updated'=>gmdate('Y-m-d\TH:i:s\Z',$this->now+($refund?1:0))];
+        }
+    };
+    $service=new MercadoPagoInboxWorker($queue,new MercadoPago($transport,$merchant,'sandbox'),new PdoMercadoPagoReconcileTarget($worker,$merchant,'sandbox'));
+    $stage='grant';
+    expect($receiver->accept('worker-approve',$pid)&&$receiver->accept('worker-approve',$pid)&&!$receiver->accept('worker-approve','1000998'));
+    expect($service->once()==='GRANT_ONCE'&&$transport->calls===1);
+    expect($service->once()==='IDLE'&&$transport->calls===1);
+    $q=$db->prepare('SELECT granted_at,expires_at,revoked_at FROM billing_entitlements WHERE order_id=?');expect($q->execute([hex2bin($order['id'])]));$right=$q->fetch(PDO::FETCH_ASSOC);expect(is_array($right)&&$right['revoked_at']===null);
+    expect($receiver->accept('worker-replay',$pid)&&$service->once()==='REPLAY');
+    expect($q->execute([hex2bin($order['id'])])&&$q->fetch(PDO::FETCH_ASSOC)===$right);
+    $stage='retry-refund';
+    expect($receiver->accept('worker-refund',$pid));$transport->fail=true;expect($service->once()==='RETRY');
+    expect($service->once()==='IDLE');
+    $q=$db->prepare('UPDATE billing_provider_inbox SET available_at=UNIX_TIMESTAMP() WHERE receipt_key=?');expect($q->execute([hash('sha256','worker-refund',true)])&&$q->rowCount()===1);
+    $transport->fail=false;$transport->status='refunded';expect($service->once()==='REVOKE_REFUND');
+    $q=$db->prepare('SELECT revoked_at FROM billing_entitlements WHERE order_id=?');expect($q->execute([hex2bin($order['id'])])&&$q->fetchColumn()!==null);
+    expect($receiver->accept('worker-refund-replay',$pid)&&$service->once()==='REPLAY'&&$service->once()==='IDLE');
+    $q=$db->prepare('SELECT policy_version FROM events WHERE id=?');expect($q->execute([$eid])&&(int)$q->fetchColumn()===2);
+    $stage='denials';
+    foreach(['SELECT quote_json FROM billing_orders LIMIT 0','UPDATE billing_provider_inbox SET state=state WHERE 1=0','UPDATE billing_provider_inbox SET payment_id=payment_id WHERE 1=0','DELETE FROM billing_provider_inbox WHERE 1=0','SELECT * FROM users LIMIT 0'] as $sql)denied($hook,$sql);
+    foreach(['SELECT password_hash FROM users LIMIT 0','SELECT * FROM sessions LIMIT 0','UPDATE billing_orders SET total_minor=total_minor WHERE 1=0','UPDATE billing_entitlements SET expires_at=expires_at WHERE 1=0','DELETE FROM billing_payment_ledger WHERE 1=0','UPDATE billing_payment_ledger SET decision=decision WHERE 1=0','UPDATE billing_provider_inbox SET payment_id=payment_id WHERE 1=0','UPDATE events SET title=title WHERE 1=0'] as $sql)denied($worker,$sql);
+    expect(!$hook->inTransaction()&&!$worker->inTransaction());$ok=true;
+}catch(Throwable){fwrite(STDERR,"Billing worker lab not confirmed at ".$stage."; assertion ".($n+1)."; discard isolated schema\n");}
+finally{if($held&&$db instanceof PDO){try{$q=$db->prepare('SELECT RELEASE_LOCK(?)');if(!$q->execute([$lock])||(int)$q->fetchColumn()!==1)$ok=false;}catch(Throwable){$ok=false;}}}
+if(!$ok)exit(1);
+echo "BILLING_RESTRICTED_WORKER_DB_LAB_OK; $n assertions; synthetic provider GET only, no production approval\n";

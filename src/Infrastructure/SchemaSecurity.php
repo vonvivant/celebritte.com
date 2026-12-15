@@ -55,6 +55,17 @@ final class SchemaSecurity
 
     /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles. */
     private const COLUMN_ROLES=[
+        'mp_webhook'=>[
+            'billing_provider_inbox'=>['SELECT'=>['merchant','environment','receipt_key','payment_id'],'INSERT'=>['merchant','environment','receipt_key','payment_id','received_at','available_at'],'UPDATE'=>['receipt_key']],
+        ],
+        'mp_reconcile'=>[
+            'billing_provider_inbox'=>['SELECT'=>['merchant','environment','receipt_key','payment_id','state','attempts','available_at','lease_until','outcome'],'UPDATE'=>['state','attempts','available_at','lease_until','outcome']],
+            'events'=>['SELECT'=>['workspace_id','id','lifecycle','index_opt_in','policy_version'],'UPDATE'=>['lifecycle','index_opt_in','policy_version']],
+            'billing_orders'=>['SELECT'=>['id','workspace_id','event_id','merchant','environment','currency','state','price_version_id','coupon_id','total_minor','quote_json','quote_hash','created_at','quote_expires_at'],'UPDATE'=>['state']],
+            'billing_payment_bindings'=>['SELECT'=>['order_id','merchant','environment','payment_id','observed_at','observed_status','refunded_minor'],'INSERT'=>['order_id','merchant','environment','payment_id','observed_at','observed_status','refunded_minor'],'UPDATE'=>['observed_at','observed_status','refunded_minor']],
+            'billing_payment_ledger'=>['SELECT'=>['order_id','observation_hash','payment_id','observed_at','decision'],'INSERT'=>['order_id','observation_hash','payment_id','observed_at','observed_status','total_minor','refunded_minor','decision','received_at']],
+            'billing_entitlements'=>['SELECT'=>['order_id','workspace_id','event_id','granted_at','expires_at','revoked_at'],'INSERT'=>['order_id','workspace_id','event_id','granted_at','expires_at','revoked_at'],'UPDATE'=>['revoked_at']],
+        ],
         'public'=>[
             'profiles'=>['SELECT'=>['user_id','workspace_id','slug']],
             'users'=>['SELECT'=>['id','state','email_verified_at','locale']],

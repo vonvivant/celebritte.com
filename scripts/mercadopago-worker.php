@@ -7,7 +7,7 @@ ini_set('display_errors','0');ini_set('log_errors','0');ini_set('zend.exception_
 if($argc!==5||!in_array($argv[1]??'',['--check-config','--reconcile-sandbox'],true)){
     fwrite(STDERR,"Usage: mercadopago-worker.php --check-config|--reconcile-sandbox DB_CONFIG PRIVATE_DIRECTORY WEB_ROOT\n");exit(2);
 }
-use Celebritte\Infrastructure\{PhpRuntime,DatabaseConfig,MercadoPagoLabConfig};
+use Celebritte\Infrastructure\{PhpRuntime,DatabaseConfig,MercadoPagoLabConfig,PdoSchemaSecurity};
 use Celebritte\Billing\{PdoMercadoPagoInbox,PdoMercadoPagoReconcileTarget,MercadoPagoInboxWorker};
 try{
     $root=dirname(__DIR__);require_once $root.'/src/billing-runtime.php';
@@ -20,6 +20,8 @@ try{
     if(!preg_match('/\Acelebritte_lab_[a-zA-Z0-9_]{1,40}\z/D',$db->database))throw new RuntimeException('Disposable lab database required');
     $pdo=$db->connect();
     if($pdo->query('SELECT DATABASE()')->fetchColumn()!==$db->database||!str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB'))throw new RuntimeException('Unexpected worker database');
+    require_once $root.'/src/Infrastructure/SchemaSecurity.php';require_once $root.'/src/Infrastructure/PdoSchemaSecurity.php';
+    PdoSchemaSecurity::columnRole($pdo,'mp_reconcile');
     foreach([
         'SELECT merchant,environment,receipt_key,payment_id,state,attempts,available_at,lease_until,outcome FROM billing_provider_inbox LIMIT 0',
         'SELECT id,workspace_id,event_id,merchant,environment,currency,state,quote_json,quote_hash FROM billing_orders LIMIT 0',

@@ -225,6 +225,34 @@ run_lab() {
       ;;
     billing)
       bash scripts/php-strict.sh scripts/billing-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
+      if (( code == 0 )); then
+        local hook_user hook_secret
+        hook_user=hook_$(hex 6) || return 1
+        hook_secret=$(hex 32) || return 1
+        if ! {
+          printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$hook_user" "$hook_secret"
+          printf "GRANT SELECT (merchant,environment,receipt_key,payment_id), INSERT (merchant,environment,receipt_key,payment_id,received_at,available_at), UPDATE (receipt_key) ON \x60%s\x60.billing_provider_inbox TO '%s'@'127.0.0.1';\n" "$db" "$hook_user"
+        } | sql >/dev/null 2>&1; then
+          echo 'Synthetic mp_webhook grants failed' >&2; return 1
+        fi
+        make_config "$work/hook.json" "$db" "$hook_user" "$hook_secret" || return 1
+        local reconcile_user reconcile_secret
+        reconcile_user=reconcile_$(hex 6) || return 1
+        reconcile_secret=$(hex 32) || return 1
+        if ! {
+          printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$reconcile_user" "$reconcile_secret"
+          printf "GRANT SELECT (merchant,environment,receipt_key,payment_id,state,attempts,available_at,lease_until,outcome), UPDATE (state,attempts,available_at,lease_until,outcome) ON \x60%s\x60.billing_provider_inbox TO '%s'@'127.0.0.1';\n" "$db" "$reconcile_user"
+          printf "GRANT SELECT (workspace_id,id,lifecycle,index_opt_in,policy_version), UPDATE (lifecycle,index_opt_in,policy_version) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$reconcile_user"
+          printf "GRANT SELECT (id,workspace_id,event_id,merchant,environment,currency,state,price_version_id,coupon_id,total_minor,quote_json,quote_hash,created_at,quote_expires_at), UPDATE (state) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$reconcile_user"
+          printf "GRANT SELECT (order_id,merchant,environment,payment_id,observed_at,observed_status,refunded_minor), INSERT (order_id,merchant,environment,payment_id,observed_at,observed_status,refunded_minor), UPDATE (observed_at,observed_status,refunded_minor) ON \x60%s\x60.billing_payment_bindings TO '%s'@'127.0.0.1';\n" "$db" "$reconcile_user"
+          printf "GRANT SELECT (order_id,observation_hash,payment_id,observed_at,decision), INSERT (order_id,observation_hash,payment_id,observed_at,observed_status,total_minor,refunded_minor,decision,received_at) ON \x60%s\x60.billing_payment_ledger TO '%s'@'127.0.0.1';\n" "$db" "$reconcile_user"
+          printf "GRANT SELECT (order_id,workspace_id,event_id,granted_at,expires_at,revoked_at), INSERT (order_id,workspace_id,event_id,granted_at,expires_at,revoked_at), UPDATE (revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$reconcile_user"
+        } | sql >/dev/null 2>&1; then
+          echo 'Synthetic mp_reconcile grants failed' >&2; return 1
+        fi
+        make_config "$work/reconcile.json" "$db" "$reconcile_user" "$reconcile_secret" || return 1
+        bash scripts/php-strict.sh scripts/billing-worker-db-lab.php --disposable "$work/$kind.json" "$work/hook.json" "$work/reconcile.json" "$root/public" || code=$?
+      fi
       ;;
     remember)
       bash scripts/php-strict.sh scripts/remember-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
