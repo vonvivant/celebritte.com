@@ -21,3 +21,7 @@ Años 2000–2100 para conversión local, fechas gregorianas, precisión de segu
 ## Fecha principal estructurada: contrato separado
 
 El editor de fecha principal utiliza el conversor local para UTC, pero conserva también la zona IANA explícita en el borrador 018. Las actividades conservan su contrato anterior, sin nueva zona persistente. Guardar/limpiar fecha exige CAS y no modifica el diseño publicado. Ver [83](83-remember-persistencia.md).
+
+## Fecha principal: conversión bidireccional y horas repetidas
+
+La fecha principal tiene selectores independientes Inicio principal repetido y Fin principal repetido. Cargar fecha principal UTC en zona local recupera ambos extremos y folds; permite un intervalo que cruza el retroceso DST aunque la hora civil del fin sea anterior. Conversión de ambos extremos es atómica en el formulario; rechaza años UTC fuera de 2000–2100 antes de modificar campos, mantiene rango civil y orden de instantes. Guardar/limpiar siguen siendo las únicas mutaciones CAS. Actividades conservan conversor y contrato UTC anterior. 38/38 comprobaciones Intl V8 (8 nuevas), fuente y suite exactas; nuevo smoke Chromium de formulario preparado, sin aceptación SQL aún.
