@@ -67,7 +67,7 @@ try{
     $stage='suppressed';$key=$intent();$suppression=new PdoOrganizerMailSuppression($db);expect($suppression->block(PdoOrganizerMailSuppression::digest($row['address']),'operator')==='BLOCKED');
     $r=$service->run(1);expect($r['suppressed']===1&&$state($key)['state']==='SUPPRESSED'&&$mail->calls===3);
     $stage='link-worker';
-    // The first recipient is now suppressed. Use the other account and prove issuance independently
+    // The first recipient is now suppressed. Use a synthetic address and prove issuance independently
     // without delivering another message. The link role can issue but cannot consume or purge tokens.
     require_once $root.'/src/publication-runtime.php';
     $links=$linkCfg->connect();expect($links->query('SELECT CURRENT_USER()')->fetchColumn()!==$pdo->query('SELECT CURRENT_USER()')->fetchColumn());
@@ -78,7 +78,7 @@ try{
     $inner=new class implements OrganizerMailTransport{
         public int $calls=0;public ?string $digest=null;
         public function send(string $address,string $subject,string $body):string{
-            if(!preg_match('~https://celebritte\.com/mail-preferences-lab/#([a-f0-9]{64})~D',$body,$m))throw new RuntimeException('Missing synthetic unsubscribe link');
+            if(!preg_match('~https://celebritte\.com/mail-preferences-lab#([a-f0-9]{64})~D',$body,$m))throw new RuntimeException('Missing synthetic unsubscribe link');
             $this->digest=\Celebritte\Identity\Credentials::tokenDigest($m[1]);++$this->calls;return 'accepted';
         }
     };
