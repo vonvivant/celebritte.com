@@ -380,3 +380,7 @@ PdoGuestAccess reconsulta propietario y reloj tras locks en emisión/canje; venc
 ## Horario principal publicado — opt-in separado
 
 La publicación del Studio no publica 018 automáticamente. La selección 027 exige política, revisión publicada, revisión horaria actual y versión de selección exactas. La selección queda obsoleta si cambia política/revisión; editar el horario privado no modifica el compartido. Retirar conserva secuencia y puede efectuarse sin derecho activo con sesión propietaria vigente. Las lecturas públicas y privadas preservan las condiciones de autorización del evento. No se cambia policy_version por seleccionar horario; la revocación de fecha no revoca el resto del evento. [89](89-calendario-publicado.md).
+
+## Panel móvil
+
+Panel laboratorio de publicación: columnas minmax(0,1fr), controles y leyendas limitados al ancho disponible y texto largo envolvente, sin ocultar desbordamiento global. CI 49459471308 detectó ancho superior a 320px; se mantiene la comprobación original y el resto del recorrido de publicación, credenciales y revocación. Corrección CSS pendiente de nueva aceptación Chromium, sin cambio de autorización, endpoints ni payload.
