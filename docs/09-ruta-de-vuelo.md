@@ -445,3 +445,7 @@ Implementación de laboratorio de selección/retirada y exportación de fecha pr
 ## Reordenamiento de entrega de invitaciones
 
 Implementación de laboratorio de consentimiento positivo y corrección CSRF preceden a la aceptación SQL de 024/026/028, verificación real de cuentas, prueba HTTP de revocación y transporte SMTP. Después, adjuntos y botones de calendario con autorización independiente. No iniciar envío masivo antes de cuotas distribuidas, opt-in y pruebas de recuperación. [90](90-consentimiento-destinatario.md).
+
+## Reordenamiento por evidencia CI
+
+Prioridad inmediata: reejecutar cuatro regresiones del run 49459471308 con runners agregados y ejecutar en paralelo el job MariaDB desechable (001, identidad, organizador y calendario publicado). Después de resolver fallos reales, ampliar cobertura de borradores, aceptación de proveedores y hosting. En paralelo conservar QA visual de 50 bases/150 variantes y licencias; la paridad estructural no aprueba el arte. No cambiar gates comerciales ni habilitar producción.
