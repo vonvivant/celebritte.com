@@ -342,3 +342,7 @@ Consentimiento individual positivo en laboratorio: cuenta activa con correo veri
 ## Contención del lock de cuotas
 
 Cuotas de archivo: espera monotónica acotada de 1 s por lock exclusivo; ningún error concede acceso ni reinicia el estado. Evaluar el impacto de hasta 1 s de ocupación de worker bajo carga antes de habilitar FPM; no se acredita resistencia distribuida. Ver docs/24-rate-limiting.md.
+
+## Ciclo de historial de paneles privados
+
+Mis eventos y Organizador se alinean con publicación, billing, admin y vista invitada: pagehide invalida la época de I/O, retira CSRF y contenido privado; pageshow persistido revalida mediante GET. Las respuestas atrasadas y sus handlers no rehidratan una vista posterior ni liberan su busy. No se considera esta barrera una autorización, borrado de memoria del navegador ni cancelación garantizada de POST; no reemplaza no-store, revocación, CAS ni revalidación del servidor. Pruebas con eventos sintéticos preparadas; falta aceptación real de historial/navegadores.
