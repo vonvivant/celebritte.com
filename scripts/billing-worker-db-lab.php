@@ -50,6 +50,19 @@ try{
         }
     };
     $service=new MercadoPagoInboxWorker($queue,new MercadoPago($transport,$merchant,'sandbox'),new PdoMercadoPagoReconcileTarget($worker,$merchant,'sandbox'));
+    $stage='receipt-privilege-probe';
+    // Roll back this separate, synthetic probe. Report only the fixed stage and numeric SQL code.
+    // Do not expose SQL text, credentials, identifiers, or raw provider/PDO messages.
+    try{
+        expect($hook->beginTransaction());
+        $q=$hook->prepare("INSERT INTO billing_provider_inbox(merchant,environment,receipt_key,payment_id,received_at,available_at) VALUES(?,?,?,?,UNIX_TIMESTAMP(),UNIX_TIMESTAMP()) ON DUPLICATE KEY UPDATE receipt_key=receipt_key");
+        $probeKey=random_bytes(32);
+        foreach([1,2] as $_)expect($q->execute([$merchant,'sandbox',$probeKey,$pid]));
+        $stage='receipt-locking-read';
+        $q=$hook->prepare('SELECT payment_id FROM billing_provider_inbox WHERE merchant=? AND environment=? AND receipt_key=? FOR UPDATE');
+        expect($q->execute([$merchant,'sandbox',$probeKey])&&$q->fetchColumn()===$pid);
+    }catch(PDOException $e){fwrite(STDERR,'Receipt probe SQL code: '.(int)($e->errorInfo[1]??0)."\n");throw new RuntimeException('Receipt probe not confirmed');}
+    finally{if($hook->inTransaction()&&!$hook->rollBack())throw new RuntimeException('Receipt probe rollback failed');}
     $stage='grant';
     $secret=bin2hex(random_bytes(32));$verifier=new MercadoPagoWebhook($secret);
     $quota=new class implements RateLimitStore{public bool $allow=true;public function consume(array $rules):bool{return $this->allow;}};
