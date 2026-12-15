@@ -2,7 +2,14 @@
 
 **2026-12-15 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
-## Última intervención — límites de Remember y contención de cuotas
+## Última intervención — QA 8.5 y ciclo de página privada
+
+- CI 49457866826 (código e059ae4): PHP 8.5.13, preflight 0 faltantes, 335 archivos con lint correcto, suite PHP completada; 91 cuotas (8 aprobadas/8 denegadas concurrentes), 9 contención, 13 límites Remember. Un skip explícito del test de ausencia del driver porque PDO MySQL está instalado. 124 QR, 50 defaults de Studio aceptados por servidor, pruebas HTTP sintéticas y organizador Chromium aprobadas. No acredita MariaDB real, FPM ni proveedores. Fallo posterior: selector de Archivado ambiguo entre filtro y tarjeta en owner_events_browser.py.
+- Corregido el selector sin relajar aserciones; Mis eventos y Organizador limpian DOM, CSRF y estado privado al pagehide, ignoran respuestas de épocas antiguas y recargan al pageshow persistido. Nuevas pruebas Chromium con fetch controlado y eventos de ciclo de página sintéticos, pendientes de ejecución confirmada.
+- Runner test-all.sh conserva gates previos y recopila estados de 41 suites/pasos independientes, devuelve error si cualquiera falla; 5 checks locales sintéticos aprobados sobre runner exacto por blob. El runner PHP y Studio interno aún pueden detenerse dentro de sus suites. Ver [10](10-qa-operaciones.md).
+- Mantener 61 DT abiertas, 50 pilotos/0 aprobaciones comerciales y entrada pública bloqueada. No se declara CI integral verde.
+
+## Intervención anterior — límites de Remember y contención de cuotas
 
 - RememberPlanner valida el año UTC resuelto además del civil (2000–2100), antes de quiet hours. Reproducción previa del fallo y 13/13 regresiones nuevas en PHP 8.4.24 local, fuente y prueba cotejadas por blob. [82](82-remember-preview.md), [83](83-remember-persistencia.md).
 - FileRateLimitStore usa un plazo monotónico de 1 s frente a los 100 ms nominales anteriores. Se conservan cuotas y rechazo cerrado, sin mutar estado si no se adquiere el lock. Reproducción local de contención de 300 ms y 9/9 comprobaciones con procesos/FS reales, fuente cotejada y puerto reducido. Prueba y diagnóstico de hijos incorporados al runner; [24](24-rate-limiting.md).
