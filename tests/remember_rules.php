@@ -66,4 +66,26 @@ $db=new RulePdo([$owner,$none,$count]);ck((new Store($db,false))->edit($digest,$
 $db=new RulePdo([$owner,$old,$next],false);try{(new Store($db))->edit($digest,$w,$e,$id,'update',1,$f);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck(end($db->log)==='rollback'&&$ex->getMessage()==='Rule mutation not confirmed; reload before retry');}
 $rows=[['id'=>$id,'version'=>'1','rule_json'=>$json],['id'=>str_repeat('e',32),'version'=>'2','rule_json'=>null]];
 $db=new RulePdo([[['MAX(version)','LIMIT 101'],$rows,[...$scope,...$scope],0]]);$db->active=true;ck((new Store($db))->snapshot($w,$e)===[$row]&&$db->active&&!$db->queue);
+// Stored before the UTC boundary fix: valid civil date, invalid resolved UTC ledger year.
+$legacy=array_replace($f,['zone'=>'Asia/Tokyo','local'=>'2000-01-01T00:00:00','frequency'=>'once','count'=>'1']);
+$legacyJson=json_encode($legacy,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+reject(fn()=>R::encode($legacy));reject(fn()=>R::decode($legacyJson));reject(fn()=>R::occurrences($legacy));
+ck(R::decodeForRepair($legacyJson)===$legacy);
+ck(R::decodeForRepair($json)===$f);
+reject(fn()=>R::decodeForRepair(' '.$legacyJson));
+reject(fn()=>R::decodeForRepair(json_encode(array_replace($legacy,['label'=>' ']),JSON_THROW_ON_ERROR)));
+reject(fn()=>R::decodeForRepair(json_encode(array_replace($legacy,['frequency'=>'bad']),JSON_THROW_ON_ERROR)));
+$legacyRow=array_replace($row,['fields'=>$legacy]);
+ck(R::projection([$legacyRow])===[$legacyRow]);
+$legacyRows=$rows;$legacyRows[0]['rule_json']=$legacyJson;
+$db=new RulePdo([[['MAX(version)','LIMIT 101'],$legacyRows,[...$scope,...$scope],0]]);$db->active=true;
+ck((new Store($db))->snapshot($w,$e)===[$legacyRow]&&$db->active&&!$db->queue);
+$legacyOld=$old;$legacyOld[1]['rule_json']=$legacyJson;
+foreach([['update',$f,$next,'UPDATED'],['delete',[],$del,'DELETED']] as [$op,$fields,$write,$expected]){
+    $db=new RulePdo([$owner,$legacyOld,$write]);
+    ck((new Store($db))->edit($digest,$w,$e,$id,$op,1,$fields)===$expected&&!$db->active&&!$db->queue);
+}
+$db=new RulePdo([$owner,$legacyOld]);
+ck((new Store($db))->edit($digest,$w,$e,$id,'delete',2,[])==='CONFLICT'&&!$db->queue);
+reject(fn()=>(new Store(new RulePdo([])))->edit($digest,$w,$e,$id,'create',0,$legacy));
 echo "$n Remember rules and scripted PDO checks passed\n";

@@ -73,4 +73,14 @@ $badOld=$old;$badOld[1]=str_repeat('f',32);$zeroIns=$ins;$zeroIns[3]=0;
 foreach([[[$owner,$rows,$badOld],true],[[$owner,$rows,$none,$zeroIns],true],[[$owner,$rows,$none,$ins],false]] as [$queue,$commit]){
     $db=new MaterialPdo($queue,$now,$commit);try{(new Store($db))->materializeEvent($w,$e);throw new LogicException('Expected failure');}catch(RuntimeException $ex){ck($ex->getMessage()==='Remember materialization not confirmed; inspect before retry'&&end($db->log)==='rollback');}
 }
+// One legacy rule is blocked without preventing a valid rule in the same locked event.
+$legacy=array_replace($f,['zone'=>'Asia/Tokyo','local'=>'2000-01-01T00:00:00','frequency'=>'once','count'=>'1']);
+$legacyRow=['id'=>str_repeat('0',32),'version'=>'1','rule_json'=>json_encode($legacy,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'createdAt'=>$created];
+$mixed=$rows;array_unshift($mixed[1],$legacyRow);
+$db=new MaterialPdo([$owner,$mixed,$none,$ins],$now);
+ck((new Store($db))->materializeEvent($w,$e)===array_replace($zero,['authorized'=>true,'rules'=>2,'blocked'=>1,'due'=>1,'created'=>1])&&!$db->queue);
+$corrupt=$mixed;$corrupt[1][0]['rule_json']=' '.$legacyRow['rule_json'];
+$db=new MaterialPdo([$owner,$corrupt],$now);
+try{(new Store($db))->materializeEvent($w,$e);throw new LogicException('Expected rejection');}
+catch(RuntimeException $ex){ck(end($db->log)==='rollback'&&$ex->getMessage()==='Remember materialization not confirmed; inspect before retry');}
 echo "$n Remember due-window and materialization checks passed\n";

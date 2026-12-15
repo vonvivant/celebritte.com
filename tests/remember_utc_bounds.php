@@ -21,4 +21,9 @@ ck($once('2000-01-01T00:00:00','UTC')['utc']==='2000-01-01T00:00:00Z');
 ck($once('2100-12-31T23:59:59','UTC')['utc']==='2100-12-31T23:59:59Z');
 ck(R::relative('2000-01-01T00:00:00Z','Asia/Tokyo',0,'hours')['utc']==='2000-01-01T00:00:00Z');
 ck(R::relative('2100-12-31T23:59:59Z','America/New_York',0,'days')['utc']==='2100-12-31T23:59:59Z');
+ck(R::legacyUtcBoundary('2000-01-01T00:00:00','Asia/Tokyo','once',1,1,'reject',null));
+ck(!R::legacyUtcBoundary('2000-01-01T09:00:00','Asia/Tokyo','once',1,1,'reject',null));
+// Repair must validate every civil occurrence, not merely stop at the first UTC boundary.
+reject(fn()=>R::legacyUtcBoundary('2100-12-31T23:59:59','America/New_York','daily',1,2,'reject',null));
+try{$once('2000-01-01T00:00:00','Asia/Tokyo');ck(false);}catch(\Celebritte\Event\RememberUtcRangeException){ck(true);}
 echo "$n reminder UTC boundary checks passed\n";
