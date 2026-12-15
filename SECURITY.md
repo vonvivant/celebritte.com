@@ -338,3 +338,7 @@ El correo individual requiere una consulta independiente de supresión global tr
 ## Consentimiento de invitación y CSRF — laboratorio
 
 Consentimiento individual positivo en laboratorio: cuenta activa con correo verificado, código de invitación vigente sin canjear, selección explícita por evento, política, expiración y CAS; retirada sin código. 028 es un borrador no aplicado. SMTP de invitación exige este control y la supresión global 024 después de la reserva 026. Sin autoenvío ni consentimiento inferido; ver [90](docs/90-consentimiento-destinatario.md). El consentimiento se liga al digest del correo y a su instante de verificación; un cambio de correo/política o caducidad impide entrega. No se añade un listado de consentimientos al propietario. Fallo de lectura, supresión o presupuesto agotado impide SMTP. La revocación posterior a la última comprobación no puede cancelar un handoff ya iniciado. Los cuatro nuevos ámbitos CSRF sólo se admiten con sesión de cuenta; no son intercambiables.
+
+## Contención del lock de cuotas
+
+Cuotas de archivo: espera monotónica acotada de 1 s por lock exclusivo; ningún error concede acceso ni reinicia el estado. Evaluar el impacto de hasta 1 s de ocupación de worker bajo carga antes de habilitar FPM; no se acredita resistencia distribuida. Ver docs/24-rate-limiting.md.
