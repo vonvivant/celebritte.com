@@ -1,8 +1,15 @@
 # 70 — Estado vigente de Celebritte y gates de lanzamiento
 
-**2026-12-14 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
+**2026-12-15 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
-## Última intervención — consentimiento positivo e integración CSRF
+## Última intervención — límites de Remember y contención de cuotas
+
+- RememberPlanner valida el año UTC resuelto además del civil (2000–2100), antes de quiet hours. Reproducción previa del fallo y 13/13 regresiones nuevas en PHP 8.4.24 local, fuente y prueba cotejadas por blob. [82](82-remember-preview.md), [83](83-remember-persistencia.md).
+- FileRateLimitStore usa un plazo monotónico de 1 s frente a los 100 ms nominales anteriores. Se conservan cuotas y rechazo cerrado, sin mutar estado si no se adquiere el lock. Reproducción local de contención de 300 ms y 9/9 comprobaciones con procesos/FS reales, fuente cotejada y puerto reducido. Prueba y diagnóstico de hijos incorporados al runner; [24](24-rate-limiting.md).
+- CI previo en PHP 8.5 instala dependencias y ejecuta parte de las suites, pero falla en la aserción 62 de concurrencia de cuotas (runs 49378711249 y 49457512784); causa del hijo no registrada. El cambio no certifica resolución de ese fallo hasta nueva ejecución confirmada. [10](10-qa-operaciones.md).
+- Inventario de diez ramas: migración/php85-strict-qa diverge por un commit exclusivo que tiene sustitución funcional en la rama avanzada; no se fusionan ni sobrescriben ramas. Catálogo remoto contiene 50 registros pilot, cero aprobaciones comerciales. Mantener 61 DT abiertas, entrada pública 503 y borradores SQL sin aplicar; auditoría y pendientes ejecutables no agotados.
+
+## Intervención anterior — consentimiento positivo e integración CSRF
 
 - Consentimiento individual positivo en laboratorio: cuenta activa con correo verificado, código de invitación vigente sin canjear, selección explícita por evento, política, expiración y CAS; retirada sin código. 028 es un borrador no aplicado. SMTP de invitación exige este control y la supresión global 024 después de la reserva 026. Sin autoenvío ni consentimiento inferido; ver [90](90-consentimiento-destinatario.md).
 - Reparación de ámbitos CSRF ausentes en entrega individual, recuperación de reserva incierta y fecha principal. Nuevo ámbito de elección del destinatario, sin reutilizar tokens de propietario.
