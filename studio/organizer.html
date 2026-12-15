@@ -77,8 +77,9 @@ function renderEventTiming(parent,timing){
  localTimeDatalist();inputs.zone.setAttribute('list','schedule-zones');
  const convert=make('details');convert.className='local-schedule';convert.append(make('summary','Introducir inicio y fin en hora local'));
  const civil={};for(const [key,label] of [['start','Inicio principal local'],['end','Fin principal local']]){const l=make('label',label),el=make('input');el.type='datetime-local';el.step='1';el.setAttribute('aria-label',label);civil[key]=el;l.append(el);convert.append(l)}
- const fold=make('select');for(const [v,t] of [['reject','Rechazar hora repetida'],['earlier','Primera ocurrencia'],['later','Última ocurrencia']]){const o=make('option',t);o.value=v;fold.append(o)}const fl=make('label','Política para hora repetida');fl.append(fold);convert.append(fl);
- const apply=make('button','Convertir fecha principal a UTC');apply.type='button';apply.onclick=()=>{try{const result=localScheduleInterval(civil.start.value,civil.end.value,inputs.zone.value.trim(),fold.value,fold.value);inputs.start.value=result.start;inputs.end.value=result.end;status('Fechas convertidas. Guardá para confirmar.')}catch(e){status(e.message||'Fecha inválida.')}};convert.append(apply);wrap.append(convert);
+ const fold={};for(const [key,label] of [['start','Inicio principal repetido'],['end','Fin principal repetido']]){const el=make('select');el.setAttribute('aria-label',label);for(const [v,t] of [['reject','Rechazar hora repetida'],['earlier','Primera ocurrencia'],['later','Última ocurrencia']]){const o=make('option',t);o.value=v;el.append(o)}const l=make('label',label);l.append(el);convert.append(l);fold[key]=el;}
+ const load=make('button','Cargar fecha principal UTC en zona local');load.type='button';load.onclick=()=>{try{const result=mainTimingFromUtc(inputs.start.value,inputs.end.value,inputs.zone.value.trim());for(const key of ['start','end']){civil[key].value=result[key].text;fold[key].value=result[key].fold;}status('Horas locales cargadas. Cambiar la zona reinterpretará estas horas.')}catch(e){status(e.message||'Fecha inválida.')}};convert.append(load);
+ const apply=make('button','Convertir fecha principal a UTC');apply.type='button';apply.onclick=()=>{try{const result=mainTimingInterval(civil.start.value,civil.end.value,inputs.zone.value.trim(),fold.start.value,fold.end.value);inputs.start.value=result.start;inputs.end.value=result.end;status('Fechas convertidas. Guardá para confirmar.')}catch(e){status(e.message||'Fecha inválida.')}};convert.append(apply);wrap.append(convert);
  const save=make('button','Guardar fecha principal');save.type='button';save.disabled=Number(timing.version)>=9999;if(save.disabled)save.dataset.fixedDisabled='1';save.onclick=()=>{const values=Object.fromEntries(Object.entries(inputs).map(([k,el])=>[k,el.value.trim()]));if(Object.values(values).some(v=>!v)){status('Completá inicio, fin y zona.');return}editContent('event-timing',path[2],timing.version==='0'?'create':'update',timing.version,values)};wrap.append(save);
  if(timing.fields&&endpoint){const download=make('a','Descargar fecha principal (.ics)');download.href=endpoint+'/event-calendar.ics';download.referrerPolicy='no-referrer';wrap.append(download,make('p','Archivo privado puntual; no se sincroniza automáticamente.'))}
  if(timing.fields){const clear=make('button','Quitar fecha principal');clear.type='button';let armed=false;clear.disabled=Number(timing.version)>=10000;if(clear.disabled)clear.dataset.fixedDisabled='1';clear.onclick=()=>{if(!armed){armed=true;clear.textContent='Confirmar quitar fecha principal';return}editContent('event-timing',path[2],'update',timing.version,{start:'',end:'',zone:''})};wrap.append(clear)}
@@ -247,6 +248,19 @@ function localTimeResolve(raw,zone,fold='reject'){
 function localScheduleInterval(start,end,zone,startFold,endFold){
  const a=localTimeResolve(start,zone,startFold),b=localTimeResolve(end,zone,endFold);
  if(b<=a)localTimeFail('order');return {start:a,end:b};
+}
+// The main date persists both UTC and IANA zone; unlike activity conversion, both years are bounded.
+function mainTimingUtcRange(raw){
+ if(typeof raw!=='string'||!/^\d{4}-/.test(raw)||Number(raw.slice(0,4))<2000||Number(raw.slice(0,4))>2100)throw Error('Fecha UTC fuera del rango 2000–2100.');
+}
+function mainTimingInterval(start,end,zone,startFold,endFold){
+ const result=localScheduleInterval(start,end,zone,startFold,endFold);
+ mainTimingUtcRange(result.start);mainTimingUtcRange(result.end);return result;
+}
+function mainTimingFromUtc(start,end,zone){
+ mainTimingUtcRange(start);mainTimingUtcRange(end);
+ const a=localTimeFromUtc(start,zone),b=localTimeFromUtc(end,zone);
+ if(end<=start)localTimeFail('order');return {start:a,end:b};
 }
 function localTimeFromUtc(raw,zone){
  if(typeof raw!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(raw))localTimeFail('format');
