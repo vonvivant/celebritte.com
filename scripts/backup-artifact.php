@@ -16,6 +16,17 @@ try {
     elseif ($op==='backup-stream' && $argc===5) BackupEnvelope::backupStream($argv[2],$argv[3],$argv[4]);
     elseif ($op==='verify-stream' && $argc===4) BackupEnvelope::verifyStream($argv[2],$argv[3]);
     elseif ($op==='restore-stream' && $argc===5) BackupEnvelope::restoreStream($argv[2],$argv[3],$argv[4]);
-    else { fwrite(STDERR,"Usage: backup-artifact.php keygen KEY | backup KEY SOURCE NEW_FILE | verify KEY BACKUP | restore KEY BACKUP NEW_FILE | backup-stream KEY SOURCE NEW_FILE | verify-stream KEY BACKUP | restore-stream KEY BACKUP NEW_FILE\n"); exit(2); }
+    elseif ($op==='backup-set' && $argc>=5 && $argc<=36) {
+        $sources=[];
+        foreach(array_slice($argv,4) as $arg){
+            $parts=explode('=',$arg,2);
+            if(count($parts)!==2||isset($sources[$parts[0]]))throw new InvalidArgumentException('Invalid member');
+            $sources[$parts[0]]=$parts[1];
+        }
+        BackupEnvelope::backupSet($argv[2],$argv[3],$sources);
+    }
+    elseif ($op==='verify-set' && $argc===4) BackupEnvelope::verifySet($argv[2],$argv[3]);
+    elseif ($op==='restore-set' && $argc===5) BackupEnvelope::restoreSet($argv[2],$argv[3],$argv[4]);
+    else { fwrite(STDERR,"Usage: backup-artifact.php keygen KEY | backup KEY SOURCE NEW_FILE | verify KEY BACKUP | restore KEY BACKUP NEW_FILE | backup-stream KEY SOURCE NEW_FILE | verify-stream KEY BACKUP | restore-stream KEY BACKUP NEW_FILE | backup-set KEY EMPTY_DIR ROLE=SOURCE [...] | verify-set KEY SET_DIR | restore-set KEY SET_DIR EMPTY_DIR\n"); exit(2); }
     echo "BACKUP_ARTIFACT_OK\n";
 } catch (Throwable) { fwrite(STDERR,"Backup artifact operation failed; inspect private paths and state before retry.\n"); exit(1); }

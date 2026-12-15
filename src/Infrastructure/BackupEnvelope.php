@@ -75,6 +75,126 @@ final class BackupEnvelope
         self::decodeStream($keyPath,$source,null);
     }
 
+    private const SET_VERSION=1;
+    private const MAX_MEMBERS=32;
+    private const SET_MANIFEST='manifest.enc';
+
+    /**
+     * An offline, explicitly enumerated recovery set. The authenticated manifest is the commit marker.
+     * A failed operation may leave private member files; never resume or reuse that directory.
+     * Directories and inputs must be quiescent and controlled by the operator.
+     */
+    public static function backupSet(string $keyPath,string $directory,array $sources):void
+    {
+        self::emptyDirectory($directory);
+        if(count($sources)<1||count($sources)>self::MAX_MEMBERS)throw new \InvalidArgumentException('Invalid recovery set size');
+        ksort($sources,SORT_STRING);$seen=[];
+        // Preflight every source and key before publishing any member.
+        $key=self::key($keyPath);sodium_memzero($key);
+        foreach($sources as $role=>$path){
+            self::role($role);
+            if(!is_string($path)||dirname($path)===$directory||$path===$keyPath||isset($seen[$path]))throw new \InvalidArgumentException('Invalid recovery member');
+            self::source($path,self::MAX_STREAM_BYTES,static function($in,int $size):void{
+                if(fseek($in,$size,SEEK_SET)!==0)throw new \RuntimeException('Member preflight failed');
+            });
+            $seen[$path]=true;
+        }
+        $members=[];
+        foreach($sources as $role=>$path){
+            $file=$directory.'/'.$role.'.enc';
+            self::backupStream($keyPath,$path,$file);
+            self::verifyStream($keyPath,$file);
+            $members[]=['role'=>$role]+self::cipherIdentity($file);
+        }
+        $json=self::setJson($members);
+        $key=self::key($keyPath);
+        try{
+            $nonce=random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
+            self::publish($directory.'/'.self::SET_MANIFEST,self::MAGIC.$nonce.sodium_crypto_secretbox(self::MAGIC.$json,$nonce,$key));
+        }finally{sodium_memzero($key);}
+    }
+
+    /** Authenticate the exact manifest, member inventory, member identities and every encrypted frame. */
+    public static function verifySet(string $keyPath,string $directory):void
+    {
+        self::verifiedMembers($keyPath,$directory);
+    }
+
+    /** Restore only to a distinct, empty private directory. Completion marker is written last. */
+    public static function restoreSet(string $keyPath,string $directory,string $destination):void
+    {
+        self::emptyDirectory($destination);
+        $members=self::verifiedMembers($keyPath,$directory);
+        foreach($members as $member){
+            $role=$member['role'];$file=$directory.'/'.$role.'.enc';
+            if(self::cipherIdentity($file)!==['bytes'=>$member['bytes'],'sha256'=>$member['sha256']])throw new \RuntimeException('Recovery member changed');
+            self::restoreStream($keyPath,$file,$destination.'/'.$role.'.bin');
+            if(self::cipherIdentity($file)!==['bytes'=>$member['bytes'],'sha256'=>$member['sha256']])throw new \RuntimeException('Recovery member changed');
+        }
+        // A partial output directory is never a completed recovery set. This marker is informational;
+        // authenticity comes from the sealed manifest and successful verification above.
+        self::publish($destination.'/restore-complete.json',self::setJson($members));
+    }
+
+    private static function role(mixed $role):void
+    {
+        if(!is_string($role)||!preg_match('/\A[a-z][a-z0-9-]{0,31}\z/D',$role)||$role==='manifest'||$role==='restore-complete')throw new \InvalidArgumentException('Invalid recovery role');
+    }
+    private static function directoryEntries(string $directory):array
+    {
+        if(self::parent($directory.'/'.self::SET_MANIFEST)!==$directory)throw new \RuntimeException('Invalid recovery directory');
+        $items=scandir($directory,SCANDIR_SORT_ASCENDING);
+        if($items===false)throw new \RuntimeException('Recovery inventory unavailable');
+        return array_values(array_diff($items,['.','..']));
+    }
+    private static function emptyDirectory(string $directory):void
+    {
+        if(self::directoryEntries($directory)!==[])throw new \RuntimeException('Empty recovery directory required');
+    }
+    private static function cipherIdentity(string $path):array
+    {
+        $result=null;
+        $limit=strlen(self::STREAM_MAGIC)+SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_HEADERBYTES+self::MAX_STREAM_BYTES+(intdiv(self::MAX_STREAM_BYTES,self::CHUNK)+1)*SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_ABYTES;
+        self::source($path,$limit,static function($in,int $size)use(&$result):void{
+            $hash=hash_init('sha256');
+            if(hash_update_stream($hash,$in)!==$size)throw new \RuntimeException('Incomplete member hash');
+            $result=['bytes'=>$size,'sha256'=>hash_final($hash)];
+        });
+        return $result;
+    }
+    private static function setJson(array $members):string
+    {
+        return json_encode(['version'=>self::SET_VERSION,'members'=>$members],JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES);
+    }
+    private static function verifiedMembers(string $keyPath,string $directory):array
+    {
+        $items=self::directoryEntries($directory);
+        if(count($items)<2||count($items)>self::MAX_MEMBERS+1)throw new \RuntimeException('Invalid recovery inventory');
+        // Manifest is V1, but has a much tighter size budget than a general V1 artifact.
+        $manifest=$directory.'/'.self::SET_MANIFEST;
+        self::source($manifest,8192,static function($in,int $size):void{
+            if(fseek($in,$size,SEEK_SET)!==0)throw new \RuntimeException('Manifest preflight failed');
+        });
+        $json=self::decrypt($keyPath,$manifest);
+        $data=json_decode($json,true,8,JSON_THROW_ON_ERROR);
+        if(!is_array($data)||array_keys($data)!==['version','members']||$data['version']!==self::SET_VERSION||!is_array($data['members'])||!array_is_list($data['members'])||count($data['members'])<1||count($data['members'])>self::MAX_MEMBERS||$json!==self::setJson($data['members']))throw new \RuntimeException('Invalid recovery manifest');
+        $expected=[self::SET_MANIFEST];$previous='';
+        foreach($data['members'] as $member){
+            if(!is_array($member)||array_keys($member)!==['role','bytes','sha256'])throw new \RuntimeException('Invalid recovery member');
+            self::role($member['role']);$role=$member['role'];
+            if(strcmp($previous,$role)>=0||!is_int($member['bytes'])||$member['bytes']<1||!is_string($member['sha256'])||!preg_match('/\A[0-9a-f]{64}\z/D',$member['sha256']))throw new \RuntimeException('Invalid recovery identity');
+            $previous=$role;$expected[]=$role.'.enc';
+        }
+        sort($expected,SORT_STRING);
+        if($items!==$expected)throw new \RuntimeException('Recovery inventory differs');
+        foreach($data['members'] as $member){
+            $file=$directory.'/'.$member['role'].'.enc';
+            if(self::cipherIdentity($file)!==['bytes'=>$member['bytes'],'sha256'=>$member['sha256']])throw new \RuntimeException('Recovery member differs');
+            self::verifyStream($keyPath,$file);
+        }
+        return $data['members'];
+    }
+
     private static function decodeStream(string $keyPath,string $source,mixed $out): void
     {
         $key=self::key($keyPath);
