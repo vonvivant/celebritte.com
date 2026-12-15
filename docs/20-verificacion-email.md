@@ -216,3 +216,7 @@ En el laboratorio real de ciclo de cuenta (CI 49462508319), cuenta no verificada
 ## Autocommit y grants de verificación — 2026-12-15
 
 PdoEmailVerificationStore exige @@autocommit=1 y transacción propia para emisión y consumo, con rechazo sin escritura bajo conexión mal configurada. CI 49583844897: 77 checks con PDO guionado y 39 ciclo real (incluye alta/reset/sesión y verificación; 39 no exclusivamente de verificación). 4081b9a crea cuenta SQL separada por columnas para emisión/consumo, sin acceso a hash/email ni sessions, y sin UPDATE de purpose. La cuenta tiene acceso a columnas de identity_tokens comunes a otros propósitos: no es RLS, las condiciones VERIFY_EMAIL de aplicación siguen obligatorias. 49584228054 confirma 29 aserciones del ejercicio combinado de alta/verify con cuentas separadas; no acredita entrega SMTP, cambio de email ni concurrencia exhaustiva.
+
+## Auditoría de cuenta verify — 2026-12-15
+
+PdoSchemaSecurity::columnRole comprueba contrato verify y rechaza fixture. CI 49600333800: 55 aserciones combinadas signup/verify/reset. Separación de reset/verify; ambos comparten identity_tokens y grants no restringen propósito por fila/valor. No acredita entrega ni cambio de correo.

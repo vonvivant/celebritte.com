@@ -235,3 +235,7 @@ CI 49462508319, PHP 8.5.13/MariaDB 11.4.14, identity-lifecycle-db-lab: dos altas
 ## Autocommit y cuenta candidata de alta — 2026-12-15
 
 PdoRegistrationStore exige @@autocommit=1 antes de beginTransaction además de no participar en transacción ajena. CI 49583844897: 195 checks sintéticos y ciclo identidad 39 aserciones SQL, rechazo de autocommit deshabilitado sin filas nuevas. 4081b9a omite en INSERT los campos email_verified_at, state y public_opt_in, que conservan defaults NULL/ACTIVE/false de 001 verificada, permitiendo cuenta separada INSERT por columnas. No se cambia el checksum de 001; no habilitar alta pública por esta evidencia. 49584228054: alta y verificación con cuentas restringidas 29/29 aserciones, incluidas denegaciones SQL.
+
+## Auditoría exacta de alta — 2026-12-15
+
+Cuenta signup pasa contrato exacto INSERT por columna en cuatro tablas y USAGE sin rol. Pruebas INSERT VALUES de email_verified_at y public_opt_in denegadas sin depender de SELECT. CI 49600333800: 55 aserciones combinadas signup/verify/reset; no acredita entrega ni alta pública.

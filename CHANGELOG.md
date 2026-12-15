@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.62.0 — 2026-12-15, cuentas de servicio y vigencia OIDC
+
+- Contratos exactos por columna para signup, verify, reset, público, avisos/links y webhook/reconcile. CLI de aviso/MP exige contrato antes de claim.
+- Webhook separado de checkout; conexión diferida hasta firma, cuerpo y cuota. Recibo INSERT sin UPDATE, duplicado 1062 y lectura bloqueada. Worker real con GET sintético confirma grant/replay/retry/refund.
+- Worker aviso real con transporte sintético confirma SENT, retry, AMBIGUOUS, lease vencido, supresión y emisión restringida de baja.
+- OIDC revalida hash/sesión tras Argon2id y prueba antes de commit; rollback si vence.
+- CI 49600333800: 1909 SQL, 394 backups, 133 auditoría de grants, 11 fences OIDC. Baseline 49584228054 integral 124/43/43 PASS. Integral actual pendiente; 61 DT abiertas, sin producción.
+
 ## v0.62.0 — 2026-12-15, recuperación verificable y aislamiento de identidad
 
 - Ensayo lógico de nueve esquemas: dump ordenado, cifrado/verify/restore, importación en destino nuevo con cuenta limitada a ese esquema, redump idéntico, revisión de ledger, FK y lectura de publicación. Cuarentena posterior revoca accesos, retira publicaciones, deshabilita admin y elimina intentos OIDC efímeros; conserva datos comerciales y comprueba origen intacto. Fallo inducido y segunda ejecución idempotente.

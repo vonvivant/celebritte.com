@@ -243,3 +243,7 @@ Config privada sandbox disjunta, claves cifrado/cuota distintas de identidad, pe
 ## Validación previa OIDC
 
 OidcFlow comprueba reloj positivo y digest de sesión base de 32 bytes (si se presenta) antes de consumir el intento. OidcClient comprueba código, verifier, nonce y reloj antes del intercambio remoto. Un dato local inválido no debe gastar state ni invocar el transporte. Se libera CurlHandle sin curl_close deprecado. La suite oidc_flow usa RSA real y almacén/transporte simulados (35 PASS), sin aceptar proveedor ni SQL; DT-019 permanece abierta.
+
+## Vigencia de enlace federado — 2026-12-15
+
+PdoFederatedAccounts::permitsLink exige autocommit y reconsulta hash/sesión reciente tras Argon2id. authenticate verifica prueba OIDC antes de commit de sesión/alta/enlace; tras insertar enlace revalida sesión local antes de revocar sesiones. Si vence, rollback sin bearer. CI 49600333800: admin/OIDC 88 SQL (6 nuevas), 11 checks PDO guionado para expiración durante escritura. Sin proveedores reales ni carrera temporal SQL; no acredita Microsoft signup con prueba local, unlink o recuperación social.

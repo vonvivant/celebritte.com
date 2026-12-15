@@ -192,3 +192,7 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 ## Evidencia SQL de recuperación — 2026-12-15
 
 CI 49462508319, identity-lifecycle-db-lab: tokens de reset caducados, revocados por reemisión, consumo único y separación VERIFY_EMAIL; cambio de contraseña revoca dos sesiones de A sin afectar B, impide emitir con hash antiguo y permite nuevo login sólo con nueva contraseña. PHP 8.5.13/MariaDB 11.4.14 reales, 31 aserciones del ciclo completo. No se prueba entrega real, HTTP con DB ni carrera simultánea. Ver [42](42-laboratorio-mariadb.md).
+
+## Cuenta reset restringida — 2026-12-15
+
+CI 49600333800: ejercicio conjunto signup/verify/reset 55 aserciones (26 nuevas). Reset cuenta distinta, SELECT id/state/email_verified_at/password_hash y UPDATE password_hash, columnas de identity_tokens para emitir/consumir/revocar, SELECT user_id/revoked_at y UPDATE revoked_at de sessions. No lee email ni crea sesiones. Comprueba reenvío, consumo único, nueva contraseña y revocación propia sin afectar otra cuenta. Auditor rechaza fixture amplia. Pendiente entrega pública, concurrencia ampliada y hosting; no RLS.
