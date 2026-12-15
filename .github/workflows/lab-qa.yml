@@ -63,6 +63,34 @@ jobs:
           python3 --version
           bash scripts/test-all.sh
 
+  studio-smoke:
+    # Fast acceptance of the editor's whole basic workflow, independent of the long suite.
+    concurrency:
+      group: celebritte-lab-studio-smoke
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONOPTIMIZE: '0'
+    steps:
+      - name: Checkout immutable test input
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install isolated browser dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/celebritte-smoke"
+          "$RUNNER_TEMP/celebritte-smoke/bin/python" -m pip install --only-binary=:all: -r qa/requirements.txt
+          echo "$RUNNER_TEMP/celebritte-smoke/bin" >> "$GITHUB_PATH"
+      - name: Install test browser
+        run: |
+          python -m playwright install --with-deps chromium
+          chromium_path=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          test -x "$chromium_path"
+          echo "CHROMIUM_PATH=$chromium_path" >> "$GITHUB_ENV"
+      - name: Run editor smoke across all pilot templates
+        run: python tests/studio_pilot.py
+
   disposable-mariadb:
     concurrency:
       group: celebritte-lab-sql

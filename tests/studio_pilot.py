@@ -36,7 +36,9 @@ with sync_playwright() as p:
     assert page.locator('#preview script').count() == 0
     page.locator('#undo').click(); assert page.locator('#preview h1').text_content() == 'Valentina & Mateo'
     page.locator('#redo').click(); assert page.locator('#preview h1').text_content() == '<script>literal</script>'
-    page.get_by_label('Fondo', exact=True).fill('#123456'); page.get_by_label('Fondo', exact=True).blur()
+    # The current RGB editor commits a draft HEX explicitly, not on blur.
+    color = page.get_by_label('Fondo HEX', exact=True)
+    color.fill('#123456'); color.press('Enter')
     assert page.locator('#preview').evaluate('(e) => e.style.getPropertyValue("--bg")') == '#123456'
     page.locator('#blocks details').first.locator('summary').click()
     page.get_by_label('Título de sección', exact=True).first.fill('Lugar y fecha'); page.get_by_label('Título de sección', exact=True).first.blur()
@@ -59,7 +61,7 @@ with sync_playwright() as p:
     assert page.locator('.hero img').count() == 0
     photo.set_input_files({'name': 'fixture.svg', 'mimeType': 'image/svg+xml', 'buffer': b'<svg/>'})
     assert page.locator('.hero img').count() == 0
-    assert 'JPG, PNG o WebP' in page.locator('#status').inner_text()
+    page.locator('#status').get_by_text('JPG, PNG o WebP', exact=False).wait_for()
     with page.expect_download() as download_info:
         page.locator('#export').click()
     export = json.loads(download_info.value.path().read_text(encoding='utf-8'))
