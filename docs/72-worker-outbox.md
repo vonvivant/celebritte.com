@@ -40,3 +40,7 @@ OrganizerOutboxWorker exige rememberOnly=true para remember.due y lo rechaza en 
 ## Incremento — supresión transversal y enlace de baja
 
 Los CLI de entrega requieren 024, usan SuppressedOrganizerRecipient y activan predicado de corte de backlog en el resolver. El transporte decorado de laboratorio puede devolver suppressed sólo antes de SMTP; el worker conserva incertidumbre después de invocar transporte real. El mensaje base no lleva tokens; modo explícito con enlace agrega capacidad de baja de 025, no credencial de cuenta. [85](85-correo-supresion-baja.md).
+
+## Recuperación de copia antigua
+
+Un outbox restaurado puede anteceder a una aceptación SMTP o una baja posterior al snapshot. La cuarentena de acceso de 49584228054 conserva intenciones y supresión sin reenviar ni reescribir estados comerciales; no es un bloqueo técnico global de arranque de workers. Mantenerlos deshabilitados operativamente, comparar registros de entrega y supresión actuales, resolver incertidumbres y autorizar un procedimiento de conciliación antes de ejecutar cualquier lote. No considerar un lease vencido o estado PENDING restaurado prueba de no entrega.

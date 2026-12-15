@@ -40,3 +40,7 @@ remember-delivery-lab.php admite --check-config, --enqueue-lab y --send-authoriz
 ## Requisitos adicionales 024–025
 
 Todo envío mediante CLI requiere 024 y verificación de schema previa; check-config sigue sin conectar. Modo --send-authorized-with-unsubscribe-lab sólo sobre DB desechable, requiere 025 y afirmación operativa de montaje verificado; no activar en producción. CLI separado de bloqueo/liberación/estado y emisión/purga de capacidad, sin direcciones en argumentos. Ver [85](85-correo-supresion-baja.md).
+
+## Restauración y autorización de ejecución
+
+Después de restore, no copiar automáticamente enabled=true, cuotas, locks o cron al entorno recuperado. Mantener disabled hasta reconciliar supresión, consentimiento, leases y aceptación previa de transporte con fuentes posteriores al snapshot. El fence de acceso de laboratorio no autoriza ni impide por sí solo arrancar esta CLI; preservar aislamiento operativo y credenciales separadas. 49584228054 valida restauración de datos y cuarentena sin enviar mensajes, no recuperación del servicio SMTP.

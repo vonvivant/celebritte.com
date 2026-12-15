@@ -245,3 +245,7 @@ Mantener desactivados el montaje del calendario principal y el correo hasta acep
 ## Aceptación de laboratorio no equivale al hosting — 2026-12-15
 
 Cinco laboratorios de PHP 8.5.13 y MariaDB 11.4.14 aprobados en GitHub-hosted CI, contenedor loopback desechable con digest fijado. No se ha conectado a Hostinger ni verificado FPM, límites, versión MariaDB del plan, TLS, backup/restore ni grants de producción. No copiar el launcher CI a hosting; rechaza explícitamente ese entorno. [42](42-laboratorio-mariadb.md).
+
+## Gate de recuperación actualizado — 2026-12-15
+
+La aceptación de PHP 8.5.13/MariaDB 11.4.14 es exclusivamente de CI hospedado. Nueve round trips lógicos y cuarentena en clones aprobados (49584228054); no demuestra disponibilidad de mariadb-dump, permisos, espacio, cuotas, cron, almacenamiento externo ni RPO/RTO del plan Hostinger. Antes de activar cualquier restauración comercial, verificar integridad coordinada DB/media/config, cuentas/secretos por entorno, acceso de lectura/escritura separado, rotación/revocación, conciliación de efectos externos y autorización explícita de reactivación. Mantener backups fuera del docroot y conservar copia intacta; no ejecutar launcher desechable contra hosting.

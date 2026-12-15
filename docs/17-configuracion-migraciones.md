@@ -252,3 +252,7 @@ Dependencias: identidad, evento y concesiones invitado (009) con publicación/de
 ## Pruebas de schema aislado — 2026-12-15
 
 CI 49562815650 ejecuta nueve esquemas desechables con migración activa 001; publicación/admin valida blobs de borradores 002/005–009/013–016 antes de su DDL aislado. No cambia ledger ni promueve borradores. El launcher crea cuenta de lectura pública por columna únicamente en el contenedor efímero después de poblar fixtures; no ejecutar DDL de grants comercial a partir de este ejemplo. Separación de cuentas migradora/servicios y restore siguen pendientes.
+
+## Estado de conexión y restore — 2026-12-15
+
+PHP 8.5.13/PDO MariaDB 11.4.14 confirmados en CI 49584228054. Conexiones autocommit independientes para alta/verify; cuenta INSERT restringida de alta y SELECT/INSERT/UPDATE de verificación, lector público SELECT por columna con audit exacto. Nueve clones restaurados mediante cuenta destino separada, cotejo de dumps y ledger. No modificar 001 ni aplicar borradores comercialmente; configuración de cuentas y secretos de hosting continúa pendiente.
