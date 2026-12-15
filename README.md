@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-15. Desarrollo parcial. Producción NO-GO.**
 
+## QA, persistencia y conversión de fecha — 2026-12-15
+
+Run 49459471308: 37/41 pasos aprobados; los paneles privados y el archivado Chromium pasan. Cuatro fallos identificados (cuota concurrente, ancho móvil de publicación, texto visual de tarjetas en dos suites). Se ajustan CSS, paridad de texto de DOM, persistencia de cuota sin escrituras redundantes y recolección de procesos de prueba. Fecha principal: elección de fold por extremo, conversión bidireccional y límites UTC. Nuevo job de MariaDB desechable ejecuta identidad, organizador y fecha publicada de forma independiente de UI; no hay aceptación SQL confirmada todavía. [Estado vigente](docs/70-estado-vigente.md).
+
 ## QA 8.5 y privacidad de paneles
 
 CI 49457866826: PHP 8.5.13, preflight sin faltantes, suite PHP completada, 50 defaults Studio aceptados por el validador; el recorrido Chromium se detuvo por selector ambiguo del panel de eventos. Se corrige el selector y se añaden barreras de ciclo de página a Mis eventos y Organizador (invalidación de respuestas pendientes, limpieza y recarga autorizada). El runner integral acumula fallos de suites independientes, sin omitir sus estados ni permitir éxito parcial. Ver [estado y gates](docs/70-estado-vigente.md).
