@@ -35,7 +35,9 @@ sql() {
 }
 ready=false
 for ((i=0;i<60;i++)); do
-  if printf 'SELECT 1;\n' | sql >/dev/null 2>&1; then ready=true; break; fi
+  # The image entrypoint starts a temporary socket-only server before the final listener.
+  # Require loopback TCP readiness as well as root access inside the named container.
+  if python3 -c 'import socket,sys; socket.create_connection(("127.0.0.1",int(sys.argv[1])),1).close()' "$port" 2>/dev/null && printf 'SELECT 1;\n' | sql >/dev/null 2>&1; then ready=true; break; fi
   sleep 1
 done
 if [[ "$ready" != true ]]; then echo 'Disposable MariaDB did not become ready' >&2; exit 1; fi
