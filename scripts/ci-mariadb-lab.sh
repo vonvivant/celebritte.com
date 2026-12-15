@@ -47,6 +47,42 @@ make_config() {
   # Values are synthetic random hex and fixed loopback; never print the credentials.
   (umask 077; printf '{"host":"127.0.0.1","port":%s,"database":"%s","user":"%s","password":"%s"}\n' "$port" "$db" "$account" "$password" > "$path")
 }
+# Offline recovery rehearsal: the only source is a schema just populated by this launcher.
+# The dump is never logged/uploaded, no --databases (no USE/CREATE DATABASE), no DROP or triggers.
+rehearse_restore() (
+  set -euo pipefail
+  local kind=$1 source=$2 target account secret dir
+  [[ "$source" =~ ^celebritte_lab_[0-9a-f]{16}$ ]] || exit 1
+  target=celebritte_lab_$(hex 8) || exit 1
+  [[ "$target" != "$source" ]] || exit 1
+  account=restore_$(hex 6) || exit 1
+  secret=$(hex 32) || exit 1
+  dir=$(mktemp -d "$work/restore.XXXXXXXX") || exit 1
+  chmod 700 "$dir" || exit 1
+  umask 077 || exit 1
+  trap 'rm -f -- "$dir/source.sql" "$dir/key" "$dir/backup.enc" "$dir/recovered.sql" "$dir/redump.sql" "$dir/db.json"; rmdir -- "$dir"' EXIT
+  dump() {
+    docker exec -e MYSQL_PWD="$MARIADB_ROOT_PASSWORD" "$name" mariadb-dump --protocol=socket -uroot \
+      --single-transaction --skip-lock-tables --skip-add-locks --skip-add-drop-table --skip-triggers \
+      --skip-comments --skip-dump-date --order-by-primary --hex-blob "$1"
+  }
+  dump "$source" > "$dir/source.sql" || exit 1
+  test -s "$dir/source.sql" || exit 1
+  bash scripts/php-strict.sh scripts/backup-artifact.php keygen "$dir/key" || exit 1
+  bash scripts/php-strict.sh scripts/backup-artifact.php backup-stream "$dir/key" "$dir/source.sql" "$dir/backup.enc" || exit 1
+  bash scripts/php-strict.sh scripts/backup-artifact.php verify-stream "$dir/key" "$dir/backup.enc" || exit 1
+  bash scripts/php-strict.sh scripts/backup-artifact.php restore-stream "$dir/key" "$dir/backup.enc" "$dir/recovered.sql" || exit 1
+  cmp -s "$dir/source.sql" "$dir/recovered.sql" || exit 1
+  printf "CREATE DATABASE \x60%s\x60 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\nCREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\nGRANT ALL PRIVILEGES ON \x60%s\x60.* TO '%s'@'127.0.0.1';\n" "$target" "$account" "$secret" "$target" "$account" | sql >/dev/null 2>&1 || exit 1
+  # Restricted to the fresh destination, not root. Suppress SQL/client errors containing fixture data.
+  docker exec -i -e MYSQL_PWD="$secret" "$name" mariadb --protocol=tcp -h127.0.0.1 -P"$port" -u"$account" "$target" < "$dir/recovered.sql" >/dev/null 2>&1 || exit 1
+  dump "$target" > "$dir/redump.sql" || exit 1
+  cmp -s "$dir/source.sql" "$dir/redump.sql" || exit 1
+  make_config "$dir/db.json" "$target" "$account" "$secret" || exit 1
+  bash scripts/php-strict.sh scripts/restored-db-lab.php --disposable "$dir/db.json" "$root/public" "$kind" || exit 1
+  echo "RESTORE_ROUNDTRIP_OK: $kind"
+)
+
 failed=()
 run_lab() {
   local kind=$1 db fixture secret login login_secret code=0
@@ -118,6 +154,9 @@ run_lab() {
       ;;
     *) return 2;;
   esac
+  if (( code == 0 )); then
+    rehearse_restore "$kind" "$db" || code=$?
+  fi
   return "$code"
 }
 for kind in identity lifecycle organizer timing remember billing guest admin-oidc publication-admin; do
