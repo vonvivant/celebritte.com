@@ -18,10 +18,14 @@ final class FileRateLimitStore implements RateLimitStore
         $lock=$this->openPrivate($lockPath);
         $held=false; $tmp=null;
         try {
-            for ($i=0;$i<20;++$i) {
+            // Bound contention with a monotonic deadline; fsync can exceed the former 100 ms budget.
+            $deadline=hrtime(true)+1000000000;
+            do {
                 if (flock($lock,LOCK_EX|LOCK_NB)) { $held=true; break; }
-                usleep(5000);
-            }
+                $remaining=$deadline-hrtime(true);
+                if ($remaining<=0) break;
+                usleep((int)min(5000,max(1,intdiv($remaining,1000))));
+            } while (hrtime(true)<$deadline);
             if (!$held) { throw new \RuntimeException('Quota lock unavailable'); }
             $file=$this->openPrivate($statePath);
             try { $raw=stream_get_contents($file,1048577); }
