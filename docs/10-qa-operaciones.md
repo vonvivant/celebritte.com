@@ -444,3 +444,7 @@ Evidencia focalizada: 949 comprobaciones de transporte CSRF PHP 8.4.24, 34 de en
 ## Regresión de límites Remember UTC
 
 `tests/remember_utc_bounds.php` se incorpora a `scripts/test.sh`. PHP 8.4.24 local: 13/13 checks con E_ALL sobre el planificador original cotejado por blob y luego corregido. El caso inicial falla antes del cambio; lint de fuente y prueba aprobado. Esto no acredita PHP 8.5, MariaDB ni entrega real.
+
+## Contención del lock de cuotas
+
+Dos ejecuciones CI con PHP 8.5 (49378711249 y 49457512784) llegaron a `tests/rate_limit.php`, assertion 62, y fallaron. La excepción del hijo antes se descartaba; no se afirma causa exacta a partir de esos logs. Se reprodujo localmente el agotamiento del lock de 100 ms con otro proceso reteniéndolo 300 ms. Se amplió el presupuesto a 1 s; nueva regresión 9/9 y lint aprobados en PHP 8.4.24, con FileRateLimitStore y FixedWindow cotejados y declaración RateLimitStore aislada. Runner incorpora prueba obligatoria con pcntl; CI de la corrección y carga real pendientes.
