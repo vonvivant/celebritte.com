@@ -79,6 +79,27 @@ run_lab() {
       (umask 077; python3 scripts/studio-manifest.py --projects > "$work/projects.json") || return $?
       bash scripts/php-strict.sh scripts/publication-admin-db-lab.php --disposable "$work/$kind.json" "$root/public" < "$work/projects.json" || code=$?
       rm -f -- "$work/projects.json"
+      if (( code == 0 )); then
+        login=reader_$(hex 6) || return 1
+        login_secret=$(hex 32) || return 1
+        if ! {
+          printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
+          printf "GRANT SELECT (user_id,workspace_id,slug) ON \`%s\`.profiles TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (id,state,email_verified_at,locale) ON \`%s\`.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (workspace_id,id,owner_user_id,slug,lifecycle,visibility,index_opt_in,policy_version) ON \`%s\`.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (workspace_id,user_id,role,state) ON \`%s\`.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (workspace_id,event_id,revision_id) ON \`%s\`.event_publications TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (workspace_id,event_id,id,schema_version,payload_json,payload_hash) ON \`%s\`.event_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (workspace_id,event_id,order_id,expires_at,revoked_at,granted_at) ON \`%s\`.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (id,workspace_id,event_id,merchant,environment,state,total_minor,owner_user_id) ON \`%s\`.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (order_id,merchant,environment,observed_status,refunded_minor) ON \`%s\`.billing_payment_bindings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (order_id,workspace_id,event_id,owner_user_id) ON \`%s\`.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+        } | sql >/dev/null 2>&1; then
+          echo 'Synthetic publication reader provisioning failed' >&2; return 1
+        fi
+        make_config "$work/publication-reader.json" "$db" "$login" "$login_secret" || return 1
+        bash scripts/php-strict.sh scripts/publication-reader-db-lab.php --disposable "$work/$kind.json" "$work/publication-reader.json" "$root/public" || code=$?
+      fi
       ;;
     admin-oidc)
       bash scripts/php-strict.sh scripts/admin-oidc-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?

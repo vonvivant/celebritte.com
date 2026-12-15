@@ -255,6 +255,19 @@ try {
     expect($offers2->list($admin,$d,$racePrice->id)['campaigns'][0]['used']===1);
     $q=$db->prepare('SELECT COUNT(*) FROM billing_free_grants WHERE policy_id=?');expect($q->execute([hex2bin($last->id)])&&(int)$q->fetchColumn()===1);
     expect((int)$db->query('SELECT COUNT(*) FROM billing_entitlements')->fetchColumn()===3);
+    // Leave exactly one public synthetic event for the independent read-only account exercise.
+    $stage='reader-fixture';
+    foreach([$db,$second] as $conn)expect($conn->exec('SET timestamp=0')!==false);
+    $q=$db->prepare('SELECT LOWER(HEX(event_id)) FROM billing_free_grants WHERE policy_id=?');
+    expect($q->execute([hex2bin($last->id)]));$winnerId=$q->fetchColumn();
+    expect(is_string($winnerId)&&in_array($winnerId,array_column($contestants,'e'),true));
+    foreach($contestants as $candidate){
+        $digest=Credentials::tokenDigest($candidate['token']);
+        $saved=$draft->save($digest,$candidate['w'],$candidate['e'],0,$candidate['e']===$winnerId?$json:$json2);
+        expect($saved['result']==='SAVED');
+        if($candidate['e']===$winnerId)expect($publish->publish($digest,$candidate['w'],$candidate['e'],$saved['revisionId'],1,1,Visibility::Public,true)['result']==='PUBLISHED');
+    }
+    expect((int)$db->query('SELECT COUNT(*) FROM event_publications')->fetchColumn()===1);
     $ok=true;
 } catch(Throwable) {fwrite(STDERR,"Publication/admin DB lab not confirmed at ".$stage."; assertion ".($n+1)."; discard isolated schema; no provider call or deploy\n");}
 finally {
