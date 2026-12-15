@@ -33,3 +33,7 @@ Las dos rutas originales se conservan; se añaden artwork-portrait y artwork-squ
 ## Continuación vigente
 
 Los apartados anteriores describen el incremento original. [87](87-exportacion-arte-y-tarjeta-privada.md) amplía a cinco hojas públicas, incluyendo QR nominal 20 mm en compactas, descargas PDF/PNG/JPG opcionales y representación privada digital separada. La vista de invitados se regeneró para los enlaces privados. Las hojas físicas no se consideran aprobadas por impresión o escaneo.
+
+## Paridad de texto y tipografía
+
+CI 49459471308 detectó un fallo al comparar innerText (que aplica text-transform) contra texto de proyecto. Pruebas de las 150 variantes y tarjeta/micrositio comparan textContent del encabezado, mantienen comprobaciones de visibilidad, desbordamiento, foco y aislamiento; en arte se verifica además uppercase en noir/vinyl/crown. No se modifica la tipografía ni el renderer generado. Pendiente reejecución Chromium; no es aprobación artística.
