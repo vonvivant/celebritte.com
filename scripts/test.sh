@@ -65,6 +65,7 @@ bash scripts/php-strict.sh tests/public_sitemap_store.php
 bash scripts/php-strict.sh tests/sitemap_partitions.php
 bash scripts/php-strict.sh tests/calendar_public.php
 bash scripts/php-strict.sh tests/rate_limit.php
+bash scripts/php-strict.sh tests/rate_limit_contention.php
 bash scripts/php-strict.sh tests/logout_quota.php
 bash scripts/php-strict.sh tests/logout_gateway_isolated.php
 bash scripts/php-strict.sh tests/session_transport.php
