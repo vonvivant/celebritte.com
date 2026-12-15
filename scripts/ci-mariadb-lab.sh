@@ -170,7 +170,25 @@ run_lab() {
           echo 'Synthetic mail account provisioning failed' >&2; return 1
         fi
         make_config "$work/mail.json" "$db" "$login" "$login_secret" || return 1
-        bash scripts/php-strict.sh scripts/organizer-worker-db-lab.php --disposable "$work/$kind.json" "$work/mail.json" "$root/public" || code=$?
+        local links_login links_secret
+        links_login=links_$(hex 6) || return 1
+        links_secret=$(hex 32) || return 1
+        if ! {
+          printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$links_login" "$links_secret"
+          printf "GRANT SELECT (dedupe_key,workspace_id,event_id,occurrence_id,recipient_id,kind,locale,state,attempts,lease_generation,lease_until,available_at,created_at), UPDATE (state,attempts,lease_generation,lease_until,available_at) ON \x60%s\x60.organizer_outbox TO '%s'@'127.0.0.1';\n" "$db" "$links_login"
+          printf "GRANT SELECT (id,workspace_id,owner_user_id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$links_login"
+          printf "GRANT SELECT (id,email_key,email_verified_at,state) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$links_login"
+          printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$links_login"
+          printf "GRANT SELECT (workspace_id,event_id,recipient_id,email_digest,verified_at,enabled,enabled_at,version) ON \x60%s\x60.organizer_notification_consent TO '%s'@'127.0.0.1';\n" "$db" "$links_login"
+          printf "GRANT SELECT (email_digest,reason,blocked,version,changed_at) ON \x60%s\x60.organizer_mail_suppression TO '%s'@'127.0.0.1';\n" "$db" "$links_login"
+        } | sql >/dev/null 2>&1; then
+          echo 'Synthetic mail account provisioning failed' >&2; return 1
+        fi
+        make_config "$work/mail-links.json" "$db" "$links_login" "$links_secret" || return 1
+        if ! printf "GRANT SELECT (token_digest,email_digest,issued_at,expires_at), INSERT (token_digest,email_digest,issued_at,expires_at) ON \x60%s\x60.organizer_mail_unsubscribe_tokens TO '%s'@'127.0.0.1';\n" "$db" "$links_login" | sql >/dev/null 2>&1; then
+          echo 'Synthetic unsubscribe issuance grant failed' >&2; return 1
+        fi
+        bash scripts/php-strict.sh scripts/organizer-worker-db-lab.php --disposable "$work/$kind.json" "$work/mail.json" "$work/mail-links.json" "$root/public" || code=$?
       fi
       ;;
     publication-admin)

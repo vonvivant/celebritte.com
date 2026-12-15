@@ -100,7 +100,9 @@ final class SchemaSecurity
     /** Strict parser for MariaDB's column-list syntax; unknown representations fail closed. */
     public static function columnGrants(string $service,string $database,string $account,mixed $role,#[\SensitiveParameter] array $grants):void
     {
-        $expected=self::COLUMN_ROLES[$service]??null;
+        $expected=$service==='organizer_mail_links'?
+            self::COLUMN_ROLES['organizer_mail']+['organizer_mail_unsubscribe_tokens'=>['SELECT'=>['token_digest','email_digest','issued_at','expires_at'],'INSERT'=>['token_digest','email_digest','issued_at','expires_at']]]:
+            (self::COLUMN_ROLES[$service]??null);
         if($expected===null||!preg_match('/\A[A-Za-z0-9_]{1,64}\z/D',$database)||!preg_match('/\A([A-Za-z0-9_]{1,80})@(localhost|127\.0\.0\.1)\z/D',$account,$m)||$role!==null||!array_is_list($grants)||count($grants)!==count($expected)+1)throw new \RuntimeException('Column grant contract differs');
         $suffix=' TO '.chr(96).$m[1].chr(96).'@'.chr(96).$m[2].chr(96);
         $base='GRANT USAGE ON *.*'.$suffix;$usage=false;$actual=[];

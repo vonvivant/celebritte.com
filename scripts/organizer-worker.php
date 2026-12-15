@@ -8,7 +8,7 @@ if ($argc!==5 || !in_array($argv[1]??'',['--check-config','--send-authorized','-
     fwrite(STDERR,"Usage: organizer-worker.php --check-config|--send-authorized|--send-authorized-with-unsubscribe-lab DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT\n"); exit(2);
 }
 use Celebritte\Event\{PdoOrganizerUnsubscribe,UnsubscribeLinkMailTransport,PdoOrganizerMailSuppression,SuppressedOrganizerRecipient,PdoOrganizerOutbox,PdoOrganizerNotificationConsent,QuotaLimitedOrganizerOutbox,OrganizerOutboxWorker};
-use Celebritte\Infrastructure\{DatabaseConfig,PhpRuntime,SmtpWorkerConfig};
+use Celebritte\Infrastructure\{DatabaseConfig,PhpRuntime,SmtpWorkerConfig,PdoSchemaSecurity};
 use Celebritte\Security\FileRateLimitStore;
 try {
     $root=dirname(__DIR__);
@@ -16,6 +16,8 @@ try {
     require_once $root.'/src/Infrastructure/PhpRuntime.php';
     require_once $root.'/src/Infrastructure/SmtpWorkerConfig.php';
     require_once $root.'/src/Event/QuotaLimitedOrganizerOutbox.php';
+    require_once $root.'/src/Infrastructure/SchemaSecurity.php';
+    require_once $root.'/src/Infrastructure/PdoSchemaSecurity.php';
     PhpRuntime::assertSupported();
     $database=DatabaseConfig::load($argv[2],$argv[4],$root);
     $config=SmtpWorkerConfig::load($argv[3],$argv[4],$root);
@@ -28,7 +30,9 @@ try {
     $result=$config->exclusively(static function() use ($database,$config,$links): array {
         $pdo=$database->connect();
         if ($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database->database || !str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB')) throw new RuntimeException('Unexpected worker database');
-        // Verify availability of the required draft columns before any claim/quarantine. Not a schema/grant audit.
+        // Reject broad, wrong-role or delegated credentials before any claim/quarantine or SMTP.
+        PdoSchemaSecurity::columnRole($pdo,$links?'organizer_mail_links':'organizer_mail');
+        // Verify required draft columns as an additional check, not complete schema acceptance.
         foreach ([
             'SELECT dedupe_key,workspace_id,event_id,occurrence_id,recipient_id,kind,locale,state,attempts,lease_generation,lease_until,available_at,created_at FROM organizer_outbox LIMIT 0',
             'SELECT email_digest,reason,blocked,version,changed_at FROM organizer_mail_suppression LIMIT 0',
