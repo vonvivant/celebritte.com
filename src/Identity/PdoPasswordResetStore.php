@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Celebritte\Identity;
 
-/** Experimental 001 adapter. Uses the same account-first write lock as password session issuance. */
+/** MariaDB 001 adapter exercised in disposable CI. Uses the same account-first write lock as password session issuance. */
 final class PdoPasswordResetStore implements PasswordResetStore
 {
     public function __construct(private readonly \PDO $pdo)

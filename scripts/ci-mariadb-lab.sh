@@ -126,12 +126,18 @@ run_lab() {
       if (( code == 0 )); then
         login=signup_$(hex 6) || return 1
         login_secret=$(hex 32) || return 1
-        local verifier verifier_secret
+        local verifier verifier_secret resetter resetter_secret
         verifier=verify_$(hex 6) || return 1
         verifier_secret=$(hex 32) || return 1
+        resetter=reset_$(hex 6) || return 1
+        resetter_secret=$(hex 32) || return 1
         if ! {
           printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
           printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$verifier" "$verifier_secret"
+          printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$resetter" "$resetter_secret"
+          printf "GRANT SELECT (id,state,email_verified_at,password_hash), UPDATE (password_hash) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$resetter"
+          printf "GRANT SELECT (token_digest,user_id,purpose,consumed_at,revoked_at,expires_at), INSERT (token_digest,user_id,purpose,created_at,expires_at), UPDATE (consumed_at,revoked_at) ON \x60%s\x60.identity_tokens TO '%s'@'127.0.0.1';\n" "$db" "$resetter"
+          printf "GRANT SELECT (user_id,revoked_at), UPDATE (revoked_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$resetter"
           printf "GRANT INSERT (id,email_key,password_hash,locale,created_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
           printf "GRANT INSERT (id,created_at) ON \x60%s\x60.workspaces TO '%s'@'127.0.0.1';\n" "$db" "$login"
           printf "GRANT INSERT (workspace_id,user_id,role,state,created_at) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
@@ -143,7 +149,8 @@ run_lab() {
         fi
         make_config "$work/signup.json" "$db" "$login" "$login_secret" || return 1
         make_config "$work/verify.json" "$db" "$verifier" "$verifier_secret" || return 1
-        bash scripts/php-strict.sh scripts/identity-restricted-db-lab.php --disposable "$work/$kind.json" "$work/signup.json" "$work/verify.json" "$root/public" || code=$?
+        make_config "$work/reset.json" "$db" "$resetter" "$resetter_secret" || return 1
+        bash scripts/php-strict.sh scripts/identity-restricted-db-lab.php --disposable "$work/$kind.json" "$work/signup.json" "$work/verify.json" "$work/reset.json" "$root/public" || code=$?
       fi
       ;;
     organizer)
