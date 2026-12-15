@@ -351,3 +351,7 @@ Checkout usa READ COMMITTED por transacción y locks explícitos; las lecturas p
 ## Fronteras de recuperación y lectura pública — 2026-12-15
 
 Se separa el lector público del factory de escritura mediante capacidad opcional del montaje privado; el lector diferido obtiene PDO/audita grants sólo tras cuota. La política de filas sigue en PdoPublishedEventReader, no en SQL grants. Backups V1/V2 y sets autentican artefactos explícitos; restore lógico de CI crea esquema nuevo, verifica igualdad, ledger/FK y luego cuarentena de acceso. Nunca reactivar pagos/SMTP desde una copia por igualdad de bytes: conciliar efectos externos antes de habilitar workers. Alta/verificación usan transacción autocommit independiente; defaults de 001 fijan estado inicial.
+
+## Fronteras de servicios y autorización final — 2026-12-15
+
+Roles SQL por capacidad: signup/verify/reset/public/organizer_mail/links/mp_webhook/reconcile. Auditor exacto no implementa RLS. CLI audita antes de claim; webhook HTTP tiene factory independiente con PDO diferido tras validación/cuota. Factory legado conserva compatibilidad de montaje de laboratorio; no afirmar despliegue separado obligatorio. Receptor INSERT sin UPDATE y replay 1062/lectura bloqueada. OIDC revalida prueba tras escrituras y sesión de enlace antes de revocación. Sin producción.

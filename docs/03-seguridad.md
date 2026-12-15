@@ -310,3 +310,7 @@ Publicación, checkout, despacho y grant gratuito revalidan autorización final 
 ## Recuperación y separación SQL — 2026-12-15
 
 Copia restaurada desechable se comprueba antes de mutar, luego se revocan sesiones/tokens pendientes/grants y admin, deshabilitan principales, retiran publicaciones y opt-in y eliminan intentos OIDC. Verificación InnoDB, ledger fijado, lock, rollback inducido e idempotencia; fuente permanece idéntica. No resuelve contraseñas/identidades borradas posteriores al snapshot, efectos externos ni activación de servicio. Mantener workers bloqueados operativamente. Conjuntos cifrados rechazan mezcla de miembros; no son mecanismo antirrollback de copia antigua. Lector público separado audita grants exactos tras cuota; registro y verificación exigen autocommit. Cuentas restringidas no equivalen a RLS. Evidencia y límites en 41/42/70/71.
+
+## Grants y autorización federada — 2026-12-15
+
+CI 49600333800 valida grants por columna con cuentas reales y rechazos amplios/cruzados. Receptor webhook sin UPDATE; separar reconciliación. CLI audita antes de claim; validación/cuota antes de conexión de webhook dedicado. OIDC autocommit y hash tras Argon2id, prueba ID-token final y rollback si vence. No RLS; el fence de recuperación no bloquea globalmente workers ni resuelve efectos externos. Hosting NO-GO.

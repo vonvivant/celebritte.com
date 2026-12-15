@@ -44,3 +44,7 @@ Todo envío mediante CLI requiere 024 y verificación de schema previa; check-co
 ## Restauración y autorización de ejecución
 
 Después de restore, no copiar automáticamente enabled=true, cuotas, locks o cron al entorno recuperado. Mantener disabled hasta reconciliar supresión, consentimiento, leases y aceptación previa de transporte con fuentes posteriores al snapshot. El fence de acceso de laboratorio no autoriza ni impide por sí solo arrancar esta CLI; preservar aislamiento operativo y credenciales separadas. 49584228054 valida restauración de datos y cuarentena sin enviar mensajes, no recuperación del servicio SMTP.
+
+## Auditoría previa al lote — 2026-12-15
+
+--send-authorized exige organizer_mail y --send-authorized-with-unsubscribe-lab exige organizer_mail_links. Antes de claim/transporte, verifica SHOW GRANTS exacto por columna, sesión, cuenta/rol y ausencia de delegación. Variante links añade sólo SELECT/INSERT de token_digest/email_digest/issued_at/expires_at de organizer_mail_unsubscribe_tokens, sin UPDATE/DELETE ni modificación de supresión. --check-config sigue sin DB ni envío. CI 49600333800: 54 SQL sobre adaptadores/worker y emisor, no CLI con SMTP real. Los permisos candidatos anteriores quedan acotados por SchemaSecurity::columnGrants. No activar cron ni usar cuenta migradora.

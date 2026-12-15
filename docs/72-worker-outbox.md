@@ -44,3 +44,7 @@ Los CLI de entrega requieren 024, usan SuppressedOrganizerRecipient y activan pr
 ## Recuperación de copia antigua
 
 Un outbox restaurado puede anteceder a una aceptación SMTP o una baja posterior al snapshot. La cuarentena de acceso de 49584228054 conserva intenciones y supresión sin reenviar ni reescribir estados comerciales; no es un bloqueo técnico global de arranque de workers. Mantenerlos deshabilitados operativamente, comparar registros de entrega y supresión actuales, resolver incertidumbres y autorizar un procedimiento de conciliación antes de ejecutar cualquier lote. No considerar un lease vencido o estado PENDING restaurado prueba de no entrega.
+
+## Ejecución persistente restringida — 2026-12-15
+
+49600333800: 54 aserciones SQL de worker con cuenta limitada y transporte sintético. Se ejecuta claim/eligible/resolve/complete real: aceptación, PENDING con backoff, AMBIGUOUS sin reenvío, cuarentena de lease vencido, SUPPRESSED sin transporte. Emisor separado de enlaces de baja, digest/TTL 90 días y supresión previa al transporte. La cuenta no cambia consentimiento, destinatario, preferencias ni cuerpo de inbox. No SMTP real ni certificación de entrega; no autoriza cron ni recuperación de efectos externos.

@@ -945,3 +945,7 @@ DT-005/006/007/009/010/022: evidencia SQL integrada con publicación de fábrica
 ## Avance — recuperación y separación de identidad, 2026-12-15
 
 DT-008: nueve restores reales aislados, cifrado y cotejo exacto, 728 controles post-restore y 204 de cuarentena/rollback; set SQL/catálogo y 154 aserciones multiartefacto. Pendientes coordinación DB/media/config comercial, rotación, retención, RPO/RTO, conciliación y reactivación autorizada. DT-003/026/031/033: autocommit de alta/verify, 39 ciclo SQL, cuentas restringidas signup/verify 29/29 PASS en 49584228054. DT-004/006/027/029: lector separado y grants exactos 37 SQL, 109 auditoría y 70 montaje; no RLS y falta permisos mínimos restantes. DT-017: baseline 124/43/42 PASS; última revisión integral pendiente. Mantener los 61 registros (60 P0/1 P1), sin cierre integral por evidencia parcial.
+
+## Avance — cuentas y workers, 2026-12-15
+
+DT-003/026/031/033/039: alta/verify/reset grants exactos 55 SQL, revocación propia; entrega/ciclo público pendientes. DT-007/020: webhook/reconciliación separadas, 56 SQL, sin proveedor. DT-011/058: avisos/baja restringidos 54 SQL; Remember, SMTP real y cron abiertos. DT-019: 88 admin/OIDC SQL y 11 PDO guionado, vigencia final; proveedores/linking completo pendientes. DT-004/006/027/029: ocho perfiles de columnas auditados; otros servicios y RLS pendientes. DT-017: integral 4081b9a 124/43/43 PASS; 49600333800 integral pendiente. DT-008: 9/9 restore/cuarentena reejecutados, no recuperación comercial. 61 abiertos (60 P0/1 P1).

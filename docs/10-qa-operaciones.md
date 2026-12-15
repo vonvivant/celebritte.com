@@ -502,3 +502,7 @@ Run 49549004616: smoke no iniciado por apt 403 en repositorio Microsoft del runn
 ## Recuperación y regresión — 2026-12-15
 
 49563612122/152609737951 confirma 124/124 PHP, 43/43 Studio, 42/42 QA, además SQL y smoke del mismo run. 49583844897/152682274985: 9/9 SQL + 9/9 round trips, 1738 aserciones cuantificadas, backup 50/190/154, lector 37, seguridad de grants 109, montaje 70, alta 195, verificación 77 (las últimas suites PHP son con dobles). Se corrige etiquetado de runner backup_set.py para no ejecutar backup_stream dos veces, el runner integral pasa de 42 a 43 pasos al incorporar suite real. Los nuevos runs integrales pueden permanecer en cola; no inferir éxito por SQL/smoke. 49584228054/152683655278: 1767 SQL cuantificadas (29 alta/verify añadidas), nueve restore, 394 backup y focalizadas; smoke PASS. 49581537192/152674005700: integral 124/43/42 PASS en 13efd35. Integral de 4081b9a pendiente. CI contiene datos sintéticos y no acredita hosting ni restauración de servicio.
+
+## Evidencia de cuentas de servicio — 2026-12-15
+
+49584228054/152683655418: integral 4081b9a PASS 124 PHP, 43 Studio, 43 QA. 49600333800/152741564336: 9/9 SQL, 1909 aserciones, 394 backup, 201 billing/guest/publicación, 195/77 identidad, 133 grants, 70 montaje, 11 OIDC PASS; smoke 152741564915 PASS. Integral 152741564736 pendiente. Fallos 49599608056/49599897624/49600100690 en recepción restringida; probe 1143, solución 732d4cf INSERT sin UPDATE, 1062 específico y lectura bloqueada, sin relajar grants. No contar runs cancelados como pruebas. Transportes/datos sintéticos.

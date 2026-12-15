@@ -374,3 +374,7 @@ CI 49562815650 confirma publicación/admin y carreras de cinco operaciones crít
 ## Recuperación y grants — 2026-12-15
 
 Ensayo de restore y cuarentena limitado a nueve esquemas descartables; no se restaura producción. Backup set autentica inventario y miembros, no frescura ni consistencia comercial. Cuarentena revoca accesos y retira publicación en copia, conserva datos para reconciliación y no activa workers. Lector público comprueba SHOW GRANTS exacto, conexión diferida tras cuota y sin fallback a escritor; no RLS. Alta/verificación exigen autocommit, cuentas separadas de columnas candidatas con 29 aserciones SQL aprobadas en 49584228054. No registrar secretos, dumps, hashes de credenciales o grants crudos.
+
+## Separación de servicios — 2026-12-15
+
+Perfiles public/signup/verify/reset/organizer_mail/links/mp_webhook/reconcile auditados en MariaDB; no RLS. Webhook sin UPDATE, worker separado, validación/cuota antes de conexión independiente. CLI audita antes de mutar cola. OIDC revalida prueba/sesión. CI 49600333800 nueve labs PASS; datos/transportes sintéticos, sin proveedor real. No imprimir SHOW GRANTS, mensajes PDO, bearer ni destinos. Producción NO-GO.

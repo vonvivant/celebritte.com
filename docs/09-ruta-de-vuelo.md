@@ -465,3 +465,7 @@ Los recorridos de publicación/admin, HTTP de aplicación con DB y cinco carrera
 ## Dependencias después del restore aislado — 2026-12-15
 
 Nueve round trips, cuarentena e integración SQL/catálogo aprobados en 49583844897; no equivalen a restore comercial. Priorizar (1) extender grants al reset, organizador, billing, admin, guest y workers (alta/verify 29/29 PASS en 49584228054), integración HTTP real con cuentas separadas; (2) recuperación coordinada DB/media/config, custodia, RPO/RTO y conciliación de efectos externos; (3) proveedores autorizados y entorno Hostinger; (4) calidad premium de las 50 bases, media/editor, ES/EN/PT y CMS/SEO. Continuar trabajos independientes de accesos externos. Sin cierre de DT ni cambio de NO-GO.
+
+## Dependencias tras cuentas restringidas — 2026-12-15
+
+49600333800 confirma nueve labs, 1909 SQL y nueve restores; identidad, público, correo y webhook/reconcile con cuentas limitadas. Priorizar permisos restantes owner/guest/admin/Remember, montaje HTTP obligatorio separado y TLS/FPM, recuperación comercial/conciliación, proveedores/hosting. En paralelo 50 bases premium, editor/media, i18n y CMS/SEO. Sin cierre integral ni autorización comercial.
