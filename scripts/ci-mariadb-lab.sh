@@ -123,6 +123,28 @@ run_lab() {
       ;;
     lifecycle)
       bash scripts/php-strict.sh scripts/identity-lifecycle-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
+      if (( code == 0 )); then
+        login=signup_$(hex 6) || return 1
+        login_secret=$(hex 32) || return 1
+        local verifier verifier_secret
+        verifier=verify_$(hex 6) || return 1
+        verifier_secret=$(hex 32) || return 1
+        if ! {
+          printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
+          printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$verifier" "$verifier_secret"
+          printf "GRANT INSERT (id,email_key,password_hash,locale,created_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT INSERT (id,created_at) ON \x60%s\x60.workspaces TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT INSERT (workspace_id,user_id,role,state,created_at) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT INSERT (user_id,workspace_id,slug,created_at) ON \x60%s\x60.profiles TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (id,state,email_verified_at), UPDATE (email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$verifier"
+          printf "GRANT SELECT (token_digest,user_id,purpose,consumed_at,revoked_at,expires_at), INSERT (token_digest,user_id,purpose,created_at,expires_at), UPDATE (consumed_at,revoked_at) ON \x60%s\x60.identity_tokens TO '%s'@'127.0.0.1';\n" "$db" "$verifier"
+        } | sql >/dev/null 2>&1; then
+          echo 'Synthetic identity role provisioning failed' >&2; return 1
+        fi
+        make_config "$work/signup.json" "$db" "$login" "$login_secret" || return 1
+        make_config "$work/verify.json" "$db" "$verifier" "$verifier_secret" || return 1
+        bash scripts/php-strict.sh scripts/identity-restricted-db-lab.php --disposable "$work/$kind.json" "$work/signup.json" "$work/verify.json" "$root/public" || code=$?
+      fi
       ;;
     organizer)
       bash scripts/php-strict.sh scripts/organizer-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?

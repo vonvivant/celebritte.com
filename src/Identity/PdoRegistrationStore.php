@@ -36,10 +36,12 @@ final class PdoRegistrationStore implements RegistrationStore
             if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || !$this->pdo->beginTransaction()) {
                 throw new \RuntimeException('Independent autocommit connection required');
             }
-            $this->insert('INSERT INTO users (id,email_key,password_hash,email_verified_at,state,locale,created_at) VALUES (?,?,?,NULL,\'ACTIVE\',?,UTC_TIMESTAMP(6))', [$user,$emailKey,$passwordHash,$locale]);
+            // 001 fixes the initial email verification, state and profile visibility defaults.
+            // Do not grant the signup account INSERT on those policy columns.
+            $this->insert('INSERT INTO users (id,email_key,password_hash,locale,created_at) VALUES (?,?,?,?,UTC_TIMESTAMP(6))', [$user,$emailKey,$passwordHash,$locale]);
             $this->insert('INSERT INTO workspaces (id,created_at) VALUES (?,UTC_TIMESTAMP(6))', [$workspace]);
             $this->insert('INSERT INTO memberships (workspace_id,user_id,role,state,created_at) VALUES (?,?,\'OWNER\',\'ACTIVE\',UTC_TIMESTAMP(6))', [$workspace,$user]);
-            $this->insert('INSERT INTO profiles (user_id,workspace_id,slug,public_opt_in,created_at) VALUES (?,?,?,0,UTC_TIMESTAMP(6))', [$user,$workspace,$slug]);
+            $this->insert('INSERT INTO profiles (user_id,workspace_id,slug,created_at) VALUES (?,?,?,UTC_TIMESTAMP(6))', [$user,$workspace,$slug]);
             if (!$this->pdo->commit()) { throw new \RuntimeException('Commit not confirmed'); }
         } catch (\Throwable) {
             try { if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); } } catch (\Throwable) {}

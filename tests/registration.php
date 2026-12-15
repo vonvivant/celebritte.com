@@ -73,12 +73,12 @@ checkRegistration($db->commits===1 && $db->rollbacks===0 && !$db->active);
 checkRegistration(count($db->writes)===4);
 foreach (['users','workspaces','memberships','profiles'] as $i=>$table) { checkRegistration(str_starts_with($db->writes[$i][0],'INSERT INTO '.$table.' ')); }
 checkRegistration($db->writes[0][1]===[hex2bin($row[0]),$row[2],$row[3],$row[5]]);
-checkRegistration(str_contains($db->writes[0][0],"NULL,'ACTIVE'"));
+checkRegistration(!str_contains($db->writes[0][0],'email_verified_at')&&!str_contains($db->writes[0][0],'state'));
 checkRegistration($db->writes[1][1]===[hex2bin($row[1])]);
 checkRegistration($db->writes[2][1]===[hex2bin($row[1]),hex2bin($row[0])]);
 checkRegistration(str_contains($db->writes[2][0],"'OWNER','ACTIVE'"));
 checkRegistration($db->writes[3][1]===[hex2bin($row[0]),hex2bin($row[1]),$row[4]]);
-checkRegistration(str_contains($db->writes[3][0],',0,UTC_TIMESTAMP'));
+checkRegistration(!str_contains($db->writes[3][0],'public_opt_in'));
 for ($i=1;$i<=4;++$i) {
     $db=new FakeAccountPdo(); $db->failAt=$i; $adapter=new PdoRegistrationStore($db);
     try { $adapter->create(...$row); checkRegistration(false); }
