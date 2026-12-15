@@ -311,3 +311,7 @@ Con flag rememberHistory, dashboard devuelve rememberHistory.items (hasta 100) y
 ## Preferencias globales de correo opcional
 
 Flag mailSuppression de OrganizerBootstrap::assemble, false por defecto. Snapshot propietario incluye mailSuppressed booleano, sin dirección, hash ni motivo. Panel muestra aviso en notificaciones y Remember cuando true; las preferencias locales pueden editarse pero no levantan bloqueo global. No se devuelve este estado a invitados. Ver [85](85-correo-supresion-baja.md).
+
+## Ciclo de página privada
+
+Al abandonar la vista (pagehide), se invalidan lecturas, mutaciones RSVP/contenido y previsualización Remember pendientes; se eliminan tokens CSRF y DOM de los datos privados. Las continuaciones, errores y finally de la época anterior no pueden modificar la vista restaurada. pageshow persistido obliga a nueva lectura autorizada. No cancela una transacción ya iniciada ni sincroniza datos entre pestañas; el servidor conserva CAS y autorización por operación. Regresión Chromium controlada añadida al runner, pendiente evidencia del recorrido completo y BFCache real.
