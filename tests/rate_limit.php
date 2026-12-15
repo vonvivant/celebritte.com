@@ -55,9 +55,9 @@ try {
     // Parallel processes on this local filesystem: exactly eight approvals for a shared budget.
     if (function_exists('pcntl_fork') && time()%900<890) {
         $pids=[];
-        for ($i=0;$i<16;++$i) { $pid=pcntl_fork(); if ($pid===-1) { throw new RuntimeException('fork failed'); } if ($pid===0) { try { exit((new FileRateLimitStore($dir))->consume([[$a,8,900]])?10:11); } catch (Throwable) { exit(12); } } $pids[]=$pid; }
+        for ($i=0;$i<16;++$i) { $pid=pcntl_fork(); if ($pid===-1) { throw new RuntimeException('fork failed'); } if ($pid===0) { try { exit((new FileRateLimitStore($dir))->consume([[$a,8,900]])?10:11); } catch (Throwable $e) { fwrite(STDERR,'Synthetic quota child failed: '.$e->getMessage().PHP_EOL); exit(12); } } $pids[]=$pid; }
         $yes=0; $no=0;
-        foreach ($pids as $pid) { pcntl_waitpid($pid,$status); checkQuota(pcntl_wifexited($status)); $code=pcntl_wexitstatus($status); checkQuota(in_array($code,[10,11],true)); $yes+=(int)($code===10); $no+=(int)($code===11); }
+        foreach ($pids as $pid) { checkQuota(pcntl_waitpid($pid,$status)===$pid && pcntl_wifexited($status)); $code=pcntl_wexitstatus($status); checkQuota(in_array($code,[10,11],true)); $yes+=(int)($code===10); $no+=(int)($code===11); }
         checkQuota($yes===8 && $no===8); echo "Parallel quota: $yes allowed, $no denied\n";
     } else { echo "SKIP parallel quota (pcntl/window boundary)\n"; }
 } finally { foreach (glob($dir.'/*') as $file) { unlink($file); } rmdir($dir); }
