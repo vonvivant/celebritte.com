@@ -36,7 +36,12 @@ with sync_playwright() as p:
     for project in projects:
         for density in ("minimal", "intermediate", "advanced"):
             load({**project, "density": density})
-            assert page.locator(".invite-card h1").inner_text() == project["title"]
+            # innerText applies CSS text-transform; compare authored content, not typography.
+            heading = page.locator(".invite-card h1")
+            assert heading.text_content() == project["title"], (project["style"], density, heading.text_content())
+            assert heading.is_visible()
+            if project["style"] in ("noir", "vinyl", "crown"):
+                assert heading.evaluate("(e)=>getComputedStyle(e).textTransform") == "uppercase"
             assert page.locator(".invite-card a.open-invite").get_attribute("href") == url
             assert page.locator(".invite-card button").count() == 0
             assert page.locator(".opening-art").count() == (0 if density == "minimal" else 1)
