@@ -1,6 +1,10 @@
 # Celebritte — invitaciones y experiencias
 
-**Versión 0.62.0 — 2026-12-14. Desarrollo parcial. Producción NO-GO.**
+**Versión 0.62.0 — 2026-12-15. Desarrollo parcial. Producción NO-GO.**
+
+## QA 8.5 y privacidad de paneles
+
+CI 49457866826: PHP 8.5.13, preflight sin faltantes, suite PHP completada, 50 defaults Studio aceptados por el validador; el recorrido Chromium se detuvo por selector ambiguo del panel de eventos. Se corrige el selector y se añaden barreras de ciclo de página a Mis eventos y Organizador (invalidación de respuestas pendientes, limpieza y recarga autorizada). El runner integral acumula fallos de suites independientes, sin omitir sus estados ni permitir éxito parcial. Ver [estado y gates](docs/70-estado-vigente.md).
 
 ## Consentimiento verificable de destinatario — laboratorio
 
