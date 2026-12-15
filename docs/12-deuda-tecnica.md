@@ -911,3 +911,7 @@ Corregida la discrepancia entre cálculo civil y rango UTC del ledger; regresió
 ## Contención del lock de cuotas
 
 DT-044/017: corregida fragilidad de presupuesto de espera del lock bajo contención, sin relajación de cuotas; 9 comprobaciones nuevas con procesos/FS reales locales. El fallo de CI anterior en la aserción 62 no incluye causa del hijo; se incorpora diagnóstico de fixture y verificación de waitpid. Pendientes CI verde, carga FPM, saturación, recuperación, almacenamiento y seguridad del hosting. Sin cierre de IDs.
+
+## Evidencia de QA y ciclo de página
+
+DT-017/044: CI 49457866826 confirmó suite PHP 8.5.13, 91 cuotas y 9 contención; DT-011 también 13 límites UTC. Permanece pendiente CI integral (fallo posterior de locator Chromium), carga y FS de hosting. DT-032/052/057/059: Mis eventos y Organizador ahora invalidan el estado y respuestas asíncronas al salir de página, restauran sólo con GET fresco. Test browser controlado incorporado; pruebas BFCache real, autorización SQL/HTTP y condiciones de carrera pendientes. No cerrar IDs por el resultado parcial. Runner integral de suites independientes validado con 5 checks sintéticos locales; ver [10](10-qa-operaciones.md).
