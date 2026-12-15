@@ -94,4 +94,12 @@ $db=new DeliveryPdo([$lock,...$live,$blockedList],$now);ck($blockedFactory($db)-
 $blockedResolve=$resolve;$blockedResolve[0][]='organizer_mail_suppression';$blockedResolve[0][]='b.changed_at>=o.planned_at';$blockedResolve[1]=false;
 $db=new DeliveryPdo([$lock,...$live,$blockedResolve],$now);ck($blockedFactory($db)->resolve($lease)===null&&$db->queue===[]);
 $blockedResolve[1]=$row;$db=new DeliveryPdo([$lock,...$live,$blockedResolve,...$live,$last],$now);ck($blockedFactory($db)->resolve($lease)==='owner@example.invalid'&&$db->queue===[]);
+// Canonical legacy rule cannot resolve a destination; malformed storage remains an error.
+$legacy=$resolve;$legacy[1]['rule_json']=json_encode(array_replace($f,['zone'=>'Asia/Tokyo','local'=>'2000-01-01T00:00:00']),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+$db=new DeliveryPdo([$lock,...$live,$legacy],$now);
+ck($factory($db)->resolve($lease)===null&&$db->queue===[]&&!$db->active&&end($db->log)==='commit');
+$corrupt=$legacy;$corrupt[1]['rule_json']=' '.$legacy[1]['rule_json'];
+$db=new DeliveryPdo([$lock,...$live,$corrupt],$now);
+try{$factory($db)->resolve($lease);throw new LogicException('Expected rejection');}
+catch(RuntimeException $ex){ck($ex->getMessage()==='Remember destination unavailable'&&end($db->log)==='rollback');}
 echo "$n Remember delivery queue scripted PDO checks passed\n";
