@@ -915,3 +915,7 @@ DT-044/017: corregida fragilidad de presupuesto de espera del lock bajo contenci
 ## Evidencia de QA y ciclo de página
 
 DT-017/044: CI 49457866826 confirmó suite PHP 8.5.13, 91 cuotas y 9 contención; DT-011 también 13 límites UTC. Permanece pendiente CI integral (fallo posterior de locator Chromium), carga y FS de hosting. DT-032/052/057/059: Mis eventos y Organizador ahora invalidan el estado y respuestas asíncronas al salir de página, restauran sólo con GET fresco. Test browser controlado incorporado; pruebas BFCache real, autorización SQL/HTTP y condiciones de carrera pendientes. No cerrar IDs por el resultado parcial. Runner integral de suites independientes validado con 5 checks sintéticos locales; ver [10](10-qa-operaciones.md).
+
+## Regresiones y motor SQL CI
+
+DT-017/044: 37/41 pasos de CI anterior, cuatro fallos documentados; corrección de contención/I/O y recolección de procesos de prueba, 9/9 + 9/9 locales. DT-006/010/014/041: CSS móvil y pruebas de paridad de texto tipográfico corregidas, falta CI/aceptación visual. DT-011/059: fecha principal con folds independientes, roundtrip y rango UTC, 38/38 V8; falta DOM/SQL. DT-002/004/023/027–030/057: nuevo job real MariaDB desechable para migración 001, identidad, organizador y calendario publicado; sin evidencia de aprobación aún. Restan migraciones completas, grants de producción, concurrencia real, aislamiento y restore. Mantener 61 IDs abiertos; no confundir job preparado con validación ejecutada.
