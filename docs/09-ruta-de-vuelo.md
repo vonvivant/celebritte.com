@@ -461,3 +461,7 @@ Ocho laboratorios SQL pasan (ver 42 y 70). Facturación, invitados y admin/OIDC 
 ## Dependencias tras integración SQL — 2026-12-15
 
 Los recorridos de publicación/admin, HTTP de aplicación con DB y cinco carreras tienen evidencia positiva en 49562815650. Priorizar por dependencias: (1) permisos mínimos por subsistema y gates de schema/restore; (2) montaje HTTP real y pruebas concurrentes ampliadas; (3) integración sandbox de pago, OIDC y SMTP con credenciales autorizadas; (4) medios/editor, calidad artística y revisión comercial de 50 bases, localización y CMS/SEO; (5) Hostinger, observabilidad y gates de salida. Los trabajos independientes pueden avanzar antes de disponer de terceros. Mantener NO-GO.
+
+## Dependencias después del restore aislado — 2026-12-15
+
+Nueve round trips, cuarentena e integración SQL/catálogo aprobados en 49583844897; no equivalen a restore comercial. Priorizar (1) aceptación grants de alta/verify y demás subsistemas, integración HTTP real con cuentas separadas; (2) recuperación coordinada DB/media/config, custodia, RPO/RTO y conciliación de efectos externos; (3) proveedores autorizados y entorno Hostinger; (4) calidad premium de las 50 bases, media/editor, ES/EN/PT y CMS/SEO. Continuar trabajos independientes de accesos externos. Sin cierre de DT ni cambio de NO-GO.

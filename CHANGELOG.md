@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.62.0 — 2026-12-15, recuperación verificable y aislamiento de identidad
+
+- Ensayo lógico de nueve esquemas: dump ordenado, cifrado/verify/restore, importación en destino nuevo con cuenta limitada a ese esquema, redump idéntico, revisión de ledger, FK y lectura de publicación. Cuarentena posterior revoca accesos, retira publicaciones, deshabilita admin y elimina intentos OIDC efímeros; conserva datos comerciales y comprueba origen intacto. Fallo inducido y segunda ejecución idempotente.
+- Nuevo backup-set/verify-set/restore-set, manifiesto autenticado y exacto, rechazo de conjuntos mezclados/incompletos, marcador final, publicación exclusiva comprobada. Recuperación del dump y manifiesto real Studio. Sin capturar árbol media ni snapshot coordinado comercial.
+- Lector público con auditoría estricta de grants y conexión diferida tras cuota, sin fallback al escritor. Alta/verificación exigen autocommit; alta delega defaults de cuenta y visibilidad a 001 para restringir INSERT.
+- CI 49583844897: 9/9 SQL y restore, 1738 aserciones SQL cuantificadas (806 de labs funcionales, 728 restore, 204 cuarentena); 394 backup CLI, 109 auditoría de seguridad y 70 montaje. 195 registro y 77 verificación con dobles. 4081b9a cuenta signup/verify separadas pendiente CI. NO-GO, 61 DT abiertas.
+
 ## v0.62.0 — 2026-12-15, integración de publicación y concurrencia
 
 - Laboratorio de publicación/admin con fábrica Studio, revisiones, derechos, moderación, campañas, cupones y montaje HTTP/PDO con CSRF y cookies reales de aplicación (transporte sintético).

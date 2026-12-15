@@ -498,3 +498,7 @@ Run 49549004616: smoke no iniciado por apt 403 en repositorio Microsoft del runn
 ## Evidencia CI integrada — 2026-12-15
 
 49549269990/152558773495: 42/42 QA, 43/43 Studio, 124/124 PHP. 49562815650/152606882786: nueve labs SQL y 201 checks focalizados; smoke 152606882798 PASS, full-regression de esa revisión pendiente. 49562170534 y 49562407687 fallaron en carrera de cupón; 2790b3e pasa manteniendo aserciones y locks, con READ COMMITTED local a checkout. Los procesos separados usan handshake/lock y espera acotada; no registrar tokens ni diagnóstico InnoDB con datos de usuarios. La generación Studio se completa antes de stdin PHP, evitando error de tubería secundario. 49563612122/152609738625: lector 25, publicación/admin 222, nueve labs, 201 focalizadas y smoke PASS. 49561187621/152601018463: 42/42 QA, 43/43 Studio; integral de a5e8005 pendiente.
+
+## Recuperación y regresión — 2026-12-15
+
+49563612122/152609737951 confirma 124/124 PHP, 43/43 Studio, 42/42 QA, además SQL y smoke del mismo run. 49583844897/152682274985: 9/9 SQL + 9/9 round trips, 1738 aserciones cuantificadas, backup 50/190/154, lector 37, seguridad de grants 109, montaje 70, alta 195, verificación 77 (las últimas suites PHP son con dobles). Se corrige etiquetado de runner backup_set.py para no ejecutar backup_stream dos veces, el runner integral pasa de 42 a 43 pasos al incorporar suite real. Los nuevos runs integrales pueden permanecer en cola; no inferir éxito por SQL/smoke. 4081b9a pendiente. CI contiene datos sintéticos y no acredita hosting ni restauración de servicio.

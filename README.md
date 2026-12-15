@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-15. Desarrollo parcial. Producción NO-GO.**
 
+## Recuperación SQL y cuentas restringidas — 2026-12-15
+
+La revisión a5e8005 terminó con 124/124 PHP, 43/43 Studio, 42/42 QA y los tres jobs verdes (49563612122). CI 49583844897 confirma nueve recuperaciones lógicas de MariaDB, con cifrado V2, cotejo exacto de dumps antes/después, 728 aserciones de integridad y 204 de cuarentena/rollback. Conjuntos de respaldo autenticados de 1–32 artefactos, 154 pruebas nuevas; V1 50 y V2 190 también aprobadas. Lector anónimo independiente verifica grants por columna y abre PDO sólo tras pasar cuota. Alta y verificación exigen autocommit independiente; ciclo SQL 39 aserciones. La revisión 4081b9a añade cuentas separadas de registro/verificación; resultado pendiente. No es recuperación comercial ni autorización de workers; [70](docs/70-estado-vigente.md), [71](docs/71-backup-artefactos.md).
+
 ## Aceptación integrada, concurrencia y seguridad transaccional — 2026-12-15
 
 CI 49549269990 confirmó 42/42 pasos, 43/43 Studio y 124/124 PHP en 89932a5. CI 49563612122 (a5e8005) confirma nueve laboratorios MariaDB 11.4.14/PHP 8.5.13, incluyendo publicación desde el catálogo real, administración, campañas, HTTP persistente mediante montaje sintético y carreras entre procesos. 786 aserciones SQL cuantificadas (más tres recorridos sin contador), 201 checks focalizados. Checkout usa READ COMMITTED por transacción con locks explícitos; publicación, órdenes, despacho y grant gratuito comprueban autorización/plazos antes de confirmar. Cuenta lectora limitada por columnas: 25/25 aserciones PASS; publicación/admin 222. CI 49561187621 también completó integral, Studio y SQL; la regresión integral de a5e8005 sigue pendiente. Sin TLS de hosting ni proveedores reales; no aplicar borradores al entorno comercial. Estado y límites: [70](docs/70-estado-vigente.md).

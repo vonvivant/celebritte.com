@@ -370,3 +370,7 @@ Validación del endurecimiento temporal: 49548274326/152555284235, 32 RSVP y 30 
 ## Evidencia de seguridad del laboratorio — 2026-12-15
 
 CI 49562815650 confirma publicación/admin y carreras de cinco operaciones críticas, además de 201 comprobaciones focalizadas. Se añade revalidación final de sesión/derecho/cotización/política en mutaciones de publicación y billing, conservando rollback y rechazo cerrado. La cuenta candidata de lectura pública limita columnas, no filas; no es autorización para exponer acceso SQL ni poner el servicio en producción. Reportar hallazgos sin datos, tokens o secretos. Ver docs/03 y docs/70.
+
+## Recuperación y grants — 2026-12-15
+
+Ensayo de restore y cuarentena limitado a nueve esquemas descartables; no se restaura producción. Backup set autentica inventario y miembros, no frescura ni consistencia comercial. Cuarentena revoca accesos y retira publicación en copia, conserva datos para reconciliación y no activa workers. Lector público comprueba SHOW GRANTS exacto, conexión diferida tras cuota y sin fallback a escritor; no RLS. Alta/verificación exigen autocommit, cuentas separadas de columnas candidatas pendientes de aceptación CI. No registrar secretos, dumps, hashes de credenciales o grants crudos.

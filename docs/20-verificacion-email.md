@@ -9,7 +9,7 @@ Estado 0.8.0: servicio interno y adaptador PDO experimental. Sin integración co
 EmailVerification::issue acepta ID de usuario hex minúsculo de 32 caracteres. Genera token CSPRNG de 32 bytes codificado como 64 caracteres hex, calcula digest SHA-256 binario, solicita emisión al store y sólo retorna bearer tras confirmación del store. Si no elegible, retorna null. El bearer sólo puede pasar a un componente confiable de entrega, nunca a una respuesta HTTP, analítica, logs ni historial de soporte. No entregar a quien conozca un ID. Consume valida formato antes de acceder al store y pasa sólo digest. No concede sesión ni publicación. El store no es mecanismo de autenticación del solicitante.
 
 ## Persistencia experimental
-PdoEmailVerificationStore requiere PDO MySQL dedicado con excepciones, prepared nativos y sin persistencia; usa 001 intacta. No participa en transacción ajena. Todas las mutaciones de verificación bloquean primero fila de usuario con SELECT FOR UPDATE, exigiendo ACTIVE y email_verified_at NULL.
+PdoEmailVerificationStore requiere PDO MySQL dedicado con excepciones, prepared nativos y sin persistencia; usa 001 intacta. Exige autocommit y no participa en transacción ajena. Todas las mutaciones de verificación bloquean primero fila de usuario con SELECT FOR UPDATE, exigiendo ACTIVE y email_verified_at NULL.
 Emisión:
 1. Bloquear y comprobar usuario elegible.
 2. Revocar tokens VERIFY_EMAIL pendientes del mismo usuario; no tocar RESET_PASSWORD.
@@ -212,3 +212,7 @@ PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y pr
 ## Evidencia SQL de verificación — 2026-12-15
 
 En el laboratorio real de ciclo de cuenta (CI 49462508319), cuenta no verificada no puede iniciar sesión ni pedir reset; token caducado y token anterior tras reemisión se rechazan; consumo único verifica la cuenta, sin verificar otra cuenta. No se envía correo, no se prueba proveedor ni se habilita endpoint público. Ver [42](42-laboratorio-mariadb.md).
+
+## Autocommit y grants de verificación — 2026-12-15
+
+PdoEmailVerificationStore exige @@autocommit=1 y transacción propia para emisión y consumo, con rechazo sin escritura bajo conexión mal configurada. CI 49583844897: 77 checks con PDO guionado y 39 ciclo real (incluye alta/reset/sesión y verificación; 39 no exclusivamente de verificación). 4081b9a crea cuenta SQL separada por columnas para emisión/consumo, sin acceso a hash/email ni sessions, y sin UPDATE de purpose. La cuenta tiene acceso a columnas de identity_tokens comunes a otros propósitos: no es RLS, las condiciones VERIFY_EMAIL de aplicación siguen obligatorias. Ejercicio restringido pendiente de CI; no acredita entrega SMTP, cambio de email ni concurrencia exhaustiva.

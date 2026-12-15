@@ -392,3 +392,7 @@ guest-db-lab.php: 158 aserciones en SQL real, incluidas concesión, revocación,
 ## Evidencia integrada — 2026-12-15
 
 PdoEventPublication revalida dueño/sesión y plazo de derecho tras mutar, antes de commit; DENIED/RIGHT_REQUIRED revierten publicación, puntero y política. Retirar sigue permitido sin derecho. 21 checks focalizados PASS en 49562815650, cuatro nuevos. Lab publication-admin 214: proyecto real, revisión pública anterior a draft, restauración, CAS, lectura privada tras canje, revocación e invalidación de sesión por cambio de política, QR/arte, suspensión/reactivación. Montaje HTTP usa request sintético y DB real, no TLS real. Cuenta pública SELECT por columna en a5e8005: 25/25 aserciones PASS en 49563612122; no garantiza aislamiento de filas, no habilita rutas comerciales.
+
+## Montaje público de sólo lectura — 2026-12-15
+
+PublicationLabEntry::dispatch acepta factory pública separada opcional. Con ella la ruta pública no inicializa writer ni cae a la conexión anterior en caso de fallo; assemblePublic difiere obtención de PDO y auditoría exacta de grants hasta que PublicEventRouter valida solicitud y pasa cuota. CI 49583844897: 37 lector SQL, 70 montaje (incluye rechazo de cuota antes de conexión y error sin fallback). La cuenta sólo soporta lectura pública sin timing, no invitados o escritura; no RLS. La cuarentena de copia restaurada retira punteros y opt-in para evitar reexposición histórica; no habilita la publicación comercial.

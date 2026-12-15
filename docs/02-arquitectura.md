@@ -347,3 +347,7 @@ GuestInvitationDelivery orquesta una reserva irreversible por grant, segunda aut
 ## Límites de consistencia y acceso — 2026-12-15
 
 Checkout usa READ COMMITTED por transacción y locks explícitos; las lecturas publicadas siguen REPEATABLE READ READ ONLY con puntero, derecho y política en el mismo snapshot. Mutaciones de publicación/billing revalidan autorización y tiempo antes del commit. La cuenta candidata de lectura pública tiene SELECT por columnas, no un filtro de filas en SQL; se debe conservar la autorización de aplicación y separar conexión de edición/guest/admin. La prueba HTTP de aplicación integra el montaje con PDO y metadata sintética, no certifica FPM/TLS.
+
+## Fronteras de recuperación y lectura pública — 2026-12-15
+
+Se separa el lector público del factory de escritura mediante capacidad opcional del montaje privado; el lector diferido obtiene PDO/audita grants sólo tras cuota. La política de filas sigue en PdoPublishedEventReader, no en SQL grants. Backups V1/V2 y sets autentican artefactos explícitos; restore lógico de CI crea esquema nuevo, verifica igualdad, ledger/FK y luego cuarentena de acceso. Nunca reactivar pagos/SMTP desde una copia por igualdad de bytes: conciliar efectos externos antes de habilitar workers. Alta/verificación usan transacción autocommit independiente; defaults de 001 fijan estado inicial.

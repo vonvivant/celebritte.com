@@ -10,7 +10,7 @@ EmailKey::normalize acepta mailbox ASCII imprimible, máximo 254 bytes, sin espa
 Registration::register recibe email, password, slug y locale. Valida email/slug/locale es,en,pt antes del hash; usa Credentials (Argon2id) y random_bytes(16) independientes para user y workspace. Devuelve IDs hex de 32 caracteres y slug, no email, password o hash. IDs no son credenciales. El hash se calcula fuera de la transacción breve. No es endpoint público; límites/antienumeración y verificación deben preceder su exposición.
 
 PdoRegistrationStore implementa RegistrationStore con PDO MySQL dedicado, excepciones, prepared nativos y sin persistencia. Depende de 001 validada y conexión runtime DML, no migrador. Valida de nuevo IDs, clave normalizada, slug, locale y algoritmo del hash. Rechaza transacción existente; no asume propiedad de la ajena. Una transacción propia:
-1. users: ID binario, email_key único, hash, email_verified_at NULL, ACTIVE, locale.
+1. users: ID binario, email_key único, hash, locale; 001 fija email_verified_at NULL y ACTIVE por defecto.
 2. workspaces: ID binario personal.
 3. memberships: OWNER/ACTIVE, usuario y workspace asociados.
 4. profiles: usuario/workspace/slug y public_opt_in=0.
@@ -231,3 +231,7 @@ GET/POST /guest-event-lab/{workspace32}/{event32}/mail-consent usa cookie de cue
 ## Evidencia SQL de alta — 2026-12-15
 
 CI 49462508319, PHP 8.5.13/MariaDB 11.4.14, identity-lifecycle-db-lab: dos altas reales, cuatro filas por cuenta, normalización de correo y perfil privado, rollback observable desde segunda conexión ante email duplicado o slug duplicado en el cuarto INSERT. 31 aserciones de ciclo completo, no 31 sólo de alta. Sin correo, HTTP persistente, grants específicos de alta ni concurrencia simultánea. Ver [42](42-laboratorio-mariadb.md).
+
+## Autocommit y cuenta candidata de alta — 2026-12-15
+
+PdoRegistrationStore exige @@autocommit=1 antes de beginTransaction además de no participar en transacción ajena. CI 49583844897: 195 checks sintéticos y ciclo identidad 39 aserciones SQL, rechazo de autocommit deshabilitado sin filas nuevas. 4081b9a omite en INSERT los campos email_verified_at, state y public_opt_in, que conservan defaults NULL/ACTIVE/false de 001 verificada, permitiendo cuenta separada INSERT por columnas. No se cambia el checksum de 001; no habilitar alta pública por esta evidencia. Ejercicio restringido pendiente de CI.

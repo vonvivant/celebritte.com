@@ -140,3 +140,9 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+## Separación de lectura pública e identidad — 2026-12-15
+
+SchemaSecurity::publicationReaderGrants exige los grants directos SELECT por columna exactos sobre diez tablas, USAGE y sin rol activo; rechaza globales/esquema, permisos de tabla completa, otros campos, escrituras, duplicados y delegación. PdoSchemaSecurity::publicationReader valida sesión/SHOW GRANTS propios sin exponer hashes. PublicationLabEntry admite factory pública separada, sin fallback a escritor si falla; assemblePublic usa conexión diferida tras validación y cuota. 49583844897: lector real 37 aserciones, 109 contrato sintético, 70 montaje. No autoriza lectura privada ni calendario principal con esta cuenta; no RLS.
+
+4081b9a añade cuenta INSERT por columnas para registro (no SELECT, no email_verified_at/state/public_opt_in explícitos; 001 fija defaults), y cuenta SELECT/INSERT/UPDATE por columnas para verificación, sin acceso a password/email/sessions ni UPDATE de propósito. Son contratos candidatos probados mediante operaciones positivas y negativas en lab; resultado CI pendiente. El acceso a purpose de identity_tokens para INSERT y lectura no constituye restricción por fila o por valor, por lo que la autorización de aplicación y separación de secretos siguen siendo necesarias.
