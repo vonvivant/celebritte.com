@@ -23,7 +23,7 @@ final class PdoRememberRules
             $seen[$id]=true;
             if ($row['rule_json']===null) continue;
             if (!is_string($row['rule_json'])) throw new \RuntimeException('Invalid rule payload');
-            $out[]=['id'=>$id,'version'=>(string)$v,'fields'=>RememberRule::decode($row['rule_json'])];
+            $out[]=['id'=>$id,'version'=>(string)$v,'fields'=>RememberRule::decodeForRepair($row['rule_json'])];
         }
         return RememberRule::projection($out);
     }
@@ -51,7 +51,7 @@ final class PdoRememberRules
                 if ($current!==$version) return $this->finish('CONFLICT');
                 if ($current>=RememberRule::MAX_VERSION||($op==='update'&&$current===RememberRule::MAX_VERSION-1)) return $this->finish('LIMIT');
                 if (!is_string($old['rule_json'])) throw new \RuntimeException('Invalid prior rule');
-                RememberRule::decode($old['rule_json']);
+                RememberRule::decodeForRepair($old['rule_json']);
             }
             if ($payload!==null&&$fields['mode']==='relative') {
                 $anchor=$this->anchor($scope,$fields);

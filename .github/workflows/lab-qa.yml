@@ -16,7 +16,8 @@ permissions:
   contents: read
 concurrency:
   group: celebritte-lab-qa
-  cancel-in-progress: true
+  # Keep evidence from a started immutable revision even while the next one is being prepared.
+  cancel-in-progress: false
 jobs:
   full-regression:
     # No deployment, secrets, production database or provider credentials.

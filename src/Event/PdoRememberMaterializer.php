@@ -34,12 +34,13 @@ final class PdoRememberMaterializer
                 $seen[$id]=true;
                 if ($row['rule_json']===null) continue;
                 if (!is_string($row['rule_json'])||!is_string($row['createdAt']??null)) throw new \RuntimeException('Invalid rule revision');
-                $fields=RememberRule::decode($row['rule_json']);++$result['rules'];
+                $fields=RememberRule::decodeForRepair($row['rule_json']);++$result['rules'];
                 $anchor=$fields['mode']==='relative'?$resolver->resolveCurrentAnchor($workspace,$event,$fields):null;
                 // Missing or changed anchor is expected. Malformed stored rules/clocks are not.
                 RememberOccurrence::clock($row['createdAt']);
                 if ($row['createdAt']>$now||$version>=RememberRule::MAX_VERSION) throw new \RuntimeException('Invalid current rule revision');
                 try {$due=RememberOccurrence::due($workspace,$event,$id,$version,$fields,$anchor,$row['createdAt'],$enabled,$now);}
+                catch (RememberUtcRangeException) {$due=null;}
                 catch (\InvalidArgumentException $e) {
                     if ($fields['mode']!=='relative') throw $e;
                     $due=null;

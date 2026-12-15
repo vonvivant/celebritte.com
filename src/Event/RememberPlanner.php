@@ -2,6 +2,9 @@
 declare(strict_types=1);
 namespace Celebritte\Event;
 
+/** Only a valid civil occurrence whose resolved UTC year is outside the ledger range. */
+final class RememberUtcRangeException extends \InvalidArgumentException {}
+
 /** Deterministic reminder occurrence calculation, not a delivery authorization or a persisted rule. */
 final class RememberPlanner
 {
@@ -11,6 +14,20 @@ final class RememberPlanner
 
     /** Absolute local recurrence. Invalid month days, nonexistent hours and quiet hours are skipped, never silently moved. */
     public static function recurring(string $local,string $zone,string $frequency,int $interval,int $count,string $fold='reject',?array $quiet=null):array
+    {
+        return self::recurrence($local,$zone,$frequency,$interval,$count,$fold,$quiet,false);
+    }
+
+    /** Validation-only repair path for previously stored absolute rules; never returns an instant. */
+    public static function legacyUtcBoundary(string $local,string $zone,string $frequency,int $interval,int $count,string $fold,?array $quiet):bool
+    {
+        foreach (self::recurrence($local,$zone,$frequency,$interval,$count,$fold,$quiet,true) as $row) {
+            if ($row['status']==='utc-out-of-range') return true;
+        }
+        return false;
+    }
+
+    private static function recurrence(string $local,string $zone,string $frequency,int $interval,int $count,string $fold,?array $quiet,bool $repair):array
     {
         $base=self::civil($local);$tz=self::zone($zone);self::options($fold,$quiet);
         $max=match($frequency){'once'=>1,'daily'=>366,'weekly'=>52,'monthly'=>12,'yearly'=>10,default=>throw new \InvalidArgumentException('Invalid recurrence')};
@@ -29,7 +46,7 @@ final class RememberPlanner
                 $date=$base->modify('+'.$days.' days');self::year((int)$date->format('Y'));
                 $candidate=$date->format('Y-m-d\TH:i:s');
             }
-            $out[]=self::resolve($i,$candidate,$tz,$fold,$quiet);
+            $out[]=self::resolve($i,$candidate,$tz,$fold,$quiet,$repair);
         }
         return $out;
     }
@@ -75,7 +92,7 @@ final class RememberPlanner
     }
 
     /** Resolve every actual offset near the civil instant; roundtrip rejects DST gaps and detects folds. */
-    private static function resolve(int $ordinal,string $local,\DateTimeZone $zone,string $fold,?array $quiet):array
+    private static function resolve(int $ordinal,string $local,\DateTimeZone $zone,string $fold,?array $quiet,bool $repair=false):array
     {
         $nominal=self::civil($local)->getTimestamp();$choices=[];
         $transitions=$zone->getTransitions($nominal-172800,$nominal+172800);
@@ -87,13 +104,17 @@ final class RememberPlanner
         sort($choices,SORT_NUMERIC);
         if ($choices===[]) return self::skipped($ordinal,$local,'nonexistent');
         if (count($choices)>1&&$fold==='reject') return self::skipped($ordinal,$local,'ambiguous');
-        return self::resolved($ordinal,$local,$fold==='later'?$choices[count($choices)-1]:$choices[0],$quiet);
+        return self::resolved($ordinal,$local,$fold==='later'?$choices[count($choices)-1]:$choices[0],$quiet,$repair);
     }
-    private static function resolved(int $ordinal,string $local,int $instant,?array $quiet):array
+    private static function resolved(int $ordinal,string $local,int $instant,?array $quiet,bool $repair=false):array
     {
         self::year((int)substr($local,0,4));
         // A valid civil year can cross a UTC year boundary; the ledger requires both in range.
-        self::year((int)gmdate('Y',$instant));
+        $year=(int)gmdate('Y',$instant);
+        if ($year<self::MIN_YEAR||$year>self::MAX_YEAR) {
+            if ($repair) return self::skipped($ordinal,$local,'utc-out-of-range');
+            throw new RememberUtcRangeException('Reminder UTC year outside supported range');
+        }
         if ($quiet!==null) {
             $time=substr($local,11,5);[$start,$end]=[$quiet['start'],$quiet['end']];
             if ($start<$end?($time>=$start&&$time<$end):($time>=$start||$time<$end)) return self::skipped($ordinal,$local,'quiet-hours');

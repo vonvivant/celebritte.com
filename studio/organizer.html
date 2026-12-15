@@ -87,7 +87,7 @@ function renderEventTiming(parent,timing){
 }
 function renderRemember(token,items,timing,rules){
  const parent=by('remember');parent.replaceChildren();if(typeof token!=='string'||!endpoint)return;
- const wrap=make('div');wrap.className='item content-form';wrap.append(make('strong','Remember · previsualización'),make('p','Calculá fechas y horarios. Las reglas guardadas son privadas. Esta pantalla no ejecuta envíos.'));
+ const wrap=make('div');wrap.className='item content-form';wrap.append(make('strong','Remember · previsualización'),make('p','Calculá fechas y horarios. Las reglas guardadas son privadas. Si una regla antigua queda fuera del rango UTC, corregila o eliminala. Esta pantalla no ejecuta envíos.'));
  const fields={};function field(key,label,value,options=null){const l=make('label',label),el=make(options?'select':'input');if(options){for(const [v,t] of options){const o=make('option',t);o.value=v;el.append(o)}}else{el.type='text';el.maxLength=80}el.value=value;el.setAttribute('aria-label',label);l.append(el);wrap.append(l);fields[key]=el;return l;}
  const canSave=Array.isArray(rules)&&!!contentCsrf&&!!path;let editing=null;
  if(canSave)field('label','Nombre del recordatorio','');
