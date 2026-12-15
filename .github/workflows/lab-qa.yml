@@ -119,3 +119,4 @@ jobs:
         run: |
           bash scripts/php-strict.sh tests/guest_rsvp.php
           bash scripts/php-strict.sh tests/guest_inbox_store.php
+          bash scripts/php-strict.sh tests/event_publication.php

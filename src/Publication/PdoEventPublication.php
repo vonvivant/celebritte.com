@@ -27,11 +27,11 @@ final class PdoEventPublication
             $now=$this->clock();$until=$this->rights->activeUntil($workspace,$event,$now);
             if ($until===null) return $this->finish(['result'=>'RIGHT_REQUIRED']);
             $prior=$this->pointer($w,$e);$r=hex2bin($revision);
-            if ($prior===$r && $owner['lifecycle']==='PUBLISHED' && $owner['visibility']===$visibility->value && $this->index($owner['index_opt_in'])===$indexOptIn) return $this->finish(['result'=>'UNCHANGED','policyVersion'=>(string)$policyVersion,'revisionId'=>$revision,'activeUntil'=>$until]);
+            if ($prior===$r && $owner['lifecycle']==='PUBLISHED' && $owner['visibility']===$visibility->value && $this->index($owner['index_opt_in'])===$indexOptIn) return $this->finishLive($digest,$w,$e,$now,$until,['result'=>'UNCHANGED','policyVersion'=>(string)$policyVersion,'revisionId'=>$revision,'activeUntil'=>$until]);
             if ($prior===false) $this->one('INSERT INTO event_publications (workspace_id,event_id,revision_id,published_at) VALUES (?,?,?,?)',[$w,$e,$r,$now]);
             elseif ($prior!==$r) $this->one('UPDATE event_publications SET revision_id=?,published_at=? WHERE workspace_id=? AND event_id=? AND revision_id=?',[$r,$now,$w,$e,$prior]);
             $this->one("UPDATE events SET lifecycle='PUBLISHED',visibility=?,index_opt_in=?,policy_version=policy_version+1 WHERE workspace_id=? AND id=? AND policy_version=?",[$visibility->value,(int)$indexOptIn,$w,$e,$policyVersion]);
-            return $this->finish(['result'=>'PUBLISHED','policyVersion'=>(string)($policyVersion+1),'revisionId'=>$revision,'activeUntil'=>$until]);
+            return $this->finishLive($digest,$w,$e,$now,$until,['result'=>'PUBLISHED','policyVersion'=>(string)($policyVersion+1),'revisionId'=>$revision,'activeUntil'=>$until]);
         } catch (\Throwable) { $this->fail(); }
     }
 
@@ -71,6 +71,20 @@ final class PdoEventPublication
     { $s=$this->pdo->prepare($sql);if(!$s->execute($params))throw new \RuntimeException('Publication query unconfirmed');return $s; }
     private function one(string $sql,#[\SensitiveParameter] array $params): void
     { if($this->q($sql,$params)->rowCount()!==1)throw new \RuntimeException('Publication write unconfirmed'); }
+    /** Event/account locks prevent concurrent policy changes, not elapsed session/right expiry.
+     * Recheck authorization after all publication writes; undo pointer and policy together on expiry.
+     */
+    private function finishLive(#[\SensitiveParameter] string $digest,string $w,string $e,int $initial,int $until,array $value):array
+    {
+        $owner=$this->owner($digest,$w,$e);
+        $now=$this->clock();
+        if($now<$initial)throw new \RuntimeException('Publication clock moved backwards');
+        if($owner===false||$now>=$until){
+            if(!$this->pdo->rollBack())throw new \RuntimeException('Publication rollback unconfirmed');
+            return ['result'=>$owner===false?'DENIED':'RIGHT_REQUIRED'];
+        }
+        return $this->finish($value);
+    }
     private function finish(array $value): array
     { if(!$this->pdo->commit())throw new \RuntimeException('Commit unconfirmed');return $value; }
     private function fail(): never
