@@ -875,3 +875,10 @@ FileRateLimitStore espera hasta 1 s monotónico en lugar de 100 ms nominales par
 - CI 49457866826 confirma 91 cuotas (16 procesos), 9 contención, 13 límites Remember y runner PHP 8.5.13 completo; termina FAIL posterior en selector ambiguo Archivado. Se corrige selector y se conserva comprobación de lifecycle.
 - Mis eventos y Organizador: invalidación por época, limpieza de datos y CSRF en pagehide, recarga en pageshow persistido, fencing de lecturas/POST/preview. Test Chromium con respuestas controladas agregado.
 - Runner integral informa fallos independientes y conserva salida no cero; 5 checks sintéticos locales aprobados con blob exacto. Sin aceptación global, SQL real ni activación pública.
+
+## Regresiones, SQL CI y fecha principal — 2026-12-15
+
+- CI 49459471308: 37/41 pasos PASS; privacidad de dos paneles y archivado browser aprobados. Cuatro fallos identificados y correcciones publicadas: CSS móvil, paridad textContent, no-op de cuota y recolección de todos los hijos.
+- Cuota 9/9 no-op y 9/9 contención local PHP 8.4.24. Runner PHP y Studio agregan fallos independientes.
+- Fecha principal: folds separados, carga UTC a civil y validación de límites UTC; 38/38 Intl V8, 8 nuevos.
+- Job disposable-mariadb ejecuta tres laboratorios independientes en contenedor loopback sin secretos de producción; primera aprobación pendiente. No cambia renderer generado ni migraciones activas. NO-GO.
