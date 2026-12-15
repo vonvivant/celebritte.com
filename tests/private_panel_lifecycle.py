@@ -31,7 +31,7 @@ with sync_playwright() as p:
         if kind=='owner':
             html=html.replace('data-lab-path=""','data-lab-path="/owner-events-lab/'+'a'*32+'"')
         else:
-            html=html.replace('<html lang="es">','<html lang="es" data-lab-path="/organizer-lab/'+'a'*32+'/'+ 'b'*32+'">')
+            html=html.replace('data-lab-path=""','data-lab-path="/organizer-lab/'+'a'*32+'/'+ 'b'*32+'"')
         page=browser.new_page()
         errors=[];requests=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
