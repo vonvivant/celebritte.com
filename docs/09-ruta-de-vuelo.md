@@ -449,3 +449,7 @@ Implementación de laboratorio de consentimiento positivo y corrección CSRF pre
 ## Reordenamiento por evidencia CI
 
 Prioridad inmediata: reejecutar cuatro regresiones del run 49459471308 con runners agregados y ejecutar en paralelo el job MariaDB desechable (001, identidad, organizador y calendario publicado). Después de resolver fallos reales, ampliar cobertura de borradores, aceptación de proveedores y hosting. En paralelo conservar QA visual de 50 bases/150 variantes y licencias; la paridad estructural no aprueba el arte. No cambiar gates comerciales ni habilitar producción.
+
+## Orden vigente tras aprobación de SQL de laboratorio
+
+Cinco laboratorios reales pasan: 001/identidad, ciclo de cuenta, organizador, fecha publicada y Remember. Siguiente dependencia: terminar regresión CI completa de revisión vigente, extender SQL real a cobros/derechos/reconciliación, credenciales de invitados, consentimiento individual y OIDC/admin; después aceptación HTTP persistente, privilegios mínimos por subsistema, concurrencia, restore y proveedores/hosting. En paralelo continuar evaluación artística y edición completa de 50 bases/150 variantes, accesibilidad e idiomas. No aprobar F0/F1 por cinco labs ni modificar gates productivos.

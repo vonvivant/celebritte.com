@@ -241,3 +241,7 @@ La inyección de transporte dedicado es opcional, no reutilizar automáticamente
 ## Requisitos adicionales de laboratorio
 
 Mantener desactivados el montaje del calendario principal y el correo hasta aceptar 027 y 024/026 respectivamente. No ejecutar borradores en vivo. Confirmar PHP 8.5, PDO nativo, DB UTC, grants mínimos, límites de ejecución y SMTP de prueba antes de habilitar; el índice público permanece bloqueado. [89](89-calendario-publicado.md).
+
+## Aceptación de laboratorio no equivale al hosting — 2026-12-15
+
+Cinco laboratorios de PHP 8.5.13 y MariaDB 11.4.14 aprobados en GitHub-hosted CI, contenedor loopback desechable con digest fijado. No se ha conectado a Hostinger ni verificado FPM, límites, versión MariaDB del plan, TLS, backup/restore ni grants de producción. No copiar el launcher CI a hosting; rechaza explícitamente ese entorno. [42](42-laboratorio-mariadb.md).

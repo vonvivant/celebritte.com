@@ -201,3 +201,7 @@ Cliente cURL HTTPS sin redirects/proxy, sin persistir access/refresh tokens, res
 ## Transporte HTTP OIDC de laboratorio
 
 Rutas exactas /oidc-lab, begin POST con CSRF y cuota, callback GET con cookie __Host-celebritte_oidc Lax de 600 s y state único; no reemplaza sesión existente, vinculaciones requieren sesión reciente y contraseña al inicio más revalidación de sesión al callback. Respuesta 303 a resultados fijos, no refleja código/token, cookies separadas, no-store/no-referrer. Formularios ES/EN/PT. Altas no autoritativas devuelven EMAIL_PROOF_REQUIRED sin crear usuario. Requiere configuración privada, montaje restringido, redacción de query en logs, pruebas de navegador/proveedor/SQL. No modifica índice público.
+
+## Evidencia SQL de sesión — 2026-12-15
+
+CI 49462508319 aprueba laboratorio de login con grants separados SELECT users y SELECT/INSERT/UPDATE sessions; código de rechazo 1142 en accesos extra, CHECK/FK reales, TTL, logout idempotente. El lab de ciclo de cuenta comprueba aislamiento de sesiones A/B, invalidación de snapshot de password tras reset. No sustituye pruebas FPM, cookies/CSRF persistentes, MFA y revocación concurrente. Ver [42](42-laboratorio-mariadb.md).

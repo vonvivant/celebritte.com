@@ -315,3 +315,7 @@ Flag mailSuppression de OrganizerBootstrap::assemble, false por defecto. Snapsho
 ## Ciclo de página privada
 
 Al abandonar la vista (pagehide), se invalidan lecturas, mutaciones RSVP/contenido y previsualización Remember pendientes; se eliminan tokens CSRF y DOM de los datos privados. Las continuaciones, errores y finally de la época anterior no pueden modificar la vista restaurada. pageshow persistido obliga a nueva lectura autorizada. No cancela una transacción ya iniciada ni sincroniza datos entre pestañas; el servidor conserva CAS y autorización por operación. Regresión Chromium controlada añadida al runner, pendiente evidencia del recorrido completo y BFCache real.
+
+## Evidencia de motor real y reparación Remember — 2026-12-15
+
+CI 49462508319 aprobó organizer-db-lab y remember-db-lab (139 aserciones del último), más fecha publicada. La proyección privada puede abrir una regla absoluta anterior al límite UTC para corregirla o archivarla bajo CAS; no produce ocurrencias ni autoriza correo. Se mantiene bloqueo de datos malformados. El resto del evento no se bloquea por una regla canónica antigua. Ver [83](83-remember-persistencia.md) y [42](42-laboratorio-mariadb.md). Sin SMTP ni habilitación comercial.

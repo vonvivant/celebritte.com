@@ -208,3 +208,7 @@ Autorización de propietario y composición interna del dashboard; 120 comprobac
 
 ## Requisito transversal vigente — PHP 8.5
 PHP 8.5.x de 64 bits es obligatorio en desarrollo, QA y producción. Runner y preflight lo exigen; 10 pruebas de política aprobadas en PHP 8.4.24, evidencia histórica, no certificación 8.5. Ver [10-qa-operaciones.md](10-qa-operaciones.md), [14-hostinger.md](14-hostinger.md) y [12-deuda-tecnica.md](12-deuda-tecnica.md). No cambia el contrato funcional ni acredita despliegue. NO-GO.
+
+## Evidencia SQL de verificación — 2026-12-15
+
+En el laboratorio real de ciclo de cuenta (CI 49462508319), cuenta no verificada no puede iniciar sesión ni pedir reset; token caducado y token anterior tras reemisión se rechazan; consumo único verifica la cuenta, sin verificar otra cuenta. No se envía correo, no se prueba proveedor ni se habilita endpoint público. Ver [42](42-laboratorio-mariadb.md).

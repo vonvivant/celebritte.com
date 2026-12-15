@@ -227,3 +227,7 @@ GET/POST de propietario usa sesión activa, cuota y CSRF específico para mutaci
 ## Elección individual de destinatario
 
 GET/POST /guest-event-lab/{workspace32}/{event32}/mail-consent usa cookie de cuenta, no la cookie del invitado ni la mera posesión del código. El alta positiva exige cuenta activa y correo verificado, publicación privada vigente y código válido sin canjear. POST con CSRF guest_invitation_consent, mismo origen y CAS; retirada sin código. Ver [90](90-consentimiento-destinatario.md). Sesión de dueño no otorga permiso de otro destinatario.
+
+## Evidencia SQL de alta — 2026-12-15
+
+CI 49462508319, PHP 8.5.13/MariaDB 11.4.14, identity-lifecycle-db-lab: dos altas reales, cuatro filas por cuenta, normalización de correo y perfil privado, rollback observable desde segunda conexión ante email duplicado o slug duplicado en el cuarto INSERT. 31 aserciones de ciclo completo, no 31 sólo de alta. Sin correo, HTTP persistente, grants específicos de alta ni concurrencia simultánea. Ver [42](42-laboratorio-mariadb.md).
