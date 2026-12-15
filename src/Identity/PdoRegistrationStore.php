@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Celebritte\Identity;
 
-/** Experimental MariaDB adapter. Use a dedicated runtime DML connection, not the migrator. */
+/** MariaDB 001 adapter validated in disposable CI; dedicated DML connection, not the migrator. */
 final class PdoRegistrationStore implements RegistrationStore
 {
     public function __construct(private readonly \PDO $pdo)
@@ -33,7 +33,9 @@ final class PdoRegistrationStore implements RegistrationStore
         $user = hex2bin($userId);
         $workspace = hex2bin($workspaceId);
         try {
-            if (!$this->pdo->beginTransaction()) { throw new \RuntimeException('Transaction unavailable'); }
+            if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || !$this->pdo->beginTransaction()) {
+                throw new \RuntimeException('Independent autocommit connection required');
+            }
             $this->insert('INSERT INTO users (id,email_key,password_hash,email_verified_at,state,locale,created_at) VALUES (?,?,?,NULL,\'ACTIVE\',?,UTC_TIMESTAMP(6))', [$user,$emailKey,$passwordHash,$locale]);
             $this->insert('INSERT INTO workspaces (id,created_at) VALUES (?,UTC_TIMESTAMP(6))', [$workspace]);
             $this->insert('INSERT INTO memberships (workspace_id,user_id,role,state,created_at) VALUES (?,?,\'OWNER\',\'ACTIVE\',UTC_TIMESTAMP(6))', [$workspace,$user]);

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Celebritte\Infrastructure;
 
-/** Experimental MariaDB adapter. Not yet validated on a real engine; no production CLI. */
+/** MariaDB adapter exercised with migration 001 in disposable CI. No production CLI or hosting acceptance. */
 final class PdoMigrationBackend implements MigrationBackend
 {
     private ?string $lock = null;

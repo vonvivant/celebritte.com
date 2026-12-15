@@ -112,8 +112,11 @@ jobs:
           php-version: '8.5'
           extensions: pdo_mysql, mbstring, intl, openssl, curl, fileinfo, sodium, zlib, ctype
           coverage: none
-      - name: Verify encrypted recovery set
-        run: python3 tests/backup_set.py
+      - name: Verify encrypted recovery formats
+        run: |
+          python3 tests/backup_artifact.py
+          python3 tests/backup_stream.py
+          python3 tests/backup_set.py
       - name: Run disposable MariaDB integration labs
         run: bash scripts/ci-mariadb-lab.sh --disposable-ci
       - name: Verify guest transaction expiry contract
@@ -125,5 +128,7 @@ jobs:
           bash scripts/php-strict.sh tests/billing_checkout.php
           bash scripts/php-strict.sh tests/billing_dispatch.php
           bash scripts/php-strict.sh tests/free_publication.php
+          bash scripts/php-strict.sh tests/registration.php
+          bash scripts/php-strict.sh tests/email_verification.php
           bash scripts/php-strict.sh tests/schema_security.php
           bash scripts/php-strict.sh tests/publication_lab_entry.php

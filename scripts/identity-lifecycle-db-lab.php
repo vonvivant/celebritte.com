@@ -6,7 +6,7 @@ ini_set('display_errors','0');ini_set('log_errors','0');ini_set('zend.exception_
 if($argc!==4||($argv[1]??'')!=='--disposable'){fwrite(STDERR,"Usage: identity-lifecycle-db-lab.php --disposable DB_CONFIG WEB_ROOT\n");exit(2);}
 use Celebritte\Infrastructure\{DatabaseConfig,MariaDbLab,MigrationPlan,PdoSchemaTopology,PdoSchemaColumns,PdoSchemaIntegrity,PdoSchemaSecurity};
 use Celebritte\Identity\{Registration,PdoRegistrationStore,EmailVerification,PdoEmailVerificationStore,PasswordReset,PdoPasswordResetStore,Credentials,PasswordSession,PdoPasswordSessionStore};
-$n=0;$stage='load';
+$n=0;$stage='load';$lockDb=null;$lock=null;$held=false;$ok=false;
 function expect(bool $ok):void{global $n;if(!$ok)throw new RuntimeException('Lab assertion failed');++$n;}
 function rejected(callable $f):void{try{$f();}catch(RuntimeException $e){expect($e->getMessage()==='Account provisioning not confirmed');return;}throw new RuntimeException('Expected duplicate rejection');}
 function counts(PDO $db):array{$rows=[];foreach(MariaDbLab::TABLES as $table)$rows[$table]=(int)$db->query('SELECT COUNT(*) FROM '.$table)->fetchColumn();return $rows;}
@@ -22,11 +22,18 @@ try{
     $stage='connect';$db=$config->connect();$other=$config->connect();
     expect($db->query('SELECT DATABASE()')->fetchColumn()===$config->database&&str_contains((string)$db->query('SELECT VERSION()')->fetchColumn(),'MariaDB'));
     expect($db->query('SELECT CONNECTION_ID()')->fetchColumn()!==$other->query('SELECT CONNECTION_ID()')->fetchColumn());
+    $stage='lock';$lockDb=$config->connect();$lock='cele:'.substr(hash('sha256',$config->database),0,58);
+    $s=$lockDb->prepare('SELECT GET_LOCK(?,0)');expect($s->execute([$lock])&&(int)$s->fetchColumn()===1);$held=true;
     $stage='audit';PdoSchemaSecurity::objects($db);PdoSchemaTopology::verify($db);PdoSchemaColumns::verify($db);PdoSchemaIntegrity::verify($db,MigrationPlan::inventory($root.'/database/migrations'));
     MariaDbLab::emptyApplication(counts($db));
     $stage='registration';$register=new Registration(new PdoRegistrationStore($db));
     $emailA='a-'.bin2hex(random_bytes(8)).'@example.invalid';$emailB='b-'.bin2hex(random_bytes(8)).'@example.invalid';
     $old=bin2hex(random_bytes(24));$new=bin2hex(random_bytes(24));$passB=bin2hex(random_bytes(24));
+    $stage='registration-autocommit';
+    $unsafe=$config->connect();expect($unsafe->exec('SET autocommit=0')!==false);
+    rejected(fn()=>(new Registration(new PdoRegistrationStore($unsafe)))->register($emailA,$old,'lab-account-a','es'));
+    expect(counts($other)===array_fill_keys(MariaDbLab::TABLES,0));$unsafe=null;
+    $stage='registration';
     $a=$register->register(strtoupper($emailA),$old,'lab-account-a','es');
     $b=$register->register($emailB,$passB,'lab-account-b','pt');
     $before=counts($other);
@@ -47,6 +54,14 @@ try{
     $reset=new PasswordReset(new PdoPasswordResetStore($db));$reset2=new PasswordReset(new PdoPasswordResetStore($other));
     $sessionStore=new PdoPasswordSessionStore($other);
     $sessions=new PasswordSession($sessionStore,Credentials::hashPassword(bin2hex(random_bytes(24))));
+    $stage='verification-autocommit';
+    $unsafe=$config->connect();expect($unsafe->exec('SET autocommit=0')!==false);
+    $badStore=new PdoEmailVerificationStore($unsafe);
+    foreach(['issue','consume'] as $op){
+        $denied=false;try{$badStore->$op(...($op==='issue'?[$a['userId'],random_bytes(32)]:[random_bytes(32)]));}catch(RuntimeException $e){$denied=$e->getMessage()==='Verification operation not confirmed';}
+        expect($denied);
+    }
+    expect(counts($other)===$before);$badStore=null;$unsafe=null;
     $stage='unverified';expect($sessions->login($emailA,$old)===null&&$reset->issue($a['userId'])===null);
     $stage='verify';$expired=$v->issue($a['userId']);expect(is_string($expired));expire($db,$expired);
     expect(!$v2->consume($expired));
@@ -71,5 +86,10 @@ try{
     $stage='audit-state';$s=$db->prepare("SELECT COUNT(*) FROM identity_tokens WHERE user_id=? AND purpose='RESET_PASSWORD' AND consumed_at IS NULL AND revoked_at IS NULL");
     expect($s->execute([hex2bin($a['userId'])])&&(int)$s->fetchColumn()===0);
     expect(!$db->inTransaction()&&!$other->inTransaction());
-    echo "IDENTITY_LIFECYCLE_LAB_OK; $n assertions; synthetic rows retained; no production approval\n";
-}catch(Throwable){fwrite(STDERR,"Identity lifecycle lab not confirmed at ".$stage."; discard isolated schema; no retry or deploy\n");exit(1);}
+    $ok=true;
+}catch(Throwable){fwrite(STDERR,"Identity lifecycle lab not confirmed at ".$stage."; discard isolated schema; no retry or deploy\n");}
+finally{
+    if($held&&$lockDb instanceof PDO){try{$s=$lockDb->prepare('SELECT RELEASE_LOCK(?)');if(!$s->execute([$lock])||(int)$s->fetchColumn()!==1)$ok=false;}catch(Throwable){$ok=false;}}
+}
+if(!$ok)exit(1);
+echo "IDENTITY_LIFECYCLE_LAB_OK; $n assertions; synthetic rows retained; no production approval\n";

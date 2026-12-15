@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Celebritte\Identity;
 
-/** Experimental: 001 must be validated on MariaDB before use. No transport or email sender. */
+/** MariaDB 001 adapter validated in disposable CI; no transport or email sender. */
 final class PdoEmailVerificationStore implements EmailVerificationStore
 {
     public function __construct(private readonly \PDO $pdo)
@@ -64,7 +64,9 @@ final class PdoEmailVerificationStore implements EmailVerificationStore
     {
         if ($this->pdo->inTransaction()) { throw new \LogicException('Verification requires its own transaction'); }
         try {
-            if (!$this->pdo->beginTransaction()) { throw new \RuntimeException('Transaction unavailable'); }
+            if ((int)$this->pdo->query('SELECT @@autocommit')->fetchColumn()!==1 || !$this->pdo->beginTransaction()) {
+                throw new \RuntimeException('Independent autocommit connection required');
+            }
             $result = $operation();
             if (!$this->pdo->commit()) { throw new \RuntimeException('Commit not confirmed'); }
             return $result;

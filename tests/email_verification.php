@@ -15,13 +15,17 @@ final class FakeVerificationStore implements EmailVerificationStore {
 /** Scripted statement results exercise call ordering, predicates and transaction control, not SQL. */
 final class VerificationPdoSpy extends PDO {
     public bool $active=false,$failCommit=false,$failBegin=false;
-    public int $commits=0,$rollbacks=0,$failAt=0; public array $calls=[], $results=[];
+    public int $commits=0,$rollbacks=0,$failAt=0,$autocommit=1; public array $calls=[], $results=[];
     public function __construct() {}
     public function getAttribute(int $attribute): mixed { return match($attribute) { PDO::ATTR_DRIVER_NAME=>'mysql',PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,default=>false }; }
     public function inTransaction(): bool { return $this->active; }
     public function beginTransaction(): bool { if ($this->failBegin) { return false; } $this->active=true; return true; }
     public function commit(): bool { ++$this->commits; if ($this->failCommit) { return false; } $this->active=false; return true; }
     public function rollBack(): bool { ++$this->rollbacks; $this->active=false; return true; }
+    public function query(string $query,?int $fetchMode=null,mixed ...$args):PDOStatement|false {
+        if($query!=='SELECT @@autocommit'||$this->active)throw new RuntimeException('Unexpected query');
+        return new class($this->autocommit) extends PDOStatement{public function __construct(private int $value){}public function fetchColumn(int $column=0):mixed{return $this->value;}};
+    }
     public function prepare(string $query,array $options=[]): PDOStatement|false { return new VerificationStatementSpy($this,$query); }
 }
 final class VerificationStatementSpy extends PDOStatement {
@@ -80,4 +84,9 @@ checkVerification($db->rollbacks===1 && !$db->active);
 // Invalid identifier cannot reach the store or trigger a token issuance.
 $before=count($store->issued); rejectsVerification(fn()=>$service->issue(str_repeat('A',32)),InvalidArgumentException::class);
 checkVerification(count($store->issued)===$before);
+foreach(['issue','consume'] as $op){
+    $db=new VerificationPdoSpy();$db->autocommit=0;$adapter=new PdoEmailVerificationStore($db);
+    rejectsVerification(fn()=>$adapter->$op(...($op==='issue'?[$id,$digest]:[$digest])),RuntimeException::class);
+    checkVerification(!$db->active&&$db->calls===[]&&$db->commits===0&&$db->rollbacks===0);
+}
 echo "OK: $n email verification assertions (fake PDO; no database)\n";

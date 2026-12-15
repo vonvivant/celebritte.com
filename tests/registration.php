@@ -22,7 +22,7 @@ final class RecordingStore implements RegistrationStore {
 // Transaction spy exercises adapter control flow; it is not a SQL engine.
 final class FakeAccountPdo extends PDO {
     public bool $active=false, $failCommit=false, $failBegin=false;
-    public int $attempts=0, $failAt=0, $commits=0, $rollbacks=0;
+    public int $attempts=0, $failAt=0, $commits=0, $rollbacks=0, $autocommit=1;
     public array $writes=[];
     public function __construct() {}
     public function getAttribute(int $attribute): mixed {
@@ -30,6 +30,10 @@ final class FakeAccountPdo extends PDO {
     }
     public function inTransaction(): bool { return $this->active; }
     public function beginTransaction(): bool { if ($this->failBegin) { return false; } $this->active=true; return true; }
+    public function query(string $query,?int $fetchMode=null,mixed ...$args):PDOStatement|false {
+        if($query!=='SELECT @@autocommit'||$this->active)throw new RuntimeException('Unexpected query');
+        return new class($this->autocommit) extends PDOStatement{public function __construct(private int $value){}public function fetchColumn(int $column=0):mixed{return $this->value;}};
+    }
     public function prepare(string $query, array $options=[]): PDOStatement|false { return new FakeAccountStatement($this,$query); }
     public function commit(): bool { ++$this->commits; if ($this->failCommit) { return false; } $this->active=false; return true; }
     public function rollBack(): bool { ++$this->rollbacks; $this->active=false; return true; }
@@ -89,6 +93,8 @@ $db=new FakeAccountPdo(); $db->active=true; rejectRegistration(fn()=>(new PdoReg
 checkRegistration($db->active && $db->attempts===0 && $db->rollbacks===0);
 $db=new FakeAccountPdo(); $adapter=new PdoRegistrationStore($db); $bad=$row; $bad[3]='invalid-hash'; rejectRegistration(fn()=>$adapter->create(...$bad),InvalidArgumentException::class);
 checkRegistration($db->attempts===0 && !$db->active);
+$db=new FakeAccountPdo();$db->autocommit=0;rejectRegistration(fn()=>(new PdoRegistrationStore($db))->create(...$row),RuntimeException::class);
+checkRegistration(!$db->active&&$db->attempts===0&&$db->commits===0&&$db->rollbacks===0);
 $a=str_repeat('a',32); $b=str_repeat('b',32); $w=str_repeat('c',32); $x=str_repeat('d',32);
 // Every combination of owner/workspace equality and five independent gates.
 for ($bits=0;$bits<128;++$bits) {
