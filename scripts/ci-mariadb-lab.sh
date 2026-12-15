@@ -92,6 +92,10 @@ rehearse_restore() (
   cmp -s "$dir/source.sql" "$dir/redump.sql" || exit 1
   make_config "$dir/db.json" "$target" "$account" "$secret" || exit 1
   bash scripts/php-strict.sh scripts/restored-db-lab.php --disposable "$dir/db.json" "$root/public" "$kind" || exit 1
+  bash scripts/php-strict.sh scripts/restore-quarantine-db-lab.php --disposable "$dir/db.json" "$root/public" || exit 1
+  # The source remains untouched by the clone-only access fence.
+  dump "$source" > "$dir/redump.sql" || exit 1
+  cmp -s "$dir/source.sql" "$dir/redump.sql" || exit 1
   echo "RESTORE_ROUNDTRIP_OK: $kind"
 )
 
