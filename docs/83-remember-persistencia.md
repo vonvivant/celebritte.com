@@ -49,3 +49,7 @@ El ledger 021 sigue sin autorizar SMTP por sí mismo. Se incorpora 022 con cola 
 
 El planificador valida tanto el año civil como el año UTC resuelto (2000–2100, inclusive), antes de aplicar horas silenciosas. Un cruce fuera del rango se rechaza; no se desplaza ni se materializa. Las reglas absolutas antiguas fuera del rango deben corregirse o archivarse antes del barrido; las relativas con ancla fuera de rango se bloquean según el contrato del materializador.
 No cambia el esquema ni la identidad de ocurrencia; no se aplicaron los borradores SQL.
+
+## UI de fecha principal
+
+Cargar fecha UTC recupera valores civiles y fold de cada extremo; conversión permite elecciones independientes, comprueba año UTC y orden real antes de cambiar campos. No modifica persistencia, revisión ni ancla hasta Guardar; limpiar requiere confirmación y CAS. Ver [81](81-horario-local-cronograma.md). 38 comprobaciones de conversor en V8 aprobadas, prueba DOM y SQL pendientes.
