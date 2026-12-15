@@ -21,16 +21,34 @@ with tempfile.TemporaryDirectory() as d:
         p.write_text(script)
         subprocess.run(["node","--check",str(p)],check=True)
 PY
+# Each independent script is a separate process; preserve failures while collecting the rest.
+failed=()
+passed=0
+run_studio_case() {
+  local code=0
+  python3 "$1" || code=$?
+  if (( code != 0 )); then
+    failed+=("$1 (exit $code)")
+    printf 'FAIL Studio: %s (exit %s)\n' "$1" "$code" >&2
+  else
+    passed=$((passed+1))
+  fi
+}
 for test in tests/studio_layer_duplicates.py tests/studio_copy_deletion.py tests/studio_group_scale.py tests/studio_group_rotation.py tests/studio_group_handles.py tests/studio_group_layout.py tests/studio_group_snap.py tests/studio_import.py tests/studio_autosave.py tests/studio_history.py tests/studio_group_membership.py tests/studio_static_export_logic.py; do
-  python3 "$test"
+  run_studio_case "$test"
 done
 if [[ "${1:-}" == "--browser" ]]; then
   for test in tests/studio_*.py; do
     case "$test" in
       tests/studio_layer_duplicates.py|tests/studio_copy_deletion.py|tests/studio_group_scale.py|tests/studio_group_rotation.py|tests/studio_group_handles.py|tests/studio_group_layout.py|tests/studio_group_snap.py|tests/studio_import.py|tests/studio_autosave.py|tests/studio_history.py|tests/studio_group_membership.py|tests/studio_static_export_logic.py) continue ;;
     esac
-    python3 "$test"
+    run_studio_case "$test"
   done
 else
   echo "Browser suite NOT RUN; use --browser with Playwright/Chromium installed."
+fi
+printf 'Studio suites passed: %s; failed: %s\n' "$passed" "${#failed[@]}"
+if (( ${#failed[@]} > 0 )); then
+  printf 'FAILED Studio: %s\n' "${failed[@]}" >&2
+  exit 1
 fi
