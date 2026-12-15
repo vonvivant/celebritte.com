@@ -155,6 +155,23 @@ run_lab() {
       ;;
     organizer)
       bash scripts/php-strict.sh scripts/organizer-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
+      if (( code == 0 )); then
+        login=mail_$(hex 6) || return 1
+        login_secret=$(hex 32) || return 1
+        if ! {
+          printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
+          printf "GRANT SELECT (dedupe_key,workspace_id,event_id,occurrence_id,recipient_id,kind,locale,state,attempts,lease_generation,lease_until,available_at,created_at), UPDATE (state,attempts,lease_generation,lease_until,available_at) ON \x60%s\x60.organizer_outbox TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (id,workspace_id,owner_user_id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (id,email_key,email_verified_at,state) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (workspace_id,event_id,recipient_id,email_digest,verified_at,enabled,enabled_at,version) ON \x60%s\x60.organizer_notification_consent TO '%s'@'127.0.0.1';\n" "$db" "$login"
+          printf "GRANT SELECT (email_digest,reason,blocked,version,changed_at) ON \x60%s\x60.organizer_mail_suppression TO '%s'@'127.0.0.1';\n" "$db" "$login"
+        } | sql >/dev/null 2>&1; then
+          echo 'Synthetic mail account provisioning failed' >&2; return 1
+        fi
+        make_config "$work/mail.json" "$db" "$login" "$login_secret" || return 1
+        bash scripts/php-strict.sh scripts/organizer-worker-db-lab.php --disposable "$work/$kind.json" "$work/mail.json" "$root/public" || code=$?
+      fi
       ;;
     publication-admin)
       (umask 077; python3 scripts/studio-manifest.py --projects > "$work/projects.json") || return $?
