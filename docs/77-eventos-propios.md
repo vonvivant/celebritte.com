@@ -37,3 +37,7 @@ Mis eventos: búsqueda por nombre/slug sin distinguir mayúsculas ni acentos, fi
 
 
 Panel owner de publicación e invitados disponible como laboratorio; [alcance y evidencia](13-contrato-publicacion.md). Entrada pública bloqueada.
+
+## Ciclo de página y snapshot privado
+
+Mis eventos invalida una época de solicitudes al pagehide, limpia CSRF, filtros, formularios, tarjetas y mensaje de estado. Comprueba época tras fetch y tras JSON, también en catch/finally y antes de recargar después de una mutación. Una respuesta vieja no restaura datos ni provoca otro GET. En pageshow persistido se consulta nuevamente el endpoint con las credenciales actuales; si deniega, permanece vacío. Una mutación iniciada antes de salir puede confirmarse en servidor; no se promete cancelación ni rollback y no se reenvía automáticamente. Test Chromium de eventos de ciclo sintéticos y respuestas controladas añadido; falta evidencia de BFCache real y autorización en hosting.
