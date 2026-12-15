@@ -35,6 +35,9 @@ final class FileRateLimitStore implements RateLimitStore
             catch (\JsonException) { throw new \RuntimeException('Invalid quota file'); }
             if (!is_array($state)) { throw new \RuntimeException('Invalid quota file'); }
             [$next,$allowed]=FixedWindow::charge($state,$rules,time());
+            // An exhausted first budget in the same second may leave the entire state unchanged.
+            // Avoid an unnecessary fsync while retaining the stable lock and clock high-water mark.
+            if ($next===$state) return $allowed;
             $json=json_encode($next,JSON_THROW_ON_ERROR);
             // Separate stable lock: replace state atomically, never truncate the last good state.
             $tmp=$this->directory.'/quota-'.bin2hex(random_bytes(16)).'.tmp';
