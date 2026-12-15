@@ -453,3 +453,7 @@ Prioridad inmediata: reejecutar cuatro regresiones del run 49459471308 con runne
 ## Orden vigente tras aprobación de SQL de laboratorio
 
 Cinco laboratorios reales pasan: 001/identidad, ciclo de cuenta, organizador, fecha publicada y Remember. Siguiente dependencia: terminar regresión CI completa de revisión vigente, extender SQL real a cobros/derechos/reconciliación, credenciales de invitados, consentimiento individual y OIDC/admin; después aceptación HTTP persistente, privilegios mínimos por subsistema, concurrencia, restore y proveedores/hosting. En paralelo continuar evaluación artística y edición completa de 50 bases/150 variantes, accesibilidad e idiomas. No aprobar F0/F1 por cinco labs ni modificar gates productivos.
+
+## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
+
+Ocho laboratorios SQL pasan (ver 42 y 70). Facturación, invitados y admin/OIDC básicos dejan de depender exclusivamente de dobles PDO. Priorizar regresión Chromium completa; continuar moderación/campañas, publicación y HTTP persistente, carreras reales, grants mínimos, restore; luego aceptación proveedor/hosting. Arte premium, idiomas, SEO/CMS y media mantienen gates independientes. No aprobar fases completas por laboratorios parciales.

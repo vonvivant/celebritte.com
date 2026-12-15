@@ -2,7 +2,17 @@
 
 **2026-12-15 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
-## Última intervención — SQL real y recuperación segura de Remember
+## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
+
+Run 49547890769, job 152553925416: PHP 8.5.13, MariaDB 11.4.14 desechable, 8/8 laboratorios PASS. Nuevos: billing 121, invitados 158 y admin/OIDC 82 aserciones (361 nuevas); identidad ciclo 31 y Remember 139 reejecutadas. No SMTP, llamadas de proveedor ni datos reales.
+
+Runs 49462508319 y 49461789648 completaron 124/124 suites PHP, 41/42 pasos y 40/43 Studio: tres fallos (geometría de espigas, defaults duplicados y espera Playwright incompatible con CSP). eced8c7 corrige el arte dentro del lienzo, diferencia título y orden de secciones, regenera ambas vistas con el generador oficial, y reemplaza la espera eval por locator. Se conservan los controles de unicidad, límites y CSP; validación Chromium final pendiente.
+
+RSVP y buzón de invitados vuelven a consultar reloj SQL inmediatamente antes de retornar datos protegidos o confirmar la transacción; límite mínimo entre derecho, concesión y sesión. Si vence, rollback incluso después de escrituras de RSVP/outbox o mensaje/recibo/outbox; si retrocede reloj, error cerrado. Ocho casos adicionales con PDO guionado; job SQL incluye ambas suites focalizadas. El recorrido SQL normal de invitados pasa en b5dd1b3; no prueba simultaneidad real durante expiración.
+
+Inventario del run 49462508319: 575 archivos rastreados; 22 coincidencias literales en documentación, scanner y fixtures, no pendientes accionables por sí solos. No equivale a revisión semántica de cada archivo/comentario. Continúan 61 DT (60 P0/1 P1). Siguiente gate: regresión completa, HTTP persistente, permisos mínimos por subsistema, concurrencia real, restore, proveedores y hosting. Catálogo artístico y traducciones pendientes; publicación comercial bloqueada.
+
+## Intervención anterior — SQL real y recuperación segura de Remember
 
 - CI 49462508319 (3f5b5d8), job 152262800750: PHP 8.5.13 y MariaDB 11.4.14; cinco laboratorios reales aprobados en esquemas sintéticos independientes. Identidad básica, ciclo de cuenta (31 aserciones), organizador, fecha publicada y Remember (139 aserciones, sin SMTP). La imagen se fija al digest sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476 observado en la primera ejecución positiva 49460898895. 001 se aplica sólo en esquemas desechables; los borradores siguen fuera del ledger productivo. No acredita hosting, grants completos, proveedores, restauración ni lanzamiento.
 - Run 49460898895, job 152257508738, revisión 61b4e2e: 37 guardas QA, 124/124 suites PHP, cuotas 8/8 concurrentes, 9 no-op, fecha principal Chromium, privacidad de ambos paneles, publicación a 320 px, 150 variantes artísticas y 300 combinaciones tarjeta/micrositio aprobadas. El job se canceló al recibir un nuevo commit antes de terminar Studio; no hay aprobación global derivable de ese run. La separación de concurrencia por job conserva ejecuciones iniciadas y permite SQL independiente; GitHub puede sustituir un run en cola.

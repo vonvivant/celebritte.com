@@ -319,3 +319,7 @@ Al abandonar la vista (pagehide), se invalidan lecturas, mutaciones RSVP/conteni
 ## Evidencia de motor real y reparación Remember — 2026-12-15
 
 CI 49462508319 aprobó organizer-db-lab y remember-db-lab (139 aserciones del último), más fecha publicada. La proyección privada puede abrir una regla absoluta anterior al límite UTC para corregirla o archivarla bajo CAS; no produce ocurrencias ni autoriza correo. Se mantiene bloqueo de datos malformados. El resto del evento no se bloquea por una regla canónica antigua. Ver [83](83-remember-persistencia.md) y [42](42-laboratorio-mariadb.md). Sin SMTP ni habilitación comercial.
+
+## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
+
+Aceptación SQL invitados: 158 aserciones (49547890769). RSVP con CAS/cupo, buzón idempotente, deseos moderados, visibilidad agenda y wishlist, consentimiento e historial correo. RSVP y buzón de invitados vuelven a consultar reloj SQL inmediatamente antes de retornar datos protegidos o confirmar la transacción; límite mínimo entre derecho, concesión y sesión. Si vence, rollback incluso después de escrituras de RSVP/outbox o mensaje/recibo/outbox; si retrocede reloj, error cerrado. Ocho casos adicionales con PDO guionado; job SQL incluye ambas suites focalizadas. El recorrido SQL normal de invitados pasa en b5dd1b3; no prueba simultaneidad real durante expiración.

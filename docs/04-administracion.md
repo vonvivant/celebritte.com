@@ -320,3 +320,7 @@ La sesión administrativa y la sesión base tienen vencimientos efectivos; Admin
 
 
 Evidencia de esta intervención: suite de dominio final 85/85 PASS (63 iniciales + 22 de derechos/ventana MFA) y suite HTTP final 66/66 PASS (37 previas + 29 nuevas), PHP 8.4.24 E_ALL. SHA cotejados de AdminSecurity, AdminModeration, suite de dominio, AdminLabRouter, AdminLabEntry y SessionTransport. HTTP usa backend/cuota dobles y clase de respuesta extraída, no arranque completo; las transacciones PDO nuevas no están ejecutadas. Panel: 13 checks de moderación y 13 de derechos V8, compilación admin/billing aprobada. No se suman reejecuciones intermedias. Sin migraciones, sin cierre de DT y sin lanzamiento.
+
+## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
+
+admin-oidc-db-lab.php: 82 aserciones PASS (admin y federación combinados, 49547890769). TOTP cifrado, bloqueo replay, sesión base, rol financiero, creación y CAS de precios, rechazo de solapamiento, revocación. Relojes TOTP congelados sólo en sesión SQL sintética. No certifica moderación, campañas completas, RBAC HTTP ni operación real.

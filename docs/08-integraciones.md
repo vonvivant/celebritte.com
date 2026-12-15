@@ -236,3 +236,7 @@ Remember incorpora una cola separada de entrega al propietario, encolado explíc
 ## Estado actual — baja y supresión de correo opcional
 
 Supresión global de avisos opcionales de organizador y Remember por dirección canónica, sin almacenar dirección en claro en el registro. Bloqueos por baja, rebote duro, queja y operador; liberación sólo de bloqueo operativo con CAS y corte de backlog. Los tres CLI de entrega requieren 024 y verifican la supresión; modo explícito de laboratorio con enlace de baja, 025, capacidad aleatoria de 256 bits, TTL 90 días, GET inerte, POST confirmado, cuota separada y respuesta uniforme. Panel propietario muestra bloqueo global independiente del consentimiento de evento. Purga de capacidades expiradas y CLI operador de laboratorio. No hay montaje público, SMTP real ni migración aplicada. No es todavía RFC 8058 List-Unsubscribe de un clic en cliente, ni ingesta automática autenticada de rebotes o quejas. Falta contrato proveedor, re-suscripción con prueba de consentimiento, aceptación legal/retención, SMTP y audiencia invitada. [85](85-correo-supresion-baja.md).
+
+## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
+
+Admin/OIDC SQL: 82 aserciones combinadas PASS. Intento cifrado, browser/provider/client/state, TTL, consumo único, Google autoritativo sintético, bloqueo colisión, Microsoft requiere prueba local, link explícito y rotación. Sin API Google/Microsoft; alta no autoritativa, unlink/recuperación, redirect y aceptación HTTP reales pendientes. Mercado Pago SQL 121, sin llamadas de proveedor.

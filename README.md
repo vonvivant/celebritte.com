@@ -2,6 +2,10 @@
 
 **Versión 0.62.0 — 2026-12-15. Desarrollo parcial. Producción NO-GO.**
 
+## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
+
+**Estado vigente:** Run 49547890769, job 152553925416: PHP 8.5.13, MariaDB 11.4.14 desechable, 8/8 laboratorios PASS. Nuevos: billing 121, invitados 158 y admin/OIDC 82 aserciones (361 nuevas); identidad ciclo 31 y Remember 139 reejecutadas. No SMTP, llamadas de proveedor ni datos reales. Runs 49462508319 y 49461789648 completaron 124/124 suites PHP, 41/42 pasos y 40/43 Studio: tres fallos (geometría de espigas, defaults duplicados y espera Playwright incompatible con CSP). eced8c7 corrige el arte dentro del lienzo, diferencia título y orden de secciones, regenera ambas vistas con el generador oficial, y reemplaza la espera eval por locator. Se conservan los controles de unicidad, límites y CSP; validación Chromium final pendiente. RSVP y buzón de invitados vuelven a consultar reloj SQL inmediatamente antes de retornar datos protegidos o confirmar la transacción; límite mínimo entre derecho, concesión y sesión. Si vence, rollback incluso después de escrituras de RSVP/outbox o mensaje/recibo/outbox; si retrocede reloj, error cerrado. Ocho casos adicionales con PDO guionado; job SQL incluye ambas suites focalizadas. El recorrido SQL normal de invitados pasa en b5dd1b3; no prueba simultaneidad real durante expiración. 61 DT abiertas, 50 pilotos/150 variantes/0 aprobación comercial. [70](docs/70-estado-vigente.md).
+
 ## SQL real y recuperación de reglas Remember — 2026-12-15
 
 Cinco laboratorios MariaDB reales aprobados en CI, incluidos ciclo de cuenta y Remember. Las cuatro regresiones anteriores pasan en sus pruebas específicas de PHP/Chromium; una ejecución fue cancelada antes de concluir el recorrido Studio. Reglas antiguas fuera de límite UTC ahora se pueden corregir o archivar sin permitir entrega. Inventario automático de rutas Git y marcadores literales, con pruebas y ejecución en CI. [Estado vigente](docs/70-estado-vigente.md) y [laboratorio SQL](docs/42-laboratorio-mariadb.md). Producción NO-GO.

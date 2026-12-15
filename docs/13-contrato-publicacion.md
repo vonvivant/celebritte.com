@@ -384,3 +384,7 @@ La publicación del Studio no publica 018 automáticamente. La selección 027 ex
 ## Panel móvil
 
 Panel laboratorio de publicación: columnas minmax(0,1fr), controles y leyendas limitados al ancho disponible y texto largo envolvente, sin ocultar desbordamiento global. CI 49459471308 detectó ancho superior a 320px; se mantiene la comprobación original y el resto del recorrido de publicación, credenciales y revocación. Corrección CSS pendiente de nueva aceptación Chromium, sin cambio de autorización, endpoints ni payload.
+
+## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
+
+guest-db-lab.php: 158 aserciones en SQL real, incluidas concesión, revocación, política, aislamiento, RSVP, agenda/wishlist y recibos. La publicación fixture no acredita validación de arte publicado ni HTTP real. RSVP y buzón de invitados vuelven a consultar reloj SQL inmediatamente antes de retornar datos protegidos o confirmar la transacción; límite mínimo entre derecho, concesión y sesión. Si vence, rollback incluso después de escrituras de RSVP/outbox o mensaje/recibo/outbox; si retrocede reloj, error cerrado. Ocho casos adicionales con PDO guionado; job SQL incluye ambas suites focalizadas. El recorrido SQL normal de invitados pasa en b5dd1b3; no prueba simultaneidad real durante expiración.

@@ -326,3 +326,7 @@ Evidencia de esta intervención: suite de dominio final 85/85 PASS (63 iniciales
 ## Compatibilidad del transporte Mercado Pago
 
 MercadoPagoCurl verifica que la extensión cURL esté cargada antes de inicializar. Usa CURLOPT_PROTOCOLS_STR y CURLOPT_REDIR_PROTOCOLS_STR con HTTPS y límite de redirects cero, conservando las restricciones de host, TLS y tiempos. Requiere libcurl >= 7.85.0. El test compartido de política de transporte se ejecutó sólo en modo estático (24 checks con OIDC); sandbox real y conciliación siguen pendientes. No cambia precio, firma ni concesión.
+
+## Ampliación de aceptación SQL y correcciones Studio — 2026-12-15
+
+billing-db-lab.php: 121 aserciones SQL PASS en 49547890769. Cupones reserva/liberación, dedupe, monto/config, preferencia local, conciliación y reembolso, derechos gratuitos, lease webhook y aislamiento. Observaciones sintéticas; no cargos ni consulta MP. Pendientes API real sandbox, contracargos extremo a extremo, carreras, grants mínimos, permisos y HTTP persistente.
