@@ -56,12 +56,17 @@ final class SchemaSecurity
     /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles; explicit table DELETE is separately allowlisted. */
     private const COLUMN_ROLES=[
         'identity_mail_signup'=>[
-            'users'=>['INSERT'=>['id','email_key','password_hash','locale','created_at']],
+            'users'=>['INSERT'=>['id','email_key','locale','created_at']],
             'workspaces'=>['INSERT'=>['id','created_at']],
             'memberships'=>['INSERT'=>['workspace_id','user_id','role','created_at']],
             'profiles'=>['INSERT'=>['user_id','workspace_id','slug','created_at']],
             'identity_tokens'=>['INSERT'=>['token_digest','user_id','purpose','created_at','expires_at']],
             'identity_mail_outbox'=>['INSERT'=>['token_digest','email_digest','locale','envelope','available_at','created_at']],
+        ],
+        'identity_mail_activate'=>[
+            'users'=>['SELECT'=>['id','email_key','state','email_verified_at'],'UPDATE'=>['password_hash','email_verified_at']],
+            'identity_tokens'=>['SELECT'=>['token_digest','user_id','purpose','consumed_at','revoked_at','expires_at'],'UPDATE'=>['consumed_at','revoked_at']],
+            'identity_mail_outbox'=>['SELECT'=>['token_digest','email_digest']],
         ],
         'identity_mail_request'=>[
             'users'=>['SELECT'=>['id','email_key','state','email_verified_at','password_hash','locale']],

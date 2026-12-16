@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Infrastructure;
 
-use Celebritte\Identity\{IdentityMailVault,PdoIdentityMailSignup,PdoIdentityMailRequests,PdoIdentityMailWorker,Registration,EmailVerification,PdoEmailVerificationStore,PasswordReset,PdoPasswordResetStore};
+use Celebritte\Identity\{IdentityMailVault,PdoIdentityMailSignup,PdoIdentityMailRequests,PdoIdentityMailWorker,PdoIdentityMailActivation,PasswordReset,PdoPasswordResetStore};
 use Celebritte\Security\{SessionTransport,AuthThrottle,RateLimitStore,FileRateLimitStore};
 use Celebritte\Http\IdentityMailLabRouter;
 use Celebritte\Event\OrganizerMailTransport;
@@ -21,8 +21,8 @@ final class IdentityMailLabBootstrap
     public static function assembleRestricted(\PDO $signup,\PDO $requests,\PDO $verify,\PDO $reset,IdentityMailVault $vault,SessionTransport $transport,AuthThrottle $quota):IdentityMailLabRouter
     {
         require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
-        PdoSchemaSecurity::columnRoles(['identity_mail_signup'=>$signup,'identity_mail_request'=>$requests,'verify'=>$verify,'reset'=>$reset],null,true);
-        return new IdentityMailLabRouter(new Registration(new PdoIdentityMailSignup($signup,$vault)),new PdoIdentityMailRequests($requests,$vault),new EmailVerification(new PdoEmailVerificationStore($verify)),new PasswordReset(new PdoPasswordResetStore($reset)),$transport,$quota);
+        PdoSchemaSecurity::columnRoles(['identity_mail_signup'=>$signup,'identity_mail_request'=>$requests,'identity_mail_activate'=>$verify,'reset'=>$reset],null,true);
+        return new IdentityMailLabRouter(new PdoIdentityMailSignup($signup,$vault),new PdoIdentityMailRequests($requests,$vault),new PdoIdentityMailActivation($verify),new PasswordReset(new PdoPasswordResetStore($reset)),$transport,$quota);
     }
     /** Worker must receive an explicitly supplied transport and a dedicated credential. */
     public static function worker(\PDO $pdo,IdentityMailVault $vault,OrganizerMailTransport $transport,?RateLimitStore $quota=null,int $perMinute=10,int $perQuarterHour=30):PdoIdentityMailWorker

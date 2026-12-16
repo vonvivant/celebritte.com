@@ -30,7 +30,7 @@ try{
         expect($db->exec($ddl)!==false);
         $ok=true;
     }else{
-        $stage='grants';$roles=['identity_mail_signup','identity_mail_request','identity_mail_worker','verify','reset','identity_login'];$p=[];
+        $stage='grants';$roles=['identity_mail_signup','identity_mail_request','identity_mail_worker','identity_mail_activate','reset','identity_login'];$p=[];
         foreach($roles as $role){
             $file=match($role){'identity_login'=>'identity-login',default=>$role};
             $config=DatabaseConfig::load($argv[5].'/'.$file.'.json',$argv[4],$root);expect($config->host===$cfg->host&&$config->port===$cfg->port&&$config->database===$cfg->database);$p[$role]=$config->connect();
@@ -62,7 +62,7 @@ try{
             return $send('POST',$route,http_build_query($values+['csrf'=>$transport->csrf(SessionTransport::PREAUTH,$binding,$action,$now)]),$override,true,$locale);
         };
         $stage='http';$suffix=bin2hex(random_bytes(6));$email='mail-'.$suffix.'@example.invalid';$password=bin2hex(random_bytes(24));$new=bin2hex(random_bytes(24));
-        $fields=['email'=>$email,'password'=>$password,'slug'=>'mail-'.$suffix];
+        $fields=['email'=>$email,'slug'=>'mail-'.$suffix];
         expect($send('GET','register','',[],false)->status===503&&$calls===0);
         expect($send('GET','verify?token=secret')->status===404&&$calls===0);
         expect($send('POST','register','x',['HTTP_ORIGIN'=>'https://evil.invalid'])->status===403&&$calls===0);
@@ -74,9 +74,11 @@ try{
         expect($db->exec("ALTER TABLE identity_mail_outbox ADD CONSTRAINT lab_mail_signup_rollback CHECK (locale<>'pt')")!==false);
         expect($post('register',$fields,[],'pt')->status===503&&(int)$db->query('SELECT COUNT(*) FROM users')->fetchColumn()===$before&&(int)$db->query('SELECT COUNT(*) FROM identity_mail_outbox')->fetchColumn()===0);
         expect($db->exec('ALTER TABLE identity_mail_outbox DROP CONSTRAINT lab_mail_signup_rollback')!==false);
+        expect($post('register',$fields+['password'=>$password])->status===400);
         $response=$post('register',$fields);expect($response->status===200&&!str_contains($response->body(),$email)&&!str_contains($response->body(),$password));
         $duplicate=$post('register',$fields);expect($duplicate->status===200&&$duplicate->body()===$response->body());
         $u=query($db,'SELECT id FROM users WHERE email_key=?',[$email])->fetchColumn();expect(is_string($u)&&strlen($u)===16);
+        expect(query($db,'SELECT password_hash FROM users WHERE id=?',[$u])->fetchColumn()===null);
         $first=$db->query('SELECT token_digest,envelope,state FROM identity_mail_outbox')->fetch(PDO::FETCH_ASSOC);
         expect(is_array($first)&&strlen($first['envelope'])===72&&$first['state']==='PENDING');
         $stage='verification';
@@ -95,10 +97,12 @@ try{
         expect((int)$db->query('SELECT COUNT(*) FROM identity_mail_outbox WHERE envelope IS NOT NULL')->fetchColumn()===0);
         expect($worker->run()['claimed']===0);
         expect($send('GET','verify','',[],true,'pt')->status===200&&query($db,'SELECT email_verified_at FROM users WHERE id=?',[$u])->fetchColumn()===null);
-        $verified=$post('verify',['token'=>$token]);expect($verified->status===200&&is_string(query($db,'SELECT email_verified_at FROM users WHERE id=?',[$u])->fetchColumn()));
-        expect($post('verify',['token'=>$token])->body()===$verified->body());
+        expect($post('verify',['token'=>$token])->status===400);
+        expect($post('verify',['token'=>str_repeat('0',64),'password'=>$password])->status===200&&query($db,'SELECT password_hash FROM users WHERE id=?',[$u])->fetchColumn()===null);
+        $verified=$post('verify',['token'=>$token,'password'=>$password]);expect($verified->status===200&&is_string(query($db,'SELECT email_verified_at FROM users WHERE id=?',[$u])->fetchColumn()));
+        expect($post('verify',['token'=>$token,'password'=>$new])->body()===$verified->body());
         $stage='reset';$sessions=new PasswordSession(new PdoPasswordSessionStore($login),Credentials::hashPassword(bin2hex(random_bytes(24))));
-        $session=$sessions->login($email,$password);expect(is_string($session));
+        $session=$sessions->login($email,$password);expect(is_string($session)&&$sessions->login($email,$new)===null);
         $r=$post('reset-request',['email'=>$email]);expect($r->body()===$post('reset-request',['email'=>'absent-'.$suffix.'@example.invalid'])->body());
         $mail->result='transient_failure';$out=$worker->run();expect($out['transient_failure']===1&&$out['claimed']===1);
         expect($worker->run()['claimed']===0);
@@ -123,7 +127,7 @@ try{
         $cool('RESET_PASSWORD');expect($post('reset-request',['email'=>$email])->status===200);
         expect((int)$db->query("SELECT COUNT(*) FROM identity_mail_outbox WHERE state='PENDING' AND envelope IS NOT NULL")->fetchColumn()===1);
         $stage='denials';
-        denied($signup,'SELECT email_key FROM users LIMIT 0');denied($signup,'UPDATE users SET email_verified_at=UTC_TIMESTAMP(6) WHERE 0');
+        denied($signup,'SELECT email_key FROM users LIMIT 0');denied($signup,"INSERT INTO users(id,email_key,password_hash,locale,created_at) VALUES(UNHEX(REPEAT('01',16)),'denied@example.invalid','x','es',UTC_TIMESTAMP(6))");denied($signup,'UPDATE users SET email_verified_at=UTC_TIMESTAMP(6) WHERE 0');
         denied($requests,'SELECT envelope FROM identity_mail_outbox LIMIT 0');denied($requests,'UPDATE users SET password_hash=password_hash WHERE 0');
         denied($workerPdo,'UPDATE identity_tokens SET revoked_at=UTC_TIMESTAMP(6) WHERE 0');denied($workerPdo,'INSERT INTO identity_mail_outbox(token_digest) VALUES(NULL)');denied($workerPdo,'UPDATE users SET state=state WHERE 0');
         denied($verify,'SELECT envelope FROM identity_mail_outbox LIMIT 0');denied($reset,'SELECT envelope FROM identity_mail_outbox LIMIT 0');

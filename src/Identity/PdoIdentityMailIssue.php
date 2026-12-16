@@ -29,17 +29,24 @@ final readonly class IdentityMailInsert
     {$q=$this->pdo->prepare($sql);if(!$q->execute($args)||$q->rowCount()!==1)throw new \RuntimeException('Mail insert not confirmed');}
 }
 
-final class PdoIdentityMailSignup implements RegistrationStore
+interface IdentityMailSignup
+{
+    public function register(string $email,string $slug,string $locale):void;
+}
+
+/** No password is chosen before the mailbox proof; a pre-registration cannot plant a known credential. */
+final class PdoIdentityMailSignup implements IdentityMailSignup
 {
     public function __construct(private readonly \PDO $pdo,private readonly IdentityMailVault $vault){IdentityMailPdo::ready($pdo);}
-    public function create(string $userId,string $workspaceId,string $emailKey,#[\SensitiveParameter] string $passwordHash,string $slug,string $locale):void
+    public function register(#[\SensitiveParameter] string $email,string $slug,string $locale):void
     {
-        if(!preg_match('/\A[0-9a-f]{32}\z/D',$userId)||!preg_match('/\A[0-9a-f]{32}\z/D',$workspaceId)||$userId===$workspaceId||EmailKey::normalize($emailKey)!==$emailKey||ProfileSlug::validate($slug)!==$slug||!in_array($locale,['es','en','pt'],true)||Credentials::needsRehash($passwordHash))throw new \InvalidArgumentException('Invalid account record');
+        $emailKey=EmailKey::normalize($email);ProfileSlug::validate($slug);
+        if(!in_array($locale,['es','en','pt'],true))throw new \InvalidArgumentException('Invalid account locale');
         IdentityMailPdo::ready($this->pdo);
-        $u=hex2bin($userId);$w=hex2bin($workspaceId);$committing=false;
+        $u=random_bytes(16);$w=random_bytes(16);$committing=false;
         try{
             if(!$this->pdo->beginTransaction())throw new \RuntimeException('Transaction unavailable');
-            IdentityMailPdo::one($this->pdo,'INSERT INTO users(id,email_key,password_hash,locale,created_at) VALUES(?,?,?,?,UTC_TIMESTAMP(6))',[$u,$emailKey,$passwordHash,$locale]);
+            IdentityMailPdo::one($this->pdo,'INSERT INTO users(id,email_key,locale,created_at) VALUES(?,?,?,UTC_TIMESTAMP(6))',[$u,$emailKey,$locale]);
             IdentityMailPdo::one($this->pdo,'INSERT INTO workspaces(id,created_at) VALUES(?,UTC_TIMESTAMP(6))',[$w]);
             IdentityMailPdo::one($this->pdo,"INSERT INTO memberships(workspace_id,user_id,role,created_at) VALUES(?,?,'OWNER',UTC_TIMESTAMP(6))",[$w,$u]);
             IdentityMailPdo::one($this->pdo,'INSERT INTO profiles(user_id,workspace_id,slug,created_at) VALUES(?,?,?,UTC_TIMESTAMP(6))',[$u,$w,$slug]);

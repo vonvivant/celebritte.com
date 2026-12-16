@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Identity\{Registration,IdentityMailRequests,IdentityMailConflict,EmailVerification,PasswordReset};
+use Celebritte\Identity\{IdentityMailSignup,IdentityMailRequests,IdentityMailConflict,IdentityMailActivation,PasswordReset};
 use Celebritte\Security\{AuthThrottle,SessionTransport};
 
 /** Fixed response envelope, no user identifiers, submitted fields or bearer values. */
@@ -27,8 +27,8 @@ final readonly class IdentityMailWire
 
 final class IdentityMailLabRouter
 {
-    private const ROUTES=['register'=>['register',['email'=>254,'password'=>1024,'slug'=>30]],'verify-request'=>['verify_issue',['email'=>254]],'verify'=>['verify_consume',['token'=>64]],'reset-request'=>['reset_request',['email'=>254]],'reset'=>['reset_consume',['token'=>64,'password'=>1024]]];
-    public function __construct(private readonly Registration $registration,private readonly IdentityMailRequests $requests,private readonly EmailVerification $verification,private readonly PasswordReset $reset,private readonly SessionTransport $transport,private readonly AuthThrottle $quota){}
+    private const ROUTES=['register'=>['register',['email'=>254,'slug'=>30]],'verify-request'=>['verify_issue',['email'=>254]],'verify'=>['verify_consume',['token'=>64,'password'=>1024]],'reset-request'=>['reset_request',['email'=>254]],'reset'=>['reset_consume',['token'=>64,'password'=>1024]]];
+    public function __construct(private readonly IdentityMailSignup $registration,private readonly IdentityMailRequests $requests,private readonly IdentityMailActivation $verification,private readonly PasswordReset $reset,private readonly SessionTransport $transport,private readonly AuthThrottle $quota){}
     public static function routeName(mixed $uri):?string
     {
         if(!is_string($uri)||!str_starts_with($uri,'/identity-mail-lab/'))return null;
@@ -61,11 +61,11 @@ final class IdentityMailLabRouter
             if(!$this->quota->allow($action,$server['REMOTE_ADDR'],$v['email']??null))return IdentityMailWire::reject(429);
             switch($name){
                 case 'register':
-                    try{$this->registration->register($v['email'],$v['password'],$v['slug'],$locale);}catch(IdentityMailConflict){}
+                    try{$this->registration->register($v['email'],$v['slug'],$locale);}catch(IdentityMailConflict){}
                     break;
                 case 'verify-request':$this->requests->request($v['email'],'VERIFY_EMAIL');break;
                 case 'reset-request':$this->requests->request($v['email'],'RESET_PASSWORD');break;
-                case 'verify':$this->verification->consume($v['token']);break;
+                case 'verify':$this->verification->activate($v['token'],$v['password']);break;
                 case 'reset':$this->reset->consume($v['token'],$v['password']);break;
             }
             // Uniform result for missing accounts, duplicate registrations and invalid/used codes.

@@ -130,6 +130,9 @@ jobs:
           bash scripts/php-strict.sh tests/free_publication.php
           bash scripts/php-strict.sh tests/registration.php
           bash scripts/php-strict.sh tests/email_verification.php
+          bash scripts/php-strict.sh tests/identity.php
+          bash scripts/php-strict.sh tests/identity_mail_vault.php
+          bash scripts/php-strict.sh tests/identity_mail_config.php
           bash scripts/php-strict.sh tests/schema_security.php
           bash scripts/php-strict.sh tests/federated_account_fence.php
           bash scripts/php-strict.sh tests/publication_lab_entry.php

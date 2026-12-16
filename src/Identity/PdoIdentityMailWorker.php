@@ -62,9 +62,9 @@ final class PdoIdentityMailWorker
             catch(\Throwable){return 'permanent_failure';}
             $verify=$row['purpose']==='VERIFY_EMAIL';
             $copy=match($row['locale']){
-                'es'=>$verify?['Verificá tu correo','Ingresá este código en el formulario de verificación:']:['Recuperá tu contraseña','Ingresá este código en el formulario de recuperación:'],
-                'en'=>$verify?['Verify your email','Enter this code in the verification form:']:['Reset your password','Enter this code in the password reset form:'],
-                'pt'=>$verify?['Verifique seu e-mail','Digite este código no formulário de verificação:']:['Recupere sua senha','Digite este código no formulário de recuperação:'],
+                'es'=>$verify?['Verificá tu correo','Ingresá este código en el formulario de verificación y elegí tu contraseña:']:['Recuperá tu contraseña','Ingresá este código en el formulario de recuperación:'],
+                'en'=>$verify?['Verify your email','Enter this code in the verification form and choose your password:']:['Reset your password','Enter this code in the password reset form:'],
+                'pt'=>$verify?['Verifique seu e-mail','Digite este código no formulário de verificação e escolha sua senha:']:['Recupere sua senha','Digite este código no formulário de recuperação:'],
             };
             $body=$copy[1]."\n\n".$token."\n\nhttps://celebritte.com/identity-mail-lab/".($verify?'verify':'reset')."\n";
             // Recheck the entire lease and recipient immediately before transport. A revoked token is never re-enabled.

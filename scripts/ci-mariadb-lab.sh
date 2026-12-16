@@ -163,19 +163,24 @@ run_lab() {
       fi
       if (( code == 0 )); then
         local mail_role
-        for mail_role in identity_mail_signup identity_mail_request identity_mail_worker; do
+        for mail_role in identity_mail_signup identity_mail_request identity_mail_worker identity_mail_activate; do
           login=idmail_$(hex 6) || return 1
           login_secret=$(hex 32) || return 1
           if ! {
             printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
             case "$mail_role" in
               identity_mail_signup)
-                printf "GRANT INSERT (id,email_key,password_hash,locale,created_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT INSERT (id,email_key,locale,created_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 printf "GRANT INSERT (id,created_at) ON \x60%s\x60.workspaces TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 printf "GRANT INSERT (workspace_id,user_id,role,created_at) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 printf "GRANT INSERT (user_id,workspace_id,slug,created_at) ON \x60%s\x60.profiles TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 printf "GRANT INSERT (token_digest,user_id,purpose,created_at,expires_at) ON \x60%s\x60.identity_tokens TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 printf "GRANT INSERT (token_digest,email_digest,locale,envelope,available_at,created_at) ON \x60%s\x60.identity_mail_outbox TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              identity_mail_activate)
+                printf "GRANT SELECT (id,email_key,state,email_verified_at), UPDATE (password_hash,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,purpose,consumed_at,revoked_at,expires_at), UPDATE (consumed_at,revoked_at) ON \x60%s\x60.identity_tokens TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,email_digest) ON \x60%s\x60.identity_mail_outbox TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 ;;
               identity_mail_request)
                 printf "GRANT SELECT (id,email_key,state,email_verified_at,password_hash,locale) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
