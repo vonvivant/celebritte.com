@@ -1,12 +1,16 @@
 # 70 — Estado vigente de Celebritte y gates de lanzamiento
 
+## 2026-12-16 — evidencia y dependencias actuales
+
+CI 49838529270/153565458818 confirma 9/9 laboratorios MariaDB, 2126 aserciones SQL cuantificadas (1194 funcionales, 728 restore, 204 cuarentena) y 232 comprobaciones sintéticas de grants; smoke 153565457507 PASS. Los nuevos ejercicios suman 37 materialización, 45 entrega/cursor, 66 organizador y 65 invitados (213), más 4 del preflight del borrador 025. Integral anterior 49835816096/153555816623 PASS: 125 PHP, 43 Studio, 43 QA. La integral de a19b953 permanece pendiente al registrar esta evidencia; no extrapolar. El árbol a19b953 tiene 594 blobs y 93 Markdown; se inventariaron los árboles de diez ramas, sin auditoría semántica exhaustiva. 61 DT abiertas. Prioridades y límites en [09](09-ruta-de-vuelo.md) y [12](12-deuda-tecnica.md). 50 diseños piloto, 150 variantes, 0 aprobaciones comerciales. NO-GO.
+
 ## 2026-12-16 — separación del organizador
 
-CI 49836495996/153558220695 confirma materializador restringido 37, cola/cursor/links 45, nueve laboratorios PASS y 174 checks de seguridad sintética; smoke PASS 153558220786. El siguiente cambio añade lector, RSVP, editor de contenido y gestor de eventos separados, con montaje auditado y pruebas de cuatro cuentas; aceptación de esa revisión pendiente. Producción NO-GO, 61 DT abiertas.
+CI 49836495996/153558220695 confirma materializador restringido 37, cola/cursor/links 45, nueve laboratorios PASS y 174 checks de seguridad sintética; smoke PASS 153558220786. El siguiente cambio añade lector, RSVP, editor de contenido y gestor de eventos separados, con montaje auditado y pruebas de cuatro cuentas; aceptación SQL confirmada posteriormente en 49837568763. Producción NO-GO, 61 DT abiertas.
 
 ## 2026-12-16 — permisos del materializador Remember
 
-CI 49835816096, revisión 670a573: paso de laboratorios SQL y job Studio smoke aprobados; regresión integral aún no concluida al verificar. Se añaden cinco perfiles de cola (cuatro variantes de entrega y cursor), tres conexiones obligatorias en el barrido y un laboratorio de cola con correo sintético y enlaces de baja. Esta segunda revisión necesita CI propio; 61 DT abiertas, no se declara aceptación comercial, RLS ni SMTP real.
+CI 49835816096, revisión 670a573: paso de laboratorios SQL y job Studio smoke aprobados; regresión integral confirmada posteriormente (125/43/43). Se añaden cinco perfiles de cola (cuatro variantes de entrega y cursor), tres conexiones obligatorias en el barrido y un laboratorio de cola con correo sintético y enlaces de baja. SQL y smoke de la segunda revisión confirmados en 49836495996; 61 DT abiertas, no se declara aceptación comercial, RLS ni SMTP real.
 
 **2026-12-15 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 
@@ -706,4 +710,4 @@ OIDC tiene implementación de laboratorio de transporte/configuración, alta Goo
 
 ### Avance de seguridad — 2026-12-16
 
-16/12/2026: MariaDB y Studio smoke aprobados en 615616f (run 49837568763): Remember 37+45, organizador restringido 66 y auditor 207. Se añade montaje restringido de invitados; CI de la nueva revisión pendiente. Consentimiento de correo, calendario principal publicado, propietario, administración y OIDC aún requieren sus propios montajes restringidos. Producción NO-GO.
+16/12/2026: MariaDB y Studio smoke aprobados en 615616f (run 49837568763): Remember 37+45, organizador restringido 66 y auditor 207. Se añade montaje restringido de invitados, SQL y smoke confirmados en 49838529270; integral pendiente. Consentimiento de correo, calendario principal publicado, propietario, administración y OIDC aún requieren sus propios montajes restringidos. Producción NO-GO.

@@ -1,8 +1,12 @@
 # 12 — Deuda técnica y bloqueantes
 
+## 2026-12-16 — evidencia y dependencias actuales
+
+DT-004/005/006/010/011/017/027/029/058: avances de perfiles y montaje verificados con 213 aserciones nuevas y 4 de preflight; 2126 SQL y 232 de auditor en a19b953. Faltan aislamiento SQL por fila, variantes opcionales, permisos de dueño/admin/OIDC, despliegue, pruebas reales externas y demás criterios. Los 61 registros (60 P0 y 1 P1) siguen abiertos; no hay cierre íntegro.
+
 ## 2026-12-16 — separación del organizador
 
-DT-004/011 avanzan: Remember separado con 82 nuevas aserciones SQL aprobadas; DT-004/010 y panel organizador avanzan con perfiles de lector, RSVP, contenido y eventos. El DELETE físico se mantiene sólo en invitaciones, cronograma y wishlist, sin RLS. Faltan aceptación del nuevo montaje, módulos opcionales combinados, aislamiento por fila, permisos invitados/admin, HTTP real, carga y gates externos. No se cierran DT.
+DT-004/011 avanzan: Remember separado con 82 nuevas aserciones SQL aprobadas; DT-004/010 y panel organizador avanzan con perfiles de lector, RSVP, contenido y eventos. El DELETE físico se mantiene sólo en invitaciones, cronograma y wishlist, sin RLS. Montaje básico validado; faltan módulos opcionales combinados, aislamiento por fila, variantes invitado, permisos admin/propietario, HTTP real, carga y gates externos. No se cierran DT.
 
 ## 2026-12-16 — permisos del materializador Remember
 
@@ -960,4 +964,4 @@ DT-003/026/031/033/039: alta/verify/reset grants exactos 55 SQL, revocación pro
 
 ### Avance de seguridad — 2026-12-16
 
-Avance 16/12/2026: roles de Remember y organizador comprobados en MariaDB; montaje separado de invitados implementado, pendiente su CI. No se cierra ningún DT por el mero contrato de columnas: faltan variantes opcionales, integración de despliegue, aislamiento por filas y los demás criterios originales.
+Avance 16/12/2026: roles de Remember y organizador comprobados en MariaDB; montaje separado de invitados validado en MariaDB; integral pendiente. No se cierra ningún DT por el mero contrato de columnas: faltan variantes opcionales, integración de despliegue, aislamiento por filas y los demás criterios originales.

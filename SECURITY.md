@@ -1,5 +1,9 @@
 # Seguridad
 
+## 2026-12-16 — evidencia y dependencias actuales
+
+Se validan roles separados Remember, organizador e invitados con MariaDB descartable; autorización por aplicación, no RLS. DELETE sólo se permite explícitamente a contenido del organizador sobre tres tablas; ningún rol invitado puede emitir grants, leer sesiones del dueño ni credenciales. El montaje aislado de invitados no invoca al propietario. No activar rutas, SMTP ni cron comerciales.
+
 Estado: implementación parcial de laboratorio, no aplicación aceptada para despliegue. No publicar este código como sitio web.
 Repositorio público: no incorporar secretos, datos de invitados, credenciales, dumps ni respaldos.
 La política de publicación es pura; los adaptadores de laboratorio resuelven identidad, concesiones, revocación y derechos. No hidratar snapshots desde HTTP. Su aceptación SQL/HTTP integral permanece pendiente.

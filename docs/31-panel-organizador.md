@@ -1,5 +1,9 @@
 # 31 — Panel privado del organizador
 
+## 2026-12-16 — evidencia y dependencias actuales
+
+CI 49837568763/153562051840 y 49838529270/153565458818 validan 66 aserciones del montaje restringido, incluidos CRUD, CAS, RSVP, denegaciones, revocación y ruta de laboratorio. La combinación de todas las características opcionales aún no tiene prueba SQL integral; no hay TLS real.
+
 ## 2026-12-16 — separación del organizador
 
 `OrganizerBootstrap::assembleRestricted` exige conexiones independientes para lectura, RSVP y contenido, y una cuarta opcional para gestión de eventos. Audita cada perfil, incluido el conjunto de características habilitadas, antes de crear el router; `production()` rechaza la configuración de una sola cuenta. `assemble()` se conserva para fixtures aislados sin acreditación de permisos. No abre la entrada pública.

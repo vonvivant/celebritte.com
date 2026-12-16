@@ -1,5 +1,9 @@
 # 13 — Contrato de publicación y autorización
 
+## 2026-12-16 — evidencia y dependencias actuales
+
+CI 49838529270/153565458818 valida 65 aserciones del invitado restringido con proyecto Studio canónico, canje, lectura privada, RSVP, buzón idempotente, agenda, revocación, denegaciones SQL y ausencia de fallback al propietario. La variante no cubre consentimiento opcional, fecha principal compartida ni montaje comercial.
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 

@@ -1,12 +1,16 @@
 # Celebritte — invitaciones y experiencias
 
+## 2026-12-16 — evidencia y dependencias actuales
+
+CI 49838529270/153565458818 confirma 9/9 laboratorios MariaDB, 2126 aserciones SQL cuantificadas (1194 funcionales, 728 restore, 204 cuarentena) y 232 comprobaciones sintéticas de grants; smoke 153565457507 PASS. Los nuevos ejercicios suman 37 materialización, 45 entrega/cursor, 66 organizador y 65 invitados (213), más 4 del preflight del borrador 025. Integral anterior 49835816096/153555816623 PASS: 125 PHP, 43 Studio, 43 QA. La integral de a19b953 permanece pendiente al registrar esta evidencia; no extrapolar. Producción NO-GO; ver [70](docs/70-estado-vigente.md).
+
 ## 2026-12-16 — separación del organizador
 
-Se agrega montaje de organizador con cuentas independientes de lectura, RSVP, contenido y eventos, sin fallback a una cuenta amplia. Perfiles de lector/contenido calculados por flags de módulos opcionales; DELETE sólo para las tres tablas editables. Laboratorio de montaje y SQL nuevo pendiente. Remember: CI 49836495996 confirma 37+45 aserciones de roles, nueve laboratorios y smoke, 174 aserciones del auditor. NO-GO.
+Se agrega montaje de organizador con cuentas independientes de lectura, RSVP, contenido y eventos, sin fallback a una cuenta amplia. Perfiles de lector/contenido calculados por flags de módulos opcionales; DELETE sólo para las tres tablas editables. Laboratorio de montaje y SQL confirmado en 49837568763. Remember: CI 49836495996 confirma 37+45 aserciones de roles, nueve laboratorios y smoke, 174 aserciones del auditor. NO-GO.
 
 ## 2026-12-16 — permisos del materializador Remember
 
-Remember exige permisos auditados para materializar, operar la cola y avanzar el cursor. El barrido requiere tres configuraciones privadas del mismo esquema; no hay fallback a una cuenta general. Laboratorio SQL de materialización y smoke Studio aprobados en CI 49835816096; regresión integral de esa revisión y aceptación de la cola nueva pendientes de confirmación. NO-GO. Ver [84](docs/84-remember-entrega.md).
+Remember exige permisos auditados para materializar, operar la cola y avanzar el cursor. El barrido requiere tres configuraciones privadas del mismo esquema; no hay fallback a una cuenta general. Laboratorio SQL de materialización y smoke Studio aprobados en CI 49835816096; regresión integral confirmada de 670a573 y aceptación SQL de la cola confirmada en 49836495996. NO-GO. Ver [84](docs/84-remember-entrega.md).
 
 **Versión 0.62.0 — 2026-12-15. Desarrollo parcial. Producción NO-GO.**
 

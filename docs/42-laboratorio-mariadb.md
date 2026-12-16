@@ -1,12 +1,16 @@
 # 42 — Laboratorio desechable de MariaDB
 
+## 2026-12-16 — evidencia y dependencias actuales
+
+CI 49838529270/153565458818 confirma 9/9 laboratorios MariaDB, 2126 aserciones SQL cuantificadas (1194 funcionales, 728 restore, 204 cuarentena) y 232 comprobaciones sintéticas de grants; smoke 153565457507 PASS. Los nuevos ejercicios suman 37 materialización, 45 entrega/cursor, 66 organizador y 65 invitados (213), más 4 del preflight del borrador 025. Integral anterior 49835816096/153555816623 PASS: 125 PHP, 43 Studio, 43 QA. La integral de a19b953 permanece pendiente al registrar esta evidencia; no extrapolar. La revisión nueva añade 65 aserciones invitado; no usa transporte real, datos comerciales ni restauración a producción.
+
 ## 2026-12-16 — separación del organizador
 
-Se agrega ejercicio `organizer-restricted-db-lab.php` al finalizar los labs de organizador y worker: perfiles 67/3, RSVP y eventos; creación, lectura, CAS, borrado permitido/denegado, revocación, y ruta de aplicación con metadatos HTTP sintéticos. El ejercicio no monta TLS/FPM. Aceptación de esta revisión pendiente. Remember ya pasó 82 aserciones adicionales en 49836495996.
+Se agrega ejercicio `organizer-restricted-db-lab.php` al finalizar los labs de organizador y worker: perfiles 67/3, RSVP y eventos; creación, lectura, CAS, borrado permitido/denegado, revocación, y ruta de aplicación con metadatos HTTP sintéticos. El ejercicio no monta TLS/FPM. Aceptación SQL de esa revisión confirmada en 49837568763. Remember ya pasó 82 aserciones adicionales en 49836495996.
 
 ## 2026-12-16 — permisos del materializador Remember
 
-El laboratorio Remember de CI se amplía en dos pasos posteriores al ejercicio general: cuentas de materialización y cuentas de cola/cursor, con fixtures sintéticos, grants exactos y pruebas positivas y negativas. Se incluye borrador 025 con checksum ya registrado para probar el enlace sin SMTP. CI 49835816096 confirmó el primer paso de integración SQL; la ampliación de cola requiere su propia evidencia. No promover borradores ni ejecutar el laboratorio sobre datos reales.
+El laboratorio Remember de CI se amplía en dos pasos posteriores al ejercicio general: cuentas de materialización y cuentas de cola/cursor, con fixtures sintéticos, grants exactos y pruebas positivas y negativas. Se incluye borrador 025 con checksum ya registrado para probar el enlace sin SMTP. CI 49835816096 confirmó el primer paso de integración SQL; la ampliación de cola pasó en 49836495996. No promover borradores ni ejecutar el laboratorio sobre datos reales.
 
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
@@ -205,4 +209,4 @@ Launcher amplía lifecycle con reset y auditor exacto (55 aserciones combinadas)
 
 ### Avance de seguridad — 2026-12-16
 
-El nuevo laboratorio guest-restricted-db-lab.php se ejecuta tras guest-db-lab.php en el esquema descartable con cinco credenciales distintas y un proyecto Studio canónico. Comprueba canje, lectura, RSVP, idempotencia, agenda, revocación, montaje HTTP y denegaciones SQL. Resultado de esta revisión pendiente de CI.
+El nuevo laboratorio guest-restricted-db-lab.php se ejecuta tras guest-db-lab.php en el esquema descartable con cinco credenciales distintas y un proyecto Studio canónico. Comprueba canje, lectura, RSVP, idempotencia, agenda, revocación, montaje HTTP y denegaciones SQL. Resultado SQL confirmado en 49838529270: 65 aserciones.

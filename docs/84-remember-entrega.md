@@ -1,12 +1,16 @@
 # 84 — Entrega y recorrido Remember
 
+## 2026-12-16 — evidencia y dependencias actuales
+
+La separación de materializador, entrega y cursor reejecutó 37+45 aserciones en 49838529270; aprobado SQL. Continúan pendientes credenciales reales, instalación cron, límites de carga, montajes comerciales y pruebas de recuperación coordinada.
+
 ## 2026-12-16 — evidencia de Remember
 
 CI 49836495996/153558220695 confirma las dos ampliaciones SQL restringidas de Remember (37 y 45 aserciones), incluidos cursor, cola y transporte sintético con enlace de baja; smoke PASS. No acredita SMTP, cron ni montaje de hosting.
 
 ## 2026-12-16 — separación de servicios Remember
 
-`remember-delivery-lab.php` usa `remember_delivery` o sus variantes `_timing`, `_links`, `_timing_links`, según los flags. `--enqueue-lab` no construye el transporte. `remember-tick-lab.php` ahora exige dos argumentos adicionales al final: `MATERIALIZER_DB_CONFIG SCAN_DB_CONFIG`. La configuración original corresponde a entrega; las tres deben apuntar al mismo esquema/host/puerto y superar la auditoría de roles exactos antes del barrido. `--plan-lab` no construye SMTP. No hay migración ni cron automático. Nuevo laboratorio SQL sintético pendiente de aceptación.
+`remember-delivery-lab.php` usa `remember_delivery` o sus variantes `_timing`, `_links`, `_timing_links`, según los flags. `--enqueue-lab` no construye el transporte. `remember-tick-lab.php` ahora exige dos argumentos adicionales al final: `MATERIALIZER_DB_CONFIG SCAN_DB_CONFIG`. La configuración original corresponde a entrega; las tres deben apuntar al mismo esquema/host/puerto y superar la auditoría de roles exactos antes del barrido. `--plan-lab` no construye SMTP. No hay migración ni cron automático. Nuevo laboratorio SQL sintético aprobado en 49836495996.
 
 Estado: laboratorio NO-GO. 022 y 023 son borradores SQL sin aplicar. No se ejecutó SMTP real ni se instaló cron. Se conserva [83](83-remember-persistencia.md) como contrato de planificación, no como permiso de envío.
 
