@@ -2,7 +2,7 @@
 
 ## 2026-12-16 — montaje privado común
 
-DT-047/055/056/061: montaje privado común y emisor por tipo, 32 checks confirmados en 49892719565; ampliación cf7439e pendiente CI. Faltan composición completa desde configuración operativa y pruebas SAPI/Hostinger, no habilitar index. DT-010/013/014: smoke de navegación catálogo PASS 49891965034, sin gate artístico. Se conservan los 61 registros abiertos.
+DT-047/055/056/061: montaje privado común y emisor por tipo, 32 checks confirmados en 49892719565; ampliación cf7439e aprobada en SQL/smoke y 40 checks de despacho. Faltan composición completa desde configuración operativa y pruebas SAPI/Hostinger, no habilitar index. DT-010/013/014: smoke de navegación catálogo PASS 49891965034, sin gate artístico. Se conservan los 61 registros abiertos.
 
 ## 2026-12-16 — evidencia de activación y catálogo
 

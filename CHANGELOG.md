@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — evidencia final de despacho
+
+CI 49892929161: 40 checks de despacho, nueve laboratorios, restauración/cuarentena y Studio smoke aprobados; 2615 aserciones SQL contabilizadas y cinco de DDL aparte. Integral pendiente; no habilitar producción.
+
 ## 2026-12-16 — montaje privado común
 
 - Despacho privado común con 12 capacidades explícitas, sin fallback a una cuenta general, preflight organizer previo al factory y emisor terminal por tipo.

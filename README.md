@@ -2,7 +2,7 @@
 
 ## 2026-12-16 — montaje privado común
 
-El montaje privado dispone de `private-lab-runtime.php` y `PrivateLabDispatcher` para 12 capacidades independientes; las rutas de billing/publicación usan sólo dispatchRestricted. CI 49892719565 aprobó 32 comprobaciones del despacho, nueve SQL y smoke. La ampliación cf7439e prueba webhook, sitemap y baja por separado; CI 49892929161 pendiente al registrar. Studio 27c1ce2: smoke de 50 diseños y 100 vistas aprobado en 49891965034. Public index permanece bloqueado.
+El montaje privado dispone de `private-lab-runtime.php` y `PrivateLabDispatcher` para 12 capacidades independientes; las rutas de billing/publicación usan sólo dispatchRestricted. CI 49892719565 aprobó 32 comprobaciones del despacho, nueve SQL y smoke. La ampliación cf7439e prueba webhook, sitemap y baja por separado; CI 49892929161: SQL y smoke PASS, 40 checks de despacho; integral pendiente. Studio 27c1ce2: smoke de 50 diseños y 100 vistas aprobado en 49891965034. Public index permanece bloqueado.
 
 ## 2026-12-16 — evidencia de activación y catálogo
 

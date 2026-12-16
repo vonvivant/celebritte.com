@@ -1,8 +1,14 @@
 # 70 — Estado vigente de Celebritte y gates de lanzamiento
 
+## 2026-12-16 — corte comprobado de la intervención
+
+CI 49892929161, job 153758461468, revisión cf7439e: nueve laboratorios SQL y nueve restore/cuarentena PASS. 1649 aserciones funcionales contadas en logs, 759 de restauración, 207 de cuarentena: 2615 en total; cinco DDL 029 por separado. 78 de identidad correo y 57 OIDC incluidos en funcionales. 378 grants sintéticos, 57 vault, 26 configuración y 40 despacho común por separado. Studio smoke PASS. Última integral confirmada 4f785ec (125 PHP/43 Studio/43 QA); integral 49890183502 en curso e integral de cf7439e pendiente al registrar. Documentación posterior no modifica código. No declarar integral final aprobada.
+
+Inventario remoto: diez ramas sin truncamiento; 619 blobs y 95 Markdown en 4bc03e0. Se han revisado árboles completos, archivos afectados y contratos dependientes, no todo el contenido semántico ni todos los comentarios. 61 DT abiertas; 50 pilotos, 150 variantes, 0 aprobaciones comerciales. Producción NO-GO. No se desplegó, no se promovió DDL 029 ni se enviaron correos reales.
+
 ## 2026-12-16 — montaje privado común
 
-CI 49891965034 (27c1ce2): SQL y Studio smoke aprobados. CI 49892719565 (8c63906): SQL, 32 checks dispatcher y smoke PASS. Las integrales de ambas revisiones fueron canceladas antes de completar; no inferir PASS. cf7439e amplía casos de webhook/sitemap/baja; CI 49892929161 pendiente al registrar. 61 DT abiertas, NO-GO.
+CI 49891965034 (27c1ce2): SQL y Studio smoke aprobados. CI 49892719565 (8c63906): SQL, 32 checks dispatcher y smoke PASS. Las integrales de ambas revisiones fueron canceladas antes de completar; no inferir PASS. cf7439e amplía casos de webhook/sitemap/baja; CI 49892929161: SQL y smoke PASS, 40 checks de despacho; integral pendiente. 61 DT abiertas, NO-GO.
 
 ## 2026-12-16 — evidencia de activación y catálogo
 

@@ -27,6 +27,6 @@ OrganizerLabEntry verifica host/HTTPS/forwarding/peer/stream/reloj, ruta, métod
 
 ## Evidencia
 
-8c63906 / CI 49892719565: 32 pruebas de selección y separación de factories, SQL y smoke PASS. cf7439e añade casos de cuota negada, webhook con firma inválida/válida, baja GET sin factory y POST sólo a su capacidad, y llamada directa inválida de OrganizerLabEntry. CI 49892929161 pendiente al registrar.
+8c63906 / CI 49892719565: 32 pruebas de selección y separación de factories, SQL y smoke PASS. cf7439e añade casos de cuota negada, webhook con firma inválida/válida, baja GET sin factory y POST sólo a su capacidad, y llamada directa inválida de OrganizerLabEntry. CI 49892929161: SQL y smoke PASS, 40 checks de despacho; integral pendiente.
 
 Pendientes: configurar factories completas en un caller privado desplegable con cuentas exactas y cuotas/secretos autorizados; prueba integrada SAPI/FPM/TLS y host/proxy confiable; verificación de framing binario/headers en servidor real; pruebas cruzadas DB/HTTP y carga, rollback y gates de lanzamiento. No habilitar la entrada pública ni montar el dispatcher como prueba de producción. 61 DT abiertas.
