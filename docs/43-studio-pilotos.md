@@ -1,5 +1,9 @@
 # 43 — Studio piloto e inventario histórico
 
+## 2026-12-16 — montaje privado común
+
+CI 49891965034 / 153755065052 confirmó la navegación y el smoke de 50 diseños / 100 vistas, edición, historial, imágenes y viewport de 320 px. No se modifica el número de plantillas ni el gate de revisión artística.
+
 ## 2026-12-16 — actualización de contrato
 
 La selección de 50 pilotos permite buscar sin tildes y filtrar por familia, con estado de resultados accesible y limpieza. No hay solicitudes externas ni cambios en el schema de proyecto. Una revisión importada fuera del filtro conserva su selección. La búsqueda no muta ni exporta datos. Pruebas agregadas a studio_pilot.py; aceptación del commit 27c1ce2 pendiente al registrar.

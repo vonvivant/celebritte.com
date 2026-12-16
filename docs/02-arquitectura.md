@@ -1,5 +1,9 @@
 # 02 — Arquitectura y datos
 
+## 2026-12-16 — montaje privado común
+
+El punto de composición privado común sólo acepta factories por capacidades declaradas, conserva routers de validación y transportes separados y mantiene la entrada pública 503. La selección por URI no habilita servicios ni configura credenciales; el operador sigue necesitando configuración por capacidad y aceptación de infraestructura. Ver [92](92-montaje-privado-comun.md).
+
 ## 2026-12-16 — actualización de integración
 
 Montaje privado: usar `PublicationLabEntry::dispatchRestricted` y `BillingLabEntry::dispatchRestricted` con factories por superficie; una capacidad ausente no puede usar el montaje amplio de fixtures. `PdoSchemaSecurity::columnRoles` valida principales y conexiones distintos, mismo servidor MariaDB y esquema antes del montaje compuesto. Mantener `public/index.php` cerrado hasta gates; no confundir separación de grants con RLS.

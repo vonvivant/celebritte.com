@@ -1,5 +1,9 @@
 # 09 — Ruta de vuelo
 
+## 2026-12-16 — montaje privado común
+
+Montaje privado común implementado en laboratorio; siguiente dependencia: completar factories de configuración operativa (sin credenciales amplias), aceptación SAPI/TLS y pruebas cruzadas con SQL, no sólo enrutamiento. Se mantiene alta OIDC no autoritativa/recuperación federada, autorización de fila, media y demás gates. Catálogo navegable, 0 aprobaciones artísticas.
+
 ## 2026-12-16 — entrega de identidad y activación segura
 
 Orden restante: (1) validar activación nueva y regresión completa; terminar alta OIDC no autoritativa con prueba local, recuperación de federados y montaje privado unificado sin fallback; (2) autorización/aislamiento por fila, concurrencia, retención y seguridad media; (3) preflight de hosting, TLS/FPM/cron y restore comercial; (4) aceptación OIDC/SMTP/MP autorizada. En paralelo: UI/editor ES/EN/PT, CMS y SEO, 50 diseños con gate artístico, licencias y edición completa, F7/F8. Un PASS de laboratorio no cierra una fase. Ver [91](91-entrega-identidad.md).

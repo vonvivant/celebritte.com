@@ -1,5 +1,9 @@
 # Celebritte — invitaciones y experiencias
 
+## 2026-12-16 — montaje privado común
+
+El montaje privado dispone de `private-lab-runtime.php` y `PrivateLabDispatcher` para 12 capacidades independientes; las rutas de billing/publicación usan sólo dispatchRestricted. CI 49892719565 aprobó 32 comprobaciones del despacho, nueve SQL y smoke. La ampliación cf7439e prueba webhook, sitemap y baja por separado; CI 49892929161 pendiente al registrar. Studio 27c1ce2: smoke de 50 diseños y 100 vistas aprobado en 49891965034. Public index permanece bloqueado.
+
 ## 2026-12-16 — evidencia de activación y catálogo
 
 CI 49891101052 sobre ff53b67: SQL y smoke PASS, 78 aserciones de correo, 57 OIDC, 378 grants, vault 57, config 26, identidad 155. Integral de esta revisión cancelada al avanzar. Studio 27c1ce2 agrega búsqueda/filtro de 50 pilotos sin alterar proyecto; CI 49891965034 en curso al registrar. 61 DT, NO-GO.

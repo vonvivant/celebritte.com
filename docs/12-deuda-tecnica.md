@@ -1,5 +1,9 @@
 # 12 — Deuda técnica y bloqueantes
 
+## 2026-12-16 — montaje privado común
+
+DT-047/055/056/061: montaje privado común y emisor por tipo, 32 checks confirmados en 49892719565; ampliación cf7439e pendiente CI. Faltan composición completa desde configuración operativa y pruebas SAPI/Hostinger, no habilitar index. DT-010/013/014: smoke de navegación catálogo PASS 49891965034, sin gate artístico. Se conservan los 61 registros abiertos.
+
 ## 2026-12-16 — evidencia de activación y catálogo
 
 DT-031/033/034: activación por código + contraseña elegida aprobada en CI 49891101052. DT-010/013/014: búsqueda y filtro de catálogo implementados; 0 diseños aprobados, sin cierre de DT.

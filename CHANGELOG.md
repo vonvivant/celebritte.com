@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — montaje privado común
+
+- Despacho privado común con 12 capacidades explícitas, sin fallback a una cuenta general, preflight organizer previo al factory y emisor terminal por tipo.
+- Pruebas ampliadas de separación de webhook firmado, sitemap con cuota y baja sin cookies. CI de la primera revisión: 32 checks PASS; smoke y nueve SQL PASS.
+- Navegación del catálogo verificada en Chromium (50 pilotos, 100 vistas), sin aprobación comercial de arte.
+
 ## 2026-12-16 — evidencia de activación y catálogo
 
 - Studio: búsqueda insensible a tildes, filtro por familia, contador y preservación del borrador activo; smoke ampliado.

@@ -1,5 +1,9 @@
 # 70 — Estado vigente de Celebritte y gates de lanzamiento
 
+## 2026-12-16 — montaje privado común
+
+CI 49891965034 (27c1ce2): SQL y Studio smoke aprobados. CI 49892719565 (8c63906): SQL, 32 checks dispatcher y smoke PASS. Las integrales de ambas revisiones fueron canceladas antes de completar; no inferir PASS. cf7439e amplía casos de webhook/sitemap/baja; CI 49892929161 pendiente al registrar. 61 DT abiertas, NO-GO.
+
 ## 2026-12-16 — evidencia de activación y catálogo
 
 CI 49891101052 sobre ff53b67: SQL y smoke PASS, 78 aserciones de correo, 57 OIDC, 378 grants, vault 57, config 26, identidad 155. Integral de esta revisión cancelada al avanzar. Studio 27c1ce2 agrega búsqueda/filtro de 50 pilotos sin alterar proyecto; CI 49891965034 en curso al registrar. 61 DT, NO-GO.

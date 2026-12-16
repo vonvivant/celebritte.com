@@ -1,5 +1,9 @@
 # 03 — Seguridad, privacidad y amenazas
 
+## 2026-12-16 — montaje privado común
+
+El montaje privado común no recibe una fábrica global, no resuelve rutas desde clases/files de usuario y no habilita por flags HTTP. Separa checkout, webhook, publicación pública/invitado/owner y cuotas de sitemap/baja. Se preservan gates de firma, CSRF, autenticación, autorización de filas y framing del router. Los factories y la respuesta no se serializan. No equivale a aislamiento SQL por filas ni certifica SAPI/hosting.
+
 ## 2026-12-16 — actualización de integración
 
 La prueba de identidad del servidor mediante lock efímero aleatorio precede al montaje compuesto. Las entradas restringidas de publicación y facturación no tienen fallback a credenciales amplias. 346 checks sintéticos de permisos y 9 laboratorios PASS en 0caaafc; nueva entrada c7f406d pendiente de CI al registrar. Requiere aún aislamiento de filas, TLS/FPM, carga y despliegue privado.

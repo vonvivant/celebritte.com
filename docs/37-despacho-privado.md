@@ -1,5 +1,9 @@
 # 37 — Frontera privada de despacho
 
+## 2026-12-16 — montaje privado común
+
+`src/private-lab-runtime.php` sólo carga declaraciones fijas. `PrivateLabDispatcher` recibe factories confiables por capacidad, no nombres derivados de petición; una capacidad ausente produce 503 sin fallback. Selecciona por raíz literal, conserva URI para validación exacta del router y exige HTTPS/host/peer/stream/locale/reloj. Identity, identity_mail, oidc, organizer, admin, billing_owner, billing_webhook, publication_public, publication_guest, publication_owner, sitemap y unsubscribe se aíslan. Billing/publicación usan dispatchRestricted. OrganizerLabEntry rechaza método, cookie y origen antes de abrir DB. PrivateLabEmitter conserva emisores especializados y valida framing/headers de guest/sitemap. No se monta en index público. Ver [92](92-montaje-privado-comun.md).
+
 ## 2026-12-16 — entrega de identidad y activación segura
 
 `IdentityMailLabEntry` valida enablement, host/HTTPS directo, método, origen, cabeceras de forwarding, ruta y entrada antes de invocar factory. Rechaza rutas con query y operaciones deshabilitadas; `IdentityMailEmitter` valida contexto y longitud/headers. Esta entrada sigue fuera de public/index.php, sin aprobación FPM/TLS/proxy. Ver [91](91-entrega-identidad.md).
