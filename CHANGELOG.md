@@ -968,3 +968,7 @@ Cinco contratos de columnas independientes (`billing_owner_read`, `billing_check
 ### Auditoría conjunta de conexiones (2026-12-16)
 
 Los montajes restringidos de organizador, invitado, propietario, OIDC, administración y facturación comprueban grants exactos, principales distintos, esquema común y prueba de servidor MariaDB mediante lock aleatorio efímero visible desde todas las conexiones. Liberación confirmada incluso ante error; no es un lock de negocio ni RLS. No se devuelven nombres de cuentas ni de lock. Los montajes de laboratorio de publicación, OIDC, administración y billing exigen esquema descartable; organizador conserva el destino de configuración privada. Se amplían casos negativos del lab de facturación. Pendiente CI de esta revisión.
+
+### Integración simultánea del organizador (2026-12-16)
+
+Se añade ejercicio con todas las opciones activas, máscaras `organizer_read_127` y `organizer_content_31`, RSVP y eventos independientes. Reutiliza el esquema Remember descartable con borradores 003 y 004 fijados por hash. Prueba alta, metas, consentimientos, fecha principal, reglas relativas a fecha y actividad, historial persistente, proyección HTTP, CAS y rechazo de permisos de cola e historial. No se activa cron ni SMTP; pendiente evidencia de CI de esta revisión.

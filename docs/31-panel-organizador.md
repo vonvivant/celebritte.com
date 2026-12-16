@@ -335,3 +335,7 @@ Aceptación SQL invitados: 158 aserciones (49547890769). RSVP con CAS/cupo, buz�
 ## Carreras SQL — 2026-12-15
 
 En el lab guest, dos procesos con conexiones independientes compiten por el mismo código, versión RSVP y request de buzón: exactamente un canje, un UPDATED frente a CONFLICT, un SUBMITTED frente a ALREADY_SUBMITTED. Comprueba filas y outbox, no envía correo. 166 aserciones totales de guest en 49562815650 (ocho nuevas respecto de 158). No implica carga masiva ni entrega SMTP.
+
+### Integración simultánea del organizador (2026-12-16)
+
+Se añade ejercicio con todas las opciones activas, máscaras `organizer_read_127` y `organizer_content_31`, RSVP y eventos independientes. Reutiliza el esquema Remember descartable con borradores 003 y 004 fijados por hash. Prueba alta, metas, consentimientos, fecha principal, reglas relativas a fecha y actividad, historial persistente, proyección HTTP, CAS y rechazo de permisos de cola e historial. No se activa cron ni SMTP; pendiente evidencia de CI de esta revisión.

@@ -35,6 +35,8 @@ try {
     // Verify every input before the first implicit DDL commit. No retries or destructive cleanup.
     foreach ([
         ['002_organizer.sql','f981299ced7096161ad4b7f9d17fa1d488607cd3',['organizer_settings','organizer_invitations','organizer_schedule','organizer_wishlist','organizer_inbox','organizer_outbox']],
+        ['003_organizer_notification_consent.sql','9ee1d349e4cf7488862c6b8a438ff82be3d3113c',['organizer_notification_consent']],
+        ['004_organizer_money_goals.sql','0cd19f30c4e46fd080cd085d1c4e269fbcaad7b4',['organizer_money_goal_revisions']],
         ['005_billing_checkout.sql','43767aa8be1f28737f2a70ad23579588a7bea992',['billing_price_versions','billing_price_addons','billing_coupons','billing_orders']],
         ['006_billing_reconciliation.sql','5513058308627beeefcd34df20ba5033a29e1c7e',['billing_payment_bindings','billing_payment_ledger','billing_entitlements']],
         ['007_free_publication.sql','3278efcacc0a6cf970e58e970f62bd4bba27dc4b',['billing_free_policies','billing_free_grants']],

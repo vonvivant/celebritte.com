@@ -226,3 +226,7 @@ Launcher amplía lifecycle con reset y auditor exacto (55 aserciones combinadas)
 ### Avance de seguridad — 2026-12-16
 
 El nuevo laboratorio guest-restricted-db-lab.php se ejecuta tras guest-db-lab.php en el esquema descartable con cinco credenciales distintas y un proyecto Studio canónico. Comprueba canje, lectura, RSVP, idempotencia, agenda, revocación, montaje HTTP y denegaciones SQL. Resultado SQL confirmado en 49838529270: 65 aserciones.
+
+### Integración simultánea del organizador (2026-12-16)
+
+Se añade ejercicio con todas las opciones activas, máscaras `organizer_read_127` y `organizer_content_31`, RSVP y eventos independientes. Reutiliza el esquema Remember descartable con borradores 003 y 004 fijados por hash. Prueba alta, metas, consentimientos, fecha principal, reglas relativas a fecha y actividad, historial persistente, proyección HTTP, CAS y rechazo de permisos de cola e historial. No se activa cron ni SMTP; pendiente evidencia de CI de esta revisión.
