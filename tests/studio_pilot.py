@@ -36,6 +36,28 @@ with sync_playwright() as p:
     assert page.locator('#preview script').count() == 0
     page.locator('#undo').click(); assert page.locator('#preview h1').text_content() == 'Valentina & Mateo'
     page.locator('#redo').click(); assert page.locator('#preview h1').text_content() == '<script>literal</script>'
+    # Searching and filtering never discard the current project or its history.
+    page.locator('#templateSearch').fill('petalos')
+    assert page.locator('#templateCount').inner_text().startswith('1 de 50')
+    assert page.locator('#template option').evaluate_all('(opts) => opts.map(o => o.value)') == [options[0], 'petalos-de-seda']
+    assert page.locator('#preview h1').text_content() == '<script>literal</script>'
+    page.locator('#templateFamily').select_option('Lujo y elegancia')
+    assert page.locator('#templateCount').inner_text().startswith('0 de 50')
+    assert page.locator('#template').input_value() == options[0]
+    page.locator('#undo').click()
+    assert page.locator('#preview h1').text_content() == 'Valentina & Mateo'
+    page.locator('#redo').click()
+    assert page.locator('#preview h1').text_content() == '<script>literal</script>'
+    page.locator('#templateClear').click()
+    assert page.locator('#template option').count() == PILOT_COUNT
+    page.locator('#templateFamily').select_option('Florales y románticas')
+    assert page.locator('#templateCount').inner_text().startswith('1 de 50')
+    page.locator('#template').select_option('petalos-de-seda')
+    assert page.locator('#template option').count() == 1
+    assert page.locator('#preview h1').text_content() == 'Sofía'
+    page.locator('#templateClear').click()
+    page.locator('#template').select_option(options[0])
+    assert page.locator('#template option').count() == PILOT_COUNT
     # The current RGB editor commits a draft HEX explicitly, not on blur.
     color = page.get_by_label('Fondo HEX', exact=True)
     color.fill('#123456'); color.press('Enter')
