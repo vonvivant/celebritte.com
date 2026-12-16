@@ -1,5 +1,9 @@
 # 06 — Studio, catálogo y experiencia
 
+## 2026-12-16 — actualización de contrato
+
+Studio incorpora búsqueda local por nombre/ID/familia, normalización de tildes, filtro por familia y contador de coincidencias. Mantiene visible el diseño activo aunque quede fuera del filtro; buscar o limpiar no altera el proyecto, historial ni autoguardado. Elegir otra plantilla conserva el contrato explícito de reemplazo. El smoke verifica navegación, cero resultados y preservación de edición. No es un nuevo diseño ni aprobación artística. 50 pilotos y 150 variantes; 0 aprobadas comercialmente.
+
 ## Motor de plantillas
 JSON declarativo versionado validado cliente/servidor: template_id, schema_version, theme y typography tokens, assets licenciados, sections[], layouts por breakpoint, bindings, animations, accessibility, visibility y defaults. Bloques con ID estable, tipo registrado, propiedades tipadas, constraints, children y acciones permitidas. Nada de ejecución arbitraria. Migraciones reproducibles, conservar revisiones y preview; no actualizar publicado sin consentimiento. Separar datos de evento de diseño. Exportar/importar sólo esquema validado y recursos autorizados; nunca secretos o guest list.
 

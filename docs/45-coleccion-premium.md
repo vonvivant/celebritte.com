@@ -1,5 +1,9 @@
 # 45 — Colección curada de 50 invitaciones
 
+## 2026-12-16 — actualización de contrato
+
+Se agrega navegación local del inventario ejecutable por nombre/ID/familia, con diseño activo conservado. El catálogo sigue siendo de pilotos, no una tienda pública; el cambio facilita comparar y encontrar diseños, pero no reemplaza revisión de composición, fotografía, tipografía, accesibilidad, licencias y edición completa. Contadores sin cambios: 50 pilotos, 150 variantes, 0 aprobaciones comerciales.
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 

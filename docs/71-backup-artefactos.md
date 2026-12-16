@@ -1,5 +1,9 @@
 # 71 — Backup cifrado de artefactos offline
 
+## 2026-12-16 — actualización de contrato
+
+La restauración de lifecycle ahora incorpora identity_mail_outbox. La cuarentena de la copia cambia PENDING/LEASED a SUPPRESSED y elimina sobres; revoca tokens en la misma transacción. Reejecutar no resucita correo. No restaurar una cola comercial para reanudarla sin reconciliación de efectos, claves y destinatarios. La evidencia se limita a clones y no certifica RPO/RTO comercial. Ver [91](91-entrega-identidad.md).
+
 ## Alcance
 
 DT-008, avance parcial: BackupEnvelope y scripts/backup-artifact.php cifran y autentican artefactos explícitos, individualmente o en conjuntos (ver actualización vigente al final). El formato histórico V1 admite hasta 16 MiB mediante Sodium secretbox (XSalsa20-Poly1305), clave aleatoria de 32 bytes y nonce nuevo por operación. No generan dumps, no capturan una base ni un árbol, no prueban consistencia SQL y no sustituyen un respaldo integral. La versión se autentica dentro del contenido. El formato no contiene ruta ni nombre del original; la longitud aproximada sí es observable.

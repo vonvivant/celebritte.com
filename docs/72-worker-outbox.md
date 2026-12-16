@@ -1,5 +1,9 @@
 # 72 — Worker de notificaciones al organizador
 
+## 2026-12-16 — actualización de contrato
+
+La cola de identidad 029 es independiente de organizer/Remember: TTL del código, AAD ligado a usuario/purpose/email/locale, lease 120 s, tres intentos máximo, 60/300 s para fallo transitorio conocido, AMBIGUOUS sin reenvío automático. Terminales eliminan sobre. La cuota de claim precede a lease y el worker no puede mutar identidad_tokens. No se promete exactly-once SMTP. Ver [91](91-entrega-identidad.md).
+
 Estado: orquestación funcional con dobles; no envío activo. DT-058 sigue abierto.
 
 ## Contrato

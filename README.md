@@ -1,5 +1,9 @@
 # Celebritte — invitaciones y experiencias
 
+## 2026-12-16 — evidencia de activación y catálogo
+
+CI 49891101052 sobre ff53b67: SQL y smoke PASS, 78 aserciones de correo, 57 OIDC, 378 grants, vault 57, config 26, identidad 155. Integral de esta revisión cancelada al avanzar. Studio 27c1ce2 agrega búsqueda/filtro de 50 pilotos sin alterar proyecto; CI 49891965034 en curso al registrar. 61 DT, NO-GO.
+
 ## 2026-12-16 — entrega de identidad y activación segura
 
 El laboratorio de identidad integra alta sin contraseña inicial, confirmación de buzón con elección de contraseña, reenvío y recuperación mediante outbox cifrado. Worker CLI desactivado por defecto y limitado a destinatarios explícitos. Contratos y procedimiento en [91](docs/91-entrega-identidad.md). CI 49890183502 (add2f89): 9/9 SQL y smoke; 73 aserciones de entrega y 57 OIDC. La revisión ff53b67 añade activación atómica y reserva de ruta; pendiente su aceptación. No hay SMTP real ni habilitación pública.

@@ -1,5 +1,9 @@
 # 75 — Worker CLI y control operativo de avisos
 
+## 2026-12-16 — actualización de contrato
+
+CLI de identidad: `scripts/identity-mail-worker.php --check-config DB_CONFIG KEY_DIR PRIVATE_SMTP_DIR WEB_ROOT` valida archivos, sin envío ni claim. El modo `--send-authorized-lab` sólo admite laboratorio y allowlist privada de destinatarios; exige auditoría exacta de cuenta, cuota persistida y SMTP explícito. No instalar cron, no utilizar direcciones de clientes ni credenciales reales sin autorización. Configuración, límites y recuperación en [91](91-entrega-identidad.md).
+
 ## 2026-12-16 — separación de servicios Remember
 
 Las operaciones Remember mantienen CLI explícitos de laboratorio; el barrido exige `... MAX_EVENTS --activities-only|--with-main-date MATERIALIZER_DB_CONFIG SCAN_DB_CONFIG`, con la primera configuración SQL de entrega y las otras dos independientes. Los tres archivos se mantienen fuera de webroot y app root. El chequeo de configuración no abre SQL ni autoriza envío; la ejecución audita grants antes de tocar datos.

@@ -1,5 +1,9 @@
 # 91 — Entrega de identidad y activación segura (laboratorio)
 
+## 2026-12-16 — evidencia de activación y catálogo
+
+Actualización de evidencia: CI 49891101052 / 153752038019 sobre ff53b67 aprobó los nueve laboratorios, 78 aserciones de correo, 5 de DDL, 57 de OIDC, 378 de grants, 155 de identidad, 57 de vault y 26 de configuración. Smoke PASS; integral cancelada por nueva revisión. Sin producción.
+
 Estado 2026-12-16: implementado en rama de laboratorio, sin autorización de producción. Este contrato sustituye el alta HTTP experimental con contraseña previa; conserva los adaptadores internos históricos sólo para pruebas.
 
 ## Flujo y fronteras

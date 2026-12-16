@@ -1,5 +1,9 @@
 # 14 — Preflight Hostinger compartido
 
+## 2026-12-16 — actualización de contrato
+
+Para entrega de identidad se requieren directorios privados disjuntos, clave de sobre separada de CSRF/cuotas, lista explícita de destinatarios de laboratorio y cuentas DB independientes. No montar rutas de laboratorio en public/index.php ni habilitar worker/cron automáticamente. Los jobs GitHub con PHP 8.5 y MariaDB desechable no acreditan capacidad, permisos, TLS, FPM ni SMTP de Hostinger. Ver [91](91-entrega-identidad.md).
+
 Decisión confirmada: Hostinger compartido; no asumir plan, versión, memoria, cuotas, SSH o disponibilidad de extensiones. No aprovisionado ni probado desde aquí. No contratar VPS adicional sin decisión.
 
 ## Verificar antes de implementar/desplegar

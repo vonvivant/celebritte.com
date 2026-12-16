@@ -1,5 +1,9 @@
 # 41 — Auditoría de seguridad del esquema y grants de login/logout
 
+## 2026-12-16 — actualización de contrato
+
+El borrador 029 incorpora cuatro roles de entrega de identidad: identity_mail_signup sin INSERT password_hash, identity_mail_request para elegibilidad/rotación/emisión, identity_mail_activate para consumo y vínculo con digest de email, identity_mail_worker para leases y terminales. El rol reset se conserva separado. No se permite wildcard, grants delegados ni acceso al sobre desde activación/reset. CI 49891101052 valida 378 aserciones sintéticas del auditor y 78 del flujo SQL. El unlink usa DELETE explícito sólo en identities, autorización de fila en aplicación. Ver [91](91-entrega-identidad.md).
+
 ## 2026-12-16 — desvinculación federada
 
 CI 49872027133 de 4f785ec aprobó 125 PHP, 43 Studio, 43 QA, 9 laboratorios SQL, 68 aserciones de identidad restringida y 352 del auditor. Se añade desvinculación opcional de todas las identidades del issuer elegido, con contraseña local vigente, sesión reciente, CSRF específico, cuota y revocación de sesiones en transacción. Cuenta `oidc_unlink` separada, sin lectura de subject ni inserción de identidades. No habilita alta no autoritativa ni recuperación de cuentas sin contraseña. Pendiente CI de esta revisión; NO-GO.

@@ -1,5 +1,9 @@
 # 43 — Studio piloto e inventario histórico
 
+## 2026-12-16 — actualización de contrato
+
+La selección de 50 pilotos permite buscar sin tildes y filtrar por familia, con estado de resultados accesible y limpieza. No hay solicitudes externas ni cambios en el schema de proyecto. Una revisión importada fuera del filtro conserva su selección. La búsqueda no muta ni exporta datos. Pruebas agregadas a studio_pilot.py; aceptación del commit 27c1ce2 pendiente al registrar.
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 

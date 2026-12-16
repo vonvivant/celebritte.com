@@ -1,5 +1,9 @@
 # 42 — Laboratorio desechable de MariaDB
 
+## 2026-12-16 — actualización de contrato
+
+El laboratorio lifecycle aplica 029 únicamente al schema desechable, con verificación de blob; ejercita alta, emisión, activación, entrega, cuota, cooldown, reset, rollback inducido, rechazo de roles amplios, leases, incertidumbre y restauración. CI 49891101052 / 153752038019: 5 aserciones DDL, 78 de flujo, 57 OIDC, 378 de grants y los nueve laboratorios PASS. Pruebas adicionales de identidad 155, vault 57 y config 26. Sin envío real. Ver [91](91-entrega-identidad.md).
+
 ## 2026-12-16 — login por columnas
 
 `identity_login` limita lectura de usuario a id, email, hash y elegibilidad; sólo permite insertar los campos de sesión y modificar revoked_at. IdentityBootstrap::production audita el contrato exacto antes de montar el router. El ejercicio lifecycle usa cuatro cuentas separadas y comprueba login/reset/logout y denegaciones cruzadas. El contrato histórico por tabla se conserva sólo en el primer fixture. Pendiente CI de esta revisión, no habilitar producción.

@@ -1,5 +1,9 @@
 # 12 — Deuda técnica y bloqueantes
 
+## 2026-12-16 — evidencia de activación y catálogo
+
+DT-031/033/034: activación por código + contraseña elegida aprobada en CI 49891101052. DT-010/013/014: búsqueda y filtro de catálogo implementados; 0 diseños aprobados, sin cierre de DT.
+
 ## 2026-12-16 — entrega de identidad y activación segura
 
 DT-003/019/026: unlink OIDC y re-vinculación con revocación aprobados en SQL sintético (57 aserciones). Quedan alta no autoritativa, recuperación de federados sin password y proveedores reales. DT-025: reserva `identity-mail-lab`; inventario semántico de rutas y reciclado aún pendientes. DT-031/033/034: outbox transaccional, cifrado, cooldown, cuotas, formularios y activación sin contraseña previa; SQL de entrega 73 en add2f89; activación ff53b67 pendiente de CI al registrar. DT-008/027/029/030: restauración de cola en clones y perfiles exactos avanzan; falta restore comercial, RLS y hosting. DT-017: última integral confirmada 4f785ec, 125/43/43. No cerrar registros: 61 abiertos (60 P0, 1 P1). Detalle [91](91-entrega-identidad.md).

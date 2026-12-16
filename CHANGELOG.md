@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — evidencia de activación y catálogo
+
+- Studio: búsqueda insensible a tildes, filtro por familia, contador y preservación del borrador activo; smoke ampliado.
+- CI ff53b67: 9/9 SQL, 78 correo, 378 auditor, vault 57 y configuración 26; smoke PASS.
+
 ## 2026-12-16 — entrega de identidad y activación segura
 
 - Desvinculación OIDC con contraseña, sesión reciente y revocación global; re-vinculación repetida revoca sesiones persistidas.
