@@ -40,4 +40,17 @@ $secret=str_repeat('s',32);$verifier=new MercadoPagoWebhook($secret);ck($entry($
 $hook['HTTP_X_SIGNATURE']='ts='.$now.',v1='.hash_hmac('sha256','id:123;request-id:req;ts:'.$now.';',$secret);
 ck($entry(array_replace($hook,['CONTENT_LENGTH'=>'16385']),true,$verifier)->status===413&&$factoryCalls===0);
 ck($entry($hook,true,$verifier)->status===503&&$factoryCalls===1);
+$isolatedCalls=['owner'=>0,'hook'=>0];
+$ownerOnly=function()use(&$isolatedCalls,$router){++$isolatedCalls['owner'];return $router;};
+$hookOnly=function()use(&$isolatedCalls){++$isolatedCalls['hook'];return null;};
+$strict=function(array $s,?callable $owner=null,?callable $hookFactory=null,?MercadoPagoWebhook $v=null,bool $enabled=true)use($now):GuestEventResponse{
+    $fp=fopen('php://temp','r+b');try{return BillingLabEntry::dispatchRestricted($enabled,$s,$fp,$now,$owner,$hookFactory,$v,static fn($name)=>'<body data-lab-path=""></body>');}finally{fclose($fp);}
+};
+ck($strict($base,null,$hookOnly)->status===503&&array_sum($isolatedCalls)===0);
+ck($strict($base,$ownerOnly,$hookOnly,null,false)->status===503&&array_sum($isolatedCalls)===0);
+ck($strict($base,$ownerOnly,$hookOnly)->status===200&&$isolatedCalls===['owner'=>1,'hook'=>0]);
+ck($strict($panel,$ownerOnly,$hookOnly)->status===200&&$isolatedCalls===['owner'=>1,'hook'=>0]);
+ck($strict($hook,$ownerOnly,null,$verifier)->status===503&&$isolatedCalls===['owner'=>1,'hook'=>0]);
+ck($strict(array_replace($hook,['HTTP_X_SIGNATURE'=>'bad']),$ownerOnly,$hookOnly,$verifier)->status===403&&$isolatedCalls===['owner'=>1,'hook'=>0]);
+ck($strict($hook,$ownerOnly,$hookOnly,$verifier)->status===503&&$isolatedCalls===['owner'=>1,'hook'=>1]);
 echo "$n owner billing HTTP/mount checks passed\n";

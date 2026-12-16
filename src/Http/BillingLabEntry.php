@@ -9,6 +9,13 @@ use Celebritte\Security\SessionTransport;
 /** Explicit private sandbox mount; production index does not load this entry. */
 final class BillingLabEntry
 {
+    /** A missing owner or webhook capability cannot initialize a shared credential. */
+    public static function dispatchRestricted(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,?callable $ownerFactory=null,?callable $webhookFactory=null,?MercadoPagoWebhook $preflightVerifier=null,?callable $loader=null):GuestEventResponse
+    {
+        return self::dispatch($enabled,$server,$input,$now,static fn()=>null,$loader,$preflightVerifier,$webhookFactory,$ownerFactory);
+    }
+
+    /** Compatibility with explicit broad-credential test fixtures only. */
     public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $loader=null,?MercadoPagoWebhook $preflightVerifier=null,?callable $webhookFactory=null,?callable $ownerFactory=null):GuestEventResponse
     {
         if(!$enabled)return GuestEventResponse::error(503);

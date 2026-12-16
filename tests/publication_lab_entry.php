@@ -95,4 +95,20 @@ ck($separate(array_replace($request,['REQUEST_METHOD'=>'POST']),$reader)->status
 ck($separate($request,$deniedReader)->status===429&&$connectCalls===0&&$writerCalls===0);
 ck($separate($request,$reader)->status===503&&$connectCalls===1&&$writerCalls===0);
 ck($separate($request,fn()=>null)->status===503&&$connectCalls===1&&$writerCalls===0);
+$isolatedCalls=['guest'=>0,'owner'=>0,'public'=>0];
+$guestOnly=function()use(&$isolatedCalls,$routes){++$isolatedCalls['guest'];return $routes->guest;};
+$ownerOnly=function()use(&$isolatedCalls,$routes){++$isolatedCalls['owner'];return $routes->owner;};
+$publicOnly=function()use(&$isolatedCalls){++$isolatedCalls['public'];return null;};
+$strict=function(array $s,?callable $pub=null,?callable $guest=null,?callable $owner=null,bool $enabled=true)use($loader):GuestEventResponse{
+    $input=fopen('php://temp','r+b');try{return PublicationLabEntry::dispatchRestricted($enabled,$s,$input,1000,$pub,$guest,$owner,$loader);}finally{fclose($input);}
+};
+ck($strict($base,$publicOnly,null,$ownerOnly)->status===503&&array_sum($isolatedCalls)===0);
+ck($strict($base,$publicOnly,$guestOnly,$ownerOnly,false)->status===503&&array_sum($isolatedCalls)===0);
+ck($strict(array_replace($base,['REQUEST_METHOD'=>'POST']),$publicOnly,$guestOnly,$ownerOnly)->status===405&&array_sum($isolatedCalls)===0);
+ck($strict($base,$publicOnly,$guestOnly,$ownerOnly)->status===200&&$isolatedCalls===['guest'=>1,'owner'=>0,'public'=>0]);
+ck($strict(array_replace($base,['REQUEST_URI'=>$owner]+$cookie),$publicOnly,$guestOnly)->status===503&&$isolatedCalls===['guest'=>1,'owner'=>0,'public'=>0]);
+ck($strict(array_replace($base,['REQUEST_URI'=>$owner]+$cookie),$publicOnly,$guestOnly,$ownerOnly)->status===200&&$isolatedCalls===['guest'=>1,'owner'=>1,'public'=>0]);
+ck($strict($request,null,$guestOnly,$ownerOnly)->status===503&&$isolatedCalls===['guest'=>1,'owner'=>1,'public'=>0]);
+ck($strict($request,$publicOnly,$guestOnly,$ownerOnly)->status===503&&$isolatedCalls===['guest'=>1,'owner'=>1,'public'=>1]);
+ck($strict(array_replace($base,['REQUEST_URI'=>$guestPage]),$publicOnly,$guestOnly,$ownerOnly)->status===200&&$isolatedCalls===['guest'=>1,'owner'=>1,'public'=>1]);
 echo "$n publication lab entry checks passed\n";

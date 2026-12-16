@@ -8,6 +8,13 @@ use Celebritte\Security\{SessionTransport,UnsubscribeThrottle};
 /** Private mounting boundary. The public index never calls this class. */
 final class PublicationLabEntry
 {
+    /** Restricted mounting has no broad factory, including when a specific capability is absent. */
+    public static function dispatchRestricted(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,?callable $publicFactory=null,?callable $guestFactory=null,?callable $ownerFactory=null,?callable $pageLoader=null,?UnsubscribeThrottle $unsubscribeQuota=null,?callable $unsubscribeFactory=null):GuestEventResponse
+    {
+        return self::dispatch($enabled,$server,$input,$now,static fn()=>null,$pageLoader,$unsubscribeQuota,$unsubscribeFactory,$publicFactory,$guestFactory,$ownerFactory);
+    }
+
+    /** Compatibility with explicit broad-credential test fixtures only. */
     public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $pageLoader=null,?UnsubscribeThrottle $unsubscribeQuota=null,?callable $unsubscribeFactory=null,?callable $publicFactory=null,?callable $guestFactory=null,?callable $ownerFactory=null): GuestEventResponse
     {
         if (!$enabled) return GuestEventResponse::error(503);
