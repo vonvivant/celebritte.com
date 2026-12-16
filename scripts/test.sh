@@ -64,6 +64,7 @@ for suite in \
   tests/email_verification.php \
   tests/identity_mail_vault.php \
   tests/identity_mail_config.php \
+  tests/private_lab_dispatcher.php \
   tests/password_session.php \
   tests/password_reset.php \
   tests/sharing.php \
