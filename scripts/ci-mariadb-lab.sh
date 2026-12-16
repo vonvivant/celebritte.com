@@ -278,6 +278,40 @@ run_lab() {
       ;;
     admin-oidc)
       bash scripts/php-strict.sh scripts/admin-oidc-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
+      if (( code == 0 )); then
+        local oidc_role
+        for oidc_role in oidc_attempts oidc_link_proof oidc_accounts; do
+          login=oidc_$(hex 6) || return 1
+          login_secret=$(hex 32) || return 1
+          if ! {
+            printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
+            case "$oidc_role" in
+              oidc_attempts)
+                printf "GRANT DELETE, SELECT (state_digest,browser_digest,provider,client_scope,secret_envelope,mode,slug,locale,base_digest,expires_at), INSERT (state_digest,browser_digest,provider,client_scope,secret_envelope,mode,slug,locale,base_digest,created_at,expires_at) ON \x60%s\x60.oidc_attempts TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              oidc_link_proof)
+                printf "GRANT SELECT (id,password_hash,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,token_digest,revoked_at,expires_at,created_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id) ON \x60%s\x60.admin_principals TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              oidc_accounts)
+                printf "GRANT SELECT (id,email_key,state,email_verified_at), INSERT (id,email_key,password_hash,email_verified_at,state,locale,created_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,token_digest,revoked_at,expires_at,created_at), INSERT (token_digest,user_id,created_at,expires_at), UPDATE (revoked_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id) ON \x60%s\x60.admin_principals TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,issuer,subject), INSERT (user_id,issuer,subject,created_at) ON \x60%s\x60.identities TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT INSERT (id,created_at) ON \x60%s\x60.workspaces TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT INSERT (workspace_id,user_id,role,state,created_at) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,slug), INSERT (user_id,workspace_id,slug,public_opt_in,created_at) ON \x60%s\x60.profiles TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              *) return 1;;
+            esac
+          } | sql >/dev/null 2>&1; then
+            echo 'Synthetic OIDC role provisioning failed' >&2; return 1
+          fi
+          make_config "$work/$oidc_role.json" "$db" "$login" "$login_secret" || return 1
+        done
+        bash scripts/php-strict.sh scripts/oidc-restricted-db-lab.php --disposable "$work/$kind.json" "$work/oidc_attempts.json" "$work/oidc_accounts.json" "$work/oidc_link_proof.json" "$root/public" || code=$?
+      fi
       ;;
     guest)
       bash scripts/php-strict.sh scripts/guest-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?

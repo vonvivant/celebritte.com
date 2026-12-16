@@ -1,5 +1,9 @@
 # 12 — Deuda técnica y bloqueantes
 
+## 2026-12-16 — separación de OIDC
+
+DT-003/004/019/026/027/029: OIDC separa intentos, federación y prueba local; falta evidencia de esta revisión, proveedores reales, alta no autoritativa, unlink/recuperación y despliegue. DT-017: integral a19b953 PASS. No se cierran registros.
+
 ## 2026-12-16 — evidencia y dependencias actuales
 
 DT-004/005/006/010/011/017/027/029/058: avances de perfiles y montaje verificados con 213 aserciones nuevas y 4 de preflight; 2126 SQL y 232 de auditor en a19b953. Faltan aislamiento SQL por fila, variantes opcionales, permisos de dueño/admin/OIDC, despliegue, pruebas reales externas y demás criterios. Los 61 registros (60 P0 y 1 P1) siguen abiertos; no hay cierre íntegro.

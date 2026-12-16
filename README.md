@@ -1,5 +1,9 @@
 # Celebritte — invitaciones y experiencias
 
+## 2026-12-16 — separación de OIDC
+
+Regresión integral de a19b953 confirmada en 49838529270 (125 PHP, 43 Studio, 43 QA). OIDC pasa a tres cuentas separadas para intentos, federación y prueba de contraseña; nuevo laboratorio pendiente de CI. Producción NO-GO.
+
 ## 2026-12-16 — evidencia y dependencias actuales
 
 CI 49838529270/153565458818 confirma 9/9 laboratorios MariaDB, 2126 aserciones SQL cuantificadas (1194 funcionales, 728 restore, 204 cuarentena) y 232 comprobaciones sintéticas de grants; smoke 153565457507 PASS. Los nuevos ejercicios suman 37 materialización, 45 entrega/cursor, 66 organizador y 65 invitados (213), más 4 del preflight del borrador 025. Integral anterior 49835816096/153555816623 PASS: 125 PHP, 43 Studio, 43 QA. La integral de a19b953 permanece pendiente al registrar esta evidencia; no extrapolar. Producción NO-GO; ver [70](docs/70-estado-vigente.md).

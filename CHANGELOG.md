@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — separación de OIDC
+
+OIDC: tres credenciales independientes auditadas antes de montar el router; DELETE permitido sólo en tabla de intentos para consumo y expiración. Nueva integración SQL sintética. Regresión integral de a19b953 aprobada.
+
 ## 2026-12-16 — evidencia y dependencias actuales
 
 - Evidencias: 213 nuevas aserciones en cuatro ejercicios restringidos, 4 de preflight 025, 2126 SQL acumuladas en una ejecución, nueve restores y 232 pruebas de auditor. Regresión integral confirmada de 670a573; no declarar aceptación integral de a19b953.

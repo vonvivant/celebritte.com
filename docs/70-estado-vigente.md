@@ -1,5 +1,9 @@
 # 70 — Estado vigente de Celebritte y gates de lanzamiento
 
+## 2026-12-16 — separación de OIDC
+
+CI 49838529270 integral PASS 125/43/43, más SQL y smoke ya registrados. OIDC restringido implementado con tres cuentas; aceptación SQL pendiente. NO-GO, 61 DT.
+
 ## 2026-12-16 — evidencia y dependencias actuales
 
 CI 49838529270/153565458818 confirma 9/9 laboratorios MariaDB, 2126 aserciones SQL cuantificadas (1194 funcionales, 728 restore, 204 cuarentena) y 232 comprobaciones sintéticas de grants; smoke 153565457507 PASS. Los nuevos ejercicios suman 37 materialización, 45 entrega/cursor, 66 organizador y 65 invitados (213), más 4 del preflight del borrador 025. Integral anterior 49835816096/153555816623 PASS: 125 PHP, 43 Studio, 43 QA. La integral de a19b953 permanece pendiente al registrar esta evidencia; no extrapolar. El árbol a19b953 tiene 594 blobs y 93 Markdown; se inventariaron los árboles de diez ramas, sin auditoría semántica exhaustiva. 61 DT abiertas. Prioridades y límites en [09](09-ruta-de-vuelo.md) y [12](12-deuda-tecnica.md). 50 diseños piloto, 150 variantes, 0 aprobaciones comerciales. NO-GO.

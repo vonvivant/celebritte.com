@@ -1,5 +1,9 @@
 # 41 — Auditoría de seguridad del esquema y grants de login/logout
 
+## 2026-12-16 — separación de OIDC
+
+`oidc_attempts` puede leer, insertar y borrar intentos; sin UPDATE ni acceso a identidad. `oidc_accounts` puede persistir identidad, alta y sesiones sin leer hashes de contraseña; `oidc_link_proof` sólo lee columnas para prueba local, sin mutaciones. No RLS. El DELETE de intentos es una excepción exacta adicional a las tres tablas del editor.
+
 ## 2026-12-16 — separación del organizador
 
 Organizador usa `organizer_read_<máscara>` y `organizer_content_<máscara>`, `organizer_rsvp` y `owner_events`. Bits de lector: 1 avisos, 2 metas, 4 fecha, 8 reglas, 16 consentimiento Remember, 32 historial, 64 supresión; bits de contenido 1–16 equivalentes. El auditor admite DELETE sin columnas exclusivamente en el perfil de contenido para invitaciones, cronograma y wishlist. No admite DELETE global, delegación, roles o permisos extras. Las demás cuentas no pueden borrar filas. Los contratos no limitan filas ni sustituyen autorización de aplicación.

@@ -53,8 +53,25 @@ final class SchemaSecurity
         if ($actual!==$expected) { throw new \RuntimeException('Login account grants differ'); }
     }
 
-    /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles; explicit content-table DELETE is separately allowlisted. */
+    /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles; explicit table DELETE is separately allowlisted. */
     private const COLUMN_ROLES=[
+        'oidc_attempts'=>[
+            'oidc_attempts'=>['SELECT'=>['state_digest','browser_digest','provider','client_scope','secret_envelope','mode','slug','locale','base_digest','expires_at'],'INSERT'=>['state_digest','browser_digest','provider','client_scope','secret_envelope','mode','slug','locale','base_digest','created_at','expires_at'],'DELETE'=>[]],
+        ],
+        'oidc_link_proof'=>[
+            'users'=>['SELECT'=>['id','password_hash','state','email_verified_at']],
+            'sessions'=>['SELECT'=>['user_id','token_digest','revoked_at','expires_at','created_at']],
+            'admin_principals'=>['SELECT'=>['user_id']],
+        ],
+        'oidc_accounts'=>[
+            'users'=>['SELECT'=>['id','email_key','state','email_verified_at'],'INSERT'=>['id','email_key','password_hash','email_verified_at','state','locale','created_at']],
+            'sessions'=>['SELECT'=>['user_id','token_digest','revoked_at','expires_at','created_at'],'INSERT'=>['token_digest','user_id','created_at','expires_at'],'UPDATE'=>['revoked_at']],
+            'admin_principals'=>['SELECT'=>['user_id']],
+            'identities'=>['SELECT'=>['user_id','issuer','subject'],'INSERT'=>['user_id','issuer','subject','created_at']],
+            'workspaces'=>['INSERT'=>['id','created_at']],
+            'memberships'=>['INSERT'=>['workspace_id','user_id','role','state','created_at']],
+            'profiles'=>['SELECT'=>['user_id','slug'],'INSERT'=>['user_id','workspace_id','slug','public_opt_in','created_at']],
+        ],
         'guest_session'=>[
             'events'=>['SELECT'=>['workspace_id','id','owner_user_id','lifecycle','visibility','index_opt_in','policy_version']],
             'users'=>['SELECT'=>['id','state','email_verified_at']],
@@ -342,7 +359,7 @@ final class SchemaSecurity
             if(!preg_match('/\AGRANT (.+) ON '.preg_quote(chr(96).$database.chr(96).'.','/').'\x60([a-z_]+)\x60\z/D',$body,$p)||!isset($expected[$p[2]])||isset($actual[$p[2]]))throw new \RuntimeException('Unexpected grant scope');
             $privileges=[];
             // DELETE is table-level only, represented by an empty list and accepted only
-            // on the exact allowlisted content tables. Column lists still reject unknown operations.
+            // on the exact allowlisted tables for each service. Column lists still reject unknown operations.
             $parts=preg_split('/, (?=(?:SELECT|INSERT|UPDATE) \(|DELETE(?:, |\z))/D',$p[1]);
             foreach($parts as $part){
                 if($part==='DELETE'){

@@ -1,5 +1,9 @@
 # 16 — Identidad y tenancy: primer incremento
 
+## 2026-12-16 — separación de OIDC
+
+OidcLabConfig::router exige además del PDO de intentos dos PDO independientes para cuentas y prueba de contraseña. Audita los tres perfiles antes de crear el flujo; no hay fallback. La prueba local no escribe; la cuenta federada no lee hashes. No abre login público.
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 
