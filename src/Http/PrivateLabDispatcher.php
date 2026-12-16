@@ -24,7 +24,7 @@ final class PrivateLabDispatcher
         if(!$enabled)return GuestEventResponse::error(503);
         try{
             if(($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com')return GuestEventResponse::error(403);
-            foreach($server as $key=>$value)if(is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true)))return GuestEventResponse::error(400);
+            foreach($server as $key=>$value)if(is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING','TRANSFER_ENCODING'],true)))return GuestEventResponse::error(400);
             $uri=$server['REQUEST_URI']??null;
             if(!is_string($uri)||strlen($uri)>8192||!str_starts_with($uri,'/')||preg_match('/[\x00-\x20\x7f]/',$uri)||str_contains($uri,'#'))return GuestEventResponse::error(400);
             $peer=$server['REMOTE_ADDR']??null;
@@ -80,6 +80,11 @@ final class OrganizerLabEntry
     public static function dispatch(#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory):OrganizerResponse
     {
         try{
+            if(($server['HTTPS']??null)!=='on'||($server['HTTP_HOST']??null)!=='celebritte.com')return OrganizerResponse::error(403);
+            foreach($server as $key=>$value)if(is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING','TRANSFER_ENCODING'],true)))return OrganizerResponse::error(400);
+            $peer=$server['REMOTE_ADDR']??null;
+            if(!is_string($peer)||@inet_pton($peer)===false)return OrganizerResponse::error(400);
+            if(!is_resource($input)||get_resource_type($input)!=='stream'||$now<1||$now>253402300799)return OrganizerResponse::error(503);
             $uri=$server['REQUEST_URI']??null;
             if(!is_string($uri))return OrganizerResponse::error(404);
             if(preg_match('~\A/owner-events/[0-9a-f]{32}(?:/([0-9a-f]{32}))?\z~D',$uri,$p))$allowed=isset($p[1])?['POST']:['GET','POST'];
