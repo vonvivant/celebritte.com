@@ -45,6 +45,13 @@ try{
     expect(!$gate->permitsLink($base,'incorrect')&&$gate->permitsLink($base,$pass));
     expect($f->authenticate($nonAuth,'link',null,'es',$base)===['result'=>'LINKED']);
     expect(!$gate->permitsLink($base,$pass)&&$f->authenticate($nonAuth,'login',null,'es',null)['result']==='AUTHENTICATED');
+    $stage='repeated-link';
+    $repeatA=$f->authenticate($nonAuth,'login',null,'es',null)['token'];
+    $repeatB=$f->authenticate($nonAuth,'login',null,'es',null)['token'];
+    $repeatDigest=Credentials::tokenDigest($repeatA);
+    expect($gate->permitsLink($repeatDigest,$pass));
+    expect($f->authenticate($nonAuth,'link',null,'es',$repeatDigest)===['result'=>'ALREADY_LINKED']);
+    expect(!$gate->permitsLink($repeatDigest,$pass)&&!$gate->permitsLink(Credentials::tokenDigest($repeatB),$pass));
     $stage='unlink';
     $service=new \Celebritte\Identity\PdoOidcUnlink($unlink);
     $session=$f->authenticate($nonAuth,'login',null,'es',null)['token'];$digest=Credentials::tokenDigest($session);

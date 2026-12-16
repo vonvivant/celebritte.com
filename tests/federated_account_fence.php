@@ -46,4 +46,12 @@ foreach([[$hash,true],[false,false],['different',false]] as [$fresh,$expected]){
     $pdo=new FederationPdo([$auto,['SELECT u.password_hash',$hash],['SELECT u.password_hash',$fresh]]);
     ck((new PdoFederatedAccounts($pdo))->permitsLink($base,$password)===$expected&&!$pdo->steps);
 }
+// A repeat link must not merely clear browser cookies while leaving other server sessions alive.
+$repeat=[$auto,$clock,$candidate,['SELECT u.id FROM users',$u],$admin,$candidate,$clock];
+$pdo=new FederationPdo([...$repeat,['SELECT u.id FROM users',$u],['UPDATE sessions',2],$clock]);
+ck((new PdoFederatedAccounts($pdo))->authenticate($id,'link',null,'es',$base)===['result'=>'ALREADY_LINKED']&&!$pdo->steps&&end($pdo->log)==='commit');
+$pdo=new FederationPdo([...$repeat,['SELECT u.id FROM users',false]]);
+ck((new PdoFederatedAccounts($pdo))->authenticate($id,'link',null,'es',$base)===['result'=>'DENIED']&&!$pdo->steps&&end($pdo->log)==='rollback');
+$pdo=new FederationPdo([...$repeat,['SELECT u.id FROM users',$u],['UPDATE sessions',2],$expired]);
+ck((new PdoFederatedAccounts($pdo))->authenticate($id,'link',null,'es',$base)===['result'=>'DENIED']&&!$pdo->steps&&end($pdo->log)==='rollback');
 echo "$n federated account fence checks passed\n";

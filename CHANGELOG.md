@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — re-vinculación idempotente
+
+La vinculación repetida del mismo issuer/subject al mismo usuario conserva la identidad, pero ahora revoca todas las sesiones tal como la vinculación nueva. Revalida sesión y vencimiento de prueba antes de confirmar; en caso de vencimiento, rollback. Se agregan tres fences simulados y comprobación SQL de dos sesiones. No modifica usuarios ajenos. Pendiente CI de esta revisión.
+
 ## 2026-12-16 — desvinculación federada
 
 CI 49872027133 de 4f785ec aprobó 125 PHP, 43 Studio, 43 QA, 9 laboratorios SQL, 68 aserciones de identidad restringida y 352 del auditor. Se añade desvinculación opcional de todas las identidades del issuer elegido, con contraseña local vigente, sesión reciente, CSRF específico, cuota y revocación de sesiones en transacción. Cuenta `oidc_unlink` separada, sin lectura de subject ni inserción de identidades. No habilita alta no autoritativa ni recuperación de cuentas sin contraseña. Pendiente CI de esta revisión; NO-GO.

@@ -39,15 +39,16 @@ final class PdoFederatedAccounts implements FederatedAccountStore,OidcLinkGate
                 // Do not let a federated login become an administrative authentication shortcut.
                 if($this->q('SELECT user_id FROM admin_principals WHERE user_id=? FOR UPDATE',[$u])->fetchColumn()!==false)return $this->finish(['result'=>'DENIED']);
                 $current=$this->q('SELECT user_id FROM identities WHERE issuer=? AND subject=? FOR UPDATE',[$identity->issuer,$identity->subject])->fetchColumn();
-                if($current!==false)return $this->finishLive($identity,['result'=>$current===$u?'ALREADY_LINKED':'DENIED']);
+                if($current!==false&&$current!==$u)return $this->finish(['result'=>'DENIED']);
                 if(!$this->live($identity))return $this->finish(['result'=>'DENIED']);
-                $this->one('INSERT INTO identities(user_id,issuer,subject,created_at) VALUES(?,?,?,UTC_TIMESTAMP(6))',[$u,$identity->issuer,$identity->subject]);
+                $already=$current===$u;
+                if(!$already)$this->one('INSERT INTO identities(user_id,issuer,subject,created_at) VALUES(?,?,?,UTC_TIMESTAMP(6))',[$u,$identity->issuer,$identity->subject]);
                 // Session may expire while the identity insert waits. Check before revoking it.
                 $fresh=$this->q("SELECT u.id FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token_digest=? AND s.revoked_at IS NULL AND s.expires_at>UTC_TIMESTAMP(6) AND s.created_at>UTC_TIMESTAMP(6)-INTERVAL 5 MINUTE AND u.state='ACTIVE' AND u.email_verified_at IS NOT NULL FOR UPDATE",[$baseDigest])->fetchColumn();
                 if($fresh!==$u)return $this->abort();
-                // Rotate all sessions after adding a new login method. Require fresh login.
+                // Both new and repeated explicit link operations force fresh login on every device.
                 $this->q('UPDATE sessions SET revoked_at=UTC_TIMESTAMP(6) WHERE user_id=? AND revoked_at IS NULL',[$u]);
-                return $this->finishLive($identity,['result'=>'LINKED']);
+                return $this->finishLive($identity,['result'=>$already?'ALREADY_LINKED':'LINKED']);
             }
             if($candidate!==false){
                 if(!is_string($candidate)||strlen($candidate)!==16)throw new \RuntimeException('Invalid identity mapping');
