@@ -1,5 +1,9 @@
 # Seguridad
 
+## 2026-12-16 — separación administrativa
+
+Elevación es el único perfil administrativo con acceso al hash de contraseña y semilla MFA cifrada. Los otros tres roles no pueden emitir sesiones admin ni mutar principales; moderación sólo retira punteros publicados. OIDC no puede insertar password ni opt-in. No equivale a RLS.
+
 ## 2026-12-16 — evidencia y dependencias actuales
 
 Se validan roles separados Remember, organizador e invitados con MariaDB descartable; autorización por aplicación, no RLS. DELETE sólo se permite explícitamente a contenido del organizador sobre tres tablas; ningún rol invitado puede emitir grants, leer sesiones del dueño ni credenciales. El montaje aislado de invitados no invoca al propietario. No activar rutas, SMTP ni cron comerciales.

@@ -1,5 +1,9 @@
 # 70 — Estado vigente de Celebritte y gates de lanzamiento
 
+## 2026-12-16 — separación administrativa
+
+Separación administrativa de cuatro cuentas y endurecimiento de alta OIDC publicados; pendiente CI de estas revisiones. Última integral confirmada a19b953. NO-GO.
+
 ## 2026-12-16 — separación de OIDC
 
 CI 49838529270 integral PASS 125/43/43, más SQL y smoke ya registrados. OIDC restringido implementado con tres cuentas; aceptación SQL pendiente. NO-GO, 61 DT.

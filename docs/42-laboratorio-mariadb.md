@@ -1,5 +1,9 @@
 # 42 — Laboratorio desechable de MariaDB
 
+## 2026-12-16 — separación administrativa
+
+Nuevo admin-restricted-db-lab.php después del lector público en publication-admin: elevación, replay TOTP, precios CAS, ofertas, moderación, revocación y denegaciones; sin llamadas de proveedor. Evidencia pendiente.
+
 ## 2026-12-16 — separación de OIDC
 
 `oidc-restricted-db-lab.php` verifica las tres cuentas en esquema desechable: cifrado y consumo, replay, expiración, alta/login/link y revocación, rechazo de permisos cruzados. No consulta proveedor; evidencia pendiente de CI.

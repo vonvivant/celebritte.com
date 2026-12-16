@@ -1,5 +1,9 @@
 # 41 — Auditoría de seguridad del esquema y grants de login/logout
 
+## 2026-12-16 — separación administrativa
+
+Roles admin_elevation, admin_prices, admin_offers y admin_moderation. El último tiene DELETE explícito en event_publications para retirada; sin DELETE en auditoría, usuarios ni sesiones. El perfil OIDC federado usa defaults de password/state/opt-in y no concede inserción de esas columnas.
+
 ## 2026-12-16 — separación de OIDC
 
 `oidc_attempts` puede leer, insertar y borrar intentos; sin UPDATE ni acceso a identidad. `oidc_accounts` puede persistir identidad, alta y sesiones sin leer hashes de contraseña; `oidc_link_proof` sólo lee columnas para prueba local, sin mutaciones. No RLS. El DELETE de intentos es una excepción exacta adicional a las tres tablas del editor.

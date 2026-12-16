@@ -275,6 +275,68 @@ run_lab() {
         make_config "$work/publication-reader.json" "$db" "$login" "$login_secret" || return 1
         bash scripts/php-strict.sh scripts/publication-reader-db-lab.php --disposable "$work/$kind.json" "$work/publication-reader.json" "$root/public" || code=$?
       fi
+      if (( code == 0 )); then
+        local admin_role
+        for admin_role in admin_elevation admin_prices admin_offers admin_moderation; do
+          login=admin_$(hex 6) || return 1
+          login_secret=$(hex 32) || return 1
+          if ! {
+            printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
+            case "$admin_role" in
+              admin_elevation)
+                printf "GRANT SELECT (id,state,email_verified_at,password_hash) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,role,enabled,generation,seed_envelope,last_counter), UPDATE (last_counter) ON \x60%s\x60.admin_principals TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,token_digest,base_digest,revoked_at), INSERT (token_digest,user_id,base_digest,generation,issued_at,expires_at,mfa_at), UPDATE (revoked_at) ON \x60%s\x60.admin_sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT INSERT (id,actor_id,operation,subject_id,reason,detail_json,created_at) ON \x60%s\x60.admin_audit TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              admin_prices)
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,role,enabled,generation) ON \x60%s\x60.admin_principals TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,base_digest,generation,issued_at,expires_at,mfa_at,revoked_at) ON \x60%s\x60.admin_sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT INSERT (id,actor_id,operation,subject_id,reason,detail_json,created_at) ON \x60%s\x60.admin_audit TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id) ON \x60%s\x60.admin_catalog_mutex TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,plan_code,market,currency,base_minor,tax_bps,duration_days,valid_from,valid_until,enabled,free_allowed,admin_version), INSERT (id,plan_code,market,currency,base_minor,tax_bps,duration_days,valid_from,valid_until,enabled,free_allowed), UPDATE (enabled,admin_version) ON \x60%s\x60.billing_price_versions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (price_version_id,code,unit_minor,max_quantity), INSERT (price_version_id,code,unit_minor,max_quantity) ON \x60%s\x60.billing_price_addons TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              admin_offers)
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,role,enabled,generation) ON \x60%s\x60.admin_principals TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,base_digest,generation,issued_at,expires_at,mfa_at,revoked_at) ON \x60%s\x60.admin_sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT INSERT (id,actor_id,operation,subject_id,reason,detail_json,created_at) ON \x60%s\x60.admin_audit TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id) ON \x60%s\x60.admin_catalog_mutex TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,market,currency,valid_from,valid_until,free_allowed) ON \x60%s\x60.billing_price_versions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (price_version_id,id,kind,discount_value,expires_at,max_uses,used_slots,enabled,admin_version), INSERT (price_version_id,id,kind,discount_value,expires_at,max_uses), UPDATE (enabled,admin_version) ON \x60%s\x60.billing_coupons TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,price_version_id,valid_from,valid_until,max_grants,max_per_workspace,used_slots,enabled,admin_version), INSERT (id,price_version_id,valid_from,valid_until,max_grants,max_per_workspace), UPDATE (enabled,admin_version) ON \x60%s\x60.billing_free_policies TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,enabled,admin_version), UPDATE (enabled,admin_version) ON \x60%s\x60.billing_free_switch TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              admin_moderation)
+                printf "GRANT SELECT (id,state,email_verified_at,locale,created_at), UPDATE (state) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at), UPDATE (revoked_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,role,enabled,generation) ON \x60%s\x60.admin_principals TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,base_digest,generation,issued_at,expires_at,mfa_at,revoked_at) ON \x60%s\x60.admin_sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,actor_id,operation,subject_id,created_at), INSERT (id,actor_id,operation,subject_id,reason,detail_json,created_at) ON \x60%s\x60.admin_audit TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,consumed_at,revoked_at), UPDATE (revoked_at) ON \x60%s\x60.identity_tokens TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,version), INSERT (user_id,version), UPDATE (version) ON \x60%s\x60.admin_user_versions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,owner_user_id,lifecycle,visibility,policy_version,created_at), UPDATE (lifecycle,index_opt_in,policy_version) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT DELETE, SELECT (workspace_id,event_id) ON \x60%s\x60.event_publications TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,revoked_at), UPDATE (revoked_at) ON \x60%s\x60.event_guest_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,order_id,granted_at,expires_at,revoked_at), UPDATE (revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,merchant,environment,currency,state,total_minor,owner_user_id) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,workspace_id,event_id,owner_user_id,policy_id) ON \x60%s\x60.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,merchant,environment,observed_status,refunded_minor) ON \x60%s\x60.billing_payment_bindings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              *) return 1;;
+            esac
+          } | sql >/dev/null 2>&1; then
+            echo 'Synthetic admin role provisioning failed' >&2; return 1
+          fi
+          make_config "$work/$admin_role.json" "$db" "$login" "$login_secret" || return 1
+        done
+        bash scripts/php-strict.sh scripts/admin-restricted-db-lab.php --disposable "$work/$kind.json" "$work/admin_elevation.json" "$work/admin_prices.json" "$work/admin_offers.json" "$work/admin_moderation.json" "$root/public" || code=$?
+      fi
       ;;
     admin-oidc)
       bash scripts/php-strict.sh scripts/admin-oidc-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
@@ -295,13 +357,13 @@ run_lab() {
                 printf "GRANT SELECT (user_id) ON \x60%s\x60.admin_principals TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 ;;
               oidc_accounts)
-                printf "GRANT SELECT (id,email_key,state,email_verified_at), INSERT (id,email_key,password_hash,email_verified_at,state,locale,created_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,email_key,state,email_verified_at), INSERT (id,email_key,email_verified_at,locale,created_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 printf "GRANT SELECT (user_id,token_digest,revoked_at,expires_at,created_at), INSERT (token_digest,user_id,created_at,expires_at), UPDATE (revoked_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 printf "GRANT SELECT (user_id) ON \x60%s\x60.admin_principals TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 printf "GRANT SELECT (user_id,issuer,subject), INSERT (user_id,issuer,subject,created_at) ON \x60%s\x60.identities TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 printf "GRANT INSERT (id,created_at) ON \x60%s\x60.workspaces TO '%s'@'127.0.0.1';\n" "$db" "$login"
-                printf "GRANT INSERT (workspace_id,user_id,role,state,created_at) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
-                printf "GRANT SELECT (user_id,slug), INSERT (user_id,workspace_id,slug,public_opt_in,created_at) ON \x60%s\x60.profiles TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT INSERT (workspace_id,user_id,role,created_at) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,slug), INSERT (user_id,workspace_id,slug,created_at) ON \x60%s\x60.profiles TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 ;;
               *) return 1;;
             esac

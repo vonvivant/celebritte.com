@@ -27,12 +27,23 @@ final readonly class AdminLabConfig
         return new self($v['enabled'],$dir,hex2bin($v['vaultKey']),hex2bin($v['csrfKey']),hex2bin($v['quotaKey']));
     }
     public function vault():AdminSeedVault{return new AdminSeedVault($this->vaultKey);}
-    public function router(\PDO $pdo,string $database):AdminLabRouter
+    public function router(\PDO $pdo,string $database,?\PDO $prices=null,?\PDO $offers=null,?\PDO $moderation=null):AdminLabRouter
     {
         if(!$this->enabled||!preg_match('/\Acelebritte_lab_[a-zA-Z0-9_]{1,40}\z/D',$database)||$pdo->query('SELECT DATABASE()')->fetchColumn()!==$database||!str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB'))throw new \RuntimeException('Disposable admin lab required');
         $quota=new AdminThrottle(new FileRateLimitStore($this->directory.'/quotas'),$this->quotaKey);
-        $access=new PdoAdminAccess($pdo,$this->vault(),$quota);
-        return new AdminLabRouter(new PdoAdminLabBackend($access,new PdoAdminPrices($pdo,$access),new PdoAdminOffers($pdo,$access),new PdoAdminModeration($pdo,$access)),new SessionTransport($this->csrfKey),$quota);
+        if($prices===null||$offers===null||$moderation===null)throw new \RuntimeException('Separate administrative connections required');
+        return self::assembleRestricted($pdo,$prices,$offers,$moderation,$database,$this->vault(),$quota,new SessionTransport($this->csrfKey));
+    }
+    /** Authorization and audit remain in each operation's own transaction; no broad credential fallback. */
+    public static function assembleRestricted(\PDO $elevation,\PDO $prices,\PDO $offers,\PDO $moderation,string $database,AdminSeedVault $vault,AdminThrottle $quota,SessionTransport $transport):AdminLabRouter
+    {
+        require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
+        if(!preg_match('/\Acelebritte_lab_[a-zA-Z0-9_]{1,40}\z/D',$database))throw new \RuntimeException('Disposable admin lab required');
+        foreach(['admin_elevation'=>$elevation,'admin_prices'=>$prices,'admin_offers'=>$offers,'admin_moderation'=>$moderation] as $role=>$pdo){
+            if($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database||!str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB'))throw new \RuntimeException('Admin database mismatch');
+            PdoSchemaSecurity::columnRole($pdo,$role);
+        }
+        return new AdminLabRouter(new PdoAdminLabBackend(new PdoAdminAccess($elevation,$vault,$quota),new PdoAdminPrices($prices,new PdoAdminAccess($prices,$vault,$quota)),new PdoAdminOffers($offers,new PdoAdminAccess($offers,$vault,$quota)),new PdoAdminModeration($moderation,new PdoAdminAccess($moderation,$vault,$quota))),$transport,$quota);
     }
     public function readSeed(string $user):string
     {

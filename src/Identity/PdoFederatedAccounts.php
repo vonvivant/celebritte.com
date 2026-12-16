@@ -64,11 +64,11 @@ final class PdoFederatedAccounts implements FederatedAccountStore,OidcLinkGate
             if($this->q('SELECT user_id FROM profiles WHERE slug=? FOR UPDATE',[$slug])->fetchColumn()!==false)return $this->finish(['result'=>'DENIED']);
             if(!$this->live($identity))return $this->finish(['result'=>'DENIED']);
             $u=random_bytes(16);$w=random_bytes(16);
-            $this->one("INSERT INTO users(id,email_key,password_hash,email_verified_at,state,locale,created_at) VALUES(?,?,NULL,UTC_TIMESTAMP(6),'ACTIVE',?,UTC_TIMESTAMP(6))",[$u,$identity->email,$locale]);
+            $this->one("INSERT INTO users(id,email_key,email_verified_at,locale,created_at) VALUES(?,?,UTC_TIMESTAMP(6),?,UTC_TIMESTAMP(6))",[$u,$identity->email,$locale]);
             $this->one('INSERT INTO identities(user_id,issuer,subject,created_at) VALUES(?,?,?,UTC_TIMESTAMP(6))',[$u,$identity->issuer,$identity->subject]);
             $this->one('INSERT INTO workspaces(id,created_at) VALUES(?,UTC_TIMESTAMP(6))',[$w]);
-            $this->one("INSERT INTO memberships(workspace_id,user_id,role,state,created_at) VALUES(?,?,'OWNER','ACTIVE',UTC_TIMESTAMP(6))",[$w,$u]);
-            $this->one('INSERT INTO profiles(user_id,workspace_id,slug,public_opt_in,created_at) VALUES(?,?,?,0,UTC_TIMESTAMP(6))',[$u,$w,$slug]);
+            $this->one("INSERT INTO memberships(workspace_id,user_id,role,created_at) VALUES(?,?,'OWNER',UTC_TIMESTAMP(6))",[$w,$u]);
+            $this->one('INSERT INTO profiles(user_id,workspace_id,slug,created_at) VALUES(?,?,?,UTC_TIMESTAMP(6))',[$u,$w,$slug]);
             return $this->session($u,$identity);
         }catch(\Throwable){try{if($this->pdo->inTransaction())$this->pdo->rollBack();}catch(\Throwable){}throw new \RuntimeException('Federated account not confirmed');}
     }

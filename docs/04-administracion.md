@@ -1,5 +1,9 @@
 # 04 — Administración y precios
 
+## 2026-12-16 — separación administrativa
+
+AdminLabConfig::router requiere cuatro PDO independientes del mismo esquema descartable. Elevación puede verificar hash y abrir semilla MFA; precios, ofertas y moderación no pueden leer esos campos ni emitir sesiones admin. Cada operación verifica el actor y escribe auditoría dentro de su propia transacción. No se monta producción.
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 

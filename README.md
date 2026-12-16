@@ -1,5 +1,9 @@
 # Celebritte — invitaciones y experiencias
 
+## 2026-12-16 — separación administrativa
+
+Administración: cuatro PDO auditados para elevación, precios, ofertas y moderación. OIDC usa defaults de identidad y elimina permiso INSERT de hash y opt-in. Laboratorios pendientes de CI en esta revisión; no activar producción.
+
 ## 2026-12-16 — separación de OIDC
 
 Regresión integral de a19b953 confirmada en 49838529270 (125 PHP, 43 Studio, 43 QA). OIDC pasa a tres cuentas separadas para intentos, federación y prueba de contraseña; nuevo laboratorio pendiente de CI. Producción NO-GO.

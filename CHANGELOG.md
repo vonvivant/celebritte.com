@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — separación administrativa
+
+Admin: separación de elevación/MFA, precios, ofertas y moderación con transacciones locales y contratos exactos; nuevo laboratorio. OIDC alta federada usa defaults de contraseña, estado, membresía y opt-in.
+
 ## 2026-12-16 — separación de OIDC
 
 OIDC: tres credenciales independientes auditadas antes de montar el router; DELETE permitido sólo en tabla de intentos para consumo y expiración. Nueva integración SQL sintética. Regresión integral de a19b953 aprobada.

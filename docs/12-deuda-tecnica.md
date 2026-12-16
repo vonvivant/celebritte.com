@@ -1,5 +1,9 @@
 # 12 — Deuda técnica y bloqueantes
 
+## 2026-12-16 — separación administrativa
+
+DT-003/004/009/019/027/029 avanzan con perfiles admin y OIDC; pendientes aceptación CI, permisos de publicación/propietario, aislamiento por fila, proveedor real y despliegue. No se cierra deuda.
+
 ## 2026-12-16 — separación de OIDC
 
 DT-003/004/019/026/027/029: OIDC separa intentos, federación y prueba local; falta evidencia de esta revisión, proveedores reales, alta no autoritativa, unlink/recuperación y despliegue. DT-017: integral a19b953 PASS. No se cierran registros.
