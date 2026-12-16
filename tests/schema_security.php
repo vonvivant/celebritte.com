@@ -85,4 +85,23 @@ $columnGrants[]='GRANT SELECT (`email_digest`, `reason`, `blocked`, `version`, `
 $role='organizer_mail'; S::columnGrants($role,$db,$account,null,$columnGrants);ckSecurity(true);
 S::columnGrants($role,$db,$account,null,array_reverse($columnGrants));ckSecurity(true);
 foreach([array_slice($columnGrants,1),array_replace($columnGrants,[1=>$columnGrants[1].' WITH GRANT OPTION']),array_replace($columnGrants,[1=>$users]),array_replace($columnGrants,[1=>str_replace(' ON ',' , DELETE ON ',$columnGrants[1])])] as $bad)rejectSecurity(fn()=>S::columnGrants($role,$db,$account,null,$bad));
+
+$materializer=[$usage];
+$materializer[]='GRANT SELECT (id, workspace_id, owner_user_id, lifecycle) ON `cele_lab`.`events`'.$who;
+$materializer[]='GRANT SELECT (id, email_key, email_verified_at, state) ON `cele_lab`.`users`'.$who;
+$materializer[]='GRANT SELECT (workspace_id, user_id, role, state) ON `cele_lab`.`memberships`'.$who;
+$materializer[]='GRANT SELECT (workspace_id, event_id, recipient_id, email_digest, verified_at, enabled, enabled_at, version) ON `cele_lab`.`organizer_remember_consent`'.$who;
+$materializer[]='GRANT SELECT (workspace_id, event_id, rule_id, version, rule_json, created_at) ON `cele_lab`.`organizer_remember_rule_revisions`'.$who;
+$materializer[]='GRANT SELECT (workspace_id, event_id, rule_id, ordinal, occurrence_id, rule_version, recipient_id, consent_version, planned_at, anchor_at, created_at), INSERT (workspace_id, event_id, rule_id, ordinal, occurrence_id, rule_version, recipient_id, consent_version, planned_at, anchor_at, created_at) ON `cele_lab`.`organizer_remember_occurrences`'.$who;
+$materializer[]='GRANT SELECT (workspace_id, event_id, id, starts_at) ON `cele_lab`.`organizer_schedule`'.$who;
+$matRole='remember_materialize';
+S::columnGrants($matRole,$db,$account,null,$materializer);ckSecurity(true);
+S::columnGrants($matRole,$db,$account,null,array_reverse($materializer));ckSecurity(true);
+$timingRole='remember_materialize_timing';
+$withTiming=[...$materializer,'GRANT SELECT (workspace_id, event_id, version, starts_at, time_zone) ON `cele_lab`.`organizer_event_timing_revisions`'.$who];
+S::columnGrants($timingRole,$db,$account,null,$withTiming);ckSecurity(true);
+rejectSecurity(fn()=>S::columnGrants($timingRole,$db,$account,null,$materializer));
+rejectSecurity(fn()=>S::columnGrants($matRole,$db,$account,null,$withTiming));
+foreach([array_slice($materializer,1),array_replace($materializer,[1=>$users]),array_replace($materializer,[1=>$materializer[1].' WITH GRANT OPTION']),array_replace($materializer,[2=>str_replace('email_key','password_hash',$materializer[2])]),array_replace($materializer,[6=>str_replace('INSERT (','UPDATE (',$materializer[6])]),array_replace($materializer,[6=>str_replace(', INSERT (',', DELETE (',$materializer[6])])] as $bad)rejectSecurity(fn()=>S::columnGrants($matRole,$db,$account,null,$bad));
+rejectSecurity(fn()=>S::columnGrants($matRole,$db,$account,'role_a',$materializer));
 echo "OK: $n schema security assertions (synthetic metadata and grants)\n";

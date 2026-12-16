@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — permisos del materializador Remember
+
+Materialización Remember: se añaden los contratos exactos `remember_materialize` (actividades) y `remember_materialize_timing` (incluye lectura de fecha principal). El CLI de un evento audita conexión y permisos antes de materializar; sólo permite insertar ocurrencias, sin UPDATE/DELETE, acceso a sesiones ni cola de entrega. Se añade laboratorio CI desechable con dos cuentas, rechazo cruzado, consentimiento, inserción/replay y denegaciones. Evidencia de ejecución de esta revisión pendiente; no se modifica DDL, no se ejecuta SMTP y no se implementa RLS. Los CLI de entrega y barrido aún necesitan su separación y aceptación. DT-011 y demás bloqueantes siguen abiertos; producción NO-GO.
+
 ## v0.62.0 — 2026-12-15, cuentas de servicio y vigencia OIDC
 
 - Contratos exactos por columna para signup, verify, reset, público, avisos/links y webhook/reconcile. CLI de aviso/MP exige contrato antes de claim.

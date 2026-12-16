@@ -55,6 +55,15 @@ final class SchemaSecurity
 
     /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles. */
     private const COLUMN_ROLES=[
+        'remember_materialize'=>[
+            'events'=>['SELECT'=>['id','workspace_id','owner_user_id','lifecycle']],
+            'users'=>['SELECT'=>['id','email_key','email_verified_at','state']],
+            'memberships'=>['SELECT'=>['workspace_id','user_id','role','state']],
+            'organizer_remember_consent'=>['SELECT'=>['workspace_id','event_id','recipient_id','email_digest','verified_at','enabled','enabled_at','version']],
+            'organizer_remember_rule_revisions'=>['SELECT'=>['workspace_id','event_id','rule_id','version','rule_json','created_at']],
+            'organizer_remember_occurrences'=>['SELECT'=>['workspace_id','event_id','rule_id','ordinal','occurrence_id','rule_version','recipient_id','consent_version','planned_at','anchor_at','created_at'],'INSERT'=>['workspace_id','event_id','rule_id','ordinal','occurrence_id','rule_version','recipient_id','consent_version','planned_at','anchor_at','created_at']],
+            'organizer_schedule'=>['SELECT'=>['workspace_id','event_id','id','starts_at']],
+        ],
         'mp_webhook'=>[
             'billing_provider_inbox'=>['SELECT'=>['merchant','environment','receipt_key','payment_id'],'INSERT'=>['merchant','environment','receipt_key','payment_id','received_at','available_at']],
         ],
@@ -113,7 +122,9 @@ final class SchemaSecurity
     {
         $expected=$service==='organizer_mail_links'?
             self::COLUMN_ROLES['organizer_mail']+['organizer_mail_unsubscribe_tokens'=>['SELECT'=>['token_digest','email_digest','issued_at','expires_at'],'INSERT'=>['token_digest','email_digest','issued_at','expires_at']]]:
-            (self::COLUMN_ROLES[$service]??null);
+            ($service==='remember_materialize_timing'?
+                self::COLUMN_ROLES['remember_materialize']+['organizer_event_timing_revisions'=>['SELECT'=>['workspace_id','event_id','version','starts_at','time_zone']]]:
+                (self::COLUMN_ROLES[$service]??null));
         if($expected===null||!preg_match('/\A[A-Za-z0-9_]{1,64}\z/D',$database)||!preg_match('/\A([A-Za-z0-9_]{1,80})@(localhost|127\.0\.0\.1)\z/D',$account,$m)||$role!==null||!array_is_list($grants)||count($grants)!==count($expected)+1)throw new \RuntimeException('Column grant contract differs');
         $suffix=' TO '.chr(96).$m[1].chr(96).'@'.chr(96).$m[2].chr(96);
         $base='GRANT USAGE ON *.*'.$suffix;$usage=false;$actual=[];

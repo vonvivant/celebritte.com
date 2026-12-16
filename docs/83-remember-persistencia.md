@@ -1,5 +1,9 @@
 # 83 — Fecha principal y planificación persistente Remember
 
+## 2026-12-16 — permisos del materializador Remember
+
+Materialización Remember: se añaden los contratos exactos `remember_materialize` (actividades) y `remember_materialize_timing` (incluye lectura de fecha principal). El CLI de un evento audita conexión y permisos antes de materializar; sólo permite insertar ocurrencias, sin UPDATE/DELETE, acceso a sesiones ni cola de entrega. Se añade laboratorio CI desechable con dos cuentas, rechazo cruzado, consentimiento, inserción/replay y denegaciones. Evidencia de ejecución de esta revisión pendiente; no se modifica DDL, no se ejecuta SMTP y no se implementa RLS. Los CLI de entrega y barrido aún necesitan su separación y aceptación. DT-011 y demás bloqueantes siguen abiertos; producción NO-GO.
+
 Estado: laboratorio, producción NO-GO. SQL 018–021 son borradores sin aplicar. El contrato de planificación se conserva; entrega y barrido de laboratorio se documentan en [84](84-remember-entrega.md), sin activación real. La previsualización de [82](82-remember-preview.md) no muta estado.
 
 ## Fecha principal

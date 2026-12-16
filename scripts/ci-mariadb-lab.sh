@@ -256,6 +256,30 @@ run_lab() {
       ;;
     remember)
       bash scripts/php-strict.sh scripts/remember-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
+      if (( code == 0 )); then
+        local mode
+        for mode in activities timing; do
+          login=remember_$(hex 6) || return 1
+          login_secret=$(hex 32) || return 1
+          if ! {
+            printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
+            printf "GRANT SELECT (id,workspace_id,owner_user_id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+            printf "GRANT SELECT (id,email_key,email_verified_at,state) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+            printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+            printf "GRANT SELECT (workspace_id,event_id,recipient_id,email_digest,verified_at,enabled,enabled_at,version) ON \x60%s\x60.organizer_remember_consent TO '%s'@'127.0.0.1';\n" "$db" "$login"
+            printf "GRANT SELECT (workspace_id,event_id,rule_id,version,rule_json,created_at) ON \x60%s\x60.organizer_remember_rule_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+            printf "GRANT SELECT (workspace_id,event_id,rule_id,ordinal,occurrence_id,rule_version,recipient_id,consent_version,planned_at,anchor_at,created_at), INSERT (workspace_id,event_id,rule_id,ordinal,occurrence_id,rule_version,recipient_id,consent_version,planned_at,anchor_at,created_at) ON \x60%s\x60.organizer_remember_occurrences TO '%s'@'127.0.0.1';\n" "$db" "$login"
+            printf "GRANT SELECT (workspace_id,event_id,id,starts_at) ON \x60%s\x60.organizer_schedule TO '%s'@'127.0.0.1';\n" "$db" "$login"
+            if [[ "$mode" == timing ]]; then
+              printf "GRANT SELECT (workspace_id,event_id,version,starts_at,time_zone) ON \x60%s\x60.organizer_event_timing_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+            fi
+          } | sql >/dev/null 2>&1; then
+            echo 'Synthetic Remember materializer grants failed' >&2; return 1
+          fi
+          make_config "$work/remember-$mode.json" "$db" "$login" "$login_secret" || return 1
+        done
+        bash scripts/php-strict.sh scripts/remember-restricted-db-lab.php --disposable "$work/$kind.json" "$work/remember-activities.json" "$work/remember-timing.json" "$root/public" || code=$?
+      fi
       ;;
     timing)
       bash scripts/php-strict.sh scripts/published-timing-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
