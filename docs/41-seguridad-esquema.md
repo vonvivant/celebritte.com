@@ -178,3 +178,7 @@ SchemaSecurity::columnGrants exige conjunto directo SELECT/INSERT/UPDATE por tab
 ### Avance de seguridad — 2026-12-16
 
 Se incorporan guest_session, guest_reader, guest_rsvp, guest_inbox y guest_details con contratos exactos. Solo sesión modifica el canje/revocación; RSVP modifica confirmaciones; buzón inserta mensajes y recibos. Los lectores no escriben. Ninguno accede a contraseñas ni sesiones de propietarios.
+
+### Facturación: separación de capacidades de laboratorio (2026-12-16)
+
+Cinco contratos de columnas independientes (`billing_owner_read`, `billing_checkout`, `billing_free_grant`, `billing_dispatch`, `billing_preference`) y fábrica de propietario auditada sin fallback cuando se suministra montaje separado. Checkout y concesión gratuita conservan sus propias transacciones y el selector de campaña comparte únicamente la conexión de su transacción. El laboratorio usa el switch 015 fijado por hash, transporte sintético y denegaciones SQL; no ejecuta operaciones reales del proveedor. Pendiente validar CI de esta revisión y configuración comercial, migración y hosting; sin aprobación de producción.

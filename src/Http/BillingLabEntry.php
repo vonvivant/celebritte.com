@@ -9,7 +9,7 @@ use Celebritte\Security\SessionTransport;
 /** Explicit private sandbox mount; production index does not load this entry. */
 final class BillingLabEntry
 {
-    public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $loader=null,?MercadoPagoWebhook $preflightVerifier=null,?callable $webhookFactory=null):GuestEventResponse
+    public static function dispatch(bool $enabled,#[\SensitiveParameter] array $server,#[\SensitiveParameter] mixed $input,int $now,callable $factory,?callable $loader=null,?MercadoPagoWebhook $preflightVerifier=null,?callable $webhookFactory=null,?callable $ownerFactory=null):GuestEventResponse
     {
         if(!$enabled)return GuestEventResponse::error(503);
         try{
@@ -48,6 +48,11 @@ final class BillingLabEntry
                 $router=$webhookFactory();
                 if(!$router instanceof MercadoPagoWebhookRouter)return GuestEventResponse::error(503);
                 return GuestEventResponse::error($router->route($server,$input,$now));
+            }
+            if($owner&&$ownerFactory!==null){
+                $router=$ownerFactory();
+                if(!$router instanceof OwnerBillingRouter)return GuestEventResponse::error(503);
+                return $router->route($server,$input,$now);
             }
             $routes=$factory();if(!$routes instanceof BillingLabRoutes)return GuestEventResponse::error(503);
             if($owner)return $routes->owner->route($server,$input,$now);

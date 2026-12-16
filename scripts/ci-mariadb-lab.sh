@@ -679,6 +679,73 @@ run_lab() {
         make_config "$work/reconcile.json" "$db" "$reconcile_user" "$reconcile_secret" || return 1
         bash scripts/php-strict.sh scripts/billing-worker-db-lab.php --disposable "$work/$kind.json" "$work/hook.json" "$work/reconcile.json" "$root/public" || code=$?
       fi
+      if (( code == 0 )); then
+        local billing_role
+        for billing_role in billing_owner_read billing_checkout billing_free_grant billing_dispatch billing_preference; do
+          login=billing_$(hex 6) || return 1
+          login_secret=$(hex 32) || return 1
+          if ! {
+            printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
+            case "$billing_role" in
+              billing_owner_read)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,plan_code,market,currency,base_minor,tax_bps,duration_days,valid_from,valid_until,enabled) ON \x60%s\x60.billing_price_versions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (price_version_id,code,unit_minor,max_quantity) ON \x60%s\x60.billing_price_addons TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,owner_user_id,merchant,environment,currency,state,total_minor,quote_expires_at,created_at) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,workspace_id,event_id,granted_at,expires_at,revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              billing_checkout)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,plan_code,market,currency,base_minor,tax_bps,duration_days,valid_from,valid_until,enabled,free_allowed) ON \x60%s\x60.billing_price_versions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (price_version_id,code,unit_minor,max_quantity) ON \x60%s\x60.billing_price_addons TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (price_version_id,id,kind,discount_value,expires_at,max_uses,used_slots,enabled), UPDATE (used_slots) ON \x60%s\x60.billing_coupons TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,owner_user_id,request_key,request_hash,quote_json,quote_hash,state,price_version_id,coupon_id,merchant,environment,currency), INSERT (id,workspace_id,event_id,owner_user_id,request_key,request_hash,price_version_id,coupon_id,merchant,environment,currency,total_minor,quote_json,quote_hash,state,created_at,quote_expires_at), UPDATE (state) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,enabled) ON \x60%s\x60.billing_free_switch TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,price_version_id,enabled,valid_from,valid_until,max_grants,max_per_workspace,used_slots) ON \x60%s\x60.billing_free_policies TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,policy_id,workspace_id) ON \x60%s\x60.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              billing_free_grant)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,owner_user_id,merchant,environment,currency,state,total_minor,quote_expires_at,price_version_id,coupon_id,quote_json,quote_hash,created_at), UPDATE (state) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,market,currency,enabled,free_allowed) ON \x60%s\x60.billing_price_versions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,enabled) ON \x60%s\x60.billing_free_switch TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,price_version_id,enabled,valid_from,valid_until,max_grants,max_per_workspace,used_slots), UPDATE (used_slots) ON \x60%s\x60.billing_free_policies TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,policy_id,workspace_id,event_id), INSERT (order_id,policy_id,workspace_id,event_id,owner_user_id,granted_at) ON \x60%s\x60.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,workspace_id,event_id), INSERT (order_id,workspace_id,event_id,granted_at,expires_at,revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              billing_dispatch)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,owner_user_id,merchant,environment,currency,state,total_minor,quote_expires_at,price_version_id,coupon_id,quote_json,quote_hash,created_at), UPDATE (state) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              billing_preference)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,owner_user_id,merchant,environment,currency,state,total_minor,quote_expires_at) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,merchant,environment,preference_id,checkout_url), INSERT (order_id,merchant,environment,preference_id,checkout_url,recorded_at) ON \x60%s\x60.billing_provider_preferences TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              *) return 1;;
+            esac
+          } | sql >/dev/null 2>&1; then
+            echo 'Synthetic owner billing role provisioning failed' >&2; return 1
+          fi
+          make_config "$work/$billing_role.json" "$db" "$login" "$login_secret" || return 1
+        done
+        bash scripts/php-strict.sh scripts/billing-owner-restricted-db-lab.php --disposable "$work/$kind.json" "$root/public" "$work" || code=$?
+      fi
       ;;
     remember)
       bash scripts/php-strict.sh scripts/remember-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?

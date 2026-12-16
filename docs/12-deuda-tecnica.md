@@ -981,3 +981,7 @@ DT-003/026/031/033/039: alta/verify/reset grants exactos 55 SQL, revocación pro
 ### Avance de seguridad — 2026-12-16
 
 Avance 16/12/2026: roles de Remember y organizador comprobados en MariaDB; montaje separado de invitados validado en MariaDB; integral pendiente. No se cierra ningún DT por el mero contrato de columnas: faltan variantes opcionales, integración de despliegue, aislamiento por filas y los demás criterios originales.
+
+### Facturación: separación de capacidades de laboratorio (2026-12-16)
+
+Cinco contratos de columnas independientes (`billing_owner_read`, `billing_checkout`, `billing_free_grant`, `billing_dispatch`, `billing_preference`) y fábrica de propietario auditada sin fallback cuando se suministra montaje separado. Checkout y concesión gratuita conservan sus propias transacciones y el selector de campaña comparte únicamente la conexión de su transacción. El laboratorio usa el switch 015 fijado por hash, transporte sintético y denegaciones SQL; no ejecuta operaciones reales del proveedor. Pendiente validar CI de esta revisión y configuración comercial, migración y hosting; sin aprobación de producción.

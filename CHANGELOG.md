@@ -960,3 +960,7 @@ Run 49549004616: smoke no iniciado por apt 403 en repositorio Microsoft del runn
 ### Avance de seguridad — 2026-12-16
 
 Seguridad: cinco credenciales SQL para invitado y montaje HTTP separado sin fallback a propietario; laboratorio de integración y contratos negativos. Remember y organizador restringidos aprobaron MariaDB en 615616f.
+
+### Facturación: separación de capacidades de laboratorio (2026-12-16)
+
+Cinco contratos de columnas independientes (`billing_owner_read`, `billing_checkout`, `billing_free_grant`, `billing_dispatch`, `billing_preference`) y fábrica de propietario auditada sin fallback cuando se suministra montaje separado. Checkout y concesión gratuita conservan sus propias transacciones y el selector de campaña comparte únicamente la conexión de su transacción. El laboratorio usa el switch 015 fijado por hash, transporte sintético y denegaciones SQL; no ejecuta operaciones reales del proveedor. Pendiente validar CI de esta revisión y configuración comercial, migración y hosting; sin aprobación de producción.

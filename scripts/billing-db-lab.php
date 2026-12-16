@@ -39,12 +39,13 @@ try {
         ['007_free_publication.sql','3278efcacc0a6cf970e58e970f62bd4bba27dc4b',['billing_free_policies','billing_free_grants']],
         ['011_provider_preferences.sql','bd380eb546edd22c11e4e3a79684f2b593f7b380',['billing_provider_preferences']],
         ['012_provider_webhook_inbox.sql','5763cea0e5102a44c48dceabd59493ae6654afd0',['billing_provider_inbox']],
+        ['015_free_switch.sql','3cb1f2429cdc90f02fa57619747daf63cd0a276d',['billing_free_switch','@switch']],
     ] as [$name,$hash,$tables]) {
         $sql=file_get_contents($root.'/database/drafts/'.$name);
         expect(is_string($sql)&&sha1('blob '.strlen($sql)."\0".$sql)===$hash);
         $parts=array_map('trim',explode(';',(string)preg_replace('/^--[^\r\n]*(?:\r?\n|$)/m','',$sql)));
         expect(array_pop($parts)===''&&count($parts)===count($tables));
-        foreach($parts as $i=>$part){expect(str_starts_with($part,'CREATE TABLE '.$tables[$i].' ('));$ddl[]=$part;}
+        foreach($parts as $i=>$part){expect($tables[$i]==='@switch'?$part==='INSERT INTO billing_free_switch(id) VALUES(1)':str_starts_with($part,'CREATE TABLE '.$tables[$i].' ('));$ddl[]=$part;}
     }
     $stage='draft-ddl';foreach($ddl as $statement)expect($db->exec($statement)!==false);
     $stage='fixtures';$accounts=[];$now=(int)$db->query('SELECT UNIX_TIMESTAMP()')->fetchColumn();
