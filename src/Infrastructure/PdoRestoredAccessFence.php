@@ -41,6 +41,7 @@ final class PdoRestoredAccessFence
             $steps=[
                 'sessions'=>['UPDATE sessions SET revoked_at=UTC_TIMESTAMP(6) WHERE revoked_at IS NULL','SELECT COUNT(*) FROM sessions WHERE revoked_at IS NULL'],
                 'identity_tokens'=>['UPDATE identity_tokens SET revoked_at=UTC_TIMESTAMP(6) WHERE revoked_at IS NULL AND consumed_at IS NULL','SELECT COUNT(*) FROM identity_tokens WHERE revoked_at IS NULL AND consumed_at IS NULL'],
+                'identity_mail_outbox'=>["UPDATE identity_mail_outbox SET state='SUPPRESSED',envelope=NULL,available_at=NULL,lease_until=NULL WHERE state IN ('PENDING','LEASED')","SELECT COUNT(*) FROM identity_mail_outbox WHERE state IN ('PENDING','LEASED') OR envelope IS NOT NULL"],
                 'profiles'=>['UPDATE profiles SET public_opt_in=0 WHERE public_opt_in<>0','SELECT COUNT(*) FROM profiles WHERE public_opt_in<>0'],
                 'events'=>["UPDATE events SET lifecycle=CASE WHEN lifecycle='PUBLISHED' THEN 'UNPUBLISHED' ELSE lifecycle END,index_opt_in=0,policy_version=LEAST(policy_version+1,$max) WHERE lifecycle='PUBLISHED' OR index_opt_in<>0","SELECT COUNT(*) FROM events WHERE lifecycle='PUBLISHED' OR index_opt_in<>0"],
                 'event_publications'=>['DELETE FROM event_publications','SELECT COUNT(*) FROM event_publications'],
