@@ -55,6 +55,10 @@ final class SchemaSecurity
 
     /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles; explicit table DELETE is separately allowlisted. */
     private const COLUMN_ROLES=[
+        'identity_login'=>[
+            'users'=>['SELECT'=>['id','email_key','password_hash','state','email_verified_at']],
+            'sessions'=>['SELECT'=>['token_digest','user_id','revoked_at','expires_at'],'INSERT'=>['token_digest','user_id','created_at','expires_at'],'UPDATE'=>['revoked_at']],
+        ],
         'billing_owner_read'=>[
             'events'=>['SELECT'=>['workspace_id','id','owner_user_id','lifecycle']],
             'users'=>['SELECT'=>['id','state','email_verified_at']],

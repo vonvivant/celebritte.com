@@ -1,5 +1,9 @@
 # 16 — Identidad y tenancy: primer incremento
 
+## 2026-12-16 — login por columnas
+
+`identity_login` limita lectura de usuario a id, email, hash y elegibilidad; sólo permite insertar los campos de sesión y modificar revoked_at. IdentityBootstrap::production audita el contrato exacto antes de montar el router. El ejercicio lifecycle usa cuatro cuentas separadas y comprueba login/reset/logout y denegaciones cruzadas. El contrato histórico por tabla se conserva sólo en el primer fixture. Pendiente CI de esta revisión, no habilitar producción.
+
 ## 2026-12-16 — separación de OIDC
 
 OidcLabConfig::router exige además del PDO de intentos dos PDO independientes para cuentas y prueba de contraseña. Audita los tres perfiles antes de crear el flujo; no hay fallback. La prueba local no escribe; la cuenta federada no lee hashes. No abre login público.

@@ -38,6 +38,12 @@ rejectSecurity(fn()=>S::loginGrants('bad-db',$account,null,$grants));
 rejectSecurity(fn()=>$verify([$usage,str_replace('login_user','other',$users),$sessions]));
 $remote=array_map(fn($g)=>str_replace('`localhost`','`127.0.0.1`',$g),$grants);
 S::loginGrants($db,'login_user@127.0.0.1',null,$remote); ckSecurity(true);
+$loginColumns=[$usage,'GRANT SELECT (id,email_key,password_hash,state,email_verified_at) ON `cele_lab`.`users`'.$who,'GRANT SELECT (token_digest,user_id,revoked_at,expires_at), INSERT (token_digest,user_id,created_at,expires_at), UPDATE (revoked_at) ON `cele_lab`.`sessions`'.$who];
+// MariaDB renders lists with comma-space separators.
+$loginColumns=array_map(fn($g)=>preg_replace('/,(?! )/',', ',$g),$loginColumns);
+S::columnGrants('identity_login',$db,$account,null,$loginColumns);ckSecurity(true);
+S::columnGrants('identity_login',$db,$account,null,array_reverse($loginColumns));ckSecurity(true);
+foreach([$grants,array_slice($loginColumns,1),array_replace($loginColumns,[1=>str_replace('password_hash','locale',$loginColumns[1])]),array_replace($loginColumns,[2=>str_replace('UPDATE (revoked_at)','UPDATE (revoked_at, expires_at)',$loginColumns[2])])] as $bad)rejectSecurity(fn()=>S::columnGrants('identity_login',$db,$account,null,$bad));
 $reader=[$usage];
 $reader[]='GRANT SELECT (`user_id`, `workspace_id`, `slug`) ON `cele_lab`.`profiles`'.$who;
 $reader[]='GRANT SELECT (`id`, `state`, `email_verified_at`, `locale`) ON `cele_lab`.`users`'.$who;

@@ -1,5 +1,9 @@
 # 41 — Auditoría de seguridad del esquema y grants de login/logout
 
+## 2026-12-16 — login por columnas
+
+`identity_login` limita lectura de usuario a id, email, hash y elegibilidad; sólo permite insertar los campos de sesión y modificar revoked_at. IdentityBootstrap::production audita el contrato exacto antes de montar el router. El ejercicio lifecycle usa cuatro cuentas separadas y comprueba login/reset/logout y denegaciones cruzadas. El contrato histórico por tabla se conserva sólo en el primer fixture. Pendiente CI de esta revisión, no habilitar producción.
+
 ## 2026-12-16 — contratos de montaje
 
 Facturación usa lector, checkout, grant gratuito, despacho y persistencia de preferencias separados. Los montajes de múltiples servicios auditan sus cuentas y verifican mismo servidor/esquema con lock aleatorio, no de negocio. Los perfiles opcionales del organizador 127/31 fueron probados juntos. PublicationLabEntry::dispatchRestricted y BillingLabEntry::dispatchRestricted no admiten fábrica amplia; una capacidad ausente responde 503. La entrada previa se conserva para fixtures. Auditoría sintética: 346 PASS en 0caaafc. No equivale a RLS ni certifica hosting.

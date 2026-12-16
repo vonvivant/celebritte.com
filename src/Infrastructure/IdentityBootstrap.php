@@ -12,7 +12,12 @@ final class IdentityBootstrap
     /** Use a fresh dedicated connection per request; never reuse after an uncertain operation. */
     public static function production(IdentityConfig $identity,DatabaseConfig $database): IdentityRouter
     {
-        return self::assemble($identity,new PdoPasswordSessionStore($database->connect()));
+        require_once __DIR__.'/SchemaSecurity.php';
+        require_once __DIR__.'/PdoSchemaSecurity.php';
+        $pdo=$database->connect();
+        if($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database->database||!str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB'))throw new \RuntimeException('Identity database not confirmed');
+        PdoSchemaSecurity::columnRole($pdo,'identity_login');
+        return self::assemble($identity,new PdoPasswordSessionStore($pdo));
     }
 
     /** Explicit store injection for laboratory tests; runtime must use production(). */
