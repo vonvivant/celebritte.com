@@ -68,8 +68,13 @@ final class PdoIdentityMailRequests implements IdentityMailRequests
             $row=IdentityMailPdo::q($this->pdo,"SELECT id,locale FROM users WHERE email_key=? AND state='ACTIVE' AND ".$eligibility." FOR UPDATE",[$email])->fetch(\PDO::FETCH_ASSOC);
             if($row!==false){
                 if(!is_string($row['id']??null)||strlen($row['id'])!==16||!in_array($row['locale']??null,['es','en','pt'],true))throw new \RuntimeException('Invalid account');
-                IdentityMailPdo::q($this->pdo,'UPDATE identity_tokens SET revoked_at=UTC_TIMESTAMP(6) WHERE user_id=? AND purpose=? AND consumed_at IS NULL AND revoked_at IS NULL',[$row['id'],$purpose]);
-                (new IdentityMailInsert($this->pdo,$this->vault))->enqueue($row['id'],$email,$purpose,$row['locale']);
+                // Database-side cooldown under the same account lock: an unauthenticated resend
+                // cannot continuously invalidate a recently issued code, even across quota stores.
+                $recent=IdentityMailPdo::q($this->pdo,'SELECT 1 FROM identity_tokens WHERE user_id=? AND purpose=? AND created_at>UTC_TIMESTAMP(6)-INTERVAL 60 SECOND LIMIT 1 FOR UPDATE',[$row['id'],$purpose])->fetchColumn();
+                if($recent===false){
+                    IdentityMailPdo::q($this->pdo,'UPDATE identity_tokens SET revoked_at=UTC_TIMESTAMP(6) WHERE user_id=? AND purpose=? AND consumed_at IS NULL AND revoked_at IS NULL',[$row['id'],$purpose]);
+                    (new IdentityMailInsert($this->pdo,$this->vault))->enqueue($row['id'],$email,$purpose,$row['locale']);
+                }
             }
             if(!$this->pdo->commit())throw new \RuntimeException('Commit not confirmed');
         }catch(\Throwable){try{if($this->pdo->inTransaction())$this->pdo->rollBack();}catch(\Throwable){}throw new \RuntimeException('Identity mail request not confirmed');}

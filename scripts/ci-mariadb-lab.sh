@@ -179,7 +179,7 @@ run_lab() {
                 ;;
               identity_mail_request)
                 printf "GRANT SELECT (id,email_key,state,email_verified_at,password_hash,locale) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
-                printf "GRANT SELECT (user_id,purpose,consumed_at,revoked_at), INSERT (token_digest,user_id,purpose,created_at,expires_at), UPDATE (revoked_at) ON \x60%s\x60.identity_tokens TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (user_id,purpose,consumed_at,revoked_at,created_at), INSERT (token_digest,user_id,purpose,created_at,expires_at), UPDATE (revoked_at) ON \x60%s\x60.identity_tokens TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 printf "GRANT INSERT (token_digest,email_digest,locale,envelope,available_at,created_at) ON \x60%s\x60.identity_mail_outbox TO '%s'@'127.0.0.1';\n" "$db" "$login"
                 ;;
               identity_mail_worker)

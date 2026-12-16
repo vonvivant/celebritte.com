@@ -3,19 +3,26 @@ declare(strict_types=1);
 namespace Celebritte\Identity;
 
 use Celebritte\Event\OrganizerMailTransport;
+use Celebritte\Security\RateLimitStore;
 
 /** Bounded worker for identity tokens only. Never automatically retries an uncertain SMTP result. */
 final class PdoIdentityMailWorker
 {
-    public function __construct(private readonly \PDO $pdo,private readonly IdentityMailVault $vault,private readonly OrganizerMailTransport $mail){IdentityMailPdo::ready($pdo);}
+    public function __construct(private readonly \PDO $pdo,private readonly IdentityMailVault $vault,private readonly OrganizerMailTransport $mail,private readonly ?RateLimitStore $quota=null,private readonly int $perMinute=10,private readonly int $perQuarterHour=30){
+        if($perMinute<1||$perMinute>20||$perQuarterHour<$perMinute||$perQuarterHour>120)throw new \InvalidArgumentException('Invalid worker quota');
+        IdentityMailPdo::ready($pdo);
+    }
     public function run(int $limit=10):array
     {
         if($limit<1||$limit>20)throw new \InvalidArgumentException('Invalid batch');
         IdentityMailPdo::ready($this->pdo);
-        $counts=['quarantined'=>0,'claimed'=>0,'accepted'=>0,'transient_failure'=>0,'permanent_failure'=>0,'uncertain'=>0,'suppressed'=>0];
+        $counts=['quarantined'=>0,'claimed'=>0,'accepted'=>0,'transient_failure'=>0,'permanent_failure'=>0,'uncertain'=>0,'suppressed'=>0,'quotaLimited'=>false];
         try{
             $counts['quarantined']=IdentityMailPdo::q($this->pdo,"UPDATE identity_mail_outbox SET state='AMBIGUOUS',envelope=NULL,lease_until=NULL WHERE state='LEASED' AND lease_until<=UTC_TIMESTAMP(6) ORDER BY lease_until,token_digest LIMIT 100")->rowCount();
             for($i=0;$i<$limit;++$i){
+                if($this->quota!==null&&!$this->quota->consume([[hash('sha256','celebritte-identity-mail-minute-v1'),$this->perMinute,60],[hash('sha256','celebritte-identity-mail-quarter-v1'),$this->perQuarterHour,900]])){
+                    $counts['quotaLimited']=true;break;
+                }
                 $lease=$this->claim();if($lease===null)break;
                 ++$counts['claimed'];[$digest,$attempt]=$lease;
                 $result=$this->deliver($digest,$attempt);

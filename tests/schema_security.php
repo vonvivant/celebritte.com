@@ -696,7 +696,7 @@ rejectSecurity(fn()=>S::columnGrants('identity_mail_signup',$db,$account,'unexpe
 rejectSecurity(fn()=>S::columnGrants('identity_mail_signup',$db,$account,null,array_replace($fixture,[1=>$fixture[1].' WITH GRANT OPTION'])));
 $fixture=[$usage];
 $fixture[]='GRANT SELECT (id, email_key, state, email_verified_at, password_hash, locale) ON `cele_lab`.`users`'.$who;
-$fixture[]='GRANT SELECT (user_id, purpose, consumed_at, revoked_at), INSERT (token_digest, user_id, purpose, created_at, expires_at), UPDATE (revoked_at) ON `cele_lab`.`identity_tokens`'.$who;
+$fixture[]='GRANT SELECT (user_id, purpose, consumed_at, revoked_at, created_at), INSERT (token_digest, user_id, purpose, created_at, expires_at), UPDATE (revoked_at) ON `cele_lab`.`identity_tokens`'.$who;
 $fixture[]='GRANT INSERT (token_digest, email_digest, locale, envelope, available_at, created_at) ON `cele_lab`.`identity_mail_outbox`'.$who;
 S::columnGrants('identity_mail_request',$db,$account,null,$fixture);ckSecurity(true);
 S::columnGrants('identity_mail_request',$db,$account,null,array_reverse($fixture));ckSecurity(true);

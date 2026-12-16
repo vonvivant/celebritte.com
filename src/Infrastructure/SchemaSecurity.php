@@ -65,7 +65,7 @@ final class SchemaSecurity
         ],
         'identity_mail_request'=>[
             'users'=>['SELECT'=>['id','email_key','state','email_verified_at','password_hash','locale']],
-            'identity_tokens'=>['SELECT'=>['user_id','purpose','consumed_at','revoked_at'],'INSERT'=>['token_digest','user_id','purpose','created_at','expires_at'],'UPDATE'=>['revoked_at']],
+            'identity_tokens'=>['SELECT'=>['user_id','purpose','consumed_at','revoked_at','created_at'],'INSERT'=>['token_digest','user_id','purpose','created_at','expires_at'],'UPDATE'=>['revoked_at']],
             'identity_mail_outbox'=>['INSERT'=>['token_digest','email_digest','locale','envelope','available_at','created_at']],
         ],
         'identity_mail_worker'=>[
