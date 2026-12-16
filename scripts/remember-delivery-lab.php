@@ -7,7 +7,7 @@ ini_set('display_errors','0');ini_set('log_errors','0');ini_set('zend.exception_
 if ($argc!==9||!in_array($argv[1]??'',['--check-config','--enqueue-lab','--send-authorized-lab','--send-authorized-with-unsubscribe-lab'],true)||!in_array($argv[8]??'',['--activities-only','--with-main-date'],true)) {
     fwrite(STDERR,"Usage: remember-delivery-lab.php --check-config|--enqueue-lab|--send-authorized-lab|--send-authorized-with-unsubscribe-lab DB_CONFIG PRIVATE_WORKER_DIRECTORY WEB_ROOT SANDBOX_MERCHANT WORKSPACE_ID EVENT_ID --activities-only|--with-main-date\n");exit(2);
 }
-use Celebritte\Infrastructure\{DatabaseConfig,PhpRuntime,SmtpWorkerConfig};
+use Celebritte\Infrastructure\{DatabaseConfig,PhpRuntime,SmtpWorkerConfig,PdoSchemaSecurity};
 use Celebritte\Event\{PdoOrganizerUnsubscribe,UnsubscribeLinkMailTransport,PdoOrganizerMailSuppression,SuppressedOrganizerRecipient,OwnerEvents,PdoRememberDelivery,OrganizerOutboxWorker,QuotaLimitedOrganizerOutbox};
 use Celebritte\Security\FileRateLimitStore;
 use Celebritte\Billing\PaymentReconciliation;
@@ -18,6 +18,8 @@ try {
     require_once $root.'/src/Infrastructure/PhpRuntime.php';
     require_once $root.'/src/Infrastructure/SmtpWorkerConfig.php';
     require_once $root.'/src/Event/QuotaLimitedOrganizerOutbox.php';
+    require_once $root.'/src/Infrastructure/SchemaSecurity.php';
+    require_once $root.'/src/Infrastructure/PdoSchemaSecurity.php';
     PhpRuntime::assertSupported();
     PaymentReconciliation::opaque($argv[5]);OwnerEvents::id($argv[6]);OwnerEvents::id($argv[7]);
     $database=DatabaseConfig::load($argv[2],$argv[4],$root);
@@ -28,6 +30,8 @@ try {
     $result=$config->exclusively(static function() use ($database,$config,$argv,$main):array {
         $pdo=$database->connect();
         if ($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database->database||!str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB')) throw new RuntimeException('Unexpected database');
+        $links=$argv[1]==='--send-authorized-with-unsubscribe-lab';
+        PdoSchemaSecurity::columnRole($pdo,'remember_delivery'.($main?'_timing':'').($links?'_links':''));
         $queries=[
             'SELECT occurrence_id,dedupe_key,merchant,environment,locale,state,attempts,lease_generation,available_at,lease_until,created_at FROM organizer_remember_delivery LIMIT 0',
             'SELECT workspace_id,event_id,rule_id,ordinal,occurrence_id,rule_version,recipient_id,consent_version,planned_at,anchor_at,created_at FROM organizer_remember_occurrences LIMIT 0',
@@ -43,16 +47,16 @@ try {
         ];
         if ($main) $queries[]='SELECT workspace_id,event_id,version,starts_at,time_zone,created_at FROM organizer_event_timing_revisions LIMIT 0';
         foreach ($queries as $sql) {$s=$pdo->query($sql);if ($s===false) throw new RuntimeException('Draft schema unavailable');$s->closeCursor();}
+        $queue=new PdoRememberDelivery($pdo,$argv[6],$argv[7],$argv[5],'sandbox',$main,true);
+        if ($argv[1]==='--enqueue-lab') return ['enqueued'=>$queue->enqueue()];
         $mail=$config->transport();
-        if ($argv[1]==='--send-authorized-with-unsubscribe-lab') {
+        if ($links) {
             // Explicit operator assertion that the lab preference route is mounted and tested.
             $s=$pdo->query('SELECT token_digest,email_digest,issued_at,expires_at FROM organizer_mail_unsubscribe_tokens LIMIT 0');
             if ($s===false) throw new RuntimeException('Unsubscribe draft unavailable');
             $s->closeCursor();
             $mail=new UnsubscribeLinkMailTransport($mail,new PdoOrganizerUnsubscribe($pdo),new PdoOrganizerMailSuppression($pdo));
         }
-        $queue=new PdoRememberDelivery($pdo,$argv[6],$argv[7],$argv[5],'sandbox',$main,true);
-        if ($argv[1]==='--enqueue-lab') return ['enqueued'=>$queue->enqueue()];
         // Never implicitly enqueue or materialize in the send command. Same global quota/lock as ordinary worker
         // when using the same private directory; operator must not allocate independent quota directories.
         $limited=new QuotaLimitedOrganizerOutbox($queue,new FileRateLimitStore($config->quotaDirectory()),$config->perMinute,$config->perQuarterHour);

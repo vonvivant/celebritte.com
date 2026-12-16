@@ -280,6 +280,46 @@ run_lab() {
         done
         bash scripts/php-strict.sh scripts/remember-restricted-db-lab.php --disposable "$work/$kind.json" "$work/remember-activities.json" "$work/remember-timing.json" "$root/public" || code=$?
       fi
+      if (( code == 0 )); then
+        for mode in delivery delivery-timing-links scan; do
+          login=remember_$(hex 6) || return 1
+          login_secret=$(hex 32) || return 1
+          if ! {
+            printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
+            if [[ "$mode" == scan ]]; then
+              printf "GRANT SELECT (merchant,environment,last_workspace_id,last_event_id,version), INSERT (merchant,environment,last_workspace_id,last_event_id,version,updated_at), UPDATE (last_workspace_id,last_event_id,version,updated_at) ON \x60%s\x60.organizer_remember_scan TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,event_id,enabled) ON \x60%s\x60.organizer_remember_consent TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,event_id,occurrence_id) ON \x60%s\x60.organizer_remember_occurrences TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (occurrence_id,merchant,environment,state) ON \x60%s\x60.organizer_remember_delivery TO '%s'@'127.0.0.1';\n" "$db" "$login"
+            else
+              printf "GRANT SELECT (occurrence_id,dedupe_key,merchant,environment,locale,state,attempts,lease_generation,available_at,lease_until,created_at), INSERT (occurrence_id,dedupe_key,merchant,environment,locale,state,available_at,created_at), UPDATE (state,attempts,lease_generation,available_at,lease_until) ON \x60%s\x60.organizer_remember_delivery TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,event_id,rule_id,ordinal,occurrence_id,rule_version,recipient_id,consent_version,planned_at,anchor_at,created_at) ON \x60%s\x60.organizer_remember_occurrences TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,event_id,rule_id,version,rule_json,created_at) ON \x60%s\x60.organizer_remember_rule_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (email_digest,reason,blocked,version,changed_at) ON \x60%s\x60.organizer_mail_suppression TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,event_id,recipient_id,version,enabled,enabled_at,email_digest,verified_at) ON \x60%s\x60.organizer_remember_consent TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,event_id,id,starts_at,remember_changed_at) ON \x60%s\x60.organizer_schedule TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle,visibility,index_opt_in,policy_version) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (id,email_key,locale,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,event_id,revision_id,published_at) ON \x60%s\x60.event_publications TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,event_id,id) ON \x60%s\x60.event_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (workspace_id,event_id,order_id,granted_at,expires_at,revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (id,workspace_id,event_id,merchant,environment,state,total_minor,owner_user_id) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (order_id,merchant,environment,observed_status,refunded_minor) ON \x60%s\x60.billing_payment_bindings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              printf "GRANT SELECT (order_id,workspace_id,event_id,owner_user_id) ON \x60%s\x60.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              if [[ "$mode" == delivery-timing-links ]]; then
+                printf "GRANT SELECT (workspace_id,event_id,version,starts_at,time_zone,created_at) ON \x60%s\x60.organizer_event_timing_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,email_digest,issued_at,expires_at), INSERT (token_digest,email_digest,issued_at,expires_at) ON \x60%s\x60.organizer_mail_unsubscribe_tokens TO '%s'@'127.0.0.1';\n" "$db" "$login"
+              fi
+            fi
+          } | sql >/dev/null 2>&1; then
+            echo 'Synthetic Remember delivery or scan grants failed' >&2; return 1
+          fi
+          make_config "$work/remember-$mode.json" "$db" "$login" "$login_secret" || return 1
+        done
+        bash scripts/php-strict.sh scripts/remember-queue-restricted-db-lab.php --disposable "$work/$kind.json" "$work/remember-activities.json" "$work/remember-delivery.json" "$work/remember-delivery-timing-links.json" "$work/remember-scan.json" "$root/public" || code=$?
+      fi
       ;;
     timing)
       bash scripts/php-strict.sh scripts/published-timing-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?

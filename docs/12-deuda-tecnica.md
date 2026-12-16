@@ -2,7 +2,7 @@
 
 ## 2026-12-16 — permisos del materializador Remember
 
-Materialización Remember: se añaden los contratos exactos `remember_materialize` (actividades) y `remember_materialize_timing` (incluye lectura de fecha principal). El CLI de un evento audita conexión y permisos antes de materializar; sólo permite insertar ocurrencias, sin UPDATE/DELETE, acceso a sesiones ni cola de entrega. Se añade laboratorio CI desechable con dos cuentas, rechazo cruzado, consentimiento, inserción/replay y denegaciones. Evidencia de ejecución de esta revisión pendiente; no se modifica DDL, no se ejecuta SMTP y no se implementa RLS. Los CLI de entrega y barrido aún necesitan su separación y aceptación. DT-011 y demás bloqueantes siguen abiertos; producción NO-GO.
+DT-011 y DT-004 avanzan: roles de materialización, entrega y cursor; el barrido rechaza cuentas de esquema/servidor distinto y audita cada conexión antes de mutar. Pendientes aceptación de las nuevas variantes, separación adicional por operación si el análisis de amenazas la exige, aislamiento por fila, cron, carga y SMTP real. No cerrar registros; se mantiene el total de 61.
 
 Registro iniciado el 2026-12-05; los apartados por versión son históricos. Para el estado operativo consultar la tabla consolidada y [70](70-estado-vigente.md). P0 bloquea lanzamiento; P1 bloquea módulo indicado. No son vulnerabilidades observadas en aplicación inexistente. No cerrar sin evidencia.
 

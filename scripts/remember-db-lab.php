@@ -46,6 +46,7 @@ try {
         ['022_remember_delivery.sql','4dc6de4193b92fe7a1675d611f65b41e7732ade2',['@schedule-alter','organizer_remember_delivery']],
         ['023_remember_scan.sql','c293e498d0d2cba905a0c0434ceb5143a5424ef6',['organizer_remember_scan']],
         ['024_organizer_mail_suppression.sql','e05b90bbaba9a6302c144fa9a8a830902966b84c',['organizer_mail_suppression']],
+        ['025_organizer_mail_unsubscribe.sql','36c827c7515edd955fb0ddde21d5ee4d4cd51355',['organizer_mail_unsubscribe_tokens']],
     ] as [$name,$hash,$tables]) {
         $sql=file_get_contents($root.'/database/drafts/'.$name);
         expect(is_string($sql)&&sha1('blob '.strlen($sql)."\0".$sql)===$hash);

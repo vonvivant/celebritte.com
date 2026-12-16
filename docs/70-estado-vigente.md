@@ -2,7 +2,7 @@
 
 ## 2026-12-16 — permisos del materializador Remember
 
-Materialización Remember: se añaden los contratos exactos `remember_materialize` (actividades) y `remember_materialize_timing` (incluye lectura de fecha principal). El CLI de un evento audita conexión y permisos antes de materializar; sólo permite insertar ocurrencias, sin UPDATE/DELETE, acceso a sesiones ni cola de entrega. Se añade laboratorio CI desechable con dos cuentas, rechazo cruzado, consentimiento, inserción/replay y denegaciones. Evidencia de ejecución de esta revisión pendiente; no se modifica DDL, no se ejecuta SMTP y no se implementa RLS. Los CLI de entrega y barrido aún necesitan su separación y aceptación. DT-011 y demás bloqueantes siguen abiertos; producción NO-GO.
+CI 49835816096, revisión 670a573: paso de laboratorios SQL y job Studio smoke aprobados; regresión integral aún no concluida al verificar. Se añaden cinco perfiles de cola (cuatro variantes de entrega y cursor), tres conexiones obligatorias en el barrido y un laboratorio de cola con correo sintético y enlaces de baja. Esta segunda revisión necesita CI propio; 61 DT abiertas, no se declara aceptación comercial, RLS ni SMTP real.
 
 **2026-12-15 — v0.62.0, rama de laboratorio. Producción NO-GO.** Esta página es el estado actual; los apartados por versión de los demás documentos son históricos. Requisitos y aceptación se conservan en sus contratos específicos. No declarar una fase cerrada por pruebas aisladas.
 

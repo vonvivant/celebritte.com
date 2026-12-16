@@ -2,7 +2,7 @@
 
 ## 2026-12-16 — permisos del materializador Remember
 
-Materialización Remember: se añaden los contratos exactos `remember_materialize` (actividades) y `remember_materialize_timing` (incluye lectura de fecha principal). El CLI de un evento audita conexión y permisos antes de materializar; sólo permite insertar ocurrencias, sin UPDATE/DELETE, acceso a sesiones ni cola de entrega. Se añade laboratorio CI desechable con dos cuentas, rechazo cruzado, consentimiento, inserción/replay y denegaciones. Evidencia de ejecución de esta revisión pendiente; no se modifica DDL, no se ejecuta SMTP y no se implementa RLS. Los CLI de entrega y barrido aún necesitan su separación y aceptación. DT-011 y demás bloqueantes siguen abiertos; producción NO-GO.
+Los contratos Remember contienen dos variantes de materializador, cuatro de cola y un perfil de cursor. El materializador sólo agrega ocurrencias; la cola puede insertar y actualizar estado de entrega, nunca alterar reglas, ocurrencias, consentimiento o supresión; el cursor sólo escribe sus columnas de avance. Las variantes de enlaces agregan SELECT/INSERT de capacidades de baja, nunca consumo o purga. SELECT por columnas no restringe filas; no concede autorización por workspace.
 
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 

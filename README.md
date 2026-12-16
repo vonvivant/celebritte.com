@@ -2,7 +2,7 @@
 
 ## 2026-12-16 — permisos del materializador Remember
 
-Materialización Remember: se añaden los contratos exactos `remember_materialize` (actividades) y `remember_materialize_timing` (incluye lectura de fecha principal). El CLI de un evento audita conexión y permisos antes de materializar; sólo permite insertar ocurrencias, sin UPDATE/DELETE, acceso a sesiones ni cola de entrega. Se añade laboratorio CI desechable con dos cuentas, rechazo cruzado, consentimiento, inserción/replay y denegaciones. Evidencia de ejecución de esta revisión pendiente; no se modifica DDL, no se ejecuta SMTP y no se implementa RLS. Los CLI de entrega y barrido aún necesitan su separación y aceptación. DT-011 y demás bloqueantes siguen abiertos; producción NO-GO.
+Remember exige permisos auditados para materializar, operar la cola y avanzar el cursor. El barrido requiere tres configuraciones privadas del mismo esquema; no hay fallback a una cuenta general. Laboratorio SQL de materialización y smoke Studio aprobados en CI 49835816096; regresión integral de esa revisión y aceptación de la cola nueva pendientes de confirmación. NO-GO. Ver [84](docs/84-remember-entrega.md).
 
 **Versión 0.62.0 — 2026-12-15. Desarrollo parcial. Producción NO-GO.**
 

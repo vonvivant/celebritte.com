@@ -2,7 +2,7 @@
 
 ## 2026-12-16 — permisos del materializador Remember
 
-Materialización Remember: se añaden los contratos exactos `remember_materialize` (actividades) y `remember_materialize_timing` (incluye lectura de fecha principal). El CLI de un evento audita conexión y permisos antes de materializar; sólo permite insertar ocurrencias, sin UPDATE/DELETE, acceso a sesiones ni cola de entrega. Se añade laboratorio CI desechable con dos cuentas, rechazo cruzado, consentimiento, inserción/replay y denegaciones. Evidencia de ejecución de esta revisión pendiente; no se modifica DDL, no se ejecuta SMTP y no se implementa RLS. Los CLI de entrega y barrido aún necesitan su separación y aceptación. DT-011 y demás bloqueantes siguen abiertos; producción NO-GO.
+El laboratorio Remember de CI se amplía en dos pasos posteriores al ejercicio general: cuentas de materialización y cuentas de cola/cursor, con fixtures sintéticos, grants exactos y pruebas positivas y negativas. Se incluye borrador 025 con checksum ya registrado para probar el enlace sin SMTP. CI 49835816096 confirmó el primer paso de integración SQL; la ampliación de cola requiere su propia evidencia. No promover borradores ni ejecutar el laboratorio sobre datos reales.
 
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 

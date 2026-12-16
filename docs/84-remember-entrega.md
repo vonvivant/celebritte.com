@@ -1,5 +1,9 @@
 # 84 — Entrega y recorrido Remember
 
+## 2026-12-16 — separación de servicios Remember
+
+`remember-delivery-lab.php` usa `remember_delivery` o sus variantes `_timing`, `_links`, `_timing_links`, según los flags. `--enqueue-lab` no construye el transporte. `remember-tick-lab.php` ahora exige dos argumentos adicionales al final: `MATERIALIZER_DB_CONFIG SCAN_DB_CONFIG`. La configuración original corresponde a entrega; las tres deben apuntar al mismo esquema/host/puerto y superar la auditoría de roles exactos antes del barrido. `--plan-lab` no construye SMTP. No hay migración ni cron automático. Nuevo laboratorio SQL sintético pendiente de aceptación.
+
 Estado: laboratorio NO-GO. 022 y 023 son borradores SQL sin aplicar. No se ejecutó SMTP real ni se instaló cron. Se conserva [83](83-remember-persistencia.md) como contrato de planificación, no como permiso de envío.
 
 ## Cola y alcance

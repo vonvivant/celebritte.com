@@ -104,4 +104,40 @@ rejectSecurity(fn()=>S::columnGrants($timingRole,$db,$account,null,$materializer
 rejectSecurity(fn()=>S::columnGrants($matRole,$db,$account,null,$withTiming));
 foreach([array_slice($materializer,1),array_replace($materializer,[1=>$users]),array_replace($materializer,[1=>$materializer[1].' WITH GRANT OPTION']),array_replace($materializer,[2=>str_replace('email_key','password_hash',$materializer[2])]),array_replace($materializer,[6=>str_replace('INSERT (','UPDATE (',$materializer[6])]),array_replace($materializer,[6=>str_replace(', INSERT (',', DELETE (',$materializer[6])])] as $bad)rejectSecurity(fn()=>S::columnGrants($matRole,$db,$account,null,$bad));
 rejectSecurity(fn()=>S::columnGrants($matRole,$db,$account,'role_a',$materializer));
+
+$rememberDelivery=[$usage];
+$rememberDelivery[]='GRANT SELECT (occurrence_id, dedupe_key, merchant, environment, locale, state, attempts, lease_generation, available_at, lease_until, created_at), INSERT (occurrence_id, dedupe_key, merchant, environment, locale, state, available_at, created_at), UPDATE (state, attempts, lease_generation, available_at, lease_until) ON `cele_lab`.`organizer_remember_delivery`'.$who;
+$rememberDelivery[]='GRANT SELECT (workspace_id, event_id, rule_id, ordinal, occurrence_id, rule_version, recipient_id, consent_version, planned_at, anchor_at, created_at) ON `cele_lab`.`organizer_remember_occurrences`'.$who;
+$rememberDelivery[]='GRANT SELECT (workspace_id, event_id, rule_id, version, rule_json, created_at) ON `cele_lab`.`organizer_remember_rule_revisions`'.$who;
+$rememberDelivery[]='GRANT SELECT (email_digest, reason, blocked, version, changed_at) ON `cele_lab`.`organizer_mail_suppression`'.$who;
+$rememberDelivery[]='GRANT SELECT (workspace_id, event_id, recipient_id, version, enabled, enabled_at, email_digest, verified_at) ON `cele_lab`.`organizer_remember_consent`'.$who;
+$rememberDelivery[]='GRANT SELECT (workspace_id, event_id, id, starts_at, remember_changed_at) ON `cele_lab`.`organizer_schedule`'.$who;
+$rememberDelivery[]='GRANT SELECT (workspace_id, id, owner_user_id, lifecycle, visibility, index_opt_in, policy_version) ON `cele_lab`.`events`'.$who;
+$rememberDelivery[]='GRANT SELECT (id, email_key, locale, state, email_verified_at) ON `cele_lab`.`users`'.$who;
+$rememberDelivery[]='GRANT SELECT (workspace_id, user_id, role, state) ON `cele_lab`.`memberships`'.$who;
+$rememberDelivery[]='GRANT SELECT (workspace_id, event_id, revision_id, published_at) ON `cele_lab`.`event_publications`'.$who;
+$rememberDelivery[]='GRANT SELECT (workspace_id, event_id, id) ON `cele_lab`.`event_revisions`'.$who;
+$rememberDelivery[]='GRANT SELECT (workspace_id, event_id, order_id, granted_at, expires_at, revoked_at) ON `cele_lab`.`billing_entitlements`'.$who;
+$rememberDelivery[]='GRANT SELECT (id, workspace_id, event_id, merchant, environment, state, total_minor, owner_user_id) ON `cele_lab`.`billing_orders`'.$who;
+$rememberDelivery[]='GRANT SELECT (order_id, merchant, environment, observed_status, refunded_minor) ON `cele_lab`.`billing_payment_bindings`'.$who;
+$rememberDelivery[]='GRANT SELECT (order_id, workspace_id, event_id, owner_user_id) ON `cele_lab`.`billing_free_grants`'.$who;
+$rememberScan=[$usage];
+$rememberScan[]='GRANT SELECT (merchant, environment, last_workspace_id, last_event_id, version), INSERT (merchant, environment, last_workspace_id, last_event_id, version, updated_at), UPDATE (last_workspace_id, last_event_id, version, updated_at) ON `cele_lab`.`organizer_remember_scan`'.$who;
+$rememberScan[]='GRANT SELECT (workspace_id, event_id, enabled) ON `cele_lab`.`organizer_remember_consent`'.$who;
+$rememberScan[]='GRANT SELECT (workspace_id, id, lifecycle) ON `cele_lab`.`events`'.$who;
+$rememberScan[]='GRANT SELECT (workspace_id, event_id, occurrence_id) ON `cele_lab`.`organizer_remember_occurrences`'.$who;
+$rememberScan[]='GRANT SELECT (occurrence_id, merchant, environment, state) ON `cele_lab`.`organizer_remember_delivery`'.$who;
+$timingGrant='GRANT SELECT (workspace_id, event_id, version, starts_at, time_zone, created_at) ON `cele_lab`.`organizer_event_timing_revisions`'.$who;
+$linkGrant='GRANT SELECT (token_digest, email_digest, issued_at, expires_at), INSERT (token_digest, email_digest, issued_at, expires_at) ON `cele_lab`.`organizer_mail_unsubscribe_tokens`'.$who;
+foreach(['remember_delivery'=>$rememberDelivery,'remember_delivery_timing'=>[...$rememberDelivery,$timingGrant],'remember_delivery_links'=>[...$rememberDelivery,$linkGrant],'remember_delivery_timing_links'=>[...$rememberDelivery,$timingGrant,$linkGrant],'remember_scan'=>$rememberScan] as $service=>$fixture){
+    S::columnGrants($service,$db,$account,null,$fixture);ckSecurity(true);
+    S::columnGrants($service,$db,$account,null,array_reverse($fixture));ckSecurity(true);
+    rejectSecurity(fn()=>S::columnGrants($service,$db,$account,null,array_slice($fixture,1)));
+    rejectSecurity(fn()=>S::columnGrants($service,$db,$account,'role_a',$fixture));
+    rejectSecurity(fn()=>S::columnGrants($service,$db,$account,null,array_replace($fixture,[1=>$fixture[1].' WITH GRANT OPTION'])));
+}
+rejectSecurity(fn()=>S::columnGrants('remember_delivery',$db,$account,null,[...$rememberDelivery,$timingGrant]));
+rejectSecurity(fn()=>S::columnGrants('remember_delivery_links',$db,$account,null,$rememberDelivery));
+rejectSecurity(fn()=>S::columnGrants('remember_scan',$db,$account,null,$rememberDelivery));
+rejectSecurity(fn()=>S::columnGrants('remember_delivery',$db,$account,null,$rememberScan));
 echo "OK: $n schema security assertions (synthetic metadata and grants)\n";

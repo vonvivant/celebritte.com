@@ -2,7 +2,8 @@
 
 ## 2026-12-16 — permisos del materializador Remember
 
-Materialización Remember: se añaden los contratos exactos `remember_materialize` (actividades) y `remember_materialize_timing` (incluye lectura de fecha principal). El CLI de un evento audita conexión y permisos antes de materializar; sólo permite insertar ocurrencias, sin UPDATE/DELETE, acceso a sesiones ni cola de entrega. Se añade laboratorio CI desechable con dos cuentas, rechazo cruzado, consentimiento, inserción/replay y denegaciones. Evidencia de ejecución de esta revisión pendiente; no se modifica DDL, no se ejecuta SMTP y no se implementa RLS. Los CLI de entrega y barrido aún necesitan su separación y aceptación. DT-011 y demás bloqueantes siguen abiertos; producción NO-GO.
+- Materializador: roles exactos de actividades y fecha principal, preflight obligatorio y laboratorio de inserción/replay.
+- Cola Remember: perfiles por columnas con fecha principal y enlaces como permisos opcionales; se separan conexión de cursor, materialización y entrega en el barrido. `--enqueue-lab` no construye transporte. Nuevo laboratorio sintético, sin cambios de DDL comercial.
 
 ## v0.62.0 — 2026-12-15, cuentas de servicio y vigencia OIDC
 

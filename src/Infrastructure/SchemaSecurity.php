@@ -55,6 +55,30 @@ final class SchemaSecurity
 
     /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles. */
     private const COLUMN_ROLES=[
+        'remember_delivery'=>[
+            'organizer_remember_delivery'=>['SELECT'=>['occurrence_id','dedupe_key','merchant','environment','locale','state','attempts','lease_generation','available_at','lease_until','created_at'],'INSERT'=>['occurrence_id','dedupe_key','merchant','environment','locale','state','available_at','created_at'],'UPDATE'=>['state','attempts','lease_generation','available_at','lease_until']],
+            'organizer_remember_occurrences'=>['SELECT'=>['workspace_id','event_id','rule_id','ordinal','occurrence_id','rule_version','recipient_id','consent_version','planned_at','anchor_at','created_at']],
+            'organizer_remember_rule_revisions'=>['SELECT'=>['workspace_id','event_id','rule_id','version','rule_json','created_at']],
+            'organizer_mail_suppression'=>['SELECT'=>['email_digest','reason','blocked','version','changed_at']],
+            'organizer_remember_consent'=>['SELECT'=>['workspace_id','event_id','recipient_id','version','enabled','enabled_at','email_digest','verified_at']],
+            'organizer_schedule'=>['SELECT'=>['workspace_id','event_id','id','starts_at','remember_changed_at']],
+            'events'=>['SELECT'=>['workspace_id','id','owner_user_id','lifecycle','visibility','index_opt_in','policy_version']],
+            'users'=>['SELECT'=>['id','email_key','locale','state','email_verified_at']],
+            'memberships'=>['SELECT'=>['workspace_id','user_id','role','state']],
+            'event_publications'=>['SELECT'=>['workspace_id','event_id','revision_id','published_at']],
+            'event_revisions'=>['SELECT'=>['workspace_id','event_id','id']],
+            'billing_entitlements'=>['SELECT'=>['workspace_id','event_id','order_id','granted_at','expires_at','revoked_at']],
+            'billing_orders'=>['SELECT'=>['id','workspace_id','event_id','merchant','environment','state','total_minor','owner_user_id']],
+            'billing_payment_bindings'=>['SELECT'=>['order_id','merchant','environment','observed_status','refunded_minor']],
+            'billing_free_grants'=>['SELECT'=>['order_id','workspace_id','event_id','owner_user_id']],
+        ],
+        'remember_scan'=>[
+            'organizer_remember_scan'=>['SELECT'=>['merchant','environment','last_workspace_id','last_event_id','version'],'INSERT'=>['merchant','environment','last_workspace_id','last_event_id','version','updated_at'],'UPDATE'=>['last_workspace_id','last_event_id','version','updated_at']],
+            'organizer_remember_consent'=>['SELECT'=>['workspace_id','event_id','enabled']],
+            'events'=>['SELECT'=>['workspace_id','id','lifecycle']],
+            'organizer_remember_occurrences'=>['SELECT'=>['workspace_id','event_id','occurrence_id']],
+            'organizer_remember_delivery'=>['SELECT'=>['occurrence_id','merchant','environment','state']],
+        ],
         'remember_materialize'=>[
             'events'=>['SELECT'=>['id','workspace_id','owner_user_id','lifecycle']],
             'users'=>['SELECT'=>['id','email_key','email_verified_at','state']],
@@ -120,11 +144,16 @@ final class SchemaSecurity
     /** Strict parser for MariaDB's column-list syntax; unknown representations fail closed. */
     public static function columnGrants(string $service,string $database,string $account,mixed $role,#[\SensitiveParameter] array $grants):void
     {
-        $expected=$service==='organizer_mail_links'?
-            self::COLUMN_ROLES['organizer_mail']+['organizer_mail_unsubscribe_tokens'=>['SELECT'=>['token_digest','email_digest','issued_at','expires_at'],'INSERT'=>['token_digest','email_digest','issued_at','expires_at']]]:
-            ($service==='remember_materialize_timing'?
-                self::COLUMN_ROLES['remember_materialize']+['organizer_event_timing_revisions'=>['SELECT'=>['workspace_id','event_id','version','starts_at','time_zone']]]:
-                (self::COLUMN_ROLES[$service]??null));
+        $link=['organizer_mail_unsubscribe_tokens'=>['SELECT'=>['token_digest','email_digest','issued_at','expires_at'],'INSERT'=>['token_digest','email_digest','issued_at','expires_at']]];
+        $timing=['organizer_event_timing_revisions'=>['SELECT'=>['workspace_id','event_id','version','starts_at','time_zone','created_at']]];
+        $expected=match($service){
+            'organizer_mail_links'=>self::COLUMN_ROLES['organizer_mail']+$link,
+            'remember_materialize_timing'=>self::COLUMN_ROLES['remember_materialize']+['organizer_event_timing_revisions'=>['SELECT'=>['workspace_id','event_id','version','starts_at','time_zone']]],
+            'remember_delivery_timing'=>self::COLUMN_ROLES['remember_delivery']+$timing,
+            'remember_delivery_links'=>self::COLUMN_ROLES['remember_delivery']+$link,
+            'remember_delivery_timing_links'=>self::COLUMN_ROLES['remember_delivery']+$timing+$link,
+            default=>self::COLUMN_ROLES[$service]??null,
+        };
         if($expected===null||!preg_match('/\A[A-Za-z0-9_]{1,64}\z/D',$database)||!preg_match('/\A([A-Za-z0-9_]{1,80})@(localhost|127\.0\.0\.1)\z/D',$account,$m)||$role!==null||!array_is_list($grants)||count($grants)!==count($expected)+1)throw new \RuntimeException('Column grant contract differs');
         $suffix=' TO '.chr(96).$m[1].chr(96).'@'.chr(96).$m[2].chr(96);
         $base='GRANT USAGE ON *.*'.$suffix;$usage=false;$actual=[];

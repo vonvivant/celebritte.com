@@ -1,5 +1,9 @@
 # 75 — Worker CLI y control operativo de avisos
 
+## 2026-12-16 — separación de servicios Remember
+
+Las operaciones Remember mantienen CLI explícitos de laboratorio; el barrido exige `... MAX_EVENTS --activities-only|--with-main-date MATERIALIZER_DB_CONFIG SCAN_DB_CONFIG`, con la primera configuración SQL de entrega y las otras dos independientes. Los tres archivos se mantienen fuera de webroot y app root. El chequeo de configuración no abre SQL ni autoriza envío; la ejecución audita grants antes de tocar datos.
+
 Estado: ensamblaje funcional preparado, sin activación ni cron. NO-GO.
 
 ## Configuración
