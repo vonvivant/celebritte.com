@@ -1,5 +1,9 @@
 # 12 — Deuda técnica y bloqueantes
 
+## 2026-12-16 — separación del organizador
+
+DT-004/011 avanzan: Remember separado con 82 nuevas aserciones SQL aprobadas; DT-004/010 y panel organizador avanzan con perfiles de lector, RSVP, contenido y eventos. El DELETE físico se mantiene sólo en invitaciones, cronograma y wishlist, sin RLS. Faltan aceptación del nuevo montaje, módulos opcionales combinados, aislamiento por fila, permisos invitados/admin, HTTP real, carga y gates externos. No se cierran DT.
+
 ## 2026-12-16 — permisos del materializador Remember
 
 DT-011 y DT-004 avanzan: roles de materialización, entrega y cursor; el barrido rechaza cuentas de esquema/servidor distinto y audita cada conexión antes de mutar. Pendientes aceptación de las nuevas variantes, separación adicional por operación si el análisis de amenazas la exige, aislamiento por fila, cron, carga y SMTP real. No cerrar registros; se mantiene el total de 61.

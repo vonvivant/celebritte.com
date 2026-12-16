@@ -1,5 +1,9 @@
 # 31 — Panel privado del organizador
 
+## 2026-12-16 — separación del organizador
+
+`OrganizerBootstrap::assembleRestricted` exige conexiones independientes para lectura, RSVP y contenido, y una cuarta opcional para gestión de eventos. Audita cada perfil, incluido el conjunto de características habilitadas, antes de crear el router; `production()` rechaza la configuración de una sola cuenta. `assemble()` se conserva para fixtures aislados sin acreditación de permisos. No abre la entrada pública.
+
 Estado vigente v0.62.0: panel privado del organizador y flujos de invitados RSVP, mensajes y deseos integrados en laboratorio con adaptadores PDO, outbox y moderación. Borradores SQL 002–004 y 008–010 sin aplicar; SMTP real y rutas de producción no habilitados. [Evidencia vigente](70-estado-vigente.md). El estado 0.19.0 corresponde al núcleo GoalProgress histórico. No desplegar.
 
 ## Acceso y navegación

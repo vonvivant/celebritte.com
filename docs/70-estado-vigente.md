@@ -1,5 +1,9 @@
 # 70 — Estado vigente de Celebritte y gates de lanzamiento
 
+## 2026-12-16 — separación del organizador
+
+CI 49836495996/153558220695 confirma materializador restringido 37, cola/cursor/links 45, nueve laboratorios PASS y 174 checks de seguridad sintética; smoke PASS 153558220786. El siguiente cambio añade lector, RSVP, editor de contenido y gestor de eventos separados, con montaje auditado y pruebas de cuatro cuentas; aceptación de esa revisión pendiente. Producción NO-GO, 61 DT abiertas.
+
 ## 2026-12-16 — permisos del materializador Remember
 
 CI 49835816096, revisión 670a573: paso de laboratorios SQL y job Studio smoke aprobados; regresión integral aún no concluida al verificar. Se añaden cinco perfiles de cola (cuatro variantes de entrega y cursor), tres conexiones obligatorias en el barrido y un laboratorio de cola con correo sintético y enlaces de baja. Esta segunda revisión necesita CI propio; 61 DT abiertas, no se declara aceptación comercial, RLS ni SMTP real.

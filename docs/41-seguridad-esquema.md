@@ -1,5 +1,9 @@
 # 41 — Auditoría de seguridad del esquema y grants de login/logout
 
+## 2026-12-16 — separación del organizador
+
+Organizador usa `organizer_read_<máscara>` y `organizer_content_<máscara>`, `organizer_rsvp` y `owner_events`. Bits de lector: 1 avisos, 2 metas, 4 fecha, 8 reglas, 16 consentimiento Remember, 32 historial, 64 supresión; bits de contenido 1–16 equivalentes. El auditor admite DELETE sin columnas exclusivamente en el perfil de contenido para invitaciones, cronograma y wishlist. No admite DELETE global, delegación, roles o permisos extras. Las demás cuentas no pueden borrar filas. Los contratos no limitan filas ni sustituyen autorización de aplicación.
+
 ## 2026-12-16 — permisos del materializador Remember
 
 Los contratos Remember contienen dos variantes de materializador, cuatro de cola y un perfil de cursor. El materializador sólo agrega ocurrencias; la cola puede insertar y actualizar estado de entrega, nunca alterar reglas, ocurrencias, consentimiento o supresión; el cursor sólo escribe sus columnas de avance. Las variantes de enlaces agregan SELECT/INSERT de capacidades de baja, nunca consumo o purga. SELECT por columnas no restringe filas; no concede autorización por workspace.

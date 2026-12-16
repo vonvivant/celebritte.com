@@ -190,6 +190,65 @@ run_lab() {
         fi
         bash scripts/php-strict.sh scripts/organizer-worker-db-lab.php --disposable "$work/$kind.json" "$work/mail.json" "$work/mail-links.json" "$root/public" || code=$?
       fi
+      if (( code == 0 )); then
+        local org_role
+        for org_role in reader rsvp content events; do
+          login=organizer_$(hex 6) || return 1
+          login_secret=$(hex 32) || return 1
+          if ! {
+            printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
+            case "$org_role" in
+              reader)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle,title) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at,email_key) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,guest_target,share_wishes,version) ON \x60%s\x60.organizer_settings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,capacity,confirmed,status,version) ON \x60%s\x60.organizer_invitations TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,title,starts_at,ends_at,visibility,version) ON \x60%s\x60.organizer_schedule TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,title,description,quantity,priority,status,visibility,link,version) ON \x60%s\x60.organizer_wishlist TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,kind,body,moderation,is_read,archived,created_at,version) ON \x60%s\x60.organizer_inbox TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,recipient_id,email_digest,verified_at,enabled,version) ON \x60%s\x60.organizer_notification_consent TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,version,currency,fund_target,fund_declared,card_unit,card_quantity,card_declared,card_basis) ON \x60%s\x60.organizer_money_goal_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (email_digest,blocked) ON \x60%s\x60.organizer_mail_suppression TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              rsvp)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at,locale) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,capacity,confirmed,status,version), UPDATE (confirmed,status,version) ON \x60%s\x60.organizer_invitations TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT INSERT (dedupe_key,workspace_id,event_id,occurrence_id,recipient_id,kind,locale,state,available_at,created_at) ON \x60%s\x60.organizer_outbox TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              content)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at,email_key) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,version), INSERT (workspace_id,event_id,guest_target,share_wishes,version), UPDATE (guest_target,share_wishes,version) ON \x60%s\x60.organizer_settings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT DELETE, SELECT (workspace_id,event_id,id,version,capacity,confirmed,status), INSERT (workspace_id,event_id,id,capacity,version), UPDATE (capacity,version) ON \x60%s\x60.organizer_invitations TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT DELETE, SELECT (workspace_id,event_id,id,version), INSERT (workspace_id,event_id,id,title,starts_at,ends_at,visibility,version), UPDATE (title,starts_at,ends_at,visibility,version) ON \x60%s\x60.organizer_schedule TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT DELETE, SELECT (workspace_id,event_id,id,version), INSERT (workspace_id,event_id,id,title,description,quantity,priority,status,visibility,link,version), UPDATE (title,description,quantity,priority,status,visibility,link,version) ON \x60%s\x60.organizer_wishlist TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,version), UPDATE (moderation,is_read,archived,version) ON \x60%s\x60.organizer_inbox TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,version), INSERT (workspace_id,event_id,recipient_id,email_digest,verified_at,enabled,enabled_at,version), UPDATE (recipient_id,email_digest,verified_at,enabled,enabled_at,version) ON \x60%s\x60.organizer_notification_consent TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,version,currency), INSERT (workspace_id,event_id,version,actor_id,currency,fund_target,fund_declared,card_unit,card_quantity,card_declared,card_basis,created_at) ON \x60%s\x60.organizer_money_goal_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              events)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle,slug,title,visibility,policy_version,created_at,index_opt_in), INSERT (id,workspace_id,owner_user_id,slug,title,lifecycle,visibility,index_opt_in,policy_version,created_at), UPDATE (slug,title,lifecycle,policy_version) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id) ON \x60%s\x60.workspaces TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              *) return 1;;
+            esac
+          } | sql >/dev/null 2>&1; then
+            echo 'Synthetic organizer role provisioning failed' >&2; return 1
+          fi
+          make_config "$work/organizer-$org_role.json" "$db" "$login" "$login_secret" || return 1
+        done
+        bash scripts/php-strict.sh scripts/organizer-restricted-db-lab.php --disposable "$work/$kind.json" "$work/organizer-reader.json" "$work/organizer-rsvp.json" "$work/organizer-content.json" "$work/organizer-events.json" "$root/public" || code=$?
+      fi
       ;;
     publication-admin)
       (umask 077; python3 scripts/studio-manifest.py --projects > "$work/projects.json") || return $?

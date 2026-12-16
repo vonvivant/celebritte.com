@@ -53,8 +53,45 @@ final class SchemaSecurity
         if ($actual!==$expected) { throw new \RuntimeException('Login account grants differ'); }
     }
 
-    /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles. */
+    /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles; explicit content-table DELETE is separately allowlisted. */
     private const COLUMN_ROLES=[
+        'organizer_read_0'=>[
+            'events'=>['SELECT'=>['workspace_id','id','owner_user_id','lifecycle','title']],
+            'users'=>['SELECT'=>['id','state','email_verified_at']],
+            'memberships'=>['SELECT'=>['workspace_id','user_id','role','state']],
+            'sessions'=>['SELECT'=>['token_digest','user_id','revoked_at','expires_at']],
+            'organizer_settings'=>['SELECT'=>['workspace_id','event_id','guest_target','share_wishes','version']],
+            'organizer_invitations'=>['SELECT'=>['workspace_id','event_id','id','capacity','confirmed','status','version']],
+            'organizer_schedule'=>['SELECT'=>['workspace_id','event_id','id','title','starts_at','ends_at','visibility','version']],
+            'organizer_wishlist'=>['SELECT'=>['workspace_id','event_id','id','title','description','quantity','priority','status','visibility','link','version']],
+            'organizer_inbox'=>['SELECT'=>['workspace_id','event_id','id','kind','body','moderation','is_read','archived','created_at','version']],
+        ],
+        'organizer_content_0'=>[
+            'events'=>['SELECT'=>['workspace_id','id','owner_user_id','lifecycle']],
+            'users'=>['SELECT'=>['id','state','email_verified_at']],
+            'memberships'=>['SELECT'=>['workspace_id','user_id','role','state']],
+            'sessions'=>['SELECT'=>['token_digest','user_id','revoked_at','expires_at']],
+            'organizer_settings'=>['SELECT'=>['workspace_id','event_id','version'],'INSERT'=>['workspace_id','event_id','guest_target','share_wishes','version'],'UPDATE'=>['guest_target','share_wishes','version']],
+            'organizer_invitations'=>['SELECT'=>['workspace_id','event_id','id','version','capacity','confirmed','status'],'INSERT'=>['workspace_id','event_id','id','capacity','version'],'UPDATE'=>['capacity','version'],'DELETE'=>[]],
+            'organizer_schedule'=>['SELECT'=>['workspace_id','event_id','id','version'],'INSERT'=>['workspace_id','event_id','id','title','starts_at','ends_at','visibility','version'],'UPDATE'=>['title','starts_at','ends_at','visibility','version'],'DELETE'=>[]],
+            'organizer_wishlist'=>['SELECT'=>['workspace_id','event_id','id','version'],'INSERT'=>['workspace_id','event_id','id','title','description','quantity','priority','status','visibility','link','version'],'UPDATE'=>['title','description','quantity','priority','status','visibility','link','version'],'DELETE'=>[]],
+            'organizer_inbox'=>['SELECT'=>['workspace_id','event_id','id','version'],'UPDATE'=>['moderation','is_read','archived','version']],
+        ],
+        'organizer_rsvp'=>[
+            'events'=>['SELECT'=>['workspace_id','id','owner_user_id','lifecycle']],
+            'users'=>['SELECT'=>['id','state','email_verified_at','locale']],
+            'memberships'=>['SELECT'=>['workspace_id','user_id','role','state']],
+            'sessions'=>['SELECT'=>['token_digest','user_id','revoked_at','expires_at']],
+            'organizer_invitations'=>['SELECT'=>['workspace_id','event_id','id','capacity','confirmed','status','version'],'UPDATE'=>['confirmed','status','version']],
+            'organizer_outbox'=>['INSERT'=>['dedupe_key','workspace_id','event_id','occurrence_id','recipient_id','kind','locale','state','available_at','created_at']],
+        ],
+        'owner_events'=>[
+            'events'=>['SELECT'=>['workspace_id','id','owner_user_id','lifecycle','slug','title','visibility','policy_version','created_at','index_opt_in'],'INSERT'=>['id','workspace_id','owner_user_id','slug','title','lifecycle','visibility','index_opt_in','policy_version','created_at'],'UPDATE'=>['slug','title','lifecycle','policy_version']],
+            'users'=>['SELECT'=>['id','state','email_verified_at']],
+            'memberships'=>['SELECT'=>['workspace_id','user_id','role','state']],
+            'sessions'=>['SELECT'=>['token_digest','user_id','revoked_at','expires_at']],
+            'workspaces'=>['SELECT'=>['id']],
+        ],
         'remember_delivery'=>[
             'organizer_remember_delivery'=>['SELECT'=>['occurrence_id','dedupe_key','merchant','environment','locale','state','attempts','lease_generation','available_at','lease_until','created_at'],'INSERT'=>['occurrence_id','dedupe_key','merchant','environment','locale','state','available_at','created_at'],'UPDATE'=>['state','attempts','lease_generation','available_at','lease_until']],
             'organizer_remember_occurrences'=>['SELECT'=>['workspace_id','event_id','rule_id','ordinal','occurrence_id','rule_version','recipient_id','consent_version','planned_at','anchor_at','created_at']],
@@ -136,6 +173,76 @@ final class SchemaSecurity
         ],
     ];
 
+
+    /** Stable feature-mask names; optional drafts never grant unrelated columns. */
+    public static function organizerReadRole(bool $notifications,bool $moneyGoals,bool $eventTiming,bool $rememberRules,bool $rememberConsent,bool $rememberHistory,bool $mailSuppression):string
+    {return 'organizer_read_'.self::featureMask([$notifications,$moneyGoals,$eventTiming,$rememberRules,$rememberConsent,$rememberHistory,$mailSuppression]);}
+    public static function organizerContentRole(bool $notifications,bool $moneyGoals,bool $eventTiming,bool $rememberRules,bool $rememberConsent):string
+    {return 'organizer_content_'.self::featureMask([$notifications,$moneyGoals,$eventTiming,$rememberRules,$rememberConsent]);}
+    private static function featureMask(array $flags):int
+    {$mask=0;foreach($flags as $i=>$flag)if($flag)$mask|=1<<$i;return $mask;}
+
+    private static function organizerRole(string $service):?array
+    {
+        if(!preg_match('/\\Aorganizer_(read|content)_(0|[1-9][0-9]{0,2})\\z/D',$service,$m))return null;
+        $mask=(int)$m[2];$read=$m[1]==='read';
+        if($mask>($read?127:31))return null;
+        $expected=self::COLUMN_ROLES['organizer_'.$m[1].'_0'];
+        $features=$read?[
+            1=>[
+            'users'=>['SELECT'=>['email_key']],
+            'organizer_notification_consent'=>['SELECT'=>['workspace_id','event_id','recipient_id','email_digest','verified_at','enabled','version']],
+            ],
+            2=>[
+            'organizer_money_goal_revisions'=>['SELECT'=>['workspace_id','event_id','version','currency','fund_target','fund_declared','card_unit','card_quantity','card_declared','card_basis']],
+            ],
+            4=>[
+            'organizer_event_timing_revisions'=>['SELECT'=>['workspace_id','event_id','version','starts_at','ends_at','time_zone']],
+            ],
+            8=>[
+            'organizer_remember_rule_revisions'=>['SELECT'=>['workspace_id','event_id','rule_id','version','rule_json']],
+            ],
+            16=>[
+            'users'=>['SELECT'=>['email_key']],
+            'organizer_remember_consent'=>['SELECT'=>['workspace_id','event_id','recipient_id','email_digest','verified_at','enabled','version']],
+            ],
+            32=>[
+            'organizer_remember_occurrences'=>['SELECT'=>['workspace_id','event_id','recipient_id','occurrence_id','rule_id','ordinal','rule_version','planned_at']],
+            'organizer_remember_rule_revisions'=>['SELECT'=>['workspace_id','event_id','rule_id','version','rule_json']],
+            'organizer_remember_delivery'=>['SELECT'=>['occurrence_id','state','attempts']],
+            ],
+            64=>[
+            'users'=>['SELECT'=>['email_key']],
+            'organizer_mail_suppression'=>['SELECT'=>['email_digest','blocked']],
+            ],
+        ]:[
+            1=>[
+            'users'=>['SELECT'=>['email_key']],
+            'organizer_notification_consent'=>['SELECT'=>['workspace_id','event_id','version'],'INSERT'=>['workspace_id','event_id','recipient_id','email_digest','verified_at','enabled','enabled_at','version'],'UPDATE'=>['recipient_id','email_digest','verified_at','enabled','enabled_at','version']],
+            ],
+            2=>[
+            'organizer_money_goal_revisions'=>['SELECT'=>['workspace_id','event_id','version','currency'],'INSERT'=>['workspace_id','event_id','version','actor_id','currency','fund_target','fund_declared','card_unit','card_quantity','card_declared','card_basis','created_at']],
+            ],
+            4=>[
+            'organizer_event_timing_revisions'=>['SELECT'=>['workspace_id','event_id','version'],'INSERT'=>['workspace_id','event_id','version','actor_id','starts_at','ends_at','time_zone','created_at']],
+            ],
+            8=>[
+            'organizer_remember_rule_revisions'=>['SELECT'=>['workspace_id','event_id','rule_id','version','rule_json'],'INSERT'=>['workspace_id','event_id','rule_id','version','actor_id','rule_json','created_at']],
+            'organizer_schedule'=>['SELECT'=>['starts_at']],
+            ],
+            16=>[
+            'users'=>['SELECT'=>['email_key']],
+            'organizer_remember_consent'=>['SELECT'=>['workspace_id','event_id','version'],'INSERT'=>['workspace_id','event_id','recipient_id','email_digest','verified_at','enabled','enabled_at','version'],'UPDATE'=>['recipient_id','email_digest','verified_at','enabled','enabled_at','version']],
+            ],
+        ];
+        foreach($features as $bit=>$tables)if(($mask&$bit)!==0)foreach($tables as $table=>$privileges)foreach($privileges as $privilege=>$columns)
+            $expected[$table][$privilege]=array_values(array_unique([...( $expected[$table][$privilege]??[]),...$columns]));
+        // A relative Remember rule can inspect a main-date anchor only when both features are enabled.
+        if(!$read&&($mask&12)===12)$expected['organizer_event_timing_revisions']['SELECT'][]='starts_at';
+        if(!$read&&($mask&12)===12)$expected['organizer_event_timing_revisions']['SELECT'][]='time_zone';
+        return $expected;
+    }
+
     public static function publicationReaderGrants(string $database,string $account,mixed $role,#[\SensitiveParameter] array $grants):void
     {
         self::columnGrants('public',$database,$account,$role,$grants);
@@ -152,7 +259,7 @@ final class SchemaSecurity
             'remember_delivery_timing'=>self::COLUMN_ROLES['remember_delivery']+$timing,
             'remember_delivery_links'=>self::COLUMN_ROLES['remember_delivery']+$link,
             'remember_delivery_timing_links'=>self::COLUMN_ROLES['remember_delivery']+$timing+$link,
-            default=>self::COLUMN_ROLES[$service]??null,
+            default=>self::COLUMN_ROLES[$service]??self::organizerRole($service),
         };
         if($expected===null||!preg_match('/\A[A-Za-z0-9_]{1,64}\z/D',$database)||!preg_match('/\A([A-Za-z0-9_]{1,80})@(localhost|127\.0\.0\.1)\z/D',$account,$m)||$role!==null||!array_is_list($grants)||count($grants)!==count($expected)+1)throw new \RuntimeException('Column grant contract differs');
         $suffix=' TO '.chr(96).$m[1].chr(96).'@'.chr(96).$m[2].chr(96);
@@ -166,10 +273,14 @@ final class SchemaSecurity
             $body=substr($grant,0,-strlen($suffix));
             if(!preg_match('/\AGRANT (.+) ON '.preg_quote(chr(96).$database.chr(96).'.','/').'\x60([a-z_]+)\x60\z/D',$body,$p)||!isset($expected[$p[2]])||isset($actual[$p[2]]))throw new \RuntimeException('Unexpected grant scope');
             $privileges=[];
-            // Split only at closing parentheses; commas within a column list are not privilege separators.
-            $parts=explode('), ',$p[1]);
-            foreach($parts as $i=>$part){
-                if($i<count($parts)-1)$part.=')';
+            // DELETE is table-level only, represented by an empty list and accepted only
+            // on the exact allowlisted content tables. Column lists still reject unknown operations.
+            $parts=preg_split('/, (?=(?:SELECT|INSERT|UPDATE) \(|DELETE(?:, |\z))/D',$p[1]);
+            foreach($parts as $part){
+                if($part==='DELETE'){
+                    if(isset($privileges['DELETE']))throw new \RuntimeException('Duplicate delete privilege');
+                    $privileges['DELETE']=[];continue;
+                }
                 if(!preg_match('/\A(SELECT|INSERT|UPDATE) \(([^()]+)\)\z/D',$part,$v)||isset($privileges[$v[1]]))throw new \RuntimeException('Unexpected column privilege');
                 $cols=[];
                 foreach(explode(', ',$v[2]) as $column){

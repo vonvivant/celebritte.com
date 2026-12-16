@@ -1,5 +1,9 @@
 # 84 — Entrega y recorrido Remember
 
+## 2026-12-16 — evidencia de Remember
+
+CI 49836495996/153558220695 confirma las dos ampliaciones SQL restringidas de Remember (37 y 45 aserciones), incluidos cursor, cola y transporte sintético con enlace de baja; smoke PASS. No acredita SMTP, cron ni montaje de hosting.
+
 ## 2026-12-16 — separación de servicios Remember
 
 `remember-delivery-lab.php` usa `remember_delivery` o sus variantes `_timing`, `_links`, `_timing_links`, según los flags. `--enqueue-lab` no construye el transporte. `remember-tick-lab.php` ahora exige dos argumentos adicionales al final: `MATERIALIZER_DB_CONFIG SCAN_DB_CONFIG`. La configuración original corresponde a entrega; las tres deben apuntar al mismo esquema/host/puerto y superar la auditoría de roles exactos antes del barrido. `--plan-lab` no construye SMTP. No hay migración ni cron automático. Nuevo laboratorio SQL sintético pendiente de aceptación.

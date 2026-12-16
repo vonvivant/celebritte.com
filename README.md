@@ -1,5 +1,9 @@
 # Celebritte — invitaciones y experiencias
 
+## 2026-12-16 — separación del organizador
+
+Se agrega montaje de organizador con cuentas independientes de lectura, RSVP, contenido y eventos, sin fallback a una cuenta amplia. Perfiles de lector/contenido calculados por flags de módulos opcionales; DELETE sólo para las tres tablas editables. Laboratorio de montaje y SQL nuevo pendiente. Remember: CI 49836495996 confirma 37+45 aserciones de roles, nueve laboratorios y smoke, 174 aserciones del auditor. NO-GO.
+
 ## 2026-12-16 — permisos del materializador Remember
 
 Remember exige permisos auditados para materializar, operar la cola y avanzar el cursor. El barrido requiere tres configuraciones privadas del mismo esquema; no hay fallback a una cuenta general. Laboratorio SQL de materialización y smoke Studio aprobados en CI 49835816096; regresión integral de esa revisión y aceptación de la cola nueva pendientes de confirmación. NO-GO. Ver [84](docs/84-remember-entrega.md).

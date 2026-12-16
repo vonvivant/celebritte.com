@@ -1,5 +1,9 @@
 # 02 — Arquitectura y datos
 
+## 2026-12-16 — separación del organizador
+
+La frontera del organizador se divide en lector de snapshots, escritor RSVP/outbox, editor de contenido y gestión de eventos; cada conexión tiene contrato exacto de permisos. Las conexiones del barrido Remember se separan en materializador, cola y cursor. La separación de credenciales no reemplaza los predicados de tenancy ni los locks de aplicación.
+
 Hostinger compartido confirmado como destino; verificar plan y capacidades reales. Propuesta monolito modular PHP 8.5/MariaDB, Composer, web comercial SSR, Studio TypeScript/React compilado, renderer común, CSS tokens, SVG/Web Animations con reduced-motion. Jobs persistentes MariaDB + cron acotado (no procesos residentes obligatorios). Media abstracta local privada fuera de webroot o S3 compatible; CDN sólo recursos públicos. Entornos y credenciales separados; no VPS adicional supuesto.
 
 Módulos Identity, Tenancy, Profiles, Events, Studio, Catalog, Media, Billing, Publication, Guests, RSVP, Remember, Calendar, LookBook, Soundtrack, SeatMap, Pass, Memories, GiftBox, LiveParty, CMS/SEO, Admin, Audit, Support. Contratos tipados, eventos internos, outbox transaccional, flags y config versionadas; checkout desacoplado del renderer.

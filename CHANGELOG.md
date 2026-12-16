@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — separación del organizador
+
+- Organizador: montaje de cuatro conexiones auditadas, perfiles por características, DELETE de tablas explícitamente permitido sólo al editor de contenido; pruebas SQL/HTTP sintéticas nuevas. Se conserva montaje de fixture sin autorización pública.
+- Remember: SQL y smoke confirmados para la separación de conexiones en 00ae051, 82 aserciones SQL nuevas (37+45), 174 checks de grants.
+
 ## 2026-12-16 — permisos del materializador Remember
 
 - Materializador: roles exactos de actividades y fecha principal, preflight obligatorio y laboratorio de inserción/replay.

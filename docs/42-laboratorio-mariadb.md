@@ -1,5 +1,9 @@
 # 42 — Laboratorio desechable de MariaDB
 
+## 2026-12-16 — separación del organizador
+
+Se agrega ejercicio `organizer-restricted-db-lab.php` al finalizar los labs de organizador y worker: perfiles 67/3, RSVP y eventos; creación, lectura, CAS, borrado permitido/denegado, revocación, y ruta de aplicación con metadatos HTTP sintéticos. El ejercicio no monta TLS/FPM. Aceptación de esta revisión pendiente. Remember ya pasó 82 aserciones adicionales en 49836495996.
+
 ## 2026-12-16 — permisos del materializador Remember
 
 El laboratorio Remember de CI se amplía en dos pasos posteriores al ejercicio general: cuentas de materialización y cuentas de cola/cursor, con fixtures sintéticos, grants exactos y pruebas positivas y negativas. Se incluye borrador 025 con checksum ya registrado para probar el enlace sin SMTP. CI 49835816096 confirmó el primer paso de integración SQL; la ampliación de cola requiere su propia evidencia. No promover borradores ni ejecutar el laboratorio sobre datos reales.
