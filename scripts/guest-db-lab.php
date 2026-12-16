@@ -43,6 +43,9 @@ try {
         ['008_event_revisions.sql','f37a3571cfad63bc6b846a2ee0d037dc5f920bcb',['event_revisions','event_publications','event_drafts']],
         ['009_guest_access.sql','2fe7ec8739f337228c23bd05c4e8b8d53ec84c44',['event_guest_grants']],
         ['010_guest_inbox_receipts.sql','614f06c8484b09fb85c8bd281a21d78a9f0bf75b',['guest_inbox_receipts']],
+        ['018_event_timing.sql','a9449c2bde58e980948f901bd4a43acdb8880b4d',['organizer_event_timing_revisions']],
+        ['024_organizer_mail_suppression.sql','e05b90bbaba9a6302c144fa9a8a830902966b84c',['organizer_mail_suppression']],
+        ['027_published_event_timing.sql','48ce5e63422269ce3c41818f01f0ad345547e021',['event_published_timing']],
         ['026_guest_invitation_mail.sql','c4e49aebccf21ceb0f1bd10ca4036efd9c38e3aa',['guest_invitation_mail_attempts']],
         ['028_guest_invitation_recipient_consent.sql','7bd82981147aeec4cb649bd44d7179ececb3845a',['guest_invitation_recipient_consent']],
     ] as [$name,$hash,$tables]) {

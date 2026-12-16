@@ -1,5 +1,9 @@
 # Celebritte — invitaciones y experiencias
 
+## 2026-12-16 — opciones restringidas de publicación
+
+Roles opcionales de calendario publicado y correo de invitación implementados con cuentas auditadas. OIDC/admin/owner ya aprobados en a5e08c5: 36+70+51 aserciones SQL, 282 checks de auditor. CI de nuevas opciones pendiente. NO-GO.
+
 ## 2026-12-16 — separación del propietario
 
 Propietario: tres cuentas para grants, borradores y publicación con montaje HTTP independiente. OIDC de 02c9b1e pasó 36 aserciones SQL en 49868034604; revisión posterior aún en CI. Producción NO-GO.

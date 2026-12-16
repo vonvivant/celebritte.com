@@ -1,5 +1,9 @@
 # 12 — Deuda técnica y bloqueantes
 
+## 2026-12-16 — opciones restringidas de publicación
+
+DT-004/005/006/011/015/027/029/058: variantes de fecha y correo montadas con credenciales separadas. Faltan CI de esa revisión, montaje real, RLS, carga, SMTP autorizado, restantes integraciones. No cerrar DT por contratos.
+
 ## 2026-12-16 — separación del propietario
 
 DT-004/005/006/010/019/027/029: montaje base owner restringido implementado; faltan variantes de correo/consentimiento/timing, integración obligatoria en despliegue, pruebas y aislamiento por fila. OIDC restringido validado en 02c9b1e; no cerrar deuda.

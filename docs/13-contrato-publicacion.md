@@ -1,5 +1,9 @@
 # 13 — Contrato de publicación y autorización
 
+## 2026-12-16 — opciones restringidas de publicación
+
+Las variantes restringidas admiten fecha publicada y consentimiento explícitos; envío exige tres cuentas SQL adicionales más transporte. Los montajes base siguen sin esas capacidades. No montar en producción.
+
 ## 2026-12-16 — separación del propietario
 
 `PublicationLabBootstrap::assembleOwnerRestricted` monta tres PDO para grants, drafts y publicación. `PublicationLabEntry` acepta ownerFactory independiente sin fallback al montaje compartido en caso de error. La variante base no incluye correo ni fecha publicada; ninguna ruta pública se activa.

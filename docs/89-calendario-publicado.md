@@ -1,5 +1,9 @@
 # 89 — Fecha principal publicada y supresión de invitaciones
 
+## 2026-12-16 — opciones restringidas de publicación
+
+`assemblePublic` y `assembleGuestRestricted` admiten flag publishedTiming con perfiles exactos _timing; `assembleOwnerRestricted` acepta PDO owner_timing. Selección y lectura preservan coherencia de snapshot, sin permisos para modificar fecha privada. Laboratorio integrado pendiente.
+
 Estado 2026-12-14, v0.62.0, laboratorio NO-GO. Complementa [83](83-remember-persistencia.md), [85](85-correo-supresion-baja.md) y [88](88-entrega-invitaciones.md).
 
 ## Contrato de datos y propietario

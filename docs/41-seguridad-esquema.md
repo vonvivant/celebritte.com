@@ -1,5 +1,9 @@
 # 41 — Auditoría de seguridad del esquema y grants de login/logout
 
+## 2026-12-16 — opciones restringidas de publicación
+
+Opcionales: public_timing/guest_reader_timing leen las dos tablas de fecha sin escribir; owner_timing sólo cambia selección publicada. guest_mail_consent escribe elección del destinatario; invitation_consent_reader e invitation_suppression son lecturas separadas; owner_invitation_mail reserva y termina intentos sin canjear grants. Sin RLS ni permisos de tabla amplios.
+
 ## 2026-12-16 — separación del propietario
 
 `owner_drafts`, `owner_publication`, `owner_guest_grants` separan escritura de revisión, puntero/política y emisión/revocación. El último inserta digest de invitación sin leerlo y no puede canjear sesiones. Retirada requiere DELETE explícito de event_publications; ninguna de las tres puede modificar derechos.

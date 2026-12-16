@@ -1,5 +1,9 @@
 # 88 — Entrega de invitaciones y acciones de calendario
 
+## 2026-12-16 — opciones restringidas de publicación
+
+El montaje owner acepta mailStore, consentReader, suppression y transporte sólo como conjunto completo; no fallback ni permisos de canje. El invitado usa guest_mail_consent para elegir/retirar; el dueño lee autorización y supresión en cuentas independientes. Nuevo lab con transporte sintético, pendiente de CI.
+
 Estado 2026-12-14, v0.62.0, laboratorio NO-GO. Complementa [23](23-tarjetas-compartir-calendario.md), [87](87-exportacion-arte-y-tarjeta-privada.md) y [85](85-correo-supresion-baja.md). No monta public/index.php ni cambia migraciones activas.
 
 ## Entrega manual

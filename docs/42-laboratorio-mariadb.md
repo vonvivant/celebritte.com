@@ -1,5 +1,9 @@
 # 42 — Laboratorio desechable de MariaDB
 
+## 2026-12-16 — opciones restringidas de publicación
+
+El guest lab añade borradores 018/024/027 verificados y un ejercicio opcional con catorce cuentas independientes, montaje, calendario público/privado, consentimiento, replay, supresión y correo sintético. CI pendiente de esta revisión. OIDC/admin/owner confirmados en 49868715570.
+
 ## 2026-12-16 — separación del propietario
 
 Nuevo owner-restricted-db-lab.php usa fixture publicado, revisiones canónicas, CAS, cambio de visibilidad, grant, revocación, retirada y retorno al puntero público original; comprueba montaje HTTP sin fallback y denegaciones SQL. Evidencia pendiente.

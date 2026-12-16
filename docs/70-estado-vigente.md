@@ -1,5 +1,9 @@
 # 70 — Estado vigente de Celebritte y gates de lanzamiento
 
+## 2026-12-16 — opciones restringidas de publicación
+
+CI 49868715570: OIDC 36, admin 70 y owner 51 aserciones restringidas, 282 de auditor, nueve labs y smoke PASS. Opciones timing y mail separadas; aceptación de nueva revisión pendiente. NO-GO.
+
 ## 2026-12-16 — separación del propietario
 
 OIDC 02c9b1e: 36 aserciones restringidas y 247 checks de grants, 9/9 SQL y smoke PASS en 49868034604. Montajes admin y owner publicados, evidencia de nuevas revisiones pendiente. NO-GO.

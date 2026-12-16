@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — opciones restringidas de publicación
+
+Calendario y correo de invitación: siete perfiles nuevos, fecha compartida con lectura en snapshot autorizado, consentimiento y supresión separados, transporte sintético de integración. No habilitar SMTP real.
+
 ## 2026-12-16 — separación del propietario
 
 Separación owner: borradores inmutables/CAS, emisión/revocación de invitación y publicación/retirada con cuentas auditadas; montaje dedicado sin fallback. Nuevo lab SQL y HTTP sintético.
