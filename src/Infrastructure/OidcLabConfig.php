@@ -44,10 +44,7 @@ final readonly class OidcLabConfig
     public static function auditConnections(\PDO $attempts,\PDO $accounts,\PDO $proof,string $database):void
     {
         require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
-        foreach(['oidc_attempts'=>$attempts,'oidc_accounts'=>$accounts,'oidc_link_proof'=>$proof] as $role=>$pdo){
-            if($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database||!str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB'))throw new \RuntimeException('OIDC database mismatch');
-            PdoSchemaSecurity::columnRole($pdo,$role);
-        }
+        PdoSchemaSecurity::columnRoles(['oidc_attempts'=>$attempts,'oidc_accounts'=>$accounts,'oidc_link_proof'=>$proof],$database,true);
     }
     private static function within(string $p,string $root):bool{return $p===$root||str_starts_with($p,rtrim($root,'/').'/');}
     private static function privateDirectory(string $dir):int

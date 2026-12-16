@@ -182,3 +182,7 @@ Se incorporan guest_session, guest_reader, guest_rsvp, guest_inbox y guest_detai
 ### Facturación: separación de capacidades de laboratorio (2026-12-16)
 
 Cinco contratos de columnas independientes (`billing_owner_read`, `billing_checkout`, `billing_free_grant`, `billing_dispatch`, `billing_preference`) y fábrica de propietario auditada sin fallback cuando se suministra montaje separado. Checkout y concesión gratuita conservan sus propias transacciones y el selector de campaña comparte únicamente la conexión de su transacción. El laboratorio usa el switch 015 fijado por hash, transporte sintético y denegaciones SQL; no ejecuta operaciones reales del proveedor. Pendiente validar CI de esta revisión y configuración comercial, migración y hosting; sin aprobación de producción.
+
+### Auditoría conjunta de conexiones (2026-12-16)
+
+Los montajes restringidos de organizador, invitado, propietario, OIDC, administración y facturación comprueban grants exactos, principales distintos, esquema común y prueba de servidor MariaDB mediante lock aleatorio efímero visible desde todas las conexiones. Liberación confirmada incluso ante error; no es un lock de negocio ni RLS. No se devuelven nombres de cuentas ni de lock. Los montajes de laboratorio de publicación, OIDC, administración y billing exigen esquema descartable; organizador conserva el destino de configuración privada. Se amplían casos negativos del lab de facturación. Pendiente CI de esta revisión.

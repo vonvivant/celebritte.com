@@ -45,12 +45,7 @@ final class PublicationLabBootstrap
         require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
         $connections=['guest_session'=>$session,($publishedTiming?'guest_reader_timing':'guest_reader')=>$reader,'guest_rsvp'=>$rsvp,'guest_inbox'=>$inbox,'guest_details'=>$details];
         if($recipientConsent!==null)$connections['guest_mail_consent']=$recipientConsent;
-        $database=$session->query('SELECT DATABASE()')->fetchColumn();
-        if(!is_string($database))throw new \RuntimeException('Guest database unavailable');
-        foreach($connections as $role=>$pdo){
-            if($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database)throw new \RuntimeException('Guest database mismatch');
-            PdoSchemaSecurity::columnRole($pdo,$role);
-        }
+        PdoSchemaSecurity::columnRoles($connections,null,true);
         $timing=$publishedTiming?new PdoPublishedTiming($reader,$merchant,'sandbox'):null;
         $consent=$recipientConsent===null?null:new PdoInvitationRecipientConsent($recipientConsent,$merchant,'sandbox');
         return new GuestEventRouter(new PdoGuestEventBackend(new PdoGuestAccess($session,$merchant,'sandbox'),new PdoPublishedEventReader($reader,$validator,$merchant,'sandbox',false,$timing)),$quota,new PdoGuestRsvp($rsvp,$merchant,'sandbox'),$transport,new PdoGuestInbox($inbox,$merchant,'sandbox'),new PdoGuestDetails($details,$merchant,'sandbox'),$exporter,$consent);
@@ -59,18 +54,13 @@ final class PublicationLabBootstrap
     public static function assembleOwnerRestricted(\PDO $grants,\PDO $drafts,\PDO $publication,StudioProjectValidator $validator,SessionTransport $transport,OrganizerThrottle $quota,string $merchant,?\PDO $timing=null,?\PDO $mailStore=null,?\PDO $consentReader=null,?\PDO $suppression=null,?OrganizerMailTransport $mail=null):OwnerPublicationRouter
     {
         require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
-        $database=$grants->query('SELECT DATABASE()')->fetchColumn();
-        if(!is_string($database))throw new \RuntimeException('Owner database unavailable');
         $connections=['owner_guest_grants'=>$grants,'owner_drafts'=>$drafts,'owner_publication'=>$publication];
         if($timing!==null)$connections['owner_timing']=$timing;
         $mailParts=[$mailStore,$consentReader,$suppression,$mail];
         $mailCount=count(array_filter($mailParts,static fn($part)=>$part!==null));
         if($mailCount!==0&&$mailCount!==4)throw new \InvalidArgumentException('Independent invitation mail services required');
         if($mailCount===4)$connections+=['owner_invitation_mail'=>$mailStore,'invitation_consent_reader'=>$consentReader,'invitation_suppression'=>$suppression];
-        foreach($connections as $role=>$pdo){
-            if($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database)throw new \RuntimeException('Owner database mismatch');
-            PdoSchemaSecurity::columnRole($pdo,$role);
-        }
+        PdoSchemaSecurity::columnRoles($connections,null,true);
         $store=new PdoStudioDraftStore($drafts,$validator);
         $publishedTiming=$timing===null?null:new PdoPublishedTiming($timing,$merchant,'sandbox');
         $delivery=$mailCount===0?null:new GuestInvitationDelivery(new PdoGuestInvitationDelivery($mailStore,$merchant,'sandbox'),$mail,new PdoInvitationRecipientPolicy(new PdoOrganizerMailSuppression($suppression)),new PdoInvitationRecipientConsent($consentReader,$merchant,'sandbox'));

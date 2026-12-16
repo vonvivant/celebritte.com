@@ -322,3 +322,7 @@ CI 49600333800 valida grants por columna con cuentas reales y rechazos amplios/c
 ### Avance de seguridad — 2026-12-16
 
 El montaje separado de invitados audita cinco roles SQL: sesión, lector, RSVP, buzón y detalles. No inicializa credenciales del propietario ni recurre al montaje compartido si falla. La separación por columnas no sustituye el aislamiento por filas.
+
+### Auditoría conjunta de conexiones (2026-12-16)
+
+Los montajes restringidos de organizador, invitado, propietario, OIDC, administración y facturación comprueban grants exactos, principales distintos, esquema común y prueba de servidor MariaDB mediante lock aleatorio efímero visible desde todas las conexiones. Liberación confirmada incluso ante error; no es un lock de negocio ni RLS. No se devuelven nombres de cuentas ni de lock. Los montajes de laboratorio de publicación, OIDC, administración y billing exigen esquema descartable; organizador conserva el destino de configuración privada. Se amplían casos negativos del lab de facturación. Pendiente CI de esta revisión.

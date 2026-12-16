@@ -53,6 +53,14 @@ try{
     expect(is_object(BillingLabBootstrap::assembleOwnerRestricted($read,$checkout,$free,$session,$quota,$merchant)));
     $bad=false;try{BillingLabBootstrap::assembleOwnerRestricted($read,$checkout,$free,$session,$quota,$merchant,$dispatch);}catch(InvalidArgumentException){$bad=true;}expect($bad);
     $bad=false;try{BillingLabBootstrap::assembleOwnerRestricted($db,$checkout,$free,$session,$quota,$merchant);}catch(RuntimeException){$bad=true;}expect($bad);
+    $stage='capability-set';
+    PdoSchemaSecurity::columnRoles($p,$cfg->database,true);expect(true);
+    foreach([[$p,'wrong_database'],[['billing_owner_read'=>$read,'billing_checkout'=>$read],$cfg->database],[['billing_owner_read'=>$read],$cfg->database]] as [$set,$name]){
+        $bad=false;try{PdoSchemaSecurity::columnRoles($set,$name,true);}catch(RuntimeException){$bad=true;}expect($bad);
+    }
+    // A successful audit releases its private advisory lock and does not leave a transaction.
+    foreach($p as $pdo)expect(!$pdo->inTransaction());
+    PdoSchemaSecurity::columnRoles(array_reverse($p,true),$cfg->database,true);expect(true);
     $stage='denials';
     foreach($p as $pdo){denied($pdo,'SELECT password_hash FROM users LIMIT 0');denied($pdo,'UPDATE events SET visibility=visibility WHERE 0');denied($pdo,'DELETE FROM billing_orders WHERE 0');}
     denied($read,'UPDATE billing_orders SET state=state WHERE 0');denied($checkout,'INSERT INTO billing_entitlements(order_id) VALUES(NULL)');denied($free,'UPDATE billing_orders SET total_minor=total_minor WHERE 0');denied($dispatch,'INSERT INTO billing_provider_preferences(order_id) VALUES(NULL)');denied($pref,'UPDATE billing_orders SET state=state WHERE 0');denied($free,'UPDATE billing_free_switch SET enabled=enabled WHERE 0');

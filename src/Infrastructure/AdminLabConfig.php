@@ -39,10 +39,7 @@ final readonly class AdminLabConfig
     {
         require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
         if(!preg_match('/\Acelebritte_lab_[a-zA-Z0-9_]{1,40}\z/D',$database))throw new \RuntimeException('Disposable admin lab required');
-        foreach(['admin_elevation'=>$elevation,'admin_prices'=>$prices,'admin_offers'=>$offers,'admin_moderation'=>$moderation] as $role=>$pdo){
-            if($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database||!str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB'))throw new \RuntimeException('Admin database mismatch');
-            PdoSchemaSecurity::columnRole($pdo,$role);
-        }
+        PdoSchemaSecurity::columnRoles(['admin_elevation'=>$elevation,'admin_prices'=>$prices,'admin_offers'=>$offers,'admin_moderation'=>$moderation],$database,true);
         return new AdminLabRouter(new PdoAdminLabBackend(new PdoAdminAccess($elevation,$vault,$quota),new PdoAdminPrices($prices,new PdoAdminAccess($prices,$vault,$quota)),new PdoAdminOffers($offers,new PdoAdminAccess($offers,$vault,$quota)),new PdoAdminModeration($moderation,new PdoAdminAccess($moderation,$vault,$quota))),$transport,$quota);
     }
     public function readSeed(string $user):string

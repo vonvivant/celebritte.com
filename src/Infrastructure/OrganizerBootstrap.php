@@ -22,13 +22,9 @@ final class OrganizerBootstrap
     public static function assembleRestricted(\PDO $reader,\PDO $rsvp,\PDO $content,SessionTransport $transport,OrganizerThrottle $throttle,?\PDO $owner=null,bool $notifications=false,bool $moneyGoals=false,bool $rememberPreview=false,bool $eventTiming=false,bool $rememberRules=false,bool $rememberConsent=false,bool $rememberHistory=false,bool $mailSuppression=false):OrganizerRouter
     {
         require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
-        $db=$reader->query('SELECT DATABASE()')->fetchColumn();
-        if(!is_string($db))throw new \RuntimeException('Organizer database unavailable');
-        foreach(array_filter([$rsvp,$content,$owner]) as $pdo)if($pdo->query('SELECT DATABASE()')->fetchColumn()!==$db)throw new \RuntimeException('Organizer database mismatch');
-        PdoSchemaSecurity::columnRole($reader,SchemaSecurity::organizerReadRole($notifications,$moneyGoals,$eventTiming,$rememberRules,$rememberConsent,$rememberHistory,$mailSuppression));
-        PdoSchemaSecurity::columnRole($rsvp,'organizer_rsvp');
-        PdoSchemaSecurity::columnRole($content,SchemaSecurity::organizerContentRole($notifications,$moneyGoals,$eventTiming,$rememberRules,$rememberConsent));
-        if($owner!==null)PdoSchemaSecurity::columnRole($owner,'owner_events');
+        $roles=[SchemaSecurity::organizerReadRole($notifications,$moneyGoals,$eventTiming,$rememberRules,$rememberConsent,$rememberHistory,$mailSuppression)=>$reader,'organizer_rsvp'=>$rsvp,SchemaSecurity::organizerContentRole($notifications,$moneyGoals,$eventTiming,$rememberRules,$rememberConsent)=>$content];
+        if($owner!==null)$roles['owner_events']=$owner;
+        PdoSchemaSecurity::columnRoles($roles);
         return new OrganizerRouter(new PdoOrganizerBackend(new PdoOrganizerReadStore($reader,$notifications,$moneyGoals,$eventTiming,$rememberRules,$rememberConsent,$rememberHistory,$mailSuppression),new PdoOrganizerRsvpWriter($rsvp),new PdoOrganizerContentWriter($content,$notifications,$moneyGoals,$eventTiming,$rememberRules,$rememberConsent)),$transport,$throttle,$owner===null?null:new PdoOwnerEvents($owner),$rememberPreview);
     }
 

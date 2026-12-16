@@ -46,6 +46,45 @@ final class PdoSchemaSecurity
         self::columnRole($pdo,'public');
     }
 
+    /** Read-only grant audit plus proof of one live MariaDB server/schema and independent principals.
+     * A randomly named, request-local advisory lock is visible only on its server. No application
+     * lock, durable row, privilege escalation or transaction is used. Never return the lock name.
+     */
+    public static function columnRoles(array $roles,?string $expectedDatabase=null,bool $disposable=false):void
+    {
+        $first=null;$lock=null;$held=false;
+        try{
+            if(count($roles)<2||count($roles)>16)throw new \RuntimeException('Invalid capability set');
+            $database=$expectedDatabase;$accounts=[];$ids=[];
+            foreach($roles as $role=>$pdo){
+                if(!is_string($role)||!$pdo instanceof \PDO)throw new \RuntimeException('Invalid capability connection');
+                self::columnRole($pdo,$role);
+                $row=$pdo->query('SELECT DATABASE() AS db,CURRENT_USER() AS principal,CONNECTION_ID() AS connection_id,VERSION() AS version')->fetch(\PDO::FETCH_ASSOC);
+                if(!is_array($row)||!is_string($row['db']??null)||!is_string($row['principal']??null)||!is_string($row['version']??null)||!str_contains($row['version'],'MariaDB'))throw new \RuntimeException('Invalid connection metadata');
+                $id=$row['connection_id']??null;
+                if((!is_int($id)&&!is_string($id))||!preg_match('/\A[1-9][0-9]{0,19}\z/D',(string)$id)||isset($accounts[$row['principal']]))throw new \RuntimeException('Independent accounts required');
+                $database??=$row['db'];
+                if($row['db']!==$database||($disposable&&!preg_match('/\Acelebritte_lab_[a-zA-Z0-9_]{1,40}\z/D',$database)))throw new \RuntimeException('Database scope mismatch');
+                $accounts[$row['principal']]=true;$ids[$role]=(string)$id;$first??=$pdo;
+            }
+            $lock='cele-role:'.bin2hex(random_bytes(24));
+            $q=$first->prepare('SELECT GET_LOCK(?,0)');
+            if(!$q->execute([$lock])||!in_array($q->fetchColumn(),[1,'1'],true))throw new \RuntimeException('Server proof unavailable');
+            $held=true;$owner=$ids[array_key_first($roles)];
+            if(count(array_unique($ids))!==count($ids))throw new \RuntimeException('Independent connections required');
+            foreach($roles as $pdo){
+                $q=$pdo->prepare('SELECT IS_USED_LOCK(?)');
+                if(!$q->execute([$lock])||(string)$q->fetchColumn()!==$owner)throw new \RuntimeException('Server mismatch');
+            }
+        }catch(\Throwable){throw new \RuntimeException('Capability set audit not confirmed');}
+        finally{
+            if($held){
+                try{$q=$first->prepare('SELECT RELEASE_LOCK(?)');if(!$q->execute([$lock])||!in_array($q->fetchColumn(),[1,'1'],true))throw new \RuntimeException('Release unconfirmed');}
+                catch(\Throwable){throw new \RuntimeException('Capability audit lock release not confirmed');}
+            }
+        }
+    }
+
     public static function columnRole(\PDO $pdo,string $service):void
     {
         try{

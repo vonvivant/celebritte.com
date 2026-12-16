@@ -45,14 +45,7 @@ final class BillingLabBootstrap
         require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
         $roles=['billing_owner_read'=>$reader,'billing_checkout'=>$checkout,'billing_free_grant'=>$free];
         if($dispatch!==null){$roles['billing_dispatch']=$dispatch;$roles['billing_preference']=$preferences;}
-        $database=null;$principals=[];
-        foreach($roles as $role=>$pdo){
-            PdoSchemaSecurity::columnRole($pdo,$role);
-            $name=$pdo->query('SELECT DATABASE()')->fetchColumn();
-            $account=$pdo->query('SELECT CURRENT_USER()')->fetchColumn();
-            if(!is_string($name)||!preg_match('/\Acelebritte_lab_[a-zA-Z0-9_]{1,40}\z/D',$name)||!str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB')||($database!==null&&$database!==$name)||!is_string($account)||isset($principals[$account]))throw new \RuntimeException('Independent disposable billing accounts required');
-            $database=$name;$principals[$account]=true;
-        }
+        PdoSchemaSecurity::columnRoles($roles,null,true);
         $backend=new PdoOwnerBillingBackend(new PdoBillingOwnerRead($reader,$merchant),new PdoBillingCheckout($checkout,$merchant,'sandbox','AR','ARS',true,new PdoFreeCampaignSelector($checkout)),$dispatch===null?null:new MercadoPagoDispatch(new PdoBillingDispatch($dispatch,$merchant,'sandbox','AR','ARS'),$provider,new PdoMercadoPagoPreferenceStore($preferences,$merchant,'sandbox')),new PdoFreePublication($free,$merchant,'sandbox','AR','ARS',null,true,new PdoFreeCampaignSelector($free)));
         return new OwnerBillingRouter($backend,$session,$ownerQuota);
     }
