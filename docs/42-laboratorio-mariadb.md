@@ -1,5 +1,9 @@
 # 42 — Laboratorio desechable de MariaDB
 
+## 2026-12-16 — separación del propietario
+
+Nuevo owner-restricted-db-lab.php usa fixture publicado, revisiones canónicas, CAS, cambio de visibilidad, grant, revocación, retirada y retorno al puntero público original; comprueba montaje HTTP sin fallback y denegaciones SQL. Evidencia pendiente.
+
 ## 2026-12-16 — separación administrativa
 
 Nuevo admin-restricted-db-lab.php después del lector público en publication-admin: elevación, replay TOTP, precios CAS, ofertas, moderación, revocación y denegaciones; sin llamadas de proveedor. Evidencia pendiente.

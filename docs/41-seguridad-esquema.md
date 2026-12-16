@@ -1,5 +1,9 @@
 # 41 — Auditoría de seguridad del esquema y grants de login/logout
 
+## 2026-12-16 — separación del propietario
+
+`owner_drafts`, `owner_publication`, `owner_guest_grants` separan escritura de revisión, puntero/política y emisión/revocación. El último inserta digest de invitación sin leerlo y no puede canjear sesiones. Retirada requiere DELETE explícito de event_publications; ninguna de las tres puede modificar derechos.
+
 ## 2026-12-16 — separación administrativa
 
 Roles admin_elevation, admin_prices, admin_offers y admin_moderation. El último tiene DELETE explícito en event_publications para retirada; sin DELETE en auditoría, usuarios ni sesiones. El perfil OIDC federado usa defaults de password/state/opt-in y no concede inserción de esas columnas.

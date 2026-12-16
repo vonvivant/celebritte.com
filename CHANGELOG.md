@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — separación del propietario
+
+Separación owner: borradores inmutables/CAS, emisión/revocación de invitación y publicación/retirada con cuentas auditadas; montaje dedicado sin fallback. Nuevo lab SQL y HTTP sintético.
+
 ## 2026-12-16 — separación administrativa
 
 Admin: separación de elevación/MFA, precios, ofertas y moderación con transacciones locales y contratos exactos; nuevo laboratorio. OIDC alta federada usa defaults de contraseña, estado, membresía y opt-in.

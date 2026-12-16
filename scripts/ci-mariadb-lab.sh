@@ -337,6 +337,59 @@ run_lab() {
         done
         bash scripts/php-strict.sh scripts/admin-restricted-db-lab.php --disposable "$work/$kind.json" "$work/admin_elevation.json" "$work/admin_prices.json" "$work/admin_offers.json" "$work/admin_moderation.json" "$root/public" || code=$?
       fi
+      if (( code == 0 )); then
+        local owner_role
+        for owner_role in owner_drafts owner_publication owner_guest_grants; do
+          login=owner_$(hex 6) || return 1
+          login_secret=$(hex 32) || return 1
+          if ! {
+            printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
+            case "$owner_role" in
+              owner_drafts)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,payload_json,payload_hash,created_at), INSERT (id,workspace_id,event_id,author_user_id,schema_version,payload_json,payload_hash,created_at) ON \x60%s\x60.event_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,revision_id,version), INSERT (workspace_id,event_id,revision_id,version,updated_at), UPDATE (revision_id,version,updated_at) ON \x60%s\x60.event_drafts TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,revision_id) ON \x60%s\x60.event_publications TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              owner_publication)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle,visibility,index_opt_in,policy_version), UPDATE (lifecycle,visibility,index_opt_in,policy_version) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,order_id,granted_at,expires_at,revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,merchant,environment,state,total_minor,owner_user_id) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,merchant,environment,observed_status,refunded_minor) ON \x60%s\x60.billing_payment_bindings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,workspace_id,event_id,owner_user_id) ON \x60%s\x60.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,revision_id,version) ON \x60%s\x60.event_drafts TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,payload_json,payload_hash) ON \x60%s\x60.event_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT DELETE, SELECT (workspace_id,event_id,revision_id), INSERT (workspace_id,event_id,revision_id,published_at), UPDATE (revision_id,published_at) ON \x60%s\x60.event_publications TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              owner_guest_grants)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle,visibility,index_opt_in,policy_version) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (token_digest,user_id,revoked_at,expires_at) ON \x60%s\x60.sessions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,order_id,granted_at,expires_at,revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,merchant,environment,state,total_minor,owner_user_id) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,merchant,environment,observed_status,refunded_minor) ON \x60%s\x60.billing_payment_bindings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,workspace_id,event_id,owner_user_id) ON \x60%s\x60.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id) ON \x60%s\x60.event_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,revision_id) ON \x60%s\x60.event_publications TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id) ON \x60%s\x60.organizer_invitations TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,invitation_id,scope,policy_version,issued_at,expires_at,redeemed_at,session_expires_at,revoked_at), INSERT (workspace_id,event_id,id,invitation_id,scope,policy_version,token_digest,issued_at,expires_at), UPDATE (revoked_at) ON \x60%s\x60.event_guest_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              *) return 1;;
+            esac
+          } | sql >/dev/null 2>&1; then
+            echo 'Synthetic owner role provisioning failed' >&2; return 1
+          fi
+          make_config "$work/$owner_role.json" "$db" "$login" "$login_secret" || return 1
+        done
+        bash scripts/php-strict.sh scripts/owner-restricted-db-lab.php --disposable "$work/$kind.json" "$work/owner_guest_grants.json" "$work/owner_drafts.json" "$work/owner_publication.json" "$root/public" || code=$?
+      fi
       ;;
     admin-oidc)
       bash scripts/php-strict.sh scripts/admin-oidc-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?

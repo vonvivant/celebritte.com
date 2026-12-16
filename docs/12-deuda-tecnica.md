@@ -1,5 +1,9 @@
 # 12 — Deuda técnica y bloqueantes
 
+## 2026-12-16 — separación del propietario
+
+DT-004/005/006/010/019/027/029: montaje base owner restringido implementado; faltan variantes de correo/consentimiento/timing, integración obligatoria en despliegue, pruebas y aislamiento por fila. OIDC restringido validado en 02c9b1e; no cerrar deuda.
+
 ## 2026-12-16 — separación administrativa
 
 DT-003/004/009/019/027/029 avanzan con perfiles admin y OIDC; pendientes aceptación CI, permisos de publicación/propietario, aislamiento por fila, proveedor real y despliegue. No se cierra deuda.

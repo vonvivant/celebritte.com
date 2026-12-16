@@ -1,5 +1,9 @@
 # 70 — Estado vigente de Celebritte y gates de lanzamiento
 
+## 2026-12-16 — separación del propietario
+
+OIDC 02c9b1e: 36 aserciones restringidas y 247 checks de grants, 9/9 SQL y smoke PASS en 49868034604. Montajes admin y owner publicados, evidencia de nuevas revisiones pendiente. NO-GO.
+
 ## 2026-12-16 — separación administrativa
 
 Separación administrativa de cuatro cuentas y endurecimiento de alta OIDC publicados; pendiente CI de estas revisiones. Última integral confirmada a19b953. NO-GO.

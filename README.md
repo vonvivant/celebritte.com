@@ -1,5 +1,9 @@
 # Celebritte — invitaciones y experiencias
 
+## 2026-12-16 — separación del propietario
+
+Propietario: tres cuentas para grants, borradores y publicación con montaje HTTP independiente. OIDC de 02c9b1e pasó 36 aserciones SQL en 49868034604; revisión posterior aún en CI. Producción NO-GO.
+
 ## 2026-12-16 — separación administrativa
 
 Administración: cuatro PDO auditados para elevación, precios, ofertas y moderación. OIDC usa defaults de identidad y elimina permiso INSERT de hash y opt-in. Laboratorios pendientes de CI en esta revisión; no activar producción.

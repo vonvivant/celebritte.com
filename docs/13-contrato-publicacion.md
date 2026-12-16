@@ -1,5 +1,9 @@
 # 13 — Contrato de publicación y autorización
 
+## 2026-12-16 — separación del propietario
+
+`PublicationLabBootstrap::assembleOwnerRestricted` monta tres PDO para grants, drafts y publicación. `PublicationLabEntry` acepta ownerFactory independiente sin fallback al montaje compartido en caso de error. La variante base no incluye correo ni fecha publicada; ninguna ruta pública se activa.
+
 ## 2026-12-16 — evidencia y dependencias actuales
 
 CI 49838529270/153565458818 valida 65 aserciones del invitado restringido con proyecto Studio canónico, canje, lectura privada, RSVP, buzón idempotente, agenda, revocación, denegaciones SQL y ausencia de fallback al propietario. La variante no cubre consentimiento opcional, fecha principal compartida ni montaje comercial.

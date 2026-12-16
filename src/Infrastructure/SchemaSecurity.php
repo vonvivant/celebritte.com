@@ -55,6 +55,42 @@ final class SchemaSecurity
 
     /** Explicit, direct column privileges, not RLS. No wildcard, delegation or extra roles; explicit table DELETE is separately allowlisted. */
     private const COLUMN_ROLES=[
+        'owner_drafts'=>[
+            'events'=>['SELECT'=>['workspace_id','id','owner_user_id','lifecycle']],
+            'users'=>['SELECT'=>['id','state','email_verified_at']],
+            'memberships'=>['SELECT'=>['workspace_id','user_id','role','state']],
+            'sessions'=>['SELECT'=>['token_digest','user_id','revoked_at','expires_at']],
+            'event_revisions'=>['SELECT'=>['workspace_id','event_id','id','payload_json','payload_hash','created_at'],'INSERT'=>['id','workspace_id','event_id','author_user_id','schema_version','payload_json','payload_hash','created_at']],
+            'event_drafts'=>['SELECT'=>['workspace_id','event_id','revision_id','version'],'INSERT'=>['workspace_id','event_id','revision_id','version','updated_at'],'UPDATE'=>['revision_id','version','updated_at']],
+            'event_publications'=>['SELECT'=>['workspace_id','event_id','revision_id']],
+        ],
+        'owner_publication'=>[
+            'events'=>['SELECT'=>['workspace_id','id','owner_user_id','lifecycle','visibility','index_opt_in','policy_version'],'UPDATE'=>['lifecycle','visibility','index_opt_in','policy_version']],
+            'users'=>['SELECT'=>['id','state','email_verified_at']],
+            'memberships'=>['SELECT'=>['workspace_id','user_id','role','state']],
+            'sessions'=>['SELECT'=>['token_digest','user_id','revoked_at','expires_at']],
+            'billing_entitlements'=>['SELECT'=>['workspace_id','event_id','order_id','granted_at','expires_at','revoked_at']],
+            'billing_orders'=>['SELECT'=>['id','workspace_id','event_id','merchant','environment','state','total_minor','owner_user_id']],
+            'billing_payment_bindings'=>['SELECT'=>['order_id','merchant','environment','observed_status','refunded_minor']],
+            'billing_free_grants'=>['SELECT'=>['order_id','workspace_id','event_id','owner_user_id']],
+            'event_drafts'=>['SELECT'=>['workspace_id','event_id','revision_id','version']],
+            'event_revisions'=>['SELECT'=>['workspace_id','event_id','id','payload_json','payload_hash']],
+            'event_publications'=>['SELECT'=>['workspace_id','event_id','revision_id'],'INSERT'=>['workspace_id','event_id','revision_id','published_at'],'UPDATE'=>['revision_id','published_at'],'DELETE'=>[]],
+        ],
+        'owner_guest_grants'=>[
+            'events'=>['SELECT'=>['workspace_id','id','owner_user_id','lifecycle','visibility','index_opt_in','policy_version']],
+            'users'=>['SELECT'=>['id','state','email_verified_at']],
+            'memberships'=>['SELECT'=>['workspace_id','user_id','role','state']],
+            'sessions'=>['SELECT'=>['token_digest','user_id','revoked_at','expires_at']],
+            'billing_entitlements'=>['SELECT'=>['workspace_id','event_id','order_id','granted_at','expires_at','revoked_at']],
+            'billing_orders'=>['SELECT'=>['id','workspace_id','event_id','merchant','environment','state','total_minor','owner_user_id']],
+            'billing_payment_bindings'=>['SELECT'=>['order_id','merchant','environment','observed_status','refunded_minor']],
+            'billing_free_grants'=>['SELECT'=>['order_id','workspace_id','event_id','owner_user_id']],
+            'event_revisions'=>['SELECT'=>['workspace_id','event_id','id']],
+            'event_publications'=>['SELECT'=>['workspace_id','event_id','revision_id']],
+            'organizer_invitations'=>['SELECT'=>['workspace_id','event_id','id']],
+            'event_guest_grants'=>['SELECT'=>['workspace_id','event_id','id','invitation_id','scope','policy_version','issued_at','expires_at','redeemed_at','session_expires_at','revoked_at'],'INSERT'=>['workspace_id','event_id','id','invitation_id','scope','policy_version','token_digest','issued_at','expires_at'],'UPDATE'=>['revoked_at']],
+        ],
         'admin_elevation'=>[
             'users'=>['SELECT'=>['id','state','email_verified_at','password_hash']],
             'sessions'=>['SELECT'=>['token_digest','user_id','revoked_at','expires_at']],

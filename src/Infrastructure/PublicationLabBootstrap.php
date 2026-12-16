@@ -51,6 +51,19 @@ final class PublicationLabBootstrap
         }
         return new GuestEventRouter(new PdoGuestEventBackend(new PdoGuestAccess($session,$merchant,'sandbox'),new PdoPublishedEventReader($reader,$validator,$merchant,'sandbox',false)),$quota,new PdoGuestRsvp($rsvp,$merchant,'sandbox'),$transport,new PdoGuestInbox($inbox,$merchant,'sandbox'),new PdoGuestDetails($details,$merchant,'sandbox'),$exporter);
     }
+    /** Owner-only mount, no guest or public credentials and no optional mail/timing capability. */
+    public static function assembleOwnerRestricted(\PDO $grants,\PDO $drafts,\PDO $publication,StudioProjectValidator $validator,SessionTransport $transport,OrganizerThrottle $quota,string $merchant):OwnerPublicationRouter
+    {
+        require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
+        $database=$grants->query('SELECT DATABASE()')->fetchColumn();
+        if(!is_string($database))throw new \RuntimeException('Owner database unavailable');
+        foreach(['owner_guest_grants'=>$grants,'owner_drafts'=>$drafts,'owner_publication'=>$publication] as $role=>$pdo){
+            if($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database)throw new \RuntimeException('Owner database mismatch');
+            PdoSchemaSecurity::columnRole($pdo,$role);
+        }
+        $store=new PdoStudioDraftStore($drafts,$validator);
+        return new OwnerPublicationRouter(new PdoOwnerPublicationBackend(new PdoGuestAccess($grants,$merchant,'sandbox'),$store,new PdoEventPublication($publication,$validator,$merchant,'sandbox')),$transport,$quota,$store);
+    }
     /** Shared-credential synthetic fixture; not a production mounting boundary. */
     public static function assemble(\PDO $pdo,StudioProjectValidator $validator,SessionTransport $transport,GuestThrottle $guestQuota,OrganizerThrottle $ownerQuota,string $merchant,?ArtworkExporter $exporter=null,?PrivateArtworkExporter $privateExporter=null,?OrganizerMailTransport $invitationMail=null,bool $publishedTiming=false,bool $recipientConsent=false): PublicationLabRoutes
     {
