@@ -62,6 +62,7 @@ for suite in \
   tests/migration_runner.php \
   tests/registration.php \
   tests/email_verification.php \
+  tests/identity_mail_vault.php \
   tests/password_session.php \
   tests/password_reset.php \
   tests/sharing.php \

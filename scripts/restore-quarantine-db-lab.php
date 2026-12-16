@@ -45,6 +45,10 @@ try{
     expect($sessionStore->resolve($digest)===null);
     expect($probe->execute([$reset])&&is_string($probe->fetchColumn()));
     foreach($preserved as $t=>$count)expect((int)$db->query('SELECT COUNT(*) FROM '.$t)->fetchColumn()===$count);
+    if(in_array('identity_mail_outbox',$tables,true)){
+        expect(($out['identity_mail_outbox']??0)>=1);
+        expect((int)$db->query("SELECT COUNT(*) FROM identity_mail_outbox WHERE state IN ('PENDING','LEASED') OR envelope IS NOT NULL")->fetchColumn()===0);
+    }
     $stage='idempotence';
     $again=PdoRestoredAccessFence::apply($db);expect(array_keys($again)===array_keys($out)&&array_sum($again)===0);
     expect(!$db->inTransaction());
