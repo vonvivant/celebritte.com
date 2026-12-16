@@ -1,5 +1,16 @@
 # 12 — Deuda técnica y bloqueantes
 
+## 2026-12-16 — consolidación de capacidades restringidas
+
+CI 49870863798 / 153680391989 sobre 0caaafc: 9/9 laboratorios MariaDB, 2499 aserciones cuantificadas (1537 funcionales, 757 restauración, 205 cuarentena), 346 del auditor sintético de grants y Studio smoke PASS. Se cuentan sólo líneas de evidencia con contador explícito. Regresión integral 49868034604 / 153670436853 sobre 02c9b1e: 125 PHP, 43 Studio, 43 QA, cero fallos. La integral de la revisión 0caaafc aún no está confirmada al registrar esta evidencia. La revisión posterior c7f406d incorpora dos entradas restringidas sin fallback, con 16 nuevos checks HTTP (CI 49871460176 pendiente al registrar).
+
+OIDC (36 SQL), admin (70), owner (51), fecha/calendario y correo/consentimiento (87), billing y prueba de servidor (69), organizador combinado (43): 356 aserciones en seis ejercicios nuevos o ampliados, sin sumar reejecuciones. 600 blobs y 93 Markdown en c7f406d. Los contratos exactos por columnas no son RLS; las rutas públicas siguen bloqueadas.
+
+Persisten 61 DT (60 P0, 1 P1): separación final login y montaje privado obligatorio de todos los servicios, autorización por fila, alta OIDC no autoritativa/unlink, validación TLS/FPM y carga, recuperación comercial DB/media/config y reconciliación, credenciales reales OIDC/SMTP/MP, hosting, calidad comercial de 50 diseños, ES/EN/PT, CMS/SEO y F7/F8. No cerrar registros por aprobación parcial ni promover borradores SQL. Producción NO-GO.
+
+Los apartados anteriores por revisión conservan su valor histórico; el estado operativo es este bloque.
+
+
 ## 2026-12-16 — opciones restringidas de publicación
 
 DT-004/005/006/011/015/027/029/058: variantes de fecha y correo montadas con credenciales separadas. Faltan CI de esa revisión, montaje real, RLS, carga, SMTP autorizado, restantes integraciones. No cerrar DT por contratos.

@@ -1,5 +1,10 @@
 # 05 — Mercado Pago y publicación
 
+## 2026-12-16 — actualización de integración
+
+Usar `BillingLabEntry::dispatchRestricted`, con factory de owner y de webhook separadas; sin factory correspondiente la operación responde 503. Cinco perfiles de facturación del dueño y servidor compartido verificados con 69 aserciones en 49870561090. No se efectuaron cobros ni POST a proveedor real.
+
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 

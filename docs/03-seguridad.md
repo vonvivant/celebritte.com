@@ -1,5 +1,10 @@
 # 03 — Seguridad, privacidad y amenazas
 
+## 2026-12-16 — actualización de integración
+
+La prueba de identidad del servidor mediante lock efímero aleatorio precede al montaje compuesto. Las entradas restringidas de publicación y facturación no tienen fallback a credenciales amplias. 346 checks sintéticos de permisos y 9 laboratorios PASS en 0caaafc; nueva entrada c7f406d pendiente de CI al registrar. Requiere aún aislamiento de filas, TLS/FPM, carga y despliegue privado.
+
+
 ## 2026-12-16 — separación del organizador
 
 El auditor de organizador permite DELETE únicamente para tres tablas del editor de contenido; lector, RSVP y gestión de eventos lo rechazan. Las cuentas que necesitan digests de sesión sólo leen sus columnas de autorización, no credenciales de contraseña. No hay RLS; el acceso directo a SQL sigue siendo un límite de amenaza. El montaje real debe usar archivos privados distintos y verificar los grants.

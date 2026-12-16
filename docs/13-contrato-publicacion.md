@@ -1,5 +1,10 @@
 # 13 — Contrato de publicación y autorización
 
+## 2026-12-16 — actualización de integración
+
+En montaje privado usar `dispatchRestricted`, con factories pública, invitado y propietario independientes y sin fallback al montaje amplio de fixtures. Las variantes fecha/correo/consentimiento pasaron 87 aserciones en 49869337341; propietario 51 en 49868715570. No habilitar rutas comerciales.
+
+
 ## 2026-12-16 — opciones restringidas de publicación
 
 Las variantes restringidas admiten fecha publicada y consentimiento explícitos; envío exige tres cuentas SQL adicionales más transporte. Los montajes base siguen sin esas capacidades. No montar en producción.

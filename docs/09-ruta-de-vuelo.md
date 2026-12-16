@@ -2,7 +2,7 @@
 
 ## 2026-12-16 — evidencia y dependencias actuales
 
-Dependencias actualizadas: (1) completar roles de propietario/publicación, administración, OIDC, consentimiento y fecha compartida, y probar combinaciones opcionales del organizador; (2) imponer montaje de credenciales separadas en despliegue y probar aislamiento por filas, HTTP TLS/FPM y carga; (3) restauración comercial y conciliación de efectos; (4) proveedores/hosting autorizados; en paralelo, editor/media, 50 bases premium, ES/EN/PT, CMS/SEO y restantes F7/F8. No confundir módulos aislados con fases terminadas.
+Dependencias actualizadas: roles owner/admin/OIDC, opciones de fecha/correo, billing y combinación completa del organizador confirmados en laboratorio 49870863798. (1) Cerrar capacidades restantes de identidad y montaje privado obligatorio, validar la entrada sin fallback c7f406d; (2) aislamiento por filas, HTTP TLS/FPM y carga; (3) recuperación comercial y conciliación de efectos; (4) proveedores/hosting autorizados. En paralelo, editor/media, 50 bases premium, ES/EN/PT, CMS/SEO y restantes F7/F8. No confundir módulos aislados con fases terminadas.
 
 Fases por dependencias y gates, no promesas de calendario. Cada fase: documentación, comentarios útiles, migraciones, pruebas, amenazas, deuda, commit y push verificado. Rama principal sin force push; PR si requiere protección.
 

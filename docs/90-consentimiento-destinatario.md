@@ -1,5 +1,10 @@
 # 90 — Consentimiento positivo del destinatario de invitaciones
 
+## 2026-12-16 — actualización de integración
+
+La variante de consentimiento de destinatario fue ejercitada con cuentas separadas de escritura, lectura/supresión y reserva de correo; suite integrada 87 aserciones, 49869337341, transporte sintético. La aceptación SMTP real y el despliegue quedan pendientes.
+
+
 Estado 2026-12-14, laboratorio v0.62.0, NO-GO. Complementa [88](88-entrega-invitaciones.md) y [85](85-correo-supresion-baja.md).
 
 ## Flujo y autorización

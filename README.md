@@ -1,8 +1,19 @@
 # Celebritte — invitaciones y experiencias
 
+## 2026-12-16 — consolidación de capacidades restringidas
+
+CI 49870863798 / 153680391989 sobre 0caaafc: 9/9 laboratorios MariaDB, 2499 aserciones cuantificadas (1537 funcionales, 757 restauración, 205 cuarentena), 346 del auditor sintético de grants y Studio smoke PASS. Se cuentan sólo líneas de evidencia con contador explícito. Regresión integral 49868034604 / 153670436853 sobre 02c9b1e: 125 PHP, 43 Studio, 43 QA, cero fallos. La integral de la revisión 0caaafc aún no está confirmada al registrar esta evidencia. La revisión posterior c7f406d incorpora dos entradas restringidas sin fallback, con 16 nuevos checks HTTP (CI 49871460176 pendiente al registrar).
+
+OIDC (36 SQL), admin (70), owner (51), fecha/calendario y correo/consentimiento (87), billing y prueba de servidor (69), organizador combinado (43): 356 aserciones en seis ejercicios nuevos o ampliados, sin sumar reejecuciones. 600 blobs y 93 Markdown en c7f406d. Los contratos exactos por columnas no son RLS; las rutas públicas siguen bloqueadas.
+
+Persisten 61 DT (60 P0, 1 P1): separación final login y montaje privado obligatorio de todos los servicios, autorización por fila, alta OIDC no autoritativa/unlink, validación TLS/FPM y carga, recuperación comercial DB/media/config y reconciliación, credenciales reales OIDC/SMTP/MP, hosting, calidad comercial de 50 diseños, ES/EN/PT, CMS/SEO y F7/F8. No cerrar registros por aprobación parcial ni promover borradores SQL. Producción NO-GO.
+
+Los apartados anteriores por revisión conservan su valor histórico; el estado operativo es este bloque.
+
+
 ## 2026-12-16 — opciones restringidas de publicación
 
-Roles opcionales de calendario publicado y correo de invitación implementados con cuentas auditadas. OIDC/admin/owner ya aprobados en a5e08c5: 36+70+51 aserciones SQL, 282 checks de auditor. CI de nuevas opciones pendiente. NO-GO.
+Roles opcionales de calendario publicado y correo de invitación implementados con cuentas auditadas. OIDC/admin/owner ya aprobados en a5e08c5: 36+70+51 aserciones SQL, 282 checks de auditor. Opciones confirmadas posteriormente en 49869337341. NO-GO.
 
 ## 2026-12-16 — separación del propietario
 
@@ -14,11 +25,11 @@ Administración: cuatro PDO auditados para elevación, precios, ofertas y modera
 
 ## 2026-12-16 — separación de OIDC
 
-Regresión integral de a19b953 confirmada en 49838529270 (125 PHP, 43 Studio, 43 QA). OIDC pasa a tres cuentas separadas para intentos, federación y prueba de contraseña; nuevo laboratorio pendiente de CI. Producción NO-GO.
+Regresión integral de a19b953 confirmada en 49838529270 (125 PHP, 43 Studio, 43 QA). OIDC pasa a tres cuentas separadas para intentos, federación y prueba de contraseña; nuevo laboratorio confirmado en 49868034604. Producción NO-GO.
 
 ## 2026-12-16 — evidencia y dependencias actuales
 
-CI 49838529270/153565458818 confirma 9/9 laboratorios MariaDB, 2126 aserciones SQL cuantificadas (1194 funcionales, 728 restore, 204 cuarentena) y 232 comprobaciones sintéticas de grants; smoke 153565457507 PASS. Los nuevos ejercicios suman 37 materialización, 45 entrega/cursor, 66 organizador y 65 invitados (213), más 4 del preflight del borrador 025. Integral anterior 49835816096/153555816623 PASS: 125 PHP, 43 Studio, 43 QA. La integral de a19b953 permanece pendiente al registrar esta evidencia; no extrapolar. Producción NO-GO; ver [70](docs/70-estado-vigente.md).
+CI 49838529270/153565458818 confirma 9/9 laboratorios MariaDB, 2126 aserciones SQL cuantificadas (1194 funcionales, 728 restore, 204 cuarentena) y 232 comprobaciones sintéticas de grants; smoke 153565457507 PASS. Los nuevos ejercicios suman 37 materialización, 45 entrega/cursor, 66 organizador y 65 invitados (213), más 4 del preflight del borrador 025. Integral anterior 49835816096/153555816623 PASS: 125 PHP, 43 Studio, 43 QA. La integral de a19b953 fue confirmada posteriormente (125/43/43). Producción NO-GO; ver [70](docs/70-estado-vigente.md).
 
 ## 2026-12-16 — separación del organizador
 
@@ -115,7 +126,7 @@ Plataforma SaaS multiusuario y multievento, sin IA. Diseñá gratis; pagá por a
 
 ## Administración de laboratorio
 
-MFA TOTP y permisos globales, aprovisionamiento CLI, precios versionados, cupones y campañas gratuitas con otorgamiento separado de Mercado Pago. Rutas privadas sin montaje público, moderación de cuentas y eventos e índice de auditoría; borradores 013–016 no aplicados y aceptación SQL pendiente. Ver [contrato](docs/04-administracion.md) y [estado vigente](docs/70-estado-vigente.md).
+MFA TOTP y permisos globales, aprovisionamiento CLI, precios versionados, cupones y campañas gratuitas con otorgamiento separado de Mercado Pago. Rutas privadas sin montaje público, moderación de cuentas y eventos e índice de auditoría; borradores 013–016 no aplicados y aceptación SQL confirmada en 49868034604. Ver [contrato](docs/04-administracion.md) y [estado vigente](docs/70-estado-vigente.md).
 
 ## Documentación
 - [Producto](docs/01-producto.md)

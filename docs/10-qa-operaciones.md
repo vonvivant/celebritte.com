@@ -1,5 +1,10 @@
 # 10 — QA y operaciones
 
+## 2026-12-16 — actualización de integración
+
+CI 49870863798 / 153680391989 sobre 0caaafc: 9/9 laboratorios MariaDB, 2499 aserciones cuantificadas (1537 funcionales, 757 restauración, 205 cuarentena), 346 del auditor sintético de grants y Studio smoke PASS. Se cuentan sólo líneas de evidencia con contador explícito. Regresión integral 49868034604 / 153670436853 sobre 02c9b1e: 125 PHP, 43 Studio, 43 QA, cero fallos. La integral de la revisión 0caaafc aún no está confirmada al registrar esta evidencia. La revisión posterior c7f406d incorpora dos entradas restringidas sin fallback, con 16 nuevos checks HTTP (CI 49871460176 pendiente al registrar). Para habilitación real sigue siendo necesario validar credenciales, TLS/FPM, restauración comercial con reconciliación, cron, límites y observabilidad; no usar laboratorios contra producción.
+
+
 Unit dominio/validadores; integración MariaDB real con migraciones/transacciones/concurrencia; contratos HTTP, webhook, SMTP fixtures; E2E demo/editor/registro OAuth/checkout sandbox/publicación/RSVP/admin; visual/a11y por plantilla e idioma; aislamiento/privacidad, carga con sintéticos, SAST/DAST autorizado, secrets y dependencias. No ataques a terceros ni datos reales en QA. Safari iOS, Chrome Android, Firefox y Edge, móvil/escritorio. Evidencia por commit/entorno/versión/salida; no declarar aprobado sin ejecutar.
 
 ## Release

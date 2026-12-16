@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 — actualización de integración
+
+- Se añaden entradas HTTP restringidas para publicación y billing que no reciben una factory amplia, con 16 checks negativos/positivos de aislamiento.
+- OIDC (36 SQL), admin (70), owner (51), fecha/calendario y correo/consentimiento (87), billing y prueba de servidor (69), organizador combinado (43): 356 aserciones en seis ejercicios nuevos o ampliados, sin sumar reejecuciones. 600 blobs y 93 Markdown en c7f406d. Los contratos exactos por columnas no son RLS; las rutas públicas siguen bloqueadas.
+- CI 49870863798 / 153680391989 sobre 0caaafc: 9/9 laboratorios MariaDB, 2499 aserciones cuantificadas (1537 funcionales, 757 restauración, 205 cuarentena), 346 del auditor sintético de grants y Studio smoke PASS. Se cuentan sólo líneas de evidencia con contador explícito. Regresión integral 49868034604 / 153670436853 sobre 02c9b1e: 125 PHP, 43 Studio, 43 QA, cero fallos. La integral de la revisión 0caaafc aún no está confirmada al registrar esta evidencia. La revisión posterior c7f406d incorpora dos entradas restringidas sin fallback, con 16 nuevos checks HTTP (CI 49871460176 pendiente al registrar).
+
+
 ## 2026-12-16 — opciones restringidas de publicación
 
 Calendario y correo de invitación: siete perfiles nuevos, fecha compartida con lectura en snapshot autorizado, consentimiento y supresión separados, transporte sintético de integración. No habilitar SMTP real.

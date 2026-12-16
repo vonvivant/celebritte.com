@@ -1,5 +1,10 @@
 # 41 — Auditoría de seguridad del esquema y grants de login/logout
 
+## 2026-12-16 — contratos de montaje
+
+Facturación usa lector, checkout, grant gratuito, despacho y persistencia de preferencias separados. Los montajes de múltiples servicios auditan sus cuentas y verifican mismo servidor/esquema con lock aleatorio, no de negocio. Los perfiles opcionales del organizador 127/31 fueron probados juntos. PublicationLabEntry::dispatchRestricted y BillingLabEntry::dispatchRestricted no admiten fábrica amplia; una capacidad ausente responde 503. La entrada previa se conserva para fixtures. Auditoría sintética: 346 PASS en 0caaafc. No equivale a RLS ni certifica hosting.
+
+
 ## 2026-12-16 — opciones restringidas de publicación
 
 Opcionales: public_timing/guest_reader_timing leen las dos tablas de fecha sin escribir; owner_timing sólo cambia selección publicada. guest_mail_consent escribe elección del destinatario; invitation_consent_reader e invitation_suppression son lecturas separadas; owner_invitation_mail reserva y termina intentos sin canjear grants. Sin RLS ni permisos de tabla amplios.
@@ -18,7 +23,7 @@ Roles admin_elevation, admin_prices, admin_offers y admin_moderation. El último
 
 ## 2026-12-16 — separación del organizador
 
-Organizador usa `organizer_read_<máscara>` y `organizer_content_<máscara>`, `organizer_rsvp` y `owner_events`. Bits de lector: 1 avisos, 2 metas, 4 fecha, 8 reglas, 16 consentimiento Remember, 32 historial, 64 supresión; bits de contenido 1–16 equivalentes. El auditor admite DELETE sin columnas exclusivamente en el perfil de contenido para invitaciones, cronograma y wishlist. No admite DELETE global, delegación, roles o permisos extras. Las demás cuentas no pueden borrar filas. Los contratos no limitan filas ni sustituyen autorización de aplicación.
+Organizador usa `organizer_read_<máscara>` y `organizer_content_<máscara>`, `organizer_rsvp` y `owner_events`. Bits de lector: 1 avisos, 2 metas, 4 fecha, 8 reglas, 16 consentimiento Remember, 32 historial, 64 supresión; bits de contenido 1–16 equivalentes. El auditor admite DELETE sin columnas exclusivamente en el perfil de contenido para invitaciones, cronograma y wishlist. No admite DELETE global, delegación, roles o permisos extras. Las demás cuentas del organizador no pueden borrar filas; otros perfiles tienen excepciones explícitas para intentos OIDC y retirada de publicaciones. Los contratos no limitan filas ni sustituyen autorización de aplicación.
 
 ## 2026-12-16 — permisos del materializador Remember
 

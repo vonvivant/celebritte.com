@@ -1,5 +1,10 @@
 # Seguridad
 
+## 2026-12-16 — actualización de integración
+
+Las factories compuestas requieren prueba de servidor/esquema común y principales distintos; los montajes HTTP restringidos de publicación y billing no admiten fallback. Las cuentas limitadas por columnas no constituyen aislamiento por fila; no usar credenciales de fixture en despliegue real.
+
+
 ## 2026-12-16 — separación administrativa
 
 Elevación es el único perfil administrativo con acceso al hash de contraseña y semilla MFA cifrada. Los otros tres roles no pueden emitir sesiones admin ni mutar principales; moderación sólo retira punteros publicados. OIDC no puede insertar password ni opt-in. No equivale a RLS.

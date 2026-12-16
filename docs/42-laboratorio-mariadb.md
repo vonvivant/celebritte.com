@@ -1,20 +1,27 @@
 # 42 — Laboratorio desechable de MariaDB
 
+## Evidencia consolidada de laboratorio — 2026-12-16
+
+CI 49870863798 / 153680391989 sobre 0caaafc: 9/9 laboratorios MariaDB, 2499 aserciones cuantificadas (1537 funcionales, 757 restauración, 205 cuarentena), 346 del auditor sintético de grants y Studio smoke PASS. Se cuentan sólo líneas de evidencia con contador explícito. Regresión integral 49868034604 / 153670436853 sobre 02c9b1e: 125 PHP, 43 Studio, 43 QA, cero fallos. La integral de la revisión 0caaafc aún no está confirmada al registrar esta evidencia. La revisión posterior c7f406d incorpora dos entradas restringidas sin fallback, con 16 nuevos checks HTTP (CI 49871460176 pendiente al registrar).
+
+OIDC (36 SQL), admin (70), owner (51), fecha/calendario y correo/consentimiento (87), billing y prueba de servidor (69), organizador combinado (43): 356 aserciones en seis ejercicios nuevos o ampliados, sin sumar reejecuciones. 600 blobs y 93 Markdown en c7f406d. Los contratos exactos por columnas no son RLS; las rutas públicas siguen bloqueadas.
+
+
 ## 2026-12-16 — opciones restringidas de publicación
 
-El guest lab añade borradores 018/024/027 verificados y un ejercicio opcional con catorce cuentas independientes, montaje, calendario público/privado, consentimiento, replay, supresión y correo sintético. CI pendiente de esta revisión. OIDC/admin/owner confirmados en 49868715570.
+El guest lab añade borradores 018/024/027 verificados y un ejercicio opcional con catorce cuentas independientes, montaje, calendario público/privado, consentimiento, replay, supresión y correo sintético. CI 49869337341 confirma 87 aserciones; OIDC/admin/owner confirmados en 49868715570.
 
 ## 2026-12-16 — separación del propietario
 
-Nuevo owner-restricted-db-lab.php usa fixture publicado, revisiones canónicas, CAS, cambio de visibilidad, grant, revocación, retirada y retorno al puntero público original; comprueba montaje HTTP sin fallback y denegaciones SQL. Evidencia pendiente.
+Nuevo owner-restricted-db-lab.php usa fixture publicado, revisiones canónicas, CAS, cambio de visibilidad, grant, revocación, retirada y retorno al puntero público original; comprueba montaje HTTP sin fallback y denegaciones SQL. 51 aserciones confirmadas en 49868715570.
 
 ## 2026-12-16 — separación administrativa
 
-Nuevo admin-restricted-db-lab.php después del lector público en publication-admin: elevación, replay TOTP, precios CAS, ofertas, moderación, revocación y denegaciones; sin llamadas de proveedor. Evidencia pendiente.
+Nuevo admin-restricted-db-lab.php después del lector público en publication-admin: elevación, replay TOTP, precios CAS, ofertas, moderación, revocación y denegaciones; sin llamadas de proveedor. 70 aserciones confirmadas en 49868314877.
 
 ## 2026-12-16 — separación de OIDC
 
-`oidc-restricted-db-lab.php` verifica las tres cuentas en esquema desechable: cifrado y consumo, replay, expiración, alta/login/link y revocación, rechazo de permisos cruzados. No consulta proveedor; evidencia pendiente de CI.
+`oidc-restricted-db-lab.php` verifica las tres cuentas en esquema desechable: cifrado y consumo, replay, expiración, alta/login/link y revocación, rechazo de permisos cruzados. No consulta proveedor; 36 aserciones confirmadas en 49868034604.
 
 ## 2026-12-16 — evidencia y dependencias actuales
 

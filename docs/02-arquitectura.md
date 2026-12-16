@@ -1,5 +1,10 @@
 # 02 — Arquitectura y datos
 
+## 2026-12-16 — actualización de integración
+
+Montaje privado: usar `PublicationLabEntry::dispatchRestricted` y `BillingLabEntry::dispatchRestricted` con factories por superficie; una capacidad ausente no puede usar el montaje amplio de fixtures. `PdoSchemaSecurity::columnRoles` valida principales y conexiones distintos, mismo servidor MariaDB y esquema antes del montaje compuesto. Mantener `public/index.php` cerrado hasta gates; no confundir separación de grants con RLS.
+
+
 ## 2026-12-16 — separación del organizador
 
 La frontera del organizador se divide en lector de snapshots, escritor RSVP/outbox, editor de contenido y gestión de eventos; cada conexión tiene contrato exacto de permisos. Las conexiones del barrido Remember se separan en materializador, cola y cursor. La separación de credenciales no reemplaza los predicados de tenancy ni los locks de aplicación.

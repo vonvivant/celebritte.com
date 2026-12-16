@@ -1,24 +1,35 @@
 # 70 — Estado vigente de Celebritte y gates de lanzamiento
 
+## 2026-12-16 — consolidación de capacidades restringidas
+
+CI 49870863798 / 153680391989 sobre 0caaafc: 9/9 laboratorios MariaDB, 2499 aserciones cuantificadas (1537 funcionales, 757 restauración, 205 cuarentena), 346 del auditor sintético de grants y Studio smoke PASS. Se cuentan sólo líneas de evidencia con contador explícito. Regresión integral 49868034604 / 153670436853 sobre 02c9b1e: 125 PHP, 43 Studio, 43 QA, cero fallos. La integral de la revisión 0caaafc aún no está confirmada al registrar esta evidencia. La revisión posterior c7f406d incorpora dos entradas restringidas sin fallback, con 16 nuevos checks HTTP (CI 49871460176 pendiente al registrar).
+
+OIDC (36 SQL), admin (70), owner (51), fecha/calendario y correo/consentimiento (87), billing y prueba de servidor (69), organizador combinado (43): 356 aserciones en seis ejercicios nuevos o ampliados, sin sumar reejecuciones. 600 blobs y 93 Markdown en c7f406d. Los contratos exactos por columnas no son RLS; las rutas públicas siguen bloqueadas.
+
+Persisten 61 DT (60 P0, 1 P1): separación final login y montaje privado obligatorio de todos los servicios, autorización por fila, alta OIDC no autoritativa/unlink, validación TLS/FPM y carga, recuperación comercial DB/media/config y reconciliación, credenciales reales OIDC/SMTP/MP, hosting, calidad comercial de 50 diseños, ES/EN/PT, CMS/SEO y F7/F8. No cerrar registros por aprobación parcial ni promover borradores SQL. Producción NO-GO.
+
+Los apartados anteriores por revisión conservan su valor histórico; el estado operativo es este bloque.
+
+
 ## 2026-12-16 — opciones restringidas de publicación
 
-CI 49868715570: OIDC 36, admin 70 y owner 51 aserciones restringidas, 282 de auditor, nueve labs y smoke PASS. Opciones timing y mail separadas; aceptación de nueva revisión pendiente. NO-GO.
+CI 49868715570: OIDC 36, admin 70 y owner 51 aserciones restringidas, 282 de auditor, nueve labs y smoke PASS. Opciones timing y mail separadas; Aceptación SQL de opciones confirmada posteriormente en 49869337341. NO-GO.
 
 ## 2026-12-16 — separación del propietario
 
-OIDC 02c9b1e: 36 aserciones restringidas y 247 checks de grants, 9/9 SQL y smoke PASS en 49868034604. Montajes admin y owner publicados, evidencia de nuevas revisiones pendiente. NO-GO.
+OIDC 02c9b1e: 36 aserciones restringidas y 247 checks de grants, 9/9 SQL y smoke PASS en 49868034604. Montajes admin y owner confirmados posteriormente en 49868314877 y 49868715570. NO-GO.
 
 ## 2026-12-16 — separación administrativa
 
-Separación administrativa de cuatro cuentas y endurecimiento de alta OIDC publicados; pendiente CI de estas revisiones. Última integral confirmada a19b953. NO-GO.
+Separación administrativa de cuatro cuentas y endurecimiento de alta OIDC confirmados en 49868314877. Última integral confirmada a19b953. NO-GO.
 
 ## 2026-12-16 — separación de OIDC
 
-CI 49838529270 integral PASS 125/43/43, más SQL y smoke ya registrados. OIDC restringido implementado con tres cuentas; aceptación SQL pendiente. NO-GO, 61 DT.
+CI 49838529270 integral PASS 125/43/43, más SQL y smoke ya registrados. OIDC restringido implementado con tres cuentas; aceptación SQL confirmada en 49868034604. NO-GO, 61 DT.
 
 ## 2026-12-16 — evidencia y dependencias actuales
 
-CI 49838529270/153565458818 confirma 9/9 laboratorios MariaDB, 2126 aserciones SQL cuantificadas (1194 funcionales, 728 restore, 204 cuarentena) y 232 comprobaciones sintéticas de grants; smoke 153565457507 PASS. Los nuevos ejercicios suman 37 materialización, 45 entrega/cursor, 66 organizador y 65 invitados (213), más 4 del preflight del borrador 025. Integral anterior 49835816096/153555816623 PASS: 125 PHP, 43 Studio, 43 QA. La integral de a19b953 permanece pendiente al registrar esta evidencia; no extrapolar. El árbol a19b953 tiene 594 blobs y 93 Markdown; se inventariaron los árboles de diez ramas, sin auditoría semántica exhaustiva. 61 DT abiertas. Prioridades y límites en [09](09-ruta-de-vuelo.md) y [12](12-deuda-tecnica.md). 50 diseños piloto, 150 variantes, 0 aprobaciones comerciales. NO-GO.
+CI 49838529270/153565458818 confirma 9/9 laboratorios MariaDB, 2126 aserciones SQL cuantificadas (1194 funcionales, 728 restore, 204 cuarentena) y 232 comprobaciones sintéticas de grants; smoke 153565457507 PASS. Los nuevos ejercicios suman 37 materialización, 45 entrega/cursor, 66 organizador y 65 invitados (213), más 4 del preflight del borrador 025. Integral anterior 49835816096/153555816623 PASS: 125 PHP, 43 Studio, 43 QA. La integral de a19b953 fue confirmada posteriormente (125/43/43). El árbol a19b953 tiene 594 blobs y 93 Markdown; se inventariaron los árboles de diez ramas, sin auditoría semántica exhaustiva. 61 DT abiertas. Prioridades y límites en [09](09-ruta-de-vuelo.md) y [12](12-deuda-tecnica.md). 50 diseños piloto, 150 variantes, 0 aprobaciones comerciales. NO-GO.
 
 ## 2026-12-16 — separación del organizador
 
