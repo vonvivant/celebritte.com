@@ -63,6 +63,7 @@ for suite in \
   tests/registration.php \
   tests/email_verification.php \
   tests/identity_mail_vault.php \
+  tests/identity_mail_config.php \
   tests/password_session.php \
   tests/password_reset.php \
   tests/sharing.php \

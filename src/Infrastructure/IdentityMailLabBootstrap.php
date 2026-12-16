@@ -3,13 +3,21 @@ declare(strict_types=1);
 namespace Celebritte\Infrastructure;
 
 use Celebritte\Identity\{IdentityMailVault,PdoIdentityMailSignup,PdoIdentityMailRequests,PdoIdentityMailWorker,Registration,EmailVerification,PdoEmailVerificationStore,PasswordReset,PdoPasswordResetStore};
-use Celebritte\Security\{SessionTransport,AuthThrottle,RateLimitStore};
+use Celebritte\Security\{SessionTransport,AuthThrottle,RateLimitStore,FileRateLimitStore};
 use Celebritte\Http\IdentityMailLabRouter;
 use Celebritte\Event\OrganizerMailTransport;
 
 /** Trusted composition for disposable lab only. Never mounted by public/index.php. */
 final class IdentityMailLabBootstrap
 {
+    /** Private configuration only; no shared credential or automatic public mount. */
+    public static function fromConfig(DatabaseConfig $signup,DatabaseConfig $requests,DatabaseConfig $verify,DatabaseConfig $reset,IdentityConfig $identity,IdentityMailKeyConfig $key):IdentityMailLabRouter
+    {
+        $key->assertSeparate($identity);
+        foreach([$requests,$verify,$reset] as $config)if($config->host!==$signup->host||$config->port!==$signup->port||$config->database!==$signup->database)throw new \RuntimeException('Independent identity mail connections must share one target');
+        if(!preg_match('/\Acelebritte_lab_[a-f0-9]{16}\z/D',$signup->database))throw new \RuntimeException('Disposable identity mail target required');
+        return self::assembleRestricted($signup->connect(),$requests->connect(),$verify->connect(),$reset->connect(),$key->vault(),new SessionTransport($identity->csrfKey()),new AuthThrottle(new FileRateLimitStore($identity->quotaDirectory()),$identity->quotaKey()));
+    }
     public static function assembleRestricted(\PDO $signup,\PDO $requests,\PDO $verify,\PDO $reset,IdentityMailVault $vault,SessionTransport $transport,AuthThrottle $quota):IdentityMailLabRouter
     {
         require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
