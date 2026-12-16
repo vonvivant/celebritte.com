@@ -1,5 +1,9 @@
 # 24 — Rate limiting de identidad
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+El router de correo valida método, origen, formato, cookie y CSRF antes de cuota; verifica cuota antes del hash/operación de DB. Reenvío por email/purpose además conserva un cooldown SQL de 60 s bajo lock de cuenta. Worker limita reclamaciones por minuto y cuarto de hora, incluso antes de reservar leases; CLI exige FileRateLimitStore. Faltan calibración Hostinger, proxy real, carga y prueba de tiempos uniformes. Ver [91](91-entrega-identidad.md).
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 

@@ -1,5 +1,9 @@
 # 09 — Ruta de vuelo
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+Orden restante: (1) validar activación nueva y regresión completa; terminar alta OIDC no autoritativa con prueba local, recuperación de federados y montaje privado unificado sin fallback; (2) autorización/aislamiento por fila, concurrencia, retención y seguridad media; (3) preflight de hosting, TLS/FPM/cron y restore comercial; (4) aceptación OIDC/SMTP/MP autorizada. En paralelo: UI/editor ES/EN/PT, CMS y SEO, 50 diseños con gate artístico, licencias y edición completa, F7/F8. Un PASS de laboratorio no cierra una fase. Ver [91](91-entrega-identidad.md).
+
 ## 2026-12-16 — evidencia y dependencias actuales
 
 Dependencias actualizadas: roles owner/admin/OIDC, opciones de fecha/correo, billing y combinación completa del organizador confirmados en laboratorio 49870863798. (1) Cerrar capacidades restantes de identidad y montaje privado obligatorio, validar la entrada sin fallback c7f406d; (2) aislamiento por filas, HTTP TLS/FPM y carga; (3) recuperación comercial y conciliación de efectos; (4) proveedores/hosting autorizados. En paralelo, editor/media, 50 bases premium, ES/EN/PT, CMS/SEO y restantes F7/F8. No confundir módulos aislados con fases terminadas.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+- Desvinculación OIDC con contraseña, sesión reciente y revocación global; re-vinculación repetida revoca sesiones persistidas.
+- Borrador 029: outbox de verificación/reset cifrado con AEAD, emisión transaccional, reenvío con cooldown de 60 s, cuotas, leases y manejo de resultados ambiguos. Formularios ES/EN/PT y worker de laboratorio con allowlist.
+- Alta sin credencial elegida por el iniciador: el titular del buzón fija la contraseña al consumir el token; cuenta SQL específica y reserva de `identity-mail-lab`. Restauración de laboratorio invalida tokens y borra sobres pendientes. Ver [91](docs/91-entrega-identidad.md).
+
 ## 2026-12-16 — re-vinculación idempotente
 
 La vinculación repetida del mismo issuer/subject al mismo usuario conserva la identidad, pero ahora revoca todas las sesiones tal como la vinculación nueva. Revalida sesión y vencimiento de prueba antes de confirmar; en caso de vencimiento, rollback. Se agregan tres fences simulados y comprobación SQL de dos sesiones. No modifica usuarios ajenos. Pendiente CI de esta revisión.

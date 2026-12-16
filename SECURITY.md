@@ -1,5 +1,9 @@
 # Seguridad
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+El nuevo montaje privado no expone el código en URL/respuesta ni registra secretos. La activación fija contraseña y verificación en una transacción vinculada a digest de dirección de la cola; la cuenta de alta no puede escribir password_hash. Los perfiles de solicitud, activación, reset y worker son distintos; permisos por columna no equivalen a RLS. El worker verifica TTL/estado/destinatario antes de SMTP, limpia el sobre al terminar y no reenvía automáticamente un resultado incierto. El intervalo entre última comprobación y transporte no es atómico con el proveedor; un código revocado no recupera vigencia. Sin cambio de email habilitado, ni validación de SMTP/TLS real ni antienumeración temporal certificada. Ver [91](docs/91-entrega-identidad.md).
+
 ## 2026-12-16 — actualización de integración
 
 Las factories compuestas requieren prueba de servidor/esquema común y principales distintos; los montajes HTTP restringidos de publicación y billing no admiten fallback. Las cuentas limitadas por columnas no constituyen aislamiento por fila; no usar credenciales de fixture en despliegue real.

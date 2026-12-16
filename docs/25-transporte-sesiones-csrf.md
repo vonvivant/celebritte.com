@@ -1,5 +1,9 @@
 # 25 — Transporte de sesiones y CSRF
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+Los cinco formularios de identidad por correo usan binding preauth y acciones register, verify_issue, verify_consume, reset_request y reset_consume. GET no muta; POST exige origen canónico, forma exacta y token ligado a acción/cookie. Cookie de sesión/admin presente se rechaza; no hay login automático. No se transporta código en query string, redirects o respuestas. Unlink OIDC tiene propósito independiente y sesión reciente. Ver [91](91-entrega-identidad.md).
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 

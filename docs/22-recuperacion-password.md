@@ -1,5 +1,9 @@
 # 22 — Recuperación de contraseñas y revocación global
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+La solicitud de recuperación en laboratorio encola RESET_PASSWORD de 30 minutos sólo para usuario activo, verificado y con password local. La respuesta no confirma existencia; el POST de consumo sigue usando PdoPasswordResetStore y revoca todas las sesiones de la cuenta. No recupera federados sin password. El worker valida el digest de correo antes de entregar; el consumo histórico no implementa cambio de correo, que sigue bloqueado. Ver [91](91-entrega-identidad.md).
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 

@@ -1,5 +1,9 @@
 # 16 — Identidad y tenancy: primer incremento
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+El alta por correo montada en laboratorio se separa del adaptador interno Registration: solicita dirección y slug, crea cuenta sin contraseña y encola prueba. La confirmación POST exige código y contraseña nueva, verifica digest del buzón y fija credencial junto a email_verified_at. No concede sesión. El alta por OIDC no autoritativo todavía requiere un flujo específico; no se enlaza por mera coincidencia de correo. Contrato [91](91-entrega-identidad.md).
+
 ## 2026-12-16 — re-vinculación idempotente
 
 La vinculación repetida del mismo issuer/subject al mismo usuario conserva la identidad, pero ahora revoca todas las sesiones tal como la vinculación nueva. Revalida sesión y vencimiento de prueba antes de confirmar; en caso de vencimiento, rollback. Se agregan tres fences simulados y comprobación SQL de dos sesiones. No modifica usuarios ajenos. Pendiente CI de esta revisión.

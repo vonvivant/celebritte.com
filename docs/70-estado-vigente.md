@@ -1,5 +1,9 @@
 # 70 — Estado vigente de Celebritte y gates de lanzamiento
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+CI 49872027133 (4f785ec): integral 125 PHP / 43 Studio / 43 QA y SQL/smoke PASS. CI 49890183502 (add2f89), job 153748773286: 9/9 SQL, 1644 aserciones funcionales con contador, 759 restore, 207 cuarentena (2610 total), 5 del borrador 029 por separado y 373 comprobaciones sintéticas de grants. OIDC 57 y correo 73 están incluidos en funcionales. Smoke PASS. Revisión ff53b67 añade activación sin contraseña previa, reserva de ruta y pruebas focalizadas; run 49891101052 pendiente al registrar. No inferir integral de commits nuevos. Inventariadas 10 ramas sin truncamiento; add2f89 contiene 613 blobs y 93 Markdown. 61 DT abiertas; 50 pilotos, 150 variantes, 0 aprobaciones comerciales. NO-GO. Ver [91](91-entrega-identidad.md).
+
 ## 2026-12-16 — desvinculación federada
 
 CI 49872027133 de 4f785ec aprobó 125 PHP, 43 Studio, 43 QA, 9 laboratorios SQL, 68 aserciones de identidad restringida y 352 del auditor. Se añade desvinculación opcional de todas las identidades del issuer elegido, con contraseña local vigente, sesión reciente, CSRF específico, cuota y revocación de sesiones en transacción. Cuenta `oidc_unlink` separada, sin lectura de subject ni inserción de identidades. No habilita alta no autoritativa ni recuperación de cuentas sin contraseña. Pendiente CI de esta revisión; NO-GO.

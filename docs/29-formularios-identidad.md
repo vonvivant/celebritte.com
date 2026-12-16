@@ -1,5 +1,9 @@
 # 29 — Formularios seguros de identidad
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+Nuevas páginas privadas SSR ES/EN/PT bajo `/identity-mail-lab/`: register (email/slug), verify-request (email), verify (código/contraseña nueva), reset-request (email), reset (código/contraseña nueva). Sin JS ni terceros, no-store/noindex/no-referrer, respuestas uniformes para casos de negocio; errores de transporte diferenciados. No montadas en public/index.php. El selector de contraseña se movió a verificación para no conservar una credencial plantada durante el alta. Ver [91](91-entrega-identidad.md).
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 

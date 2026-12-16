@@ -1,5 +1,9 @@
 # Celebritte — invitaciones y experiencias
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+El laboratorio de identidad integra alta sin contraseña inicial, confirmación de buzón con elección de contraseña, reenvío y recuperación mediante outbox cifrado. Worker CLI desactivado por defecto y limitado a destinatarios explícitos. Contratos y procedimiento en [91](docs/91-entrega-identidad.md). CI 49890183502 (add2f89): 9/9 SQL y smoke; 73 aserciones de entrega y 57 OIDC. La revisión ff53b67 añade activación atómica y reserva de ruta; pendiente su aceptación. No hay SMTP real ni habilitación pública.
+
 ## 2026-12-16 — desvinculación federada
 
 CI 49872027133 de 4f785ec aprobó 125 PHP, 43 Studio, 43 QA, 9 laboratorios SQL, 68 aserciones de identidad restringida y 352 del auditor. Se añade desvinculación opcional de todas las identidades del issuer elegido, con contraseña local vigente, sesión reciente, CSRF específico, cuota y revocación de sesiones en transacción. Cuenta `oidc_unlink` separada, sin lectura de subject ni inserción de identidades. No habilita alta no autoritativa ni recuperación de cuentas sin contraseña. Pendiente CI de esta revisión; NO-GO.

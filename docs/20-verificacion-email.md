@@ -1,5 +1,9 @@
 # 20 — Verificación de correo electrónico
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+El flujo de correo de laboratorio consume la prueba mediante `PdoIdentityMailActivation`: la contraseña elegida por el titular y la marca de verificación se escriben conjuntamente bajo lock de cuenta, sólo con token VERIFY_EMAIL no revocado, no consumido y vigente asociado al digest de la dirección de outbox. Reenvío rota tras 60 s, código 24 h. Sin sesión automática. El verificador histórico sin contraseña se conserva para fixtures, no es el montaje de esta ruta. Pendientes concurrencia de alta abandonada, cambio de email y entrega real. Ver [91](91-entrega-identidad.md).
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 

@@ -1,5 +1,9 @@
 # 19 — Registro interno y autorización inicial de borradores
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+La ruta de laboratorio `/identity-mail-lab/register` solicita email y slug, no contraseña. `PdoIdentityMailSignup` inserta cuatro filas de identidad/tenancy, token y outbox en una sola transacción, sin permiso INSERT de password_hash. Una colisión confirmada por rollback recibe respuesta uniforme; commit incierto no se reintenta. El titular fija contraseña con el código en `/identity-mail-lab/verify`. Registro interno histórico sigue disponible para fixtures, no como fallback HTTP. Reserva nueva de slug y recuperación/expiración de altas abandonadas aún por completar. Ver [91](91-entrega-identidad.md).
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 

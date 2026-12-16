@@ -1,5 +1,9 @@
 # 37 — Frontera privada de despacho
 
+## 2026-12-16 — entrega de identidad y activación segura
+
+`IdentityMailLabEntry` valida enablement, host/HTTPS directo, método, origen, cabeceras de forwarding, ruta y entrada antes de invocar factory. Rechaza rutas con query y operaciones deshabilitadas; `IdentityMailEmitter` valida contexto y longitud/headers. Esta entrada sigue fuera de public/index.php, sin aprobación FPM/TLS/proxy. Ver [91](91-entrega-identidad.md).
+
 > **Estado transversal vigente:** [inventario, evidencia y gates de lanzamiento](70-estado-vigente.md). PHP 8.5.x de 64 bits es obligatorio. Los estados por versión de este documento son históricos; sus contratos funcionales siguen vigentes salvo decisión posterior documentada.
 
 
