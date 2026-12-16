@@ -281,6 +281,93 @@ run_lab() {
       ;;
     guest)
       bash scripts/php-strict.sh scripts/guest-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?
+      if (( code == 0 )); then
+        local guest_role
+        for guest_role in guest_session guest_reader guest_rsvp guest_inbox guest_details; do
+          login=guest_$(hex 6) || return 1
+          login_secret=$(hex 32) || return 1
+          if ! {
+            printf "CREATE USER '%s'@'127.0.0.1' IDENTIFIED BY '%s';\n" "$login" "$login_secret"
+            case "$guest_role" in
+              guest_session)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle,visibility,index_opt_in,policy_version) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,revision_id) ON \x60%s\x60.event_publications TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id) ON \x60%s\x60.event_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,order_id,granted_at,expires_at,revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,merchant,environment,state,total_minor,owner_user_id) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,merchant,environment,observed_status,refunded_minor) ON \x60%s\x60.billing_payment_bindings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,workspace_id,event_id,owner_user_id) ON \x60%s\x60.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,scope,policy_version,expires_at,session_expires_at,session_digest,redeemed_at,revoked_at,id,token_digest), UPDATE (redeemed_at,session_digest,session_expires_at,revoked_at) ON \x60%s\x60.event_guest_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              guest_reader)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle,visibility,index_opt_in,policy_version) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,revision_id) ON \x60%s\x60.event_publications TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,schema_version,payload_json,payload_hash) ON \x60%s\x60.event_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,order_id,granted_at,expires_at,revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,merchant,environment,state,total_minor,owner_user_id) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,merchant,environment,observed_status,refunded_minor) ON \x60%s\x60.billing_payment_bindings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,workspace_id,event_id,owner_user_id) ON \x60%s\x60.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,scope,policy_version,expires_at,session_expires_at,session_digest,redeemed_at,revoked_at) ON \x60%s\x60.event_guest_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              guest_rsvp)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle,visibility,index_opt_in,policy_version) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at,locale) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,revision_id) ON \x60%s\x60.event_publications TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id) ON \x60%s\x60.event_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,order_id,granted_at,expires_at,revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,merchant,environment,state,total_minor,owner_user_id) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,merchant,environment,observed_status,refunded_minor) ON \x60%s\x60.billing_payment_bindings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,workspace_id,event_id,owner_user_id) ON \x60%s\x60.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,scope,policy_version,expires_at,session_expires_at,session_digest,redeemed_at,revoked_at,invitation_id) ON \x60%s\x60.event_guest_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,capacity,confirmed,status,version), UPDATE (status,confirmed,version) ON \x60%s\x60.organizer_invitations TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT INSERT (dedupe_key,workspace_id,event_id,occurrence_id,recipient_id,kind,locale,state,available_at,created_at) ON \x60%s\x60.organizer_outbox TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              guest_inbox)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle,visibility,index_opt_in,policy_version) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at,locale) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,revision_id) ON \x60%s\x60.event_publications TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id) ON \x60%s\x60.event_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,order_id,granted_at,expires_at,revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,merchant,environment,state,total_minor,owner_user_id) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,merchant,environment,observed_status,refunded_minor) ON \x60%s\x60.billing_payment_bindings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,workspace_id,event_id,owner_user_id) ON \x60%s\x60.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,scope,policy_version,expires_at,session_expires_at,session_digest,redeemed_at,revoked_at,id) ON \x60%s\x60.event_guest_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,share_wishes) ON \x60%s\x60.organizer_settings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,kind,body,moderation,archived,created_at), INSERT (workspace_id,event_id,id,kind,body,moderation,is_read,archived,created_at,version) ON \x60%s\x60.organizer_inbox TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,grant_id,request_id,payload_hash), INSERT (workspace_id,event_id,grant_id,request_id,message_id,payload_hash) ON \x60%s\x60.guest_inbox_receipts TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT INSERT (dedupe_key,workspace_id,event_id,occurrence_id,recipient_id,kind,locale,state,available_at,created_at) ON \x60%s\x60.organizer_outbox TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              guest_details)
+                printf "GRANT SELECT (workspace_id,id,owner_user_id,lifecycle,visibility,index_opt_in,policy_version) ON \x60%s\x60.events TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,state,email_verified_at) ON \x60%s\x60.users TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,user_id,role,state) ON \x60%s\x60.memberships TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,revision_id) ON \x60%s\x60.event_publications TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id) ON \x60%s\x60.event_revisions TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,order_id,granted_at,expires_at,revoked_at) ON \x60%s\x60.billing_entitlements TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (id,workspace_id,event_id,merchant,environment,state,total_minor,owner_user_id) ON \x60%s\x60.billing_orders TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,merchant,environment,observed_status,refunded_minor) ON \x60%s\x60.billing_payment_bindings TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (order_id,workspace_id,event_id,owner_user_id) ON \x60%s\x60.billing_free_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,scope,policy_version,expires_at,session_expires_at,session_digest,redeemed_at,revoked_at) ON \x60%s\x60.event_guest_grants TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,title,starts_at,ends_at,visibility) ON \x60%s\x60.organizer_schedule TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                printf "GRANT SELECT (workspace_id,event_id,id,title,description,quantity,priority,status,visibility,link) ON \x60%s\x60.organizer_wishlist TO '%s'@'127.0.0.1';\n" "$db" "$login"
+                ;;
+              *) return 1;;
+            esac
+          } | sql >/dev/null 2>&1; then
+            echo 'Synthetic guest role provisioning failed' >&2; return 1
+          fi
+          make_config "$work/$guest_role.json" "$db" "$login" "$login_secret" || return 1
+        done
+        (umask 077; python3 scripts/studio-manifest.py --projects > "$work/guest-projects.json") || return $?
+        bash scripts/php-strict.sh scripts/guest-restricted-db-lab.php --disposable "$work/$kind.json" "$work/guest_session.json" "$work/guest_reader.json" "$work/guest_rsvp.json" "$work/guest_inbox.json" "$work/guest_details.json" "$root/public" < "$work/guest-projects.json" || code=$?
+        rm -f -- "$work/guest-projects.json"
+      fi
       ;;
     billing)
       bash scripts/php-strict.sh scripts/billing-db-lab.php --disposable "$work/$kind.json" "$root/public" || code=$?

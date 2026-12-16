@@ -318,3 +318,7 @@ Copia restaurada desechable se comprueba antes de mutar, luego se revocan sesion
 ## Grants y autorización federada — 2026-12-15
 
 CI 49600333800 valida grants por columna con cuentas reales y rechazos amplios/cruzados. Receptor webhook sin UPDATE; separar reconciliación. CLI audita antes de claim; validación/cuota antes de conexión de webhook dedicado. OIDC autocommit y hash tras Argon2id, prueba ID-token final y rollback si vence. No RLS; el fence de recuperación no bloquea globalmente workers ni resuelve efectos externos. Hosting NO-GO.
+
+### Avance de seguridad — 2026-12-16
+
+El montaje separado de invitados audita cinco roles SQL: sesión, lector, RSVP, buzón y detalles. No inicializa credenciales del propietario ni recurre al montaje compartido si falla. La separación por columnas no sustituye el aislamiento por filas.

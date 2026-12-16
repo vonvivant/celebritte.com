@@ -38,6 +38,20 @@ final class PublicationLabBootstrap
     {
         return new PublicEventRouter(new DeferredPublicEventBackend(\Closure::fromCallable($connect),$validator,$merchant),$quota,$exporter);
     }
+    /** Restricted guest-only mounting; no owner factory and no optional mail-consent or timing privilege. */
+    public static function assembleGuestRestricted(\PDO $session,\PDO $reader,\PDO $rsvp,\PDO $inbox,\PDO $details,StudioProjectValidator $validator,SessionTransport $transport,GuestThrottle $quota,string $merchant,?PrivateArtworkExporter $exporter=null):GuestEventRouter
+    {
+        require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
+        $connections=['guest_session'=>$session,'guest_reader'=>$reader,'guest_rsvp'=>$rsvp,'guest_inbox'=>$inbox,'guest_details'=>$details];
+        $database=$session->query('SELECT DATABASE()')->fetchColumn();
+        if(!is_string($database))throw new \RuntimeException('Guest database unavailable');
+        foreach($connections as $role=>$pdo){
+            if($pdo->query('SELECT DATABASE()')->fetchColumn()!==$database)throw new \RuntimeException('Guest database mismatch');
+            PdoSchemaSecurity::columnRole($pdo,$role);
+        }
+        return new GuestEventRouter(new PdoGuestEventBackend(new PdoGuestAccess($session,$merchant,'sandbox'),new PdoPublishedEventReader($reader,$validator,$merchant,'sandbox',false)),$quota,new PdoGuestRsvp($rsvp,$merchant,'sandbox'),$transport,new PdoGuestInbox($inbox,$merchant,'sandbox'),new PdoGuestDetails($details,$merchant,'sandbox'),$exporter);
+    }
+    /** Shared-credential synthetic fixture; not a production mounting boundary. */
     public static function assemble(\PDO $pdo,StudioProjectValidator $validator,SessionTransport $transport,GuestThrottle $guestQuota,OrganizerThrottle $ownerQuota,string $merchant,?ArtworkExporter $exporter=null,?PrivateArtworkExporter $privateExporter=null,?OrganizerMailTransport $invitationMail=null,bool $publishedTiming=false,bool $recipientConsent=false): PublicationLabRoutes
     {
         $access=new PdoGuestAccess($pdo,$merchant,'sandbox');

@@ -703,3 +703,7 @@ Config privada sandbox disjunta, claves cifrado/cuota distintas de identidad, pe
 ### Consolidación final de la intervención
 
 OIDC tiene implementación de laboratorio de transporte/configuración, alta Google autoritativa, login de identidades vinculadas y link con password y sesión reciente. Pendientes alta no autoritativa con prueba local, unlink/recuperación segura, flujos HTTP integrales y proveedores reales. Moderación y revocación gratuita disponibles en laboratorio, no certificadas SQL. 194 checks PHP finales (85+66+43; 37 regresiones previas) y 26 V8. No se contabilizan reejecuciones intermedias. Ningún DT cerrado; 016/017 no aplicados; producción bloqueada.
+
+### Avance de seguridad — 2026-12-16
+
+16/12/2026: MariaDB y Studio smoke aprobados en 615616f (run 49837568763): Remember 37+45, organizador restringido 66 y auditor 207. Se añade montaje restringido de invitados; CI de la nueva revisión pendiente. Consentimiento de correo, calendario principal publicado, propietario, administración y OIDC aún requieren sus propios montajes restringidos. Producción NO-GO.

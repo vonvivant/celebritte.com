@@ -957,3 +957,7 @@ DT-008: nueve restores reales aislados, cifrado y cotejo exacto, 728 controles p
 ## Avance — cuentas y workers, 2026-12-15
 
 DT-003/026/031/033/039: alta/verify/reset grants exactos 55 SQL, revocación propia; entrega/ciclo público pendientes. DT-007/020: webhook/reconciliación separadas, 56 SQL, sin proveedor. DT-011/058: avisos/baja restringidos 54 SQL; Remember, SMTP real y cron abiertos. DT-019: 88 admin/OIDC SQL y 11 PDO guionado, vigencia final; proveedores/linking completo pendientes. DT-004/006/027/029: ocho perfiles de columnas auditados; otros servicios y RLS pendientes. DT-017: integral 4081b9a 124/43/43 PASS; 49600333800 integral pendiente. DT-008: 9/9 restore/cuarentena reejecutados, no recuperación comercial. 61 abiertos (60 P0/1 P1).
+
+### Avance de seguridad — 2026-12-16
+
+Avance 16/12/2026: roles de Remember y organizador comprobados en MariaDB; montaje separado de invitados implementado, pendiente su CI. No se cierra ningún DT por el mero contrato de columnas: faltan variantes opcionales, integración de despliegue, aislamiento por filas y los demás criterios originales.

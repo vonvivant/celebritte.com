@@ -661,3 +661,7 @@ Declaraciones aisladas billing-runtime, configuración privada con permisos 0700
 ### Identidad federada y moderación (estado de laboratorio)
 
 OIDC Google/Microsoft: configuración privada, state/browser de un uso, PKCE, nonce, validación RS256 y vinculación explícita. Alta directa sólo para correo Google autoritativo; prueba local de email Microsoft/no autoritativo pendiente. Moderación administrativa y revocación gratuita integradas en rutas/panel privados. Migraciones 016/017 no aplicadas. Evidencia final aislada: 85 dominio admin, 66 HTTP admin (37 regresiones), 43 criptografía OIDC y 26 modelo V8. Sin QA SQL, proveedor ni PHP 8.5; NO-GO.
+
+### Avance de seguridad — 2026-12-16
+
+Laboratorio: invitado puede montarse con cinco credenciales limitadas (sesión, lector, RSVP, buzón, detalles), sin conexión de propietario. Las variantes opcionales y la aprobación integral siguen pendientes; producción cerrada.

@@ -396,3 +396,7 @@ PdoEventPublication revalida dueño/sesión y plazo de derecho tras mutar, antes
 ## Montaje público de sólo lectura — 2026-12-15
 
 PublicationLabEntry::dispatch acepta factory pública separada opcional. Con ella la ruta pública no inicializa writer ni cae a la conexión anterior en caso de fallo; assemblePublic difiere obtención de PDO y auditoría exacta de grants hasta que PublicEventRouter valida solicitud y pasa cuota. CI 49583844897: 37 lector SQL, 70 montaje (incluye rechazo de cuota antes de conexión y error sin fallback). La cuenta sólo soporta lectura pública sin timing, no invitados o escritura; no RLS. La cuarentena de copia restaurada retira punteros y opt-in para evitar reexposición histórica; no habilita la publicación comercial.
+
+### Avance de seguridad — 2026-12-16
+
+PublicationLabEntry acepta un guestFactory separado: sin fallback al propietario ante error. PublicationLabBootstrap::assembleGuestRestricted monta cinco PDO auditados, sin correo/consentimiento opcional ni fecha principal compartida en esta variante. Las rutas básicas conservan su autorización y proyección existentes.

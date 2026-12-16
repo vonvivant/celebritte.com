@@ -158,3 +158,7 @@ SchemaSecurity::publicationReaderGrants exige los grants directos SELECT por col
 ## Contratos exactos por servicio — 2026-12-15
 
 SchemaSecurity::columnGrants exige conjunto directo SELECT/INSERT/UPDATE por tabla/columna exacto, USAGE, principal local, rol activo nulo, representación reconocida. Perfiles public/signup/verify/reset/organizer_mail/organizer_mail_links/mp_webhook/mp_reconcile. PdoSchemaSecurity::columnRole audita sin exponer SHOW GRANTS. CI 49600333800: identidad 55, avisos 54, billing worker 56, lector 37 y 133 checks sintéticos. Reset cambia hash/revoca sesiones sin leer email o crear sesiones; webhook sin UPDATE; reconciliador sólo mutaciones de estado/derecho necesarias. No RLS ni restricción por propósito/merchant/entorno. CLI avisos/MP exige audit previo. No ejecutar grants de laboratorio contra hosting.
+
+### Avance de seguridad — 2026-12-16
+
+Se incorporan guest_session, guest_reader, guest_rsvp, guest_inbox y guest_details con contratos exactos. Solo sesión modifica el canje/revocación; RSVP modifica confirmaciones; buzón inserta mensajes y recibos. Los lectores no escriben. Ninguno accede a contraseñas ni sesiones de propietarios.

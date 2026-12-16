@@ -202,3 +202,7 @@ Cada uno de los nueve labs, después de un resultado exitoso, genera un dump ló
 ## Cuentas y workers — 2026-12-15
 
 Launcher amplía lifecycle con reset y auditor exacto (55 aserciones combinadas); organizer con dos cuentas worker/links y transporte sintético (54); billing con receptor/reconciliador separados, HTTP y GET sintéticos (56); admin/OIDC con vigencia/autocommit (88). Probe recepción confirma 1062, lectura bloqueada y rollback; diagnóstico numérico sólo ante fallo. CI 49600333800/152741564336 aprueba nueve labs/restores, 1909 SQL (977 funcionales, 728 restore, 204 cuarentena). No importa cuentas/grants al restore, no usa secretos de proveedor ni envía SMTP.
+
+### Avance de seguridad — 2026-12-16
+
+El nuevo laboratorio guest-restricted-db-lab.php se ejecuta tras guest-db-lab.php en el esquema descartable con cinco credenciales distintas y un proyecto Studio canónico. Comprueba canje, lectura, RSVP, idempotencia, agenda, revocación, montaje HTTP y denegaciones SQL. Resultado de esta revisión pendiente de CI.
