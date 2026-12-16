@@ -1,5 +1,9 @@
 # 41 — Auditoría de seguridad del esquema y grants de login/logout
 
+## 2026-12-16 — desvinculación federada
+
+CI 49872027133 de 4f785ec aprobó 125 PHP, 43 Studio, 43 QA, 9 laboratorios SQL, 68 aserciones de identidad restringida y 352 del auditor. Se añade desvinculación opcional de todas las identidades del issuer elegido, con contraseña local vigente, sesión reciente, CSRF específico, cuota y revocación de sesiones en transacción. Cuenta `oidc_unlink` separada, sin lectura de subject ni inserción de identidades. No habilita alta no autoritativa ni recuperación de cuentas sin contraseña. Pendiente CI de esta revisión; NO-GO.
+
 ## 2026-12-16 — login por columnas
 
 `identity_login` limita lectura de usuario a id, email, hash y elegibilidad; sólo permite insertar los campos de sesión y modificar revoked_at. IdentityBootstrap::production audita el contrato exacto antes de montar el router. El ejercicio lifecycle usa cuatro cuentas separadas y comprueba login/reset/logout y denegaciones cruzadas. El contrato histórico por tabla se conserva sólo en el primer fixture. Pendiente CI de esta revisión, no habilitar producción.

@@ -14,8 +14,8 @@ final class OidcLabEntry
             $uri=$server['REQUEST_URI']??null;
             if(!is_string($uri)||strlen($uri)>8192||preg_match('/[\x00-\x20\x7f]/',$uri))return OidcWire::reject(400);
             $path=explode('?',$uri,2)[0];
-            if(!preg_match('~\A/oidc-lab(?:/(?:google|microsoft)/(?:begin|callback)|/result/(?:signed-in|linked|denied|email-proof-required|retry))?\z~D',$path))return OidcWire::reject(404);
-            $method=str_ends_with($path,'/begin')?'POST':'GET';if(($server['REQUEST_METHOD']??null)!==$method)return OidcWire::reject(405,$method);
+            if(!preg_match('~\A/oidc-lab(?:/(?:google|microsoft)/(?:begin|callback|unlink)|/result/(?:signed-in|linked|unlinked|denied|email-proof-required|retry))?\z~D',$path))return OidcWire::reject(404);
+            $method=(str_ends_with($path,'/begin')||str_ends_with($path,'/unlink'))?'POST':'GET';if(($server['REQUEST_METHOD']??null)!==$method)return OidcWire::reject(405,$method);
             if(str_contains($uri,'?')&&!str_ends_with($path,'/callback'))return OidcWire::reject(404);
             $peer=$server['REMOTE_ADDR']??null;if(!is_string($peer)||@inet_pton($peer)===false)return OidcWire::reject(400);
             if(!is_resource($input)||get_resource_type($input)!=='stream'||!in_array($locale,['es','en','pt'],true)||$now<1||$now>253402300799)return OidcWire::reject(503);

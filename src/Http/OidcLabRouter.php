@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Http;
 
-use Celebritte\Identity\{OidcProvider,OidcFlow,OidcEncoding,OidcQuota,OidcLinkGate,Credentials,ProfileSlug};
+use Celebritte\Identity\{OidcProvider,OidcFlow,OidcEncoding,OidcQuota,OidcLinkGate,OidcUnlinkStore,Credentials,ProfileSlug};
 use Celebritte\Security\SessionTransport;
 
 /** Dedicated response descriptor: fixed redirects only, all cookies separate, no bearer in body. */
@@ -18,7 +18,7 @@ final readonly class OidcWire
     }
     public static function result(string $result,array $cookies=[]):self
     {
-        if(!in_array($result,['signed-in','linked','denied','email-proof-required','retry'],true))throw new \InvalidArgumentException('Invalid OIDC result');
+        if(!in_array($result,['signed-in','linked','unlinked','denied','email-proof-required','retry'],true))throw new \InvalidArgumentException('Invalid OIDC result');
         return new self(303,'',$cookies,'/oidc-lab/result/'.$result);
     }
     public function body():string{return $this->body;}
@@ -35,7 +35,7 @@ final readonly class OidcWire
 final class OidcLabRouter
 {
     private array $providers=[];
-    public function __construct(array $providers,private readonly OidcFlow $flow,private readonly SessionTransport $transport,private readonly OidcQuota $quota,private readonly OidcLinkGate $link)
+    public function __construct(array $providers,private readonly OidcFlow $flow,private readonly SessionTransport $transport,private readonly OidcQuota $quota,private readonly OidcLinkGate $link,private readonly ?OidcUnlinkStore $unlink=null)
     {
         foreach($providers as $p){if(!$p instanceof OidcProvider||isset($this->providers[$p->name]))throw new \InvalidArgumentException('Invalid provider configuration');$this->providers[$p->name]=$p;}
         if(!$this->providers)throw new \InvalidArgumentException('No OIDC providers configured');
@@ -48,8 +48,8 @@ final class OidcLabRouter
             foreach($server as $key=>$v)if(is_string($key)&&(str_starts_with($key,'HTTP_X_FORWARDED_')||in_array($key,['HTTP_FORWARDED','HTTP_X_REAL_IP','HTTP_X_HTTP_METHOD_OVERRIDE','HTTP_X_METHOD_OVERRIDE','HTTP_TRANSFER_ENCODING','HTTP_CONTENT_ENCODING','CONTENT_ENCODING'],true)))return OidcWire::reject(400);
             $uri=$server['REQUEST_URI']??null;if(!is_string($uri)||strlen($uri)>8192||preg_match('/[\x00-\x20\x7f]/',$uri))return OidcWire::reject(400);
             $parts=explode('?',$uri,2);$path=$parts[0];$query=$parts[1]??null;
-            $panel=$path==='/oidc-lab';$result=preg_match('~\A/oidc-lab/result/(signed-in|linked|denied|email-proof-required|retry)\z~D',$path,$rm)===1;
-            $providerRoute=preg_match('~\A/oidc-lab/(google|microsoft)/(begin|callback)\z~D',$path,$pm)===1;
+            $panel=$path==='/oidc-lab';$result=preg_match('~\A/oidc-lab/result/(signed-in|linked|unlinked|denied|email-proof-required|retry)\z~D',$path,$rm)===1;
+            $providerRoute=preg_match('~\A/oidc-lab/(google|microsoft)/(begin|callback|unlink)\z~D',$path,$pm)===1;
             if(!$panel&&!$result&&!$providerRoute)return OidcWire::reject(404);
             $callback=$providerRoute&&$pm[2]==='callback';
             if(!$callback&&$query!==null)return OidcWire::reject(404);
@@ -96,7 +96,7 @@ final class OidcLabRouter
                 if($binding===null&&str_contains($cookie,SessionTransport::PREAUTH))return OidcWire::reject(403);
                 $binding??=SessionTransport::newPreauth();$name=$session===null?SessionTransport::PREAUTH:SessionTransport::SESSION;
                 $csrf=$this->transport->csrf($name,$binding,$session===null?'oidc_begin':'oidc_link',$now);
-                return OidcWire::page($this->page($csrf,$session!==null,$locale),$session===null?[SessionTransport::cookie($name,$binding,600)]:[]);
+                return OidcWire::page($this->page($csrf,$session!==null,$locale,$session!==null&&$this->unlink!==null?$this->transport->csrf(SessionTransport::SESSION,$session,'oidc_unlink',$now):null),$session===null?[SessionTransport::cookie($name,$binding,600)]:[]);
             }
             $provider=$this->providers[$pm[1]]??null;if($provider===null)return OidcWire::reject(404);
             if(($server['CONTENT_TYPE']??null)!=='application/x-www-form-urlencoded')return OidcWire::reject(415);
@@ -104,7 +104,16 @@ final class OidcLabRouter
             if(!is_string($length)||!preg_match('/\A[1-9][0-9]{0,8}\z/D',$length))return OidcWire::reject(400);
             if((int)$length>4096)return OidcWire::reject(413);
             $body=@stream_get_contents($input,4097);if($body===false)return OidcWire::reject(503);if(strlen($body)!==(int)$length)return OidcWire::reject(400);
-            $v=self::fields($body,4096);$mode=$v['mode']??null;
+            $v=self::fields($body,4096);
+            if($pm[2]==='unlink'){
+                if($this->unlink===null)return OidcWire::reject(404);
+                if($session===null||count($v)!==2||!isset($v['csrf'],$v['password'])||!$this->transport->permits('POST',$origin,$site,SessionTransport::SESSION,$session,'oidc_unlink',$v['csrf'],$now))return OidcWire::reject(403);
+                $digest=Credentials::tokenDigest($session);
+                if(!$this->quota->allow('unlink',$peer,$digest))return OidcWire::reject(429);
+                if(!$this->unlink->unlink($provider,$digest,$v['password']))return OidcWire::result('denied');
+                return OidcWire::result('unlinked',[SessionTransport::clear(SessionTransport::SESSION),SessionTransport::clear(SessionTransport::ADMIN),SessionTransport::clear(SessionTransport::PREAUTH),SessionTransport::clear(SessionTransport::OIDC)]);
+            }
+            $mode=$v['mode']??null;
             if(!in_array($mode,['login','signup','link'],true)||($mode==='link')!==($session!==null))return OidcWire::reject(403);
             $keys=$mode==='signup'?['mode','csrf','slug']:($mode==='link'?['mode','csrf','password']:['mode','csrf']);
             if(count($keys)!==count($v)||array_diff($keys,array_keys($v)))return OidcWire::reject(400);
@@ -130,12 +139,16 @@ final class OidcLabRouter
         }
         return $out;
     }
-    private function page(string $csrf,bool $link,string $locale):string
+    private function page(string $csrf,bool $link,string $locale,?string $unlinkCsrf):string
     {
         $copy=match($locale){'es'=>['Identidad federada','Ingresar','Crear cuenta','Vincular cuenta','Contraseña actual','Nombre de perfil'], 'en'=>['Federated sign-in','Sign in','Create account','Link account','Current password','Profile name'], 'pt'=>['Identidade federada','Entrar','Criar conta','Vincular conta','Senha atual','Nome do perfil']};
         $html=self::head($locale,$copy[0]);
         foreach($this->providers as $provider){
             $label=$provider->name==='google'?'Google':'Microsoft';
+            if($unlinkCsrf!==null){
+                $labelUnlink=match($locale){'es'=>'Desvincular todas las identidades de','en'=>'Unlink all identities from','pt'=>'Desvincular todas as identidades de'};
+                $html.='<form method="post" action="/oidc-lab/'.$provider->name.'/unlink"><input type="hidden" name="csrf" value="'.self::escape($unlinkCsrf).'"><label>'.$copy[4].'<input type="password" name="password" autocomplete="current-password" maxlength="1024" required></label><button>'.$labelUnlink.' · '.$label.'</button></form>';
+            }
             foreach($link?['link']:['login','signup'] as $mode){
                 $html.='<form method="post" action="/oidc-lab/'.$provider->name.'/begin"><input type="hidden" name="mode" value="'.$mode.'"><input type="hidden" name="csrf" value="'.self::escape($csrf).'">';
                 if($mode==='link')$html.='<label>'.$copy[4].'<input type="password" name="password" autocomplete="current-password" maxlength="1024" required></label>';
@@ -147,9 +160,9 @@ final class OidcLabRouter
     }
     private function resultPage(string $result,string $locale):string
     {
-        $copy=match($locale){'es'=>['Sesión iniciada','Vinculación registrada. Volvé a ingresar.','Acceso no confirmado.','El correo requiere verificación local.','Operación no confirmada. Iniciá un nuevo intento.','Volver'], 'en'=>['Signed in','Link recorded. Sign in again.','Access not confirmed.','Local email verification required.','Operation not confirmed. Start a new attempt.','Back'], 'pt'=>['Sessão iniciada','Vínculo registrado. Entre novamente.','Acesso não confirmado.','Verificação local do e-mail necessária.','Operação não confirmada. Inicie nova tentativa.','Voltar']};
-        $index=array_search($result,['signed-in','linked','denied','email-proof-required','retry'],true);
-        return self::head($locale,$copy[$index]).'<p><a href="/oidc-lab">'.$copy[5].'</a></p></main></body></html>';
+        $copy=match($locale){'es'=>['Sesión iniciada','Vinculación registrada. Volvé a ingresar.','Identidades desvinculadas. Volvé a ingresar con tu contraseña.','Acceso no confirmado.','El correo requiere verificación local.','Operación no confirmada. Iniciá un nuevo intento.','Volver'], 'en'=>['Signed in','Link recorded. Sign in again.','Identities unlinked. Sign in with your password.','Access not confirmed.','Local email verification required.','Operation not confirmed. Start a new attempt.','Back'], 'pt'=>['Sessão iniciada','Vínculo registrado. Entre novamente.','Identidades desvinculadas. Entre com sua senha.','Acesso não confirmado.','Verificação local do e-mail necessária.','Operação não confirmada. Inicie nova tentativa.','Voltar']};
+        $index=array_search($result,['signed-in','linked','unlinked','denied','email-proof-required','retry'],true);
+        return self::head($locale,$copy[$index]).'<p><a href="/oidc-lab">'.$copy[6].'</a></p></main></body></html>';
     }
     private static function escape(string $s):string{return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
     private static function head(string $locale,string $title):string

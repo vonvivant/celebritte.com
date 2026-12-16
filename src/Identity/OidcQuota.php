@@ -13,11 +13,11 @@ final class OidcQuota
     {if(strlen($key)!==32||$key===str_repeat("\0",32))throw new \InvalidArgumentException('Invalid OIDC quota key');}
     public function allow(string $action,string $peer,#[\SensitiveParameter] ?string $binding=null):bool
     {
-        if(!in_array($action,['page','begin','callback'],true)||($binding!==null&&strlen($binding)!==32))throw new \InvalidArgumentException('Invalid OIDC quota');
+        if(!in_array($action,['page','begin','callback','unlink'],true)||($binding!==null&&strlen($binding)!==32))throw new \InvalidArgumentException('Invalid OIDC quota');
         $ip=@inet_pton($peer);if($ip===false)throw new \InvalidArgumentException('Invalid peer');
         if(strlen($ip)===16&&substr($ip,0,12)===str_repeat("\0",10)."\xff\xff")$ip=substr($ip,12);
         if(strlen($ip)===16)$ip=substr($ip,0,8);
-        [$global,$local,$period]=match($action){'page'=>[120,30,60],'begin'=>[30,8,900],'callback'=>[30,15,900]};
+        [$global,$local,$period]=match($action){'page'=>[120,30,60],'begin'=>[30,8,900],'callback'=>[30,15,900],'unlink'=>[15,5,900]};
         $rules=[[$this->hash($action.':global','all'),$global,60],[$this->hash($action.':peer',$ip),$local,$period]];
         if($binding!==null)$rules[]=[$this->hash($action.':binding',$binding),$action==='begin'?5:3,900];
         return $this->store->consume($rules);

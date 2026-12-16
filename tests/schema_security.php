@@ -678,4 +678,8 @@ $fixture[]='GRANT SELECT (workspace_id, event_id, rule_id, version, rule_json), 
 $fixture[]='GRANT SELECT (workspace_id, event_id, version), INSERT (workspace_id, event_id, recipient_id, email_digest, verified_at, enabled, enabled_at, version), UPDATE (recipient_id, email_digest, verified_at, enabled, enabled_at, version) ON `cele_lab`.`organizer_remember_consent`'.$who;
 S::columnGrants('organizer_content_31',$db,$account,null,$fixture);ckSecurity(true);
 rejectSecurity(fn()=>S::columnGrants('organizer_content_31',$db,$account,null,array_slice($fixture,1)));
+$unlinkGrants=[$usage,'GRANT SELECT (id, password_hash, state, email_verified_at) ON `cele_lab`.`users`'.$who,'GRANT SELECT (user_id, token_digest, revoked_at, expires_at, created_at), UPDATE (revoked_at) ON `cele_lab`.`sessions`'.$who,'GRANT SELECT (user_id) ON `cele_lab`.`admin_principals`'.$who,'GRANT DELETE, SELECT (user_id, issuer) ON `cele_lab`.`identities`'.$who];
+S::columnGrants('oidc_unlink',$db,$account,null,$unlinkGrants);ckSecurity(true);
+S::columnGrants('oidc_unlink',$db,$account,null,array_reverse($unlinkGrants));ckSecurity(true);
+foreach([array_slice($unlinkGrants,1),array_replace($unlinkGrants,[4=>str_replace('DELETE, ','',$unlinkGrants[4])]),array_replace($unlinkGrants,[4=>str_replace('issuer)','issuer, subject)',$unlinkGrants[4])]),array_replace($unlinkGrants,[4=>$unlinkGrants[4].' WITH GRANT OPTION'])] as $bad)rejectSecurity(fn()=>S::columnGrants('oidc_unlink',$db,$account,null,$bad));
 echo "OK: $n schema security assertions (synthetic metadata and grants)\n";

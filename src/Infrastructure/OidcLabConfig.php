@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Celebritte\Infrastructure;
 
-use Celebritte\Identity\{OidcProvider,OidcFlow,OidcClient,OidcCurl,OidcQuota,PdoOidcAttempts,PdoFederatedAccounts};
+use Celebritte\Identity\{OidcProvider,OidcFlow,OidcClient,OidcCurl,OidcQuota,PdoOidcAttempts,PdoFederatedAccounts,PdoOidcUnlink};
 use Celebritte\Security\{SessionTransport,FileRateLimitStore};
 use Celebritte\Http\OidcLabRouter;
 
@@ -30,21 +30,23 @@ final readonly class OidcLabConfig
         }
         return new self($v['enabled'],array_values($providers),hex2bin($v['vaultKey']),hex2bin($v['quotaKey']),$dir);
     }
-    public function router(\PDO $pdo,string $database,IdentityConfig $identity,?\PDO $accountsPdo=null,?\PDO $proofPdo=null):OidcLabRouter
+    public function router(\PDO $pdo,string $database,IdentityConfig $identity,?\PDO $accountsPdo=null,?\PDO $proofPdo=null,?\PDO $unlinkPdo=null):OidcLabRouter
     {
         if(!$this->enabled||!extension_loaded('curl')||!preg_match('/\Acelebritte_lab_[a-zA-Z0-9_]{1,40}\z/D',$database)||$pdo->query('SELECT DATABASE()')->fetchColumn()!==$database||!str_contains((string)$pdo->query('SELECT VERSION()')->fetchColumn(),'MariaDB'))throw new \RuntimeException('Disposable OIDC lab required');
         if(count(array_unique([$this->vault,$this->quota,$identity->csrfKey(),$identity->quotaKey()]))!==4)throw new \RuntimeException('Reused identity keys');
         if($accountsPdo===null||$proofPdo===null)throw new \RuntimeException('Separate OIDC connections required');
-        self::auditConnections($pdo,$accountsPdo,$proofPdo,$database);
+        self::auditConnections($pdo,$accountsPdo,$proofPdo,$database,$unlinkPdo);
         $accounts=new PdoFederatedAccounts($accountsPdo);$proof=new PdoFederatedAccounts($proofPdo);
         $flow=new OidcFlow(new PdoOidcAttempts($pdo,$this->vault),new OidcClient(new OidcCurl()),$accounts);
-        return new OidcLabRouter($this->providers,$flow,new SessionTransport($identity->csrfKey()),new OidcQuota(new FileRateLimitStore($this->directory.'/quotas'),$this->quota),$proof);
+        return new OidcLabRouter($this->providers,$flow,new SessionTransport($identity->csrfKey()),new OidcQuota(new FileRateLimitStore($this->directory.'/quotas'),$this->quota),$proof,$unlinkPdo===null?null:new PdoOidcUnlink($unlinkPdo));
     }
     /** Verify distinct service credentials before constructing any provider flow. */
-    public static function auditConnections(\PDO $attempts,\PDO $accounts,\PDO $proof,string $database):void
+    public static function auditConnections(\PDO $attempts,\PDO $accounts,\PDO $proof,string $database,?\PDO $unlink=null):void
     {
         require_once __DIR__.'/SchemaSecurity.php';require_once __DIR__.'/PdoSchemaSecurity.php';
-        PdoSchemaSecurity::columnRoles(['oidc_attempts'=>$attempts,'oidc_accounts'=>$accounts,'oidc_link_proof'=>$proof],$database,true);
+        $roles=['oidc_attempts'=>$attempts,'oidc_accounts'=>$accounts,'oidc_link_proof'=>$proof];
+        if($unlink!==null)$roles['oidc_unlink']=$unlink;
+        PdoSchemaSecurity::columnRoles($roles,$database,true);
     }
     private static function within(string $p,string $root):bool{return $p===$root||str_starts_with($p,rtrim($root,'/').'/');}
     private static function privateDirectory(string $dir):int
